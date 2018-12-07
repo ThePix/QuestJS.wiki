@@ -106,3 +106,50 @@ isLearntSpell = function(item) {
   return (item.loc == 'spellbook');
 };
 ```
+
+
+# Command scripts
+
+I am using the Quest terminology of "scripts", that is not so common in JavaScript - despite the name!
+
+The script is what runs when Quest has matched the command and any objects. You have three ways to approach this, getting increasingly complex.
+
+### Set an attribute
+
+The simplest way is to set the "att" property to a string. If the player does this command for a single object, Quest will check the value of that attribute on the object. If it is a string, it will be printed. If it is a function (script), the function will be called. Otherwise an error message will be displayed.
+
+Here is the "Examine" command. The "att" attribute is set to "examine", so if the player tries to examine at object, the object's "examine" attribute will be used.
+
+```
+  new Cmd('Examine', {
+    regex:/^(x|look at|examine) (.+)$/,
+    att:'examine',
+    objects:[
+      {ignore:true},
+      {scope:isPresent}
+    ]
+  }),
+```
+
+This method assumes you will be setting that attribute for _all_ objects (or setting it in the prototype).
+
+### The `scriptOne` function
+
+If your command is a bit more complicated, use the `scriptOne` function. This takes a single argument, the object it applies to. It is, therefore, limited to commands with a single object.
+
+```
+  new Cmd('Examine', {
+    regex:/^(x|look at|examine) (.+)$/,
+    scriptOne:function(object) {
+      itemAction(room, 'examine');
+    },
+    objects:[
+      {ignore:true},
+      {scope:isPresent}
+    ]
+  }),
+```
+
+### The `script` function
+
+The most flexible method. This takes a list of lists. 
