@@ -1,0 +1,108 @@
+# Command Patterns
+
+Let us honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words. And this version uses the context to decide which command, so there is also a need to provide that.
+
+_So how do we do commands now?_
+
+There are two attributes we are concerned with here, "regex" and "objects". The "regex" attribute is a regular expression, whilst "objects" is an array telling Quest what to expect there.
+
+Let us suppose we want to handle putting an item in a container. We want to be able to handle:
+
+> PUT HAT IN TO BOX
+>
+> PLACE TEAPOT IN CHEST
+
+### The Regular Expression
+
+There are four parts to that, where each part is either an object or not. Looking at the first one, it breaks up like this:
+
+```
+PUT    not object
+HAT    object
+IN TO  not object
+BOX    object
+```
+
+All commands will alternate like that (Quest cannot handle commands without a separator between objects). So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has a match the start of the input text, and a $ at the end. Each of the above parts then goes into brackets, so we end up like this:
+
+```
+/^
+(PUT)
+(HAT)
+(IN TO)
+(BOX)
+$/
+```
+
+For two of those (first and third) we have specific text (PUT and IN TO). Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" must be at the end.
+
+```
+/^
+(put|place|drop)
+(HAT)
+(in to|into|in)
+(BOX)
+$/
+```
+
+The other two groups can be anything, so we just put in ".+" to say match to anything that is at least one character.
+
+```
+/^
+(put|place|drop)
+(.+)
+(in to|into|in)
+(.+)
+$/
+```
+
+We then put that into one line (note where spaces have been added - where the player will type them):
+
+```
+/^(put|place|drop) (.+) (in to|into|in) (.+)$/
+```
+
+### The "objects" array
+
+Now we need to do that array. We have four groups, so the array needs four elements. Each element is a dictionary, i.e., a set of name/value pairs, just like the command itself.
+
+```
+[
+  {},
+  {},
+  {},
+  {},
+]
+```
+
+The first and third are easy, we just want to ignore them (if you want to capture text, it is just the same, but "text" rather than "ignore".
+
+```
+[
+  {ignore:true},
+  {},
+  {ignore:true},
+  {},
+]
+```
+
+The other two we need to tell Quest where to look and whether multiple objects are allowed. This is done with attributes called "scope" and "multiple". The "multiple" just needs to be set to true if multiples are allowed, or false (or omitted) otherwise.
+
+For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `isPresent`, `isHere`, `isHeldOrWord` and `isWorn`. Note that these are functions, not strings, so no quote marks:
+
+```
+[
+  {ignore:true},
+  {scope:isHeld, multiple:true},
+  {ignore:true},
+  {scope:isPresent},
+]
+```
+
+You can add your own scope testng functions very easily. Here is an example that tests if the item is in a location called "spellbook".
+
+```
+isLearntSpell = function(item) {
+  return (item.loc == 'spellbook');
+};
+```
