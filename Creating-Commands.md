@@ -1,6 +1,10 @@
+There are two parts to a command. First there is the pattern - what Quest matches against to decide if this is what the player meant.
+
+Then there is the script; what Quest does if it is.
+
 # Command Patterns
 
-Let us honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words. And this version uses the context to decide which command, so there is also a need to provide that.
+Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words. And this version uses the context to decide which command, so there is also a need to provide that.
 
 _So how do we do commands now?_
 
@@ -14,7 +18,7 @@ Let us suppose we want to handle putting an item in a container. We want to be a
 
 ### The Regular Expression
 
-There are four parts to that, where each part is either an object or not. Looking at the first one, it breaks up like this:
+There are four parts to the input text, where each part is either an object or not. Looking at the first one, it breaks up like this:
 
 ```
 PUT    not object
@@ -34,7 +38,7 @@ All commands will alternate like that (Quest cannot handle commands without a se
 $/
 ```
 
-For two of those (first and third) we have specific text (PUT and IN TO). Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" must be at the end.
+For two of those (first and third) we have specific text (PUT and IN TO). Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" by itself must be at the end.
 
 ```
 /^
@@ -75,7 +79,7 @@ Now we need to do that array. We have four groups, so the array needs four eleme
 ]
 ```
 
-The first and third are easy, we just want to ignore them (if you want to capture text, it is just the same, but "text" rather than "ignore".
+The first and third are easy, we just want to ignore them (by the way, if you want to capture text, it is just the same, but "text" rather than "ignore").
 
 ```
 [
@@ -99,7 +103,7 @@ For the "scope" attribute, you need to tell Quest where to look first. Built in 
 ]
 ```
 
-You can add your own scope testng functions very easily. Here is an example that tests if the item is in a location called "spellbook".
+You can add your own scope testing functions very easily. Here is an example that tests if the item is in a location called "spellbook".
 
 ```
 isLearntSpell = function(item) {
@@ -131,7 +135,17 @@ Here is the "Examine" command. The "att" attribute is set to "examine", so if th
   }),
 ```
 
-This method assumes you will be setting that attribute for _all_ objects (or setting it in the prototype).
+In fact, Quest will try to guess an attribute by converting the name to lower case, so in this case we could have omitted the "att" attribute.
+
+This method assumes you will be setting that attribute for _all_ objects. To ensure that is the case, you can modify the DEFAULT_RESPONSES dictionary in settings.js. The example below has entries for "take" and "examine".
+
+```
+const DEFAULT_RESPONSES = {
+  take:"You can't take it.",
+  examine:"It's not important.",
+};
+```
+
 
 ### The `scriptOne` function
 
@@ -152,4 +166,10 @@ If your command is a bit more complicated, use the `scriptOne` function. This ta
 
 ### The `script` function
 
-The most flexible method. This takes a list of lists. 
+The most flexible method. This takes a list of lists. Let us go back to the earlier example, and suppose the player has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
+```
+objects = [
+  [teapot, hat, cup],
+  [chest],
+];
+```
