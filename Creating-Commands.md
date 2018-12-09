@@ -116,16 +116,18 @@ isLearntSpell = function(item) {
 
 I am using the Quest terminology of "scripts", that is not so common in JavaScript - despite the name!
 
-The script is what runs when Quest has matched the command and any objects. You have three ways to approach this, getting increasingly complex.
+The script is what runs when Quest has matched the command and any objects. You have two ways to approach this, simple and complex.
 
 ### Set an attribute
 
-The simplest way is to set the "att" property to a string. If the player does this command for a single object, Quest will check the value of that attribute on the object. If it is a string, it will be printed. If it is a function (script), the function will be called. Otherwise an error message will be displayed.
+The simplest way - if handling a single object - is to set a property to a string or function (equivalent to a script in Quest 5). If the player does this command for a single object, Quest will check the value of the "att" attribute on the object, and use that if it exists, or otherwise just use the command name in lower case as the attribute name.
 
-Here is the "Examine" command. The "att" attribute is set to "examine", so if the player tries to examine at object, the object's "examine" attribute will be used.
+If the attribute is a string, it will be printed. If it is a function, the function will be called. Otherwise an error message will be displayed.
+
+Here is the "Look at" command. The "att" attribute is set to "examine", so if the player tries to examine at object, the object's "examine" attribute will be used (we cannot use "look at" as it has a space in it).
 
 ```
-  new Cmd('Examine', {
+  new Cmd('Look at', {
     regex:/^(x|look at|examine) (.+)$/,
     att:'examine',
     objects:[
@@ -135,9 +137,19 @@ Here is the "Examine" command. The "att" attribute is set to "examine", so if th
   }),
 ```
 
-In fact, Quest will try to guess an attribute by converting the name to lower case, so in this case we could have omitted the "att" attribute.
+If the command was called "Examine", we could omit the "att" attribute:
 
-This method assumes you will be setting that attribute for _all_ objects. To ensure that is the case, you can modify the DEFAULT_RESPONSES dictionary in settings.js. The example below has entries for "take" and "examine".
+```
+  new Cmd('Examine', {
+    regex:/^(x|look at|examine) (.+)$/,
+    objects:[
+      {ignore:true},
+      {scope:isPresent}
+    ]
+  }),
+```
+
+This method assumes you will be setting that attribute for _all_ objects. To ensure that is the case, you can modify the DEFAULT_RESPONSES dictionary in settings.js. The example below has entries for "take" and "examine" (in practice you should give _every_ object a description).
 
 ```
 const DEFAULT_RESPONSES = {
@@ -147,29 +159,22 @@ const DEFAULT_RESPONSES = {
 ```
 
 
-### The `scriptOne` function
-
-If your command is a bit more complicated, use the `scriptOne` function. This takes a single argument, the object it applies to. It is, therefore, limited to commands with a single object.
-
-```
-  new Cmd('Examine', {
-    regex:/^(x|look at|examine) (.+)$/,
-    scriptOne:function(object) {
-      itemAction(room, 'examine');
-    },
-    objects:[
-      {ignore:true},
-      {scope:isPresent}
-    ]
-  }),
-```
-
 ### The `script` function
 
-The most flexible method. This takes a list of lists. Let us go back to the earlier example, and suppose the player has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
+The most flexible method, this attaches a custom function to the command itself.
+
+It takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the player has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
 ```
 objects = [
   [teapot, hat, cup],
   [chest],
 ];
 ```
+
+Suppose the player types KILL GOBLIN... There would still be a list of lists:
+```
+objects = [
+  [goblin],
+];
+```
+
