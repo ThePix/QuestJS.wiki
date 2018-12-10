@@ -1,10 +1,10 @@
 There are two parts to a command. First there is the pattern - what Quest matches against to decide if this is what the player meant.
 
-Then there is the script; what Quest does if it is.
+Then there is the script; what Quest does if it is a match.
 
 # Command Patterns
 
-Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words. And this version uses the context to decide which command, so there is also a need to provide that.
+Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). Also this version uses the context to decide which command, so there is also a need to provide that.
 
 _So how do we do commands now?_
 
@@ -12,7 +12,7 @@ There are two attributes we are concerned with here, "regex" and "objects". The 
 
 Let us suppose we want to handle putting an item in a container. We want to be able to handle:
 
-> PUT HAT IN TO BOX
+> PUT HAT IN TO BIG BOX
 >
 > PLACE TEAPOT IN CHEST
 
@@ -24,7 +24,7 @@ There are four parts to the input text, where each part is either an object or n
 PUT    not object
 HAT    object
 IN TO  not object
-BOX    object
+BIG BOX    object
 ```
 
 All commands will alternate like that (Quest cannot handle commands without a separator between objects). So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has a match the start of the input text, and a $ at the end. Each of the above parts then goes into brackets, so we end up like this:
@@ -38,7 +38,7 @@ All commands will alternate like that (Quest cannot handle commands without a se
 $/
 ```
 
-For two of those (first and third) we have specific text (PUT and IN TO). Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" by itself must be at the end.
+For two of those (first and third) we have specific text (PUT and IN TO). Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" by itself must be at the end to ensure the others are tried first.
 
 ```
 /^
@@ -49,7 +49,7 @@ For two of those (first and third) we have specific text (PUT and IN TO). Each a
 $/
 ```
 
-The other two groups can be anything, so we just put in ".+" to say match to anything that is at least one character.
+The other two groups can be anything, so we just put in ".+" to say match to anything (which is represented by the dot) that is at least one character (indicated by the plus sign).
 
 ```
 /^
@@ -107,9 +107,11 @@ You can add your own scope testing functions very easily. Here is an example tha
 
 ```
 isLearntSpell = function(item) {
-  return (item.loc == 'spellbook');
+  return (item.loc == "spellbook");
 };
 ```
+
+We are telling Quest that "isLearntSpell" is a function, which takes a parameter "item". The function returns true if `item.loc`, the name of the location of the item, is equal to "spellbook". Note that when testing if two things are equal you need to use two (or three!) equals signs.
 
 
 # Command scripts
@@ -118,9 +120,13 @@ I am using the Quest terminology of "scripts", that is not so common in JavaScri
 
 The script is what runs when Quest has matched the command and any objects. You have two ways to approach this, simple and complex.
 
-### Set an attribute
+### Use an attribute of the items
 
-The simplest way - if handling a single object - is to set a property to a string or function (equivalent to a script in Quest 5). If the player does this command for a single object, Quest will check the value of the "att" attribute on the object, and use that if it exists, or otherwise just use the command name in lower case as the attribute name.
+The simplest way is to use a property of the items. A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item.
+
+This attribute can be a string or function (equivalent to a script in Quest 5), and can varying from item to item.
+
+You can specify which attribute the command should use; if you do not it will use the name of the command, in lower case. If there are any non-alphanumeric characters, you should specify an attribute that is only alphanumeric.
 
 If the attribute is a string, it will be printed. If it is a function, the function will be called. Otherwise an error message will be displayed.
 
@@ -158,10 +164,37 @@ const DEFAULT_RESPONSES = {
 };
 ```
 
+Your items can then be set up like this:
+
+```
+  new TakableItem("lamp", {
+    loc:"lounge",
+    examine:"A broken lamp.",
+  }),
+  
+  new TakableItem("knife", {
+    loc:"lounge",
+    sharp:false,
+    examine:function(item) {
+      if (item.sharp) {
+        msg("A really sharp knife.");
+      }
+      else {
+        msg("A blunt knife.");
+      }
+    },
+  }),
+
+```
+
+In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter.
+
+If the command allows multiple items, Quest will first go through each one and try it. If any one of them results is a success, this command will be considered successful (and turnscripts will run).
+
 
 ### The `script` function
 
-The most flexible method, this attaches a custom function to the command itself.
+The most flexible method, this attaches a custom function to the command itself. If your command requires two or more objects, you will need to use this method.
 
 It takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the player has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
 ```
