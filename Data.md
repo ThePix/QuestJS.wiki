@@ -60,3 +60,7 @@ Used for turnscripts - which is any object with these attributes. The "run" attr
 ### `takable`, `container`
 
 Boolean flags.
+
+### `properName`
+
+Set to true to indicate the name is a proper name. The will stop Quest prepending "the" when it saw, for example, "You drop the teapot".
