@@ -1,17 +1,30 @@
-I will be drawing on Quest 5 a lot!
+This documents the parser (and in effect tells the players what is possible). As a game creator you would probably not need to touch the parser at all.
+
+The parser draws on Quest 5 a lot, but does innovate to some degree.
 
 ### No concatenated commands
 
 There will be no facility to concatenate commands, i.e., you will not be able to do GET THE SPADE, THEN GIVE IT TO MARY. Some reasons for that are:
 
 * It is harder to parse multiple commands
-* There is a question of whether turn scripts should run between commands. If so, then the situation could change what the player wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn.
+* There is a question of whether turn scripts should run between commands. If so, then the situation could change what the player wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn (though TAKE ALL is just one turn).
 * It is no actual benefit to the player, in the sense that it does not save keystrokes.
 
-### Limited to two object roles per command
 
-So you can PUT OBJECT1 IN OBJECT2, or TIE OBJECT1 TO OBJECT2, but nothing with OBJECT3. Note that OBJECT1 or OBJECT2 could stand for multiple objects (hopefully one day!).
+### Supports ALL, ALL BUT, IT
 
-### Explicit OBJECT1, etc.
+You can type:
 
-My current thinking is that each object needs to have some details in the command object (or dictionary), saying where to look for matching objects, where multiple objects are allowed.
+> GET THE HAT
+>
+> PUT IT AND TEAPOT IN THE OLD CHEST
+>
+> DROP ALL BUT SWORD
+
+The "it" will match to the last subject typed by the player, for a command the parser understood. If the hat turns out to be nailed to the ground, the parser will still understand the first command, so "it" will get set to the hat, even though the command failed.
+
+After the second command, the teapot will be "it". The chest is the subject of he command, so not eligible.
+
+It will remember separately for "it", "he", "she" and "they".
+
+Note that this does mean the parser could be letting through objects that are no longer present, so game authors shoulkd check if items are present.
