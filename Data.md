@@ -1,5 +1,7 @@
 The world is contained in an array, `data`, that is defined in data.js. Each member of the array is an object, and should be of one of the classes defined in world.js.
 
+It may be that this should be done in an XML file, as is the case for Quest 5. JavaScript should be able to handle that readily enough. What is not so clear is whether scripts can be handled readily in this format, given it is generally considered bad to use `eval` in JavaScript, because of the security issues. XML would mean more typing if you are creating the file by hand. It may come down to what the editor can cope with.
+
 # Properties
 
 ### `examine`
@@ -51,16 +53,16 @@ You can modify PRONOUNS in setting.js
 
 ### Verbs
 
-The actions seen when the player clicks an object depends on three attributes (be default); hereVerbs, heldVerbs and wornVerbs. Each should be an array of strings.
+The actions seen when the player clicks an object depends on three attributes (by default); hereVerbs, heldVerbs and wornVerbs. Each should be an array of strings.
 
 ### `run` and `runTurnscript`
 
 Used for turnscripts - which is any object with these attributes. The "run" attribute should be a function to run, whilst "runTurnscript" is a Boolean. The turnscript will run if "runTurnscript" and the item is either present or "loc" is not set.
 
-### `takable`, `container`
+### `takable`, `container`, 'closed`, `locked`, `transparent`
 
-Boolean flags.
+Boolean flags. Note using "closed" instead of "isopen" so we can still use "open" and "close" as verbs.
 
 ### `properName`
 
-Set to true to indicate the name is a proper name. The will stop Quest prepending "the" when it saw, for example, "You drop the teapot".
+Set to true to indicate the name is a proper name. The will stop Quest prepending "the" when it says, for example, "You drop the teapot". Quest 5 does this via the type, but the advantage of doing it as a flag is you can change it during the game, so "unknown man" can become "Fred", with "properName" getting set to `true` at the time.
