@@ -57,6 +57,6 @@ Things that are currently low priority
 - Map
 - Walkthrough
 
-
+There will be no gamebook mode, as there are good alternatives, such as Squiffy, already.
 
 
