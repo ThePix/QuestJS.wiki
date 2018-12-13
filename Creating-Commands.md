@@ -211,3 +211,7 @@ objects = [
 ];
 ```
 
+# Other properties
+
+You can given a command an attribute "noobjecterror", a string which will be displayed when the parser fails to match any object for the command. You can use % to stand in for the string.
+
