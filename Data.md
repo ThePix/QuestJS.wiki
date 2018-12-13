@@ -31,7 +31,7 @@ Determines where the item is. Should be a string; the name of the room or contai
 
 ### `alt`
 
-An array of strings, alternative names the item can be referred to.
+An array of strings, alternative names the item can be referred to. Must be all lower case.
 
 ### `display
 
