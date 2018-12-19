@@ -64,7 +64,7 @@ The function can be empty, but it must be present.
 
 This part is option. It will not be applicable to most games and is rather more involved to set up.
 
-Occasionally we want to allow the player to customise her character before starting the game. We can do that here, using a JQuery dialog. I am just going to provide an example, and a relatively simple one at that. Note that the creator can set `DISABLED ` to true while testing, and have some default values set.
+Occasionally we want to allow the player to customise her character before starting the game. We can do that here, using a JQuery dialog. I am just going to provide an example, and a relatively simple one at that. Note that the creator can set `DISABLED ` to true while testing, and have some default values set. If you have a large number of fields, the best way is to use a single dialog box, with tabs or buttons so the player can move between them.
 
 ```
 const DISABLED = false;
