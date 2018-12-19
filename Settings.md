@@ -77,6 +77,7 @@ var professions = [
 
 $(function() {
   if (DISABLED) {
+    var p = getPlayer();
     p.job = professions[0];
     p.isFemale = true;
     p.fullname = "Mary Tester";
