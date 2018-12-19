@@ -1,5 +1,7 @@
 The settings.js file gives the creator the opportunity to modify the game to his or her liking.
 
+### Constants
+
 The first section is a set of constants.
 
 ```
@@ -13,6 +15,8 @@ const PRE_RELEASE = true;  // Some extra testing is done on start up when this i
 ```
 
 Hopefully these are self-explanatory.
+
+### Inventories
 
 The second section defines the inventories for the panes. Again this is a constant, but it takes the form of an array, with one entry per list. Here is a simple example:
 
@@ -42,6 +46,8 @@ const INVENTORIES = [
 ];
 ```
 
+### The `setup` function
+
 The last section is the `setup` function. This is run at the start of the game, after the title has been printed, but before the player has been put into the first room.
 
 ```
@@ -50,4 +56,55 @@ The last section is the `setup` function. This is run at the start of the game, 
 setup = function() {
   msg('This is a test of what we can do.');
 }
+```
+
+The function can be empty, but it must be present.
+
+### Dialog
+
+This part is option. It will not be applicable to most games and is rather more involved to set up.
+
+Occasionally we want to allow the player to customise her character before starting the game. We can do that here, using a JQuery dialog. I am just going to provide an example, and a relatively simple one at that.
+
+```
+var professions = [
+  {name:"Agricultural labourer",},
+  {name:"Software engineer",},
+  {name:"Exotic dancer",},
+];
+
+$(function() {
+  var diag = $("#dialog");
+  diag.prop("title", "Who are you?");
+  var s;
+  s = '<p>Name: <input id="namefield" type="text" value="Gal Axy" /></p>';
+  s += '<p>Male: <input type="radio" id="male" name="sex" value="male">&nbsp;&nbsp;&nbsp;&nbsp;';
+  s += 'Female<input type="radio" id="female" name="sex" value="female" checked></p>';
+  s += '<p>Job:<select id="job">'
+  for (var i = 0; i < professions.length; i++) {
+    s += '<option value="' + professions[i].name + '">' + professions[i].name + '</option>';
+  }
+  s += '</select></p>';
+  
+  diag.html(s);
+  diag.dialog({
+    modal:true,
+    dialogClass: "no-close",
+    width: 400,
+    height: 300,
+    buttons: [
+      {
+        text: "OK",
+        click: function() {
+          $(this).dialog("close");
+          var p = getPlayer();
+          p.job = $("#job").val();
+          p.isFemale = $("#female").is(':checked');
+          p.fullname = $("#namefield").val();
+          if (TEXT_INPUT) { $('#textbox').focus(); }
+        }
+      }
+    ]
+  });
+});
 ```
