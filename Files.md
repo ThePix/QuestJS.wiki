@@ -24,18 +24,21 @@ The JavaScript relating to input and output.
 
 # World Model
 
-The world model is a set of objects that define some default behaviour in world.js. The world itself is an array of objects of those classes. Objects can override functions in the class to give unique behavior.
+The world model is a set of objects that define some default behaviour in world.js. The world itself is an array of objects. Objects can be given templates (dictionaries or functions that return dictionaries) to give standard behaviour, such as takable or wearable.
 
-Currently objects are referenced by their name attributes, which are strings. It may be this wants to be changed to be more Quest-like so the ojects are named. They have a unique "htmlName", which is generated. And an "alias", which is not actually used!
+Objects are referenced by their name attributes, which are strings. References to objects are by the name as a string. The player's current location, for example, is it the object's "loc" attribute, as a string.
 
 ### `data.js`
 
-The creator's world is here, an array of items and rooms.
+The creator's world is here. Each room or item is created via `createObject` or `createItem` (which calls `createObject`).
 
 ### `world.js`
 
-Various classes that can be used in "data.js" to give default properties to items and rooms.
+Various functions that relate to the world model.
 
+### `template.js`
+
+A template is a diction (or function that returns a dictionary). Creators can give a template to an object to add default behaviour, such as wearable.
 
 
 # Parser
@@ -46,11 +49,11 @@ Having had a quick read around, I can find no better way to parse player input t
 
 Unlike Quest 5, the parser in context sensitive, and will try to guess what you mean based on the objects present. The parser will get all the commands with a matching Regex, then try and match objects, and score each from that, and will go with the highest scoring. You can add a score to a command to make it higher (or lower) priority.
 
-This is pretty much done. It is (I think) language neutral, using constants defined in "settings.js", but I may change how this is done to something like dynamic templates at some point.
+This is pretty much done. It is (I think) language neutral, using constants defined in "settings.js".
 
 ### `commands.js`
 
-An array of commands.
+An array of commands. Many of the commands hand off the real work to the item, which is a more object-orientated way. The `createItem` function therefore gives an item with lots of default "It does not work that way" messages. Adding a template overrides that, to allow the item to perform.
 
 # Editor
 
