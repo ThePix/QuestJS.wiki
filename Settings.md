@@ -64,16 +64,24 @@ The function can be empty, but it must be present.
 
 This part is option. It will not be applicable to most games and is rather more involved to set up.
 
-Occasionally we want to allow the player to customise her character before starting the game. We can do that here, using a JQuery dialog. I am just going to provide an example, and a relatively simple one at that.
+Occasionally we want to allow the player to customise her character before starting the game. We can do that here, using a JQuery dialog. I am just going to provide an example, and a relatively simple one at that. Note that the creator can set `DISABLED ` to true while testing, and have some default values set.
 
 ```
+const DISABLED = false;
 var professions = [
-  {name:"Agricultural labourer",},
-  {name:"Software engineer",},
-  {name:"Exotic dancer",},
+  {name:"Agricultural labourer", bonus:"strength"},
+  {name:"Software engineer", bonus:"intelligence"},
+  {name:"Exotic dancer", bonus:"agility"},
+  {name:"Salesman", bonus:"charisma"},
 ];
 
 $(function() {
+  if (DISABLED) {
+    p.job = professions[0];
+    p.isFemale = true;
+    p.fullname = "Mary Tester";
+    return; 
+  }
   var diag = $("#dialog");
   diag.prop("title", "Who are you?");
   var s;
@@ -98,7 +106,8 @@ $(function() {
         click: function() {
           $(this).dialog("close");
           var p = getPlayer();
-          p.job = $("#job").val();
+          job = $("#job").val();
+          p.job = professions.find(function(el) { return el.name == job; });
           p.isFemale = $("#female").is(':checked');
           p.fullname = $("#namefield").val();
           if (TEXT_INPUT) { $('#textbox').focus(); }
