@@ -2,6 +2,8 @@ The world is created in the file "data.js". Each room or item should be created 
 
 It may be that this should be done in an XML file, as is the case for Quest 5. JavaScript should be able to handle that readily enough. What is not so clear is whether scripts can be handled readily in this format, given it is generally considered bad to use `eval` in JavaScript, because of the security issues. XML would mean more typing if you are creating the file by hand. It may come down to what the editor can cope with.
 
+### Items
+
 Here is a simple item:
 
 ```
@@ -85,32 +87,74 @@ Here is another version, where the player had to pick the book up before reading
   ]);
 ```
 
+### The player
 
-
-Here is an example with two rooms and one item:
+The player is a special item that must be present. Flag an item as the player with the PLAYER template. You must give a location for the player to start in too. This example uses a function for the "examine" attribute, but you can use a string too.
 
 ```
-  
   createItem("me", [
     PLAYER,
-    { loc:"lounge", }
+    {
+      loc:"lounge", examine:function(item) {
+        msg("Just a regular guy. Or girl.");
+      },
+    }
   ]);
-
-  createObject("kitchen", [{
-    examine:'A clean room.',
-    north:new Exit('lounge'),
-  }]);
-
-  createObject("lounge", [{
-    examine:'A smelly room.',
-    east:'kitchen'
-  }]);
-
-  createItem("coin", [
-    TAKABLE,
-    { loc:"lounge", examine: "A gold coin."  }
-  ]);
-  
 ```
 
+
+### Rooms
+
+Rooms are created in a very similar way, but with `createRoom`, rather than `createItem`. The difference is a different set of default properties. Here is an example:
+
+```
+  createRoom("lounge", [{
+    examine:"A smelly room.",
+    east:"kitchen"
+  }]);
+```
+
+As with an item, there is a name and an array. In this case the array has just one dictionary. Rooms should have an "examine" attribute, which can be a string or function, various directions and any of five special scripts. For the lunge there is one simple direction, an exit east to the kitchen. Exits can also be functions or `Exit` objects.
+
+Here is the garden, which has a function for the exit. This could be used to check if the way is passable or to set other attributes. In this case it prints a messahe, then uses `setRoom` to move the player:
+
+```
+  createRoom("garden", [{
+    examine:'A wild and over-grown garden.',
+    south:function(room) {
+      msg("You head back inside.");
+      setRoom('kitchen');
+    },
+  }]);
+```
+
+Let us move into the kitchen, which is a bit more complicated.
+
+```
+  createRoom("kitchen", [{
+    examine:'A clean room.',
+    west:"lounge",
+    north:new Exit('garden', {locked:true, lockedmsg:"It seems to be locked." } ),
+    afterEnterFirst:function() {
+      msg("A fresh smell here!" + this.name);
+    }
+  }]);
+```
+
+This has two exits, one of which is done as an Exit object (more on that later). It also adds a function called `afterEnterFirst`. This is one of five functions you can add that will automatically get run as the player enters of leaves:
+
+onExit
+beforeEnter
+beforeEnterFirst
+afterEnter
+afterEnterFirst
+
+Note that onExit will run after the exit script has run, and I would advise onlky having one print a message as they will be in the wrong order!
+
+The `Exit` object allows you to give the exit attributes of its own. You can add any, but some are built-in. If 'hidden' is true, then in effect the exit does not exist, If `locked` is true, the exit is locked. You can set a custom message with 'lockedmsg'. The `use` attribute is a function that runs when the exit is used, and can be over-ridden.
+
+Exits can be locked and unlocked with the `setExitLock` function, but only if created as Exit objects. Similarly, use `setExitNonexistent` to set or unset hidden.
+
 Note that the first object is given the PLAYER attributes; you must have one in your game; this will become the player.
+
+
