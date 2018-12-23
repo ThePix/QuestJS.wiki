@@ -4,9 +4,15 @@ This is an experiment in moving Quest, an interactive fiction app, to pure JavaS
 
 Quest 5 is written in C#, with some Visual Basic, has its own scripting language, ASL, and also uses JavaScript for the UI. For anyone playing on the web version, the game runs on the textadventures.co.uk server. An app that is entirely JavaScript would run in the player's browser. This would mean:
 
+_Better for players_
 * No lag between turns
-* No need to support legacy games in the app
+* Game does not time-out
+
+_Better for authors_
 * Authors can upload games to their own web site
+
+_Better for me_
+* No need to support legacy games in the app (quest 5 and the web player both have to support ever version of Quest 5, and Quest 4 (and I think all he way back to Quest 1)
 * Updates are far easier to publish without legacy support
 
 Alex had some experiments into this before he quit. QuestJS was hoped to convert a Quest .quest file to pure JavaScript. QuestKit was supposed to do pretty much the same as this. Arguably Squiffy is another attempt, being entirely JavaScript, though without a parser.
@@ -21,42 +27,42 @@ https://github.com/GreenImp/rpg-dice-roller
 
 Short answer: No!
 
-It should be possible to create an additional program that will extract data from the .aslx file to a new game file, but not scripts.
+It should be possible to create an additional program that will extract data from the .aslx file to a new game file, but not scripts. As yet, there has been no effort towards this.
 
 ### Is there an editor?
 
-No. This is something that will be required at some point, but I will not be addressing for a while. It could be written in a cross-platform language such as Java or Python (if there is a decent UI for Python). It would not be designed to run games, you would do that in your browser, which should make it much easier.
+No. This is something that will be required at some point, but I will not be addressing for a while. It could be written in a cross-platform language such as Java (though as commercial licenses will very soon require payment that is a concern) or Python (if there is a decent UI for Python). It would not be designed to run games, you would do that in your browser, which should make it much easier.
 
 How far it will support scripting is questionable. Writing code should be fine, writing in a GUI as in Quest 5 may or may not happen.
 
 ### Language support?
 
-Hopefully it will readily support languages other than English, though I am unsure how that will be done. The current Quest way will probably not work. Currently it is being done via constants in settings.js
+Hopefully it will readily support languages other than English. Currently it is being done via constant strings and functions in lang-en.js. Some are still hard-coded however.
 
 ### Other features?
 
-Things that I intend to support
+_Advanced world model:_ This is partly done, and partly up to the creator. I think this is almost done.
 
-- TextProcessor
-- Advanced world model
+_TextProcessor:_ This has been partly done. I want to avoid using `eval` because of the security issues.
 
-Things I want but as yet have no idea how
+_Save/load game:_ This is vital. We can use "local storage" to save in the browser. It is not as simple as Quest 5, as we cannot just save everything - I do not think scripts can be saved. I think you would have to start a fresh game and then over-write the attributes of each item. What do we do about items created on the fly? Will it be necessary to give every function a name?
 
-- Save/load game
-- Change scripts
-- UNDO and OOPS
+_Change scripts:_ These are very useful, but I do not know if they can be implemented.
 
-Things that are currently low priority, but probably relatively easy to do yourself
+_UNDO:_ Again would love to have, but no idea how.
 
-- Timers
-- Images, videos, sounds
+_OOPS:_ Ideally would have, but players can scroll back through previous commands, so not that important.
 
-Things that are currently low priority
+_Timers:_ Built in to JavaScript, so not sure if there is anything for me to do.
 
-- Hyperlinks
-- Map
-- Walkthrough
+_Images, videos, sounds:_ Again, as they are supported by JavaScript, should be easy.
 
-There will be no gamebook mode, as there are good alternatives, such as Squiffy, already.
+_Hyperlinks:_ I know a lot of people like them, but I cannot work up much enthusiasm.
+
+_Map:_ This is JavaScript in Quest 5, using a library, so could be imported. Alternatively, use SVG, allowing rooms to be custom shapes, with each room having its own drawing function.
+
+_Walkthrough:_ It is possible to run a command using `parser.parse`; running a list from file would be easy. Recording them, not so much.
+
+_Gamebook:_ There will be no gamebook mode, as there are good alternatives, such as Squiffy, already.
 
 
