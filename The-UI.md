@@ -1,0 +1,40 @@
+You can customise the UI in two places. The first is "styles.css", which unsurprisingly has the CSS styles for the game. The second is the "settings.js" file.
+
+The "settings.js" file is discussed [here](Settings).
+
+### Fonts
+
+As with Quest 5, you can use Google fonts. You can addas many as you like. Go [here](https://fonts.google.com/) to select the fonts. Select the ones you want by clicking the plus sign at the top right of the font. The web site will remember each selection. When you have all that you want, click the bar at the bottom, to see the list.
+
+About half way down the box you should see "@IMPORT", click on that and something like this should appear:
+
+```
+<style>
+@import url('https://fonts.googleapis.com/css?family=Charm|Lato');
+</style>
+```
+
+You just need that middle line. Copy that one line to the top of the "style.css" file.
+
+Go back to the web page, and a bit lower down you will see a number of lines like this (one line for each font you picked):
+
+```
+font-family: 'Lato', sans-serif;
+font-family: 'Charm', cursive;
+```
+
+You need to copy these to the styles you want them to apply to. Here is an example of the first few lines of the "styles.css" file adding two new fonts, and applying "Montserrat" as the default to the body element:
+
+```
+@import url('https://fonts.googleapis.com/css?family=Montserrat|ZCOOL+XiaoWei');
+
+body {
+  color: black;
+  font-family: 'Montserrat', sans-serif;;
+}
+```
+
+The important elements are probably `#main` for the main text and `.sidepanes` for the sine panes, if used.
+
+Ensure you select fonts that are easy to read, and, for the side panes, reasonably compact.
+
