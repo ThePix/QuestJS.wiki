@@ -8,6 +8,9 @@ The first section is a set of constants.
 const TITLE = "A First Step...";
 const PANES = 'Left';  //Can be set to Left, Right or None.
 const COMPASS = true;
+const STATUS_PANE = "Status";  // Set to false to turn off
+const STATUS_WIDTH_LEFT = 120; // How wide the columns are in the status pane
+const STATUS_WIDTH_RIGHT = 40;
 const TEXT_INPUT = true;
 const CURSOR = ">";
 const LANG_FILENAME = "lang-en.js";  // set to the language file of your choice
@@ -16,9 +19,34 @@ const PRE_RELEASE = true;  // Some extra testing is done on start up when this i
 
 Hopefully these are self-explanatory.
 
-### Inventories
+### Status and Inventories
 
-The second section defines the inventories for the panes. Again this is a constant, but it takes the form of an array, with one entry per list. Here is a simple example:
+The second section defines the status and inventories for the panes. Again this is a couple of constants, both in the form of an array, with one entry per list. 
+
+### Status pane
+
+Values in the status pane are laid out in a table with two columns (to keep values aligned; the table lines are not displayed). The width of the columns is set in STATUS_WIDTH_LEFT and STATUS_WIDTH_RIGHT (but this is only used if at least one string entry from the STATUS array is actually used).
+
+Let us look at the `STATUS`array first. Each entry will give a line in the status pane, and can either be a string or a function.
+
+```
+var STATUS = [
+  "hitpoints",
+  function() { return "<td>Spell points:</td><td>" + player.spellpoints + "</td>"; },
+  function() { return '<td rowspan="2">' + player.status + "</td>"; },
+];
+```
+
+In this example the first is a string. If the current player object has an attribute with that name, Quest will display the name (with a capital at the start), followed by the value. If the attribute does not exist, this will be skipped.
+
+The other two examples are functions. These are considerably more complicated, but give you complete control. Each function must return an HTML string that defines one or two table cells.
+
+The STATUS array can be modified during play to show more or less values. If you do change it, you may need to modify it when the player loads a save game (if we get that far).
+
+
+### Inventory Panes
+
+Here is a simple example for inventories:
 
 ```
 const INVENTORIES = [
