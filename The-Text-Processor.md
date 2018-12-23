@@ -1,0 +1,70 @@
+The text processor is very similar to Quest 5.
+
+### Styling
+
+You can use "i" for italic, "b" for bold, "u" for underline and "s" strike-through, like this:
+
+```
+This text has {i:a section} in italic.
+```
+
+You can also use "colour" (or "color") and "back" to set the foreground and background colour, together with a colour.
+
+```
+This text has {colour:red:some of it} in red.
+```
+
+The `random` directive will show one of the following options, picked at random:
+```
+{random:one:two:three}
+```
+
+The `img` directive can be used to include an image. This must be in the "images" folder. You can optionally include a title (as in the example below) and "alt" text (not included in the example).
+
+```
+{img:box.png:An image of a box}
+```
+
+So far so good. At this point it deviates from Quest 5.
+
+To show an attribute, use show. You then need the object (or "player" for the currently player object), then the attribute name, all separated by colons.
+
+```
+HP={show:player:hitpoints}
+```
+
+If the attribute is a function, it should return a string, and that will be used.
+
+Currently the `if` directive can only handle Boolean attributes. As with show, it needs the object name (or "player", then the attribute, then the string to show if true, then, optionally, the string to show it false.
+
+
+# Customising
+
+You can add your own text processor directivesusing the `addTPDirective` function. This needs a name and a function. The function should take a string array as a parameter (the input text, split on colons), and return a string.
+
+Here is an example:
+
+```
+  addTPDirective("fancy", function(arr, params) {
+    return '<span style="font-family:Montserrat">' + arr.join(":") + "</span>"; 
+  });
+```
+
+Note that the parameter `arr` is joined with colons, as this is how it was broken up. You may want to use the first one to set a value, as in this example:
+
+```
+  addTPDirective("fancy2", function(arr, params) {
+    var font = arr.shift();
+    return '<span style="font-family:' + font + '">' + arr.join(":") + "</span>"; 
+  });
+```
+
+You can use this to do anything. It could just insert a standard piece of text, similar to a macro. as such, this is currently the way to do "eval" in the quest 5 text processor (JavaScript can handle `eval` but it is considered insecure, so I am trying to avoid it).
+
+```
+  addTPDirective("title", function(arr, params) {
+    return TITLE; 
+  });
+```
+
+Note: Currently params is unused.
