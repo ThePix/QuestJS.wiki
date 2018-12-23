@@ -45,7 +45,7 @@ _Advanced world model:_ This is partly done, and partly up to the creator. I thi
 
 _TextProcessor:_ This has been partly done. I want to avoid using `eval` because of the security issues.
 
-_Save/load game:_ This is vital. We can use "local storage" to save in the browser. It is not as simple as Quest 5, as we cannot just save everything - I do not think scripts can be saved. I think you would have to start a fresh game and then over-write the attributes of each item. What do we do about items created on the fly? Will it be necessary to give every function a name?
+_Save/load game:_ This is vital. We can use "local storage" to save in the browser. It is not as simple as Quest 5, as we cannot just save everything - I do not think scripts can be saved. I think you would have to start a fresh game and then over-write the attributes of each item. What do we do about items created on the fly? Will it be necessary to give every function a name? I think this is the big omission at the moment; once it is resolved, a full game will be possible (I just need a game concept).
 
 _Change scripts:_ These are very useful, but I do not know if they can be implemented.
 
