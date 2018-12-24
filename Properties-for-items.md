@@ -84,7 +84,7 @@ Used for turnscripts - which is any object with these attributes. The "turnscrip
 
 Note there there is nothing special about a turnscript item. You could add these attributes to an NPC so the turnscript runs whenever the player is in the same room as the NPC.
 
-### `takable`, `container`, 'closed`, `locked`, `transparent`
+### `takable`, `container`, `closed`, `locked`, `transparent`
 
 Boolean flags. Note using "closed" instead of "isopen" as in Quest 5 so we can still use "open" and "close" as verbs.
 
