@@ -20,10 +20,23 @@ An array of strings, alternative names the item can be referred to. Must be all 
 
 Determines where the item is. Should be a string; the name of the room or container. You can also use "Held" and "Worn" to have the item be held or worn at the start of the game. Can be "Ubiquitous" to have the item appear in every room.
 
-### `display
+### `display`
 
-Defaults to "visible" ("invisible" for the player). An invisible item will not get listed, but can be interacted with.
-Set to "not here" to have the item in effect be somewhere else (that may not make sense at first glance but it is often useful to have items appear or disappear; the most convenient way is to have it in the room all the time, but set it to "not here".
+This determines how visible an object is (so covered the "scenery" and "visible" flags in Quest 5); an integer which should be set to one of these constants:
+
+```
+const DSPY_DISPLAY = 10;    // Item accessible and in lists and inventories
+const DSPY_LIST_EXCLUDE = 9;// Item accessible and in inventories, but not lists
+const DSPY_INV_EXCLUDE = 8; // Item accessible and in lists, but not inventories
+const DSPY_SCENERY = 5;     // Item exist and accessible, but not mentioned at all
+const DSPY_HIDDEN = 2;      // Item exists here, but not accessible (inc turnscripts)
+const DSPY_NOT_HERE = 1;    // Item does not exist yet, but is ready to
+const DSPY_DELETED = 0;     // Item no longer exists
+```
+
+Defaults to `DSPY_DISPLAY` (but `DSPY_SCENERY` for the player and `DSPY_HIDDEN` for turnscripts).
+
+Set to `DSPY_NOT_HERE` to have the item in effect be somewhere else (that may not make sense at first glance but it is often useful to have items appear or disappear; the most convenient way is to have it in the room all the time, but set it to `DSPY_NOT_HERE` at first, then later change it to `DSPY_DISPLAY`).
 
 ### `examine`
 
