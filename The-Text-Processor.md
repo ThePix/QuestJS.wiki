@@ -14,6 +14,8 @@ You can also use "colour" (or "color") and "back" to set the foreground and back
 This text has {colour:red:some of it} in red.
 ```
 
+### Text
+
 The `random` directive will show one of the following options, picked at random:
 ```
 {random:one:two:three}
@@ -24,6 +26,16 @@ The `img` directive can be used to include an image. This must be in the "images
 ```
 {img:box.png:An image of a box}
 ```
+
+The `command` directive (or just `cmd`) will add a hyperlink; when clicked it will pass the command to the parser.
+
+```
+{cmd:get boots}
+{cmd:drop hat:drop the hat}
+```
+
+You can use `exits` and `objects` to get a list of available exists and a list of objects in the current room. These are useful for the room template.
+
 
 So far so good. At this point it deviates from Quest 5.
 
