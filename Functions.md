@@ -28,6 +28,36 @@ formatList(list, false, " or");
 ```
 
 
+# Language specific string functions
+
+### function conjugate(item, verb)
+
+Returns the correct form of the given verb (string) for the given item.
+
+
+### function pronounVerb(item, verb, capitalise)
+
+Returns a string containing the pronoun for the item with the verb conjugated, capitalised with "capitalise" is true.
+
+
+### function nounVerb(item, verb, capitalise)
+
+Returns a string containing the alias for the item with the verb conjugated, capitalised with "capitalise" is true.
+
+
+###function itemNameWithThe(item)
+
+Returns the alias with "the" prepended, unless "properName" is true.
+
+
+### function itemNameWithA(item)
+
+Returns the alias with "a" or whatever prepended. Set the "indefArticle" attribute of an item to override default behaviour.
+
+
+
+
+
 # Object functions
 
 ### function getPlayer()
