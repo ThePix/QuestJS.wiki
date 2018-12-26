@@ -1,6 +1,6 @@
 The settings.js file gives the creator the opportunity to modify the game to his or her liking.
 
-### Constants
+# Simple Constants
 
 The first section is a set of constants.
 
@@ -14,14 +14,36 @@ const STATUS_WIDTH_RIGHT = 40;
 const TEXT_INPUT = true;
 const CURSOR = ">";
 const LANG_FILENAME = "lang-en.js";  // set to the language file of your choice
-const PRE_RELEASE = true;  // Some extra testing is done on start up when this is true
+const DEBUG = true;
 ```
 
 Hopefully these are self-explanatory.
 
-### Status and Inventories
+# Other constants
 
-The second section defines the status and inventories for the panes. Again this is a couple of constants, both in the form of an array, with one entry per list. 
+The second section defines the room template and the status and inventories for the panes. Again these are constants, but now in the form of an array, with one entry per list. 
+
+### The room template
+
+The ROOM_TEMPLATE constant defines how the room description is displayed. It is an array, with each element of the array corresponding to one line of description.
+
+```
+const ROOM_TEMPLATE = [
+  "%",
+  "You can see {objects}.",
+  "You can go {exits}.",
+]
+```
+
+In this example, the description itself, denoted by a string with just a percentage sign in it, will be displayed first. The list of objects and exits use text processor directives. Here is an alternative with exits and objects on a single line:
+
+```
+const ROOM_TEMPLATE = [
+  "%",
+  "Mary could go {exits}; she could see {objects}.",
+]
+```
+
 
 ### Status pane
 
