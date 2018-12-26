@@ -10,6 +10,8 @@ There will be no facility to concatenate commands, i.e., you will not be able to
 * There is a question of whether turn scripts should run between commands. If so, then the situation could change what the player wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn (though TAKE ALL is just one turn).
 * It is no actual benefit to the player, in the sense that it does not save keystrokes.
 
+See also [here(http://textadventures.co.uk/forum/questkit/topic/5014/removing-multiple-command-support).
+
 
 ### Supports ALL, ALL BUT, IT
 
