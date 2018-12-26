@@ -108,7 +108,9 @@ If attname is:
 
 * a string attribute, then it is printed (using `msg`) and `true` returned.
 * a function attribute it is called, and the result of the function returned.
+* an array attribute, then each element of the array will be printed or called.
 * an array, then each element of the array will be printed or called.
+* a function it is called, and the result of the function returned.
 * not an attribute, then it is printed as is, and true returned.
 
 If isMultiple is true, the object name is prefixed.
