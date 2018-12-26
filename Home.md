@@ -12,28 +12,30 @@ _Better for authors_
 * Authors can upload games to their own web site
 
 _Better for me_
-* No need to support legacy games in the app (quest 5 and the web player both have to support ever version of Quest 5, and Quest 4 (and I think all he way back to Quest 1)
+* No need to support legacy games in the app (Quest 5 and the web player both have to support every version of Quest 5, and Quest 4 (and I think all the way back to Quest 1).
 * Updates are far easier to publish without legacy support
 
-Alex had some experiments into this before he quit. QuestJS was hoped to convert a Quest .quest file to pure JavaScript. QuestKit was supposed to do pretty much the same as this. Arguably Squiffy is another attempt, being entirely JavaScript, though without a parser.
-
-Whether this will get anywhere I do not know, but I am learning about JavaScript a lot!
+Alex had some experiments into this before he quit. QuestJS was hoped to convert a Quest .quest file to pure JavaScript. QuestKit was supposed to do pretty much the same as I am doing here. Arguably Squiffy is another attempt, being entirely JavaScript, though without a parser.
 
 A further advantage is that there is a lot of JavaScript code out there that we can add to a project. For example, for rolling dice:
 
 https://github.com/GreenImp/rpg-dice-roller
 
+How far this will get I do not know, but right now it is possible to write a good, well-featured game (as long as you do not mind the lack of an editor).
+
 ### Will it be possible to convert existing games?
 
 Short answer: No!
 
-It should be possible to create an additional program that will extract data from the .aslx file to a new game file, but not scripts. As yet, there has been no effort towards this.
+It should be possible to create an additional program that will extract data from the .aslx file to a new game file, but not scripts. As yet, there has been minimal effort towards this.
 
 ### Is there an editor?
 
 No. This is something that will be required at some point, but I will not be addressing for a while. It could be written in a cross-platform language such as Java (though as commercial licenses will very soon require payment that is a concern) or Python (if there is a decent UI for Python). It would not be designed to run games, you would do that in your browser, which should make it much easier.
 
 How far it will support scripting is questionable. Writing code should be fine, writing in a GUI as in Quest 5 may or may not happen.
+
+Alex was planning something quite different, with the editor entirely on-line, and also in javaScript. To be honest, my JavaScript is not up to that.
 
 ### Language support?
 
@@ -43,7 +45,7 @@ Hopefully it will readily support languages other than English. Currently it is 
 
 _Advanced world model:_ This is partly done, and partly up to the creator. I think this is almost done.
 
-_TextProcessor:_ This has been partly done. I want to avoid using `eval` because of the security issues.
+_TextProcessor:_ This has "mostly" been done. I want to avoid using `eval` because of the security issues. Some of it is the same as Quest, but to keep the code simple, some is a bit different.
 
 _Save/load game:_ This is vital. We can use "local storage" to save in the browser. It is not as simple as Quest 5, as we cannot just save everything - I do not think scripts can be saved. I think you would have to start a fresh game and then over-write the attributes of each item. What do we do about items created on the fly? Will it be necessary to give every function a name? I think this is the big omission at the moment; once it is resolved, a full game will be possible (I just need a game concept).
 
