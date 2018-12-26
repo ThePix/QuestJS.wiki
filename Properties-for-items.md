@@ -24,8 +24,16 @@ An array of strings, alternative names the item can be referred to. Must be all 
 
 A function that returns a string; the alias. This should be able to take attribute string, either "the" or "a", and return the item alias with the given prefix as appropriate.
 
-This is built-in, but you might want to override for items that have an alias that changes.
+This is built-in, but you might want to override for items that have an alias that changes. For example:
 
+```
+      byname:function(def){
+        var res = this.alias;
+        if (def) { res = def + " " + this.alias; }
+        if (this.switchedon) { res += " (providing light)"; }
+        return res;
+      },
+```
 
 # Others
 
@@ -53,9 +61,13 @@ Set to `DSPY_NOT_HERE` to have the item in effect be somewhere else (that may no
 
 ### `examine`
 
-This can be a string or a function (taking a single parameter, this item), and will be used when an item is looked at or a room is entered.
+This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when an item is looked at.
 
-For a room, if it is a string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing DEFAULT_DESCRIPTION in lang-en.js. You can add alternative names, too, separated by colons. For example:
+### `desc`
+
+This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when a room is entered.
+
+If it is a single string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing DEFAULT_DESCRIPTION in lang-en.js. You can add alternative names, too, separated by colons. For example:
 ```
   new Room("lounge", {
     examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
