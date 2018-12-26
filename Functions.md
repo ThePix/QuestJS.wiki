@@ -14,14 +14,14 @@ msg(prefix(item, isMultiple) + "Okay.");
 ```
 
 
-### function formatList(itemArray, mappingFunc, lastJoiner) {
+### function formatList(itemArray, def, lastJoiner) {
 
-Creates a string from an array. If the array element is a string, that is used, if it is an item, its alias is used. Alternative, you can specify a mappingFunc, such as itemNameWithA or itemNameWithThe, in which case that is used to derive a string from the element.
+Creates a string from an array. If the array element is a string, that is used, if it is an item, its alias is used. If def is "the" or "a", the alias will be prefixed as appropriate.
 
 Items are separated by commas, except the last two, which will use lastJoiner (defaults to " and").
 
 ```
-formatList(listOfOjects, itemNameWithA)
+formatList(listOfOjects, "a")
 -> "a hat, Mary and some boots"
 formatList(list, false, " or");
 -> north, east or up
@@ -44,15 +44,6 @@ Returns a string containing the pronoun for the item with the verb conjugated, c
 
 Returns a string containing the alias for the item with the verb conjugated, capitalised with "capitalise" is true.
 
-
-### function itemNameWithThe(item)
-
-Returns the alias with "the" prepended, unless "properName" is true.
-
-
-### function itemNameWithA(item)
-
-Returns the alias with "a" or whatever prepended. Set the "indefArticle" attribute of an item to override default behaviour.
 
 
 
