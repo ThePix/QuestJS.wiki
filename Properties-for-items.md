@@ -1,5 +1,9 @@
 This lists the properties you might want to add or modify for items in your game.
 
+# Names
+
+There are a surprising number of attributes just to give an item a name!
+
 ### `name`
 
 This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, but if it changes to something that is already in use, things will go badly.
@@ -15,6 +19,15 @@ This is what is displayed in the pane on the left. It is not used when trying to
 ### `alt`
 
 An array of strings, alternative names the item can be referred to. Must be all lower case.
+
+### `byname`
+
+A function that returns a string; the alias. This should be able to take attribute string, either "the" or "a", and return the item alias with the given prefix as appropriate.
+
+This is built-in, but you might want to override for items that have an alias that changes.
+
+
+# Others
 
 ### `loc`
 
