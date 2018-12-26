@@ -45,7 +45,7 @@ Returns a string containing the pronoun for the item with the verb conjugated, c
 Returns a string containing the alias for the item with the verb conjugated, capitalised with "capitalise" is true.
 
 
-###function itemNameWithThe(item)
+### function itemNameWithThe(item)
 
 Returns the alias with "the" prepended, unless "properName" is true.
 
