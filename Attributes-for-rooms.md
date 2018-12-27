@@ -15,6 +15,19 @@ The player will see:
 
 ... And will be able to LOOK AT COUCH, etc.
 
+### `backgroundNames`
+
+If your description is not a simple string, you can still fake objects in it, just put all the names in an array called "backgroundNames".
+
+```
+  new Room("lounge", {
+    examine:"A smelly room with an old settee and a tv.",
+    east:'kitchen',
+    backgroundNames:["old settee", "couch", "sofa", "tv", "telly"],
+  }),
+```
+
+
 ### Compass direction
 
 Can be a string (name of a room), a script or an `Exit` object.
