@@ -22,15 +22,15 @@ An array of strings, alternative names the item can be referred to. Must be all 
 
 ### `byname()`
 
-A function that returns a string; the alias. This should be able to take attribute string, either "the" or "a", and return the item alias with the given prefix as appropriate.
+A function that returns a string; the alias. This should be able to take a string, either "the" or "a", and a Boolean. It should return the item alias with the given prefix as appropriate. If the Boolean is true, you should append any modifiers (for a container, when is in it, for a light source that it is providing light, etc.).
 
 This is built-in, but you might want to override for items that have an alias that changes. For example:
 
 ```
-      byname:function(def){
+      byname:function(def, modified){
         var res = this.alias;
         if (def) { res = def + " " + this.alias; }
-        if (this.switchedon) { res += " (providing light)"; }
+        if (this.switchedon && modified) { res += " (providing light)"; }
         return res;
       },
 ```
