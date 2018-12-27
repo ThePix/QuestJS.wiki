@@ -1,13 +1,13 @@
 So you want to create a simple game in Quest 6? Here is how.
 
-# Editor
+### Editor
 
 You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/).
 
 
-# Files
+### Files
 
-The first step is getting the files you need, and in some of them removing the test code. Because this is under development, a couple of files have code in them that is specific to a test game, and there are a few files you do not need.
+The first step is getting the files you need, and in some of them removing the test code. Because this is under development, a couple of files have code in them that is specific to a test game and needs to be removed, and there are a few files you do not need.
 
 So first get all the files. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
 
@@ -23,8 +23,6 @@ data.xml
 quest.xml
 town.yml
 ```
-
-
 
 Now go into the file "settings.js". Around about line 50 or so you should see these lines:
 
@@ -45,7 +43,8 @@ function setup() {
 
 Now go to the "data.js" file, and delete _everything_.
 
-# The Player and a room
+
+### The Player and a room
 
 We will create a very simple world, with just the player in a room, and check all is working right.
 
@@ -96,6 +95,8 @@ The "loc" attribute determines where the object is (the location). It should be 
 
 At this point we should have a working game. If you double-click the file "page.html" it should appear in your browser. You should be able to LOOK AT ME, and see the text "Just a regular guy."
 
-# Trouble-shooting
+### Trouble-shooting
 
 We better look quickly at what to do if it does not work. You need to open the developer tools in your browser. In Chrome that is under "More tool", but you can use [CTRL]-[SHFT]-I as a short cut. Make sure you have "Console" selected. Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is.
+
+Continue to [Rooms and exits](Tutorial-2:-Rooms-and-exits)...
