@@ -1,4 +1,4 @@
-... Continued from [rooms and exits](Tutorial-2:-Rooms-and-exits).
+... Continued from [rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits).
 
 Let us create a simple item:
 
