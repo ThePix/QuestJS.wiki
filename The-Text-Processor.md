@@ -14,18 +14,22 @@ You can also use "colour" (or "color") and "back" to set the foreground and back
 This text has {colour:red:some of it} in red.
 ```
 
-### Text
+### random
 
 The `random` directive will show one of the following options, picked at random:
 ```
 {random:one:two:three}
 ```
 
+### img
+
 The `img` directive can be used to include an image. This must be in the "images" folder. You can optionally include a title (as in the example below) and "alt" text (not included in the example).
 
 ```
 {img:box.png:An image of a box}
 ```
+
+### command/cmd
 
 The `command` directive (or just `cmd`) will add a hyperlink; when clicked it will pass the command to the parser.
 
@@ -34,8 +38,15 @@ The `command` directive (or just `cmd`) will add a hyperlink; when clicked it wi
 {cmd:drop hat:drop the hat}
 ```
 
+### exits and objects
+
 You can use `exits` and `objects` to get a list of available exists and a list of objects in the current room. These are useful for the room template.
 
+### once and notonce
+
+Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notonce" is used, the text is only seen after the first time.
+
+### show
 
 So far so good. At this point it deviates from Quest 5.
 
@@ -47,12 +58,14 @@ HP={show:player:hitpoints}
 
 If the attribute is a function, it should return a string, and that will be used.
 
-Currently the `if` directive can only handle Boolean attributes. As with show, it needs the object name (or "player", then the attribute, then the string to show if true, then, optionally, the string to show it false.
+### if and else
+
+Currently the `if` directive can only handle Boolean attributes. As with show, it needs the object name (or "player"), then the attribute name, then the string to show if true, then, optionally, the string to show it false. there is also an `else` directive which works in reverse.
 
 
 # Customising
 
-You can add your own text processor directivesusing the `addTPDirective` function. This needs a name and a function. The function should take a string array as a parameter (the input text, split on colons), and return a string.
+You can add your own text processor directives using the `addTPDirective` function. This needs a name and a function. The function should take a string array as a parameter (the input text, split on colons), and return a string.
 
 Here is an example:
 
@@ -79,4 +92,9 @@ You can use this to do anything. It could just insert a standard piece of text, 
   });
 ```
 
-Note: Currently params is unused.
+### params
+
+Currently params has only:
+
+* tpOriginalString: The original string
+* tpFirstTime: Will be true the first time this string has been done.
