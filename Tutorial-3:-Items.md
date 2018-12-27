@@ -1,3 +1,5 @@
+... Continued from [rooms and exits](Tutorial-2:-Rooms-and-exits).
+
 Let us create a simple item:
 
 ```
