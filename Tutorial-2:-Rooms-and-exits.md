@@ -1,4 +1,4 @@
-...Continued from [First steps](Tutorial-1:-First-steps).
+...Continued from [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps).
 
 
 ### Room descriptions
@@ -90,4 +90,4 @@ createRoom("kitchen", {
 
 An `Exit` object should be used whenever you want the exit to change. In this case the exit will sometimes be locked and sometimes unlocked. For now, just true changing the "locked" attribute between `true`and `false` to confirm it works - we will look at unlocking it in the game later.
 
-Continue to [items](Tutorial-3:-Items)...
+Continue to [items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)...
