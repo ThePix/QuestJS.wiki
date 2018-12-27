@@ -1,0 +1,36 @@
+### `desc`
+
+This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when a room is entered.
+
+If it is a single string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing DEFAULT_DESCRIPTION in lang-en.js. You can add alternative names, too, separated by colons. For example:
+```
+  new Room("lounge", {
+    examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
+    east:'kitchen'
+  }),
+```
+The player will see:
+
+> "A smelly room with an old settee and a tv."
+
+... And will be able to LOOK AT COUCH, etc.
+
+### Compass direction
+
+Can be a string (name of a room), a script or an `Exit` object.
+
+### `lightSource()`
+
+A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
+
+### `visited`
+
+A count of how many times the player has visited this room.
+
+### `beforeEnter()`, `beforeEnterFirst()`, `afterEnter()`, `afterEnterFirst()`, `onExit()`
+
+Functions that run when the player enters of exits a room.
+
+### `description()`
+
+This is called when the player enters a room or does LOOK, and gives the room description, based on the template set up in ROOM_TEMPLATE, and the "desc" attribute. You will probably never need to touch this.
