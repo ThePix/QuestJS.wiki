@@ -29,4 +29,12 @@ After the second command, the teapot will be "it". The chest is the subject of h
 
 It will remember separately for "it", "he", "she" and "they".
 
-Note that this does mean the parser could be letting through objects that are no longer present, so game authors shoulkd check if items are present.
+Note that this does mean the parser could be letting through objects that are no longer present, so game authors should check if items are present.
+
+### No support for OOPS
+
+If you made a mistake, scroll back through the commands and edit what your previously typed. Its 2018!
+
+### Compass shortcuts
+
+You can use the arrow keys with shift as a short hand for the four cardinal directions, or, with number lock on, all either compass directions on the number pad.
