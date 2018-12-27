@@ -1,3 +1,6 @@
+...Continued from [First steps](Tutorial-1:-First-steps).
+
+
 ### Room descriptions
 
 If you look back at the room, you will see it has a "desc" attribute; the description the player sees when entering the room. Again, this can be a string, a function or an array of both. If it is just a string, we can fake objects in the room. Change it to this:
