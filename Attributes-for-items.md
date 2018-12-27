@@ -20,7 +20,7 @@ This is what is displayed in the pane on the left. It is not used when trying to
 
 An array of strings, alternative names the item can be referred to. Must be all lower case.
 
-### `byname`
+### `byname()`
 
 A function that returns a string; the alias. This should be able to take attribute string, either "the" or "a", and return the item alias with the given prefix as appropriate.
 
@@ -63,45 +63,26 @@ Set to `DSPY_NOT_HERE` to have the item in effect be somewhere else (that may no
 
 This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when an item is looked at.
 
-### `desc`
-
-This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when a room is entered.
-
-If it is a single string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing DEFAULT_DESCRIPTION in lang-en.js. You can add alternative names, too, separated by colons. For example:
-```
-  new Room("lounge", {
-    examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
-    east:'kitchen'
-  }),
-```
-The player will see:
-
-> "A smelly room with an old settee and a tv."
-
-... And will be able to LOOK AT COUCH, etc.
-
-### Compass direction or verb
-
-Can be a string (name of a room), a script or (for a compass direction) an `Exit` object.
-
 ### `pronouns`
 
 How this item is to be referred. Should be one of:
 
+```
 PRONOUNS.thirdperson (the default)
 PRONOUNS.firstperson
 PRONOUNS.secondperson (default for the player)
 PRONOUNS.male
 PRONOUNS.female
 PRONOUNS.plural
+```
 
-You can modify PRONOUNS in setting.js
+You can modify PRONOUNS in the language file (lang-en.js).
 
 If `item` is set to be female, `item.pronouns.subjective` will be "she".
 
-### Verbs
+### `getVerbs()`
 
-The actions seen when the player clicks an object depends on three attributes (by default); hereVerbs, heldVerbs and wornVerbs. Each should be an array of strings.
+A function that will return an appropriate list of verbs; the list is seen when the player clicks an object. What is seen should depend on where and what the item is.
 
 ### `turnscript` and `runTurnscript`
 
@@ -109,10 +90,16 @@ Used for turnscripts - which is any object with these attributes. The "turnscrip
 
 Note there there is nothing special about a turnscript item. You could add these attributes to an NPC so the turnscript runs whenever the player is in the same room as the NPC.
 
-### `takable`, `container`, `closed`, `locked`, `transparent`
+### `takable`, `container`, `closed`, `locked`, `transparent`, `player`
 
 Boolean flags. Note using "closed" instead of "isopen" as in Quest 5 so we can still use "open" and "close" as verbs.
 
 ### `properName`
 
 Set to true to indicate the name is a proper name. The will stop Quest prepending "the" when it says, for example, "You drop the teapot". Quest 5 does this via the type, but the advantage of doing it as a flag is you can change it during the game, so "unknown man" can become "Fred", with "properName" getting set to `true` at the time.
+
+### `lightSource()`
+
+A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
+
+
