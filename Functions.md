@@ -14,16 +14,24 @@ msg(prefix(item, isMultiple) + "Okay.");
 ```
 
 
-### function formatList(itemArray, def, lastJoiner) {
+### function formatList(itemArray, options) {
 
-Creates a string from an array. If the array element is a string, that is used, if it is an item, its alias is used. If def is "the" or "a", the alias will be prefixed as appropriate.
+Creates a string from an array. If the array element is a string, that is used, if it is an item, its byname is used.
 
-Items are separated by commas, except the last two, which will use lastJoiner (defaults to " and").
+Options:
+* def:        used by byname, "the" or "a", defaults to none
+* sep:        separator (defaults to comma)
+* joiner:     separator for last two items (just separator if not provided)
+* modified:   item aliases modified (see byname) (defaults to false)
+* nothing:    return this if the list is empty (defaults to empty string)
+
+For example:
 
 ```
-formatList(listOfOjects, "a")
+formatList(listOfOjects, {def:"a", joiner:" and"})
 -> "a hat, Mary and some boots"
-formatList(list, false, " or");
+
+formatList(list, {joiner:" or", nothing:"nowhere");
 -> north, east or up
 ```
 
@@ -61,16 +69,9 @@ Gets the player object. This is the first item found with player set to true. Qu
 Gets the room the player is in.
 
 
-### function getObject(name)
-
-Gets the object with the given name.
-
-
 ### function getCommand(name)
 
 Gets the command with the given name.
-
-
 
 
 # Random functions
