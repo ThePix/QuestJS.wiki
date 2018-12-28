@@ -1,4 +1,4 @@
-This lists the properties you might want to add or modify for items in your game.
+This lists the attributes you might want to add or modify for items in your game. Several are functions; I am wanting to pass responsibility for decisions to the item, so, for example, the container can decide if it is blocking access to its contents (which by default depends on the "closed" attribute, but can be modified for your container).
 
 # Names
 
@@ -90,9 +90,9 @@ Used for turnscripts - which is any object with these attributes. The "turnscrip
 
 Note there there is nothing special about a turnscript item. You could add these attributes to an NPC so the turnscript runs whenever the player is in the same room as the NPC.
 
-### `takable`, `container`, `closed`, `locked`, `transparent`, `player`
+### `takable`, `player`
 
-Boolean flags. Note using "closed" instead of "isopen" as in Quest 5 so we can still use "open" and "close" as verbs.
+Boolean flags.
 
 ### `properName`
 
@@ -102,4 +102,18 @@ Set to true to indicate the name is a proper name. The will stop Quest prependin
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
+# Containers
 
+### `container`, `closed`, `locked`, `transparent`
+
+Boolean flags. Note using "closed" instead of "isopen" as in Quest 5 so we can still use "open" and "close" as verbs.
+
+### `isBlocking(visible)`
+
+A function that should return true if this container blocks access to its contents. If `visible` is true, it only applies to whether the container blocks visibility.
+
+### `isReachable(dark)`, `isVisible(dark)`, `isObvious(dark)`
+
+Three functions that determine accessibility. An item is visible/obvious but not reachable if it is in a closed transparent container. An item is visible but not obvious if it is scenery.
+
+The "dark" parameter is a Boolean; generally items cannot be accessed when it is dark.
