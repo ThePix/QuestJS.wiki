@@ -1,0 +1,24 @@
+# w
+
+The world is held in a dictionary called `w`. This means you can access any item by prefixing its name with "w." and can access an item by a variable with square brackets.
+
+```
+// You can access the object called "hatstand" two ways:
+name = "hatstand";
+w.hatstand;
+w[name];
+```
+
+The advantage of using a dictionary is there is no chance of a name collision. The `w` stands for "world", and is deliberately short.
+
+# game
+
+Some transitory game values are stored in a dictionary called `game` for convenience. You should not expect this to be saved. It should be reset whenever the player changes rooms with `game.update()`, and when the lighting changes and possibly other times too. If the player object changes... hmm, that will be a problem. Don't do that!
+
+game.player
+game.room
+game.dark
+
+# commands
+
+An array of all the commands in the game. Do not expect this to get saved.
