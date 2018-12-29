@@ -4,21 +4,67 @@ So we will now look at how to create a more complex system. We will add a trapdo
 
 With a complex system, it is best to work in steps, and get each bit working at each step. And it is often easiest to work in reverse order, making sure the last bit works first. We will start with the light in the basement.
 
-The basement itself looks like this:
+The basement and switch look like this:
 
 ```
 createRoom("basement", {
   desc:'A dank room.',
+  darkDesc:"It is dark, but you can just see the outline of the trapdoor above you.",
   up:'kitchen',
+  lightSource:function() {
+    return w.light_switch.switchedon ? LIGHT_FULL : LIGHT_NONE;
+  }
+});
+
+createItem("light_switch",
+  SWITCHABLE(true),
+  { loc:"basement", examine:"A switch, presumably for the light.", alias:"light switch", },
+);
+```
+
+The light switch gets the SWITCHABLE template, and is sent `true` so the switch will be on at the start, so we can see if it works. It is otherwise pretty simple.
+
+The basement has a "lightSource" function. By default a room's "lightSource" function just returns LIGHT_FULL - the room is lit. For the basement, it returns `LIGHT_FULL` if the switch is on, and `LIGHT_NONE` otherwise (these are integer constants, which allows for a range of lighting levels, but may be a Boolean one day!).
+
+There is also a "darkDesc", a description that will get used when the room is dark.
+
+You should be able to go into the basement, take a look around, and then turn off the light, and it will be dark... At which point you are stuck, because you cannot see the exit.
+
+We need to update the basement by making the exit an `Exit` object, and then overriding the "isHidden" function to always return false (by default, it will return true if the room is dark).
+
+```
+createRoom("basement", {
+  desc:"A dank room",
+  up:new Exit('kitchen', {isHidden:function() { return false; } }),
+  lightSource:function() {
+    return w.light_switch.switchedon ? LIGHT_FULL : LIGHT_NONE;
+  }
 });
 ```
 
-We also need an exit down from the kitchen to the basement (we will modify this later).
+We also need an exit down from the kitchen to the basement, with a trapdoor object.
 
 ```
-  down:"basement",
+createRoom("kitchen", {
+  desc:'A clean room.',
+  west:"lounge",
+  down:new Exit('basement', {isHidden:function() { return w.trapdoor.closed; } }),
+  north:new Exit("garden", { locked:true, lockedmsg:"It seems to be locked." }),
+  afterEnterFirst:function() {
+    msg("A fresh smell here!");
+  }
+});
+
+createItem("trapdoor",
+  OPENABLE(false),
+  { loc:"kitchen", examine:"A small trapdoor in the floor.", }
+);
 ```
 
-Now create a switch in the basement.
+The trapdoor is very simple, it just uses the OPENABLE template. We want it to start closed, so send if `false`.
+
+The new bit for the kitchen is the exit. As before, we want to do something special with the exit, so we need to use an `Exit` object. In this case, we will link it to the trapdoor, so it is hidden when the trapdoor is closed.
+
+
 
 To be continued, once light/dark is established...
