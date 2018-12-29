@@ -65,6 +65,4 @@ The trapdoor is very simple, it just uses the OPENABLE template. We want it to s
 
 The new bit for the kitchen is the exit. As before, we want to do something special with the exit, so we need to use an `Exit` object. In this case, we will link it to the trapdoor, so it is hidden when the trapdoor is closed.
 
-
-
-To be continued, once light/dark is established...
+Continues [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)...
