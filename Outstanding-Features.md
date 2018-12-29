@@ -1,5 +1,16 @@
 This is a collection of features that are present in Quest 5, but are not currently or not properly implemented in Quest 6.
 
+### World model
+
+This is perhaps where most progress has been made, but some areas are still lacking:
+
+* Wearables are very simplistic
+* Ask/tell requires the exact topic
+* Special take/drop behaviour are possible, but not straight forward
+* Use/give have no support built-in
+* Surfaces might need sorting
+* Locks are not supported (well, you can have things locked, but not unlock them in the game)
+
 ### Editor
 
 This is the big omission currently. It is definitely required in the long term.
@@ -22,7 +33,7 @@ See [here](The-Text-Processor).
 
 ### Save/load game
 
-This is vital. We can use "local storage" to save in the browser. It is not as simple as Quest 5, as we cannot just save everything - I do not think scripts can be saved. I think you would have to start a fresh game and then over-write the attributes of each item. What do we do about items created on the fly? Will it be necessary to give every function a name? I think this is the big omission at the moment; once it is resolved, a full game will be possible (I just need a game concept).
+There is a start to this, but it will not cope with any items created during play.
 
 See [here](Save-Load).
 
