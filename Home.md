@@ -37,3 +37,29 @@ How far it will support scripting is questionable. Writing code should be fine, 
 
 Alex was planning something quite different, with the editor entirely on-line, and also in javaScript. To be honest, my JavaScript is not up to that.
 
+# Tutorial
+
+* [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps)
+* [Rooms and Exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)
+* [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)
+* [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates)
+* [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again)
+
+
+# Notes for Authors
+
+* [Attributes for items](Attributes-for-items)
+* [Attributes for rooms](Attributes-for-rooms)
+* [Creating commands](Creating-Commands)
+* [Functions](Functions)
+* [settings](Settings)
+* [Text processor](The-Text-Processor)
+* [The UI](The-UI)
+
+# Notes for Developers
+
+* [Data structures](Data-structures)
+* [Files](Files)
+* [Outstanding features](Outstanding-Features)
+* [Save/load](Save-Load)
+* [The parser](The-Parser)
