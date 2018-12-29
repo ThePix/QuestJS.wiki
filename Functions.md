@@ -53,6 +53,82 @@ Returns a string containing the pronoun for the item with the verb conjugated, c
 Returns a string containing the alias for the item with the verb conjugated, capitalised with "capitalise" is true.
 
 
+# Scope functions
+
+### function scope(fn, options)
+
+There is just one scope function, which covers everything. It takes two parameters, the first a function that returns a Boolean, true if the item is in scope, false otherwise (see later). The second is an optional dictionary of options, of which only `container` is currently used.
+
+```
+list = scope(isInside, {container:item});
+list2 = scope(isVisible);
+```
+
+There are numerous scope functions to test if an item is present that you can use with `scope()`, and you can add your own too. Items have some default functions, but you can override these for individual objects, for example to have something visible in the dark. They all return false if it is too dark to see anything:
+```
+// True if the room is not dark, the object display propery is scenery
+// or if the item "display" attribute is less than scenery.
+
+// The item is at the specified location (and not a container there)
+isAt(loc)
+
+// If in a container, the container must be open
+isReachable()
+
+// If in a container, the container must be open or traparent
+isVisible()
+
+// As isVisible, but excludes scenery
+isObvious()
+```
+
+Then there are a bunch of functions for use with `scope()` that use the above.
+
+
+
+// Just returns true, so gets everything (even rooms)
+function world(item)
+
+// Held or here, but not in a container
+function isPresent(item)
+
+// ... but not in a container
+function isHeldNotWorn(item)
+
+function isHeld(item) {
+  return item.isAt(game.player.name);
+};
+function isHere(item) {
+  return item.loc === game.player.loc && item.display >= DSPY_SCENERY;
+};
+function isHereListed(item) {
+  return item.loc === game.player.loc && item.display > DSPY_SCENERY;
+};
+function isWorn(item) {
+  return item.isAt(game.player.name) && item.worn;
+};
+
+function isInside(item, options) {
+  return item.isAt(options.container.name);
+};
+
+
+// Is the given item in the location named
+// or in an open container in that location?
+// An item is visible/obvious but not reachable
+// if it is in a closed transparent container
+// An item is visible but not obvious if it is scenery
+function isReachable(item, options) {
+  return item.isReachable();
+}
+function isVisible(item, options) {
+  return item.isVisible();
+}
+function isObvious(item, options) {
+  return item.isObvious();
+}
+
+
 
 
 
