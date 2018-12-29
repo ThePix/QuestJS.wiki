@@ -66,8 +66,8 @@ There are five attributes that can be given scripts:
 You can also have a function fire when the player uses an exit. Let us create a third room:
 
 ```
-createRoom("garden", {
-  desc:'A wild and over-grown garden.',
+createRoom("garage", {
+  desc:'An empty garage.',
   south:function(room) {
     msg("You head back inside.");
     setRoom('kitchen');
@@ -75,13 +75,13 @@ createRoom("garden", {
 });
 ```
 
-In this room the south exit is a function that prints a message before setting the room. But now we need a way into the garden. Edit the kitchen like this, to illustrate the third type of exit, an `Exit` object.
+In this room the south exit is a function that prints a message before setting the room. But now we need a way into the garage. Edit the kitchen like this, to illustrate the third type of exit, an `Exit` object.
 
 ```
 createRoom("kitchen", {
   desc:'A clean room.',
   west:"lounge",
-  north:new Exit("garden", { locked:true, lockedmsg:"It seems to be locked." }),
+  north:new Exit("garage", { locked:true, lockedmsg:"It seems to be locked." }),
   afterEnterFirst:function() {
     msg("A fresh smell here!");
   }
