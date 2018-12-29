@@ -1,4 +1,4 @@
-... Continued from [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again).
+... Continued from [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again).
 
 The player has a problem that if the basement is dark, she cannot see the light switch to turn it on. We will give her a torch. This illustrates that we can combine templates; the torch is both TAKABLE and SWITCHABLE.
 
@@ -66,3 +66,5 @@ The "runTurnscript" function is how Quest decides if the turnscript should run. 
 The "turnscript" function is the actual turnscript. The first line reduces the power by 1. Then we check the value and react accordingly. If the power is getting low, we give a warning. If it gets to zero, a message and turn off the torch.
 
 It is worth emphasising that the torch has only one attribute that changes, "switchedon". However, it has various functions that return values depending on that one attribute. One cause, with many effects.
+
+Continues in [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks)...
