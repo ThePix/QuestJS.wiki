@@ -1,4 +1,4 @@
-... Continued from [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates).
+... Continued from [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates).
 
 So we will now look at how to create a more complex system. We will add a trapdoor to the kitchen; when it is open the player will be able to go down into the basement. We will say the basement is dark, and the player needs a torch to turn on the light down there.
 
@@ -65,4 +65,4 @@ The trapdoor is very simple, it just uses the OPENABLE template. We want it to s
 
 The new bit for the kitchen is the exit. As before, we want to do something special with the exit, so we need to use an `Exit` object. In this case, we will link it to the trapdoor, so it is hidden when the trapdoor is closed.
 
-Continues [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)...
+Continues with [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)...
