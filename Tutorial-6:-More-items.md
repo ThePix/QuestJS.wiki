@@ -25,4 +25,44 @@ The "byname" is what Quest 6 uses to decide what to call an item. It takes two p
 
 You should now be able to grab the torch, open the trapdoor, go down to the basement and turn on the light.
 
+Let us suppose the torch has limited power, and will die after so many turns. We need a turnscript! A turnscript is something that can exist on its own (in which case, use the TURNSCRIPT template), but they can also be attached to other things. We will attach ours to the torch. In fact, we add three new attributes: two functions and a number.
 
+```
+createItem("torch",
+  TAKABLE(),
+  SWITCHABLE(false),
+  { loc:"lounge", examine:"A small black torch.", alt:["flashlight"], 
+    byname:function(def, modified){
+      var res = this.alias;
+      if (def) { res = def + " " + this.alias; }
+      if (this.switchedon && modified) { res += " (providing light)"; }
+      return res;
+    },
+    lightSource:function() {
+      return this.switchedon ? LIGHT_FULL : LIGHT_NONE;
+    }
+  },
+    runTurnscript:function() {
+      return this.switchedon;
+    },
+    turnscript:function() {
+      this.power--;
+      if (this.power == 2) {
+        msg("The torch flickers.");
+      }
+      if (this.power < 0) {
+        msg("The torch flickers and dies.");
+        this.doSwitchoff();
+      }
+    },
+    power:3,
+);
+```
+
+The number records how much power is left. I have set that to 3 just so we can test the torch easily.
+
+The "runTurnscript" function is how Quest decides if the turnscript should run. We want it to run if the torch is on, so we just return the value of the "switchedon" attribute.
+
+The "turnscript" function is the actual turnscript. The first line reduces the power by 1. Then we check the value and react accordingly. If the power is getting low, we give a warning. If it gets to zero, a message and turn off the torch.
+
+It is worth emphasising that the torch has only one attribute that changes, "switchedon". However, it has various functions that return values depending on that one attribute. One cause, with many effects.
