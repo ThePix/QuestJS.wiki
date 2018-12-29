@@ -49,3 +49,5 @@ createItem("Mary",
 ```
 
 Note that NPC_OBJECT is actually a function that returns a dictionary, rather than a straight dictionary. It should be sent `true` for a female NPC, `false` for male. Also, "properName" is set to `true`, so Mary never gets "a" or "the" before her name.
+
+Continues in [templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates).
