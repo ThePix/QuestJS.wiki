@@ -84,11 +84,13 @@ If `item` is set to be female, `item.pronouns.subjective` will be "she".
 
 A function that will return an appropriate list of verbs; the list is seen when the player clicks an object. What is seen should depend on where and what the item is.
 
-### `turnscript` and `runTurnscript`
+### `turnscript()` and `runTurnscript()`
 
-Used for turnscripts - which is any object with these attributes. The "turnscript" attribute should be a function to run, whilst "runTurnscript" is a Boolean. The turnscript will run if "runTurnscript" and the item is either present or "loc" is not set.
+Used for turnscripts - which is any object with these attributes. The "turnscript" attribute should be a function to run, whilst "runTurnscript" is a function that returns a Boolean. The "turnscript" function will run if the "runTurnscript" returns true. You can set this up to be true only if the item is present.
 
 Note there there is nothing special about a turnscript item. You could add these attributes to an NPC so the turnscript runs whenever the player is in the same room as the NPC.
+
+The TURNSCRIPT template creates a turnscript that runs all the time and is invisible to the player.
 
 ### `takable`, `player`
 
