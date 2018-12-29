@@ -1,5 +1,15 @@
 This is a collection of features that are present in Quest 5, but are not currently or not properly implemented in Quest 6.
 
+### Editor
+
+This is the big omission currently. It is definitely required in the long term.
+
+Alex' idea was to have just a web editor, also in JavaScript. I doubt my knowledge of JavaScript is up to that, but also I do not have access to the textadventures.co.uk server, so it may not even be practical for me (and to be honest, I am not sure I want that responsibility if something goes wrong). I would prefer to build a desktop version in a cross-platform language such as Java. This would mean the impact on textadventures.co.uk would be minimal.
+
+### File convertor
+
+It would be nice to be able to convert files from Quest 5. I have had a quick go, in Ruby, and to some degree it will be easy enough. Getting scripts to convert will be difficult to impossible (especially if they have loops).
+
 ### Language support
 
 Hopefully it will readily support languages other than English. This is being done via constant strings and functions in lang-en.js, but it is patchy to say the least.
