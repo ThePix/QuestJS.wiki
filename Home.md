@@ -37,34 +37,3 @@ How far it will support scripting is questionable. Writing code should be fine, 
 
 Alex was planning something quite different, with the editor entirely on-line, and also in javaScript. To be honest, my JavaScript is not up to that.
 
-### Language support?
-
-Hopefully it will readily support languages other than English. Currently it is being done via constant strings and functions in lang-en.js. Some are still hard-coded however.
-
-### Other features?
-
-_Advanced world model:_ This is partly done, and partly up to the creator. I think this is almost done.
-
-_TextProcessor:_ This has "mostly" been done. I want to avoid using `eval` because of the security issues. Some of it is the same as Quest, but to keep the code simple, some is a bit different.
-
-_Save/load game:_ This is vital. We can use "local storage" to save in the browser. It is not as simple as Quest 5, as we cannot just save everything - I do not think scripts can be saved. I think you would have to start a fresh game and then over-write the attributes of each item. What do we do about items created on the fly? Will it be necessary to give every function a name? I think this is the big omission at the moment; once it is resolved, a full game will be possible (I just need a game concept).
-
-_Change scripts:_ These are very useful, but I do not know if they can be implemented. It may be we do not need them (as much?) if we use function attributes. If you have a torch, rather than have the "light" attribute change when the "switchedon" state changes, have a light function that returns a value depending on "switchedon".
-
-_UNDO:_ Again would love to have, but no idea how.
-
-_OOPS:_ Ideally would have, but players can scroll back through previous commands, so not that important.
-
-_Timers:_ Built in to JavaScript, so not sure if there is anything for me to do.
-
-_Images, videos, sounds:_ Again, as they are supported by JavaScript, should be easy.
-
-_Hyperlinks:_ I know a lot of people like them, but I cannot work up much enthusiasm. They can be added via the text processor, but the items with dropdown lists is a long way off.
-
-_Map:_ This is JavaScript in Quest 5, using a library, so could be imported. Alternatively, use SVG, allowing rooms to be custom shapes, with each room having its own drawing function.
-
-_Walkthrough:_ It is possible to run a command using `parser.parse`; running a list from file would be easy. Recording them, not so much.
-
-_Gamebook:_ There will be no gamebook mode, as there are good alternatives, such as Squiffy, already. Note that Alex took the same view.
-
-
