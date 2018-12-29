@@ -46,3 +46,5 @@ Use this for NPCs, flagged true for female or false for male.
 ### TOPIC(alreadyVisible).
 
 Add this to make a conversation topic. The parameter will determine if it is available at the start of the game.
+
+Continues in [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again)...
