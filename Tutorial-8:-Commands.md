@@ -13,7 +13,7 @@ new Cmd('Charge', {
     {ignore:true},
     {scope:isHeld}
   ]
-})
+});
 ```
 
 What the code does is create a new command, giving it a name and a dictionary of data. The dictionary has two elements, "regex" and "objects". The "regex" is what Quest matches to the text the player typed. The regex has two bits in brackets, "(charge|recharge)" and "(.+)"; these are called capture groups, and Quest will save the text it matched against them.
@@ -44,6 +44,8 @@ DEFAULT_ITEM.charge = function() {
   return false;
 }
 ```
+
+> The syntax for the function is a little different here because we are adding to an existing dictionary (before the function was set up inside the curly braces). We need the name of the dictionary first, then a dot, and then the attribute name, and then an equals rather than a colon.
 
 It is very basic; it just prints a message, then returns `false` to note that the command failed. Here is a slightly more complicated version for handling multiple objects (it will add the name of the object at the start where appropriate):
 
