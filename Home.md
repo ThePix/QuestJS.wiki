@@ -45,7 +45,9 @@ Alex was planning something quite different, with the editor entirely on-line, a
 * [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)
 * [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates)
 * [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again)
-
+* [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)
+* [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks)
+* [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)
 
 # Notes for Authors
 
