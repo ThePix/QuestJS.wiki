@@ -99,4 +99,6 @@ At this point we should have a working game. If you double-click the file "page.
 
 We better look quickly at what to do if it does not work. You need to open the developer tools in your browser. In Chrome that is under "More tool", but you can use [CTRL]-[SHFT]-I as a short cut. Make sure you have "Console" selected. Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is.
 
+I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. It is a lot better at pinpointing exactly where the error is than Quest 5, though it may not be obvious what it is.
+
 Continue to [Rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)...
