@@ -29,7 +29,11 @@ Now we need to sort of the exit. When the player tries to use an exit, Quest run
 createRoom("kitchen", {
   desc:'A clean room.',
   west:"lounge",
-  down:new Exit('basement', {isHidden:function() { return w.trapdoor.closed; } }),
+  down:new Exit('basement', {
+    isHidden:function() {
+      return w.trapdoor.closed;
+    }
+   }),
   north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
   afterEnterFirst:function() {
     msg("A fresh smell here!");
