@@ -7,9 +7,8 @@ This is perhaps where most progress has been made, but some areas are still lack
 * Wearables are very simplistic
 * Ask/tell requires the exact topic
 * Special take/drop behaviour are possible, but not straight forward
-* Use/give have no support built-in
-* Surfaces might need sorting
-* Locks are not supported (well, you can have things locked, but not unlock them in the game)
+* Give has no support built-in
+* Surfaces might need sorting (or at least testing)
 
 ### Editor
 
