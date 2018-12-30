@@ -11,11 +11,13 @@ createRoom("lounge", {
 });
 ```
 
-<span style="color:blue">We better note some features of JavaScript as we go along, and I will flag these in blue. Statements, such as the call to `createRoom`, should be terminated by a semi-colon. Quotes can be either single or double quotes, but must match at each end.</span>
+> We better note some features of JavaScript as we go along, and I will flag them like this. Statements, such as the call to `createRoom`, should be terminated by a semi-colon. Quotes can be either single or double quotes, but must match at each end.
 
 Now go back to your browser, refresh/reload the page, and try to look at the TV. You will get a message:
 
-> It's just scenery.
+```
+It's just scenery.
+```
 
 ### A second room
 
@@ -30,6 +32,8 @@ createRoom("kitchen", {
   },
 });
 ```
+
+> Quest 6 also has a `msg` function for printing. The "function" keyword introduces the next bit as code, like a script in Quest 5.
 
 The first thing to point out is that this has been spread out even more, so each name-value pair gets its own line. JavaScript does not care, just do what makes it clearest for yourself.
 
