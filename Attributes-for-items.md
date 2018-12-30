@@ -41,6 +41,10 @@ This is built-in, but you might want to override for items that have an alias th
 
 Determines where the item is. Should be a string; the name of the room or container. You can also use "Held" and "Worn" to have the item be held or worn at the start of the game. Can be "Ubiquitous" to have the item appear in every room.
 
+### `altLocs`
+
+An item can be in several rooms at once.List all the other places in this array.
+
 ### `display`
 
 This determines how visible an object is (so covered the "scenery" and "visible" flags in Quest 5); an integer which should be set to one of these constants:
@@ -114,7 +118,7 @@ Boolean flags. Note using "closed" instead of "isopen" as in Quest 5 so we can s
 
 A function that should return true if this container blocks access to its contents. If `visible` is true, it only applies to whether the container blocks visibility.
 
-### `isReachable(dark)`, `isVisible(dark)`, `isObvious(dark)`
+### `isReachable()`, `isVisible()`, `isObvious()`
 
 Three functions that determine accessibility. An item is visible/obvious but not reachable if it is in a closed transparent container. An item is visible but not obvious if it is scenery.
 
