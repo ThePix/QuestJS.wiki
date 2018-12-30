@@ -46,4 +46,14 @@ createRoom("garage", {
 });
 ```
 
-The only problem is that the garage_door object is in the kitchen.
+The only problem is that the garage_door object is in the kitchen. We need the garage door to be in two places at once. No problem just give it an "altLocs" attribute, and set that to an array of other locations.
+
+```
+createItem("garage_door",
+  OPENABLE(false),
+  LOCKED_WITH("garage_key"),
+  { loc:"kitchen", examine: "The door to the garage.", alias: "garage door", altLocs:["garage"] }
+);
+```
+
+Continued in [Commans](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)...
