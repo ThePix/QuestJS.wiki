@@ -16,14 +16,18 @@ It is another two items:
 ```
 createItem("glass_cabinet",
   CONTAINER,
-  { loc:"lounge", alias:"glass cabinet", examine:"A cabinet with a glass front", transparent:true, }
+  { loc:"lounge", alias:"glass cabinet", transparent:true,
+    examine:"A cabinet with a glass front", }
 );
 
 createItem("ornate_doll",
   TAKABLE,
-  { loc:"glass_cabinet", alias:"ornate doll", examine:"A fancy doll, eighteenth century." }
+  { loc:"glass_cabinet", alias:"ornate doll",
+    examine:"A fancy doll, eighteenth century.", }
 );
 ```
+
+> The values in a dictionary or array can be arranged on one line or across multiple - whatever is easiest to see (but a string needs to be on a single line). You do not need a comma after the last name-value pair, but it is good to get in the habit of including it, as there will be times you add an extra value and forget it.
 
 Note that the name cannot include spaces, so we give the proper name in the alias attribute. The doll's location is the name of the cabinet, not the alias.
 
