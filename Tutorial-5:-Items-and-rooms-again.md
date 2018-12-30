@@ -9,16 +9,18 @@ The basement and switch look like this:
 ```
 createRoom("basement", {
   desc:'A dank room.',
-  darkDesc:"It is dark, but you can just see the outline of the trapdoor above you.",
+  darkDesc:"It is dark, but you can just see the trapdoor above you.",
   up:'kitchen',
   lightSource:function() {
     return w.light_switch.switchedon ? LIGHT_FULL : LIGHT_NONE;
-  }
+  },
 });
 
 createItem("light_switch",
   SWITCHABLE(true),
-  { loc:"basement", examine:"A switch, presumably for the light.", alias:"light switch", },
+  { 
+    loc:"basement", , alias:"light switch"
+    examine:"A switch, presumably for the light.", },
 );
 ```
 
@@ -42,14 +44,20 @@ createRoom("basement", {
 });
 ```
 
+> JavaScript has a conditional operator. In the above code, if `w.light_switch.switchedon` is true, then `LIGHT_FULL` is the result, otherwise `LIGHT_NONE` is the result.
+
 We also need an exit down from the kitchen to the basement, with a trapdoor object.
 
 ```
 createRoom("kitchen", {
   desc:'A clean room.',
   west:"lounge",
-  down:new Exit('basement', {isHidden:function() { return w.trapdoor.closed; } }),
-  north:new Exit("garden", { locked:true, lockedmsg:"It seems to be locked." }),
+  down:new Exit('basement', {
+    isHidden:function() { return w.trapdoor.closed; }
+  }),
+  north:new Exit("garden", {
+    locked:true, lockedmsg:"It seems to be locked."
+  }),
   afterEnterFirst:function() {
     msg("A fresh smell here!");
   }
