@@ -9,8 +9,12 @@ createItem("torch",
   { loc:"lounge", examine:"A small black torch.", alt:["flashlight"], 
     byname:function(def, modified){
       var res = this.alias;
-      if (def) { res = def + " " + this.alias; }
-      if (this.switchedon && modified) { res += " (providing light)"; }
+      if (def) {
+        res = def + " " + this.alias;
+      }
+      if (this.switchedon && modified) {
+        res += " (providing light)";
+      }
       return res;
     },
     lightSource:function() {
@@ -19,6 +23,11 @@ createItem("torch",
   },
 );
 ```
+
+> The `+=` operator adds the value on the right to that on the left. `x += 4` is actually the same as `x = x + 4`, but a lot shorter.
+
+> Unlike scripts in Quest 5, a javaScript function can be sent parameters and can return a value, as the "byname" function does here.
+
 We have a couple of functions here. The "lightSource" function we saw in the basement. Items by default return LIGHT_NONE; we want the torch to return LIGHT_FULL when it is turned on.
 
 The "byname" is what Quest 6 uses to decide what to call an item. It takes two parameters, the first, `def`, can be "the", "a", or "", and indicates how we want the name prefixed (if it is a proper name, for example, you would not want either of them). The second parameter in "modified", and if true it means Quest wants any modifier added to the name. In this case we want "providing light" added.
@@ -34,14 +43,17 @@ createItem("torch",
   { loc:"lounge", examine:"A small black torch.", alt:["flashlight"], 
     byname:function(def, modified){
       var res = this.alias;
-      if (def) { res = def + " " + this.alias; }
-      if (this.switchedon && modified) { res += " (providing light)"; }
+      if (def) {
+        res = def + " " + this.alias;
+      }
+      if (this.switchedon && modified) {
+        res += " (providing light)"; 
+      }
       return res;
     },
     lightSource:function() {
       return this.switchedon ? LIGHT_FULL : LIGHT_NONE;
-    }
-  },
+    },
     runTurnscript:function() {
       return this.switchedon;
     },
@@ -65,6 +77,10 @@ createItem("torch",
     power:3,
 );
 ```
+
+> JavaScript uses `&&` instead of `and` in conditional statments (and `||` instead of `or`, `!` instead or `not`).
+
+> You can use `++` to increase a number by 1 and `--` to decrease it by 1,
 
 The number records how much power is left. I have set that to 3 just so we can test the torch easily.
 
