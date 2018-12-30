@@ -11,6 +11,8 @@ createRoom("lounge", {
 });
 ```
 
+<span style="color:blue">We better note some features of JavaScript as we go along, and I will flag these in blue. Statements, such as the call to `createRoom`, should be terminated by a semi-colon. Quotes can be either single or double quotes, but must match at each end.</span>
+
 Now go back to your browser, refresh/reload the page, and try to look at the TV. You will get a message:
 
 > It's just scenery.
