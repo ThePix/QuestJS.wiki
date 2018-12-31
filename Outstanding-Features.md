@@ -6,8 +6,7 @@ This is perhaps where most progress has been made, but some areas are still lack
 
 * Wearables are very simplistic
 * Ask/tell requires the exact topic
-* Special take/drop behaviour are possible, but not straight forward
-* Give has no support built-in
+* Give has no support built-in (perhaps could be part of more developed NPCs?).
 
 ### Editor
 
