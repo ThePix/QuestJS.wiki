@@ -1,11 +1,7 @@
 ... Continued from [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands).
 
 
-NPCs are characters in your story. Getting NPCs to act in a realistic way is very difficult, an we are just going to skim the surface here.
-
-# Conversations
-
-Quest 6 has four conversation mechanisms built-in.
+NPCs are characters in your story. Getting NPCs to act in a realistic way is very difficult, an we are just going to skim the surface here. This page looks at conversations. Quest 6 has four conversation mechanisms built-in.
 
 ### A Simple String
 
@@ -63,5 +59,41 @@ createItem("Mary",
 ```
 The response can be a function rather than a string. It would be possible to add new topics as the game progresses, but currently they would not be saved with the game when the player does SAVE.
 
-### Dynamic menus
+You can also do Tell/about in just the same way.
 
+### Dynamic conversations
+
+A dynamic conversation uses items as conversation topics, with the topics getting displayed and hidden as the game progresses. We do not have to do anything to Mary except ensure she has no "speakto" attribute.
+
+What we need is some topics...
+```
+createItem("Mary_The_Garden",
+  TOPIC(true),
+  { loc:"Mary", alias:"What's the deal with the garden?", nowShow:["Mary_The_Garden_Again"],
+    script:function() {
+      msg("You ask May about the garden, but she's not talking.");
+    },
+  }
+);
+
+createItem("Mary_The_Garden_Again",
+  TOPIC(false),
+  { loc:"Mary", alias:"Seriously, what's the deal with the garden?",
+    script:function() {
+      msg("You ask May about the garden, but she's STILL not talking.");
+    },
+  }
+);
+
+createItem("Mary_The_Weather",
+  TOPIC(true),
+  { loc:"Mary", alias:"The weather",
+    script:function() {
+      msg("You talk to Mary about the weather.");
+    },
+  }
+);
+```
+Each topic isan item, with the TOPIC template, which should be sent `true` if it is visible from the start. Its "loc" attribution has to be start to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The script function will be run if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
+
+The "nowShow" attribute is an array of topic names that should be available after this topic has been used. Conversely, "nowHide" can be used to hide other topics. By default a topic is hidden after use, set "hideAfter"to `false` to stop that.
