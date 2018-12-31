@@ -8,7 +8,6 @@ This is perhaps where most progress has been made, but some areas are still lack
 * Ask/tell requires the exact topic
 * Special take/drop behaviour are possible, but not straight forward
 * Give has no support built-in
-* Surfaces might need sorting (or at least testing)
 
 ### Editor
 
