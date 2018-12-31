@@ -6,23 +6,25 @@ There are a surprising number of attributes just to give an item a name!
 
 ### `name`
 
-This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, but if it changes to something that is already in use, things will go badly.
+This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, but if it changes to something that is already in use, things will go badly, and it is probably a bad idea anyway!
+
+A name can only include the letters, digits and underscores. I suggest using lower case, except for proper names, which should be capitalised, and substituting spaces for underscores.
 
 ### `alias`
 
-An alternative name, this is what Quest will match against when the player types a command. If you do not set one, Quest will set this to the name.
+An alternative name, this is what Quest will match against when the player types a command. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces.
 
 ### `listalias`
 
-This is what is displayed in the pane on the left. It is not used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter.
+This is what is displayed in the pane on the left. It is not used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
 
 ### `alt`
 
-An array of strings, alternative names the item can be referred to. Must be all lower case.
+An array of strings, alternative names the item can be referred to. Must be all lower case. only used by the parser.
 
 ### `byname()`
 
-A function that returns a string; the alias. This should be able to take a string, either "the" or "a", and a Boolean. It should return the item alias with the given prefix as appropriate. If the Boolean is true, you should append any modifiers (for a container, when is in it, for a light source that it is providing light, etc.).
+A function that returns a string; the alias. This should be able to take a string, either "the" or "a", and a Boolean. It should return the item alias with the given prefix as appropriate. If the Boolean is true, you should append any modifiers (for a container, what is in it, for a light source that it is providing light, etc.).
 
 This is built-in, but you might want to override for items that have an alias that changes. For example:
 
