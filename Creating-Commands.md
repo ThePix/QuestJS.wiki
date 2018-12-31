@@ -4,7 +4,7 @@ Then there is the script; what Quest does if it is a match.
 
 # Command Patterns
 
-Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). Also this version uses the context to decide which command, so there is also a need to provide that.
+Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). Furthermore, this version uses the context to decide which item the command is being applied to, so there is also a need to provide that.
 
 _So how do we do commands now?_
 
@@ -113,6 +113,12 @@ isLearntSpell = function(item) {
 
 We are telling Quest that "isLearntSpell" is a function, which takes a parameter "item". The function returns true if `item.loc`, the name of the location of the item, is equal to "spellbook". Note that when testing if two things are equal you need to use two (or three!) equals signs.
 
+### The "items" array
+
+You can prioritise some items for a command. If there is a possible confusion between two items or two commands, this will tell Quest to prefer using this command-item combination. It is rare it will be useful, but worth noting anyway.
+
+The
+
 
 # Command scripts
 
@@ -124,9 +130,11 @@ The script is what runs when Quest has matched the command and any objects. You 
 
 The simplest way is to use a property of the items. A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item.
 
-This attribute can be a string or function (equivalent to a script in Quest 5), and can varying from item to item.
+Note that the parser will give high priority to command-item matches where the item has the correct attribute.
 
-You can specify which attribute the command should use; if you do not it will use the name of the command, in lower case. If there are any non-alphanumeric characters, you should specify an attribute that is only alphanumeric.
+This attribute can be a string or function (equivalent to a script in Quest 5), and can varying from item to item, even for the same command.
+
+You can specify which attribute the command should use with the "att" attribute of the command; if you do not it will use the name of the command, in lower case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
 
 If the attribute is a string, it will be printed. If it is a function, the function will be called. Otherwise an error message will be displayed.
 
@@ -155,13 +163,20 @@ If the command was called "Examine", we could omit the "att" attribute:
   }),
 ```
 
-This method assumes you will be setting that attribute for _all_ objects. To ensure that is the case, you can modify the DEFAULT_RESPONSES dictionary in settings.js. The example below has entries for "take" and "examine" (in practice you should give _every_ object a description).
+What happens if the object has no attribute? You need to include a default function. this should take an "item" parameter, and possible a "isMultiple" parameter, should print a suitable message, and return a Boolean, probably false as the command failed. Here is an example for TAKE.
 
 ```
-const DEFAULT_RESPONSES = {
-  take:"You can't take it.",
-  examine:"It's not important.",
-};
+  new Cmd('Take', {
+    regex:/^(take|get|pick up) (.+)$/,
+    objects:[
+      {ignore:true},
+      {scope:isHere, multiple:true},
+    ],
+    default:function(item, isMultiple) {
+      msg(prefix(item, isMultiple) + CMD_CANNOT_TAKE(item));
+      return false;
+    },
+  }),
 ```
 
 Your items can then be set up like this:
