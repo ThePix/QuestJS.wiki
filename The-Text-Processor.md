@@ -70,7 +70,7 @@ You can add your own text processor directives using the `addTPDirective` functi
 Here is an example:
 
 ```
-  addTPDirective("fancy", function(arr, params) {
+  tp.addDirective("fancy", function(arr, params) {
     return '<span style="font-family:Montserrat">' + arr.join(":") + "</span>"; 
   });
 ```
@@ -78,7 +78,7 @@ Here is an example:
 Note that the parameter `arr` is joined with colons, as this is how it was broken up. You may want to use the first one to set a value, as in this example:
 
 ```
-  addTPDirective("fancy2", function(arr, params) {
+  tp.addDirective("fancy2", function(arr, params) {
     var font = arr.shift();
     return '<span style="font-family:' + font + '">' + arr.join(":") + "</span>"; 
   });
@@ -87,7 +87,7 @@ Note that the parameter `arr` is joined with colons, as this is how it was broke
 You can use this to do anything. It could just insert a standard piece of text, similar to a macro. as such, this is currently the way to do "eval" in the quest 5 text processor (JavaScript can handle `eval` but it is considered insecure, so I am trying to avoid it).
 
 ```
-  addTPDirective("title", function(arr, params) {
+  tp.addDirective("title", function(arr, params) {
     return TITLE; 
   });
 ```
