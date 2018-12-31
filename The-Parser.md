@@ -38,3 +38,9 @@ If you made a mistake, scroll back through the commands and edit what your previ
 ### Compass shortcuts
 
 You can use the arrow keys with shift as a short hand for the four cardinal directions, or, with number lock on, all either compass directions on the number pad.
+
+### Context sensitive
+
+The parser will attempt to guess what object the player referred to in two ways. Firstly, it gives priority to objects in the commands scope; for example, the REMOVE command has a scope of "isWorn", so the parser will look first at items that are worn, before falling back on any object visible.
+
+Secondly the parser will give priority to objects with the right attribute. If you are in a room with a "garage key" and a "garage door", and type OPEN GARAGE, the parser will assume you mean the door, because that has an "open" attribute.
