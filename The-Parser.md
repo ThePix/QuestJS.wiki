@@ -31,6 +31,8 @@ It will remember separately for "it", "he", "she" and "they".
 
 Note that this does mean the parser could be letting through objects that are no longer present, so game authors should check if items are present.
 
+The ALL option excludes scenery items.
+
 ### No support for OOPS
 
 If you made a mistake, scroll back through the commands and edit what your previously typed. Its 2018!
