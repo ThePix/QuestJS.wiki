@@ -2,7 +2,7 @@
 
 Templates are how we give items a set of attributes. They work like types in Quest 5.
 
-_Technical note:_ JavaScript is an object-orientated language, so we could create a class for each type, and have sub-classes, etc. This turns out to be a bit clumsy when it comes to setting attributes. We would send out custom attributes to the constructor, which would then pass them to the super constructor. And then it would overwrite the attributes itself. That is by no means insurmountable, but templates seems to offer a simpler way forward.
+_Technical note:_ JavaScript is an object-orientated language (though its use of prototypes is very unusual and many say the way it is object-orientated sucks big time), so we could create a class for each type, and have sub-classes, etc. This turns out to be a bit clumsy when it comes to setting attributes. We would send out custom attributes to the constructor, which would then pass them to the super constructor. And then it would overwrite the attributes itself. That is by no means insurmountable, but templates seems to offer a simpler way forward.
 
 A template can either by a dictionary or a function that returns a dictionary. The advantage of a function is that it can extend an existing templates and can take parameters.
 
