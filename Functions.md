@@ -168,9 +168,9 @@ Returns true percentile out of 100 times, false otherwise
 There are various output functions, reflecting the different types of messages to display. If you prefer to have a single, uniform style, you can modify styles.css.
 
 
-### function msg(s, cssClass)
+### function msg(s, params, cssClass)
 
-Print out the given text. The cssClass is optional.
+Print out the given text. The params and cssClass are optional. The params will be passed to the text processor.
 
 
 ### function metamsg(s)
