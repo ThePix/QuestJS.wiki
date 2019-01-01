@@ -62,6 +62,17 @@ If the attribute is a function, it should return a string, and that will be used
 
 Currently the `if` directive can only handle Boolean attributes. As with show, it needs the object name (or "player"), then the attribute name, then the string to show if true, then, optionally, the string to show it false. there is also an `else` directive which works in reverse.
 
+### param
+
+You can send a set of parameters to the `msg` function. These can be accessed via the `param` directive. If it is given two additional bits, it will use the first to get an item, and the second for an attribute name (which should be a string). If there is just one bit, that will be used as is:
+
+```
+  msg("Here is a {param:my_item:name}.", {my_item:"coin"});
+  -> Here is a coin.
+  msg("Here is some {param:my_text}.", {my_text:"interesting text"});
+  -> Here is some interesting text.
+```
+
 
 # Customising
 
