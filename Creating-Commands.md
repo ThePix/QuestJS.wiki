@@ -113,12 +113,27 @@ isLearntSpell = function(item) {
 
 We are telling Quest that "isLearntSpell" is a function, which takes a parameter "item". The function returns true if `item.loc`, the name of the location of the item, is equal to "spellbook". Note that when testing if two things are equal you need to use two (or three!) equals signs.
 
-### The "items" array
+### Further options for the "objects" array
 
-You can prioritise some items for a command. If there is a possible confusion between two items or two commands, this will tell Quest to prefer using this command-item combination. It is rare it will be useful, but worth noting anyway.
+There are three types of entries for the "objects" array; ignore, text and object. Here is an example for handling ASK MARY ABOUT THE MURDER that uses all three:
 
-The
+```
+    objects:[
+      {ignore:true},
+      {scope:isHere},
+      {ignore:true},
+      {text:true},
+    ]
+```
 
+There are various options for an object. Some will allow you to prioritise some items for a command. If there is a possible confusion between two items or two commands, this will tell Quest to prefer using this command-item combination.
+
+* attName: Objects with this attribute are prioritised (defaults to the attribute name of the command).
+* items: An array of item names to be prioritised.
+* scope: Objects in this scope are prioritised. Also allows you to get Quet to lok outside the normal scope.
+* multiple: Allow multiple ojects
+
+How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including ading your own parameters.
 
 # Command scripts
 
