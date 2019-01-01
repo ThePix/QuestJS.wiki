@@ -43,6 +43,16 @@ For a turnscript. Note that any object can be a turn script; only use this if th
 
 Use this for NPCs, flagged true for female or false for male.
 
+For an NPC that is not male or female, just set the "pronouns" attribute. For example:
+
+```
+createItem("robot",
+  NPC(false),
+  { loc:"lounge", examine:"A big, shiny robot.", pronouns:PRONOUNS.thirdperson, }
+);
+```
+
+
 ### TOPIC(alreadyVisible).
 
 Add this to make a conversation topic. The parameter will determine if it is available at the start of the game.
