@@ -4,7 +4,9 @@ Then there is the script; what Quest does if it is a match.
 
 # Command Patterns
 
-Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). Furthermore, this version uses the context to decide which item the command is being applied to, so there is also a need to provide that.
+Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). That means we need to tell quest what to do with each bit.
+
+However, we can turn that to our advantage, and tell Quest the context at the same time, giving the parser a much better chance at getting ambiguous commands right.
 
 _So how do we do commands now?_
 
@@ -17,6 +19,8 @@ Let us suppose we want to handle putting an item in a container. We want to be a
 > PLACE TEAPOT IN CHEST
 
 ### The Regular Expression
+
+Regular expressions are a powerful tool in most modern programming languages, but are not straightforward. However, we only need a very superficial understanding, and will take it in easy steps.
 
 There are four parts to the input text, where each part is either an object or not. Looking at the first one, it breaks up like this:
 
@@ -92,7 +96,7 @@ The first and third are easy, we just want to ignore them (by the way, if you wa
 
 The other two we need to tell Quest where to look and whether multiple objects are allowed. This is done with attributes called "scope" and "multiple". The "multiple" just needs to be set to true if multiples are allowed, or false (or omitted) otherwise.
 
-For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `isPresent`, `isHere`, `isHeldOrWord` and `isWorn`. Note that these are functions, not strings, so no quote marks:
+For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `IsHeldNotWorn`, `isWorn`, `isPresent`, `isHere`, `isReachable` and `isVisible`. Note that these are functions, not strings, so no quote marks:
 
 ```
 [
@@ -111,7 +115,7 @@ isLearntSpell = function(item) {
 };
 ```
 
-We are telling Quest that "isLearntSpell" is a function, which takes a parameter "item". The function returns true if `item.loc`, the name of the location of the item, is equal to "spellbook". Note that when testing if two things are equal you need to use two (or three!) equals signs.
+We are telling Quest that "isLearntSpell" is a function, which takes a parameter "item". The function returns true if `item.loc`, the name of the location of the item, is equal to "spellbook". Note that when testing if two things are equal you need to use three equals signs.
 
 ### Further options for the "objects" array
 
@@ -133,7 +137,7 @@ There are various options for an object. Some will allow you to prioritise some 
 * scope: Objects in this scope are prioritised. Also allows you to get Quet to lok outside the normal scope.
 * multiple: Allow multiple ojects
 
-How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including ading your own parameters.
+How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
 
 # Command scripts
 
@@ -149,16 +153,16 @@ Note that the parser will give higher priority to command-item matches where the
 
 This attribute can be a string or function (equivalent to a script in Quest 5), and can varying from item to item, even for the same command.
 
-You can specify which attribute the command should use with the "att" attribute of the command; if you do not it will use the name of the command, in lower case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
+You can specify which attribute the command should use with the "attName" attribute of the command; if you do not it will use the name of the command, in lower case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
 
 If the attribute is a string, it will be printed. If it is a function, the function will be called. Otherwise an error message will be displayed.
 
-Here is the "Look at" command. The "att" attribute is set to "examine", so if the player tries to examine at object, the object's "examine" attribute will be used (we cannot use "look at" as it has a space in it).
+Here is the "Look at" command. The "attName" attribute is set to "examine", so if the player tries to examine an object, the object's "examine" attribute will be used (we cannot use "look at" as it has a space in it).
 
 ```
   new Cmd('Look at', {
     regex:/^(x|look at|examine) (.+)$/,
-    att:'examine',
+    attName:'examine',
     objects:[
       {ignore:true},
       {scope:isPresent}
@@ -166,7 +170,7 @@ Here is the "Look at" command. The "att" attribute is set to "examine", so if th
   }),
 ```
 
-If the command was called "Examine", we could omit the "att" attribute:
+If the command was called "Examine", we could omit the "attName" attribute:
 
 ```
   new Cmd('Examine', {
@@ -178,7 +182,7 @@ If the command was called "Examine", we could omit the "att" attribute:
   }),
 ```
 
-What happens if the object has no attribute? You need to include a default function. this should take an "item" parameter, and possible a "isMultiple" parameter, should print a suitable message, and return a Boolean, probably false as the command failed. Here is an example for TAKE.
+What happens if an item has no attribute? You need to include a default function to handle it. This should take an "item" parameter, and possible a "isMultiple" parameter, should print a suitable message, and return a Boolean, probably false as the command failed. Here is an example for TAKE.
 
 ```
   new Cmd('Take', {
@@ -217,11 +221,11 @@ Your items can then be set up like this:
 
 ```
 
-In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter.
+In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter. "take" attribute is done in the TAKABLE temple.
 
-If the command allows multiple items, Quest will first go through each one and try it. If any one of them results is a success, this command will be considered successful (and turnscripts will run). To allow mutiple items, you just need to flag that in the objects list as mentioned earlier, and add "prefix(item, isMultiple) + " to the outout so the object name gets added if there is more than one object.
+If the command allows multiple items, Quest will first go through each one and try it. If any one of them results is a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier, and add "prefix(item, isMultiple) + " to the output so the object name gets added if there is more than one object.
 
-We can easily allow the player to tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work.
+We can easily allow the player to tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work (behind the scenes two new commands will be created to handle that).
 
 
 ### The `script` function
