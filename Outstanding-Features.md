@@ -6,6 +6,7 @@ This is perhaps where most progress has been made, but some areas are still lack
 
 * Wearables are very simplistic
 * Give has no support built-in (perhaps could be part of more developed NPCs?).
+* I would like components (parts of a greater item) to be easy to do (it is not in Quest 5 either)
 
 ### Editor
 
