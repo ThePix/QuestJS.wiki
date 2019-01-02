@@ -143,9 +143,9 @@ The script is what runs when Quest has matched the command and any objects. You 
 
 ### Use an attribute of the items
 
-The simplest way is to use a property of the items. A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item.
+The simplest way is to use a property of the items. A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item. This is comparable to verbs in Quest 5, and is for simple commands involving a verb and an item.
 
-Note that the parser will give high priority to command-item matches where the item has the correct attribute.
+Note that the parser will give higher priority to command-item matches where the item has the correct attribute.
 
 This attribute can be a string or function (equivalent to a script in Quest 5), and can varying from item to item, even for the same command.
 
@@ -187,8 +187,8 @@ What happens if the object has no attribute? You need to include a default funct
       {ignore:true},
       {scope:isHere, multiple:true},
     ],
-    default:function(item, isMultiple) {
-      msg(prefix(item, isMultiple) + CMD_CANNOT_TAKE(item));
+    default:function(item, isMultiple, char) {
+      msg(prefix(item, isMultiple) + CMD_CANNOT_TAKE(char, item));
       return false;
     },
   }),
@@ -219,7 +219,9 @@ Your items can then be set up like this:
 
 In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter.
 
-If the command allows multiple items, Quest will first go through each one and try it. If any one of them results is a success, this command will be considered successful (and turnscripts will run).
+If the command allows multiple items, Quest will first go through each one and try it. If any one of them results is a success, this command will be considered successful (and turnscripts will run). To allow mutiple items, you just need to flag that in the objects list as mentioned earlier, and add "prefix(item, isMultiple) + " to the outout so the object name gets added if there is more than one object.
+
+We can easily allow the player to tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work.
 
 
 ### The `script` function
