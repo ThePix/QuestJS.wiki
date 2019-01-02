@@ -86,6 +86,10 @@ You can modify PRONOUNS in the language file (lang-en.js).
 
 If `item` is set to be female, `item.pronouns.subjective` will be "she".
 
+### `excludeFromAll`
+
+If the player does GET ALL, any item with `excludeFromAll` set to true will be skipped.
+
 ### `getVerbs()`
 
 A function that will return an appropriate list of verbs; the list is seen when the player clicks an object. What is seen should depend on where and what the item is.
