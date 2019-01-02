@@ -22,3 +22,27 @@ game.dark
 # commands
 
 An array of all the commands in the game. Do not expect this to get saved.
+
+# cmdRules
+
+Built-in rules for commands.
+
+# parser
+
+Functions for the parser.
+
+# io
+
+Hidden functions and variables for I/O.
+
+# tp
+
+The text processor.
+
+# world
+
+For the world model.
+
+# test
+
+For unit testing
