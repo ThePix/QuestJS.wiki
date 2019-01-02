@@ -5,7 +5,6 @@ This is a collection of features that are present in Quest 5, but are not curren
 This is perhaps where most progress has been made, but some areas are still lacking:
 
 * Wearables are very simplistic
-* Ask/tell requires the exact topic
 * Give has no support built-in (perhaps could be part of more developed NPCs?).
 
 ### Editor
