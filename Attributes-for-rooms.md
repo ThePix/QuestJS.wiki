@@ -38,7 +38,17 @@ Create an exit like this:
 ```
   north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
 ```
-The "use" attribute is a script that is run when the player uses the exit. In this case it is set to a built-in function that links it to a door. The default "use" function will look for an attribute called "msg", which can be a strng or function. If you have NPCs, this should be a function so it can react to the player or NPC, but onky needs to print a message - everything else is done for you.
+The "use" attribute is a script that is run when the player uses the exit. In this case it is set to a built-in function that links it to a door. The default "use" function will look for an attribute called "msg", which can be a string or function. If you have NPCs, this should be a function so it can react to the player or NPC, but only needs to print a message - everything else is done for you (note that this uses the same system as items, so the function will be sent a Boolean and then the character, even though the Boolean is meaningless in this context).
+
+```
+  down:new Exit('basement', {isHidden:function() { return w.trapdoor.closed; }, msg:function(isMultiple, char) {
+    if (char === game.player) {
+      msg("You go through the trapdoor, and down the ladder.");
+    } else {
+      msg("You watch " + char.byname("the") + " disappear through the trapdoor.");
+    }
+  }}),
+```
 
 You can also use your own (it will be sent he exit itself, the character using it and the direction as parameters).
 
