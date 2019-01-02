@@ -30,7 +30,17 @@ If your description is not a simple string, you can still fake objects in it, ju
 
 ### Compass direction
 
-Can be a string (name of a room), a script or an `Exit` object.
+Can be a string (name of a room), a function (script) or an `Exit` object.
+
+If a function, it should accept one parameter; the person moving. This will usually be the player, but could be an NPC if your game allows that (and if it does, it is up to you to ensure it responds accordingly).
+
+Create an exit like this:
+```
+  north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
+```
+The "use" attribute is a script that is run when the player uses the exit. In this case it is set to a built-in function that links it to a door. You can also use your own (it will be sent he exit itself, the character using it and the direction as parameters).
+
+Note that currently the state of an exit is not saved, so, as above, its state should be linked to an item or room.
 
 ### `lightSource()`
 
