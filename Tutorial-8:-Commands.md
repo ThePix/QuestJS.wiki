@@ -66,3 +66,43 @@ So now we should be able to type CHARGE TORCH, but it will say it cannot be char
 ```
 
 All the code does is check if this is the garage. It not, it fails. If so, it succeeds, and the power on the torch gets set to 20.
+
+In the next section we will look at how to implement talking to NPCs. It would be cool if we could tell an NPC to do our custom command. For simple commands involving a verb and an object, we can get Quest to do that for us. Just flag the command with the "npcCmd" attribute. To get it to work properly, you need your scripts to handle a "char" paramter, which could be the player or the NPC.
+
+```
+commands.push(new Cmd('Charge', {
+  npcCmd:true,
+  regex:/^(charge) (.+)$/,
+  objects:[
+    {ignore:true},
+    {scope:isHeld},
+  ],
+  default:function(item, isMultiple, char) {
+    msg(prefix(item, isMultiple) + pronounVerb(item, "'be", true) + " not something " + char.pronouns.subjective + " can charge.");
+    return false;
+  },
+}));
+```
+
+And...
+
+```
+    power:3,
+    charge:function(isMultiple, char) {
+      if (game.player.loc != "garage") {
+        msg(prefix(this, isMultiple) + "There is nothing to charge the torch with here.");
+        return false;
+      }
+      else {
+        msg(prefix(this, isMultiple) + pronounVerb(char, "charge", true) + " the torch - it should last for hours now.");
+        this.power = 20;;
+        return true;
+      }
+    },
+  },
+);
+```
+
+Finally, you can modify the "getAgreement" function on the NPC to determine whether the NPC agrees to do it or not.
+
+Continue to [Conversations](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-NPC-Conversations)...
