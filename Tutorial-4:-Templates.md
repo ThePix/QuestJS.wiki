@@ -31,6 +31,10 @@ Add this to make a container. The parameter will determine if the container is o
 
 Add this to make a switchable item. The parameter will determine if the item is on at the start of the game. If the item can be taken, include TAKABLE _before_ this.
 
+### COMPONENT(nameOfWhole)
+
+Use this to create a component of something bigger (the name of which should be provided).
+
 ### PLAYER
 
 For the player object.
