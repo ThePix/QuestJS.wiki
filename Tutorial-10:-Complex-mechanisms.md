@@ -1,3 +1,5 @@
+... Continued from [Conversations](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-NPC-Conversations).
+
 Let us suppose the charger is made up of two sub-components, a compartment and a button. To charge the torch, the player needs to put the torch in the compartment and then press the button.
 
 We can use the COMPONENT template to create a component. We will do the compartment first, as it is easiest.It is a container, so needs that template two. The description uses the text processor to show its state:
