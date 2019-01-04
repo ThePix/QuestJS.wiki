@@ -48,6 +48,8 @@ Alex was planning something quite different, with the editor entirely on-line, a
 * [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)
 * [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks)
 * [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)
+* [Conversations](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-NPC-Conversations)
+* [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Complex-mechanisms)
 * [Uploading to textadventures.co.uk](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
 
 # Notes for Authors
