@@ -1,0 +1,76 @@
+Let us suppose the charger is made up of two sub-components, a compartment and a button. To charge the torch, the player needs to put the torch in the compartment and then press the button.
+
+We can use the COMPONENT template to create a component. We will do the compartment first, as it is easiest.It is a container, so needs that template two. The description uses the text processor to show its state:
+
+```
+createItem("charger_compartment",
+  COMPONENT("charger"),
+  CONTAINER(false),
+  { alias:"compartment", examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.", }
+);
+```
+The button is more complicated as we need to give is a "push" attribute, which will fire when the player pushes it. This checks that the torch is in place and the compartment is closed. If so, the torch is charged.
+```
+createItem("charger_button",
+  COMPONENT("charger"),
+  { examine:"A big red button.", alias:"button",
+    push:function(isMultiple, participant) {
+      if (!w.charger_compartment.closed || w.flashlight.loc !== "charger_compartment") {
+        msg(pronounVerb(participant, "push", true) + " the button, but nothing happens.");
+        return false;
+      }
+      else {
+        msg(pronounVerb(participant, "push", true) + " the button. There is a brief hum of power, and a flash.");
+        w.flashlight.power = 20;;
+        return true;
+      }
+    }
+  }
+);
+```
+That should now work.
+
+We can add a couple of improvements. Firstly, we will only allow the player to put a single item in the compartment. You can have a container restrict what goes into it by giving it a "testRestrictions" function. This will get sent the object that is to go in the container. You could use it to stop specific items going in. We want to restrict the number, so we get the current contents with the "getContents" attribute, and if the length of that list is more than one, we give a message and return false.
+```
+createItem("charger_compartment",
+  COMPONENT("charger"),
+  CONTAINER(false),
+  { alias:"compartment", examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.", 
+    testRestrictions:function(item) {
+      var contents = w.charger_compartment.getContents();
+      if (contents.length > 0) {
+        msg("The compartment is full.");
+        return false;
+      }
+      return true;
+    },
+  }
+);
+```
+
+We can also have the charger description include the state of the compartment. There are various ways to do that, the most obvious being to have the "examine" attribute a function. Instead, we will create a new text processor command. This is really to show how it is done; it is overkill in this situation.
+
+Here is the code, it can go in the data.js file, I suggest just after the charger components.
+
+```
+tp.addDirective("charger_state", function(){
+  if (w.charger_compartment.closed) {
+    return "The compartment is closed";
+  }
+  var contents = w.charger_compartment.getContents();
+  if (contents.length === 0) {
+    return "The compartment is empty";
+  }
+  return "The compartment contains " + formatList(contents);
+});
+```
+
+What is does is call a function `tp.addDirective`, sending it two things, the name and the function (which must return a string). We can then access it in any string:
+
+```
+createItem("charger",
+  { loc:"garage", examine: "A device bigger than a washing machine to charge a torch? It has a compartment and a button. {charger_state}.", 
+  }
+);
+```
+
