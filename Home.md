@@ -1,6 +1,6 @@
 Welcome to the QuestJS wiki!
 
-This is an experiment in moving Quest, an interactive fiction app, to pure JavaScript.
+This is an experiment in moving Quest, an interactive fiction app, to pure JavaScript. An experimental game can be found [here](http://textadventures.co.uk/games/view/48pkf40on0soigganjtatq/first-steps).
 
 Quest 5 is written in C#, with some Visual Basic, has its own scripting language, ASL, and also uses JavaScript for the UI. For anyone playing on the web version, the game runs on the textadventures.co.uk server. An app that is entirely JavaScript would run in the player's browser. This would mean:
 
