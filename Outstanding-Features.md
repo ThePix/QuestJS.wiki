@@ -4,8 +4,7 @@ This is a collection of features that are present in Quest 5, but are not curren
 
 This is perhaps where most progress has been made, but some areas are still lacking:
 
-* Wearables are very simplistic
-* Give has no support built-in (perhaps could be part of more developed NPCs?)
+* Wearables are very simplistic)
 
 ### Editor
 
@@ -21,7 +20,9 @@ It would be nice to be able to convert files from Quest 5. I have had a quick go
 
 ### Language support
 
-Hopefully it will readily support languages other than English. This is being done via constant strings and functions in lang-en.js, but it is patchy to say the least.
+Hopefully it will readily support languages other than English. This is being done via constant strings and functions in lang-en.js, but it is patchy to say the least. However, it is there sufficiently to prove that it is workable.
+
+Because I am building this from the ground up, the constants can be designed from the start to accept the player or an NPC as a second parameter, making it much easier to tell NPCs what to do.
 
 ### TextProcessor
 
