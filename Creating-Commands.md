@@ -103,7 +103,7 @@ For the "scope" attribute, you need to tell Quest where to look first. Built in 
   {ignore:true},
   {scope:isHeld, multiple:true},
   {ignore:true},
-  {scope:isPresent},
+  {scope:isPresent, attName:"container"},
 ]
 ```
 
@@ -132,10 +132,10 @@ There are three types of entries for the "objects" array; ignore, text and objec
 
 There are various options for an object. Some will allow you to prioritise some items for a command. If there is a possible confusion between two items or two commands, this will tell Quest to prefer using this command-item combination.
 
-* attName: Objects with this attribute are prioritised (defaults to the attribute name of the command).
+* attName: Objects with this attribute are prioritised (defaults to the attribute name of the command). Above, we prioritise objects with the "container" attribute for the container.
 * items: An array of item names to be prioritised.
-* scope: Objects in this scope are prioritised. Also allows you to get Quet to lok outside the normal scope.
-* multiple: Allow multiple ojects
+* scope: Objects in this scope are prioritised. Also allows you to get Quest to look outside the normal scope.
+* multiple: Allow multiple objects (this is pretty easy to implement, so worthwhile considering).
 
 How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
 
@@ -147,7 +147,7 @@ The script is what runs when Quest has matched the command and any objects. You 
 
 ### Use an attribute of the items
 
-The simplest way is to use a property of the items. A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item. This is comparable to verbs in Quest 5, and is for simple commands involving a verb and an item.
+The simplest way is to use a property of the items (see also the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)). A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item. This is comparable to verbs in Quest 5, and is for simple commands involving a verb and an item.
 
 Note that the parser will give higher priority to command-item matches where the item has the correct attribute.
 
@@ -247,7 +247,103 @@ objects = [
 ];
 ```
 
-# Other properties
+We will continue looking at the PUT/IN command. It is a good idea to create a function to do the work, as this will make it easy to add further commands instructing an NPC to do the command. with that in mind, the function needs to be sent the character who is doing it, plus the `objects` list discussed earlier.
 
-You can given a command an attribute "noobjecterror", a string which will be displayed when the parser fails to match any object for the command. You can use % to stand in for the string.
+```
+function handlePutInContainer(char, objects) {
+  var success = false;
+  var container = objects[1][0];
+  if (!container.container) {
+    msg(CMD_NOT_CONTAINER(char, container));
+    return FAILED; 
+  }
+  if (container.closed) {
+    msg(CMD_CONTAINER_CLOSED(char, container));
+    return FAILED; 
+  }
+
+  // Loop through each item
+  for (var i = 0; i < objects[0].length; i++) {
+    var flag = true;
+    if (!char.getAgreement(this, objects[0][i])) {
+      // The getAgreement should give the response
+    }
+    if (container.testRestrictions) {
+      flag = container.testRestrictions(objects[0][i]);
+    }
+    if (flag) {
+      if (objects[0][i].loc !== char.name) {
+        CMD_NOT_CARRYING(char, objects[1][i]);
+      }
+      else {
+        objects[0][i].loc = container.name;
+        msg(prefix(objects[0][i], objects[0].length > 1 || parser.currentCommand.all) + CMD_DONE);
+        success = true;
+      }
+    }
+  }
+  return success ? SUCCESS : FAILED;
+}
+```
+The first part of the code handles the container, checking it really is a container. Then we go through each item in turn, testing if the character will do it, checking if the container will accept it.
+
+The command, then, if just this:
+
+```
+  new Cmd('Put/in', {
+    regex:/^(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
+    objects:[
+      {ignore:true},
+      {scope:isHeld, multiple:true},
+      {ignore:true},
+      {scope:isPresent, attName: "container"},
+    ],
+    script:function(objects) {
+      return handlePutInContainer(game.player, objects);
+    },
+  }),
+```
+
+Then we can add two more commands to handle instructing an NPC:
+
+```  
+  new Cmd('NpcPut/in1', {
+    regex:/^(.+), ?(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
+    objects:[
+      {scope:isHere, attName:"npc"},
+      {ignore:true},
+      {scope:isHeld, multiple:true},
+      {ignore:true},
+      {scope:isPresent, attName: "container"},
+    ],
+    script:function(objects) {
+      var npc = objects[0][0];
+      if (!npc.npc) {
+        msg(CMD_NOT_NPC(npc));
+        return FAILED; 
+      }
+      objects.shift();
+      return handlePutInContainer(npc, objects);
+    },
+  }),
+  new Cmd('NpcPut/in2', {
+    regex:/^tell (.+) to (put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
+    objects:[
+      {scope:isHere, attName:"npc"},
+      {ignore:true},
+      {scope:isHeld, multiple:true},
+      {ignore:true},
+      {scope:isPresent, attName: "container"},
+    ],
+    script:function(objects) {
+      var npc = objects[0][0];
+      if (!npc.npc) {
+        msg(CMD_NOT_NPC(npc));
+        return FAILED; 
+      }
+      objects.shift();
+      return handlePutInContainer(npc, objects);
+    },
+  }),
+```
 
