@@ -4,7 +4,7 @@ Let us create a simple item:
 
 ```
 createItem("coin",
-  TAKABLE,
+  TAKEABLE(),
   { loc:"lounge", examine: "A gold coin."  }
 );
 ```
@@ -15,13 +15,13 @@ It is another two items:
 
 ```
 createItem("glass_cabinet",
-  CONTAINER,
+  CONTAINER(),
   { loc:"lounge", alias:"glass cabinet", transparent:true,
     examine:"A cabinet with a glass front", }
 );
 
 createItem("ornate_doll",
-  TAKABLE,
+  TAKEABLE(),
   { loc:"glass_cabinet", alias:"ornate doll",
     examine:"A fancy doll, eighteenth century.", }
 );
@@ -35,8 +35,8 @@ You can use more than one template. These books useboth TAKABLE and WEARABLE:
 
 ```
 createItem("boots", 
-  TAKABLE,
-  WEARABLE,
+  TAKEABLE(),
+  WEARABLE(),
   { loc:"lounge", pronouns:PRONOUNS.plural, examine:"Some old boots.", }
 );
 ```
@@ -47,11 +47,11 @@ Here is an NPC item:
 
 ```
 createItem("Mary",
-  NPC_OBJECT(true),
+  NPC(true),
   { loc:"lounge", examine:"An attractive young lady.", properName:true, }
 );
 ```
 
-Note that NPC_OBJECT is actually a function that returns a dictionary, rather than a straight dictionary. It should be sent `true` for a female NPC, `false` for male. Also, "properName" is set to `true`, so Mary never gets "a" or "the" before her name.
+Note that NPC should be sent `true` for a female NPC, `false` for male. Also, "properName" is set to `true`, so Mary never gets "a" or "the" before her name.
 
 Continues in [templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates).
