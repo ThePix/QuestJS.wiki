@@ -63,7 +63,7 @@ tp.addDirective("charger_state", function(){
   if (contents.length === 0) {
     return "The compartment is empty";
   }
-  return "The compartment contains " + formatList(contents);
+  return "The compartment contains " + formatList(contents, {def:"a"});
 });
 ```
 
@@ -76,3 +76,43 @@ createItem("charger",
 );
 ```
 
+### Responses
+
+A better way to handle interacting devices is to have the one the player interacts with response to the player, which then interacts with the other object, which responses in turn. I.e., rather than have the charger handle what happens to the torch. We can then have other items that can be put in the charge, and will respond in a unique way.
+
+We need to update the "push" attribute of the button, to check if the item has the "chargeResponse" attribute, and to use it if it has.
+
+```
+createItem("charger_button",
+  COMPONENT("charger"),
+  { examine:"A big red button.", alias:"button",
+    push:function(isMultiple, participant) {
+      var contents = w.charger_compartment.getContents()[0];
+      if (!w.charger_compartment.closed || !contents) {
+        msg(pronounVerb(participant, "push", true) + " the button, but nothing happens.");
+        return false;
+      }
+      else if (!contents.chargeResponse) {
+        msg(pronounVerb(participant, "push", true) + " the button. There is a brief hum of power, but nothing happens.");
+        return false;
+      }
+      else {
+        return contents.chargeResponse(participant);
+      }
+    }
+  }
+);
+```
+The torch then needs a "chargeResponse" function that looks like this (just showing the end of its code; note that this replaces the "charge" function, which is no longer needed):
+
+```
+    power:1,
+    chargeResponse:function(participant) {
+      msg(pronounVerb(participant, "push", true) + " the button. There is a brief hum of power, and a flash.");
+      w.flashlight.power = 20;;
+      return true;
+    },
+    
+  },
+);
+```
