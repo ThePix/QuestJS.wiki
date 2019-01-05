@@ -5,14 +5,15 @@ This is a collection of features that are present in Quest 5, but are not curren
 This is perhaps where most progress has been made, but some areas are still lacking:
 
 * Wearables are very simplistic
-* Give has no support built-in (perhaps could be part of more developed NPCs?).
-* I would like components (parts of a greater item) to be easy to do (it is not in Quest 5 either)
+* Give has no support built-in (perhaps could be part of more developed NPCs?)
 
 ### Editor
 
 This is the big omission currently. It is definitely required in the long term.
 
 Alex' idea was to have just a web editor, also in JavaScript. I doubt my knowledge of JavaScript is up to that, but also I do not have access to the textadventures.co.uk server, so it may not even be practical for me (and to be honest, I am not sure I want that responsibility if something goes wrong). I would prefer to build a desktop version in a cross-platform language such as Java. This would mean the impact on textadventures.co.uk would be minimal.
+
+Currently I am looking at Electron and JavaScript.
 
 ### File convertor
 
