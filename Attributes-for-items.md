@@ -45,7 +45,11 @@ Determines where the item is. Should be a string; the name of the room or contai
 
 ### `altLocs`
 
-An item can be in several rooms at once.List all the other places in this array.
+An item can be in several rooms at once. List all the other places in this array.
+
+### `isAtLoc(loc)`
+
+You can override the above two attributes with this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere.
 
 ### `display`
 
