@@ -22,7 +22,7 @@ This is what is displayed in the pane on the left. It is not used when trying to
 
 A regular expression allowing alternative names to be matched. The parser will consider a match with this or the name to be good. Otherwise a partial match with the name will be taken as a poor match.
 
-### `byname()`
+### `byname(options)`
 
 A function that returns a string; the alias. This should be able to take a string, either "the" or "a", and a Boolean. It should return the item alias with the given prefix as appropriate. If the Boolean is true, you should append any modifiers (for a container, what is in it, for a light source that it is providing light, etc.).
 
@@ -37,7 +37,7 @@ This is built-in, but you might want to override for items that have an alias th
       },
 ```
 
-The "article" attribute of options can be set to "the" or "a" or nothing. The "modified" attribute indicates whether we want to note its state.
+The "article" attribute of options can be set to "the" or "a" or nothing. The "modified" attribute indicates whether we want to note its state. You can add your own options too.
 
 # Others
 
