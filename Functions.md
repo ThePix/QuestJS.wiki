@@ -24,6 +24,7 @@ Options:
 * lastJoiner: separator for last two items (just separator if not provided)
 * modified:   item aliases modified (see byname) (defaults to false)
 * nothing:    return this if the list is empty (defaults to empty string)
+* count:      if this is a number, the name will be prefixed by that (instead of the article).
 
 For example:
 
@@ -34,6 +35,8 @@ formatList(listOfOjects, {def:"a", joiner:" and"})
 formatList(list, {joiner:" or", nothing:"nowhere");
 -> north, east or up
 ```
+
+Note that you can add further options for your own game, and then write your own byname function that uses it.
 
 
 ### function toRoman(number)
