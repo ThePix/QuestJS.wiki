@@ -1,4 +1,4 @@
-You can customise the UI in two places. The first is "styles.css", which unsurprisingly has the CSS styles for the game. The second is the "settings.js" file.
+You can customise the UI in three places. The first is "styles.css", which unsurprisingly has the CSS styles for the game. The second is the "settings.js" file. The three is the files in the "images" folder.
 
 The "settings.js" file is discussed [here](Settings).
 
@@ -37,4 +37,5 @@ body {
 The important elements are probably `#main` for the main text and `.sidepanes` for the sine panes, if used.
 
 Ensure you select fonts that are easy to read, and, for the side panes, reasonably compact.
+
 
