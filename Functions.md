@@ -16,10 +16,10 @@ msg(prefix(item, isMultiple) + "Okay.");
 
 ### function formatList(itemArray, options) {
 
-Creates a string from an array. If the array element is a string, that is used, if it is an item, its byname is used.
+Creates a string from an array. If the array element is a string, that is used, if it is an item, its byname is used (and passed the `options`).
 
 Options:
-* def:        used by byname, "the" or "a", defaults to none
+* article:    "the" or "a", defaults to none (see byname)
 * sep:        separator (defaults to comma)
 * lastJoiner: separator for last two items (just separator if not provided)
 * modified:   item aliases modified (see byname) (defaults to false)
