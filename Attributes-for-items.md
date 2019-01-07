@@ -18,9 +18,9 @@ An alternative name, this is what Quest will match against when the player types
 
 This is what is displayed in the pane on the left. It is not used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
 
-### `alt`
+### `regex`
 
-An array of strings, alternative names the item can be referred to. Must be all lower case. only used by the parser.
+A regular expression allowing alternative names to be matched. The parser will consider a match with this or the name to be good. Otherwise a partial match with the name will be taken as a poor match.
 
 ### `byname()`
 
@@ -29,13 +29,15 @@ A function that returns a string; the alias. This should be able to take a strin
 This is built-in, but you might want to override for items that have an alias that changes. For example:
 
 ```
-      byname:function(def, modified){
+      byname:function(options){
         var res = this.alias;
-        if (def) { res = def + " " + this.alias; }
-        if (this.switchedon && modified) { res += " (providing light)"; }
+        if (options.article) { res = options.article + " " + this.alias; }
+        if (this.switchedon && options.modified) { res += " (providing light)"; }
         return res;
       },
 ```
+
+The "article" attribute of options can be set to "the" or "a" or nothing. The "modified" attribute indicates whether we want to note its state.
 
 # Others
 
