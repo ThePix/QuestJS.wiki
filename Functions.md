@@ -14,7 +14,7 @@ msg(prefix(item, isMultiple) + "Okay.");
 ```
 
 
-### function formatList(itemArray, options) {
+### function formatList(itemArray, options)
 
 Creates a string from an array. If the array element is a string, that is used, if it is an item, its byname is used (and passed the `options`).
 
@@ -36,6 +36,11 @@ formatList(list, {joiner:" or", nothing:"nowhere");
 ```
 
 
+### function toRoman(number)
+
+Converts the given number to Roman numerals.
+
+
 # Language specific string functions
 
 ### function conjugate(item, verb)
@@ -51,6 +56,10 @@ Returns a string containing the pronoun for the item with the verb conjugated, c
 ### function nounVerb(item, verb, capitalise)
 
 Returns a string containing the alias for the item with the verb conjugated, capitalised with "capitalise" is true.
+
+### function toWords(number)
+
+Converts the given number to the actual words.
 
 
 # Scope functions
