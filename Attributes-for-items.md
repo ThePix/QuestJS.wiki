@@ -54,6 +54,15 @@ createItem("garage_door",
   }}
 );
 ```
+For an item that is everywhere, check if the "loc" is a room (so it does not appear in the player inventory or containers):
+```
+createItem("walls",
+  { examine:"They're walls, what are you expecting?", regex:/^wall$/, display:DSPY_SCENERY,
+    isAtLoc:function(loc) { return w[loc].room; },
+  }
+);
+```
+
 
 ### `loc`
 
