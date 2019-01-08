@@ -1,12 +1,15 @@
 Determining what item should be listed when is very complicated once you have a sophisticated world-model. Some issues are:
 
-* A room within a room (for example, stood on a chair, in the dining room)
+* A room within a room (for example, stood on a chair, inside a cage, in a room)
 * An item that is in more than one room
 * Items in containers that could be open or closed, transparent or opaque, or inside another container
 * Items held or worn by NPCs
 * Items that can or cannot be found when it is dark
 * Items considered scenery
 
+My first attempt at this involved iterating through every object, and for each object is turn, iterating through everything to see if it was accessible. For 100 objects, that would be 10,000 tests, which might be done four or five times a command. I have now abandoned that for a system that involves storing a snapshot of the scope at a moment in time. This has a very real risk that it could expire if not updated when the world changes. However, tests are now running at about 2.8 ms each, rather than about 4.2 ms.
+
+Call `game.update()` to ensure scope is up-to-date (after moving the player or an item, changing lighting, opening/closing, etc.
 
 ### Methods on items
 
@@ -14,15 +17,13 @@ getContents() will return the child objects of a container, surface or NPC.
 
 isAtloc(loc) will return true if the object is at the named location. This can be modified for items in odd situations. The background object returns true because it is everywhere, a component returns true if its parent is here.
 
-isAt(loc, fns, options) uses `isAtLoc`, but also applies all the filters listed in `fns`.
+canReachThrough() will return true if you can access the contents (the contain is open, or whatever)
 
-isReachable(), isVisible(), isObvious() all use `isat` with specific parameters.
+canSeeThrough() will return true if you can access the contents (the contain is open, or whatever)
 
+scopeSnapshot(visible) sets the scope snapshot for this and its contents
 
-### Filters
-
-The filters start "if", and only allow objects where it is true, so `ifNotScenery` only allows items that are not scenery. These can be combined for the fns parameter of `isAt()`
 
 ### Scope functions
 
-The scope functions start "is", and most use the `isAt()` method.
+The scope functions start "is", and most use the `isAtLoc()` method.
