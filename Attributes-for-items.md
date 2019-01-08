@@ -41,17 +41,23 @@ The "article" attribute of options can be set to "the" or "a" or nothing. The "m
 
 # Others
 
-### `loc`
-
-Determines where the item is. Should be a string; the name of the room or container. You can also use "Held" and "Worn" to have the item be held or worn at the start of the game. Can be "Ubiquitous" to have the item appear in every room.
-
-### `altLocs`
-
-An item can be in several rooms at once. List all the other places in this array.
-
 ### `isAtLoc(loc)`
 
-You can override the above two attributes with this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere.
+Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "loc" attribute, but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms:
+
+```
+createItem("garage_door",
+  OPENABLE(false),
+  LOCKED_WITH("garage_key"),
+  { examine: "The door to the garage.", alias: "garage door", isAtLoc:function(loc) {
+    return (loc == "kitchen" || loc == "garage");
+  }}
+);
+```
+
+### `loc`
+
+Used by the default `isAtLoc` to determine where the item is. Should be a string; the name of the room or container. In fact, anywhere in the code "loc" is the name of the location, a string, rather than the actual object.
 
 ### `display`
 
@@ -90,11 +96,11 @@ PRONOUNS.plural
 
 You can modify PRONOUNS in the language file (lang-en.js).
 
-If `item` is set to be female, `item.pronouns.subjective` will be "she".
+If `item` is set to be female, for example, `item.pronouns.subjective` will be "she".
 
 ### `excludeFromAll`
 
-If the player does GET ALL, any item with `excludeFromAll` set to true will be skipped.
+If the player does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs.
 
 ### `getVerbs()`
 
