@@ -38,4 +38,6 @@ The important elements are probably `#main` for the main text and `.sidepanes` f
 
 Ensure you select fonts that are easy to read, and, for the side panes, reasonably compact.
 
+### The side panes
 
+You can control the position of the side panes in "settings.js" with the `PANES` value. The background is a file called "images\back.png", and the dividers in "images\div.png" (you can change the background image in styles/style.css", and the divider in "settings.js"). Take a look to see how they are designed to fit together. They should both be 160 pixels wide.
