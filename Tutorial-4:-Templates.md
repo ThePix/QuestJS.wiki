@@ -23,6 +23,10 @@ Add this to an item to allow it to be picked up.
 
 Add this to have an item takable and wearable.
 
+### COUNTABLE(locations/counts)
+
+Add this to make a type of item that can have multiple instances in several locations. More [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-11:-Countables).
+
 ### CONTAINER(alreadyOpen)
 
 Add this to make a container. The parameter will determine if the container is open at the start of the game. If the item can be taken, include TAKABLE _before_ this.
