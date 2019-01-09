@@ -11,6 +11,7 @@ _Better for players_
 _Better for authors_
 * Authors can upload games to their own web site
 * Authors are learning/using JavaScript, the computer language of the internet, rather than ASL, which is exclusive to Quest 5.
+* Authors can change absolutely anything in the game system; everything is accessible
 
 _Better for me_
 * No need to support legacy games in the app (Quest 5 and the web player both have to support every version of Quest 5, and Quest 4 (and I think all the way back to Quest 1).
@@ -50,6 +51,7 @@ Alex was planning something quite different, with the editor entirely on-line, a
 * [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)
 * [Conversations](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-NPC-Conversations)
 * [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Complex-mechanisms)
+* [Countables](https://github.com/ThePix/QuestJS/wiki/Tutorial-11:-Countables)
 * [Uploading to textadventures.co.uk](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
 
 # Notes for Authors
