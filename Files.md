@@ -1,9 +1,19 @@
-The system is made up of numerous files...
+The system is made up of numerous files in a number of folders.
+
+# Folders
+
+The top level has the page.html file which is what the player actually see. The style.css file is also here.
+
+* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder
+* images: Image files
+* lang: Language files (authors can select the language in settings.js)
+* lib: Other JavaScript files
+* test: You can put unit tests in here in tests.js. This folder should not be included when zipping up your game to publish (but ensure DEBU is set to false in settings.js
 
 
 # User Interface
 
-This is where I started, and is pretty much done. There are no status attributes, but that is trivial to add. The panes are on the left, but can be flipped to the right or removed. It originally used AngularJS, but I ran into problems, and was using it for so little, it was easier to remove it. It does use JQuery.
+This is where I started, and is pretty much done. It originally used AngularJS, but I ran into problems, and was using it for so little, it was easier to remove it. It does use JQuery.
 
 The panes can be switch or removed, the inventories modified, the compass turned off and the command line turned off in the settings file (see below). You can scroll back though your previous commands. Shift-arrow will move you in the compass direction.
 
@@ -38,7 +48,7 @@ Various functions that relate to the world model.
 
 ### `template.js`
 
-A template is a diction (or function that returns a dictionary). Creators can give a template to an object to add default behaviour, such as wearable.
+A template is a dictionary (or function that returns a dictionary). Creators can give a template to an object to add default behaviour, such as wearable.
 
 
 # Parser
@@ -55,6 +65,10 @@ This is pretty much done. It is (I think) language neutral, using constants defi
 
 An array of commands. Many of the commands hand off the real work to the item, which is a more object-orientated way. The `createItem` function therefore gives an item with lots of default "It does not work that way" messages. Adding a template overrides that, to allow the item to perform.
 
+### `command.js`
+
+JavaScript to support functions.
+
 # Editor
 
 No progress as yet. It may not be done in JavaScript (how do I save from JS?).
@@ -64,6 +78,14 @@ No progress as yet. It may not be done in JavaScript (how do I save from JS?).
 ### `util.js`
 
 Various functions that can be used by any component. Will probably be broken into other files as it gets bigger.
+
+### `text.js`
+
+The text processor.
+
+### `saveload.js`
+
+Functions to support saving and loading.
 
 # Settings
 
