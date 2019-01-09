@@ -12,6 +12,8 @@ The player can use the DIR command to see a list of save games.
 
 The actual data saved is the attributes of each item, excluding functions and objects (in fact, currently only strings, Booleans and integers). If "examine" and "desc" are changed (and are strings), this must be flagged so these attributes get saved by setting mutableDesc or mutableExamine to true for that object (you may find it more convenient to do that in data.js for any object where it can potentially happen).
 
+If an object has a "customSave" function, this will be called before hand, and you could use that to create a new string attribute encoding another data type. The "customLoad" function, called after loading, can be used to go the other way.
+
 Data for each object is separated by a vertical bar. Each object is stored as the object name, followed by an equals, followed by the data. The data should be encoded by the item's "getSaveString". By default each name-value pair is stored separated by a semi-colon, with a colon between the name and the value, and values that are strings in double quotes.
 
 Note that symbols used for formatting are escaped using multiple @ symbols, for example double quotes is escaped as `@@@dq@@@`.
