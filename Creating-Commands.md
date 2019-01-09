@@ -232,6 +232,8 @@ We can easily allow the player to tell an NPC to use the this command too, just 
 
 The most flexible method, this attaches a custom function to the command itself. If your command requires two or more objects, you will need to use this method.
 
+**The objects list of lists**
+
 It takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the player has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
 ```
 objects = [
@@ -247,12 +249,16 @@ objects = [
 ];
 ```
 
-We will continue looking at the PUT/IN command. It is a good idea to create a function to do the work, as this will make it easy to add further commands instructing an NPC to do the command. with that in mind, the function needs to be sent the character who is doing it, plus the `objects` list discussed earlier.
+**Using a function**
+
+We will continue looking at the PUT/IN command. It is a good idea to create a function to do the work, as this will make it easy to add further commands instructing an NPC to do the command. With that in mind, the function needs to be sent the character who is doing it, plus the `objects` list discussed earlier.
 
 ```
 function handlePutInContainer(char, objects) {
   var success = false;
   var container = objects[1][0];
+  var multiple = objects[0].length > 1 || parser.currentCommand.all;
+
   if (!container.container) {
     msg(CMD_NOT_CONTAINER(char, container));
     return FAILED; 
@@ -262,22 +268,24 @@ function handlePutInContainer(char, objects) {
     return FAILED; 
   }
 
-  // Loop through each item
   for (var i = 0; i < objects[0].length; i++) {
+    debugmsg("About to do " + objects[0][i].name);
     var flag = true;
-    if (!char.getAgreement(this, objects[0][i])) {
+    if (!char.getAgreement("Put/in", objects[0][i])) {
       // The getAgreement should give the response
+      continue;
     }
     if (container.testRestrictions) {
       flag = container.testRestrictions(objects[0][i]);
     }
     if (flag) {
-      if (objects[0][i].loc !== char.name) {
-        CMD_NOT_CARRYING(char, objects[1][i]);
+      debugmsg("Doing it");
+      if (!objects[0][i].isAtLoc(char.name)) {
+        msg(prefix(objects[0][i], multiple) + CMD_NOT_CARRYING(char, objects[1][i]));
       }
       else {
-        objects[0][i].loc = container.name;
-        msg(prefix(objects[0][i], objects[0].length > 1 || parser.currentCommand.all) + CMD_DONE);
+        objects[0][i].moveFromTo(char.name, container.name);
+        msg(prefix(objects[0][i], multiple) + CMD_DONE);
         success = true;
       }
     }
@@ -285,7 +293,13 @@ function handlePutInContainer(char, objects) {
   return success ? SUCCESS : FAILED;
 }
 ```
-The first part of the code handles the container, checking it really is a container. Then we go through each item in turn, testing if the character will do it, checking if the container will accept it.
+The first part of the code sets up some variables. Then we handle the container, checking it really is a container and it is open.
+
+Then we go through each item in turn, testing if the character will do it, checking if the container will accept it.
+
+Note that the `msg` commands all start with a prefix. If the player types PUT ALL IN BOX, the prefix will be used, added before each response so the player know what it relates too.
+
+Note that to move the object we use its `moveFromTo` function. For most objects, this just sets the "loc" attribute to the destination, but some objects may work differently. For example, COUNTABLE objects need to add the count to the destination and deduct it from the source.
 
 The command, then, if just this:
 
@@ -303,6 +317,8 @@ The command, then, if just this:
     },
   }),
 ```
+
+**Instructing NPCs**
 
 Then we can add two more commands to handle instructing an NPC:
 
