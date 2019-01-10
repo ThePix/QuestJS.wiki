@@ -1,3 +1,5 @@
+Note that attributes will only be saved if they are string, integer or Boolean. Functions and objects will not be saved.
+
 ### `desc`
 
 This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when a room is entered.
@@ -14,6 +16,9 @@ The player will see:
 > "A smelly room with an old settee and a tv."
 
 ... And will be able to LOOK AT COUCH, etc.
+
+Note that by default the "desc" attribute will not be saved. If you want it to be saved for a specific item, set "mutableDesc" to true on the item (and make sure the "desc" attribute is a string).
+
 
 ### `backgroundNames`
 
