@@ -1,5 +1,7 @@
 This lists the attributes you might want to add or modify for items in your game. Several are functions; I am wanting to pass responsibility for decisions to the item, so, for example, the container can decide if it is blocking access to its contents (which by default depends on the "closed" attribute, but can be modified for your container).
 
+Note that attributes will only be saved if they are string, integer or Boolean. Functions, arrays and objects will not be saved.
+
 # Names
 
 There are a surprising number of attributes just to give an item a name!
@@ -89,6 +91,8 @@ Set to `DSPY_NOT_HERE` to have the item in effect be somewhere else (that may no
 ### `examine`
 
 This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when an item is looked at.
+
+Note that by default the "examine" attribute will not be saved. If you want it to be saved for a specific item, set "mutableExamine" to true on the item (and make sure the "examine" attribute is a string).
 
 ### `pronouns`
 
