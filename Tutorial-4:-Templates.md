@@ -19,9 +19,11 @@ This is added automatically when you use `createItem`.
 
 Add this to an item to allow it to be picked up.
 
-### WEARABLE()
+### WEARABLE(layer, slots)
 
-Add this to have an item takable and wearable.
+Add this to have an item takable and wearable. Quest 6 uses the same concept of layers and slots as Quest 5. The layer should be a number, and might be 1 for underwear, 2 for shirt and trousers and 3 for a coat. Slots should be an array of body locations that the item covers. A character can only where one item is a slot in each layer, and cannot wear or remove items in lower layers in a slot if wearing a garment at a higher layer in the same slot (so could not take off a shirt whilst wearing a coat).
+
+You can alternatively just use `WEARABLE()` to ignore the system altogether.
 
 ### COUNTABLE(locations/counts)
 
