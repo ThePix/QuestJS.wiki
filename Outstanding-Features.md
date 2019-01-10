@@ -1,10 +1,5 @@
-This is a collection of features that are present in Quest 5, but are not currently or not properly implemented in Quest 6.
+This is a collection of features that are present in Quest 5, but are not currently or not properly implemented in Quest 6. I consider the world model to be done to sufficient standard.
 
-### World model
-
-This is perhaps where most progress has been made, but some areas are still lacking:
-
-* Wearables are very simplistic)
 
 ### Editor
 
