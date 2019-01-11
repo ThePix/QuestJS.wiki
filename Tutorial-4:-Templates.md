@@ -29,9 +29,9 @@ You can alternatively just use `WEARABLE()` to ignore the system altogether.
 
 Add this to make a type of item that can have multiple instances in several locations. More [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-11:-Countables).
 
-### CONTAINER(alreadyOpen)
+### CONTAINER(openable)
 
-Add this to make a container. The parameter will determine if the container is open at the start of the game. If the item can be taken, include TAKABLE _before_ this.
+Add this to make a container. The parameter will determine if the container can be opened and closed. If it is openable, then by default the container will be closed (set `closed:false` in the attributes otherwise). If the item can be taken, include TAKEABLE _before_ this.
 
 ### SWITCHABLE(alreadyOn)
 
