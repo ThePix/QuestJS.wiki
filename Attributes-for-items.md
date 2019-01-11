@@ -74,6 +74,8 @@ If `item` is set to be female, for example, `item.pronouns.subjective` will be "
 
 # Location attributes
 
+Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the name of the location, not the object that is the location.
+
 ### `isAtLoc(loc)`
 
 Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "loc" attribute, but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms:
@@ -96,6 +98,9 @@ createItem("walls",
 );
 ```
 
+### `countAtLoc(loc)`
+
+For a COUNTABLE item, returns the number at the given location.
 
 ### `loc`
 
@@ -105,7 +110,11 @@ You cannot rely on setting this to work, as some items (for example COUNTABLE it
 
 ### `moveFromTo(fromLoc, toLoc, count)`
 
-Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "count" parameter is optional, and only useful for COUNTABLE items.
+Use this to move an item (except the player, use `setRoom` for that). This will ensure items that do not use the "loc" attribute get moved properly. The "count" parameter is optional, and only useful for COUNTABLE items.
+
+### `itemTaken(item, count)`, `itemDropped(item, count)`
+
+As long as `moveFromTo` has been used, these will be called when an item moved. This means you can have a container or room respond when an item is put there or is taken away.
 
 
 # Containers
@@ -179,7 +188,7 @@ Note there there is nothing special about a turnscript item. You could add these
 
 The TURNSCRIPT template creates a turnscript that runs all the time and is invisible to the player.
 
-### `takable`, `player`
+### `teakable`, `player`
 
 Boolean flags.
 
