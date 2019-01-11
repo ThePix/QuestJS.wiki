@@ -53,7 +53,26 @@ This is built-in, but you might want to override for items that have an alias th
 
 The "article" attribute of options can be set to "the" or "a" or nothing. The "modified" attribute indicates whether we want to note its state. You can add your own options too.
 
-# Others
+### `pronouns`
+
+How this item is to be referred. Should be one of:
+
+```
+PRONOUNS.thirdperson (the default)
+PRONOUNS.firstperson
+PRONOUNS.secondperson (default for the player)
+PRONOUNS.male
+PRONOUNS.female
+PRONOUNS.plural
+PRONOUNS.massnoun
+```
+
+You can modify PRONOUNS in the language file (lang-en.js).
+
+If `item` is set to be female, for example, `item.pronouns.subjective` will be "she". You can use "massnoun" for underwear, and "plural" for pants, for example.
+
+
+# Location attributes
 
 ### `isAtLoc(loc)`
 
@@ -84,7 +103,39 @@ Used by the default `isAtLoc` to determine where the item is. Should be a string
 
 You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it.
 
+### `moveFromTo(fromLoc, toLoc, count)`
 
+Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "count" parameter is optional, and only useful for COUNTABLE items.
+
+
+# Containers
+
+### `container`, `closed`, `locked`, `transparent`, `openable`
+
+Boolean flags with obvious meanings. Note using "closed" instead of "isopen" as in Quest 5 so we can still use "open" and "close" as verbs.
+
+### `canReachThrough()`, `canSeeThrough()`
+
+Functions return Booleans. Rather than checking the state of the Boolean flags above, it is better practice to use to determine whether the contents can be see or reached.
+
+### `getContents()`
+
+Gets the contents of the container, an array of items.
+
+### `listContents()`
+
+Gets the contents of the container as a single string.
+
+### `testKeys(char, toLock)`
+
+Checks if the given character has the key (or keys) required to open this container. The "toLock" parameter should be `true` if the item is to be locked, `false` otherwise.
+
+
+# Other
+
+### `getVerbs()`
+
+Should return a list of verbs to be displayed in the panes. As this is a function, and it can return a list dynamically, depending on the current state of the item.
 
 ### `display`
 
@@ -110,22 +161,7 @@ This can be a string or a function (taking a single parameter, this item), or an
 
 Note that by default the "examine" attribute will not be saved. If you want it to be saved for a specific item, set "mutableExamine" to true on the item (and make sure the "examine" attribute is a string).
 
-### `pronouns`
 
-How this item is to be referred. Should be one of:
-
-```
-PRONOUNS.thirdperson (the default)
-PRONOUNS.firstperson
-PRONOUNS.secondperson (default for the player)
-PRONOUNS.male
-PRONOUNS.female
-PRONOUNS.plural
-```
-
-You can modify PRONOUNS in the language file (lang-en.js).
-
-If `item` is set to be female, for example, `item.pronouns.subjective` will be "she".
 
 ### `excludeFromAll`
 
@@ -147,26 +183,13 @@ The TURNSCRIPT template creates a turnscript that runs all the time and is invis
 
 Boolean flags.
 
-### `properName`
 
-Set to true to indicate the name is a proper name. The will stop Quest prepending "the" when it says, for example, "You drop the teapot". Quest 5 does this via the type, but the advantage of doing it as a flag is you can change it during the game, so "unknown man" can become "Fred", with "properName" getting set to `true` at the time.
 
 ### `lightSource()`
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
-# Containers
+### `icon()`
 
-### `container`, `closed`, `locked`, `transparent`
+Returns the file name of the item's icon. As this is a function, the name returned could depend on the item state, for example, whether a container is open of closed.
 
-Boolean flags. Note using "closed" instead of "isopen" as in Quest 5 so we can still use "open" and "close" as verbs.
-
-### `isBlocking(visible)`
-
-A function that should return true if this container blocks access to its contents. If `visible` is true, it only applies to whether the container blocks visibility.
-
-### `isReachable()`, `isVisible()`, `isObvious()`
-
-Three functions that determine accessibility. An item is visible/obvious but not reachable if it is in a closed transparent container. An item is visible but not obvious if it is scenery.
-
-The "dark" parameter is a Boolean; generally items cannot be accessed when it is dark.
