@@ -4,7 +4,7 @@ Note that attributes will only be saved if they are string, integer or Boolean. 
 
 # Names
 
-There are a surprising number of attributes just to give an item a name!
+There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is name.
 
 ### `name`
 
@@ -23,6 +23,18 @@ This is what is displayed in the pane on the left. It is not used when trying to
 ### `regex`
 
 A regular expression allowing alternative names to be matched. The parser will consider a match with this or the name to be good. Otherwise a partial match with the name will be taken as a poor match.
+
+### `pluralAlias`
+
+This is only used by COUNTABLE items, and will be set by default by appending an "s". You only need to use it if your COUNTABLE has an unusual plural form.
+
+### `properName`
+
+A Boolean. Set to true for if this item has a proper name, to prevent "a" or "the" getting prepended.
+
+### `indefArticle`
+
+You can use this to override how Quest adds "a" to an item. By default, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise.
 
 ### `byname(options)`
 
@@ -69,6 +81,10 @@ createItem("walls",
 ### `loc`
 
 Used by the default `isAtLoc` to determine where the item is. Should be a string; the name of the room or container. In fact, anywhere in the code "loc" is the name of the location, a string, rather than the actual object.
+
+You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it.
+
+
 
 ### `display`
 
