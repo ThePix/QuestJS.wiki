@@ -26,7 +26,7 @@ Add another room to the "data.js" file:
 ```
 createRoom("kitchen", {
   desc:'A clean room.',
-  west:"lounge",
+  west:new Exit("lounge"),
   afterEnterFirst:function() {
     msg("A fresh smell here!");
   },
@@ -37,11 +37,11 @@ createRoom("kitchen", {
 
 The first thing to point out is that this has been spread out even more, so each name-value pair gets its own line. JavaScript does not care, just do what makes it clearest for yourself.
 
-We have an exit, heading to the lounge (which is denoted as a string, note). We also need to create an exit going the other way:
+We have an exit, heading to the lounge (which is a `new` object of the type `Exit`). We also need to create an exit going the other way:
 
 ```
 createRoom("lounge",
-  { east:"kitchen", desc:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].", }
+  { east:new Exit("kitchen"), desc:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].", }
 );
 ```
 
@@ -74,14 +74,11 @@ You can also have a function fire when the player uses an exit. Let us create a 
 ```
 createRoom("garage", {
   desc:'An empty garage.',
-  south:function(room) {
-    msg("You head back inside.");
-    setRoom('kitchen');
-  },
+  south:new Exit('kitchen'),
 });
 ```
 
-In this room the south exit is a function that prints a message before setting the room. But now we need a way into the garage. Edit the kitchen like this, to illustrate the third type of exit, an `Exit` object.
+Edit the kitchen like this, to illustrate how we can develop the `Exit` object.
 
 ```
 createRoom("kitchen", {
@@ -94,6 +91,8 @@ createRoom("kitchen", {
 });
 ```
 
-An `Exit` object should be used whenever you want the exit to change. In this case the exit will sometimes be locked and sometimes unlocked. For now, just true changing the "locked" attribute between `true`and `false` to confirm it works - we will look at unlocking it in the game later.
+Here we are sendingthe exit the name of the destination as usual, but also a dictionary of further options. Using a dictionary to hold options is very useful because you can just put in the ones you are interested in. If later, say in Quest 6.1, more options are added, all your existing exits will still work using their original dictionaries. You will find many functions in Quest 6 will take a dictionary of options.
+
+In this case the exit will sometimes be locked and sometimes unlocked. For now, just true changing the "locked" attribute between `true`and `false` to confirm it works - we will look at unlocking it in the game later.
 
 Continue to [items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)...
