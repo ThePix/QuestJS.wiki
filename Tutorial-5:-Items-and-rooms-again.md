@@ -10,7 +10,7 @@ The basement and switch look like this:
 createRoom("basement", {
   desc:'A dank room.',
   darkDesc:"It is dark, but you can just see the trapdoor above you.",
-  up:'kitchen',
+  up:new Exit('kitchen'),
   lightSource:function() {
     return w.light_switch.switchedon ? LIGHT_FULL : LIGHT_NONE;
   },
@@ -32,7 +32,7 @@ There is also a "darkDesc", a description that will get used when the room is da
 
 You should be able to go into the basement, take a look around, and then turn off the light, and it will be dark... At which point you are stuck, because you cannot see the exit.
 
-We need to update the basement by making the exit an `Exit` object, and then overriding the "isHidden" function to always return false (by default, it will return true if the room is dark).
+We need to update the basement giving the exit a dictionaryso we can then override the "isHidden" function to always return false (by default, it will return true if the room is dark).
 
 ```
 createRoom("basement", {
