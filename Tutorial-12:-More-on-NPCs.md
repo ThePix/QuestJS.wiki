@@ -40,3 +40,11 @@ This example will have Lara refuse to pick up bricks, but will pick up other obj
       return true;
     },
 ```
+
+Where telling an NPC to do stuff becomes useful is if the player cannot. For example, the NPC could be half way round the world, talking on the phone. To allow the player to give commands (and to speak) to an NPC in another room, just have the     "canTalkToPlayer" function return `true`.
+
+```
+    canTalkToPlayer:function() { return true; },
+```
+
+This could be made more elaborate by having "canTalkToPlayer" depend on whether the player is currently on the phone to that NPC.
