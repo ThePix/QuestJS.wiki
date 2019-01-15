@@ -334,6 +334,7 @@ Then we can add two more commands to handle instructing an NPC:
     ],
     script:function(objects) {
       var npc = objects[0][0];
+      npc.actedThisTurn = true;
       if (!npc.npc) {
         msg(CMD_NOT_NPC(npc));
         return FAILED; 
@@ -353,6 +354,7 @@ Then we can add two more commands to handle instructing an NPC:
     ],
     script:function(objects) {
       var npc = objects[0][0];
+      npc.actedThisTurn = true;
       if (!npc.npc) {
         msg(CMD_NOT_NPC(npc));
         return FAILED; 
