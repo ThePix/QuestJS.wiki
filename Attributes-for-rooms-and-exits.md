@@ -1,5 +1,9 @@
 Note that attributes will only be saved if they are string, integer or Boolean. Functions and objects will not be saved.
 
+Attributes of Exits are not currently saved.
+
+# Rooms
+
 ### `desc`
 
 This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when a room is entered.
@@ -8,7 +12,7 @@ If it is a single string, you can put objects in square brackets; if the player 
 ```
   new Room("lounge", {
     examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
-    east:'kitchen'
+    east:new Exit('kitchen'),
   }),
 ```
 The player will see:
@@ -27,7 +31,7 @@ If your description is not a simple string, you can still fake objects in it, ju
 ```
   new Room("lounge", {
     examine:"A smelly room with an old settee and a tv.",
-    east:'kitchen',
+    east:new Exit('kitchen'),
     backgroundNames:["old settee", "couch", "sofa", "tv", "telly"],
   }),
 ```
@@ -74,3 +78,25 @@ Functions that run when the player enters of exits a room.
 ### `description()`
 
 This is called when the player enters a room or does LOOK, and gives the room description, based on the template set up in ROOM_TEMPLATE, and the "desc" attribute. You will probably never need to touch this.
+
+# Exits
+
+### `use`
+
+This is the script that runs when the player uses the door. If this is a door (locked or not), you can use the built-in `useWithDoor` function.
+
+```
+  north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
+```
+
+### `door` and `doorName`
+
+Used by the `useWithDoor` function.
+
+### `isHidden()`
+
+If it return `true`, the player will be unable to see this exit.
+
+### `msg`
+
+Used when the player uses the exit (if the default `use` script).
