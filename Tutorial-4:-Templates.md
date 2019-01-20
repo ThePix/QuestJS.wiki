@@ -15,7 +15,7 @@ This is added automatically when you use `createRoom`.
 
 This is added automatically when you use `createItem`.
 
-### TAKABLE()
+### TAKEABLE()
 
 Add this to an item to allow it to be picked up.
 
@@ -35,7 +35,7 @@ Add this to make a container. The parameter will determine if the container can 
 
 ### SWITCHABLE(alreadyOn)
 
-Add this to make a switchable item. The parameter will determine if the item is on at the start of the game. If the item can be taken, include TAKABLE _before_ this.
+Add this to make a switchable item. The parameter will determine if the item is on at the start of the game. If the item can be taken, include TAKEABLE _before_ this.
 
 ### FURNITURE(options)
 
@@ -56,11 +56,11 @@ Add a `testForPosture(char, posture)` function; Quest will consult this to see i
 
 Use this to create a component of something bigger (the name of which should be provided).
 
-### PLAYER
+### PLAYER()
 
 For the player object.
 
-### TURNSCRIPT
+### TURNSCRIPT(enabled, function)
 
 For a turnscript. Note that any object can be a turn script; only use this if the item is a turnscript and nothing else.
 
