@@ -37,6 +37,21 @@ Add this to make a container. The parameter will determine if the container can 
 
 Add this to make a switchable item. The parameter will determine if the item is on at the start of the game. If the item can be taken, include TAKABLE _before_ this.
 
+### FURNITURE(options)
+
+Use this to create an item the player can sit, stand or lie down on. Set the value of "sit", "stand" or "recline" to `true` in options:
+
+```
+createItem("chair",
+  FURNITURE({sit:true}),
+  {
+    loc:"dining_room", examine:"A wooden chair.",
+  }
+);
+```
+
+Add a `testForPosture(char, posture)` function; Quest will consult this to see if the furniture is available, for example it could check if someone is sat there already. You can add `onsitting(char)`, etc. functions which will be triggered when a character does sit on it.
+
 ### COMPONENT(nameOfWhole)
 
 Use this to create a component of something bigger (the name of which should be provided).
