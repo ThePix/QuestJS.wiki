@@ -97,6 +97,30 @@ createItem("walls",
   }
 );
 ```
+In these two example, the sky will be in any room flagged at an "exteriorRoom" and sand in any room that starts "beach".
+```
+createItem("sky",
+  { 
+    isAtLoc:function(loc) {
+      return w[loc].exteriorRoom;
+    },
+    display:DSPY_SCENERY,
+    examine:"The sky is blue; no clouds in sight.",
+  }
+);
+
+
+createItem("sand",
+  { 
+    isAtLoc:function(loc) {
+      return /^beach/.test(loc);
+    },
+    display:DSPY_SCENERY,
+    examine:"The sand is almost white.",
+  }
+);
+```
+
 
 ### `countAtLoc(loc)`
 
