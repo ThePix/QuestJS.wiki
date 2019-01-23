@@ -37,4 +37,46 @@ There are three functions that facilitate using countables.
 
 `takeFrom(loc, count)` - Removes the given number from the location.
 
+### An example
+
+Here is a full example for leaves, which is made more complicated because of the plural. If an NPC, Mary, is present the player cannot pick them up (compare to the take function in templates.js).
+
+```
+createItem("leaf",
+  COUNTABLE({woods:INFINITY}),
+  {
+    regex:/^(\d+ )?(leaf|leaves)?$/,
+    display:DSPY_SCENERY,
+    pluralAlias:"leaves",
+    infinity:"lots of",
+    take:function(isMultiple, char) {
+      var sourceLoc = findSource(this, char.loc);
+      if (!sourceLoc) {
+        msg(prefix(this, isMultiple) + CMD_NONE_THERE(char, this));
+        return false;
+      }
+      var n = this.extractNumber();
+      var m = this.countAtLoc(sourceLoc);
+
+      if (!n) { n = (m === INFINITY ? 1 : m); }  // no number specified
+      if (n > m)  { n = m; }  // too big number specified
+      if (w.Mary.isAtLoc("woods")) {
+        msg("You pick up " + this.byname({article:DEFINITE, count:n}) + ". 'Why do you want a bunch of leaves?' asks Mary.");
+        msg("'No!' You quickly drop " + (n === 1 ? "it" : "them") + ".");
+        return false;
+      }
+      else {
+        msg(prefix(this, isMultiple) + CMD_TAKE_SUCCESSFUL(char, this, n));
+        this.takeFrom(sourceLoc, n);
+        this.giveTo(char.name, n);
+        if (this.display === DSPY_SCENERY) {
+          this.display = DSPY_DISPLAY;
+        }
+        return true;
+      }
+    },
+  }
+);
+```
+
 `giveTo(loc, count)` - Adds the given number to the location.
