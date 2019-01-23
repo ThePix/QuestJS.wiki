@@ -94,8 +94,25 @@ createItem("Mary_The_Weather",
   }
 );
 ```
-Each topic isan item, with the TOPIC template, which should be sent `true` if it is visible from the start. Its "loc" attribution has to be start to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The script function will be run if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
+Each topic is an item, with the TOPIC template, which should be sent `true` if it is visible from the start. Its "loc" attribution has to be start to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The script function will be run if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
 
 The "nowShow" attribute is an array of topic names that should be available after this topic has been used. Conversely, "nowHide" can be used to hide other topics. By default a topic is hidden after use, set "hideAfter"to `false` to stop that.
+
+A topic will only be offered to the player if its location is the NPC, and the `isAtLoc` function is used to determine that. By default this is simply whether the `loc` attribute is equal to the NPC name, but you can fine-tune when a topic is available by giving it a custom `isAtLoc` function.
+
+In the example below, the second line checks if this is for the NPC, mimicking the default behave. The third line further checks if the NPC is at one of two locations; the topic will only be displayed if she is.
+```
+    isAtLoc:function(loc) {
+      if (loc !== this.loc) return false;
+      return (w.Mary.isAtLoc("your_car") || w.Mary.isAtLoc("car_park"))
+    },
+```
+Note that dynamic conversations can use either hyperlinks or drop-down menus, depending on the setting of USE_DROPDOWN_FOR_CONV in settings.js.
+
+```
+const USE_DROPDOWN_FOR_CONV = true;
+```
+While hyperlinks might look better, a dropdown can be used without a mouse, and may be better for the visually impaired (though that needs to be confirmed).
+
 
 Continues in [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Complex-mechanisms)...
