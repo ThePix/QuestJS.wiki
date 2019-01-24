@@ -2,7 +2,7 @@ A command should return a result that indicates how successful it was.
 
 ### A note about verbs
 
-Verbs are used by commands; they are attributes of objects, for example the "take" attribute. A verb should return `true` if it was successful and the game world changed (the item was picked up), and `false` if it did not happen, and the world was not updated (the item could not be picked up).
+Verbs are used by commands; they are attributes of objects, for example the "take" attribute is used by the TAKE command. They are called verbs, following the convention of Quest 5 somewhat. A verb should return `true` if it was successful and the game world changed (the item was picked up), and `false` if it did not happen, and the world was not updated (the item could not be picked up).
 
 The important point is that if a verb returns `false`, the game will not update the world (for example the pannes on the left) and turnscripts will not run (unless the command involves multiple items and another item returns true).
 
@@ -12,7 +12,7 @@ A text adventure involves two people. One is sat at a computer typing commands. 
 
 # Results
 
-The result is an integer, but should be indicated by a constant. If the player attempts a command with multiple objects, the returned result should be the best, so if any of them on their own would rate SUCCESS, then the overall result in SUCCESS.
+The result is an integer (if a Boolean is used, a debug message will be given as a warning), but should be indicated by a constant. If the player attempts a command with multiple objects, the returned result should be the best, so if any of them on their own would rate SUCCESS, then the overall result in SUCCESS.
 
 ### `SUCCESS`
 
