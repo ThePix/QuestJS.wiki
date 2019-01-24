@@ -8,7 +8,11 @@ The important point is that if a verb returns `false`, the game will not update 
 
 ### A note about the player character (PC)
 
-A text adventure involves two people. One is sat at a computer typing commands. This is the player. The other lives in the game world, and acts according to the command the player types. The in the player character, or PC for short. Some commands do not affect the PC. If the player types HELP, the PC is not affected, and knows nothing about the command or response, and for that reason the response is printed using the `metamsg` function to differentiate it (I consider HELP to be a meta-command because it is about the game, not for the game world). This is also a consideration is the result of a command.
+A text adventure involves two people. One is sat at a computer typing commands. This is the player. The other lives in the game world, and acts according to the command the player types. The in the player character, or PC for short. Some commands do not affect the PC. If the player types HELP, the PC is not affected, and knows nothing about the command or response, and for that reason the response is printed using the `metamsg` function to differentiate it (I consider HELP to be a meta-command because it is about the game, not for the game world). This is also a consideration with regards to the result of a command.
+
+### A note about turnscripts
+
+A further issue here is when it is appropriate for turnscripts to fire. Suppose this is an RPG, and the PC is battling a goblin, the question of whether turnscripts run after a command could be a matter of life and death!
 
 # Results
 
