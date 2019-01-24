@@ -1,0 +1,39 @@
+A command should return a result that indicates how successful it was.
+
+### A note about verbs
+
+Verbs are used by commands; they are attributes of objects, for example the "take" attribute. A verb should return `true` if it was successful and the game world changed (the item was picked up), and `false` if it did not happen, and the world was not updated (the item could not be picked up).
+
+The important point is that if a verb returns `false`, the game will not update the world (for example the pannes on the left) and turnscripts will not run (unless the command involves multiple items and another item returns true).
+
+### A note about the player character (PC)
+
+A text adventure involves two people. One is sat at a computer typing commands. This is the player. The other lives in the game world, and acts according to the command the player types. The in the player character, or PC for short. Some commands do not affect the PC. If the player types HELP, the PC is not affected, and knows nothing about the command or response, and for that reason the response is printed using the `metamsg` function to differentiate it (I consider HELP to be a meta-command because it is about the game, not for the game world). This is also a consideration is the result of a command.
+
+# Results
+
+The result is an integer, but should be indicated by a constant. If the player attempts a command with multiple objects, the returned result should be the best, so if any of them on their own would rate SUCCESS, then the overall result in SUCCESS.
+
+### `SUCCESS`
+
+The command was a success (in some sense) and the game world has changed. The game world will be updated and turnscripts will run.
+
+### `SUCCESS_NO_TURNSCRIPTS`
+
+The command was a success; however the game world has _not_ changed and in game no time has passed, so turnscripts should not be run. Meta-commands such as HELP, TERSE and SPOKEN are obvious examples.
+
+I have chosen to make LOOK, INVENTORY and MAP return this on the basis that the player character should know where she is; the commands serve to jog the player's memory, not to have the player character do something. Set `TURNSCRIPT_AFTER_LOOK` to true in settings.js otherwise.
+
+### `FAILED`
+
+The command was understood but the player is trying to do something that is not allowed, such as go though an exit that does not exist, put an item in something that is not a container.
+
+I have taken the view that the player character knows there is no door, knows the item is not a container, so no time passes in game, and so  turnscripts should not run.
+
+You can change that by setting `FAILS_COUNT_AS_TURNS` to `true` in settings.js.
+
+More borderline examples are trying to go through a locked door; does the PC spent time trying the door to find it is locked? It is arguable.
+
+### `PARSER_FAILURE`
+
+The parser has failed to understand what the player typed. The game world is not changed, the game is not updated and turnscripts are not run.
