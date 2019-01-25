@@ -43,6 +43,10 @@ You can use the arrow keys with shift as a short hand for the four cardinal dire
 
 ### Context sensitive
 
-The parser will attempt to guess what object the player referred to in two ways. Firstly, it gives priority to objects in the commands scope; for example, the REMOVE command has a scope of "isWorn", so the parser will look first at items that are worn, before falling back on any object visible.
+The parser will attempt to guess what object the player referred to in two ways. Firstly, it gives priority to objects in the command's scope; for example, the REMOVE command has a scope of "isWorn", so the parser will look first at items that are worn, before falling back on any object visible if that fails.
 
 Secondly the parser will give priority to objects with the right attribute. If you are in a room with a "garage key" and a "garage door", and type OPEN GARAGE, the parser will assume you mean the door, because that has an "open" attribute.
+
+In the "objects" attribute of a command, you can give at "items" attribute, and list the names of items to take priority. Otherwise, an item with an exact match (name or regex) gets a +1 bonus, items with the right attribute get a +2 bonus.
+
+This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box.
