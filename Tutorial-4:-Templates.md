@@ -60,10 +60,6 @@ Use this to create a component of something bigger (the name of which should be 
 
 For the player object.
 
-### TURNSCRIPT(enabled, function)
-
-For a turnscript. Note that any object can be a turn script; only use this if the item is a turnscript and nothing else.
-
 ### NPC(female)
 
 Use this for NPCs, flagged true for female or false for male.
