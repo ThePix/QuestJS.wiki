@@ -79,6 +79,10 @@ Functions that run when the player enters of exits a room.
 
 This is called when the player enters a room or does LOOK, and gives the room description, based on the template set up in ROOM_TEMPLATE, and the "desc" attribute. You will probably never need to touch this.
 
+### `onSmell` and `onListen`
+
+Add these to a room to add a smell or sound, to be displayed if the player does SMELL or LISTEN.
+
 # Exits
 
 ### `use`
