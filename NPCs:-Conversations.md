@@ -1,6 +1,3 @@
-... Continued from [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands).
-
-
 NPCs are characters in your story. Getting NPCs to act in a realistic way is very difficult, an we are just going to skim the surface here. This page looks at conversations. Quest 6 has four conversation mechanisms built-in.
 
 ### A Simple String
@@ -115,4 +112,3 @@ const USE_DROPDOWN_FOR_CONV = true;
 While hyperlinks might look better, a dropdown can be used without a mouse, and may be better for the visually impaired (though that needs to be confirmed).
 
 
-Continues in [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Complex-mechanisms)...
