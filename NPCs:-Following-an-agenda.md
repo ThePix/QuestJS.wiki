@@ -51,8 +51,11 @@ createItem("Arthur",
     talkto:function() {
       msg("'Hey, wake up,' you say to Arthur.");
       this.suspended = false;
+      this.pause();
       return true;
     }
   }
 );
 ```
+
+Note that the talkto attribute sets "suspended" to false so the agenda will run, but it also pauses the NPC, so he does nothing this turn.
