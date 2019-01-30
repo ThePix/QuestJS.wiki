@@ -1,5 +1,3 @@
-# Giving commands to NPCs
-
 By default, the player can tell an NPC to do something, and the NPC will just do it. This will work for all the built in commands except LOOK, LOOK AT and SPEAK TO, and is relatively easy to implement for custom commands too.
 
 However, you probably do not want your NPCs to be compliant robots. They will be more interesting if they sometimes say no. We will make a character who always say no first, then introduce some variation.
