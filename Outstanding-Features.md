@@ -21,7 +21,7 @@ Because I am building this from the ground up, the constants can be designed fro
 
 ### TextProcessor
 
-This has "mostly" been done. I want to avoid using `eval` because of the security issues. Some of it is the same as Quest, but to keep the code simple, some is a bit different.
+This has "mostly" been done. I want to avoid using `eval` because of the security issues. Some of it is the same as Quest, but to keep the code simple, some is a bit different. At this point it is likely that outstanding features will not get added, though it is readily extendable, so others can do so.
 
 See [here](The-Text-Processor).
 
@@ -33,7 +33,9 @@ See [here](Save-Load).
 
 ### Change scripts
 
-These are very useful, but I do not know if they can be implemented. It may be we do not need them (as much?) if we use function attributes. If you have a torch, rather than have the "light" attribute change when the "switchedon" state changes, have a light function that returns a value depending on "switchedon".
+These are very useful in Quest 5, but I do not know if they can be implemented. It may be we do not need them (as much?) if we use function attributes. If you have a torch, rather than have the "light" attribute change when the "switchedon" state changes, have a light function that returns a value depending on "switchedon".
+
+Having played around with Quest 6 somewhat, I am increasingly of the opinion that these are unnecessary.
 
 ### UNDO
 
