@@ -42,12 +42,21 @@ createItem("Arthur",
     suspended:true,
     properName:true,
     agenda:[
-      "giveText:Arthur stands up and stretches.", 
-      "giveText:'I'm going to find Lara, and show her the garden,' says Arthur.:'Whatever!'", 
+      "text:Arthur stands up and stretches.", 
+      "text:'I'm going to find Lara, and show her the garden,' says Arthur.:'Whatever!'", 
       "walkTo:Lara:'Hi, Lara,' says Arthur. 'Come look at the garden.'",
       "joinedBy:Lara:'Sure,' says Lara.",
-      "walkTo:garden:'Look at all the beautiful flowers,' says Arthur.",
+      "walkTo:garden:inTheGardenWithLara:'Look at all the beautiful flowers,' says Arthur.:Through the window you see Arthur say something to Lara.",
+      "text:Lara smells the flowers.",
     ],
+    inTheGardenWithLara:function(arr) {
+      if (this.here()) {
+        msg(arr[0]);
+      }
+      if (game.player.loc === "dining_room") {
+        msg(arr[1]);
+      }
+    },
     talkto:function() {
       msg("'Hey, wake up,' you say to Arthur.");
       this.suspended = false;
@@ -58,4 +67,44 @@ createItem("Arthur",
 );
 ```
 
-Note that the talkto attribute sets "suspended" to false so the agenda will run, but it also pauses the NPC, so he does nothing this turn.
+Note that the "talkto" attribute sets "suspended" to false so the agenda will run, but it also pauses the NPC, so he does nothing this turn.
+
+Also, the `walkTo` agenda item uses a function, "inTheGardenWithLara". The agenda system checks if the third value is a function of the NPC, and will run it, passing the remaining values to it as an array. In this case this is used to give a different message depending on whether the player is there in the garden or can see it through the window.
+
+
+### Agenda functions
+
+_text:_   Print the array as text if the player is here, otherwise nothing happens. Used by several other functions, so this applies to them too.
+
+_setItemAtt:_ Sets one attribute on the given item, it will guess if Boolean, integer or string. The first value is the item name, the second the attribute name, the third the value. The rest are passed to _text_.
+
+_wait:_ Do nothing for one turn.
+
+_waitForPlayer:_ Wait until the player is here, then print the rest of the array using _text_. This may be repeated any number of times.
+
+_joinedBy:_ The first value should be the name of an NPC. The named NPC will become a follower of this NPC. The other values are passed to _text_.
+
+_joining:_ The first value should be the name of an NPC. The this NPC will become a follower of the named NPC. The other values are passed to _text_.
+
+_disband:_ All followers of this NPC stop being followers. All the values are passed to _text_.
+
+_moveItem:_ Moves the given item to the location. The first value is the item name, the second the location name. The rest are passed to _text_.
+
+_moveTo:_ Moves this NPC directly to the location (i.e., it will take one turn to get there no matter the distance or even whether there are connecting rooms). A message will be printed in the player is at the origin of destination. The other values are passed to _text_.
+
+_patrol:_ Moves this NPC on a patrol route. Each value should be a room on that route, and the NPC will jump from one to the next in a single turn using the _moveTo_ action (so the same rules apply). The NPC will continue to patrol indefinitely. To temporarily stop the NPC patrolling you can send his "suspended" attribute to true. To permanently stop it, and allow the next item in the agenda to be used, remove this from the agenda array: `npc.agenda.shift();`.
+
+_walkRandom:_ Moves this NPC to a random connected location (i.e., a location connected to its current location via an exit that is neither hidden nor locked). A message will be printed in the player is at the origin of destination. This will repeat indefinitely. If there are no available exits, then the other values are passed to _text_, and this action will terminate (the NPC will move on to the next action on the agenda).
+
+_walkTo:_  Move to the given location, using available, unlocked exits, one room per turn, then print the rest of the array as text. Use "player" to go to the room the player is in (if the player moves, the NPC will head to the new position, but will be omniscient!). Use an item (i.e., an object not flagged as a room) to have the NPC move to the room containing the item. This may be repeated any number of turns until the NPC reaches the destination. An error will be thrown if the destination is not reachable.
+
+### Custom agenda functions.
+
+You can add your own functions to the `agenda` object like this (in the file code.js):
+```
+agenda.myCustomAgendaAction = function(npc, arr) {
+  // do stuff
+  return true;
+}
+```
+If it returns `true`, this action will get removed from the NPCs agenda, if it returns `false` it is not removed, and next turn this action will get repeated.
