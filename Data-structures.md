@@ -13,11 +13,13 @@ The advantage of using a dictionary is there is no chance of a name collision. T
 
 # game
 
-Some transitory game values are stored in a dictionary called `game` for convenience. You should not expect this to be saved. It should be reset whenever the player changes rooms with `game.update()`, and when the lighting changes and possibly other times too. If the player object changes... hmm, that will be a problem. Don't do that!
-
+Some transitory game values are stored in a dictionary called `game` for convenience. It should be reset whenever the player changes rooms with `game.update()`, and when the lighting changes and possibly other times too. If the player object changes... hmm, that will be a problem. Don't do that!
+```
 game.player
 game.room
 game.dark
+```
+The `game` object is in `w` so string, integer and Boolean attributes will get saved.
 
 # commands
 
