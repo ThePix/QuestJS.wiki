@@ -10,11 +10,13 @@ There are a surprising number of attributes just to give an item a name! The onl
 
 This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, but if it changes to something that is already in use, things will go badly, and it is probably a bad idea anyway!
 
-A name can only include the letters, digits and underscores. I suggest using lower case, except for proper names, which should be capitalised, and substituting spaces for underscores.
+A name can only include the letters, digits and underscores. I suggest using lower case, except for proper names, which should be capitalised, and substituting spaces for underscores (so the alias will be set properly).
 
 ### `alias`
 
 An alternative name, this is what Quest will match against when the player types a command. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces.
+
+You should capitalise proper names and use lower case otherwise so they are displayed properly.
 
 ### `listalias`
 
@@ -22,7 +24,7 @@ This is what is displayed in the pane on the left. It is not used when trying to
 
 ### `regex`
 
-A regular expression allowing alternative names to be matched. The parser will consider a match with this or the name to be good. Otherwise a partial match with the name will be taken as a poor match.
+A regular expression allowing alternative names to be matched. The parser will consider a match with this or the alias to be good. Otherwise a partial match with the alias will be taken as a poor match.
 
 ### `pluralAlias`
 
@@ -38,7 +40,11 @@ You can use this to override how Quest adds "a" to an item. By default, nothing 
 
 ### `byname(options)`
 
-A function that returns a string; the alias. This should be able to take a string, either "the" or "a", and a Boolean. It should return the item alias with the given prefix as appropriate. If the Boolean is true, you should append any modifiers (for a container, what is in it, for a light source that it is providing light, etc.).
+A function that returns a string; the alias. The options parameter should be a dictionary; the following entries are currently recognised (all are optional):
+
+* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (as appropriate)
+* modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
+* count: The count (of a COUNTABLE) to be prepended to the name
 
 This is built-in, but you might want to override for items that have an alias that changes. For example:
 
@@ -51,7 +57,7 @@ This is built-in, but you might want to override for items that have an alias th
       },
 ```
 
-The "article" attribute of options can be set to "the" or "a" or nothing. The "modified" attribute indicates whether we want to note its state. You can add your own options too.
+You can add your own options too.
 
 ### `pronouns`
 
@@ -212,7 +218,7 @@ Note there there is nothing special about a turnscript item. You could add these
 
 The TURNSCRIPT template creates a turnscript that runs all the time and is invisible to the player.
 
-### `teakable`, `player`
+### `takeable`, `player`
 
 Boolean flags.
 
