@@ -34,4 +34,10 @@ Semi-colons are optional in JavaScript. This seems to be something that a lot of
 
 I generally prefer to use // for comments, and only to use /* and */ when commenting out a block of code temporarily.
 
-Related, if I decide a block of code is not needed, I will block it off first and make sure it really is not used. Ifyou find a commented out block of code, that is probably the reason.
+Related, if I decide a block of code is not needed, I will block it off first and make sure it really is not used. If you find a commented out block of code, that is probably the reason.
+
+# Language support
+
+I try to build in support for other languages, which means using a constant or function defined in lang-en.js, rather than hard-coded in the lib file.
+
+The exception to this is error messages produced by bugs in the game. Quest 5 error messages are in English only (though most make little sense anyway), so there is precedent. I would like error messages to be as useful as possible, and that potentially means a lot of them, and to make them traceable, they should be unique. That is much easier if they are just in English. In theory the player will never see them; these are only reporting bugs.
