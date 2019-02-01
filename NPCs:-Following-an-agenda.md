@@ -80,7 +80,9 @@ _setItemAtt:_ Sets one attribute on the given item, it will guess if Boolean, in
 
 _wait:_ Do nothing for one turn.
 
-_waitForPlayer:_ Wait until the player is here, then print the rest of the array using _text_. This may be repeated any number of times.
+_waitFor:_ If the first value is a function attribute of the NPC, the other values are passed to that function. If the function retirns `true`, this will be removed from the agenda, otherwise it will stay there to be called again next turn.
+
+If the first value is _not_ a function attribute of the NPC, wait until the object named in the first value (or the player, if the first value is "player") is here, then print the rest of the array using _text_. This may be repeated any number of times.
 
 _joinedBy:_ The first value should be the name of an NPC. The named NPC will become a follower of this NPC. The other values are passed to _text_.
 
