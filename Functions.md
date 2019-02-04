@@ -19,7 +19,7 @@ msg(prefix(item, isMultiple) + "Okay.");
 Creates a string from an array. If the array element is a string, that is used, if it is an item, its byname is used (and passed the `options`).
 
 Options:
-* article:    "the" or "a", defaults to none (see byname)
+* article:    DEFINITE (for "the") or INDEFINITE (for "a"), defaults to none (see byname)
 * sep:        separator (defaults to comma)
 * lastJoiner: separator for last two items (just separator if not provided)
 * modified:   item aliases modified (see byname) (defaults to false)
@@ -53,12 +53,12 @@ Returns the correct form of the given verb (string) for the given item.
 
 ### function pronounVerb(item, verb, capitalise)
 
-Returns a string containing the pronoun for the item with the verb conjugated, capitalised with "capitalise" is true.
+Returns a string containing the pronoun for the item with the verb conjugated, capitalised if "capitalise" is true.
 
 
 ### function nounVerb(item, verb, capitalise)
 
-Returns a string containing the alias for the item with the verb conjugated, capitalised with "capitalise" is true.
+Returns a string containing the alias for the item with the verb conjugated, capitalised if "capitalise" is true.
 
 ### function toWords(number)
 
@@ -147,16 +147,6 @@ function isObvious(item, options) {
 
 # Object functions
 
-### function getPlayer()
-
-Gets the player object. This is the first item found with player set to true. Quest keeps a note of the current player in the global variable "player", and generally it is better andeasier to use that.
-
-
-### function getCurrentRoom()
-
-Gets the room the player is in.
-
-
 ### function getCommand(name)
 
 Gets the command with the given name.
@@ -185,31 +175,35 @@ There are various output functions, reflecting the different types of messages t
 Print out the given text. The params and cssClass are optional. The params will be passed to the text processor.
 
 
-### function metamsg(s)
+### function metamsg(s, params)
 
-Print out the given text. This should be used for messages to the player about the game, rather than about the game world, for example in response to HELP.
+Print out the given text. This should be used for messages to the player about the game, rather than about the game world, for example in response to HELP. The params will be passed to the text processor.
 
 
-### function errormsg(errno, s)
+### function errormsg(s)
 
-Print out the given text. This should be used for error messages. Note that the text must have a number before it, indicating the types of error. These could be:
+Print out the given text. This should be used for error messages that indicate bug. If your game is free of bugs, the player will never see this.
 
-const ERR_QUEST_BUG = 21;   // A bug in Quest I need to sort out
-const ERR_GAME_BUG = 22;    // A bug in the game the creator needs to sort out
-const ERR_PARSER = 23;      // Player is typing something unintelligible
-const ERR_PLAYER = 24;      // Player is typing something not allowed
-const ERR_TP = 25;
+Does not use the text processor.
 
-function debugmsg(dbgno, s) 
 
-Print out the given text. This should be used for debugging messages, and will not be printed in DEBUG is `false`. Note that the text must have a number before it, indicating the types of error. These could be:
+### function parsermsg(s)
 
-const DBG_PARSER = 21;      // Debug message from the parser
-const DBG_UTIL = 22;        // Debug message from util
+Print out the given text. This should be used for messages that indicate the parser has failed to understand what the player is typing.
 
-function heading(level, s) 
+Does not use the text processor.
 
-Print out the given text as a heading. Note that the text must have a number before it, indicating the types of heading, from 1 (highest) to 6 (lowest). This uses the standard H1 to H6 HTML headings.
+
+### function debugmsg(s) 
+
+Print out the given text. This should be used for debugging messages when trying to work out why something is not working as it should, and will not be printed if DEBUG is `false`. During testing, this is neither printed and not saved.
+
+Does not use the text processor.
+
+
+### function heading(level, s, params) 
+
+Print out the given text as a heading. Note that the text must have a number before it, indicating the types of heading, from 1 (highest) to 6 (lowest). This uses the standard H1 to H6 HTML headings. During testing, this is neither printed or saved.
 
 
 ### function printOrRun(item, attname, isMultiple)
@@ -217,10 +211,10 @@ Print out the given text as a heading. Note that the text must have a number bef
 If attname is:
 
 * a string attribute, then it is printed (using `msg`) and `true` returned.
-* a function attribute it is called, and the result of the function returned.
+* a function attribute, then it is called, and the result of the function returned.
 * an array attribute, then each element of the array will be printed or called.
 * an array, then each element of the array will be printed or called.
-* a function it is called, and the result of the function returned.
+* a function, then it is called, and the result of the function returned.
 * not an attribute, then it is printed as is, and true returned.
 
 If isMultiple is true, the object name is prefixed.
@@ -240,3 +234,12 @@ showMenu('What is your favourite color?', ['Blue', 'Red', 'Yellow', 'Pink'], fun
    msg("You picked " + result + ".");
 });
 ```
+
+### function showDropdown(title, options, fn)
+
+Functionally identical to showMenu, but instead of a list of hyperlinks, you get a dropdown list.
+
+
+### function cmdLink(command, str)
+
+Returns an HTML string, a hyperlink that has the `str` as text and will rn the command when clicked.
