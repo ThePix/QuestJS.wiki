@@ -1,4 +1,4 @@
-... Continued from [Conversations](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-NPC-Conversations).
+... Continued from [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands).
 
 Let us suppose the charger is made up of two sub-components, a compartment and a button. To charge the torch, the player needs to put the torch in the compartment and then press the button.
 
