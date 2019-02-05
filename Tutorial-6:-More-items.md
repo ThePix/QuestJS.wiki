@@ -34,59 +34,60 @@ The "byname" is what Quest 6 uses to decide what to call an item. It takes two p
 
 You should now be able to grab the torch, open the trapdoor, go down to the basement and turn on the light.
 
-Let us suppose the torch has limited power, and will die after so many turns. We need a turnscript! A turnscript is something that can exist on its own (in which case, use the TURNSCRIPT template), but they can also be attached to other things. We will attach ours to the torch. In fact, we add four new attributes: three functions and a number.
+Let us suppose the torch has limited power, and will die after so many turns. We need a turnscript! A turnscript is something that can exist on its own, but they can also be attached to other things. We will attach ours to the torch. In fact, we add four new attributes: three functions and two numbers.
 
 ```
-createItem("torch",
-  TAKABLE(),
+createItem("flashlight",
+  TAKEABLE(),
   SWITCHABLE(false),
-  { loc:"lounge", examine:"A small black torch.", alt:["flashlight"], 
-    byname:function(def, modified){
-      var res = this.alias;
-      if (def) {
-        res = def + " " + this.alias;
-      }
-      if (this.switchedon && modified) {
-        res += " (providing light)"; 
-      }
+  { loc:"lounge", examine:"A small black torch.", regex:/^torch$/, 
+    byname:function(options) {
+      let res = this.alias;
+      if (options.article) { res = (options.article === DEFINITE ? "the" : "a") + " " + this.alias; }
+      if (this.switchedon && options.modified) { res += " (providing light)"; }
       return res;
     },
     lightSource:function() {
       return this.switchedon ? LIGHT_FULL : LIGHT_NONE;
     },
-    runTurnscript:function() {
+    eventPeriod:1,
+    eventIsActive:function() {
       return this.switchedon;
     },
-    turnscript:function() {
+    eventScript:function() {
       this.power--;
-      if (this.power == 2) {
+      if (this.power === 2) {
         msg("The torch flickers.");
       }
       if (this.power < 0) {
-        msg("The torch flickers and dies.");
+        msg("The torch flickers and dies.{once: Perhaps there is a charger in the garage?}");
         this.doSwitchoff();
       }
     },
     checkCanSwitchOn () {
       if (this.power < 0) {
-        msg("The torch flickers and dies.");
+        msg("The torch is dead.");
         return false;
       }
       return true;
     },
-    power:3,
+    power:5,
+  },
 );
+
 ```
 
 > JavaScript uses `&&` instead of `and` in conditional statments (and `||` instead of `or`, `!` instead or `not`).
 
 > You can use `++` to increase a number by 1 and `--` to decrease it by 1,
 
-The number records how much power is left. I have set that to 3 just so we can test the torch easily.
+The "power" number records how much power is left. I have set that to 5 just so we can test the torch easily.
 
-The "runTurnscript" function is how Quest decides if the turnscript should run. We want it to run if the torch is on, so we just return the value of the "switchedon" attribute.
+The "eventIsActive" function is how Quest decides if the turnscript should run. We want it to run if the torch is on, so we just return the value of the "switchedon" attribute.
 
-The "turnscript" function is the actual turnscript. The first line reduces the power by 1. Then we check the value and react accordingly. If the power is getting low, we give a warning. If it gets to zero, a message and turn off the torch.
+The "eventScript" function is the actual turnscript. The first line reduces the power by 1. Then we check the value and react accordingly. If the power is getting low, we give a warning. If it gets to zero, a message and turn off the torch.
+
+The "eventPeriod" attribute makes the script run every turn (if it was 3, it would run every three turns).
 
 The "checkCanSwitchOn" function is used by the SWITCHABLE template before turning on an item. If it returns `false`, the item cannot be turned on (broken, out of power, whatever).
 
