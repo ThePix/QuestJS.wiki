@@ -1,40 +1,77 @@
 The settings.js file gives the creator the opportunity to modify the game to his or her liking.
 
-# Simple Constants
+### Simple Constants
 
 The first section is a set of constants.
 
 ```
 const TITLE = "A First Step...";
-const PANES = 'Left';  //Can be set to Left, Right or None.
+const AUTHOR = "The Pixie"
+const VERSION = "1.1";
+const THANKS = ["Kyle", "Lara"];
+```
+Basic info about your game.
+
+```
+// UI options
+const PANES = 'Left'; 
 const COMPASS = true;
-const STATUS_PANE = "Status";  // Set to false to turn off
-const STATUS_WIDTH_LEFT = 120; // How wide the columns are in the status pane
+const DIVIDER = "div.png";
+const STATUS_PANE = "Status";
+const STATUS_WIDTH_LEFT = 120;
 const STATUS_WIDTH_RIGHT = 40;
+```
+The `PANES` value can be set to "Left", "Right" or "None". If set to anything else, the panes will be hidden, and still get drawn. Setting the value to "None" stops them getting draw at all, so will be faster (though doubtful anyone will notice).
+
+The `COMPASS` value turns the compass on or off. The `DIVIDER` is the name of an image file in the `images` folder. This will be inserted between each component of the panes.
+
+The `STATUS_PANE` value sets the name of the status pane. Set to `false` to turn it off. The status values will be set out in a table to keep values neatly aligned, use `STATUS_WIDTH_LEFT` and `STATUS_WIDTH_RIGHT` to adjust the column widths.
+
+```
+const USE_DROPDOWN_FOR_CONV = true;
+const FAILS_COUNT_AS_TURNS = false;
+const LOOK_COUNTS_AS_TURN = false;
+```
+If `USE_DROPDOWN_FOR_CONV` is `true`, conversation topic  for NPCs will bve preseted in a dropdown box, which can be navigated with the arrow keys. Otherwise a series of hyperlinks will be displayed.
+
+I think if the player fails to do something, say trying to go through an exit when there is no exit, that does not count as a turns script. If you disagree, set `FAILS_COUNT_AS_TURNS` to `true`. I also think that looking at the room should not take a turn (but looking an object should); if you think LOOK should take a turn, set `LOOK_COUNTS_AS_TURN` to `true`.
+
+```
 const TEXT_INPUT = true;
 const CURSOR = ">";
-const LANG_FILENAME = "lang-en.js";  // set to the language file of your choice
-const DEBUG = true;
-const CMD_ECHO = true;               // echo commands to the screen
+const CMD_ECHO = true;
 ```
 
-Hopefully these are self-explanatory.
+The `TEXT_INPUT` value determines if the command bar is present, i.e., the player can type commands. If so, then `CURSOR` is used as the cursor. If `CMD_ECHO` is true, the text the player typed is displayed. By default, this will be in a different colour to other text. I think that help make clear what is new text, especially useful if something happens when a player leaves a new room, as that will be displayed above the room name. You can change the style of the "inputtext" class in style.css if you prefer otherwise.
 
-# Other constants
+```
+const LANG_FILENAME = "lang-en.js";
+```
+Sets the language file (which must be in the "lang" directory).
 
-The second section defines the room template and the status and inventories for the panes. Again these are constants, but now in the form of an array, with one entry per list. 
+```
+const DEBUG = true;
+```
+No debugging messages (`debugmsg`) will be displayed if this is false.
+```
+const PARSER_DEBUG = false;
+```
+If this is true, the parser will give a message showing how it understood the command the player typed.
+```
+const SPLIT_LINES_ON = "<br>";
+```
+Text you send to `msg` will be broken into separate lines, separated on this. This example uses (what is effectively) the Quest 5 separator.
 
-### The room template
-
-The ROOM_TEMPLATE constant defines how the room description is displayed. It is an array, with each element of the array corresponding to one line of description.
+### Room template
 
 ```
 const ROOM_TEMPLATE = [
   "%",
-  "You can see {objects}.",
+  "You can see {objects} here.",
   "You can go {exits}.",
-]
+];
 ```
+The ROOM_TEMPLATE constant defines how the room description is displayed. It is an array, with each element of the array corresponding to one line of description.
 
 In this example, the description itself, denoted by a string with just a percentage sign in it, will be displayed first. The list of objects and exits use text processor directives. Here is an alternative with exits and objects on a single line:
 
@@ -97,23 +134,21 @@ const INVENTORIES = [
 ];
 ```
 
+### The `intro` function
+
+Use this to display text at the start to introduce your game. The player will be able to see the text repeated using the INTRO command (the idea is the blind players can turn on SPOKEN and then reply the introduction; it is not possible to have the game spoken from the start).
+
+The function can be empty, but it must be present.
+
 ### The `setup` function
 
-The last section is the `setup` function. This is run at the start of the game, after the title has been printed, but before the player has been put into the first room.
-
-```
-// This function will be called at the start of the game, so can be used
-// to introduce your game.
-setup = function() {
-  msg('This is a test of what we can do.');
-}
-```
+The last section is the `setup` function. This is run at the start of the game, after the title has been printed, but before the player has been put into the first room. You can use this to set up variables.
 
 The function can be empty, but it must be present.
 
 ### Dialog
 
-This part is option. It will not be applicable to most games and is rather more involved to set up.
+This part is optional. It will not be applicable to most games and is rather more involved to set up.
 
 Occasionally we want to allow the player to customise her character before starting the game. We can do that here, using a JQuery dialog. I am just going to provide an example, and a relatively simple one at that. Note that the creator can set `DISABLED ` to true while testing, and have some default values set. If you have a large number of fields, the best way is to use a single dialog box, with tabs or buttons so the player can move between them.
 
