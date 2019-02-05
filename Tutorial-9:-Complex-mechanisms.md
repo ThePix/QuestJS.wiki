@@ -116,3 +116,5 @@ The torch then needs a "chargeResponse" function that looks like this (just show
   },
 );
 ```
+
+... Continues in [Countables](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Countables)
