@@ -2,13 +2,13 @@ The system is made up of numerous files in a number of folders.
 
 # Folders
 
-The top level has the page.html file which is what the player actually see. The style.css file is also here.
+The top level has the page.html file which is what the player actually see.
 
 * game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder
 * images: Image files
 * lang: Language files (authors can select the language in settings.js)
 * lib: Other JavaScript files
-* test: You can put unit tests in here in tests.js. This folder should not be included when zipping up your game to publish (but ensure DEBU is set to false in settings.js
+* test: You can put unit tests in here in tests.js. This folder should not be included when zipping up your game to publish (but ensure DEBUG is set to false in settings.js
 
 
 # User Interface
@@ -23,39 +23,50 @@ Should be entirely language neutral.
 
 This is the actual web page. It loads in the other files, and besides that is pretty basic. The language file that is loaded is set in another file (settings.js).
 
-### `style.css`
+### `game\style.css`
 
 The CSS styles. These can be edited by uses to change the look-and-feel.
 
-### `io.js`
+### `lib\io.js`
 
 The JavaScript relating to input and output.
+
+### `lib\text.js`
+
+The text processor.
+
+### `lib\saveload.js`
+
+Files relating to saving and loading a game.
 
 
 # World Model
 
-The world model is a set of objects that define some default behaviour in world.js. The world itself is an array of objects. Objects can be given templates (dictionaries or functions that return dictionaries) to give standard behaviour, such as takable or wearable.
+The world model is a set of objects that define some default behaviour in world.js. The world itself is an array of objects. Objects can be given templates (dictionaries or functions that return dictionaries) to give standard behaviour, such as takeable or wearable.
 
 Objects are referenced by their name attributes, which are strings. References to objects are by the name as a string. The player's current location, for example, is it the object's "loc" attribute, as a string.
 
-### `data.js`
-
-The creator's world is here. Each room or item is created via `createObject` or `createItem` (which calls `createObject`).
-
-### `world.js`
+### `lib\world.js`
 
 Various functions that relate to the world model.
 
-### `template.js`
+### `lib\templates.js`
 
 A template is a dictionary (or function that returns a dictionary). Creators can give a template to an object to add default behaviour, such as wearable.
 
+### `lib\defaults.js`
+
+The three basis templates, object, item and room.
+
+### `lib\npc.js'
+
+The NPC template (also TOPIC). Note that this file can be omitted if there are no NPCs in a game.
 
 # Parser
 
 Having had a quick read around, I can find no better way to parse player input than searching through an array of commands and testing regexs. JavaScript supports regexs exactly as Quest does (as far as I can tell), so these can be copied straight across. Translating patterns is not straight forward. For example, "get #object#;take #object#" needs to become /^(get|take) (?<object>.*)$/. Tricking if you have multiple objects.
 
-### `parser.js`
+### `lib\parser.js`
 
 Unlike Quest 5, the parser in context sensitive, and will try to guess what you mean based on the objects present. The parser will get all the commands with a matching Regex, then try and match objects, and score each from that, and will go with the highest scoring. You can add a score to a command to make it higher (or lower) priority.
 
@@ -67,7 +78,7 @@ An array of commands. Many of the commands hand off the real work to the item, w
 
 ### `command.js`
 
-JavaScript to support functions.
+JavaScript to support functions (such as class definitions).
 
 # Editor
 
@@ -99,4 +110,20 @@ Creators can customise the nature of their game by changing this.
 
 This contains all the language-specific text (in theory). Creators would point Quest to it in "settings.js", but should not need to change it otherwise.
 
+# The Author's Content
 
+### `game\data.js`
+
+The creator's world is here. Each room or item is created via `createObject` or `createItem` (which calls `createObject`).
+
+### `game\code.js`
+
+The creator's code, other than items and rooms, goes in here.
+
+### `game\settings.js`
+
+Configuration for the game.
+
+### `game\style.css`
+
+CSS data.
