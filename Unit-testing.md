@@ -1,0 +1,52 @@
+For my own peace of mind, I have developed a unit testing regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected.
+
+This means that if I discover a better way t do something, after I have implemented it, I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you should consider too.
+
+Your tests should go in a file called "test/tests.js". When you come to release your game, set DEBUG to false in "game/settings.js", and then you can skip the entire "test" folder.
+
+All the tests need to go inside a function called "tests" in the "test" object. Here is a simple example:
+
+```
+"use strict";
+
+test.tests = function() {
+  test.title("Simple object commands");
+  test.assertCmd("i", "You are carrying a knife.");
+  test.assertCmd("get knife", "You have it.");
+  test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",]);
+}
+```
+
+The `test.title` function just says what this section of the tests is. If you get an error, it will report which test number in which section was at fault, so the title is just a way to find the offending test faster.
+
+The `test.assertCmd` function runs the command, and compares the output with what was expected. The first parameter is the command, just as the player might type it. The second parameter is the expected response, and can be either a string for an exact match or a regular expression. It can also be an array of strings and/or regular expressions for commands that output more than one paragraph, as in the third one above.
+
+You should test failures too! It is important that you test that the player cannot do things she should not. In the second test above, we are testing the player cannot get the knife.
+
+
+### Menus
+
+To handle a menu, you must first set `test.menuResponseNumber` to the number of the response.
+```
+  test.menuResponseNumber = 1;
+  test.assertCmd("speak to lara", /^You tell Lara/);
+``
+
+
+
+### Other than commands
+
+You can also just test the game state or the product of a function. Here is an example that tests locking and hiding exits. The `test.assertEqual` compares an expected value against the actual value, while `test.assertMatch` compares a regular expression against a string. Note that it is often help to set up the situation first.
+```
+  test.title("Lock and hide");
+  const room = w.far_away;
+  test.assertEqual(true, room.hasExit("north"));
+  test.assertEqual(true, room.hasExit("north", true));
+  test.assertEqual(false, room.setExitLock("northeast", true));
+  test.assertEqual(true, room.setExitLock("north", true));
+  test.assertEqual(false, room.hasExit("north", true));
+  test.assertEqual(true, room.hasExit("north"));
+  room.templatePreSave();
+  const landh = room.getSaveString();
+  test.assertMatch(/customSaveExitnorth\:\"locked\/\"/, landh);
+```
