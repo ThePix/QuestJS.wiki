@@ -36,6 +36,8 @@ I generally prefer to use // for comments, and only to use /* and */ when commen
 
 Related, if I decide a block of code is not needed, I will block it off first and make sure it really is not used. If you find a commented out block of code, that is probably the reason.
 
+Best practice is to use `const` to declare any variable that does not change and `let` if it does. There should be no reason to use `var`.
+
 # Language support
 
 I try to build in support for other languages, which means using a constant or function defined in lang-en.js, rather than hard-coded in the lib file.
