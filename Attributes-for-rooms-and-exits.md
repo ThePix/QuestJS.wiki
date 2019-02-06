@@ -39,9 +39,9 @@ If your description is not a simple string, you can still fake objects in it, ju
 
 ### Compass direction
 
-Can be a string (name of a room), a function (script) or an `Exit` object.
+An `Exit` object.
 
-If a function, it should accept one parameter; the person moving. This will usually be the player, but could be an NPC if your game allows that (and if it does, it is up to you to ensure it responds accordingly).
+Note that the attribute names depend on what you have set in EXITS, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language. Or if your game is set on a ship, and you are using "post" and "starboard", the attributes will be "post" and "starboard".
 
 Create an exit like this:
 ```
@@ -59,9 +59,9 @@ The "use" attribute is a script that is run when the player uses the exit. In th
   }}),
 ```
 
-You can also use your own (it will be sent he exit itself, the character using it and the direction as parameters).
+You can also use your own (it will be sent the exit itself, the character using it and the direction as parameters).
 
-Note that currently the state of an exit is not saved, so, as above, its state should be linked to an item or room.
+Note that exits are not saved, so any attributes set on the exit, as opposed to the room, will not get saved. That said, the "locked" and "hidden" attributes WILL get saved, as they get added to the room before the room is saved. However, the best solution may be to link the state of the exit to an item or room, as in the example above.
 
 ### `lightSource()`
 
