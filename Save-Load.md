@@ -10,9 +10,7 @@ The player can use the DIR command to see a list of save games, and DEL command 
 
 # Saving data
 
-The actual data saved is the attributes of each item, excluding functions and objects (in fact, currently only strings, Booleans and integers). If "examine" and "desc" are changed (and are strings), this must be flagged so these attributes get saved by setting "mutableExamine" or "mutableDesc" to true for that object.
-
-If an object has a "customSave" function, this will be called before hand, and you could use that to create a new string attribute encoding another data type. The "customLoad" function, called after loading, can be used to go the other way.
+The actual data saved are the attributes of each item, excluding functions and objects (in fact, currently only strings, Booleans and integers). If "examine" and "desc" are changed (and are strings), this must be flagged so these attributes get saved by setting "mutableExamine" or "mutableDesc" to true for that object.
 
 Data for each object is separated by a vertical bar. Each object is stored as the object name, followed by an equals, followed by the data. The data should be encoded by the item's "getSaveString". By default each name-value pair is stored separated by a semi-colon, with a colon between the name and the value, and values that are strings in double quotes.
 
@@ -20,12 +18,24 @@ Note that symbols used for formatting are escaped using multiple @ symbols, for 
 
 # Loading data
 
-To load data, it would be necessary to load the game first, and then over-write all values (including "examine" and "desc" if saved).
+When loading data, the system over-writes the values on existing objects. This means that if you have deleted an object in your game during play, and the player then loads a game, that object will still be deleted (and in fact you will get an error). If you have created an object during play, the object will still be there after loading (in fact an error message will be displayed when the object is created if done via the create functions).
+
+You can create clones, as discussed later.
+
+# Customising for other attributes
+
+If an object has a "preSave" function, this will be called before hand, and you could use that to create a new string attribute encoding another data type. The "postLoad" function, called after loading, can be used to go the other way. For templates, use "templatePreSave" and "templatePostLoad". This should call preSave and postLoad respectively. This means that a template can be customised but still allow authors to add their own customisation. Note that we need to be carefully that templates with "templatePreSave" are not combined in one item - if they are only one "templatePreSave" will apply. Currently ROOM, COUNTABLE and NPC are the only templates that do this.
 
 # New items
 
-This means you cannot _create_ new items during play, as they will not have any functions. However, you can _clone_ objects. When the play does LOAD, all existing clones are deleted before hand. Once the original objects are re-loaded, the clones can be re-created (clones have a "clonePrototype" attribute that points to the original, and gets saved as the name).
+This means you cannot _create_ new items during play, as they will not have any functions. However, you can _clone_ objects. When the player does LOAD, all existing clones are deleted before hand. Once the original objects are re-loaded, the clones can be re-created (clones have a "clonePrototype" attribute that points to the original, and gets saved as the name).
 
-# Interface
+# What is saved?
+
+As mentioned, by default only strings, integers and Booleans get saved. It should also be noted that only objects directly in `w` will be saved. That does include the `game` object, and obviously items, NPCs, rooms and events are all in `w`. It does not include, for example, exits.
+
+# Possible issues...
 
 How do we ask the player if she wants to save/load if no command bar?
+
+Can custom save attributes hang around from a previous save? For example, if we save an NPC with an agenda, then later the agenda is deleted, if we save again the old agenda will be saved.
