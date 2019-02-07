@@ -97,6 +97,8 @@ For all the options see [here](https://developer.mozilla.org/en-US/docs/Web/Java
 
 Use the `getDateTime()` function to get the current game time as a string.
 
+Note that Quest 6 cam handle dates about a quarter of a million years into the future or past, beyond that it will become less and less accurate (but may get confused by changes to the calender, for example at the missing days of 1752!).
+
 ```
 let EXITS
 ```
