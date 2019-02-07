@@ -80,7 +80,7 @@ const DATE_TIME_OPTIONS = {
 ```
 These all relate to tracking time, so can be ignored if that is not something you want to do. `SECONDS_PER_TURN` controls how much time passes each turn; in this case 1 minute per turn. You can modify `game.elapsedTime` on a case-by-case basis for fine control. `DATE_TIME_START` is the moment the game starts. Note carefully the format, as it will complain if it cannot understand it. The `DATE_TIME_LOCALE` indicates how the date and time will be displayed (different calendars and numbering systems). Finally `DATE_TIME_OPTIONS` controls what is displayed. The example shown will give "Thursday 1:24 pm".
 
-Here is a second example, where each turn is only half a minute. Note that the start date and time is the moment the game was downloaded by the player.
+Here is a second example, where each turn is only half a minute. Note that the start date and time is the moment the game was downloaded by the player, and it uses 24 hour clock.
 
 ```
 const SECONDS_PER_TURN = 30;
