@@ -63,6 +63,41 @@ const SPLIT_LINES_ON = "<br>";
 Text you send to `msg` will be broken into separate lines, separated on this. This example uses (what is effectively) the Quest 5 separator.
 
 ```
+const SAVE_DISABLED = false;
+```
+You can disable saving the game. One reason to do that is so you can create objects on the fly. Another is to alienate players...
+
+```
+const SECONDS_PER_TURN = 60;
+const DATE_TIME_START = new Date('December 25, 2018 13:24:00');
+const DATE_TIME_LOCALE = 'en-GB';
+const DATE_TIME_OPTIONS = {
+  weekday:"long",
+  hour:"2-digit",
+  minute:"2-digit",
+  hour12: true
+};
+```
+These all relate to tracking time, so can be ignored if that is not something you want to do. `SECONDS_PER_TURN` controls how much time passes each turn; in this case 1 minute per turn. You can modify `game.elapsedTime` on a case-by-case basis for fine control. `DATE_TIME_START` is the moment the game starts. Note carefully the format, as it will complain if it cannot understand it. The `DATE_TIME_LOCALE` indicates how the date and time will be displayed (different calendars and numbering systems). Finally `DATE_TIME_OPTIONS` controls what is displayed. The example shown will give "Thursday 1:24 pm".
+
+Here is a second example, where each turn is only half a minute. Note that the start date and time is the moment the game was downloaded by the player.
+
+```
+const SECONDS_PER_TURN = 30;
+const DATE_TIME_START = Date.now;
+const DATE_TIME_LOCALE = 'en-GB';
+const DATE_TIME_OPTIONS = {
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+};
+```
+
+For all the options see [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString).
+
+Use the `getDateTime()` function to get the current game time as a string.
+
+```
 let EXITS
 ```
 
