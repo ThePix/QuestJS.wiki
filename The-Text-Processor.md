@@ -82,13 +82,22 @@ Is the player exactly forty? {if:player:age:40:yes:no}
 
 The `ifNot` directive is the same, but works in reverse.
 
-### isLessThan and isMoreThan
+### ifLessThan and ifMoreThan
 
-These are similar to "if" and "else", but can only be used with integer values.
+These are similar to "if" and "ifNot", but can only be used with integer values.
 
 ```
 Is the player forty or over? {ifMoreThan:player:age:39:yes:no}
 ```
+
+### ifHere and ifNotHere
+
+These are also similar to "if" and "ifNot", but depend on whether the named object is in the room (i.e., `isAtLoc` returns true and `display` is setto senery or higher.
+
+```
+This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
+```
+
 
 ### param
 
