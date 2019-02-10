@@ -33,6 +33,15 @@ To handle a menu, you must first set `test.menuResponseNumber` to the number of 
 ``
 
 
+### Cheating...
+
+Often you will only be interested in the first one or two paragraphs that get out put (you do not really want to test the list of objects and the list of exits every time you move to another room), so we have the `padArray` function. This takes an array of strings you do want to test, and adds a set number of generic arrays that match anything.
+
+```
+  test.assertCmd("e", test.padArray(["The kitchen is very messy."], 2));
+```
+You need to think carefully when this is appropriate to use; it is kind of cheating tests.
+
 
 ### Other than commands
 
