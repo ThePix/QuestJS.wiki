@@ -40,11 +40,17 @@ The `command` directive (or just `cmd`) will add a hyperlink; when clicked it wi
 
 ### exits and objects
 
-You can use `exits` and `objects` to get a list of available exists and a list of objects in the current room. These are useful for the room template.
+You can use `exits` and `objects` to get a list of available exists and a list of objects in the current room. These are useful for the room template. There is also an "objectsHere" directive that you can wrap the whole thing in so "You can see" only appears if there is actually something here.
+```
+const ROOM_TEMPLATE = [
+  "%",
+  "{objectsHere:You can see {objects} here.}",
+]
+```
 
-### once and notonce
+### once and notOnce
 
-Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notonce" is used, the text is only seen after the first time.
+Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notOnce" is used, the text is only seen after the first time.
 
 ### show
 
@@ -60,7 +66,29 @@ If the attribute is a function, it should return a string, and that will be used
 
 ### if and else
 
-Currently the `if` directive can only handle Boolean attributes. As with show, it needs the object name (or "player"), then the attribute name, then the string to show if true, then, optionally, the string to show it false. there is also an `else` directive which works in reverse.
+These will test the value of an attribute. It needs the object name (or "player"), then the attribute name.
+
+If the attribute is a Boolean (and if it does not exist, in which case it will be taken to have the value `false`) it then needs the string to show if true, then, optionally, the string to show it false.
+
+```
+Player has that odd thing: {if:player:someOddAtt:yes:no}
+```
+
+If the attribute is an integer or string, it needs the value to test against, before the values to show.
+
+```
+Is the player exactly forty? {if:player:age:40:yes:no}
+```
+
+The `else` directive is the same, but works in reverse.
+
+### isLessThan and isMoreThan
+
+These are similar to "if" and "else", but can only be used with integer values.
+
+```
+Is the player forty or over? {ifMoreThan:player:age:39:yes:no}
+```
 
 ### param
 
