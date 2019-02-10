@@ -104,3 +104,20 @@ If it return `true`, the player will be unable to see this exit.
 ### `msg`
 
 Used when the player uses the exit (if the default `use` script).
+
+### `display`
+
+Set `display` to `DSPY_SCENERY` (as with objects) to make an exit scenery (but hidden does not work this way, so not that much like objects!). Note that by default this will not get saved when the players saves the game, so do not change the value during play.
+
+An exit set to scenery will not appear on the compass rose.
+
+### `alsoDir`
+
+Sometimes you want an exit to be two (or more?) directions, for example, a staircase to the west could be used with UP or WEST. For a simple exit with no attributes, just create two exits. If more complicated, just create one, but add an `alsoDir` attribute. This should be an array listing all the other directions.
+```
+  west:Exit("cargo_bay", {
+    msg:"You walk down the narrow stair way to the middle deck.",
+    alsoDir:["up"],
+  }),
+```
+The added directions will be added as scenery. this means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
