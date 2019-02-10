@@ -64,7 +64,7 @@ HP={show:player:hitpoints}
 
 If the attribute is a function, it should return a string, and that will be used.
 
-### if and else
+### if and ifNot
 
 These will test the value of an attribute. It needs the object name (or "player"), then the attribute name.
 
@@ -80,7 +80,7 @@ If the attribute is an integer or string, it needs the value to test against, be
 Is the player exactly forty? {if:player:age:40:yes:no}
 ```
 
-The `else` directive is the same, but works in reverse.
+The `ifNot` directive is the same, but works in reverse.
 
 ### isLessThan and isMoreThan
 
