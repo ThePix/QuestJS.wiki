@@ -1,6 +1,6 @@
 Note that attributes will only be saved if they are string, integer or Boolean. Functions and objects will not be saved.
 
-Attributes of Exits are not currently saved.
+Attributes of Exits are not currently saved, except "locked" and "hidden".
 
 # Rooms
 
