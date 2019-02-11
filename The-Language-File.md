@@ -26,7 +26,7 @@ const ALL_EXCLUDE_REGEX = /^((all|everything) (but|bar|except)\b)/;
 ```
 Match "all but".
 ```
-const GO = "go to |goto |go |head |";
+const GO_PRE_REGEX = "go to |goto |go |head |";
 ```
 Note that this is actually a string, but will get added to the direction commands, so use the regex format.
 
