@@ -9,9 +9,9 @@ createItem("coin",
 );
 ```
 
-We have given it a name, "coin", then given it some default values from TAKABLE, which allows the player to pick it, then, in our own dictionary, customised it, specifically giving it a location and description. This is about as asic as it gets!
+We have given it a name, "coin", then given it some default values from TAKEABLE, which allows the player to pick it, then, in our own dictionary, customised it, specifically giving it a location and description. This is about as basic as it gets!
 
-It is another two items:
+Here are another two items:
 
 ```
 createItem("glass_cabinet",
@@ -31,7 +31,7 @@ createItem("ornate_doll",
 
 Note that the name cannot include spaces, so we give the proper name in the alias attribute. The doll's location is the name of the cabinet, not the alias.
 
-You can use more than one template. These books useboth TAKABLE and WEARABLE:
+You can use more than one template. These books useboth TAKEABLE and WEARABLE:
 
 ```
 createItem("boots", 
