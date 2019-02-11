@@ -58,6 +58,8 @@ The response can be a function rather than a string. It would be possible to add
 
 You can also do Tell/about in just the same way.
 
+If you choose to do this you should give the player some big hints about what an NPC should be asked about to complete the game AND try to cover all reasonable options. This makes this perhaps the most work, but it is properly open-ended, in the spirit of a parser game (unlike dynamic conversations, which are more in the spirit of a game book).
+
 ### Dynamic conversations
 
 A dynamic conversation uses items as conversation topics, with the topics getting displayed and hidden as the game progresses. We do not have to do anything to Mary except ensure she has no "speakto" attribute.
