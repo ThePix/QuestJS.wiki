@@ -2,12 +2,12 @@ So you want to create a simple game in Quest 6? Here is how.
 
 ### Editor
 
-You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has aload of other features too.
+You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too.
 
 
 ### Files
 
-The first step is getting the files you need, and in some of them removing the test code. Because this is under development, a couple of files have code in them that is specific to a test game and needs to be removed.
+The first step is getting the files you need. Because this is under development, a couple of files have code in them that is specific to a test game and needs to be removed.
 
 So first get all the files. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
 
@@ -40,7 +40,7 @@ Still in  "data.js", paste this in:
 ```
   createItem("me",
     PLAYER,
-    { loc:"lounge", alt:["me", "myself", "player"], examine: "Just a regular guy.", }
+    { loc:"lounge", regex:/^me|myself|player$/, examine: "Just a regular guy.", }
   );
 
   createRoom("lounge",
@@ -86,10 +86,8 @@ At this point we should have a working game. If you double-click the file "page.
 
 We better look quickly at what to do if it does not work. You need to open the developer tools in your browser. In Chrome that is under "More tool", In Firefox it is under "Web tools". MS Edge just has Developer Tools in the tools menu.
 
-You can use [CTRL]-[SHFT]-I as a short cut. Or [CTRL]-[SHFT]-J - though in Firefox, it looks a bit different, but you can also do [CTRL]-[SHFT]-K in Firefox. On a Mac, I guess that would be [Command]-[SHFT]-I.
+You can use [CTRL]-[SHFT]-I as a short cut. Or [CTRL]-[SHFT]-J - though in Firefox, it looks a bit different, but you can also do [CTRL]-[SHFT]-K in Firefox. On a Mac, I guess that would be [Command]-[SHFT]-I. You can try F12 too.
 
-Make sure you have "Console" selected. Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is.
-
-I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. It is a lot better at pinpointing exactly where the error is than Quest 5, though it may not be obvious what it is.
+Make sure you have "Console" selected. Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. 
 
 Continue to [Rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)...
