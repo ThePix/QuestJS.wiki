@@ -27,7 +27,7 @@ Add another room to the "data.js" file:
 createRoom("kitchen", {
   desc:'A clean room.',
   west:new Exit("lounge"),
-  afterEnterFirst:function() {
+  afterFirstEnter:function() {
     msg("A fresh smell here!");
   },
 });
@@ -52,20 +52,20 @@ Now if you reload the page, you can move from one room to the other.
 You may have noticed that the kitchen has a script (or technically a function) that fires when the player first enters the room. It was defined like this
 
 ```
-  afterEnterFirst:function() {
+  afterFirstEnter:function() {
     msg("A fresh smell here!");
   },
 ```
 
-Again, this is a name-value pair in the dictionary, with the name "afterEnterFirst", followed by a colon, as usual. Then we have the "function" keyword, followed by the parameters in curved brackets. There are no parameters, but we still need the brackets. The code itself goes inside the curly braces, and has a single line, the `msg` function is used to print some text.
+Again, this is a name-value pair in the dictionary, with the name "afterFirstEnter", followed by a colon, as usual. Then we have the "function" keyword, followed by the parameters in curved brackets. There are no parameters, but we still need the brackets. The code itself goes inside the curly braces, and has a single line in this case, the `msg` function is used to print some text.
 
 There are five attributes that can be given scripts:
 
 ```
   beforeEnter
-  beforeEnterFirst
+  beforeFirstEnter
   afterEnter
-  afterEnterFirst
+  afterFirstEnter
   onExit
 ```
 
@@ -91,7 +91,7 @@ createRoom("kitchen", {
 });
 ```
 
-Here we are sendingthe exit the name of the destination as usual, but also a dictionary of further options. Using a dictionary to hold options is very useful because you can just put in the ones you are interested in. If later, say in Quest 6.1, more options are added, all your existing exits will still work using their original dictionaries. You will find many functions in Quest 6 will take a dictionary of options.
+Here we are giving the exit the name of the destination as usual, but also a dictionary of further options. Using a dictionary to hold options is very useful because you can just put in the ones you are interested in. If later, say in Quest 6.1, more options are added, all your existing exits will still work using their original dictionaries. You will find many functions in Quest 6 will take a dictionary of options.
 
 In this case the exit will sometimes be locked and sometimes unlocked. For now, just true changing the "locked" attribute between `true`and `false` to confirm it works - we will look at unlocking it in the game later.
 
