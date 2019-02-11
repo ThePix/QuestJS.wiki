@@ -45,6 +45,9 @@ const PRONOUNS = {
 };
 ```
 
+In the sentence, "Mary picks up her ball herself", "Mary" is the _subject_ and could be replaced by the _subjective_ pronoun "she". The "ball" is the _object_, so could be replaced by the _objective_ pronoun. The word "her" in that context is a _possessive adjective_ (or "poss_adj" in the dictionaries above), a describing word indicating who it belongs to. Finally (and possibly gratuitously) "herself" is the _reflexive_.
+
+
 ### Display verbs
 
 This is what will be displayed in the item pane when an item is clicked on.
@@ -91,7 +94,15 @@ if (EXITS === undefined) {
 }
 ```
 
+This is an array of dictionaries. Each element in the array is used to create a command, so in English there will be an EAST command, etc, which uses the "east" attribute of a room. In German, the command would be OSTEN, and it would look for an "osten" attribute of the room.
+
+The "abbrev" attribute is what is displayed on the compass. The command will match against the "name", the "abbrev" and (optionally) anything in the "alt" attribute, separated by vertical bars. The "niceDir" is used by NPCs arriving from that direction.
+
+Note that the array includes WAIT, HELP and LOOK as these are in the compass pane, but are flagged as "nocmd", so no command is generated for them (that is handled elsewhere).
+
 ### Adding "the" and "a"
+
+These two functions prepend "the" and "a (or "an") respectively. In English, "the" is added unless the item is a properName, so is very easy. Adding "a" is a bit more complicated. Your language will have its own rules.
 
 ```
 function addDefiniteAritcle(item) {
@@ -119,6 +130,9 @@ function addIndefiniteAritcle(item) {
 ```
 
 ### Number in words
+
+A function (and constants) that converts a number to English.
+
 ```
 const numberUnits = "zero;one;two;three;four;five;six;seven;eight;nine;ten;eleven;twelve;thirteen;fourteen;fifteen;sixteen;seventeen;eighteen;nineteen;twenty".split(";");
 const numberTens = "twenty;thirty;forty;fifty;sixty;seventy;eighty;ninety".split(";");
@@ -165,6 +179,9 @@ function toWords(number) {
 ```
 
 ### describe contents
+
+These two functions should return a string that lists the objects on a surface or in a container. It is probably just the strings you want to change, but modifications to the options for `formatList` may be appropriate.
+
 ```
 function contentsForSurface(contents) {
   return "with " + formatList(contents, {article:INDEFINITE, lastJoiner:LIST_AND, modified:true, nothing:LIST_NOTHING, loc:this.name}) + " on it";
@@ -177,6 +194,8 @@ function contentsForContainer(contents) {
 
 
 ### Describe NPC entering and leaving
+
+These functions should print an appropriate message when an NPC leaves or enters the room the player is in (or can see).
 
 ```
 function npcLeavingMsg(npc, dest) {
@@ -219,6 +238,8 @@ function niceDirections (dir) {
 
 ### Test processor support
 
+Provide a list of objects and exits in the current room respectively. This first may not need to be changed, the second will need "or" and "nowhere" replaced.
+
 ```
 tp.text_processors.objects =function(arr, params) {
   const listOfOjects = scope(isHereListed);
@@ -238,6 +259,8 @@ tp.text_processors.exits = function(arr, params) {
 ```
 
 ### Conjugating
+
+Conjugating is matching the form of the verb match the object (and possibly the subject?). In English that is _relatively_ easy, and handled by the `conjugate` function and `CONJUGATIONS` constant. The way that works is it establishes the gender of the item, and then checks the ending for the given verb against the `CONJUGATIONS` constant.
 
 ```
 const CONJUGATIONS = {
@@ -286,9 +309,6 @@ const CONJUGATIONS = {
   ],
 };
 
-
-
-
 function conjugate(item, verb) {
   let gender = item.pronouns.subjective;
   if (gender === "he" || gender === "she") { gender = "it"; }
@@ -316,8 +336,13 @@ function conjugate(item, verb) {
   }
   return verb;
 }
+```
 
+These three functions use `conjugate` to create a noun and verb (eg "the ball drops"). The "item" is an object, whilst the "verb" is a string, and "capitalise" a Boolean. If your language's conjugations depend on the subject, you could add that as a fourth parameter (or third and move "capitalise" to the end; either way you need to make sure you get it right whenever you use it).
 
+You may not need to change these at all.
+
+```
 function pronounVerb(item, verb, capitalise) {
   let s = item.pronouns.subjective + " " + conjugate(item, verb);
   s = s.replace(/ +\'/, "'");  // yes this is a hack!
