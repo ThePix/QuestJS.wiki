@@ -365,3 +365,18 @@ Then we can add two more commands to handle instructing an NPC:
   }),
 ```
 
+# Adding to your game
+
+Once you have a command, you need to add it to the game system. Quest 6 looks for commands in an array called "commands", so it is simply a case of adding your command to that. JavaScript has two functions to do that; `push` adds an item to the end, and `unshift` adds it to the beginning. Usually it will not matter which you use, but if you are overriding an exist command, you need to use `unshift`, so Quest finds it first.
+
+Here is an example where the command is created and added in one go. It overrides the built-in Credits command, so has to use `unshift`.
+```
+commands.unshift(new Cmd('HelpCredits', {
+  regex:/^(?:credits?|about)$/,
+  script:function() {
+    metamsg("{b:Credits:}");
+    metamsg("This was written by The Pixie, on a game system created by The Pixie.");
+    return SUCCESS_NO_TURNSCRIPTS;
+  },
+}));
+```
