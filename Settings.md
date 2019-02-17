@@ -45,6 +45,13 @@ const CMD_ECHO = true;
 The `TEXT_INPUT` value determines if the command bar is present, i.e., the player can type commands. If so, then `CURSOR` is used as the cursor. If `CMD_ECHO` is true, the text the player typed is displayed. By default, this will be in a different colour to other text. I think that help make clear what is new text, especially useful if something happens when a player leaves a new room, as that will be displayed above the room name. You can change the style of the "inputtext" class in style.css if you prefer otherwise.
 
 ```
+const CONVERT_NUMBERS_IN_PARSER = false;
+```
+If you use COUNTABLEs, you might want to set this to true to allow the player to type GET FIVE BRICKS. It makes the parser convert the word "FIVE" to the digit "5" (and any number from 0 to 20), which the COUNTABLE system can then handle.
+
+If set to false, the player will have to type the digits, not the word for the number. However, you may not want that if you have items with numbers in their names (though there are ways around that using the items "regex" attribute). Commands will process faster if this is set to false (say around 20% faster, though on my system they take around 2 ms, so not noticeable anyway).
+
+```
 const LANG_FILENAME = "lang-en.js";
 ```
 Sets the language file (which must be in the "lang" directory).
