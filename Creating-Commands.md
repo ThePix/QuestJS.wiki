@@ -18,6 +18,8 @@ Let us suppose we want to handle putting an item in a container. We want to be a
 >
 > PLACE TEAPOT IN CHEST
 
+Note that anything the player types is massaged first, so any spaces at the start or end are removed, multiple spaces together are reduced to a single white space and all letters are converted to lower case.
+
 ### The Regular Expression
 
 Regular expressions are a powerful tool in most modern programming languages, but are not straightforward. However, we only need a very superficial understanding, and will take it in easy steps.
