@@ -2,13 +2,13 @@ NPCs are characters in your story. Getting NPCs to act in a realistic way is ver
 
 ### A Simple String
 
-The first is very simple, just give the character a "speakto" attribute. For example:
+The first is very simple, just give the character a "talkto" attribute. For example:
 
 ```
 createItem("Mary",
   NPC(true),
   { loc:"lounge", examine:"An attractive young lady.", properName:true,
-    speakto:"You say 'Hello,' to Mary, and she replies in kind.",
+    talkto:"You say 'Hello,' to Mary, and she replies in kind.",
   }
 );
 ```
@@ -19,14 +19,14 @@ This is a bit dull, if the player repeated does TALK TO MARY, they will just be 
 
 ### A Fairly Simple Function
 
-We can make the "speakto" attribute a function, and have it print something different every time (at least, as many as the author is willing to write). Quest will automatically do the counting in the "speaktoCount" attribute, so the function can just that with a `switch`. Here is an example:
+We can make the "talkto" attribute a function, and have it print something different every time (at least, as many as the author is willing to write). Quest will automatically do the counting in the "talktoCount" attribute, so the function can just that with a `switch`. Here is an example:
 
 ```
 createItem("Mary",
   NPC(true),
   { loc:"lounge", examine:"An attractive young lady.", properName:true,
-    speakto:function() {
-      switch (this.speaktoCount) {
+    talkto:function() {
+      switch (this.talktoCount) {
         case 0 : msg("You say 'Hello,' to Mary, and she replies in kind."); break;
         case 1 : msg("You ask Mary how to get upstairs. 'You know,' she replies, 'I have no idea.'"); break;
         case 2 : msg("'Where do you sleep?' you ask Mary."); msg("'What's \"sleep\"?'"); break;
@@ -62,7 +62,7 @@ If you choose to do this you should give the player some big hints about what an
 
 ### Dynamic conversations
 
-A dynamic conversation uses items as conversation topics, with the topics getting displayed and hidden as the game progresses. We do not have to do anything to Mary except ensure she has no "speakto" attribute.
+A dynamic conversation uses items as conversation topics, with the topics getting displayed and hidden as the game progresses. We do not have to do anything to Mary except ensure she has no "talkto" attribute.
 
 What we need is some topics...
 ```
