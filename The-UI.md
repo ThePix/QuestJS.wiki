@@ -40,4 +40,15 @@ Ensure you select fonts that are easy to read, and, for the side panes, reasonab
 
 ### The side panes
 
-You can control the position of the side panes in "settings.js" with the `PANES` value. The background is a file called "images\back.png", and the dividers in "images\div.png" (you can change the background image in styles/style.css", and the divider in "settings.js"). Take a look to see how they are designed to fit together. They should both be 160 pixels wide.
+You can control the position of the side panes in "settings.js" with the `PANES` value. The background is a file called "images\back.png", and the dividers in "images\div.png" (you can change the background image in styles/style.css", and the divider is set with the DIVIDER constant in "settings.js"). Take a look to see how they are designed to fit together. They should both be 160 pixels wide.
+
+Alternatively, remove the DIVIDER constant altogether. You can then set up `.paneDiv` in style.css, setting the style for each pane, giving it a fancy border.
+```
+.paneDiv {
+  background-color: #ffff00;
+  width:150px;
+  margin-left:5px;
+  border: black solid 1px;
+  border-radius: 3px;
+}
+```
