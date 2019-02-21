@@ -1,3 +1,7 @@
+This could also be called namespaces; it is kind of the same thing in JavaScript.
+
+Note that only `w` will be saved (and so `game` indirectly); nothing else gets saved.
+
 # w
 
 The world is held in a dictionary called `w`. This means you can access any item by prefixing its name with "w." and can access an item by a variable with square brackets.
