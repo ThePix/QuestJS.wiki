@@ -19,10 +19,6 @@ _Better for me_
 
 Alex had some experiments into this before he quit. QuestJS was hoped to convert a Quest .quest file to pure JavaScript. QuestKit was supposed to do pretty much the same as I am doing here. Arguably Squiffy is another attempt, being entirely JavaScript, though without a parser.
 
-A further advantage is that there is a lot of JavaScript code out there that we can add to a project. For example, for rolling dice:
-
-https://github.com/GreenImp/rpg-dice-roller
-
 How far this will get I do not know, but right now it is possible to write a good, well-featured game (as long as you do not mind the lack of an editor).
 
 ### Will it be possible to convert existing games?
