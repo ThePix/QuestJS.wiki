@@ -4,7 +4,7 @@ A command should return a result that indicates how successful it was.
 
 Verbs are used by commands; they are attributes of objects, for example the "take" attribute is used by the TAKE command. They are called verbs, following the convention of Quest 5 somewhat. A verb should return `true` if it was successful and the game world changed (the item was picked up), and `false` if it did not happen, and the world was not updated (the item could not be picked up).
 
-The important point is that if a verb returns `false`, the game will not update the world (for example the pannes on the left) and turnscripts will not run (unless the command involves multiple items and another item returns true).
+The important point is that if a verb returns `false`, the game will not update the world (for example the panes on the left) and turnscripts will not run (unless the command involves multiple items and another item returns true).
 
 ### A note about the player character (PC)
 
