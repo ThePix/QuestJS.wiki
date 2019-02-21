@@ -43,6 +43,10 @@ Note that you can add further options for your own game, and then write your own
 
 Converts the given number to Roman numerals.
 
+### function getDateTime()
+
+Gets the current game date/time as a nicely formatted string. Set up the format in settings.js.
+
 
 # Language specific string functions
 
@@ -63,6 +67,10 @@ Returns a string containing the alias for the item with the verb conjugated, cap
 ### function toWords(number)
 
 Converts the given number to the actual words.
+
+### function toOrdinal(number)
+
+Converts the given number to the ordinal word (first, second, etc.).
 
 
 # Scope functions
@@ -154,15 +162,22 @@ Gets the command with the given name.
 
 # Random functions
 
-### function randomInt(n)
+### function randomInt(n1, n2)
 
-Returns a random number from 1 to n.
+Returns a random number from 0 to n1 (if n2 is omiited), or n1 to n2, inclusive.
 
 
 ### function randomChance(percentile)
 
-Returns true percentile out of 100 times, false otherwise
+Returns true percentile out of 100 times, false otherwise.
 
+### function randomFromArray(arr)
+
+Returns a random element from the array, or null if it is empty.
+
+### function diceRoll(dice)
+
+Returns a random number based in the standard RPG dice notation. For example 2d6+3 means roll two six sided dice and add three. Returns null if the string cannot be interpreted. Returns the value (non-random) if dice is a number.
 
 
 # Output functions
