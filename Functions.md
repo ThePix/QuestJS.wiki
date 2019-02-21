@@ -151,15 +151,6 @@ function isObvious(item, options) {
 
 
 
-
-
-# Object functions
-
-### function getCommand(name)
-
-Gets the command with the given name.
-
-
 # Random functions
 
 ### function randomInt(n1, n2)
@@ -211,7 +202,7 @@ Does not use the text processor.
 
 ### function debugmsg(s) 
 
-Print out the given text. This should be used for debugging messages when trying to work out why something is not working as it should, and will not be printed if DEBUG is `false`. During testing, this is neither printed and not saved.
+Print out the given text. This should be used for debugging messages when trying to work out why something is not working as it should, and will not be printed if DEBUG is `false`.
 
 Does not use the text processor.
 
