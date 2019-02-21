@@ -6,7 +6,7 @@ Attributes of Exits are not currently saved, except "locked" and "hidden".
 
 ### `desc`
 
-This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when a room is entered.
+This can be a string or a function (taking a single parameter, this room), or an array of strings and functions, and will be used when a room is entered.
 
 If it is a single string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing DEFAULT_DESCRIPTION in lang-en.js. You can add alternative names, too, separated by colons. For example:
 ```
@@ -41,27 +41,30 @@ If your description is not a simple string, you can still fake objects in it, ju
 
 An `Exit` object.
 
-Note that the attribute names depend on what you have set in EXITS, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language. Or if your game is set on a ship, and you are using "post" and "starboard", the attributes will be "post" and "starboard".
+Note that the attribute names depend on what you have set in EXITS, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language. Or if your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard".
 
 Create an exit like this:
 ```
+  west:new Exit("lounge"),
   north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
-```
-The "use" attribute is a script that is run when the player uses the exit. In this case it is set to a built-in function that links it to a door. The default "use" function will look for an attribute called "msg", which can be a string or function. If you have NPCs, this should be a function so it can react to the player or NPC, but only needs to print a message - everything else is done for you (note that this uses the same system as items, so the function will be sent a Boolean and then the character, even though the Boolean is meaningless in this context).
-
-```
-  down:new Exit('basement', {isHidden:function() { return w.trapdoor.closed; }, msg:function(isMultiple, char) {
+  down:new Exit('basement', {msg:function(isMultiple, char) {
     if (char === game.player) {
       msg("You go through the trapdoor, and down the ladder.");
     } else {
-      msg("You watch " + char.byname("the") + " disappear through the trapdoor.");
+      msg("You watch " + char.byname({article:DEFINITE}) + " disappear through the trapdoor.");
     }
   }}),
+
 ```
+The first example is a simple exit from one room to another. The other two show how an exit can be customised.
+
+The "use" attribute is a script that is run when the player uses the exit. In this case it is set to a built-in function that links it to a door. 
+
+The default "use" function will look for an attribute called "msg", which can be a string or function. If you have NPCs, this should be a function so it can react to the player or NPC, but only needs to print a message - everything else is done for you (note that this uses the same system as items, so the function will be sent a Boolean and then the character, even though the Boolean is meaningless in this context).
 
 You can also use your own (it will be sent the exit itself, the character using it and the direction as parameters).
 
-Note that exits are not saved, so any attributes set on the exit, as opposed to the room, will not get saved. That said, the "locked" and "hidden" attributes WILL get saved, as they get added to the room before the room is saved. However, the best solution may be to link the state of the exit to an item or room, as in the example above.
+Note that exits are not saved, so any attributes set on the exit, as opposed to the room, will not get saved. That said, the "locked" and "hidden" attributes WILL get saved, as they get added to the room before the room is saved. However, the best solution may be to link the state of the exit to an item or room.
 
 ### `lightSource()`
 
@@ -73,7 +76,7 @@ A count of how many times the player has visited this room.
 
 ### `beforeEnter()`, `beforeEnterFirst()`, `afterEnter()`, `afterEnterFirst()`, `onExit()`
 
-Functions that run when the player enters of exits a room.
+Functions that run when the player enters or exits a room.
 
 ### `description()`
 
@@ -120,4 +123,4 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
     alsoDir:["up"],
   }),
 ```
-The added directions will be added as scenery. this means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
+The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
