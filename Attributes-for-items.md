@@ -8,7 +8,7 @@ There are a surprising number of attributes just to give an item a name! The onl
 
 ### `name`
 
-This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, but if it changes to something that is already in use, things will go badly, and it is probably a bad idea anyway!
+This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, but you should not anyway.
 
 A name can only include the letters, digits and underscores. I suggest using lower case, except for proper names, which should be capitalised, and substituting spaces for underscores (so the alias will be set properly).
 
@@ -42,7 +42,7 @@ You can use this to override how Quest adds "a" to an item. By default, nothing 
 
 A function that returns a string; the alias. The options parameter should be a dictionary; the following entries are currently recognised (all are optional):
 
-* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (as appropriate)
+* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (or whatever is appropriate)
 * modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
 * count: The count (of a COUNTABLE) to be prepended to the name
 
@@ -80,7 +80,7 @@ If `item` is set to be female, for example, `item.pronouns.subjective` will be "
 
 # Location attributes
 
-Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the name of the location, not the object that is the location.
+Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. 
 
 ### `isAtLoc(loc)`
 
@@ -103,7 +103,7 @@ createItem("walls",
   }
 );
 ```
-In these two example, the sky will be in any room flagged at an "exteriorRoom" and sand in any room that starts "beach".
+In these two examples, the sky will be in any room flagged at an "exteriorRoom" and sand in any room that starts "beach".
 ```
 createItem("sky",
   { 
@@ -155,7 +155,7 @@ Boolean flags with obvious meanings. Note using "closed" instead of "isopen" as 
 
 ### `canReachThrough()`, `canSeeThrough()`
 
-Functions return Booleans. Rather than checking the state of the Boolean flags above, it is better practice to use to determine whether the contents can be see or reached.
+Functions return Booleans. Rather than checking the state of the Boolean flags above, it is better practice to use these to determine whether the contents can be see or reached.
 
 ### `getContents()`
 
@@ -190,7 +190,7 @@ const DSPY_NOT_HERE = 1;    // Item does not exist yet, but is ready to
 const DSPY_DELETED = 0;     // Item no longer exists
 ```
 
-Defaults to `DSPY_DISPLAY` (but `DSPY_SCENERY` for the player and `DSPY_HIDDEN` for turnscripts).
+Defaults to `DSPY_DISPLAY` (but `DSPY_SCENERY` for the player).
 
 Set to `DSPY_NOT_HERE` to have the item in effect be somewhere else (that may not make sense at first glance but it is often useful to have items appear or disappear; the most convenient way is to have it in the room all the time, but set it to `DSPY_NOT_HERE` at first, then later change it to `DSPY_DISPLAY`).
 
@@ -206,17 +206,6 @@ Note that by default the "examine" attribute will not be saved. If you want it t
 
 If the player does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs.
 
-### `getVerbs()`
-
-A function that will return an appropriate list of verbs; the list is seen when the player clicks an object. What is seen should depend on where and what the item is.
-
-### `turnscript()` and `runTurnscript()`
-
-Used for turnscripts - which is any object with these attributes. The "turnscript" attribute should be a function to run, whilst "runTurnscript" is a function that returns a Boolean. The "turnscript" function will run if the "runTurnscript" returns true. You can set this up to be true only if the item is present.
-
-Note there there is nothing special about a turnscript item. You could add these attributes to an NPC so the turnscript runs whenever the player is in the same room as the NPC.
-
-The TURNSCRIPT template creates a turnscript that runs all the time and is invisible to the player.
 
 ### `takeable`, `player`
 
