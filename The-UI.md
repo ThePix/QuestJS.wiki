@@ -52,3 +52,5 @@ Alternatively, remove the DIVIDER constant altogether. You can then set up `.pan
   border-radius: 3px;
 }
 ```
+
+[Border images](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image) give a lot of scope for further customisation.
