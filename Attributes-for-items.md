@@ -176,6 +176,35 @@ Checks if the given character has the key (or keys) required to open this contai
 
 Should return a list of verbs to be displayed in the panes. As this is a function, and it can return a list dynamically, depending on the current state of the item.
 
+As an examine of a fairly complex system, this is how the verbs for a wearable are handled.
+
+
+```
+  getVerbs:function() {
+    if (!this.isAtLoc(game.player.name)) {
+      return [VERBS.examine, VERBS.take];
+    }
+    else if (this.worn) {
+      if (this.getWearRemoveBlocker(game.player, false)) {
+        return [VERBS.examine];
+      }
+      else {
+        return [VERBS.examine, VERBS.remove];
+      }
+    }
+    else {
+      if (this.getWearRemoveBlocker(game.player, true)) {
+        return [VERBS.examine, VERBS.drop];
+      }
+      else {
+        return [VERBS.examine, VERBS.drop, VERBS.wear];
+      }
+    }
+  },
+```
+
+
+
 ### `display`
 
 This determines how visible an object is (so covered the "scenery" and "visible" flags in Quest 5); an integer which should be set to one of these constants:
