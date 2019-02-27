@@ -54,3 +54,30 @@ Alternatively, remove the DIVIDER constant altogether. You can then set up `.pan
 ```
 
 [Border images](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image) give a lot of scope for further customisation.
+
+
+### Further options
+
+You can add a function called "ioCreateCustom" to add features to the page. This example adds another `div` that shows the player's health graphically. This could be positioned using CSS in the styles.css file.
+
+```
+const ioCreateCustom = function() {
+  document.writeln('<div id="rightpanel" class="sidepanes sidepanesRight">');
+  document.writeln('<div id="rightstatus">');
+  document.writeln('<table align="center">');
+  document.writeln('<tr><td><b>Health</b></td></tr>');
+  document.writeln('<tr><td style="border: thin solid black;background:white;text-align:left;\"><span id="hits-indicator" style="background-color:green;padding-right:100px;"></span></td></tr>');
+  document.writeln('</table>');
+  document.writeln('</div>');
+  document.writeln('</div>');
+};
+```
+This needs to go in setting.js so it is set up before the UI is created (in io.js).
+
+You can add a function, ioUpdateCustom, to have Quest update you UI each turn, for example, to set the value of the player's health in the indicator.
+
+```
+const ioUpdateCustom = function() {
+  $('#hits-indicator').css('padding-right', 120 * game.player.health / game.player.maxHealth);
+};
+```
