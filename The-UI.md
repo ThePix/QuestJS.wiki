@@ -1,6 +1,6 @@
-You can customise the UI in three places. The first is "styles.css", which unsurprisingly has the CSS styles for the game. The second is the "settings.js" file. The three is the files in the "images" folder.
+You can customise the UI in three places. The first is "styles.css", which unsurprisingly has the CSS styles for the game. The second is the "settings.js" file. The third is the files in the "images" folder.
 
-The "settings.js" file is discussed [here](Settings).
+The "settings.js" file is also discussed [here](Settings).
 
 ### Fonts
 
