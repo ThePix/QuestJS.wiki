@@ -10,6 +10,11 @@ The top level has the page.html file which is what the player actually see.
 * lib: Other JavaScript files
 * test: You can put unit tests in here in tests.js. This folder should not be included when zipping up your game to publish (but ensure DEBUG is set to false in settings.js
 
+# Architecture
+
+The player types a command or clicks something in the interface, which passes a command string to the parser. The commands feed into the parser, and one is selectyed and passed to the game world. Changes in the game world are repoted back to the player via the interface.
+
+![](https://raw.githubusercontent.com/ThePix/QuestJS/master/architecture.png)
 
 # User Interface
 
@@ -31,37 +36,6 @@ The CSS styles. These can be edited by uses to change the look-and-feel.
 
 The JavaScript relating to input and output.
 
-### `lib\text.js`
-
-The text processor.
-
-### `lib\saveload.js`
-
-Files relating to saving and loading a game.
-
-
-# World Model
-
-The world model is a set of objects that define some default behaviour in world.js. The world itself is an array of objects. Objects can be given templates (dictionaries or functions that return dictionaries) to give standard behaviour, such as takeable or wearable.
-
-Objects are referenced by their name attributes, which are strings. References to objects are by the name as a string. The player's current location, for example, is it the object's "loc" attribute, as a string.
-
-### `lib\world.js`
-
-Various functions that relate to the world model.
-
-### `lib\templates.js`
-
-A template is a dictionary (or function that returns a dictionary). Creators can give a template to an object to add default behaviour, such as wearable.
-
-### `lib\defaults.js`
-
-The three basis templates, object, item and room.
-
-### `lib\npc.js'
-
-The NPC template (also TOPIC). Note that this file can be omitted if there are no NPCs in a game.
-
 # Parser
 
 Having had a quick read around, I can find no better way to parse player input than searching through an array of commands and testing regexs. JavaScript supports regexs exactly as Quest does (as far as I can tell), so these can be copied straight across. Translating patterns is not straight forward. For example, "get #object#;take #object#" needs to become /^(get|take) (?<object>.*)$/. Tricking if you have multiple objects.
@@ -80,9 +54,28 @@ An array of commands. Many of the commands hand off the real work to the item, w
 
 JavaScript to support functions (such as class definitions).
 
-# Editor
+# World Model
 
-No progress as yet. It may not be done in JavaScript (how do I save from JS?).
+The world model is a set of objects that define some default behaviour in world.js, contained in a dictionary, `w`. Objects can be given templates (dictionaries or functions that return dictionaries) to give standard behaviour, such as takeable or wearable.
+
+Objects are referenced by their name attributes, which are strings. References to objects are by the name as a string. The player's current location, for example, is it the object's "loc" attribute, as a string.
+
+### `lib\world.js`
+
+Various functions that relate to the world model.
+
+### `lib\templates.js`
+
+A template is a dictionary (or function that returns a dictionary). Creators can give a template to an object to add default behaviour, such as wearable.
+
+### `lib\defaults.js`
+
+The three basis templates; object, item and room.
+
+### `lib\npc.js'
+
+The NPC template (also TOPIC). Note that this file can be omitted if there are no NPCs in a game.
+
 
 # General functions
 
