@@ -49,19 +49,26 @@ Alex was planning something quite different, with the editor entirely on-line, a
 * [Countables](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Countables)
 * [Uploading to textadventures.co.uk](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
 
-# Notes for Authors
+# The game world
 
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms](Attributes-for-rooms)
-* [Creating commands](Creating-Commands)
-* [Command results](Command-results)
 * [Functions](Functions)
-* [Menus and pauses](Menus-and-pauses)
-* [Settings](Settings)
 * [Text processor](The-Text-Processor)
-* [The UI](The-UI)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
+
+# Commands
+
+* [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
+* [Complex commands](Creating-Commands)
+* [Note on command results](Command-results)
+
+# The User Experience
+
+* [Settings](Settings)
+* [The UI](The-UI)
 * [Unit testing](https://github.com/ThePix/QuestJS/wiki/Unit-testing)
+* [Menus and pauses](Menus-and-pauses)
 
 # Handing NPCs
 
@@ -69,7 +76,6 @@ Alex was planning something quite different, with the editor entirely on-line, a
 * [Allowing the player to give commands](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands)
 * [Conversations](https://github.com/ThePix/QuestJS/wiki/NPC:-Conversations)
 * [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPC:-Following-an-agenda)
-
 
 # Notes for Developers
 
