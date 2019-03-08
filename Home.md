@@ -37,28 +37,39 @@ Alex was planning something quite different, with the editor entirely on-line, a
 
 # Tutorial
 
-* [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps)
-* [Rooms and Exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)
-* [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)
-* [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates)
-* [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again)
-* [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)
-* [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks)
-* [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)
-* [Conversations](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-NPC-Conversations)
-* [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Complex-mechanisms)
-* [Countables](https://github.com/ThePix/QuestJS/wiki/Tutorial-11:-Countables)
-* [Uploading to textadventures.co.uk](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
+* [First steps](Tutorial-1:-First-steps)
+* [Rooms and Exits](Tutorial-2:-Rooms-and-exits)
+* [Items](Tutorial-3:-Items)
+* [Templates](Tutorial-4:-Templates)
+* [Items and rooms again](Tutorial-5:-Items-and-rooms-again)
+* [More items](Tutorial-6:-More-items)
+* [Locks](Tutorial-7:-Locks)
+* [Commands](Tutorial-8:-Commands)
+* [Complex mechanisms](Tutorial-9:-Complex-mechanisms)
+* [Countables](Tutorial-10:-Countables)
+* [Uploading to textadventures.co.uk](Tutorial-%CE%A9:-Uploading)
 
 # Notes for Authors
 
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms](Attributes-for-rooms)
 * [Creating commands](Creating-Commands)
+* [Command results](Command-results)
 * [Functions](Functions)
-* [settings](Settings)
+* [Menus and pauses](Menus-and-pauses)
+* [Settings](Settings)
 * [Text processor](The-Text-Processor)
 * [The UI](The-UI)
+* [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
+* [Unit testing](https://github.com/ThePix/QuestJS/wiki/Unit-testing)
+
+# Handing NPCs
+
+* [Attributes](https://github.com/ThePix/QuestJS/wiki/NPC:-Attributes)
+* [Allowing the player to give commands](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands)
+* [Conversations](https://github.com/ThePix/QuestJS/wiki/NPC:-Conversations)
+* [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPC:-Following-an-agenda)
+
 
 # Notes for Developers
 
@@ -67,3 +78,4 @@ Alex was planning something quite different, with the editor entirely on-line, a
 * [Outstanding features](Outstanding-Features)
 * [Save/load](Save-Load)
 * [The parser](The-Parser)
+* [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
