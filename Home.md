@@ -37,17 +37,17 @@ Alex was planning something quite different, with the editor entirely on-line, a
 
 # Tutorial
 
-* [First steps](Tutorial-1:-First-steps)
-* [Rooms and Exits](Tutorial-2:-Rooms-and-exits)
-* [Items](Tutorial-3:-Items)
-* [Templates](Tutorial-4:-Templates)
-* [Items and rooms again](Tutorial-5:-Items-and-rooms-again)
-* [More items](Tutorial-6:-More-items)
-* [Locks](Tutorial-7:-Locks)
-* [Commands](Tutorial-8:-Commands)
-* [Complex mechanisms](Tutorial-9:-Complex-mechanisms)
-* [Countables](Tutorial-10:-Countables)
-* [Uploading to textadventures.co.uk](Tutorial-%CE%A9:-Uploading)
+* [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps)
+* [Rooms and Exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)
+* [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)
+* [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates)
+* [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again)
+* [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)
+* [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks)
+* [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)
+* [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)
+* [Countables](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Countables)
+* [Uploading to textadventures.co.uk](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
 
 # Notes for Authors
 
