@@ -50,7 +50,7 @@ This is still in development, and the files do get updated occasionally, though 
 
 # Notes for Developers
 
-* [Data structures](Data-structures)
+* [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
 * [Outstanding features](Outstanding-Features)
 * [Save/load](Save-Load)
