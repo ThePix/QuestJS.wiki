@@ -367,6 +367,67 @@ Then we can add two more commands to handle instructing an NPC:
   }),
 ```
 
+**Instructing NPCs (alternative)**
+
+An alternative approach for letting the player tell the NPC to do it, is to flag the command to tell Quest to create the two versions for the NPC. This is done by setting "npcCmd" to `true`, just as with the first method of just using an attribute. In this case, however, we have our own script, so we need to tell Quest to use that for the NPC commands that it creates, by setting "useThisScriptForNpcs" to `true`.
+
+We also need to modify the script to handle the case where this is a request to an NPC. Here is an example; all but the last line can probably be copied into your own command.
+
+```
+    let char;
+    if (this.forNpc) {
+      char = objects[0][0];
+      if (!char.npc) {
+        msg(NOT_NPC(char));
+        return FAILED; 
+      }
+      objects.shift();
+    }
+    else {
+      char = game.player;
+    }
+    return cmdDamage("fire", char, objects[0], "#### will not burn.");
+```
+
+What we are doing is assigning either the NPC or the player to the variable `char`. All NPC commands that are auto-generated will have "forNpc" set to `true`, so we check that first. If it is true, we get the NPC from the list of objects.
+
+The last line does the actual work of the command - or as in this case calling another function to do it. This is where the characters "getAgreement()" function is called.
+
+Here is the whole command:
+
+```
+new Cmd('Burn', {
+  npcCmd:true,
+  rules:[cmdRules.isHereRule],
+  regex:/^(burn) (.+)$/,
+  objects:[
+    {ignore:true},
+    {scope:isPresent}
+  ],
+  useThisScriptForNpcs:true,
+  script:function(objects) {
+    let char;
+    if (this.forNpc) {
+      char = objects[0][0];
+      if (!char.npc) {
+        msg(NOT_NPC(char));
+        return FAILED; 
+      }
+      objects.shift();
+    }
+    else {
+      char = game.player;
+    }
+    if (!haveFireSource(char)) {
+      msg(nounVerb(char, "need", true) + " a source of fire to burn something.");
+      return FAILED;
+    }
+    return cmdDamage("fire", char, objects[0], "#### will not burn.");
+  },
+})
+```
+
+
 # Adding to your game
 
 Once you have a command, you need to add it to the game system. Quest 6 looks for commands in an array called "commands", so it is simply a case of adding your command to that. JavaScript has two functions to do that; `push` adds an item to the end, and `unshift` adds it to the beginning. Usually it will not matter which you use, but if you are overriding an exist command, you need to use `unshift`, so Quest finds it first.
