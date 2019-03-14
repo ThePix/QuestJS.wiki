@@ -95,7 +95,7 @@ createItem("Mary_The_Weather",
 ```
 Each topic is an item, with the TOPIC template, which should be sent `true` if it is visible from the start. Its "loc" attribution has to be start to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The script function will be run if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
 
-The "nowShow" attribute is an array of topic names that should be available after this topic has been used. Conversely, "nowHide" can be used to hide other topics. By default a topic is hidden after use, set "hideAfter"to `false` to stop that.
+The "nowShow" attribute is an array of topic names that should be available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (this is not limited to the NPC; topics for other NPCs can also be shown and hidden). By default a topic is hidden after use, set "hideAfter"to `false` to stop that.
 
 A topic will only be offered to the player if its location is the NPC, and the `isAtLoc` function is used to determine that. By default this is simply whether the `loc` attribute is equal to the NPC name, but you can fine-tune when a topic is available by giving it a custom `isAtLoc` function.
 
