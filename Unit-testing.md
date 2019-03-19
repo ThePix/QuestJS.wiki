@@ -30,7 +30,7 @@ To handle a menu, you must first set `test.menuResponseNumber` to the number of 
 ```
   test.menuResponseNumber = 1;
   test.assertCmd("speak to lara", /^You tell Lara/);
-``
+```
 
 
 ### Cheating...
