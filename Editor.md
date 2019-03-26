@@ -14,3 +14,7 @@ Then, following: https://electronjs.org/docs/tutorial/first-app
 > npm init
 >
 > npm install --save-dev electron
+
+To start the editor:
+
+> npm start
