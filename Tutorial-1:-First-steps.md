@@ -39,7 +39,7 @@ Still in  "data.js", paste this in:
 
 ```
   createItem("me",
-    PLAYER,
+    PLAYER(),
     { loc:"lounge", regex:/^me|myself|player$/, examine: "Just a regular guy.", }
   );
 
