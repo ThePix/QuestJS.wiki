@@ -1,6 +1,6 @@
 _Welcome to the Quest 6 wiki!_
 
-Quest 6 is a framework for creating text adventures. As yet there is no editor (but it is under development), but there is a tutorial to walk you through creating a simple game, and the system is sufficiently complete that you can use that to create games of any complexity. This is still in development, and the files do get updated occasionally, though it is fairly stable now.
+Quest 6 is a framework for creating parser-based text adventures. As yet there is no editor (but it is under development), but there is a tutorial to walk you through creating a simple game, and the system is sufficiently complete that you can use that to create games of any complexity. This is still in development, and the files do get updated occasionally, though it is fairly stable now.
 
 # Why Use Quest 6?
 
