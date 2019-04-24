@@ -1,10 +1,18 @@
-Welcome to the QuestJS wiki!
+_Welcome to the Quest 6 wiki!_
 
-Quest 6 is a framework for creating text adventures. It is written entirely in JavaScript, so your game will run in the browser. Players will download a web page containing your entire game (which could be from textadventures.co.uk but could as easily be your own web site). Once downloaded, there is no further connect to the server; your game will respond without lag and will not time out. The player can save and load their progress to "localStorage" within the browser.
+Quest 6 is a framework for creating text adventures. As yet there is no editor (but it is under development), but there is a tutorial to walk you through creating a simple game, and the system is sufficiently complete that you can use that to create games of any complexity. This is still in development, and the files do get updated occasionally, though it is fairly stable now.
 
-As yet there is no editor, but there is a tutorial to walk you through creating a simple game.
+# Why Use Quest 6?
 
-This is still in development, and the files do get updated occasionally, though it is relatively stable now.
+The Quest system has been around for twenty years. Quest 6 draws on that experience to offer a mature, full-featured system, capable to handling the most complex game mechanics.
+
+What makes Quest 6 different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
+
+_Games run in the browser._ Everyone has a web browser, which means everyone already has all the software they need to run your game. You can just upload the files to your web site, or zip them and upload them to textadventures.co.uk, and it will just work. Also, because the game runs in the browser, not on a server, there is no lag and no timeout, and players can save their game progress on their own PCs to "localStorage".
+
+_Anything can be customised._ The whole system is written in the same language you create your game in, and the entire framework is part of your game package. Anything you want to change, you can. You can re-write the parser, you can rebuild the interface from scratch, you can slightly tweak how containers work. It is all there for you.
+
+If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet!
 
 # Tutorial
 
