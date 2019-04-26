@@ -2,13 +2,12 @@ The system is made up of numerous files in a number of folders.
 
 # Folders
 
-The top level has the page.html file which is what the player actually see.
+The top level has the page.html file which is what the player actually sees. You can rename this to whatever you like (though if you upload to textadventures.co.uk, the site may expect it to be page.html or index.html).
 
-* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder
+* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder, but need to then change it inside page.html too on line 21. This means you can have several games underdevelopment at once.
 * images: Image files
 * lang: Language files (authors can select the language in settings.js)
 * lib: Other JavaScript files
-* test: You can put unit tests in here in tests.js. This folder should not be included when zipping up your game to publish (but ensure DEBUG is set to false in settings.js
 
 # Architecture
 
@@ -46,11 +45,11 @@ Unlike Quest 5, the parser in context sensitive, and will try to guess what you 
 
 This is pretty much done. It is (I think) language neutral, using constants defined in "settings.js".
 
-### `commands.js`
+### `lib\commands.js`
 
 An array of commands. Many of the commands hand off the real work to the item, which is a more object-orientated way. The `createItem` function therefore gives an item with lots of default "It does not work that way" messages. Adding a template overrides that, to allow the item to perform.
 
-### `command.js`
+### `lib\command.js`
 
 JavaScript to support functions (such as class definitions).
 
@@ -79,15 +78,15 @@ The NPC template (also TOPIC). Note that this file can be omitted if there are n
 
 # General functions
 
-### `util.js`
+### `lib\util.js`
 
 Various functions that can be used by any component. Will probably be broken into other files as it gets bigger.
 
-### `text.js`
+### `lib\text.js`
 
 The text processor.
 
-### `saveload.js`
+### `lib\saveload.js`
 
 Functions to support saving and loading.
 
@@ -95,11 +94,11 @@ Functions to support saving and loading.
 
 The user can make changes here to modify how the game looks ad plays. Currently allows the panes to be on the right, left or off; the inventories to be set up, the compass rose to be turned off and labels given. Also a setup function where the title and introduction can be defined, as well as other stuff.
 
-### `settings.js`
+### `game\settings.js`
 
 Creators can customise the nature of their game by changing this.
 
-### `lang-en.js`
+### `lang\lang-en.js`
 
 This contains all the language-specific text (in theory). Creators would point Quest to it in "settings.js", but should not need to change it otherwise.
 
@@ -117,6 +116,16 @@ The creator's code, other than items and rooms, goes in here.
 
 Configuration for the game.
 
+### `game\exits.js`
+
+If CUSTOM_EXITS is set to `true` in "settings.js", this file will be loaded, before the interface is created. This allows you to define custom exits. To do that the best approach is to copy the defaults from "lang-en.js" into your new file. You must delete "let" from the first line.
+
 ### `game\style.css`
+
+CSS styles.
+
+### Other files
+
+You can include as many files as you like; you may find it helpful to break up the code across sevberal files, or to havew NPCs defined n their own file (though that may not be compatible with the editor). Modify the FILES constant in the "settings.js" file to tell Quest which files you want included. Note that they will get added in that order, after evetything else.
 
 CSS data.
