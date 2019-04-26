@@ -2,50 +2,39 @@ So you want to create a simple game in Quest 6? Here is how.
 
 ### Editor
 
-You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too.
+You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too, including a spell-checker plug-in, which you should also get.
 
 
 ### Files
 
-The first step is getting the files you need. Because this is under development, a couple of files have code in them that is specific to a test game and needs to be removed.
+The first step is getting the files you need, so first get all the files. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
 
-So first get all the files. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
 
-Now go into the file "settings.js". Around about line 50 or so you should see these lines:
+Because this is under development, there are a few test games included that we can delete. Each has a file and a folder, and both need to be deleted: "game4", "game-rpg", "game-eg". Also delete the "misc" folder which has experiments in converting from Quest 5.
 
-```
-// This function will be called at the start of the game, so can be used
-// to introduce your game.
- function setup() {
-```
+The lib folder you need; it contains a whole load of code that you will not need to ever touch (which is not to say you _cannot_ edit it). The images folder has images in it; you will probably want to add your own images and delete the existing ones, but leave them for now. The lang folder has all the language code - currently only English. You need this one too.
 
-Delete everything after that in the file, but then add one extra line with a right curly brace, so the file ends:
-
-```
-// This function will be called at the start of the game, so can be used
-// to introduce your game.
-function setup() {
-}
-```
-
-Now go to the "data.js" file, and delete _everything_.
+The game folder is where your game lives. It already has some files, this is where you create your world. You should see "settings.js", which obviously has settings, "data.js", where we create the rooms and items in your world, and "code.js", where any supporting code can go. There is also "style.css" which controls the interface - fonts, colours, etc.
 
 
 ### The Player and a room
 
 We will create a very simple world, with just the player in a room, and check all is working right.
 
-Still in  "data.js", paste this in:
+Open up "data.js", and you should find a player object already there. The "loc" - the location - is set to "lounge", nd that does not exist, so we better create it:
 
 ```
-  createItem("me",
-    PLAYER(),
-    { loc:"lounge", regex:/^me|myself|player$/, examine: "Just a regular guy.", }
-  );
+"use strict";
 
-  createRoom("lounge",
-    { desc:"A smelly room with an old settee and a tv.", }
-  );
+
+createItem("me",
+  PLAYER(),
+    { loc:"lounge", regex:/^me|myself|player$/, examine: "Just a regular guy.", }
+);
+
+createRoom("lounge",
+  { desc:"A smelly room with an old settee and a tv.", }
+);
 ```
 
 We use the `createItem` function to create an item, and `createRoom` to create a room. In fact, behind the scenes these are both objects in the same list, just as in Quest, but `createItem` and `createRoom` give them some useful defaults.
@@ -68,7 +57,7 @@ The "PLAYER" dictionary adds a whole bunch of defaults to the object, and there 
 
 Now we can add values to our dictionary to customise the object. A dictionary is a set of name-value pairs, and will become attributes in the object. You can learn about the built-in ones [here](Properties-for-items).
 
-The name must be a string, composed of letters, digits and underscores. As it has to be a string, it does not need quote marks. The value can be anything! In this case we have three, "loc", "alt" and "examine". I am spacing it out over several lines so it is easier to see what goes where:
+The name must be a string, composed of letters, digits and underscores. As it has to be a string, it does not need quote marks. The value can be anything! In this case we have three, "loc", "regex" and "examine". I am spacing it out over several lines so it is easier to see what goes where:
 
 ```
   createItem("me",
@@ -78,7 +67,11 @@ The name must be a string, composed of letters, digits and underscores. As it ha
 
 ```
 
-The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a regular expression. It starts `/^` and ends `$/`, with each alternative separated by vertical bars (there is actually a lot more to it than that, but that is enough for us right now). The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script) or even an array of strings and scripts.
+The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. 
+
+Regular expressions are very power tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are anchors; they say that this must match the start and the end (otherwise "me" could match "meths-drinking tramp"). So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars.
+
+The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script) or even an array of strings and scripts.
 
 At this point we should have a working game. If you double-click the file "page.html" it should appear in your browser. You should be able to LOOK AT ME, and see the text "Just a regular guy."
 
