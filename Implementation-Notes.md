@@ -7,27 +7,32 @@ The initialisation process is kicked off by the jQuery "document ready" event. T
 
 These files are loaded in the HTML HEAD, in this order.
 
-lib/util.js
-lib/saveload.js
-lib/text.js
-game/settings.js
-test/test-lib.js *
-game-rpg/tests.js *
-lang/lang-en.js *
-lib/io.js
-lib/command.js
-lib/defaults.js
-lib/templates.js
-lib/world.js
-lib/npc.js
-lib/parser.js
-lib/commands.js
-game/code.js
-game/data.js
+- lib/util.js
+- lib/saveload.js
+- game/settings.js
+- lib/test-lib.js<sup>1</sup>
+- game/tests.js<sup>1</sup>
+- lang/lang-en.js<sup>2</sup>
+- game/exits.js<sup>3</sup>
+- lib/text.js
+- lib/io.js
+- lib/command.js
+- lib/defaults.js
+- lib/templates.js
+- lib/world.js
+- lib/npc.js
+- lib/parser.js
+- lib/commands.js
+- game/code.js<sup>4</sup>
+- game/data.js<sup>4</sup>
 
-* Depending on settings inside game/settings.js
+1 - Only if DEBUG is set to true
 
-The author can add further files as required to this.
+2 - Language depends on LANG_FILENAME
+
+3 - Only if CUSTOM_EXITS is set to true
+
+4 - By default, determined by FILES; the author can add further files as required to this
 
 ### UI created
 
