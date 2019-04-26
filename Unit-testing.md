@@ -2,7 +2,7 @@ For my own peace of mind, I have developed a unit testing regime. This comprises
 
 This means that if I discover a better way t do something, after I have implemented it, I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you should consider too.
 
-Your tests should go in a file called "test/tests.js". When you come to release your game, set DEBUG to false in "game/settings.js", and then you can skip the entire "test" folder.
+Your tests should go in a file called "game/tests.js". When you come to release your game, set DEBUG to false in "game/settings.js", and then you can skip the file from your game package (and "lib/test-lib.js").
 
 All the tests need to go inside a function called "tests" in the "test" object. Here is a simple example:
 
