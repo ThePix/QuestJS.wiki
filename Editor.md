@@ -1,20 +1,3 @@
-The current plan is to use Electron, which is again JavaScript. To install:
+The current plan is to use Electron, which is again JavaScript. See here:
 
-Download and install Node.js from here:
-https://nodejs.org/en/
-
-Then, following: https://electronjs.org/docs/tutorial/installation
-
-> npm install electron --save-dev
->
-> npm install electron -g
-
-Then, following: https://electronjs.org/docs/tutorial/first-app
-
-> npm init
->
-> npm install --save-dev electron
-
-To start the editor:
-
-> npm start
+[https://github.com/ThePix/QEdit/wiki](https://github.com/ThePix/QEdit/wiki)
