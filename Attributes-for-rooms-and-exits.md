@@ -41,7 +41,9 @@ If your description is not a simple string, you can still fake objects in it, ju
 
 An `Exit` object.
 
-Note that the attribute names depend on what you have set in EXITS, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language. Or if your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard".
+Note that the attribute names depend on what you have set in EXITS, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language.
+
+If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard". You will need to set CUSTOM_EXITS to true in "setting.js", and set up the exits in "game/exits.js" (see "game4/exits.js" for how to do that).
 
 Create an exit like this:
 ```
