@@ -40,10 +40,11 @@ The `command` directive (or just `cmd`) will add a hyperlink; when clicked it wi
 
 ### exits and objects
 
-You can use `exits` and `objects` to get a list of available exists and a list of objects in the current room. These are useful for the room template. There is also an "objectsHere" directive that you can wrap the whole thing in so "You can see" only appears if there is actually something here.
+You can use `exits` and `objects` to get a list of available exists and a list of objects in the current room. These are useful for the room template. There are also "objectsHere" and "exitsHere" directives that you can wrap the whole thing in so "You can see" only appears if there is actually something here.
 ```
 const ROOM_TEMPLATE = [
   "%",
+  "{exitsHere:You can go {exits}.}",
   "{objectsHere:You can see {objects} here.}",
 ]
 ```
