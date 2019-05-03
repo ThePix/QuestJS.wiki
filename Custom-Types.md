@@ -21,6 +21,7 @@ const WEAPON = function(damage) {
   res.bonus = 0;
   return res;
 }
+
 createItem("great_sword", WEAPON("2d6"),
   {  }
 );
