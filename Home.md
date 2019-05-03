@@ -35,6 +35,7 @@ If you already know JavaScript, you already have a great head-start. If you do n
 * [Functions](Functions)
 * [Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
+* [Custom types](Custom-types)
 
 # Commands
 
