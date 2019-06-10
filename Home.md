@@ -12,6 +12,8 @@ _Games run in the browser._ Everyone has a web browser, which means everyone alr
 
 _Anything can be customised._ The whole system is written in the same language you create your game in, and the entire framework is part of your game package. Anything you want to change, you can. You can re-write the parser, you can rebuild the interface from scratch, you can slightly tweak how containers work. It is all there for you.
 
+Quest 6 (like Quest 5) is open source.
+
 If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet!
 
 # Tutorial
