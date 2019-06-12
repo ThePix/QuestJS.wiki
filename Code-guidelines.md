@@ -24,7 +24,7 @@ This means the JavaScript interpreter will be in strict mode and will object to,
 
 This means no `eval` and no accessing other libraries. Of course, authors can update this if they require.
 
-The trick of linking to images on external sites will not work without modifying the last line.
+If you link to images on external sites (perhaps to get around the size limit on the textadventures web site), you will need to include other other sites in the last line.
 
 # Style
 
@@ -36,7 +36,7 @@ I generally prefer to use // for comments, and only to use /* and */ when commen
 
 Related, if I decide a block of code is not needed, I will block it off first and make sure it really is not used. If you find a commented out block of code, that is probably the reason.
 
-Best practice is to use `const` to declare any variable that does not change and `let` if it does. There should be no reason to use `var`.
+Best practice is to use `const` to declare any variable that does not change and `let` if it does. There should be no reason to use `var`. Note that in strict mode, all variables must be declared before use.
 
 # Language support
 
