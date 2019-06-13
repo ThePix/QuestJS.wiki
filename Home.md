@@ -54,7 +54,7 @@ If you already know JavaScript, you already have a great head-start. If you do n
 
 # Handing NPCs
 
-* [Attributes](https://github.com/ThePix/QuestJS/wiki/NPC:-Attributes)
+* [Attributes](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes)
 * [Allowing the player to give commands](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands)
 * [Conversations](https://github.com/ThePix/QuestJS/wiki/NPC:-Conversations)
 * [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPC:-Following-an-agenda)
