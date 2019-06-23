@@ -24,7 +24,7 @@ You can create clones, as discussed later.
 
 # Customising for other attributes
 
-If an object has a "preSave" function, this will be called before hand, and you could use that to create a new string attribute encoding another data type. The "postLoad" function, called after loading, can be used to go the other way. For templates, use "templatePreSave" and "templatePostLoad". This should call preSave and postLoad respectively. This means that a template can be customised but still allow authors to add their own customisation. Note that we need to be carefully that templates with "templatePreSave" are not combined in one item - if they are only one "templatePreSave" will apply. Currently ROOM, COUNTABLE and NPC are the only templates that do this.
+If an object has a "preSave" function, this will be called before hand, and you could use that to create a new string attribute encoding another data type. The "postLoad" function, called after loading, can be used to go the other way. For templates, use "templatePreSave" and "templatePostLoad". This should call preSave and postLoad respectively. This means that a template can be customised but still allow authors to add their own customisation. Note that we need to be carefully that templates with "templatePreSave" are not combined in one item - if they are, only one "templatePreSave" will apply. Currently ROOM, COUNTABLE and NPC are the only templates that do this.
 
 # New items
 
@@ -33,6 +33,8 @@ This means you cannot _create_ new items during play, as they will not have any 
 # What is saved?
 
 As mentioned, by default only strings, integers and Booleans get saved. It should also be noted that only objects directly in `w` will be saved. That does include the `game` object, and obviously items, NPCs, rooms and events are all in `w`. It does not include, for example, exits.
+
+However, rooms are set up to save the "locked" and "hidden" attribute of each exit using the template save feature.
 
 # Possible issues...
 
