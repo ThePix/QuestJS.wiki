@@ -88,7 +88,31 @@ This is called when the player enters a room or does LOOK, and gives the room de
 
 Add these to a room to add a smell or sound, to be displayed if the player does SMELL or LISTEN.
 
+
+### `saveExitDests`
+
+Set this to `true` to have the room's exit directions saved. By default that is not the case, as generally exits always go to the same place. However, if that is not so, perhaps for a lift or bus, you can use this to force the destinations to be saved.
+
+Note that the destinations of all the exits for this room will be saved. The only time this might be an issue is if you release an update for your game, and a player loads a saved game. If you have changed an exit for this room, say to add new content, the save game will restore the old exit setting for this room. That is a pretty unlikely set of circumstances, but worth noting.
+
+
 # Exits
+
+### `name`
+
+The destination of the exit. The attribute name is implicit when you create the exit, so do this:
+
+```
+  north:new Exit("garage"),
+```
+
+Not this:
+```
+  north:new Exit({name:"garage"},),
+```
+However, it is worth listing as you may need to refer to it later.
+
+
 
 ### `use`
 
