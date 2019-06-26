@@ -140,12 +140,17 @@ For a COUNTABLE item, returns the number at the given location. Otherwise return
 
 Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items.
 
-For the player and NPCs, use the `setRoom`, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things.
+For the player and NPCs, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things.
 
 ### `itemTaken(item, count)`, `itemDropped(item, count)`
 
 As long as `moveToFrom` has been used, these will be called when an item moved. This means you can have a container or room respond when an item is put there or is taken away.
 
+### `previousLoc`
+
+Stores the previous location for the player and NPCs (as long as they are moved using `world.setRoom`). Note that by default this will initially be `undefined` (but you could give it a value in `createItem`), so if you use this, you might need to check that.
+
+This could be useful for a lift system. Whenthe player enters the lift, you want to know what floor she is currently on, which you can get from what the `previousLoc` value. If the game starts in the lift, you might want to set `previousLoc` to "lobby", say, to have the lift start the gamer on that floor.
 
 # Containers
 
