@@ -13,15 +13,15 @@ Call `game.update()` to ensure scope is up-to-date (after moving the player or a
 
 ### Methods on items
 
-getContents() will return the child objects of a container, surface or NPC.
+`getContents()` will return the child objects of a room, container, surface or NPC (items that return `true` for `isAtLoc`, and are visible (including scenery).
 
-isAtloc(loc) will return true if the object is at the named location. This can be modified for items in odd situations. The background object returns true because it is everywhere, a component returns true if its parent is here.
+`isAtloc(loc)` will return true if the object is at the named location. This can be modified for items in odd situations. The background object returns true because it is everywhere, a component returns true if its parent is here.
 
-canReachThrough() will return true if you can access the contents (the contain is open, or whatever)
+`canReachThrough()` will return true if you can access the contents (the contain is open, or whatever)
 
-canSeeThrough() will return true if you can access the contents (the contain is open, or whatever)
+`canSeeThrough()` will return true if you can access the contents (the contain is open, or whatever)
 
-scopeSnapshot(visible) sets the scope snapshot for this and its contents
+`scopeSnapshot(visible)` sets the scope snapshot for this and its contents
 
 
 ### Scope functions
