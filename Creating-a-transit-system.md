@@ -80,6 +80,8 @@ Let us suppose this is a bus. In this variation we have "transitAutoMove" set to
 
 We also have the `transitOnMove` attribute set to a function. This fires when the player moves, after the "transitGoToDest" attribute has been displayed (and not at all if the "transitAlreadyHere" attribute has been displayed!). All it does is reduces the player's cash by 25, the cost of the ticket. Parameters are given so you could potentially set the cost depending on the distance, but whether that is worth doing is questionable.
 
+That means we have to stop the player getting on the bus if she does not have enough cash. For that we have the `transitCheck` function, which fires before the menu is offered (note that it is not used if the player presses a button). If all is well, it should return `true`. If not, it should give a message and then return `false`.
+
 ```
 createRoom("bus",
   TRANSIT("east"),
@@ -90,5 +92,14 @@ createRoom("bus",
     afterEnter:transitOfferMenu,
     transitAutoMove:true,
     transitOnMove:function(toLoc, fromLoc) { player.cash -= 25; },
+    transitCheck:function() {
+      if (player.cash < 25) {
+        msg("You do not have enough money");
+        return false;
+      }
+      return true;
+    },
   }
 );
+```
+An alternative way to restrict access to the bus would be to have a script on the exit leading to it do the job. You would need to do that on every exit that goes to the bus.
