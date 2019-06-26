@@ -43,7 +43,7 @@ That is it. You can have as many buttons as you like. You can set a button to be
 
 ### Destination from options
 
-Let us suppose the lift is old-fashioned, and has a guy in it to operate it. As the player steps in, he asks her where she wants to go. We still want the buttons, as they tell the system where the lift can go (though if you are building this from scratch you would probably do it another way!).
+Let us suppose the lift is old-fashioned, and has a guy in it to operate it (this is also a better way to handle a bus or ferry). As the player steps in, he asks her where she wants to go. We still want the buttons, as they tell the system where the lift can go (though if you are building this from scratch you would probably do it another way!).
 
 The menu will appear after the player enters the room, so this needs to be in the `afterEnter` script. There is a helper function that does all that for us, `transitOfferMenu`. We also need to set the "transitMenuPrompt" attribute.
 
@@ -53,16 +53,13 @@ createRoom("lift",
   {
     desc:'A curious lift.',
     east:new Exit('dining_room'),
-    transitAutoMove:true,
     transitMenuPrompt:'Where do you want to go?',
     afterEnter:transitOfferMenu,
   }
 );
 ```
 
-We also have "transitAutoMove" set to true, which will move the player straight out of the lift again. If it is `false` (or missing), the player will end up still in the lift, but at the destination floor.
-
-For the buttons, we have one new attribute, "transitDestAlias", which is how the destination will appear in the menu. The button is now hidden as the player cannot use them herself (not technically necessary as `transitAutoMove` is `true`, so the player will never actually ever be in the lift). You can set a button to be locked to prevent it appearing in the list of destinations offered to the player.
+For the buttons, we have one new attribute, "transitDestAlias", which is how the destination will appear in the menu. The button is now hidden as the player cannot use them herself. You can set a button to be locked to prevent it appearing in the list of destinations offered to the player.
 
 ```
 createItem("button_g",
@@ -77,3 +74,21 @@ createItem("button_g",
 );
 ```
 
+### Tickets, please!
+
+Let us suppose this is a bus. In this variation we have "transitAutoMove" set to true, which will move the player straight out of the bus again.
+
+We also have the `transitOnMove` attribute set to a function. This fires when the player moves, after the "transitGoToDest" attribute has been displayed (and not at all if the "transitAlreadyHere" attribute has been displayed!). All it does is reduces the player's cash by 25, the cost of the ticket. Parameters are given so you could potentially set the cost depending on the distance, but whether that is worth doing is questionable.
+
+```
+createRoom("bus",
+  TRANSIT("east"),
+  {
+    desc:'You step up into the bus.',
+    east:new Exit('bus_station'),
+    transitMenuPrompt:'Where do you want to go?',
+    afterEnter:transitOfferMenu,
+    transitAutoMove:true,
+    transitOnMove:function(toLoc, fromLoc) { player.cash -= 25; },
+  }
+);
