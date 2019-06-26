@@ -80,26 +80,30 @@ If `item` is set to be female, for example, `item.pronouns.subjective` will be "
 
 # Location attributes
 
-Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. 
+Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location.
 
-### `isAtLoc(loc)`
+### `loc`
 
-Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "loc" attribute, but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms:
+Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it. Use `moveToFrom` to move items and `setRoom` for the player and NPCs. Use `isAtLoc` to check if an item or character is at a location.
+
+### `isAtLoc(room)`
+
+Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
 
 ```
 createItem("garage_door",
   OPENABLE(false),
   LOCKED_WITH("garage_key"),
-  { examine: "The door to the garage.", alias: "garage door", isAtLoc:function(loc) {
-    return (loc == "kitchen" || loc == "garage");
+  { examine: "The door to the garage.", alias: "garage door", isAtLoc:function(room) {
+    return (room == "kitchen" || room == "garage");
   }}
 );
 ```
-For an item that is everywhere, check if the "loc" is a room (so it does not appear in the player inventory or containers):
+For an item that is everywhere, check if the "room" is actually a room (so it does not appear in the player inventory or containers):
 ```
 createItem("walls",
   { examine:"They're walls, what are you expecting?", regex:/^wall$/, display:DSPY_SCENERY,
-    isAtLoc:function(loc) { return w[loc].room; },
+    isAtLoc:function(room) { return w[room].room; },
   }
 );
 ```
@@ -107,8 +111,8 @@ In these two examples, the sky will be in any room flagged at an "exteriorRoom" 
 ```
 createItem("sky",
   { 
-    isAtLoc:function(loc) {
-      return w[loc].exteriorRoom;
+    isAtLoc:function(room) {
+      return w[room].exteriorRoom;
     },
     display:DSPY_SCENERY,
     examine:"The sky is blue; no clouds in sight.",
@@ -118,8 +122,8 @@ createItem("sky",
 
 createItem("sand",
   { 
-    isAtLoc:function(loc) {
-      return /^beach/.test(loc);
+    isAtLoc:function(room) {
+      return /^beach/.test(room);
     },
     display:DSPY_SCENERY,
     examine:"The sand is almost white.",
@@ -130,21 +134,17 @@ createItem("sand",
 
 ### `countAtLoc(loc)`
 
-For a COUNTABLE item, returns the number at the given location.
+For a COUNTABLE item, returns the number at the given location. Otherwise returns 1 if the item is there, 0 otherwise.
 
-### `loc`
+### `moveToFrom(fromLoc, toLoc, count)`
 
-Used by the default `isAtLoc` to determine where the item is. Should be a string; the name of the room or container. In fact, anywhere in the code "loc" is the name of the location, a string, rather than the actual object.
+Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items.
 
-You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it.
-
-### `moveFromTo(fromLoc, toLoc, count)`
-
-Use this to move an item (except the player, use `setRoom` for that). This will ensure items that do not use the "loc" attribute get moved properly. The "count" parameter is optional, and only useful for COUNTABLE items.
+For the player and NPCs, use the `setRoom`, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things.
 
 ### `itemTaken(item, count)`, `itemDropped(item, count)`
 
-As long as `moveFromTo` has been used, these will be called when an item moved. This means you can have a container or room respond when an item is put there or is taken away.
+As long as `moveToFrom` has been used, these will be called when an item moved. This means you can have a container or room respond when an item is put there or is taken away.
 
 
 # Containers
