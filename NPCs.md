@@ -1,0 +1,37 @@
+Non-player characters (NPCs) are the people in your game world. People are complicated, and creating great NPCs is going to take a lot of work. All we will do here is get you started.
+
+To create an NPC, use the NPC templare, which takes a Boolean indicating if the NPC is female.
+
+```
+createItem("Lara",
+  NPC(true),
+  {
+    loc:"dining_room",
+    examine:"A normal-sized bunny.",
+    properName:true,
+  }
+);
+```
+
+For an NPC that is not male or female, just set the "pronouns" attribute. For example:
+
+```
+createItem("robot",
+  NPC(false),
+  {
+    loc:"lounge",
+    examine:"A big, shiny robot.",
+    pronouns:PRONOUNS.thirdperson,
+  }
+);
+```
+
+There is a list of attributes for NPCs [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes).
+
+By default, an NPC will do any command the player asks (you will need to set up cusyom commands to allow that to happen). How you can control that is discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands).
+
+You will probably want your NPC to talk. There are various approaches; you can read about them [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations).
+
+You might also want your NPC to do something, to act independent. To learn how to have an NPC follow an agenda, go [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda).
+
+It would be great if your NPCs react to the world around them. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) for how to do that.
