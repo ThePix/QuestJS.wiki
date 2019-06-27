@@ -25,10 +25,6 @@ Add this to have an item takable and wearable. Quest 6 uses the same concept of 
 
 You can alternatively just use `WEARABLE()` to ignore the system altogether.
 
-### COUNTABLE(locations/counts)
-
-Add this to make a type of item that can have multiple instances in several locations. More [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-11:-Countables).
-
 ### CONTAINER(openable)
 
 Add this to make a container. The parameter will determine if the container can be opened and closed. If it is openable, then by default the container will be closed (set `closed:false` in the attributes otherwise). If the item can be taken, include TAKEABLE _before_ this.
@@ -60,22 +56,17 @@ Use this to create a component of something bigger (the name of which should be 
 
 For the player object.
 
-### NPC(female)
 
-Use this for NPCs, flagged true for female or false for male.
+# Others
 
-For an NPC that is not male or female, just set the "pronouns" attribute. For example:
+Other templates are available, but are a bit more complicated and have their own pages:
 
-```
-createItem("robot",
-  NPC(false),
-  { loc:"lounge", examine:"A big, shiny robot.", pronouns:PRONOUNS.thirdperson, }
-);
-```
+- [NPC](https://github.com/ThePix/QuestJS/wiki/NPCs)
+- [TOPIC](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations)
+- [COUNTABLE](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
+- [TRANSIT/TRANSIT_BUTTON](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON)
 
+You can also [create your own templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates).
 
-### TOPIC(alreadyVisible).
-
-Add this to make a conversation topic. The parameter will determine if it is available at the start of the game.
 
 Continues in [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again)...
