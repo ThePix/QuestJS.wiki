@@ -27,7 +27,6 @@ If you already know JavaScript, you already have a great head-start. If you do n
 * [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks)
 * [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)
 * [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)
-* [Countables](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Countables)
 * [Uploading to textadventures.co.uk](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
 
 # The game world
@@ -37,7 +36,10 @@ If you already know JavaScript, you already have a great head-start. If you do n
 * [Functions](Functions)
 * [Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
+* [Countables](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
+* [Transit systems ](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT-BUTTON)
 * [Custom types](Custom-types)
+* [UNDO](UNDO)
 
 # Commands
 
