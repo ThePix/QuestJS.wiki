@@ -7,11 +7,13 @@ This is the big omission currently. It is definitely required in the long term.
 
 Alex' idea was to have just a web editor, also in JavaScript. I doubt my knowledge of JavaScript is up to that, but also I do not have access to the textadventures.co.uk server, so it may not even be practical for me (and to be honest, I am not sure I want that responsibility if something goes wrong). I would prefer to build a desktop version in a cross-platform language such as Java. This would mean the impact on textadventures.co.uk would be minimal.
 
-Currently I am looking at Electron and JavaScript.
+Currently I am looking at Electron and JavaScript, possibly with Blockly for coding.
 
 ### File convertor
 
 It would be nice to be able to convert files from Quest 5. I have had a quick go, in Ruby, and to some degree it will be easy enough. Getting scripts to convert will be difficult to impossible (especially if they have loops).
+
+I am currently considering using XML again, as Blockly does. This would mean having an XML file for the editor, which produces a JavaScript file for playing and publishing. If I do go that way, it could resemble Quest 5 quite closely (though the code would still be a problem).
 
 ### Language support
 
@@ -19,31 +21,15 @@ Hopefully it will readily support languages other than English. This is being do
 
 Because I am building this from the ground up, the constants can be designed from the start to accept the player or an NPC as a second parameter, making it much easier to tell NPCs what to do.
 
-### TextProcessor
-
-This has "mostly" been done. I want to avoid using `eval` because of the security issues. Some of it is the same as Quest, but to keep the code simple, some is a bit different. At this point it is likely that outstanding features will not get added, though it is readily extendable, so others can do so.
-
-See [here](The-Text-Processor).
-
-### Save/load game
-
-There is a start to this, but it will not cope with any items created during play.
-
-See [here](Save-Load).
-
 ### Change scripts
 
 These are very useful in Quest 5, but I do not know if they can be implemented. It may be we do not need them (as much?) if we use function attributes. If you have a torch, rather than have the "light" attribute change when the "switchedon" state changes, have a light function that returns a value depending on "switchedon".
 
 Having played around with Quest 6 somewhat, I am increasingly of the opinion that these are unnecessary.
 
-### UNDO
-
-Again would love to have, but no idea how. I think this will be more doable.
-
 ### OOPS
 
-Ideally would have, but players can scroll back through previous commands, so not that important. I think the only reason for wanting it is the Inform supports it.
+Ideally would have, but players can scroll back through previous commands, so not that important. I think the only reason for wanting it is the Inform supports it, and the only reason Inform supports it is that it is based on technology from an era when going back though the input buffer and editing that did not exist.
 
 ### Timers
 
