@@ -39,7 +39,7 @@ If you already know JavaScript, you already have a great head-start. If you do n
 * [Countables](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
 * [Transit systems ](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT-BUTTON)
 * [Custom types](Custom-types)
-* [UNDO](UNDO)
+* [UNDO](The-UNDO-Command)
 
 # Commands
 
