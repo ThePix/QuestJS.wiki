@@ -8,6 +8,12 @@ Before implementing, I was concerned that this would slow the game down. The uni
 
 Assuming it scales linearly, a game with 6000 objects will take around 50 ms to save the game state, which should still be acceptable.
 
+### When it saves
+
+The game state is saved after a "proper" turn, this is when the turn count would increment. It does not save after the player does HELP or VERBOSE, as those do not count as turns. It may not save after the player does LOOK, depending of settings of the game. These commands do not change the game state, so there is no point saving it.
+
+This means that if the player does EAST, then KICK CAT, the LOOK, then UNDO, the game state will revert back to how it was before the cat was kicked. The player can then go LOOK, realise she wants to go back another step, do UNDO, and will be back before she went east.
+
 ### Save location
 
 Game state is saved to an array, so will be lost if the browser closes if the player navigates to a new web page. It is not saved when the player saves the game, so when a game is loaded the player will only be able to undo back to that point.
