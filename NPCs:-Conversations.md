@@ -114,3 +114,11 @@ const USE_DROPDOWN_FOR_CONV = true;
 While hyperlinks might look better, a dropdown can be used without a mouse, and may be better for the visually impaired (though that needs to be confirmed).
 
 
+### Notes
+
+You can disable TALK TO across your entire game by adding a constant, "NO_TALK_TO" to the settings.js file, and giving it a string. For example:
+```
+const NO_TALK_TO = "Use ASK &lt;character&gt; ABOUT &lt;subject&gt; to talk to people."
+```
+
+Similarly, to disable ASK/TELL, set the NO_ASK_TELL constant. This will mean the player will get a message telling her this feature is not part of your game, and so will not waste time trying different combinations on different characters to get them to talk.
