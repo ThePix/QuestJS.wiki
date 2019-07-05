@@ -138,9 +138,17 @@ For a COUNTABLE item, returns the number at the given location. Otherwise return
 
 ### `moveToFrom(fromLoc, toLoc, count)`
 
-Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items.
+Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items cuirrently location if not set).
+
+If fromLoc is the same as toLoc, nothing happens (i.e., the next three functions will not get called).
 
 For the player and NPCs, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things.
+
+### `moveToFrom(fromLoc, toLoc)`
+
+If an item has this function, it will be called after the item is moved.
+
+Note that if this function uses `moveToFrom` to subsequently move the item, you could end up in an endless loop!
 
 ### `itemTaken(item, count)`, `itemDropped(item, count)`
 
