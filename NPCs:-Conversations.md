@@ -41,6 +41,12 @@ createItem("Mary",
 
 ### Ask/about
 
+By default, this feature is turned off. To turn it on, go to the setting.js file, and find the NO_ASK_TELL constant. Set it to be false.
+
+```
+const NO_ASK_TELL = false;
+```
+
 An alternative approach is to allow the player to ask the NPC about each topic, in the form ASK MARY ABOUT THE GARDEN. By default, Quest will just response that the NPC has nothing to say on the subject, but we can give Mary some opinions by giving her an "askoptions" attribute.
 
 ```
@@ -61,6 +67,12 @@ You can also do Tell/about in just the same way.
 If you choose to do this you should give the player some big hints about what an NPC should be asked about to complete the game AND try to cover all reasonable options. This makes this perhaps the most work, but it is properly open-ended, in the spirit of a parser game (unlike dynamic conversations, which are more in the spirit of a game book).
 
 ### Dynamic conversations
+
+By default, this feature is turned off. To turn it on, go to the setting.js file, and find the NO_TALK_TO constant. Set it to be false.
+
+```
+const NO_TALK_TO = false;
+```
 
 A dynamic conversation uses items as conversation topics, with the topics getting displayed and hidden as the game progresses. We do not have to do anything to Mary except ensure she has no "talkto" attribute.
 
@@ -116,9 +128,10 @@ While hyperlinks might look better, a dropdown can be used without a mouse, and 
 
 ### Notes
 
-You can disable TALK TO across your entire game by adding a constant, "NO_TALK_TO" to the settings.js file, and giving it a string. For example:
+If you are using TALK TO, but not ASK/TELL ABOUT, it is a good idea to change the NO_ASK_TELL constant to make that clear. Conversely, if you are using ASK/TELL ABOUT, but not TALK TO, update NO_TALK_TO. For example:
+
 ```
 const NO_TALK_TO = "Use ASK &lt;character&gt; ABOUT &lt;subject&gt; to talk to people."
 ```
 
-Similarly, to disable ASK/TELL, set the NO_ASK_TELL constant. This will mean the player will get a message telling her this feature is not part of your game, and so will not waste time trying different combinations on different characters to get them to talk.
+This will mean the player will get a message telling her this feature is not part of your game, and so will not waste time trying different combinations on different characters to get them to talk.
