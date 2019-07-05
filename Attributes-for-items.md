@@ -144,7 +144,7 @@ If fromLoc is the same as toLoc, nothing happens (i.e., the next three functions
 
 For the player and NPCs, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things.
 
-### `moveToFrom(fromLoc, toLoc)`
+### `onMove(fromLoc, toLoc)`
 
 If an item has this function, it will be called after the item is moved.
 
