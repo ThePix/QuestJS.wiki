@@ -21,7 +21,7 @@ Creates a string from an array. If the array element is a string, that is used, 
 Options:
 * article:    DEFINITE (for "the") or INDEFINITE (for "a"), defaults to none (see byname)
 * sep:        separator (defaults to comma)
-* lastJoiner: separator for last two items (just separator if not provided)
+* lastJoiner: separator for last two items (just separator if not provided); you should include any spaces (this allows you to have a comma and "and", which is obviously wrong, but some people like it).
 * modified:   item aliases modified (see byname) (defaults to false)
 * nothing:    return this if the list is empty (defaults to empty string)
 * count:      if this is a number, the name will be prefixed by that (instead of the article).
