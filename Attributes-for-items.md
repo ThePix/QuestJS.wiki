@@ -86,6 +86,8 @@ Attributes involving in where the item is. Note that "loc" (short for location) 
 
 Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it. Use `moveToFrom` to move items and `setRoom` for the player and NPCs. Use `isAtLoc` to check if an item or character is at a location.
 
+_Only use this attribute when you are certain it will exist; for a specific item, such as the player, or NPCs._
+
 ### `isAtLoc(room)`
 
 Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
