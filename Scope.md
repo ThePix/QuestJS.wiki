@@ -27,4 +27,17 @@ Call `game.update()` to ensure scope is up-to-date (after moving the player or a
 
 ### Scope functions
 
-The scope functions start "is", and most use the `isAtLoc()` method.
+There is a single scope function (to rule them all!). It takes a function parameter and optional dictionary, and it is there that we determine what we are listing. Here are a couple of simple examples:
+```
+const l = scope(isReachable);
+const l = scope(isVisible);
+```
+In this example the JavaSAcript function `filter` is then used to further refine the list, in this case removing objects that are NPCs:
+```
+const listOfOjects = scope(isHereListed).filter(function(el) { return !el.npc; });
+```
+Here are two examples that use the dictionary of options. The first to get clothing worn by a specific NPC, the second for items inside the specific container.
+```
+const clothing = scope(isWornBy, {npc:this})
+const l = scope(isInside, {container:this});
+```
