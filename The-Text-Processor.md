@@ -147,3 +147,24 @@ Currently params has only:
 
 * tpOriginalString: The original string
 * tpFirstTime: Will be true the first time this string has been done.
+
+# String Interpolation
+
+JavaScript has its own equivalent of the text processor, and there are times you may find it easier to use that. To use string interpolation, you have to use backticks to surround your string, rather than single or double quotes. You can then put your JavaScript expression inside curly braces with a dollar sign at the start.
+
+These two are the same:
+
+```
+"The answer is " + myValue + "."
+`The answer is ${myValue).`
+```
+
+You can mix both types. In this example, the description only includes the clock if the clock's display attribute is equal to the DSPY_SCENERY. We need to insert that value into the text processor command.
+```
+createRoom("kitchen", {
+  desc:`A clean room{if:clock:display:${DSPY_SCENERY}:, a clock hanging on the wall}.`,
+...
+```
+The clock is scenery until picked up. At that point it stops being part of the room description.
+
+Note that JavaScript string interpolation will happen when the string is created; the text processor does its magic when the string is displayed. We need to use the text processor in that last example because the string is created at the start of the game, and we need it to change depending on the game state at the time it is used. `DSPY_SCENERY`, however, is a constant, so we can safely have that set in stone when the game starts.
