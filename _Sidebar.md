@@ -22,6 +22,7 @@
 * [Transit systems ](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT-BUTTON)
 * [Custom types](Custom-types)
 * [UNDO](The-UNDO-Command)
+* [Times events](Timed-events)
 
 # Commands
 
