@@ -31,10 +31,6 @@ Having played around with Quest 6 somewhat, I am increasingly of the opinion tha
 
 Ideally would have, but players can scroll back through previous commands, so not that important. I think the only reason for wanting it is the Inform supports it, and the only reason Inform supports it is that it is based on technology from an era when going back though the input buffer and editing that did not exist.
 
-### Timers
-
-Timers are supported, but as they do not get saved, it is not perfect.
-
 ### Images, videos, sounds
 
 As they are supported by JavaScript, should be easy. Images can be added by the text processor.
