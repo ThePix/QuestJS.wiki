@@ -33,11 +33,11 @@ Ideally would have, but players can scroll back through previous commands, so no
 
 ### Timers
 
-Built in to JavaScript, so not sure if there is anything for me to do. I guess you can just use them as is.
+Timers are supported, but as they do not get saved, it is not perfect.
 
 ### Images, videos, sounds
 
-Again, as they are supported by JavaScript, should be easy. Images can be added by the text processor.
+As they are supported by JavaScript, should be easy. Images can be added by the text processor.
 
 ### Hyperlinks
 
