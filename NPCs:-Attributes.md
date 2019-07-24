@@ -4,7 +4,7 @@ Most of the standard attributes also apply to NPCs. See [here](https://github.co
 
 # Custom Attributes
 
-You can replace these with your own functions to make each NPC unique.
+You can replace these with your own values to make each NPC unique.
 
 ###  askoptions, telloptions
 
@@ -14,7 +14,7 @@ Arrays for ASK/ABOUT and TELL/ABOUT. See [here](https://github.com/ThePix/QuestJ
 
 Used by the agenda system. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) for more.
 
-### reactions()
+### reactions
 
 Used by the reactions system. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) for more.
 
@@ -41,6 +41,14 @@ Returns true if the player is in the same location as the NPC.
 ### msg(s)
 
 Prints the given string only if the player is in the same location as the NPC.
+
+### multiMsg(array)
+
+Prints the given array of strings, in order, one string per call of the function (the first time the function is called, the first string is print, etc.). Once it gets to the end of the list, it will repeat the last item.
+
+As with `msg`, only printed if the player is in the same location as the NPC (if the player is not present, the list does not iterate, so no entries are missed).
+
+Note that this uses the first entry to create a counter attribute (stripping out all non-letters). This could cause a naming collision, but should be fine as long as the first entry is long and unique for this NPC.
 
 ### setLeader(npc)
 
