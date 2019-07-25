@@ -184,7 +184,7 @@ If the command was called "Examine", we could omit the "attName" attribute:
   }),
 ```
 
-What happens if an item has no attribute? You need to include a default function to handle it. This should take an "item" parameter, and possible a "isMultiple" parameter, should print a suitable message, and return a Boolean, probably false as the command failed. Here is an example for TAKE.
+What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This can be a string or a function that returns a string. As a function, this should take a "char" parameter (who is doing the action, usually the player, possibly an NPC), and "item" parameter, and should print a suitable message.
 
 ```
   new Cmd('Take', {
@@ -193,15 +193,13 @@ What happens if an item has no attribute? You need to include a default function
       {ignore:true},
       {scope:isHere, multiple:true},
     ],
-    default:function(item, isMultiple, char) {
-      msg(prefix(item, isMultiple) + "You can't take that!");
-      return false;
+    defmsg:function(char, item) {
+      return "You can't take that!";
     },
   }),
 ```
 
-Alternatively, you can use the built-in function, and just supply a message, which is considerably easier, but will give the same message for an NPC taking some socks as it does for the player taking a hat.
-
+This does exactly the same:
 
 ```
   new Cmd('Take', {
@@ -214,6 +212,7 @@ Alternatively, you can use the built-in function, and just supply a message, whi
   }),
 ```
 
+The advantage of a function is that it can take account of who is doing the action and what the item is. For full control, you can add a "default" attribute, a function that returns a Boolean (probably false, as the command failed), and takes three parameters; the item, a flag indicating if this is one of several items, the char (player or NPC).
 
 Your items can then be set up like this:
 
@@ -324,7 +323,7 @@ Note that the `msg` commands all start with a prefix. If the player types PUT AL
 
 Note that to move the object we use its `moveFromTo` function. For most objects, this just sets the "loc" attribute to the destination, but some objects may work differently. For example, COUNTABLE objects need to add the count to the destination and deduct it from the source.
 
-The command, then, if just this:
+The command, then, is just this:
 
 ```
   new Cmd('Put/in', {
