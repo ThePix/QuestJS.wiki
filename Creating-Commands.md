@@ -153,7 +153,7 @@ The simplest way is to use a property of the items (see also the [tutorial](http
 
 Note that the parser will give higher priority to command-item matches where the item has the correct attribute.
 
-This attribute can be a string or function (equivalent to a script in Quest 5), and can varying from item to item, even for the same command.
+The value of this attribute can be a string or function (equivalent to a script in Quest 5), and can varying from item to item, even for the same command.
 
 You can specify which attribute the command should use with the "attName" attribute of the command; if you do not it will use the name of the command, in lower case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
 
@@ -194,36 +194,57 @@ What happens if an item has no attribute? You need to include a default function
       {scope:isHere, multiple:true},
     ],
     default:function(item, isMultiple, char) {
-      msg(prefix(item, isMultiple) + CMD_CANNOT_TAKE(char, item));
+      msg(prefix(item, isMultiple) + "You can't take that!");
       return false;
     },
   }),
 ```
 
+Alternatively, you can use the built-in function, and just supply a message, which is considerably easier, but will give the same message for an NPC taking some socks as it does for the player taking a hat.
+
+
+```
+  new Cmd('Take', {
+    regex:/^(take|get|pick up) (.+)$/,
+    objects:[
+      {ignore:true},
+      {scope:isHere, multiple:true},
+    ],
+    defmsg:"You can't take that!",
+  }),
+```
+
+
 Your items can then be set up like this:
 
 ```
-  new TakableItem("lamp", {
+createItem("boots", 
+  WEARABLE(),
+  {
     loc:"lounge",
-    examine:"A broken lamp.",
-  }),
+    pronouns:PRONOUNS.plural, 
+    examine:"Some old boots.",
+  }
+);
   
-  new TakableItem("knife", {
-    loc:"lounge",
+createItem("knife",
+  TAKEABLE(),
+  { 
+    loc:"me", 
     sharp:false,
-    examine:function(item) {
-      if (item.sharp) {
+    examine:function() {
+      if (this.sharp) {
         msg("A really sharp knife.");
       }
       else {
         msg("A blunt knife.");
       }
     },
-  }),
-
+  }
+);
 ```
 
-In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter. "take" attribute is done in the TAKABLE temple.
+In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter. The "take" attribute is done in the TAKEABLE template.
 
 If the command allows multiple items, Quest will first go through each one and try it. If any one of them results is a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier, and add "prefix(item, isMultiple) + " to the output so the object name gets added if there is more than one object.
 
