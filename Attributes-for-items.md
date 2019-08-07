@@ -242,6 +242,14 @@ Set to `DSPY_NOT_HERE` to have the item in effect be somewhere else (that may no
 
 This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when an item is looked at.
 
+If this is a function, it can be given two parameters. The first is a Boolean that will be true if this is one of several objects being examined. To allow for that, you should prefix the output with `prefix(item, isMultiple)`, for example like this:
+
+```
+msg(prefix(item, isMultiple) + "A funny-looking thing.");
+```
+
+The second parameter is the character doing the examining. By default that will only ever be the player, so generally this can be ignored.
+
 Note that by default the "examine" attribute will not be saved. If you want it to be saved for a specific item, set "mutableExamine" to true on the item (and make sure the "examine" attribute is a string).
 
 
