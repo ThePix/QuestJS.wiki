@@ -14,7 +14,7 @@
 # The game world
 
 * [Attributes for items](Attributes-for-items)
-* [Attributes for rooms](Attributes-for-rooms)
+* [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
 * [Functions](Functions)
 * [Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
