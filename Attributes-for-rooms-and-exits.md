@@ -21,6 +21,8 @@ The player will see:
 
 ... And will be able to LOOK AT COUCH, etc.
 
+If this is a function it needs no parameters. The function should return `true` to indicate the action was successful.
+
 Note that by default the "desc" attribute will not be saved. If you want it to be saved for a specific item, set "mutableDesc" to true on the item (and make sure the "desc" attribute is a string).
 
 
