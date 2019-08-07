@@ -250,6 +250,8 @@ msg(prefix(item, isMultiple) + "A funny-looking thing.");
 
 The second parameter is the character doing the examining. By default that will only ever be the player, so generally this can be ignored.
 
+The function should return `true` to indicate the action was successful.
+
 Note that by default the "examine" attribute will not be saved. If you want it to be saved for a specific item, set "mutableExamine" to true on the item (and make sure the "examine" attribute is a string).
 
 
