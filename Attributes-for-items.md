@@ -44,7 +44,8 @@ A function that returns a string; the alias. The options parameter should be a d
 
 * article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (or whatever is appropriate)
 * modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
-* count: The count (of a COUNTABLE) to be prepended to the name
+* count: The count (of a COUNTABLE) to be prepended to the name if true
+* possessive: Gives the possessive form (appending apostrophe s by default) if true
 
 This is built-in, but you might want to override for items that have an alias that changes. For example:
 
