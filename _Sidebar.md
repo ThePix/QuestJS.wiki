@@ -1,3 +1,5 @@
+* [Home](https://github.com/ThePix/QuestJS/wiki)
+
 # Tutorial
 
 * [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps)
@@ -18,9 +20,7 @@
 * [Functions](Functions)
 * [Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
-* [Countables](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
-* [Transit systems ](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT-BUTTON)
-* [Custom types](Custom-types)
+* [Timed events](Timed-events)
 * [UNDO](The-UNDO-Command)
 * [Times events](Timed-events)
 
@@ -29,6 +29,12 @@
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
 * [Complex commands](Creating-Commands)
 * [Note on command results](Command-results)
+
+# Templates
+
+* [Countables](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
+* [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE) (lifts/elevators, buses, trains, simple vehicles)
+* [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates)
 
 # The User Experience
 
@@ -39,16 +45,22 @@
 
 # Handing NPCs
 
+* [Introduction](https://github.com/ThePix/QuestJS/wiki/NPCs)
 * [Attributes](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes)
 * [Allowing the player to give commands](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands)
-* [Conversations](https://github.com/ThePix/QuestJS/wiki/NPC:-Conversations)
-* [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPC:-Following-an-agenda)
+* [Conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations)
+* [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda)
+* [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions)
 
-# Notes for Developers
+# Reference
 
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
 * [Outstanding features](Outstanding-Features)
+* [Scope](Scope)
 * [Save/load](Save-Load)
 * [The parser](The-Parser)
+* [Unit testing](Unit-testing)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
+* [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
+* [Notes about the editor situation](https://github.com/ThePix/QuestJS/wiki/Editor)
