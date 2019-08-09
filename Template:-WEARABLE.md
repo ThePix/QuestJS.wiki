@@ -38,5 +38,24 @@ createItem("helmet", WEARABLE(), {
 });
 ```
 
-
 Layer zero is special; it is effectively all layers. Say you have a pair of shorts that cannot be worn under trousers or over underpants, you can set its layer to 0.
+
+You can control whether an item can be worn or removed by modifying its "canWearRemove" attribute. This is the default:
+
+```
+  canWearRemove:function(char, toWear) {
+    const garment = this.getWearRemoveBlocker(char, toWear);
+    if (garment) {
+      if (toWear) {
+        msg(CANNOT_WEAR_OVER(char, this, garment));
+      }
+      else {
+        msg(CANNOT_REMOVE_UNDER(char, this, garment));
+      }
+      return false;
+    }
+    return true;
+  },
+```
+
+You can add "afterWear" and "afterRemove" functions to an object, these trigger after the object is put on or taken off, and take the character involves as an attribute.
