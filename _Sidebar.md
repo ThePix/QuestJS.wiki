@@ -33,16 +33,14 @@
 # Templates
 
 * [Container, surface and openable](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER,-SURFACE,-OPENABLE-and-LOCKED_WITH)
+* [Wearables](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE)
+* [Furniture](https://github.com/ThePix/QuestJS/wiki/Template:-FURNITURE)
+* [Switchables](https://github.com/ThePix/QuestJS/wiki/Template:-SWITCHABLE)
+* [Edibles](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
+* [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
 * [Countables](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
 * [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE) (lifts/elevators, buses, trains, simple vehicles)
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates)
-
-# The User Experience
-
-* [Settings](Settings)
-* [The UI](The-UI)
-* [Unit testing](https://github.com/ThePix/QuestJS/wiki/Unit-testing)
-* [Menus and pauses](Menus-and-pauses)
 
 # Handing NPCs
 
@@ -52,6 +50,13 @@
 * [Conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations)
 * [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda)
 * [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions)
+
+# The User Experience
+
+* [Settings](Settings)
+* [The UI](The-UI)
+* [Unit testing](https://github.com/ThePix/QuestJS/wiki/Unit-testing)
+* [Menus and pauses](Menus-and-pauses)
 
 # Reference
 
