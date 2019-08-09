@@ -32,7 +32,7 @@
 
 # Templates
 
-* [Container, surface and openable](Template:-CONTAINER,-SURFACE,-OPENABLE-and-LOCKED_WITH)
+* [Container, surface and openable](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER,-SURFACE,-OPENABLE-and-LOCKED_WITH)
 * [Countables](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
 * [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE) (lifts/elevators, buses, trains, simple vehicles)
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates)
