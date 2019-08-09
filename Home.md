@@ -4,7 +4,7 @@ Quest 6 is a framework for creating parser-based text adventures. As yet there i
 
 ### Why Use Quest 6?
 
-The Quest system has been around for twenty years. Quest 6 draws on that experience to offer a mature, full-featured system, capable to handling the most complex game mechanics, including containers and countables and support for NPCs.
+The Quest system has been around for twenty years. Quest 6 draws on that experience to offer a mature, full-featured system, capable of handling the most complex game mechanics, including containers and countables and support for NPCs.
 
 What makes Quest 6 different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
 
