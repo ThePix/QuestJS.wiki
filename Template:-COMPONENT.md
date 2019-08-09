@@ -1,0 +1,1 @@
+The COMPONENT template needs the name of the object that it is part of. That is all there is to it!
