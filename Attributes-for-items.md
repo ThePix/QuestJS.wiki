@@ -4,17 +4,19 @@ Note that attributes will only be saved if they are string, integer or Boolean. 
 
 # Names
 
-There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is name.
+There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is name, however, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
+
+When you refer to an object in your code, you should be using the `byname` function, as again this will allow Quest to decide exactly how to modify the name.
 
 ### `name`
 
-This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, but you should not anyway.
+This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, _but you should not anyway_!
 
-A name can only include the letters, digits and underscores. I suggest using lower case, except for proper names, which should be capitalised, and substituting spaces for underscores (so the alias will be set properly).
+A name can only include letters, digits and underscores. I suggest using lower case, except for proper names, which should be capitalised, and substituting spaces for underscores (so the alias will be set properly).
 
 ### `alias`
 
-An alternative name, this is what Quest will match against when the player types a command. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces.
+An alternative name, this is what Quest will match against when the player types a command. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces. Setting it yourself allows you to include accents, hyphens, etc. or have a number at the start.
 
 You should capitalise proper names and use lower case otherwise so they are displayed properly.
 
@@ -24,11 +26,17 @@ This is what is displayed in the pane on the left. It is not used when trying to
 
 ### `regex`
 
-A regular expression allowing alternative names to be matched. The parser will consider a match with this or the alias to be good. Otherwise a partial match with the alias will be taken as a poor match.
+A [regular expression](Regular-expressions) allowing alternative names to be matched. The parser will consider a match with this or the alias to be good. Otherwise a partial match with the alias will be taken as a lesser match.
+
+A couple of examples; note `^` and `$` to mark the start and end. The `?` indicates the preceding character is optional.
+```
+regex:/^me|myself|player$/
+regex:/^shoes?|boots?$/
+```
 
 ### `pluralAlias`
 
-This is only used by COUNTABLE items, and will be set by default by appending an "s". You only need to use it if your COUNTABLE has an unusual plural form.
+This is used by COUNTABLE items, and can also be used for others where there might be more than one and they are grouped together. It will be set by default by appending an "s". You only need to use it if your object has an unusual plural form (and might be refered to in the plural).
 
 ### `properName`
 
@@ -45,7 +53,7 @@ A function that returns a string; the alias. The options parameter should be a d
 * article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (or whatever is appropriate)
 * modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
 * count: The count (of a COUNTABLE) to be prepended to the name if true
-* possessive: Gives the possessive form (appending apostrophe s by default) if true
+* possessive: Gives the possessive form (appending `'s` by default) if true
 
 This is built-in, but you might want to override for items that have an alias that changes. For example:
 
@@ -58,7 +66,7 @@ This is built-in, but you might want to override for items that have an alias th
       },
 ```
 
-You can add your own options too.
+You can add your own options too. Note that listAlias uses this, so options here also apply there.
 
 ### `pronouns`
 
@@ -89,7 +97,7 @@ Used by the default `isAtLoc` to determine where the item is. You cannot rely on
 
 _Only use this attribute when you are certain it will exist; for a specific item, such as the player, or NPCs._
 
-### `isAtLoc(room)`
+### `isAtLoc(room_name)`
 
 Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
 
@@ -97,8 +105,8 @@ Is this object at the given location? Returns a Boolean. By default, this return
 createItem("garage_door",
   OPENABLE(false),
   LOCKED_WITH("garage_key"),
-  { examine: "The door to the garage.", alias: "garage door", isAtLoc:function(room) {
-    return (room == "kitchen" || room == "garage");
+  { examine: "The door to the garage.", alias: "garage door", isAtLoc:function(room_name) {
+    return (room_name == "kitchen" || room_name == "garage");
   }}
 );
 ```
@@ -106,7 +114,7 @@ For an item that is everywhere, check if the "room" is actually a room (so it do
 ```
 createItem("walls",
   { examine:"They're walls, what are you expecting?", regex:/^wall$/, display:DSPY_SCENERY,
-    isAtLoc:function(room) { return w[room].room; },
+    isAtLoc:function(room_name) { return w[room_name].room; },
   }
 );
 ```
@@ -114,8 +122,8 @@ In these two examples, the sky will be in any room flagged at an "exteriorRoom" 
 ```
 createItem("sky",
   { 
-    isAtLoc:function(room) {
-      return w[room].exteriorRoom;
+    isAtLoc:function(room_name) {
+      return w[room_name].exteriorRoom;
     },
     display:DSPY_SCENERY,
     examine:"The sky is blue; no clouds in sight.",
@@ -125,8 +133,8 @@ createItem("sky",
 
 createItem("sand",
   { 
-    isAtLoc:function(room) {
-      return /^beach/.test(room);
+    isAtLoc:function(room_name) {
+      return /^beach/.test(room_name);
     },
     display:DSPY_SCENERY,
     examine:"The sand is almost white.",
@@ -141,7 +149,7 @@ For a COUNTABLE item, returns the number at the given location. Otherwise return
 
 ### `moveToFrom(fromLoc, toLoc, count)`
 
-Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items cuirrently location if not set).
+Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items currently location if not set).
 
 If fromLoc is the same as toLoc, nothing happens (i.e., the next three functions will not get called).
 
@@ -161,38 +169,15 @@ As long as `moveToFrom` has been used, these will be called when an item moved. 
 
 Stores the previous location for the player and NPCs (as long as they are moved using `world.setRoom`). Note that by default this will initially be `undefined` (but you could give it a value in `createItem`), so if you use this, you might need to check that.
 
-This could be useful for a lift system. Whenthe player enters the lift, you want to know what floor she is currently on, which you can get from what the `previousLoc` value. If the game starts in the lift, you might want to set `previousLoc` to "lobby", say, to have the lift start the gamer on that floor.
-
-# Containers
-
-### `container`, `closed`, `locked`, `transparent`, `openable`
-
-Boolean flags with obvious meanings. Note using "closed" instead of "isopen" as in Quest 5 so we can still use "open" and "close" as verbs.
-
-### `canReachThrough()`, `canSeeThrough()`
-
-Functions return Booleans. Rather than checking the state of the Boolean flags above, it is better practice to use these to determine whether the contents can be see or reached.
-
-### `getContents()`
-
-Gets the contents of the container, an array of items.
-
-### `listContents()`
-
-Gets the contents of the container as a single string.
-
-### `testKeys(char, toLock)`
-
-Checks if the given character has the key (or keys) required to open this container. The "toLock" parameter should be `true` if the item is to be locked, `false` otherwise.
-
+This could be useful for a lift system. When the player enters the lift, you want to know what floor she is currently on, which you can get from what the `previousLoc` value. If the game starts in the lift, you might want to set `previousLoc` to "lobby", say, to have the lift start the gamer on that floor.
 
 # Other
 
 ### `getVerbs()`
 
-Should return a list of verbs to be displayed in the panes. As this is a function, and it can return a list dynamically, depending on the current state of the item.
+Should return a list of verbs to be displayed in the panes. As this is a function, and it can return a list dynamically, depending on the current state of the item (is it currently held? for example).
 
-As an examine of a fairly complex system, this is how the verbs for a wearable are handled.
+As an example of a fairly complex system, this is how the verbs for a wearable are handled.
 
 
 ```
@@ -241,7 +226,7 @@ Set to `DSPY_NOT_HERE` to have the item in effect be somewhere else (that may no
 
 ### `examine`
 
-This can be a string or a function (taking a single parameter, this item), or an array of strings and functions, and will be used when an item is looked at.
+This can be a string or a function, and will be used when an item is looked at.
 
 If this is a function, it can be given two parameters. The first is a Boolean that will be true if this is one of several objects being examined. To allow for that, you should prefix the output with `prefix(item, isMultiple)`, for example like this:
 
@@ -267,12 +252,12 @@ If the player does GET ALL, any item with `excludeFromAll` set to true will be s
 Boolean flags.
 
 
-
 ### `lightSource()`
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
+
 ### `icon()`
 
-Returns the file name of the item's icon. As this is a function, the name returned could depend on the item state, for example, whether a container is open of closed.
+Returns the file name of the item's icon. As this is a function, the name returned could depend on the item state, for example, whether a container is open or closed.
 
