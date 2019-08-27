@@ -4,9 +4,15 @@ Then there is the script; what Quest does if it is a match.
 
 # Command Patterns
 
-Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). That means we need to tell quest what to do with each bit.
+Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). That means we need to tell Quest what to do with each bit.
 
 However, we can turn that to our advantage, and tell Quest the context at the same time, giving the parser a much better chance at getting ambiguous commands right.
+
+Suppose we have a room with an NPC called Mary and a map. The player can type:
+
+> M,GET M
+
+... and Quest will understand that Mary is to pick up the map. In Quest 5, it would not know if the player wanted the map to get Mary, or Mary get Mary or whatever!
 
 _So how do we do commands now?_
 
