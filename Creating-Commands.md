@@ -395,7 +395,9 @@ Then we can add two more commands to handle instructing an NPC:
 
 **Instructing NPCs (alternative)**
 
-An alternative approach for letting the player tell the NPC to do it, is to flag the command to tell Quest to create the two versions for the NPC. This is done by setting "npcCmd" to `true`, just as with the first method of just using an attribute. In this case, however, we have our own script, so we need to tell Quest to use that for the NPC commands that it creates, by setting "useThisScriptForNpcs" to `true`.
+An alternative approach for letting the player tell the NPC to do it, is to flag the command to tell Quest to create the two versions for the NPC. _You can only do this for commands in the form verb-object._ We could not use this for PUT OBJECT IN CONTAINER, but we can for BURN OBJECT.
+
+This is done by setting "npcCmd" to `true`, just as with the first method of just using an attribute. In this case, however, we have our own script, so we need to tell Quest to use that for the NPC commands that it creates, by setting "useThisScriptForNpcs" to `true`.
 
 We also need to modify the script to handle the case where this is a request to an NPC. Here is an example; all but the last line can probably be copied into your own command.
 
@@ -469,3 +471,5 @@ commands.unshift(new Cmd('HelpCredits', {
   },
 }));
 ```
+
+Note that if you used a function, as we did with `handlePutInContainer`, that needs to go before the bit where you add the command.
