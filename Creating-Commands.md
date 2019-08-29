@@ -456,6 +456,27 @@ new Cmd('Burn', {
 ```
 
 
+# Rules
+
+A common part of a command script is checking if the command is allowed - for example, is the item the player wants to pick up here? To make that easier, there are some built in rules that you can add to your command with the "rules" attribute.
+
+The first five relate to the location of the item (only the first item if the command involves more than one):
+
+cmdRules.isHeldNotWorn
+cmdRules.isWorn
+cmdRules.isHeld
+cmdRules.isHere
+cmdRules.isHereNotHeld
+
+The other three check if the character doing the command is able to do so. The `canTalkTo` one also checks the item is an NPC, so can hear what is said.
+
+cmdRules.canManipulate
+cmdRules.canTalkTo
+cmdRules.canPosture
+
+Where the rule fails, an appropriate message is given.
+
+
 # Adding to your game
 
 Once you have a command, you need to add it to the game system. Quest 6 looks for commands in an array called "commands", so it is simply a case of adding your command to that. JavaScript has two functions to do that; `push` adds an item to the end, and `unshift` adds it to the beginning. Usually it will not matter which you use, but if you are overriding an exist command, you need to use `unshift`, so Quest finds it first.
