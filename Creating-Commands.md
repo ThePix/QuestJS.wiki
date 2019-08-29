@@ -399,27 +399,17 @@ An alternative approach for letting the player tell the NPC to do it, is to flag
 
 This is done by setting "npcCmd" to `true`, just as with the first method of just using an attribute. In this case, however, we have our own script, so we need to tell Quest to use that for the NPC commands that it creates, by setting "useThisScriptForNpcs" to `true`.
 
-We also need to modify the script to handle the case where this is a request to an NPC. Here is an example; all but the last line can probably be copied into your own command.
+We also need to modify the script to handle the case where this is a request to an NPC. Here is an example; the first two lines can be copied into your own command.
 
 ```
-    let char;
-    if (this.forNpc) {
-      char = objects[0][0];
-      if (!char.npc) {
-        msg(NOT_NPC(char));
-        return FAILED; 
-      }
-      objects.shift();
-    }
-    else {
-      char = game.player;
-    }
+    const char = extractChar(this, objects)
+    if (!char) return FAILED;
     return cmdDamage("fire", char, objects[0], "#### will not burn.");
 ```
 
-What we are doing is assigning either the NPC or the player to the variable `char`. All NPC commands that are auto-generated will have "forNpc" set to `true`, so we check that first. If it is true, we get the NPC from the list of objects.
+What we are doing is assigning either the NPC or the player to the variable `char`. The `extractChar` function checks if "forNpc" is set to `true`, and if it is, it extracts the NPC from the list of objects.
 
-The last line does the actual work of the command - or as in this case calling another function to do it. This is where the characters "getAgreement()" function is called.
+The last line does the actual work of the command - or as in this case calling another function to do it. This is where the character's "getAgreement()" function is called.
 
 Here is the whole command:
 
@@ -434,18 +424,8 @@ new Cmd('Burn', {
   ],
   useThisScriptForNpcs:true,
   script:function(objects) {
-    let char;
-    if (this.forNpc) {
-      char = objects[0][0];
-      if (!char.npc) {
-        msg(NOT_NPC(char));
-        return FAILED; 
-      }
-      objects.shift();
-    }
-    else {
-      char = game.player;
-    }
+    const char = extractChar(this, objects)
+    if (!char) return FAILED;
     if (!haveFireSource(char)) {
       msg(nounVerb(char, "need", true) + " a source of fire to burn something.");
       return FAILED;
@@ -493,4 +473,28 @@ commands.unshift(new Cmd('HelpCredits', {
 }));
 ```
 
-Note that if you used a function, as we did with `handlePutInContainer`, that needs to go before the bit where you add the command.
+A second example, this one uses an item, and calls a function, `cmdDamage`.
+
+```
+commands.unshift(new Cmd('Burn', {
+  npcCmd:true,
+  rules:[cmdRules.isHere],
+  regex:/^(burn) (.+)$/,
+  objects:[
+    {ignore:true},
+    {scope:isPresent}
+  ],
+  useThisScriptForNpcs:true,
+  script:function(objects) {
+    const char = extractChar(this, objects)
+    if (!char) return FAILED;
+    if (!haveFireSource(char)) {
+      failedmsg(nounVerb(char, "need", true) + " a source of fire to burn something.");
+      return FAILED;
+    }
+    return cmdDamage("fire", char, objects[0], "#### will not burn.");
+  },
+}));
+```
+
+Note that the commands in "commands.js" are slightly different as they are added to the `commands` array when it is initialised.
