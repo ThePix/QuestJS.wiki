@@ -34,13 +34,13 @@
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction)
 * [Container, surface and openable](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER,-SURFACE,-OPENABLE-and-LOCKED_WITH)
-* [Wearables](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE)
+* [Wearable](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE)
 * [Furniture](https://github.com/ThePix/QuestJS/wiki/Template:-FURNITURE)
-* [Switchables](https://github.com/ThePix/QuestJS/wiki/Template:-SWITCHABLE)
-* [Edibles](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
+* [Switchable](https://github.com/ThePix/QuestJS/wiki/Template:-SWITCHABLE)
+* [Edible](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
 * [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
-* [Countables](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
-* [Shiftables](https://github.com/ThePix/QuestJS/wiki/Template:-SHIFTABLE)
+* [Countable](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
+* [Shiftable](https://github.com/ThePix/QuestJS/wiki/Template:-SHIFTABLE) (can be pushed from one room to another)
 * [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE) (lifts/elevators, buses, trains, simple vehicles)
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates)
 
