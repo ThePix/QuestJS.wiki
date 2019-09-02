@@ -40,6 +40,7 @@
 * [Edibles](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
 * [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
 * [Countables](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
+* [Shiftables](https://github.com/ThePix/QuestJS/wiki/Template:-SHIFTABLE)
 * [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE) (lifts/elevators, buses, trains, simple vehicles)
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates)
 
