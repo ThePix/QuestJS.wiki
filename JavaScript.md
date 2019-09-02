@@ -57,6 +57,38 @@ As in ASL, a string can be denoted by double quotes, but you can also use single
 s = "Strings with double quotes are cool, aren't they?"
 s = '"No!" she said emphatically.'
 ```
+### Functions
+
+As JavaScript is object-orientated, several functions are part of the object, rather than floating free. The means the name of the function goes after the object it is associated with, separated by a dot.
+
+Split(mystring, "!")
+mystring.split("!")
+
+Join(myarray, "!")
+myarray.join("!")
+
+Replace(mystring, "!", "@")
+mystring.replace("!", "@")
+
+StartsWith(mystring, "+")
+mystring.startsWith("+")
+
+EndsWith(mystring, "+")
+mystring.endsWith("+")
+```
+
+The name changes too for this one:
+
+```
+Mid(mystring, 5)
+mystring.substring(5)
+
+Mid(mystring, 5, 2)
+mystring.substr(5, 2)
+
+ListCount(ary)
+ary.length
+```
 
 ### Dictionaries and lists
 
@@ -66,4 +98,61 @@ s = '"No!" she said emphatically.'
 ### Loops
 
 
+### Others
+
+```
+Convert ASL to JS
+
+
+HasString(myobj, "attname")
+myobj.attname
+
+
+Replace(mystring, "!", "@")
+mystring.replace("!", "@")
+
+StartsWith(mystring, "+")
+mystring.startsWith("+")
+
+EndsWith(mystring, "+")
+mystring.endsWith("+")
+
+Mid(mystring, 5)
+mystring.substring(5)
+
+Mid(mystring, 5, 2)
+mystring.substr(5, 2)
+
+Split(mystring, "!")
+mystring.split("!")
+
+Join(myarray, "!")
+myarray.join("!")
+
+ListCount(ary)
+ary.length
+
+n = 3
+n === 3
+
+not n
+!n
+
+not n = 3
+n !== 3
+
+and
+&&
+
+or
+||
+
+let
+
+abs(n)
+Math.abs(n)
+also pow
+
+StringListItem(ary, 1)
+ary[1]
 
