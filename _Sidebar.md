@@ -17,7 +17,9 @@
 
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
-* [Functions](Functions)
+* [String Functions](String-Functions)
+* [Output Functions](Output-Functions)
+* [Other Functions](Other-Functions)
 * [Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Timed events](Timed-events)
