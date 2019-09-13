@@ -1,5 +1,3 @@
-# String functions
-
 ### function sentenceCase(str)
 
 Returns the string with the first letter capitalised
