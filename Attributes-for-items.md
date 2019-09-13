@@ -97,7 +97,7 @@ Used by the default `isAtLoc` to determine where the item is. You cannot rely on
 
 _Only use this attribute when you are certain it will exist; for a specific item, such as the player, or NPCs._
 
-### `isAtLoc(room_name)`
+### `isAtLoc(room_name, situation)`
 
 Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
 
@@ -141,6 +141,21 @@ createItem("sand",
   }
 );
 ```
+
+Use the situation attribute to allow an item to be there depending on why we are asking.
+
+If the parser is asking if the item is there, situation will be `display.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `display.LOOK`. A scenery object would return true for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `diaplay.SIDE_PANE`. If the situation is `display.ALL`, then the item should just be there (this is used to determine in a container holds the item or an NPC has it).
+
+This example is for a component, which should be present for the parser so the player can interact with it, but not otherwise, as it will be listed as the whole item.
+```
+    isAtLoc:function(loc, situation) {
+      if (situation !== display.PARSER) return false;
+      let cont = w[this.loc];
+      if (cont.isAtLoc(loc)) { return true; }
+      return cont.isAtLoc(loc);
+    },
+```
+
 
 
 ### `countAtLoc(loc)`
