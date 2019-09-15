@@ -82,6 +82,32 @@ A count of how many times the player has visited this room.
 
 Functions that run when the player enters or exits a room.
 
+### `afterEnterIf()`
+
+A further functions that run when the player enters a room. It is often the case, I have found, that you want a one off-event when the player enters the room, but not necessarily the first time. To handle this you could use `afterEnter()`, checking the condition, and adding a flag to test if it has already happened. Alternatively you can use this.
+
+The attribute should be a dictionary. Each entry in the dictionary should itself be a diction, with a test function and an action function. The "test" function should return `true` when you want the event to trigger. The "action" function should do the work.
+
+This example has two events, but you can have as many or as few as you like.
+
+```
+  afterEnterIf:{
+    playerWearingHat:{
+      test:function() { return game.player.hasHat },
+      action:function() {
+        msg("Everyone in the room applauds your hat.")
+      },
+    playerHasCompleted:{
+      test:function() { return game.player.state === 7 },
+      action:function() {
+        msg("Everyone in the room is stunned you have managed to actually complete the game.")
+      }
+    },
+  }
+```
+
+
+
 ### `description()`
 
 This is called when the player enters a room or does LOOK, and gives the room description, based on the template set up in ROOM_TEMPLATE, and the "desc" attribute. You will probably never need to touch this.
