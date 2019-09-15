@@ -78,7 +78,7 @@ A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
 A count of how many times the player has visited this room.
 
-### `beforeEnter()`, `beforeEnterFirst()`, `afterEnter()`, `afterEnterFirst()`, `onExit()`
+### `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`, `onExit()`
 
 Functions that run when the player enters or exits a room.
 
