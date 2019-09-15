@@ -13,7 +13,7 @@
 * [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)
 * [Uploading to textadventures.co.uk](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
 
-# The game world
+# Features
 
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
@@ -25,6 +25,7 @@
 * [Timed events](Timed-events)
 * [UNDO](The-UNDO-Command)
 * [Times events](Timed-events)
+* [Walk-throughs](Walk-throughs)
 
 # Commands
 
