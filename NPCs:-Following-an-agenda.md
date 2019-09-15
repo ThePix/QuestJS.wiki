@@ -110,3 +110,9 @@ agenda.myCustomAgendaAction = function(npc, arr) {
 }
 ```
 If it returns `true`, this action will get removed from the NPCs agenda, if it returns `false` it is not removed, and next turn this action will get repeated.
+
+The `npc` is obviuously the NPC doing the action, `arr` is an array of arguments, i.e., everything sent to the agenda item that was separated by colons. To illustrate, the above might be used like this:
+```
+"myCustomAgendaAction:Arthur:Some additional text."
+```
+The value of `arr` will thenb be an array `["Arthur", "Some additional text."]`.
