@@ -37,6 +37,10 @@ Gets the contents of the container as a single string.
 
 Checks if the given character has the key (or keys) required to open this container. The "toLock" parameter should be `true` if the item is to be locked, `false` otherwise.
 
+### `testRestrictions(object, char)`
+
+Checks if the container will allow the given character to put the given object in it. If not, it should give a message and return `false`.
+
 
 # SURFACE
 
@@ -55,8 +59,25 @@ createItem("big_kitchen_table",  SURFACE(), {
 
 An openable object is like a container, but in the reverse sense of a surface - it can be opened and closed, but cannot hold something. When using the template, it takes a single Boolean, indicating whether it starts open.
 
-The only important attribute is "closed".
+The only important attribute is "closed". However, you can override the default open and close messages with your own `openMsg` and `closeMsg` functions.
 
+
+
+
+
+```
+createItem("secret_door", OPENABLE(false), {
+  loc:"lab",
+  scenery:true,
+  examine:'The door blends perfectly with the wall.',
+  openMsg:function(isMultiple, char) {
+    msg(prefix(this, isMultiple) + "The door silently opens.");
+  },
+  closeMsg:function(isMultiple, char) {
+    msg(prefix(this, isMultiple) + "The door silently closes, and is hardly noticeable.");
+  },
+});
+```
 
 # LOCKED_WITH
 
