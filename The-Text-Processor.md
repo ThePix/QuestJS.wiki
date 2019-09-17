@@ -105,8 +105,7 @@ You can send a set of parameters to the `msg` function, as a dictionary. The tex
 
 ### param
 
-The simplest way to use parameters is just to access them via the `param` directive. You can either provide a string, which is used as is; or an object or object name together with an attribute name, to have the attribute inserted. If the attribute is a function, it will be run, and the value returned will be inserted. Any additional values will be passed (as strings) to the function:
-
+The simplest way to use parameters is just to access them via the `param` directive. You can either provide a string, which is used as is; or an object or object name together with an attribute name, to have the attribute inserted.
 ```
   msg("Here is some {param:my_text}.", {my_text:"interesting text"});
   -> Here is some interesting text.
@@ -114,10 +113,27 @@ The simplest way to use parameters is just to access them via the `param` direct
   -> Here is a gold coin.
   msg("Here is a {param:my_item:alias}.", {my_item:w.coin});
   -> Here is a gold coin.
-  msg("Simple text: p2={param:item:func2:one:two}", {item:"book"});
-  -> Simple text: p2=test2(one, two)
 
 ```
+
+If the attribute is a function, it will be run, and the value returned will be inserted. Any additional values will be passed (as strings) to the function. Any that match a parameter will first be converted to its value.
+
+This rather contrived example is taken from the unit tests:
+
+```
+  w.book.func1 = function() { return "test1" }
+  w.book.func2 = function(a, b) { return "test2(" + a + ", " + b + ")" }
+  w.book.func3 = function(a) { return "It is " + w[a].alias + " reading the book." }
+  msg("Simple text: p2={param:item:func1}", {item:"book"})
+  msg("Simple text: p2={param:item:func2:one:two}", {item:"book"})
+  msg("Simple text: p2={param:item:func3:char}", {item:"book", char:"Kyle"})
+
+->
+Simple text: p2=test1
+Simple text: p2=test2(one, two)
+Simple text: p2=It is Kyle reading the book.
+```
+
 
 ### nm
 
