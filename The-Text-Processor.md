@@ -99,17 +99,75 @@ These are also similar to "if" and "ifNot", but depend on whether the named obje
 This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 ```
 
+# Using Parameters
+
+You can send a set of parameters to the `msg` function, as a dictionary. The text processor directive can then access these to modify your text.
 
 ### param
 
-You can send a set of parameters to the `msg` function. These can be accessed via the `param` directive. If it is given two additional bits, it will use the first to get an item, and the second for an attribute name (which should be a string). If there is just one bit, that will be used as is:
+The simplest way to use patermeters is just to access them via the `param` directive. You can either provide a string, which is used as is; or an object or object name together with an attribute name, to have the attribute inserted:
 
 ```
-  msg("Here is a {param:my_item:name}.", {my_item:"coin"});
-  -> Here is a coin.
   msg("Here is some {param:my_text}.", {my_text:"interesting text"});
   -> Here is some interesting text.
+  msg("Here is a {param:my_item:alias}.", {my_item:"coin"});
+  -> Here is a gold coin.
+  msg("Here is a {param:my_item:alias}.", {my_item:w.coin});
+  -> Here is a gold coin.
 ```
+
+### nm
+
+To print the name of an object, use the `nm` directive. Behind the scenes this uses the `byname` function of the object, and you can specify if "the" or "a" should be prepended as required. You can add `true` as a further parameter to have it capitalised, as in the third and fourth examples.
+
+```
+  msg("Here is {nv:my_item:the}.", {my_item:"Kyle"});
+  -> Here is Kyle.
+  msg("Here is {nv:my_item:the}.", {my_item:"umbrella"});
+  -> Here is the umbrella.
+  msg("{nv:my_item:a:true}.", {my_item:"Kyle"});
+  -> Kyle is here.
+  msg("{nv:my_item:a:true}.", {my_item:"umbrella"});
+  -> An umbrella is here.
+```
+
+### nv and pv
+
+To conjugate a verb, use nv (which uses `nounVerb`) or pv (which uses `pronounVerb`). The object will be followed by the properly conjugated verb. Add a third parameter, `true, to capitalise.
+```
+  // Using the name
+  msg("{nv:my_item:be} here.", {my_item:"Kyle");
+  -> Kyle is here.
+  msg("{nv:my_item:be} here.", {my_item:"shoes");
+  -> Shoes are here.
+  msg("{nv:my_item:be} here.", {my_item:game.player);
+  -> You are here.
+
+  // Using the pronoun
+  msg("{pv:my_item:be} here.", {my_item:"Kyle");
+  -> He is here.
+  msg("{pv:my_item:be} here.", {my_item:"shoes");
+  -> They are here.
+  msg("{pv:my_item:be} here.", {my_item:game.player);
+  -> You are here.
+```
+
+### ob, sb, ps, pa, rf
+
+These will produce the pronoun for the given item. You can again add "true" as an additional parameter to capitalise.
+
+```
+  msg("Kyle is {my:my_item} bear.", {my_item:game.player);
+  -> Kyle is your bear.
+  msg("Kyle is {my:my_item} bear.", {my_item:"Lara");
+  -> Kyle is her bear.
+```
+
+- ob: The object; I, you, he, she, it or they
+- sb: The subject; me, you, him, her, it, them
+- ps: The possessive; mine, yours, his, hers, its, theirs
+- pa: The possive adjective; my, your, his, her, its, theirs
+- rf: The reflexive; myself, yourself, etc.
 
 
 # Customising
@@ -143,10 +201,11 @@ You can use this to do anything. It could just insert a standard piece of text, 
 
 ### params
 
-Currently params has only:
+In addition to any parameters you send, params will also contain:
 
 * tpOriginalString: The original string
 * tpFirstTime: Will be true the first time this string has been done.
+
 
 # String Interpolation
 
