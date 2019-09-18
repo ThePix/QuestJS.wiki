@@ -188,6 +188,22 @@ These will produce the pronoun for the given item. You can again add "true" as a
 - pa: The possive adjective; my, your, his, her, its, theirs
 - rf: The reflexive; myself, yourself, etc.
 
+### pa2
+
+The "pa2" directive expects to be given two items. It will give the possessive adjective on the first object if they use different pronouns, or the possessive form of the name if they use the same pronouns. If that does not make sense, take a look at the examples, which use the same string, but different characters.
+
+```
+msg("'Please stop!' exclaims {nm:chr1:the} when {nv:char:rips} {poss:chr1:chr2} book to shred.", {chr1:w.Kyle, chr2:game.player});
+-> 'Please stop!' exclaims Kyle when you rip his book to shred.
+
+msg("'Please stop!' exclaims {nm:chr1:the} when {nv:char:rips} {poss:chr1:chr2} book to shred.", {chr1:w.Kyle, chr2:w.Boris});
+-> 'Please stop!' exclaims Kyle when Boris rips Kyle's book to shred.
+```
+
+In the first, it is clear "his" refers to Kyle, as the other person is you. In the second it could refer to Kyle or Boris, so we want the name to make it clear.
+
+Are similar directives needed for other pronouns?
+
 
 # Customising
 
