@@ -150,9 +150,9 @@ To print the name of an object, use the `nm` directive. Behind the scenes this u
   -> An umbrella is here.
 ```
 
-### nv and pv
+### cj, nv and pv
 
-To conjugate a verb, use nv (which uses `nounVerb`) or pv (which uses `pronounVerb`). The object will be followed by the properly conjugated verb. Add a third parameter, `true, to capitalise.
+To conjugate a verb, use cj (conjugate; which just gives the correct form of the verb), nv (noun-verb; prepends the name of the object to the verb) or pv (pronoun-verb; prepends the correct pronoun to the verb). Add a third parameter, `true, to capitalise.
 ```
   // Using the name
   msg("{nv:my_item:be} here.", {my_item:"Kyle");
