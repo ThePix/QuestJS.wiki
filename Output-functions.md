@@ -84,7 +84,7 @@ showMenu('What is your favourite color?', ['Blue', 'Red', 'Yellow', 'Pink'], fun
 });
 ```
 
-### function showDropdown(title, options, fn)
+### function showDropDown(title, options, fn)
 
 Functionally identical to showMenu, but instead of a list of hyperlinks, you get a dropdown list.
 
