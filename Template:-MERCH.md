@@ -20,7 +20,12 @@ createItem("trophy",  TAKEABLE(), MERCH(15, "shop"), {
 
 In both instances we have an item that is only available at the location "shop", but the first was given in a list, so Quest will clone it, the second was not in a list, so will not be cloned.
 
-For a simple shop, that is all you need to do. The player can now go to the shop, type BUY CARROT. A carrot object will be cloned in the player's inventory, and 2 will be deducted from the player's "money" attribute. Of she can type BUY TROPHY, and the single trophy object will be moved to her inventory, and 15 deducted from her money.
+For a simple shop, that is all you need to do. The player can now go to the shop, type BUY CARROT. A carrot object will be cloned in the player's inventory, and 2 will be deducted from the player's "money" attribute. Or she can type BUY TROPHY, and the single trophy object will be moved to her inventory, and 15 deducted from her money.
+
+The player can also just type BUY or PURCHASE, and a table will appear listing all the items for sale in this location; if the player can afford the item, they will be a "Buy" link that she can click too.
+
+
+### Selling
 
 To create a shop where the player can sell things, you need to go to that room, and modify that. It needs a "willBuy" function that returns a Boolean. This simple example will have the shop buy anything (that uses the MERCH template).
 
@@ -43,6 +48,8 @@ createRoom("shop", {
   }
 });
 ```
+
+### Discounts and mark-ups
 
 By default, a shop will sell goods for the price you give them, and will buy them for half that. You can modify that on a shop-by-shop basis. Give the shop a "sellingDiscount" to have it sells goods at a discount, as a percentage. A value of 20 will cause the shop to sell good with 20% off. You can use negative numbers to inflate prices; a value of -50 will add 50% to the price.
 
