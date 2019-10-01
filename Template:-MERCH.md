@@ -57,3 +57,19 @@ Give a shop a "buyingValue" attribute to have it buy goods at a certain percenta
 
 For even more control, you can change the "getSellingPrice" and "getBuyingPrice" functions on an object. Both take the character buying or selling as a parameter, so potentially you could have different discounts for different characters.
 
+
+### Services
+
+You can also offer a service at a shop in the same way. Just over-ride the "purchaseScript" function to do the service. This example allows the player to get his hair dyed orange.
+
+```
+createItem("hair_dyed_orange", MERCH(2000, ["hairstylist"]), {
+  purchaseScript:function(isMultiple, char, cost) {
+    msg("'I'd like my hair dyed orange,' you say.");
+    msg("'Of course.' You sit in the chair, and let the guy do his stuff. Soon your hair is bright orange!")
+    game.player.haircolor = "orange"
+    game.player.money -= cost
+  },
+});
+
+```
