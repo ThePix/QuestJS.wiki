@@ -2,10 +2,32 @@
 
 There are various output functions, reflecting the different types of messages to display. If you prefer to have a single, uniform style, you can modify styles.css.
 
+Several of these take a parameter, a dictionary  called "params". All these will pass the input string (or strings) through the text processor, together with params, to give a modified string. For more on how you can use that, see [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor).
+
 
 ### function msg(s, params, cssClass)
 
 Print out the given text. The params and cssClass are optional. The params will be passed to the text processor.
+
+
+### function msgDiv(arr, params, cssClass)
+
+Print out the given text, which should be an array of strings, inside an HTML `div`. The params will be passed to the text processor. You can use the cssClass to format a group of paragraphs. Perhaps the player has picked up a piece of paper; you could put the text in a fancy font, with a border around it.
+
+
+### function msgList(arr, ordered, params)
+
+Print out the given text, which should be an array of strings, as an HTML list, either ordered (i.e., each entry is numbered) or unordered (with bullet points).
+
+
+### function msgTable(arr, headings, params)
+
+Print out the given text, which should be an array of arrays of strings, as an HTML list. The second parameter is optionasl, if supplied it should be an array of strings to use as headings.
+
+
+### function heading(level, s, params) 
+
+Print out the given text as a heading. Note that the text must have a number before it, indicating the types of heading, from 1 (highest) to 6 (lowest). This uses the standard H1 to H6 HTML headings. During testing, this is neither printed or saved.
 
 
 ### function failedmsg(s, params)
@@ -43,9 +65,6 @@ Does not use the text processor.
 Arguably, you are better off using the built-in `console.log` command, which prints in the console (press F12 to see), as it will show objects and arrays nicely, and the line number.
 
 
-### function heading(level, s, params) 
-
-Print out the given text as a heading. Note that the text must have a number before it, indicating the types of heading, from 1 (highest) to 6 (lowest). This uses the standard H1 to H6 HTML headings. During testing, this is neither printed or saved.
 
 
 # other functions
