@@ -1,5 +1,17 @@
 The text processor is very similar to Quest 5.
 
+The text processor allows authors to put codes in text that will get translated by Quest, according to the directive given and the conditions when it is printed.
+
+To use the text processor, you can simply add a directive in curly braces in any text that gets displayed. In this simple example (the same one as the Quest 5 documentation in fact), a room description is set to say that room smells only the first time the text is printed:
+
+```
+This is a small dungeon.{once: There is a bad sell in here.}
+                        ------------------------------------
+                         ^^^^
+```
+The text processor takes the entire underlined section. The directive here is "once". Note that it is followed by a colon. Some directives take several parts; these will always be split up with colons. In this case there is just the one extra part. If this is the first time the message is show, that will be added to the text. Otherwise it will not.
+
+
 ### Styling
 
 You can use "i" for italic, "b" for bold, "u" for underline and "s" strike-through, like this:
@@ -49,6 +61,8 @@ const ROOM_TEMPLATE = [
 ]
 ```
 
+Note that `exits` and `exitsHere` are defined in the language file.
+
 ### once and notOnce
 
 Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notOnce" is used, the text is only seen after the first time.
@@ -93,13 +107,15 @@ Is the player forty or over? {ifMoreThan:player:age:39:yes:no}
 
 ### ifHere and ifNotHere
 
-These are also similar to "if" and "ifNot", but depend on whether the named object is in the room (i.e., `isAtLoc` returns true and `display` is setto senery or higher.
+These are also similar to "if" and "ifNot", but depend on whether the named object is in the room (i.e., `isAtLoc` returns true.
 
 ```
 This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 ```
 
 # Using Parameters
+
+Now we leave Quest 5 far behind. Using parameters is more complicated, but very powerful. if you can get you head around it, there are all sorts of tricks you can use.
 
 You can send a set of parameters to the `msg` function, as a dictionary. The text processor directive can then access these to modify your text.
 
@@ -176,9 +192,9 @@ To conjugate a verb, use cj (conjugate; which just gives the correct form of the
 These will produce the pronoun for the given item. You can again add "true" as an additional parameter to capitalise.
 
 ```
-  msg("Kyle is {my:my_item} bear.", {my_item:game.player);
+  msg("Kyle is {pa:my_item} bear.", {my_item:game.player);
   -> Kyle is your bear.
-  msg("Kyle is {my:my_item} bear.", {my_item:"Lara");
+  msg("Kyle is {pa:my_item} bear.", {my_item:"Lara");
   -> Kyle is her bear.
 ```
 
@@ -202,7 +218,7 @@ msg("'Please stop!' exclaims {nm:chr1:the} when {nv:char:rips} {poss:chr1:chr2} 
 
 In the first, it is clear "his" refers to Kyle, as the other person is you. In the second it could refer to Kyle or Boris, so we want the name to make it clear.
 
-Are similar directives needed for other pronouns?
+Are similar directives needed for other pronouns? Let me know!
 
 
 # Customising
