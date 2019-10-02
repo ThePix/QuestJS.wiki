@@ -1,7 +1,3 @@
-
-
-
-
 ### function printOrRun(char, item, attname, isMultiple)
 
 In general, prints or runs the given attribute, attname, of item. More specifically:
