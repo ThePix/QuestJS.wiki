@@ -69,17 +69,24 @@ Text with the "once" directive will only be seen once, the first time the text i
 
 ### show
 
-So far so good. At this point it deviates from Quest 5.
-
-To show an attribute, use show. You then need the object (or "player" for the currently player object), then the attribute name, all separated by colons.
+To show an attribute, use show. You then need the object (or "player" for the currently player object, regardless of its actual name), then the attribute name, all separated by colons.
 
 ```
-HP={show:player:hitpoints}
+You have {show:player:hitpoints} hit points.
+```
+
+You can actually omit the "show", and for compatibility with Quest 5, if "show" is omitted, ou can use a dot to separate the object name and attribute name, so these will give the same result as the above:
+
+```
+You have {player:hitpoints} hit points.
+You have {player.hitpoints} hit points.
 ```
 
 If the attribute is a function, it should return a string, and that will be used.
 
 ### if and ifNot
+
+So far so good. At this point it deviates from Quest 5.
 
 These will test the value of an attribute. It needs the object name (or "player"), then the attribute name.
 
