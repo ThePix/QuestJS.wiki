@@ -40,9 +40,12 @@ I think if the player fails to do something, say trying to go through an exit wh
 const TEXT_INPUT = true;
 const CURSOR = ">";
 const CMD_ECHO = true;
+const TYPEWRITER = 70;
 ```
 
 The `TEXT_INPUT` value determines if the command bar is present, i.e., the player can type commands. If so, then `CURSOR` is used as the cursor. If `CMD_ECHO` is true, the text the player typed is displayed. By default, this will be in a different colour to other text. I think that help make clear what is new text, especially useful if something happens when a player leaves a new room, as that will be displayed above the room name. You can change the style of the "inputtext" class in style.css if you prefer otherwise.
+
+The `TYPEWRITER` value gives a delay of this many miliseconds between each character appearing, to give a typewriter effect. This applies to text printed with `msg` and `heading`, but not the other msg functions. The character being printed will be in a larger font; this can be modified by changing the ".typewriter" class in styles.css. Set `TYPEWRITER` to false if you prefer not to have a delay.
 
 ```
 const CONVERT_NUMBERS_IN_PARSER = false;
