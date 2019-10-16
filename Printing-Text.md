@@ -1,9 +1,10 @@
 There are various output functions, falling into two categories. The `msg` function is the basic one, and will be used most often. Besides that there are various options for displaying different HTML elements. Then there are variations for different types of messages.
 
+If you set TYPEWRITER in settings.js to a number, text printed with `msg` and `heading` will be printed with a delay of that many milliseconds between each character to give a typewriter effect. Set to `false` to turn off. Other functions here are not affected.
 
 ### function msg(s, params, cssClass)
 
-Print out the given text. The params and cssClass are optional, so just as with Quest 5 you can do:
+Print out the given text. The params and cssClass are optional (and cssClass is not used if the typewriter effect is active), so just as with Quest 5 you can do:
 
 ```
 msg("There is a strange tree here.")
