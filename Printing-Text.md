@@ -1,6 +1,6 @@
 There are various output functions, falling into two categories. The `msg` function is the basic one, and will be used most often. Besides that there are various options for displaying different HTML elements. Then there are variations for different types of messages.
 
-If you set TYPEWRITER in settings.js to a number, text printed with `msg` and `heading` will be printed with a delay of that many milliseconds between each character to give a typewriter effect. Set to `false` to turn off. Other functions here are not affected.
+If you set TYPEWRITER in settings.js to `true`, text printed with `msg` and `msgHeading` will be printed with a delay of TYPEWRITER_DELAY milliseconds between each character, and TYPEWRITER_DELAY_LINE milliseconds for a new line to give a typewriter effect. Set to `false` to turn off. Other functions here are not affected (so are best not used; you may find things appear out of order).
 
 ### function msg(s, params, cssClass)
 
@@ -45,6 +45,19 @@ Print out the given text as a heading. Note that the text must have a number aft
 
 Print out the given text, which should be an array of strings, inside an HTML `div`. The params will be passed to the text processor. You can use the cssClass to format a group of paragraphs (which you format in the styles.css file). Perhaps the player has picked up a piece of paper; you could put the text in a fancy font, with a border around it.
 
+
+### function msgFunction(f)
+
+Runs the given function. This is only useful if you use the typewriter effect; it ensures the function is run at the correct point in time with regards to the text appearing on the screen. If this is used after using `msg` (perhaps several times, including with `heading`), the function will only fire after the text is on the screen.
+
+In the example below, the `thunderClap` (which is presumably defined elsewhere) will run only after the preceding `msg` has finished printing out.
+
+```
+msg("You are in a a spooky house.")
+msgFunction(thunderClap)
+```
+
+Though this is only useful with the typewriter effect it is safe to use otherwise, so the function will still run if you turn off the typewriter during development.
 
 
 # Different contexts
