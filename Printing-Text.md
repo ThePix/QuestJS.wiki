@@ -1,6 +1,6 @@
 There are various output functions, falling into two categories. The `msg` function is the basic one, and will be used most often. Besides that there are various options for displaying different HTML elements. Then there are variations for different types of messages.
 
-If you set TYPEWRITER in settings.js to `true`, text printed with `msg` and `msgHeading` will be printed with a delay of TYPEWRITER_DELAY milliseconds between each character, and TYPEWRITER_DELAY_LINE milliseconds for a new line to give a typewriter effect. Set to `false` to turn off. Other functions here are not affected (so are best not used; you may find things appear out of order).
+If you set TYPEWRITER in settings.js to `true`, text printed with `msg` and `msgHeading` will be printed with a delay of TYPEWRITER_DELAY milliseconds between each character, and TYPEWRITER_DELAY_LINE milliseconds for a new line to give a typewriter effect. Set to `false` to turn off. Other functions here are not affected (so are best not used; you may find things appear out of order), and showMenu and showDropdown may look funny.
 
 ### function msg(s, params, cssClass)
 
