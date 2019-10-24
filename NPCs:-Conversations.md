@@ -109,13 +109,12 @@ Each topic is an item, with the TOPIC template, which should be sent `true` if i
 
 The "nowShow" attribute is an array of topic names that should be available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (this is not limited to the NPC; topics for other NPCs can also be shown and hidden). By default a topic is hidden after use, set "hideAfter"to `false` to stop that.
 
-A topic will only be offered to the player if its location is the NPC, and the `isAtLoc` function is used to determine that. By default this is simply whether the `loc` attribute is equal to the NPC name, but you can fine-tune when a topic is available by giving it a custom `isAtLoc` function.
+A topic will only be offered to the player if its location is the NPC, and the `isTopicVisible` function is used to determine that. By default this is whether the `loc` attribute is equal to the NPC name, `showTopic` is `true` and `hideTopic` is `false`, but you can add further conditions to determine exactly when a topic is available by giving it a custom `isTopicVisible` function.
 
-In the example below, the second line checks if this is for the NPC, mimicking the default behave. The third line further checks if the NPC is at one of two locations; the topic will only be displayed if she is.
+In the example below, the second line has four conditions, the first three are the defaults just described; the fourth further checks if the NPC is at s specific locations; the topic will only be displayed if she is.
 ```
-    isAtLoc:function(loc) {
-      if (loc !== this.loc) return false;
-      return (w.Mary.isAtLoc("your_car") || w.Mary.isAtLoc("car_park"))
+    isTopicVisible:function(char) {
+      return this.showTopic && !this.hideTopic && char === this.loc && char.isAtLoc("kitchen");
     },
 ```
 Note that dynamic conversations can use either hyperlinks or drop-down menus, depending on the setting of USE_DROPDOWN_FOR_CONV in settings.js.
