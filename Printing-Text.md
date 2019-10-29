@@ -66,12 +66,20 @@ These reflect the different types of messages to display. If you prefer to have 
 
 
 ### function failedmsg(s, params)
+### function falsemsg(s, params)
 
 Print out the given text, using the class "failed", allowing you to differentiate between a successful command and a failed command (one the parser understood but did not work because of the player's situation).
 
 Exactly what counts as a failure is debatable, and most text adventures do not bother to differentiate; if that is your choice, just omit the "failed" class from the styles.css file.
 
 The params is optional and will be passed to the text processor.
+
+The functions return FAILED and `false` respectively. This allows a one liners like this, where we test the condition for a command, print a message and return a value all in one go.
+
+```
+  if (!container.container) return failedmsg(NOT_CONTAINER(char, container));
+```
+
 
 
 ### function metamsg(s, params)
