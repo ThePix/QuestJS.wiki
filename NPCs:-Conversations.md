@@ -39,6 +39,60 @@ createItem("Mary",
 
 > Note that JavaScript `switch` statements need a `break` at the end of every case (otherwise the next one also get done).
 
+
+### Say
+
+A superficially simple approach is to allow the player to type SAY and whatever phrase she wants.
+
+> SAY HELLO
+
+That is easy to implement, but getting it to trigger something in game is not so simple. The first issue is who responds if there are a crowd of NPCs present. The built-in SAY command decides this by going through everything in the game, and running its `sayCanHear` function if it has one. By default, all NPCs have one that will `true` if the NPC is in the same room as the player (but you could modify it for an NPC so he is also included if he is in the next room and the player shouts).
+
+Next Quest will see who has the highest `sayPriority`. Whoever is highest gets to respond first, with their `sayResponse` function. If this returns `true`, we are done. Otherwise, we pass the honour on to the next NPC. What this means is that we try each NPC present until we find one who wants to respond to the phrase.
+
+The next issue is responding to a phrase. The player could type _anything_; how do we handle that? We cannot. We can only handle a few basics.
+
+We will look at two simple examples, taken from the example game. In the first the character Lara will respond to "hello" or "hi". We only want this to happen once, so we check `sayState`, and increment it if the response is used.
+
+If the character Kyle is present, he will then ask a question. To ensure he gets first chance to respond, we boost his `sayPriority` by setting `setBonus` to 8 (`sayBonus` drops by 1 a turn back to 0). His `sayState` is also modified to flag that his is waiting for a reply.
+```
+    sayResponse:function(s, verb) {
+      if (/^(hi|hello)$/.test(s) && this.sayState === 0) {
+        msg("'Oh, hell there,' replies Lara.");
+        if (w.Kyle.isHere()) {
+          msg("'Have you two met before?' asks Kyle.");
+          w.Kyle.sayBonus = 8;
+          w.Kyle.sayState = 1;
+        }
+        this.sayState = 1;
+        return true;
+      }
+      return false
+    },
+```
+
+This then is Kyle's `sayResponse` function. He only responds if waiting for a reply (`sayState` is 1), and is looking for "yes" or "no".
+
+```
+    sayResponse:function(s, verb) {
+      if (this.sayState === 1) {
+        if (/^(yes)$/.test(s)) {
+          msg("'Oh, cool,' says Kyle.");
+          w.Kyle.sayBonus = 0;
+          return true;
+        }
+        if (/^(no)$/.test(s)) {
+          msg("'Oh, well, Lara, this is Tester, he or she is testing Quest 6,' says Kyle.");
+          w.Kyle.sayBonus = 0;
+          return true;
+        }
+      }
+      return false
+    },
+```
+
+
+
 ### Ask/about
 
 By default, this feature is turned off. To turn it on, go to the setting.js file, and find the NO_ASK_TELL constant. Set it to be false.
