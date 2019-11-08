@@ -91,6 +91,45 @@ This then is Kyle's `sayResponse` function. He only responds if waiting for a re
     },
 ```
 
+In fact, there is a short cut for when an NPC asks a question, so we will do the above using that. The question has to be created as an item, using the QUESTION template, with each answer given in an array called "responses". Each answer needs a "regex" to match again, and a "response" to run when it matches:
+
+```
+createItem("kyle_question", QUESTION(), {
+  responses:[
+    {
+      regex:/^(yes)$/,
+      response:function() {
+        msg("'Oh, cool,' says Kyle.");
+      }
+    },
+    {
+      regex:/^(no)$/,
+      response:function() {
+        msg("'Oh, well, Lara, this is Tester, he or she is testing Quest 6,' says Kyle.");
+      }
+    },
+  ],
+});  
+```
+
+The character Kyle needs nothing more than that (all the new attributes we added before can be deleted). To ask the question, which was in the character Lara, we modify her "sayResponse" to this (the difference being we now set Kyle's "sayQuestion" to the name of the question object, instead of changing his "sayState"):
+
+```
+    sayResponse:function(s, verb) {
+      if (/^(hi|hello)$/.test(s) && this.sayState === 0) {
+        msg("'Oh, hell there,' replies Lara.");
+        if (w.Kyle.isHere()) {
+          msg("'Have you two met before?' asks Kyle.");
+          w.Kyle.sayBonus = 8;
+          w.Kyle.sayQuestion = "kyle_question";
+        }
+        this.sayState = 1;
+        return true;
+      }
+      return false
+    },
+```
+
 
 
 ### Ask/about
