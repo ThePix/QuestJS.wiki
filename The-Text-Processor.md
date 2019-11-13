@@ -122,7 +122,7 @@ This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 
 # Using Parameters
 
-Now we leave Quest 5 far behind. Using parameters is more complicated, but very powerful. if you can get you head around it, there are all sorts of tricks you can use.
+_Now we leave Quest 5 far behind. Using parameters is more complicated, but very powerful. If you can get you head around it, there are all sorts of tricks you can use, in particular to make responses that are neutral with respect to the objects involved._
 
 You can send a set of parameters to the `msg` function, as a dictionary. The text processor directive can then access these to modify your text.
 
@@ -158,7 +158,7 @@ Simple text: p2=It is Kyle reading the book.
 ```
 
 
-### nm
+### nm and nms
 
 To print the name of an object, use the `nm` directive. Behind the scenes this uses the `byname` function of the object, and you can specify if "the" or "a" should be prepended as required. You can add `true` as a further parameter to have it capitalised, as in the third and fourth examples.
 
@@ -171,6 +171,15 @@ To print the name of an object, use the `nm` directive. Behind the scenes this u
   -> Kyle is here.
   msg("{nv:my_item:a:true}.", {my_item:"umbrella"});
   -> An umbrella is here.
+```
+
+To get the possessive form, use `nms`. This will append `'s` to the name, or replace it with "your" or "my" if appropriate.
+
+```
+  msg("It is {nms:chr:the} book.", {chr:game.player})
+  -> It is your book.
+  msg("It is {nms:chr:the} book.", {chr:w.Kyle})
+  -> It is Kyle's book.
 ```
 
 ### cj, nv and pv
