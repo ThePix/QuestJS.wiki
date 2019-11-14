@@ -65,12 +65,12 @@ createItem("kyle_question", QUESTION(), {
     {
       regex:/^(no)$/,
       response:function() {
-        msg("'Oh, well, Lara, this is Tester, he or she is testing Quest 6,' says Kyle.");
+        msg("'Oh, well, Lara, this is Tester,' says Kyle.");
       }
     },
     {
       response:function() {
-        msg("'I don't know what that means,' says Kyle. 'It's a simple yes-no question.'");
+        msg("'I don't know what that means,' says Kyle.");
         w.Kyle.askQuestion("kyle_question");
       }
     },
