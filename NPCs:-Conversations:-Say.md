@@ -98,13 +98,15 @@ By default, Quest will first report that the player has said whatever, then will
 The example above, could be modified to include the player talking (only the first response is shown):
 
 ```
-createItem("kyle_question", QUESTION(), {
+createItem("name_question", QUESTION(), {
   responses:[
     {
-      regex:/^(yes)$/,
-      response:function() {
-        msg("You say, 'Yes.'");
-        msg("'Oh, cool,' says Kyle.");
-      }
+      response:function(str) {
+        game.player.alias = str;
+        msg("'My name is " + game.player.alias + ".'");
+        msg("'Hello, " + game.player.alias + ".'");
+      },
     },
+  ],
+});
 ```
