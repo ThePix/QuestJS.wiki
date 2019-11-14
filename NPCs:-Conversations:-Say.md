@@ -77,3 +77,34 @@ createItem("kyle_question", QUESTION(), {
   ],
 });  
 ```
+
+If you ask the player for their name, you need to respond to any text at all. That means just the one response, but set up to take a string parameter,
+
+```
+createItem("name_question", QUESTION(), {
+  responses:[
+    {
+      response:function(str) {
+        game.player.alias = str;
+        msg("'Hello, " + game.player.alias + ".'");
+      },
+    },
+  ],
+});
+```
+
+By default, Quest will first report that the player has said whatever, then will check for responses. If you set `GIVE_PLAYER_SAY_MSG` to false in setting.js, your response can report what the player said, which may be better as it can tell the player what the game understand the player to have said.
+
+The example above, could be modified to include the player talking (only the first response is shown):
+
+```
+createItem("kyle_question", QUESTION(), {
+  responses:[
+    {
+      regex:/^(yes)$/,
+      response:function() {
+        msg("You say, 'Yes.'");
+        msg("'Oh, cool,' says Kyle.");
+      }
+    },
+```
