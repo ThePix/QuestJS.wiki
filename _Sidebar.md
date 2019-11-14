@@ -55,6 +55,10 @@
 * [Attributes](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes)
 * [Allowing the player to give commands](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands)
 * [Conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations)
+* [Simple TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Simple-TALK-TO)
+* [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say)
+* [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell)
+* [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations)
 * [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda)
 * [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions)
 
