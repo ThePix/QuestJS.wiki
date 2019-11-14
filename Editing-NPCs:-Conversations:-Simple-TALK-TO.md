@@ -1,0 +1,36 @@
+The first is very simple, just give the character a "talkto" attribute. For example:
+
+```
+createItem("Mary", NPC(true),{ 
+  loc:"lounge",
+  examine:"An attractive young lady.",
+  properName:true,
+  talkto:"You say 'Hello,' to Mary, and she replies in kind.",
+});
+```
+
+Note that "properName" is set to `true`, so Quest knows not to put "the" or "a" before her name.
+
+This is a bit dull, if the player repeatedly does TALK TO MARY, they will just be saying hello to each other all the time.
+
+
+We can make the "talkto" attribute a function, and have it print something different every time (at least, as many as the author is willing to write). Quest will automatically do the counting in the "talktoCount" attribute, so the function can just use that with a `switch`. Here is an example:
+
+```
+createItem("Mary",  NPC(true), { 
+  loc:"lounge",
+  examine:"An attractive young lady.",
+  properName:true,
+  talkto:function() {
+    switch (this.talktoCount) {
+      case 0 : msg("You say 'Hello,' to Mary, and she replies in kind."); break;
+      case 1 : msg("You ask Mary how to get upstairs. 'You know,' she replies, 'I have no idea.'"); break;
+      case 2 : msg("'Where do you sleep?' you ask Mary."); msg("'What's \"sleep\"?'"); break;
+      default: msg("You wonder what you can talk to Mary about."); break;
+    }
+  },
+});
+```
+
+_Note that JavaScript `switch` statements need a `break` at the end of every case (otherwise the next one also get done)._
+
