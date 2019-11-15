@@ -1,20 +1,34 @@
 For security reasons JavaScript cannot save a file to the local drive, but can to a special area called "LocalStorage". The alternative is to save to the server, but that then ties it to textadventures.co.uk, and would I guess require some effort on the server.
 
+
 # LocalStorage
 
 Data is stored in LocalStorage in the form of name-value pairs. That could be a name-value pair for every item in the game, but I think is better as one per save game. The player gives a "filename" which is added to the game title to give the name, with everything else as the value.
 
-The value has two parts, the head and the body. The head contains the game name and version and the timestamp and an optional comment. The body has the save game, and could be encrypted.
-
 The player can use the DIR command to see a list of save games, and DEL command to delete.
+
+
+# Save File Format
+
+The value is the game state, with each segment separated by an exclamation mark. The first four segments are the header, the rest are the body. The header consists of the title, version, comment and timestamp. Each segment of the body is an object in the game.
+
+An object is saved as its name followed by an equals sign followed by either "Object" or by "Clone:" and the name of the clone's prototype, followed by an equals sign, and then the data. Each datam is separated by a semi-colon. Each datum consists of the name, the type and the value, separated by colons.
+
+If a datum is an object, and has a name attribute, the name is saved as type qobject.
+
+If the datam is an array and the first element is a string, it is assumed that all the elements are strings, and it is saved as an array. Other arrays are not saved.
+
+If the datam is a number, a string or true it is saved as such.
+
+Any other objects or values will not be saved.
+
+The body has the save game, and could be encrypted.
+
 
 # Saving data
 
-The actual data saved are the attributes of each item, excluding functions and objects (in fact, currently only strings, Booleans and integers). If "examine" and "desc" are changed (and are strings), this must be flagged so these attributes get saved by setting "mutableExamine" or "mutableDesc" to true for that object.
-
-Data for each object is separated by a vertical bar. Each object is stored as the object name, followed by an equals, followed by the data. The data should be encoded by the item's "getSaveString". By default each name-value pair is stored separated by a semi-colon, with a colon between the name and the value, and values that are strings in double quotes.
-
-Note that symbols used for formatting are escaped using multiple @ symbols, for example double quotes is escaped as `@@@dq@@@`.
+Note that symbols used for formatting are escaped using multiple @ symbols, for example a colon is escaped as `@@@cln
+@@@`.
 
 # Loading data
 
@@ -32,9 +46,9 @@ This means you cannot _create_ new items during play, as they will not have any 
 
 # What is saved?
 
-As mentioned, by default only strings, integers and Booleans get saved. It should also be noted that only objects directly in `w` will be saved. That does include the `game` object, and obviously items, NPCs, rooms and events are all in `w`. It does not include, for example, exits.
+As mentioned, by default only strings, integers, Booleans and string arrays get saved. It should also be noted that only objects directly in `w` will be saved. That does include the `game` object, and obviously items, NPCs, rooms and events are all in `w`. It does not include, for example, exits.
 
-However, rooms are set up to save the "locked" and "hidden" attribute of each exit using the template save feature.
+However, rooms are set up to save the "locked" and "hidden" attribute of each exit.
 
 # Possible issues...
 
