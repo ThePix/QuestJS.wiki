@@ -17,16 +17,20 @@
 
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
-* [String Functions](String-Functions)
-* [Printing Text Functions](Printing-Text)
-* [Other output functions](Other-output-or-display-functions)
-* [Other Functions](Other-Functions)
 * [Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Timed events](Timed-events)
 * [UNDO](The-UNDO-Command)
 * [Times events](Timed-events)
 * [Walk-throughs](Walk-throughs)
+
+# Functions
+
+* [String Functions](String-Functions)
+* [Printing Text Functions](Printing-Text)
+* [The `respond` function](The-respond-function)
+* [Other output functions](Other-output-or-display-functions)
+* [Other Functions](Other-Functions)
 
 # Commands
 
