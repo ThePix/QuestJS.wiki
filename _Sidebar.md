@@ -17,11 +17,9 @@
 
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
-* [Text processor](The-Text-Processor)
+* [The Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Timed events](Timed-events)
-* [UNDO](The-UNDO-Command)
-* [Times events](Timed-events)
 * [Walk-throughs](Walk-throughs)
 
 # Functions
@@ -80,6 +78,7 @@
 * [Outstanding features](Outstanding-Features)
 * [Scope](Scope)
 * [Save/load](Save-Load)
+* [UNDO](The-UNDO-Command)
 * [The parser](The-Parser)
 * [Unit testing](Unit-testing)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
