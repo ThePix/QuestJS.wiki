@@ -30,7 +30,8 @@ createItem("Kyle", NPC(false),
       failed:true,
     }
   ],
-});```
+});
+```
 
 Each response is a dictionary, with a "test" and either a "msg" or a "script". The test should be a function that return a Boolean; if `true` this response is the one used. If it is used, the optional function "script" will be called, and the the optional string "msg" will be printed. 
 
