@@ -80,6 +80,7 @@
 * [Save/load](Save-Load)
 * [UNDO](The-UNDO-Command)
 * [The parser](The-Parser)
+* [Debugging](Debugging)
 * [Unit testing](Unit-testing)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
