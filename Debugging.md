@@ -21,9 +21,9 @@ If you send an object or array, the entire object or array will be there and you
 
 # Debugging commands
 
-In your settings file, set DEBUG to `true`, and some extra commands will be available (set it to `false` before you release the game).
+In your settings file, set DEBUG to `true`, and some extra commands will be available. Set it to `false` before you release the game, to disable them.
 
-# Walk-through
+### Walk-through
 
 Type `WT <name>` to run a walk-though.
 
@@ -35,14 +35,20 @@ const walkthroughs = {
 }
 ```
 
-# Inspect
+### Inspect
 
-Type `INSPECT <objectname>` to see all the details about the given object (in the console window). Use INSPECT2 with the object name (useful for rooms!), or CMD for commands.
+Type `INSPECT <object>` to see all the details about the given object (in the console window). Use `INSPECT2 <object>` with the object name (useful for rooms!).
 
-# Test
+### Cmd
+
+Use `CMD <command>` to see details for a specific command.
+
+Type `CMDS` for a full list of commands, together with the regular expression. If useable by NPCs, that will also be noted. Note that sometimes multiple commands are used to handle different word orders (eg PUT ON HAT and PUT HAT ON); by convention, the second form has the same name but with a 2 suffix, the third has a 3 suffix, etc. (but the first has no number). When listed, these will appear as alternative regular expression.
+
+### Test
 
 Type `TEST` to run until tests (or press the `0` on the number pad with Num Lock off). Unit testing is discussed elsewhere.
 
-# Parser debugging
+### Parser debugging
 
 The PARSER command toggles debugging information for the parser. When turned on, you will see what commands the parser found as potential matches and what objects, and how it scores them when decided which to use.
