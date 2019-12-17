@@ -104,3 +104,10 @@ Here is a simple example that will let anyone lock the door, but it can only be 
 ```
 
 
+# A note about recursion
+
+By recursion, I mean putting one container inside another, when the second container is already insider the first. Suppose we have a box, and instead the box there is a bag. How do we hand:
+
+> PUT BOX IN BAG
+
+Containers and surfaces have a "testRecurision" function that will check for this. Note that it relies on a container having a "loc" property set for any container or surface. This means that a container that straddles two rooms may have issues, and you may need to modify its "testRecurision" function to take account of that.
