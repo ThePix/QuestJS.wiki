@@ -113,6 +113,10 @@ The text processor.
 
 For the world model.
 
+### lang
+
+Language specific settings.
+
 ### test
 
 For unit testing
