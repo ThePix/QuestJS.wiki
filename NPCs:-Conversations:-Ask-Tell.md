@@ -74,8 +74,48 @@ createItem("Kyle", NPC(false),
   ],
   needsWorkCount:0,
 });
+```
+
+### Topics
+
+The player can use the TOPICS command to see some suggested topics for a character.
+
+> TOPICS KYLE
+
+To be included in the list, a topic must be given a name. In the below example, the TOPICS command will pick up the two topics "House" and "Garden". Note that a topic will be suggested whether the game state would allow it or not (it cannot test to see if that is the case as it cannot match the text).
 
 ```
+  askoptions:[
+    {
+      name:"House",
+      test:function(p) { return p.text.match(/(house|home)/); }, 
+      msg:"'I like it,' says Kyle.",
+    },
+    {
+      name:"Garden",
+      test:function(p) { return p.text.match(/garden/) && w.garden.fixed; },
+      msg:"'Looks much better now,' Kyle says with a grin.",
+    },
+    {
+      test:function(p) { return p.text.match(/garden/) && w.Kyle.needsWorkCount === 0; },
+      msg:"'Needs some work,' Kyle says with a sign.",
+      script:function(p) { w.Kyle.needsWorkCount++; },
+    },
+    {
+      test:function(p) { return p.text.match(/garden/); },
+      msg:"'I'm giving up hope of it ever getting sorted,' Kyle says.",
+    },
+    {
+      msg:"Kyle has no interest in that.",
+      failed:true,
+    }
+  ],
+```
+
+To have the TOPICS command change dynamically, give you NPCs their own custom "topics" function.
+
+
+### Notes
 
 By default, Quest will report that the player is asking the question, and then resolve the response, if any. To disable that, set GIVE_PLAYER_ASK_TELL_MSG to `false` in settings.js.
 
