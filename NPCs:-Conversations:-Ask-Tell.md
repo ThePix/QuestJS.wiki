@@ -78,11 +78,12 @@ createItem("Kyle", NPC(false),
 
 ### Topics
 
-The player can use the TOPICS command to see some suggested topics for a character.
+The player can use the TOPICS command to see some suggested topics for a character (typing TOPICS on its own gives a message say if needs to target a character).
 
-> TOPICS KYLE
+> TOPICS FOR KYLE
+> TOPIC LARA
 
-To be included in the list, a topic must be given a name. In the below example, the TOPICS command will pick up the two topics "House" and "Garden". Note that a topic will be suggested whether the game state would allow it or not (it cannot test to see if that is the case as it cannot match the text).
+To be included in the list, a topic must be given a name. In the below example, the TOPICS command will pick up the two topics "House" and "Garden". Note that a topic will only be suggested if the test passes with its name as the text, so the list will change dynamically as the game state changes. In the example below, the "Garden" topic will disappear from the list once the garden is fixed. Note that we had to add an addition check to the last option to ensure it does not get picked up; for ASK KYLE ABOUT GARDEN only the first is used, so that was not necessary for TOPICS FOR KYLE, all the options are checked.
 
 ```
   askoptions:[
@@ -92,17 +93,18 @@ To be included in the list, a topic must be given a name. In the below example, 
       msg:"'I like it,' says Kyle.",
     },
     {
-      name:"Garden",
       test:function(p) { return p.text.match(/garden/) && w.garden.fixed; },
       msg:"'Looks much better now,' Kyle says with a grin.",
     },
     {
+      name:"Garden",
       test:function(p) { return p.text.match(/garden/) && w.Kyle.needsWorkCount === 0; },
       msg:"'Needs some work,' Kyle says with a sign.",
       script:function(p) { w.Kyle.needsWorkCount++; },
     },
     {
-      test:function(p) { return p.text.match(/garden/); },
+      name:"Garden",
+      test:function(p) { return p.text.match(/garden/) && !w.garden.fixed;; },
       msg:"'I'm giving up hope of it ever getting sorted,' Kyle says.",
     },
     {
@@ -112,13 +114,15 @@ To be included in the list, a topic must be given a name. In the below example, 
   ],
 ```
 
-To have the TOPICS command change dynamically, give you NPCs their own custom "topics" function.
+An alternative was to have the TOPICS command change dynamically is to give you NPCs their own custom "topics" function.
 
 
 ### Notes
+
+The ASK/ABOUT command uses the `respond` function, allowing you to nest responses with each other. For more, see [here](https://github.com/ThePix/QuestJS/wiki/The-respond-function).
 
 By default, Quest will report that the player is asking the question, and then resolve the response, if any. To disable that, set GIVE_PLAYER_ASK_TELL_MSG to `false` in settings.js.
 
 You can also do TELL/ABOUT in just the same way.
 
-If you choose to do this you should give the player some big hints about what an NPC should be asked about to complete the game AND try to cover all reasonable options. This makes this perhaps the most work, but it is properly open-ended, in the spirit of a parser game (unlike dynamic conversations, which are more in the spirit of a game book).
+If you choose to do this you should give the player some big hints about what an NPC should be asked about to complete the game AND try to cover all reasonable options. This makes this approach to conversations perhaps the most work, but it is properly open-ended, in the spirit of a parser game (unlike dynamic conversations, which are more in the spirit of a game book).
