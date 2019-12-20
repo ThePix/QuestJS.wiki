@@ -15,14 +15,6 @@ It would be nice to be able to convert files from Quest 5. Initial thoughts were
 
 Changing from ASL to JavaScript will be quite a challenge, and I diubt will ever be perfect.
 
-### Language support
-
-Hopefully it will readily support languages other than English. This is being done via a dictionary called "lang" in lang-en.js. The big outstanding issue is the regular expressions of the commands, and I am concerned changes in word order wil mess things up badly. Presumably that would depend on the language and command.
-
-Because I am building this from the ground up, the constants can be designed from the start to accept the player or an NPC as a second parameter, making it much easier to tell NPCs what to do.
-
-I have no intention of making error messages translatable (Quest 5 is the same).
-
 ### Change scripts
 
 These are very useful in Quest 5, but I do not know if they can be implemented in Quest 6. It may be we do not need them (as much?) if we use function attributes. If you have a torch, rather than have the "light" attribute change when the "switchedon" state changes, have a light function that returns a value depending on "switchedon".
