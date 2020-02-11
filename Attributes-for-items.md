@@ -70,21 +70,29 @@ You can add your own options too. Note that listAlias uses this, so options here
 
 ### `pronouns`
 
-How this item is to be referred. Should be one of:
+How this item is to be referred. Should be a dictionary the keys of which are illustrated here:
 
 ```
-PRONOUNS.thirdperson (the default)
-PRONOUNS.firstperson
-PRONOUNS.secondperson (default for the player)
-PRONOUNS.male
-PRONOUNS.female
-PRONOUNS.plural
-PRONOUNS.massnoun
+{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"}
 ```
 
-You can modify PRONOUNS in the language file (lang-en.js).
+The best way to do this is to use the built in dictionaries:
+
+```
+lang.pronouns.thirdperson (the default)
+lang.pronouns.firstperson
+lang.pronouns.secondperson (default for the player)
+lang.pronouns.male
+lang.pronouns.female
+lang.pronouns.plural
+lang.pronouns.massnoun
+```
+
+You can modify `lang.pronouns` in the language file (lang-en.js).
 
 If `item` is set to be female, for example, `item.pronouns.subjective` will be "she". You can use "massnoun" for underwear, and "plural" for pants, for example.
+
+If you use your own dictionary, you should also set "indefArticle" to the string to prefix for the indefinite article (probably "a ", "some" or "").
 
 
 # Location attributes
@@ -95,68 +103,78 @@ Attributes involving in where the item is. Note that "loc" (short for location) 
 
 Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it. Use `moveToFrom` to move items and `setRoom` for the player and NPCs. Use `isAtLoc` to check if an item or character is at a location.
 
-_Only use this attribute when you are certain it will exist; for a specific item, such as the player, or NPCs._
+_Only use this attribute to determine an item's location when you are certain it will exist; for a specific item, such as the player, or NPCs._
 
 ### `isAtLoc(room_name, situation)`
 
 Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
 
 ```
-createItem("garage_door",
-  OPENABLE(false),
-  LOCKED_WITH("garage_key"),
-  { examine: "The door to the garage.", alias: "garage door", isAtLoc:function(room_name) {
+createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
+  examine: "The door to the garage.",
+  alias: "garage door",
+  isAtLoc:function(room_name) {
     return (room_name == "kitchen" || room_name == "garage");
-  }}
-);
+  }
+});
 ```
+
 For an item that is everywhere, check if the "room" is actually a room (so it does not appear in the player inventory or containers):
-```
-createItem("walls",
-  { examine:"They're walls, what are you expecting?", regex:/^wall$/, display:DSPY_SCENERY,
-    isAtLoc:function(room_name) { return w[room_name].room; },
-  }
-);
-```
-In these two examples, the sky will be in any room flagged at an "exteriorRoom" and sand in any room that starts "beach".
-```
-createItem("sky",
-  { 
-    isAtLoc:function(room_name) {
-      return w[room_name].exteriorRoom;
-    },
-    display:DSPY_SCENERY,
-    examine:"The sky is blue; no clouds in sight.",
-  }
-);
 
-
-createItem("sand",
-  { 
-    isAtLoc:function(room_name) {
-      return /^beach/.test(room_name);
-    },
-    display:DSPY_SCENERY,
-    examine:"The sand is almost white.",
-  }
-);
+```
+createItem("walls", {
+  examine:"They're walls, what are you expecting?", 
+  regex:/^wall$/,
+  isAtLoc:function(room_name) { return w[room_name].room; },
+});
 ```
 
-Use the situation attribute to allow an item to be there depending on why we are asking.
+In fact, for walls you will probably want to flag it as scenery, and in that case your "isAtLoc" function needs to also take account of the situation - the walls are there id the player does EXAMINE WALL, but not if the player does LOOK. The best way to do that is to use "complexIsAtLoc", which will handle the complexities of the situation behind the scenes.
+
+```
+createItem("walls", {
+  examine:"They're walls, what are you expecting?", 
+  regex:/^wall$/,
+  scenery:true,
+  complexIsAtLoc:function(room_name) { return w[room_name].room; },
+});
+```
+
+In these two examples, the sky will be in any room flagged at an "exteriorRoom" and sand in any room that starts "beach"; again both are scenery.
+
+```
+createItem("sky", { 
+  complexIsAtLoc:function(room_name) {
+    return w[room_name].exteriorRoom;
+  },
+  scenery:true,
+  examine:"The sky is blue; no clouds in sight.",
+});
+
+
+createItem("sand", { 
+  complexIsAtLoc:function(room_name) {
+    return /^beach/.test(room_name);
+  },
+  scenery:true,
+  examine:"The sand is almost white.",
+});
+```
+
+Let us look at the situation attribute in more detail.
 
 If the parser is asking if the item is there, situation will be `display.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `display.LOOK`. A scenery object would return true for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `diaplay.SIDE_PANE`. If the situation is `display.ALL`, then the item should just be there (this is used to determine in a container holds the item or an NPC has it).
 
 This example is for a component, which should be present for the parser so the player can interact with it, but not otherwise, as it will be listed as the whole item.
-```
-    isAtLoc:function(loc, situation) {
-      if (situation !== display.PARSER) return false;
-      let cont = w[this.loc];
-      if (cont.isAtLoc(loc)) { return true; }
-      return cont.isAtLoc(loc);
-    },
-```
 
-
+```
+  isAtLoc:function(loc, situation) {
+    if (situation !== display.PARSER) return false;
+    let cont = w[this.loc];
+    if (cont.isAtLoc(loc)) { return true; }
+    return cont.isAtLoc(loc);
+  },
+```
 
 ### `countAtLoc(loc)`
 
