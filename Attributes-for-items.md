@@ -4,9 +4,9 @@ Note that attributes will only be saved if they are string, integer or Boolean. 
 
 # Names
 
-There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is name, however, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
+There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", however, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
 
-When you refer to an object in your code, you should be using the `byname` function, as again this will allow Quest to decide exactly how to modify the name.
+When you refer to an object in text the player will see, you should be using the `byname` function, as again this will allow Quest to decide exactly how to modify the name.
 
 ### `name`
 
@@ -28,7 +28,7 @@ This is what is displayed in the pane on the left. It is not used when trying to
 
 A [regular expression](Regular-expressions) allowing alternative names to be matched. The parser will consider a match with this or the alias to be good. Otherwise a partial match with the alias will be taken as a lesser match.
 
-A couple of examples; note `^` and `$` to mark the start and end. The `?` indicates the preceding character is optional.
+A couple of examples; note `^` and `$` to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
 ```
 regex:/^me|myself|player$/
 regex:/^shoes?|boots?$/
@@ -76,7 +76,7 @@ How this item is to be referred. Should be a dictionary the keys of which are il
 {subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"}
 ```
 
-The best way to do this is to use the built in dictionaries:
+The best way to do this is to use the built in dictionaries (and some functions assume this is the case):
 
 ```
 lang.pronouns.thirdperson (the default)
