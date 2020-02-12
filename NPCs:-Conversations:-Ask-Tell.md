@@ -33,9 +33,9 @@ createItem("Kyle", NPC(false),
 });
 ```
 
-Each response is a dictionary, with a "test" and either a "msg" or a "script". The test should be a function that return a Boolean; if `true` this response is the one used. If it is used, the optional function "script" will be called, and the the optional string "msg" will be printed. 
+Each response is a dictionary, with a "test" and either a "msg" or a "script" (or both, in which case the script runs before the message is shown). The test should be a function that return a Boolean; if `true` this response is the one used. If it is used, the optional function "script" will be called, and the the optional string "msg" will be printed. 
 
-The "test" and "script" functions are sent a dictionary parameter, with the values: "text" (what the player typed), "actor" (this character) and "action" (either "tell" or "ask").
+The "test" and "script" functions are sent a dictionary parameter, with the values: "text" (what the player typed ), "actor" (this character) and "action" (either "tell" or "ask").
 
 The last entry has no "test"; this is the default that gets used when all else fails. Note that it has "failed" set to true, so this will count as a failed turn to the player.
 
@@ -115,6 +115,24 @@ To be included in the list, a topic must be given a name. In the below example, 
 ```
 
 An alternative was to have the TOPICS command change dynamically is to give you NPCs their own custom "topics" function.
+
+
+### Not "ABOUT
+
+In fact the system can handle other question, allowing WHERE, WHAT, WHY, WHO, WHAT or HOW instead of ABOUT, so the player can potentially do:
+
+> ASK KYLE WHY THE GARDEN IS A MESS
+>
+> ASK KYLE HOW TO GROW ONIONS
+>
+> ASK KYLE WHERE SPADE IS
+
+The questioning word will be in the dictionary sent to "test" and "script" as "text2". So, you could do this in test to match the first example above:
+
+```
+test:function(p) { return p.text.match(/mess/) && p.text2 === 'why'; },
+
+```
 
 
 ### Notes
