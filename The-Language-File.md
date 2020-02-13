@@ -15,13 +15,37 @@ The language file must be in the "lang" folder. I suggest it is named "lang-" fo
 
 # Contents of the language file
 
-The language must define a dictionary, "lang", that defines all the setting for the language (it should also define a module export for the editor, which you can copy from lang-en.js without changing at all).
+The language must define a dictionary, "lang", that defines all the setting for the language (it should also define a module export for the editor at the very end of lang-en.js, which does not need changing at all).
 
 The "lang" dictionary need a lot of data, we will take a quick look. There are broadly four things in there.
 
 ### Regular Expressions
 
-Every command has a regular expression, associated with the name of the command.
+Every command has a regular expression, associated with the name of the command. Here is an example:
+
+```
+  MetaCredits:/^about$|^credits?$$/,
+```
+
+"MetaHelp" is the name of the command (you can find that in commands.js). The regular expression starts an ends with a slash, `/`, just as a string starts and ends with quote marks. The hat, `^`, matches the start of the string, the dollar, `$`, the end. A vertical bar, `|`, separates different options. The question mark indicates the preceding character is optional, so the command will therefore match ABOUT, CREDIT or CREDITS.
+
+Brackets are used for _capture groups_. These are vital because they allow Quest to capture the matched text, match it to an object, and pass that to a command. Brackets also provide a way to group options. Here is an example:
+
+```
+  Examine:/^(examine|exam|ex|x) (.+)$/,
+```
+
+So this has two capture groups, the first will match EXAMINE, EXAM, EX or X. the second will match any text - a dot matches any character, a dot with a plus after it will match one or more of them.
+
+The examine command expects exactly two capture groups, and furthermore it expects them in that order. it does not do anything with the first, but it must still be there. Your translated text must do the same.
+
+Here is a more complicated example, with four capture groups:
+
+```
+  PutIn:/^(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
+```
+
+Again, the order must be the same. Is that going to be a problem in some languages where the word order is different? I do not know. If it is, get in contact. The solution will be additional commands with alternative word orders, but I will only do that when the need arises.
 
 ### Messages
 
@@ -29,7 +53,7 @@ There are numerous messages, most are functions that accept some parameters and 
 
 ### Data
 
-The next section is data used by the functions and parts of messages.
+The next section is data used by the functions and parts of messages. In a sense, it tells Quest how your language works.
 
 **Pronouns** The "pronouns" value is a dictionary of dictionaries. You can add further entries as required by your language, but you need "secondperson" as the PLAYER templates uses it, "thirdperson" as the ITEMS template uses it, and "male" and "female" as the NPC template uses it.
 ```
@@ -46,7 +70,7 @@ The next section is data used by the functions and parts of messages.
 
 In the sentence, "Mary picks up her ball herself", "Mary" is the _subject_ and could be replaced by the _subjective_ pronoun "she". The "ball" is the _object_, so could be replaced by the _objective_ pronoun. The word "her" in that context is a _possessive adjective_ (or "poss_adj" in the dictionaries above), a describing word indicating who it belongs to. Finally (and possibly gratuitously) "herself" is the _reflexive_.
 
-**Exits** The "exit_list" value is an array of dictionaries, one entry for each direction. The dictions need a name, this will be the name of the attribute for the room object. The "abbrev" is a one or two letter abbreviation that appears in the compass rose. The "niceDir" string is how it might appear in a string; "Kyle enters the room from _the north_.". The "key" indicates which key on the number pad can be used. The optional "alt" allows for different phrases to be recognised. If "nocmd" is true, this entry will not be used to generate an exit command (these commands are added elsewhere).
+**Exits** The "exit_list" value is an array of dictionaries, one entry for each direction. The dictionaries need a name, this will be the name of the attribute for the room object. The "abbrev" is a one or two letter abbreviation that appears in the compass rose. The "niceDir" string is how it might appear in a string; "Kyle enters the room from _the north_.". The "key" indicates which key on the number pad can be used. The optional "alt" allows for different phrases to be recognised. If "nocmd" is true, this entry will not be used to generate an exit command (these commands are added elsewhere).
 
 ```
   exit_list:[
