@@ -24,7 +24,7 @@ The "lang" dictionary need a lot of data, we will take a quick look. There are b
 Every command has a regular expression, associated with the name of the command. Here is an example:
 
 ```
-  MetaCredits:/^about$|^credits?$$/,
+  MetaCredits:/^about$|^credits?$/,
 ```
 
 "MetaHelp" is the name of the command (you can find that in commands.js). The regular expression starts an ends with a slash, `/`, just as a string starts and ends with quote marks. The hat, `^`, matches the start of the string, the dollar, `$`, the end. A vertical bar, `|`, separates different options. The question mark indicates the preceding character is optional, so the command will therefore match ABOUT, CREDIT or CREDITS.
