@@ -32,20 +32,20 @@ Every command has a regular expression, associated with the name of the command.
 Brackets are used for _capture groups_. These are vital because they allow Quest to capture the matched text, match it to an object, and pass that to a command. Brackets also provide a way to group options. Here is an example:
 
 ```
-  Examine:/^(examine|exam|ex|x) (.+)$/,
+  Examine:/^(?:examine|exam|ex|x) (.+)$/,
 ```
 
-So this has two capture groups, the first will match EXAMINE, EXAM, EX or X. the second will match any text - a dot matches any character, a dot with a plus after it will match one or more of them.
+So this has two capture groups, the first will match EXAMINE, EXAM, EX or X; the second will match any text - a dot matches any character, a dot with a plus after it will match one or more of them.
 
-The examine command expects exactly two capture groups, and furthermore it expects them in that order. it does not do anything with the first, but it must still be there. Your translated text must do the same.
+Note that the first starts with `?:`, indicating it is captured and discarded.
 
-Here is a more complicated example, with four capture groups:
+Here is a more complicated example, with four capture groups, two of which are discarded:
 
 ```
-  PutIn:/^(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
+  PutIn:/^(?:put|place|drop) (.+) (?:in to|into|in|on to|onto|on) (.+)$/,
 ```
 
-Again, the order must be the same. Is that going to be a problem in some languages where the word order is different? I do not know. If it is, get in contact. The solution will be additional commands with alternative word orders, but I will only do that when the need arises.
+The PUT/ON command expects exactly two capture groups, and furthermore it expects them in that order. Your translated text must do the same; the order must be the same. Is that going to be a problem in some languages where the word order is different? I do not know. If it is, get in contact. The solution will be additional commands with alternative word orders, but I will only do that when the need arises.
 
 ### Messages
 
