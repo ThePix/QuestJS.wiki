@@ -76,6 +76,65 @@ createItem("Kyle", NPC(false),
 });
 ```
 
+### The "test" function and similar words
+
+At its simplest, the test function just matches any number of options, as in this example, which will match text containing either "house" or "home" (or both):
+
+```
+test:function(p) { return p.text.match(/(house|home)/); },
+```
+
+You can have as many alternatives as you like, separated by a vertical bar. Note that this will match either word anywhere in the text, so would match:
+
+> ASK KYLE ABOUT HOUSE
+> 
+> ASK KYLE ABOUT HOUSEFLY
+> 
+> ASK KYLE ABOUT LARA HOUSE
+>
+> ASK KYLE WHY THE HOUSE IS MESS
+
+Is that a problem? It depends on how likely the player is to try the alternatives, which very much depends on your game. If there is a housefly in your game, the player may well ask about it. If not, it is very unlikely to come up.
+
+Let us suppose it is. There are a number of approaches. The simplest is to simply have an earlier entry that matches "housefly". Quest will go though until it finds a match, use that, then stop.
+
+```
+    {
+      test:function(p) { return p.text.match(/(housefly)/); }, 
+      msg:"'I don't like that pesk fly,' says Kyle.",
+    },
+    {
+      test:function(p) { return p.text.match(/(house|home)/); }, 
+      msg:"'I like it,' says Kyle.",
+    },
+```
+
+Another approach is to specify an exact word match by putting a word boundary marker at the start and end of the word. A word boundary is either the start or end of a word; the point where the string changes from letters and number to white space or punctuation or vice verse. This is represented by a backslash, followed by the letter "b".
+
+```
+    {
+      test:function(p) { return p.text.match(/(\bhouse\b|\bhome\b)/); }, 
+      msg:"'I like it,' says Kyle.",
+    },
+```
+
+### The "test" function and conditions
+
+You may want responses to vary depending on the state of the game. Just add the condition to the test. Let us suppose we have an attribute of Kyle that gets updated as the game advances called status:
+
+```
+    {
+      test:function(p) { return p.text.match(/(house|home)/) && w.Kyle.status > 2; }, 
+      msg:"'I don't like it any more,' says Kyle.",
+    },
+    {
+      test:function(p) { return p.text.match(/(house|home)/); }, 
+      msg:"'I like it,' says Kyle.",
+    },
+```
+
+Note that the second does not test the condition; Quest will only find it if the condition in the first is false. You could add as many conditions as you like, but it is a good idea to have a default fallback with no conditions.
+
 ### Topics
 
 The player can use the TOPICS command to see some suggested topics for a character (typing TOPICS on its own gives a message say if needs to target a character).
@@ -117,7 +176,7 @@ To be included in the list, a topic must be given a name. In the below example, 
 An alternative was to have the TOPICS command change dynamically is to give you NPCs their own custom "topics" function.
 
 
-### Not "ABOUT
+### As well as "ABOUT...
 
 In fact the system can handle other question, allowing WHERE, WHAT, WHY, WHO, WHAT or HOW instead of ABOUT, so the player can potentially do:
 
