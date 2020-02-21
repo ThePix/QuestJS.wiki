@@ -173,7 +173,30 @@ To be included in the list, a topic must be given a name. In the below example, 
   ],
 ```
 
-An alternative was to have the TOPICS command change dynamically is to give you NPCs their own custom "topics" function.
+You may well want a topic only to appear once it has been mentioned. You can readily do that by flagging the response as "silent", but then adding a "mentions" entry to any response that mentions the topic, with an array listing each name as a string. The name has to match perfectly.
+
+```
+  askOptions:[
+    {
+      name:'Park',
+      test:function(p) { return p.text.match(/park/) },
+      mentions:['Swings', ''Roundabouts'],
+      msg:"'Going to the park sounds like fun,' Kyle says with a grin. 'We can go on the swings and roundabouts!'",
+    },
+    {
+      name:'Swings',
+      silent:true,
+      test:function(p) { return p.text.match(/swing/) },
+      msg:"'The swings are fun!'",
+    },
+    {
+      msg:"Kyle has no interest in that subject.",
+      failed:true,
+    },
+  ],
+```
+
+An alternative way to have the TOPICS command change dynamically is to give your NPCs their own custom "topics" function.
 
 
 ### As well as "ABOUT...
