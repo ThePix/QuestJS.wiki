@@ -33,15 +33,22 @@ createItem("Kyle", NPC(false),
 });
 ```
 
-Each response is a dictionary, with a "test" and either a "msg" or a "script" (or both, in which case the script runs before the message is shown). The test should be a function that return a Boolean; if `true` this response is the one used. If it is used, the optional function "script" will be called, and the the optional string "msg" will be printed. 
+Each response is a dictionary, with a "test" and either a "msg" or a "script" (or both, in which case the script runs before the message is shown). The test should be a function that return a Boolean; if `true` this response is the one used. If it is used, the optional function "script" will be called, and the the optional string "msg" will be printed. At this point Quest stops the process. If the response is not used, Quest will go on to the next, and the next until it finds a match.
 
-The "test" and "script" functions are sent a dictionary parameter, with the values: "text" (what the player typed ), "actor" (this character) and "action" (either "tell" or "ask").
+The "test" and "script" functions are sent a dictionary parameter, with these values:
+
+name|value
+---|---
+text|what the player typed
+text2|linking word (see later)
+actor|this character
+action|either "tell" or "ask"
 
 The last entry has no "test"; this is the default that gets used when all else fails. Note that it has "failed" set to true, so this will count as a failed turn to the player.
 
-It would be possible to add new topics as the game progresses, but currently they would not be saved with the game when the player does SAVE. A better way is to test the game progress in the "test" function. In the example below, another option is added; this will be used if the text matches AND the garden has been fixed. If the garden has not been fixed, it will fall through to the next option.
+It would be possible to add new topics as the game progresses, but currently they would not be saved with the game when the player does SAVE. A better way is to test the game progress in the "test" function. In the example below, another option has been added; this will be used if the text matches AND the garden has been fixed. If the garden has not been fixed, it will fall through to the next option.
 
-A counter has also been added, together with another entry, so there is less repetition (and this also has a "script")./ The regular expression in the first option has been expanded so it will match "house" or "home".
+A counter has also been added, together with another entry, so there is less repetition (and this also has a "script"). The regular expression in the first option has been expanded so it will match "house" or "home".
 
 ```
 createItem("Kyle", NPC(false),
@@ -96,7 +103,7 @@ You can have as many alternatives as you like, separated by a vertical bar. Note
 
 Is that a problem? It depends on how likely the player is to try the alternatives, which very much depends on your game. If there is a housefly in your game, the player may well ask about it. If not, it is very unlikely to come up.
 
-Let us suppose it is. There are a number of approaches. The simplest is to simply have an earlier entry that matches "housefly". Quest will go though until it finds a match, use that, then stop.
+Let us suppose there is, there are a number of approaches. The simplest is to simply have an earlier entry that matches "housefly". Quest will go though until it finds a match, use that, then stop.
 
 ```
     {
@@ -196,6 +203,10 @@ You may well want a topic only to appear once it has been mentioned. You can rea
   ],
 ```
 
+Note that the list of topics mentioned belongs to the player, so following on from the above example, we could have other characters with a "Swings" entry; that would also be listed for the other character once Kyle mentions it.
+
+Also note that this does not stop the player asking about swings or change the response before it is mentioned. it only affects the TOPICS command.
+
 An alternative way to have the TOPICS command change dynamically is to give your NPCs their own custom "topics" function.
 
 
@@ -215,7 +226,6 @@ The questioning word will be in the dictionary sent to "test" and "script" as "t
 test:function(p) { return p.text.match(/mess/) && p.text2 === 'why'; },
 
 ```
-
 
 ### Notes
 
