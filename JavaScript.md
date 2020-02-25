@@ -136,36 +136,57 @@ if (w.table.smashed)) {
 
 ### Functions
 
-As JavaScript is object-orientated, several functions are part of the object, rather than floating free. The means the name of the function goes after the object it is associated with, separated by a dot.
-```
-Split(mystring, "!")
-mystring.split("!")
+A lot of functions can be quickly swapped for the JavaScript version, which does the same thing.
 
-Join(myarray, "!")
-myarray.join("!")
+As JavaScript is object-orientated, several functions are part of the object, rather than floating free. The means the name of the function goes after the object it is associated with, separated by a dot, so for example `Split(mystring, "!")` becomes `mystring.split("!")`. This is noted in the tables below as "append to string".
 
-Replace(mystring, "!", "@")
-mystring.replace("!", "@")
+#### String Functions
 
-StartsWith(mystring, "+")
-mystring.startsWith("+")
+ASL|Quest 6|Comment
+---|---|---
+CapFirst|sentenceCase|
+Conjugate|conjugate|
+DisplayMoney|displayMoney|
+DisplayNumber|displayNumber|
+EndsWith|endsWith|append to string
+FormatList|formatList|different parameters
+Instr|indexOf|append to string
+InstrRev|lastIndexOf|append to string
+IsNumeric|isNaN|returns true if NOT a number
+IsRegexMatch|match|append to string
+Join|join|append to string
+LCase|toLowerCase|append to string
+LengthOf|length|append to string
+Mid|substr|append to string
+PadString|padString|append to string
+ProcessText|processText
+Replace|replace|append to string
+Split|split|append to string
+StartsWith|startsWith|append to string
+ToRoman|toRoman|
+ToWords|toWords|
+Trim|trim|append to string
+UCase|toUpperCase|append to string
+WriteVerb|nounVerb|
 
-EndsWith(mystring, "+")
-mystring.endsWith("+")
-```
+#### Random Functions
 
-The name changes too for some:
+ASL|Quest 6|Comment
+---|---|---
+DiceRoll|diceRoll|
+GetRandomDouble|
+GetRandomInt|randomInt|
+PickOneChild||
+PickOneChildOfType||
+PickOneExit||
+PickOneObject|randomFromArray|
+PickOneString|randomFromArray|
+PickOneUnlockedExit||
+RandomChance|randomChance|
 
-```
-Mid(mystring, 5)
-mystring.substring(5)
+#### Maths functions
 
-Mid(mystring, 5, 2)
-mystring.substr(5, 2)
-
-ListCount(ary)
-ary.length
-```
+All the mathematical functions are the same, but require "Math." prepended and start with a lower case character, so "Log" becomes "Math.log".
 
 ### Dictionaries and lists
 
