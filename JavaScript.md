@@ -37,9 +37,7 @@ I started putting a semi-colon at the end of each line, but they are optional, s
 
 If you have two statements on the same line, then you do need a semi-colon to separate them, but really this is to be avoided anyway. 
 
-You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue.
-
-So please yourself.
+You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue. The only time there seems to be an issue is with lines that start with `(` or `[`, so be aware of that, and recognise that you are very unlikely to do that.
 
 
 ### Testing equality and inequality
