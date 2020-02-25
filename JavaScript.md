@@ -300,3 +300,23 @@ switch (s) {
     msg("No idea")
 }
 ```
+
+### Calling scripts
+
+ASL has some special commands to run scripts, `do` for a script attached to an object, and `invoke` for any.
+
+```
+  do(myObject, "specialscript")
+```
+
+In JavaScript that is not necessary, you just call the function.
+
+```
+  myObject.specialscript()
+```
+This makes it very easy to pass parameters to a script. In ASL you need to put them into a dictionary first. It also means you can get a return value from a script, something that requires delegates in ASL.
+
+```
+  const result = myObject.specialscript(4, player)
+```
+Note that JavaScript is very relaxed about the parameters passed to a script. Ifyou send more than the script is expecting, it will just discard the excess ones. If you send too few it will pad them out with the special `undefined` value. 
