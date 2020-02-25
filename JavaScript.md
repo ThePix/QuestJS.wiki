@@ -339,3 +339,35 @@ This makes it very easy to pass parameters to a script. In ASL you need to put t
   const result = myObject.specialscript(4, player)
 ```
 Note that JavaScript is very relaxed about the parameters passed to a script. Ifyou send more than the script is expecting, it will just discard the excess ones. If you send too few it will pad them out with the special `undefined` value. 
+
+
+### Other Quest 5 script commands
+
+The `picture` and `msg` functions are the same in JavaScript, though they can be used with additional parameters in Quest 6, as discussed elsewhere.
+
+Use `clearScreen` instead of the `ClearScreen` function. Instead of `error("message")` do `throw new Error("message").
+
+Instead of `set`, you can just set attributes directly.
+```
+set(myObject, "size" 7)
+att = "count"
+set(myObject, att, 14)
+```
+In Quest 6
+```
+w.myObject.size = 7
+const att = "count"
+w.myObject[att] = 14
+const objName = 'table'
+w[objName][att] = 14
+```
+
+The `wait` statement in ASL is a bit different, as is `showMenu`as they require callback functions... 
+
+The `firsttime` function also requires a unique id, as there is no (obvious) way to otherwise tell one call from another. You are probably best avoiding this altogether.
+
+Because of the way Quest 6 saves a game, creating and destroying things during game play is problematic. Therefore these commands have no simple alternative: `create`, `create exit`, `create timer`, `create turnscript`, `destroy`.
+
+These commands still need to be implemented: `finish`, `firsttime`, `get input`, `play sound`, `stop sound`.
+
+There is no equivalent to `on ready` (should only be used by the built-in libraries), `request` (already deprecated in Quest 5), 'rundelegate' (not required) and `start transaction` (not required).
