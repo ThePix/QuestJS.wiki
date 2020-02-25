@@ -4,7 +4,7 @@ ASL is a somewhat cut down language, and as it runs on top of the Quest player, 
 
 JavaScript is a fully-fledge programming language, and as _everything_ is written in JavaScript, you have access to everything. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
 
-The basic structure of an ASL script will be the same in JavaScript; the order of each line, the arrangement of blocks and loops.
+The basic structure of an ASL script will be the same in JavaScript; the order of each line, the arrangement of blocks and loops. Also, `if` and `else` are used the same.
 
 
 ### The world, w
@@ -271,3 +271,32 @@ player.counter--
 ```
 You can use `++` to increment.
 
+
+### The `switch` statement
+
+In ASL:
+```
+switch (s) {
+  case ("cat") {
+    msg("It's a cat!")
+  }
+  case ("dog") {
+    msg("It's a dog!")
+  }
+  default {
+    msg("No idea")
+  }
+```
+In JavaScript, less curly braces, but more colons and the word `break` after each script:
+```
+switch (s) {
+  case ("cat"):
+    msg("It's a cat!")
+    break
+  case ("dog"):
+    msg("It's a dog!")
+    break
+  default:
+    msg("No idea")
+}
+```
