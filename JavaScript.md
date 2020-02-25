@@ -33,6 +33,7 @@ Math.floor(-5.5)   // so these would be 5 and -6
 
 Math.ceiling(5.5)    // round to greater whole number
 Math.ceiling(-5.5)   // so these would be 6 and -5
+```
 
 ### Declare variables
 
