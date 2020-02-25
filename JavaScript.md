@@ -140,6 +140,17 @@ A lot of functions can be quickly swapped for the JavaScript version, which does
 
 As JavaScript is object-orientated, several functions are part of the object, rather than floating free. The means the name of the function goes after the object it is associated with, separated by a dot, so for example `Split(mystring, "!")` becomes `mystring.split("!")`. This is noted in the tables below as "append to string".
 
+Many of the output functions are best done another way. If you want to change default values, that should be done in style.css. For a temporary change to the style of the writing, use the text processor.
+
+
+#### Output Functions
+
+ASL|Quest 6|Comment
+---|---|---
+ClearScreen|clearScreen
+DisplayList|msgList
+
+
 #### String Functions
 
 ASL|Quest 6|Comment
