@@ -14,11 +14,27 @@ The text processor takes the entire underlined section. The directive here is "o
 
 ### Styling
 
-You can use "i" for italic, "b" for bold, "u" for underline and "s" strike-through, like this:
+You can style text like this:
 
 ```
 This text has {i:a section} in italic.
 ```
+
+directive|effect
+---|---
+i|italic
+b|bold
+u|underlined
+s|strike-through
+sup|superscript
+sub|subscript
+huge|200% the size
+big|150% the size
+small|80% the size
+tiny|60% the size
+smallcaps|small capitals
+
+### Colours
 
 You can also use "colour" (or "color") and "back" to set the foreground and background colour, together with a colour.
 
@@ -26,14 +42,32 @@ You can also use "colour" (or "color") and "back" to set the foreground and back
 This text has {colour:red:some of it} in red.
 ```
 
-### random
+### Fonts
+
+Use the "font" directive to change the font family.
+
+```
+This text has {font:sans-serif:some of it} in a plain font.
+```
+
+You need to be a little bit careful to ensure the player has the font on their computer. There is a page [here](https://web.mit.edu/jmorzins/www/fonts.html) which gives some suggested safe fonts. 
+
+Alternatively, you can download fonts from [Google](https://fonts.google.com/) in the stylesheet. You should pick out all the fonts you need, then go to the list of families at the bottom, go to "Embed", then "Import" and get some text like this:
+
+```
+@import url('https://fonts.googleapis.com/css?family=Krona+One|Trade+Winds&display=swap');
+```
+
+Paste it into the top of the style.css file, and you are good to go.
+
+### Random
 
 The `random` directive will show one of the following options, picked at random:
 ```
 {random:one:two:three}
 ```
 
-### img
+### Images
 
 The `img` directive can be used to include an image. This must be in the "images" folder. You can optionally include a title (as in the example below) and "alt" text (not included in the example).
 
