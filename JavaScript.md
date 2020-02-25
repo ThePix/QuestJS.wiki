@@ -4,11 +4,15 @@ ASL is a somewhat cut down language, and as it runs on top of the Quest player, 
 
 JavaScript is a fully-fledge programming language, and as _everything_ is written in JavaScript, you have access to everything. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
 
+The basic structure of an ASL script will be the same in JavaScript; the order of each line, the arrangement of blocks and loops.
+
+
 ### The world, w
 
 In ASL the global world of the code contains all the objects in the game. If there is an object called "table", you can just refer to it as `table`.
 
 In JavaScript the global world includes every built in function, elements of the web page, etc. It is therefore necessary to have a sealed off section that is the game world. This is called "w". To access an object called "table", you have to go via `w`, so must use `w.table` or `w["table"] to get it.
+
 
 ### Declare variables
 
@@ -24,6 +28,9 @@ list.push(n)                    // but its contents can
 
 If you are unsure if a variable will change, use `let`. There is also an older keyword, `var`, which is much like `let`.
 
+[In fact, you do not need to declare them if your file is not in "strict" mode, but you will have less bugs if you use "strict" mode, so declare your variables.]
+
+
 ### End a line with a semi-colon... or not
 
 I started putting a semi-colon at the end of each line, but they are optional, so lately I have not bothered.
@@ -33,6 +40,7 @@ If you have two statements on the same line, then you do need a semi-colon to se
 You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue.
 
 So please yourself.
+
 
 ### Testing equality and inequality
 
@@ -61,6 +69,7 @@ or      ||
 not     !
 ```
 
+
 ### Strings
 
 As in ASL, a string can be denoted by double quotes, but you can also use singles - as long as they are the same at both ends. This allows you to include quotes in your string.
@@ -69,6 +78,7 @@ As in ASL, a string can be denoted by double quotes, but you can also use single
 s = "Strings with double quotes are cool, aren't they?"
 s = '"No!" she said emphatically.'
 ```
+
 
 ### Get and Has functions
 
@@ -108,7 +118,7 @@ if (w.table.smashed)) {
 ### Functions
 
 As JavaScript is object-orientated, several functions are part of the object, rather than floating free. The means the name of the function goes after the object it is associated with, separated by a dot.
-
+```
 Split(mystring, "!")
 mystring.split("!")
 
@@ -232,66 +242,32 @@ for (let key in myDictionary) {
 }
 ```
 
+### Assignment operators
+
+This is a cool feature in JavaScript that ASL does not have. If you are converting code, you can ignore it, but it is great when writing new code.
+
+There are often times when you do arithmetic on two values and assign the result to one of them. Let us say the player buys an object, and you need to determine how much money the player now has. In ASL (and JavaScript):
+```
+player.money = player.money - item.price
+```
+In JavaScript you can also do this:
+```
+player.money -= item.price
+```
+
+You can also do +=, /= and *=.
 
 
+### Increment and decrement
 
-
-
-### Others
+Another short cut, when adding or subtracting 1. Is ASL (or JavaScript):
 
 ```
-Convert ASL to JS
-
-
-HasString(myobj, "attname")
-myobj.attname
-
-
-Replace(mystring, "!", "@")
-mystring.replace("!", "@")
-
-StartsWith(mystring, "+")
-mystring.startsWith("+")
-
-EndsWith(mystring, "+")
-mystring.endsWith("+")
-
-Mid(mystring, 5)
-mystring.substring(5)
-
-Mid(mystring, 5, 2)
-mystring.substr(5, 2)
-
-Split(mystring, "!")
-mystring.split("!")
-
-Join(myarray, "!")
-myarray.join("!")
-
-ListCount(ary)
-ary.length
-
-n = 3
-n === 3
-
-not n
-!n
-
-not n = 3
-n !== 3
-
-and
-&&
-
-or
-||
-
-let
-
-abs(n)
-Math.abs(n)
-also pow
-
-StringListItem(ary, 1)
-ary[1]
+player.counter = player.counter - 1
+```
+In JavaScript:
+```
+player.counter--
+```
+You can use `++` to increment.
 
