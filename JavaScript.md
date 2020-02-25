@@ -6,6 +6,8 @@ JavaScript is a fully-fledge programming language, and as _everything_ is writte
 
 The basic structure of an ASL script will be the same in JavaScript; the order of each line, the arrangement of blocks and loops. Also, `if` and `else` are used the same.
 
+As with ASL, comments are denoted by two slashes. `//`. You can have block quotes too with `/*` and `*/`.
+
 
 ### The world, w
 
@@ -13,6 +15,24 @@ In ASL the global world of the code contains all the objects in the game. If the
 
 In JavaScript the global world includes every built in function, elements of the web page, etc. It is therefore necessary to have a sealed off section that is the game world. This is called "w". To access an object called "table", you have to go via `w`, so must use `w.table` or `w["table"] to get it.
 
+
+### Numbers
+
+ASL has two types of numbers, `int`, short for integer, i.e., a whole number, and `double`, short for double-precision floating-point number, which is a number with a decimal part (and rarely if ever used in Quest). JavaScript is rather unusual in just having one type, `number`, which is equivalent to a `double`, but can be used as an `int` with no prblem in most cases.
+
+The issue to be aware of is division, as the result of dividing an `int` by an `int` is another `int` in Quest 5, so 3 divided by 2 is 1. In JavaScript it is 1.5. Arguably the ASL result is the surprise, but just be aware it is different.
+
+To convert back to a whole number used one of these:
+
+```
+Math.round(5.5)    // round to the nearest whole number, or the greater number if 0.5
+Math.round(-5.5)   // so these would be 6 and -5
+
+Math.floor(5.5)    // round to lower whole number
+Math.floor(-5.5)   // so these would be 5 and -6
+
+Math.ceiling(5.5)    // round to greater whole number
+Math.ceiling(-5.5)   // so these would be 6 and -5
 
 ### Declare variables
 
