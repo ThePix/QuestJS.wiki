@@ -426,7 +426,7 @@ value = StringDictionaryItem(dictionary, key)|value = dictionary[key]
 ASL|Quest 6
 ---|---
 CapFirst(string)|sentenceCase(string)
-Conjugate(obj, string)|conjugate(obj, string)
+Conjugate(obj, string)|lang.conjugate(obj, string)
 DisplayMoney(n)|displayMoney(n)
 DisplayNumber(n)|displayNumber(n)
 EndsWith(string, str2)|string.endsWith(str2)
@@ -450,7 +450,7 @@ ToRoman(string)|toRoman(string)
 ToWords(string)|toWords(string)
 Trim(string)|string.trim()
 UCase(string)|string.toUpperCase()
-WriteVerb|nounVerb
+WriteVerb|lang.nounVerb
 
 #### Random Functions
 
