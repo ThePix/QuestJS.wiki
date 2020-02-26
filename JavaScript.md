@@ -135,9 +135,6 @@ if (w.table.smashed)) {
 
 
 
-#### Maths functions
-
-All the mathematical functions are the same, but require "Math." prepended and start with a lower case character, so "Log" becomes "Math.log".
 
 ### Dictionaries and lists
 
@@ -360,8 +357,8 @@ Many of the output functions are best done another way. If you want to change de
 
 #### Functions for variables
 
-ASL|Quest 6|Comment
----|---|---
+ASL|Quest 6
+---|---
 ToInt(string)|parseInt(string)
 TypeOf (object, string)|typeof object[string]
 TypeOf (value)|typeof value
@@ -370,8 +367,8 @@ TypeOf (value)|typeof value
 
 #### User Interface Functions
 
-ASL|Quest 6|Comment
----|---|---
+ASL|Quest 6
+---|---
 ClearScreen()|clearScreen()
 DisplayList(list, flag)|msgList(list, flag)
 msg(string)|msg(string)
@@ -425,8 +422,6 @@ value = StringDictionaryItem(dictionary, key)|value = dictionary[key]
 
 #### String Functions
 
-Notes: JavaScript replace will only replace one time unless you use a regex with the global flag. The JavaScript match function expects a regex too.
-
 
 ASL|Quest 6
 ---|---
@@ -447,7 +442,7 @@ Mid(string, n1)|string.substr(n1)
 Mid(string, n1, n2)|string.substr(n1, n2)
 PadString(string, str2)|string.padString(str2)
 ProcessText(string)|processText(string)
-Replace(string, str1, str2)|string.replace(str1, str2)
+Replace(string, str1, str2)|replaceAll(string, str1, str2)
 Spaces(n)|spaces(n)
 Split(string, sep)|string.split(sep)
 StartsWith(string, str2)|string.startsWith(str2)
@@ -471,3 +466,8 @@ PickOneObject|randomFromArray
 PickOneString|randomFromArray
 PickOneUnlockedExit|
 RandomChance|randomChance
+
+
+#### Maths functions
+
+All the mathematical functions are the same, but require "Math." prepended and start with a lower case character, so "Log" becomes "Math.log".
