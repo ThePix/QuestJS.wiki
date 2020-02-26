@@ -134,72 +134,14 @@ if (w.table.smashed)) {
 ```
 
 
-### Functions
-
-A lot of functions can be quickly swapped for the JavaScript version, which does the same thing.
-
-As JavaScript is object-orientated, several functions are part of the object, rather than floating free. The means the name of the function goes after the object it is associated with, separated by a dot, so for example `Split(mystring, "!")` becomes `mystring.split("!")`. This is noted in the tables below as "append to string".
-
-Many of the output functions are best done another way. If you want to change default values, that should be done in style.css. For a temporary change to the style of the writing, use the text processor.
-
-
-#### Output Functions
-
-ASL|Quest 6|Comment
----|---|---
-ClearScreen|clearScreen
-DisplayList|msgList
-
-
-#### String Functions
-
-ASL|Quest 6|Comment
----|---|---
-CapFirst|sentenceCase|
-Conjugate|conjugate|
-DisplayMoney|displayMoney|
-DisplayNumber|displayNumber|
-EndsWith|endsWith|append to string
-FormatList|formatList|different parameters
-Instr|indexOf|append to string
-InstrRev|lastIndexOf|append to string
-IsNumeric|isNaN|returns true if NOT a number
-IsRegexMatch|match|append to string
-Join|join|append to string
-LCase|toLowerCase|append to string
-LengthOf|length|append to string
-Mid|substr|append to string
-PadString|padString|append to string
-ProcessText|processText
-Replace|replace|append to string
-Split|split|append to string
-StartsWith|startsWith|append to string
-ToRoman|toRoman|
-ToWords|toWords|
-Trim|trim|append to string
-UCase|toUpperCase|append to string
-WriteVerb|nounVerb|
-
-#### Random Functions
-
-ASL|Quest 6|Comment
----|---|---
-DiceRoll|diceRoll|
-GetRandomDouble|
-GetRandomInt|randomInt|
-PickOneChild||
-PickOneChildOfType||
-PickOneExit||
-PickOneObject|randomFromArray|
-PickOneString|randomFromArray|
-PickOneUnlockedExit||
-RandomChance|randomChance|
 
 #### Maths functions
 
 All the mathematical functions are the same, but require "Math." prepended and start with a lower case character, so "Log" becomes "Math.log".
 
 ### Dictionaries and lists
+
+_Lists are usually called arrays, but I will stick to the Quest 5 terminanology here._
 
 Dictionaries and lists are built in to JavaScript, making them easier to use, but somewhat different to ASL. Here is the ASL to create a list and a dictionary, in each case adding three items, then printing the first.
 
@@ -244,6 +186,8 @@ msg(myDictionary.first)
 ```
 
 JavaScript dictionaries are very useful, and pervade Quest 6 extensively, so it is important to understand them.
+
+Note that while Quest 5 dictionaries and lists could be set up to hold only objects, or only scripts, etc., that is not relevant in JavaScript.
 
 ### Loops
 
@@ -403,3 +347,127 @@ Because of the way Quest 6 saves a game, creating and destroying things during g
 These commands still need to be implemented: `finish`, `firsttime`, `get input`, `play sound`, `stop sound`.
 
 There is no equivalent to `on ready` (should only be used by the built-in libraries), `request` (already deprecated in Quest 5), 'rundelegate' (not required) and `start transaction` (not required).
+
+
+### Functions
+
+A lot of functions can be quickly swapped for the JavaScript version, which does the same thing.
+
+For others the change requires a bit of re-ordering. As JavaScript is object-orientated, several functions are part of the object, rather than floating free. The means the name of the function goes after the object it is associated with, separated by a dot, so for example `Split(mystring, "!")` becomes `mystring.split("!")`.
+
+Many of the output functions are best done another way. If you want to change default values, that should be done in style.css. For a temporary change to the style of the writing, use the text processor.
+
+
+#### Functions for variables
+
+ASL|Quest 6|Comment
+---|---|---
+ToInt(string)|parseInt(string)
+TypeOf (object, string)|typeof object[string]
+TypeOf (value)|typeof value
+
+
+
+#### User Interface Functions
+
+ASL|Quest 6|Comment
+---|---|---
+ClearScreen()|clearScreen()
+DisplayList(list, flag)|msgList(list, flag)
+msg(string)|msg(string)
+picture(string)|picture(string)
+
+
+#### List Functions
+
+ASL|Quest 6
+---|---
+list add(list, value)|list.push(value)|
+list remove(list, value)|arrayRemove(list, value)
+FilterByAttribute(list, key, value)|list.filter(el => el[key] === value)
+FilterByNotAttribute(list, key, value)|list.filter(el => el[key] !== value)
+IndexOf(list, value)|list.indexOf(value)
+list = ListCombine(list1, list2)|list = list1.concat(list2)
+ListContains(list, value)|list.includes(value)
+ListCompact|[...new Set(array)]
+ListCount(list)|list.length
+ListExclude(list1, list2)|arraySubtract(list1, list2)
+ListItem(list, n)|list[n]
+list = NewList()|const list = []
+list = NewObjectList()|const list = []
+list = NewStringList()|const list = []
+list = ObjectListCompact()|[...new Set(array)]
+ObjectListItem(list, n)|list[n]
+StringListItem(list, n)|list[n]
+StringListSort(list)|list.sort()
+
+
+#### Dictionary Functions
+
+ASL|Quest 6
+---|---
+dictionary add|dictionary[key] = value
+dictionary remove|delete dictionary[key]
+DictionaryAdd(dictionary, key, value)|dictionary[key] = value
+flag = DictionaryContains(dictionary, key)|flag = dictionary.includes(key)
+n = DictionaryCount(dictionary)|n = Object.keys(dictionary).length
+value = DictionaryItem(dictionary, key)|value = dictionary[key]
+DictionaryRemove(dictionary, key)|delete dictionary[key]
+dictionary = NewDictionary()|const dictionary = {}
+dictionary = NewObjectDictionary(dictionary, key, value)|const dictionary = {}
+dictionary = NewScriptDictionary(dictionary, key, value)|const dictionary = {}
+dictionary = NewStringDictionary(dictionary, key, value)|const dictionary = {}
+value = ObjectDictionaryItem(dictionary, key)|value = dictionary[key]
+dictionary = QuickParams(key1, value1)|const dictionary = {key1:value1}
+value = ScriptDictionaryItem(dictionary, key)|value = dictionary[key]
+value = StringDictionaryItem(dictionary, key)|value = dictionary[key]
+
+
+#### String Functions
+
+Notes: JavaScript replace will only replace one time unless you use a regex with the global flag. The JavaScript match function expects a regex too.
+
+
+ASL|Quest 6
+---|---
+CapFirst(string)|sentenceCase(string)
+Conjugate(obj, string)|conjugate(obj, string)
+DisplayMoney(n)|displayMoney(n)
+DisplayNumber(n)|displayNumber(n)
+EndsWith(string, str2)|string.endsWith(str2)
+FormatList(list, str1, str2, str3)|formatList(list, {sep:str1, lastJoiner:str2, nothing:str3})
+Instr(string, str2)|string.indexOf(str2)
+InstrRev(string, str2)|string.lastIndexOf(str2)
+IsNumeric(string)|!Number.isNaN(string)
+IsRegexMatch(string, regex)|string.match(regex)
+Join(list, str2)|list.join(str2)
+LCase(string)|string.toLowerCase()
+LengthOf(string)|string.length
+Mid(string, n1)|string.substr(n1)
+Mid(string, n1, n2)|string.substr(n1, n2)
+PadString(string, str2)|string.padString(str2)
+ProcessText(string)|processText(string)
+Replace(string, str1, str2)|string.replace(str1, str2)
+Spaces(n)|spaces(n)
+Split(string, sep)|string.split(sep)
+StartsWith(string, str2)|string.startsWith(str2)
+ToRoman(string)|toRoman(string)
+ToWords(string)|toWords(string)
+Trim(string)|string.trim()
+UCase(string)|string.toUpperCase()
+WriteVerb|nounVerb
+
+#### Random Functions
+
+ASL|Quest 6
+---|---
+DiceRoll|diceRoll
+GetRandomDouble
+GetRandomInt|randomInt
+PickOneChild|
+PickOneChildOfType|
+PickOneExit|
+PickOneObject|randomFromArray
+PickOneString|randomFromArray
+PickOneUnlockedExit|
+RandomChance|randomChance
