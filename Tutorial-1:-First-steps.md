@@ -70,6 +70,8 @@ createItem("me", PLAYER(), {
 })
 ```
 
+Note that you need a comma between each name-value pair. If each pair is on a line on its own, I also add one after the last pair, though it is nit required.
+
 The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. 
 
 Regular expressions are very power tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are anchors; they say that this must match the start and the end (otherwise "me" could match "meths-drinking tramp"). So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars.
