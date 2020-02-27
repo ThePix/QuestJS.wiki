@@ -16,12 +16,11 @@ createRoom("basement", {
   },
 });
 
-createItem("light_switch",
-  SWITCHABLE(true),
-  { 
-    loc:"basement", , alias:"light switch"
-    examine:"A switch, presumably for the light.", },
-);
+createItem("light_switch", SWITCHABLE(true), { 
+  loc:"basement",
+  alias:"light switch",
+  examine:"A switch, presumably for the light.",
+},);
 ```
 
 The light switch gets the SWITCHABLE template, and is sent `true` so the switch will be on at the start, so we can see if it works. It is otherwise pretty simple.
@@ -32,19 +31,21 @@ There is also a "darkDesc", a description that will get used when the room is da
 
 You should be able to go into the basement, take a look around, and then turn off the light, and it will be dark... At which point you are stuck, because you cannot see the exit.
 
-We need to update the basement giving the exit a dictionaryso we can then override the "isHidden" function to always return false (by default, it will return true if the room is dark).
+We need to update the basement giving the exit a dictionary so we can then override the "isHidden" function to always return false (by default, it will return true if the room is dark).
 
 ```
 createRoom("basement", {
   desc:"A dank room",
-  up:new Exit('kitchen', {isHidden:function() { return false; } }),
+  up:new Exit('kitchen', {
+    isHidden:function() { return false; }
+  }),
   lightSource:function() {
     return w.light_switch.switchedon ? LIGHT_FULL : LIGHT_NONE;
   }
 });
 ```
 
-> JavaScript has a conditional operator. In the above code, if `w.light_switch.switchedon` is true, then `LIGHT_FULL` is the result, otherwise `LIGHT_NONE` is the result.
+> JavaScript has a conditional operator denoted by a question mark and a colon If the condition before the question mark is `true`, the value left on the colon is returned, otherwise the value on the right is. In the above code, if `w.light_switch.switchedon` is true, then `LIGHT_FULL` is the result, otherwise `LIGHT_NONE` is the result.
 
 We also need an exit down from the kitchen to the basement, with a trapdoor object.
 
@@ -63,10 +64,10 @@ createRoom("kitchen", {
   }
 });
 
-createItem("trapdoor",
-  OPENABLE(false),
-  { loc:"kitchen", examine:"A small trapdoor in the floor.", }
-);
+createItem("trapdoor", OPENABLE(false), {
+  loc:"kitchen",
+  examine:"A small trapdoor in the floor.",
+});
 ```
 
 The trapdoor is very simple, it just uses the OPENABLE template. We want it to start closed, so send if `false`.
