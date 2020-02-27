@@ -3,78 +3,80 @@
 The player has a problem that if the basement is dark, she cannot see the light switch to turn it on. We will give her a torch. This illustrates that we can combine templates; the torch is both TAKABLE and SWITCHABLE.
 
 ```
-createItem("torch",
-  TAKABLE(),
-  SWITCHABLE(false),
-  { loc:"lounge", examine:"A small black torch.", alt:["flashlight"], 
-    byname:function(def, modified){
-      var res = this.alias;
-      if (def) {
-        res = def + " " + this.alias;
-      }
-      if (this.switchedon && modified) {
-        res += " (providing light)";
-      }
-      return res;
-    },
-    lightSource:function() {
-      return this.switchedon ? LIGHT_FULL : LIGHT_NONE;
+createItem("torch", TAKABLE(), SWITCHABLE(false), {
+  loc:"lounge",
+  examine:"A small black torch.",
+  alt:["flashlight"],
+  byname:function(options) {
+    let res = this.alias
+    if (options.article) {
+      res = (options.article === DEFINITE ? "the" : "a") + " " + this.alias
     }
+    if (this.switchedon && options.modified) {
+      res += " (providing light)"
+    }
+    return res
   },
-);
+  lightSource:function() {
+    return this.switchedon ? LIGHT_FULL : LIGHT_NONE
+  }
+},)
 ```
 
-> The `+=` operator adds the value on the right to that on the left. `x += 4` is actually the same as `x = x + 4`, but a lot shorter.
+> The `+=` operator adds the value on the right to that on the left. `x += 4` is actually the same as `x = x + 4`, but less typing.
 
-> Unlike scripts in Quest 5, a javaScript function can be sent parameters and can return a value, as the "byname" function does here.
+> Unlike scripts in Quest 5, a JavaScript function can be sent parameters and can return a value, as the "byname" function does here.
 
 We have a couple of functions here. The "lightSource" function we saw in the basement. Items by default return LIGHT_NONE; we want the torch to return LIGHT_FULL when it is turned on.
 
-The "byname" is what Quest 6 uses to decide what to call an item. It takes two parameters, the first, `def`, can be "the", "a", or "", and indicates how we want the name prefixed (if it is a proper name, for example, you would not want either of them). The second parameter in "modified", and if true it means Quest wants any modifier added to the name. In this case we want "providing light" added.
+The "byname" is what Quest 6 uses to decide what to call an item. It takes one parameter, a dictionary, which can contain any number of options. The first is article and can be "DEFINITE" (to indicate "the"), INDEFINITE (to indicate "a"), or absent (nothing to be added). The second parameter in "modified", and if true it means Quest wants any modifier added to the name. In this case we want "providing light" added.
 
 You should now be able to grab the torch, open the trapdoor, go down to the basement and turn on the light.
 
 Let us suppose the torch has limited power, and will die after so many turns. We need a turnscript! A turnscript is something that can exist on its own, but they can also be attached to other things. We will attach ours to the torch. In fact, we add four new attributes: three functions and two numbers.
 
 ```
-createItem("flashlight",
-  TAKEABLE(),
-  SWITCHABLE(false),
-  { loc:"lounge", examine:"A small black torch.", regex:/^torch$/, 
-    byname:function(options) {
-      let res = this.alias;
-      if (options.article) { res = (options.article === DEFINITE ? "the" : "a") + " " + this.alias; }
-      if (this.switchedon && options.modified) { res += " (providing light)"; }
-      return res;
-    },
-    lightSource:function() {
-      return this.switchedon ? LIGHT_FULL : LIGHT_NONE;
-    },
-    eventPeriod:1,
-    eventIsActive:function() {
-      return this.switchedon;
-    },
-    eventScript:function() {
-      this.power--;
-      if (this.power === 2) {
-        msg("The torch flickers.");
-      }
-      if (this.power < 0) {
-        msg("The torch flickers and dies.{once: Perhaps there is a charger in the garage?}");
-        this.doSwitchoff();
-      }
-    },
-    checkCanSwitchOn () {
-      if (this.power < 0) {
-        msg("The torch is dead.");
-        return false;
-      }
-      return true;
-    },
-    power:5,
+createItem("flashlight", TAKEABLE(), SWITCHABLE(false), {
+  loc:"lounge",
+  examine:"A small red torch.",
+  regex:/^torch$/, 
+  byname:function(options) {
+    let res = this.alias;
+    if (options.article) { res = (options.article === DEFINITE ? "the" : "a") + " " + this.alias; }
+    if (this.switchedon && options.modified) { res += " (providing light)"; }
+    return res;
   },
-);
-
+  lightSource:function() {
+    return this.switchedon ? LIGHT_FULL : LIGHT_none;
+  },
+  eventPeriod:1,
+  eventIsActive:function() {
+    return this.switchedon;
+  },
+  eventScript:function() {
+    this.power--;
+    if (this.power === 2) {
+      msg("The torch flickers.");
+    }
+    if (this.power < 0) {
+      msg("The torch flickers and dies.{once: Perhaps there is a charger in the garage?}");
+      this.doSwitchoff();
+    }
+  },
+  checkCanSwitchOn () {
+    if (this.power < 0) {
+      msg("The torch is dead.");
+      return false;
+    }
+    return true;
+  },
+  power:2,
+  chargeResponse:function(participant) {
+    msg(lang.pronounVerb(participant, "push", true) + " the button. There is a brief hum of power, and a flash.");
+    w.flashlight.power = 20;
+    return true;
+  },
+});
 ```
 
 > JavaScript uses `&&` instead of `and` in conditional statments (and `||` instead of `or`, `!` instead or `not`).
