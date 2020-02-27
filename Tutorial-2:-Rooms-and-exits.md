@@ -3,7 +3,7 @@
 
 ### Room descriptions
 
-If you look back at the room, you will see it has a "desc" attribute; the description the player sees when entering the room. Again, this can be a string, a function or an array of both. If it is just a string, we can fake objects in the room. Change it to this:
+If you look back at the room, you will see it has a "desc" attribute; the description the player sees when entering the room. As with the "examine" attribute of the player, this can be a string or a function. If it is just a string, we can fake objects in the room. Change it to this:
 
 ```
 createRoom("lounge", {
@@ -11,13 +11,14 @@ createRoom("lounge", {
 });
 ```
 
-> We better note some features of JavaScript as we go along, and I will flag them like this. Statements, such as the call to `createRoom`, should be terminated by a semi-colon. Quotes can be either single or double quotes, but must match at each end.
-
 Now go back to your browser, refresh/reload the page, and try to look at the TV. You will get a message:
 
 ```
 It's just scenery.
 ```
+
+That is much better than being told it does not exist when the player can see it right there in the description, but we do not have to go to the effort of actually creating the object.
+
 
 ### A second room
 
@@ -33,23 +34,22 @@ createRoom("kitchen", {
 });
 ```
 
-> Quest 6 also has a `msg` function for printing. The "function" keyword introduces the next bit as code, like a script in Quest 5.
-
-The first thing to point out is that this has been spread out even more, so each name-value pair gets its own line. JavaScript does not care, just do what makes it clearest for yourself.
+> Quest 6 has a `msg` function for printing, just like Quest 5. The "function" keyword introduces the next bit as code, like a script in Quest 5.
 
 We have an exit, heading to the lounge (which is a `new` object of the type `Exit`). We also need to create an exit going the other way:
 
 ```
-createRoom("lounge",
-  { east:new Exit("kitchen"), desc:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].", }
-);
+createRoom("lounge", {
+  east:new Exit("kitchen"),
+  desc:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
+});
 ```
 
 Now if you reload the page, you can move from one room to the other.
 
 ### Scripts
 
-You may have noticed that the kitchen has a script (or technically a function) that fires when the player first enters the room. It was defined like this
+You may have noticed that the kitchen has a script (or a function in the usual JavaScript terminology) that fires when the player first enters the room. It was defined like this
 
 ```
   afterFirstEnter:function() {
@@ -59,7 +59,7 @@ You may have noticed that the kitchen has a script (or technically a function) t
 
 Again, this is a name-value pair in the dictionary, with the name "afterFirstEnter", followed by a colon, as usual. Then we have the "function" keyword, followed by the parameters in curved brackets. There are no parameters, but we still need the brackets. The code itself goes inside the curly braces, and has a single line in this case, the `msg` function is used to print some text.
 
-There are five attributes that can be given scripts:
+There are five attributes for rooms that can be given scripts that will run as the player moves about:
 
 ```
   beforeEnter
@@ -84,7 +84,10 @@ Edit the kitchen like this, to illustrate how we can develop the `Exit` object.
 createRoom("kitchen", {
   desc:'A clean room.',
   west:"lounge",
-  north:new Exit("garage", { locked:true, lockedmsg:"It seems to be locked." }),
+  north:new Exit("garage", {
+    locked:true,
+    lockedmsg:"It seems to be locked."
+  }),
   afterEnterFirst:function() {
     msg("A fresh smell here!");
   }
