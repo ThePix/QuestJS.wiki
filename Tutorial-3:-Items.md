@@ -14,44 +14,46 @@ We have given it a name, "coin", then given it some default values from TAKEABLE
 Here are another two items:
 
 ```
-createItem("glass_cabinet",
-  CONTAINER(),
-  { loc:"lounge", alias:"glass cabinet", transparent:true,
-    examine:"A cabinet with a glass front", }
-);
+createItem("glass_cabinet", CONTAINER(), {
+  loc:"lounge",
+  alias:"glass cabinet",
+  transparent:true,
+   examine:"A cabinet with a glass front",
+});
 
-createItem("ornate_doll",
-  TAKEABLE(),
-  { loc:"glass_cabinet", alias:"ornate doll",
-    examine:"A fancy doll, eighteenth century.", }
-);
+createItem("ornate_doll", TAKEABLE(), {
+  loc:"glass_cabinet",
+  alias:"ornate doll",
+  examine:"A fancy doll, eighteenth century.",
+});
 ```
 
 > The values in a dictionary or array can be arranged on one line or across multiple - whatever is easiest to see (but a string needs to be on a single line). You do not need a comma after the last name-value pair, but it is good to get in the habit of including it, as there will be times you add an extra value and forget it.
 
 Note that the name cannot include spaces, so we give the proper name in the alias attribute. The doll's location is the name of the cabinet, not the alias.
 
-You can use more than one template. These books useboth TAKEABLE and WEARABLE:
+You can use more than one template. These boots use both TAKEABLE and WEARABLE (in fact, TAKEABLE is implicit in WEARABLE, so is not required):
 
 ```
-createItem("boots", 
-  TAKEABLE(),
-  WEARABLE(),
-  { loc:"lounge", pronouns:PRONOUNS.plural, examine:"Some old boots.", }
-);
+createItem("boots", TAKEABLE(), WEARABLE(), {
+  loc:"lounge",
+  pronouns:lang.pronouns.plural,
+  examine:"Some old boots.",
+});
 ```
 
-They also have the "pronouns" attribute set to the special constant PRONOUNS.plural so Quest will refer to them in the plural.
+They also have the "pronouns" attribute set to the special value lang.pronouns.plural so Quest will refer to them in the plural.
 
 Here is an NPC item:
 
 ```
-createItem("Mary",
-  NPC(true),
-  { loc:"lounge", examine:"An attractive young lady.", properName:true, }
-);
+createItem("Lara", NPC(true), {
+  loc:"lounge",
+  examine:"A normal-sized rabbit.",
+  properName:true,
+});
 ```
 
-Note that NPC should be sent `true` for a female NPC, `false` for male. Also, "properName" is set to `true`, so Mary never gets "a" or "the" before her name.
+Note that NPC should be sent `true` for a female NPC, `false` for male; this will set up the pronouns correctly (but you could override that and set your own value if desired). Also, "properName" is set to `true`, so Mary never gets "a" or "the" before her name.
 
 Continues in [templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates).
