@@ -3,10 +3,10 @@
 Let us create a simple item:
 
 ```
-createItem("coin",
-  TAKEABLE(),
-  { loc:"lounge", examine: "A gold coin."  }
-);
+createItem("coin", TAKEABLE(),  {
+  loc:"lounge",
+  examine: "A gold coin.",
+});
 ```
 
 We have given it a name, "coin", then given it some default values from TAKEABLE, which allows the player to pick it, then, in our own dictionary, customised it, specifically giving it a location and description. This is about as basic as it gets!
