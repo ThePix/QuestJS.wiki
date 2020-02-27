@@ -42,6 +42,15 @@ You can also use "colour" (or "color") and "back" to set the foreground and back
 This text has {colour:red:some of it} in red.
 ```
 
+If you want to go a bit more extreme, use the "rainbow" directive, which turns every character a different character. The simple version uses the default list, but you can provide your own list to suit the colour scheme of your page (note that you cannot nest other directives or HTML code within a rainbow directive).
+
+```
+Some text {rainbow:with some quite colorful writing}.
+Some text {rainbow:red:blue:with some not so varied colour}.
+```
+
+Colours must be either standard web colour names or hexadecimal triples; for more on both see [here](https://en.wikipedia.org/wiki/Web_colors). Bear in mind about 5% of the population has some degree of colour-blindness, so choose your colours thoughtfully.
+
 ### Fonts
 
 Use the "font" directive to change the font family.
