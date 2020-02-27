@@ -10,7 +10,7 @@ You need a text editor to create games. You can use Notepad on Windows, and Mac 
 The first step is getting the files you need, so first get all the files. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
 
 
-Because this is under development, there are a few test games included that we can delete. Each has a file and a folder, and both need to be deleted: "game4", "game-rpg", "game-eg". Also delete the "misc" folder which has experiments in converting from Quest 5.
+Because this is under development, there are a few test games included that we can delete. Each has a file and a folder, and both need to be deleted: "game-banks", "game-ee", "game-rpg", "game-eg" (though you might want to keep this last one; it is the example game, so might be useful for seeing how somethings are done).
 
 The lib folder you need; it contains a whole load of code that you will not need to ever touch (which is not to say you _cannot_ edit it). The images folder has images in it; you will probably want to add your own images and delete the existing ones, but leave them for now. The lang folder has all the language code - currently only English. You need this one too.
 
@@ -21,25 +21,27 @@ The game folder is where your game lives. It already has some files, this is whe
 
 We will create a very simple world, with just the player in a room, and check all is working right.
 
-Open up "data.js", and you should find a player object already there. The "loc" - the location - is set to "lounge", nd that does not exist, so we better create it:
+Open up "data.js", and you should find a player object already there. The "loc" - the location - is set to "lounge", and there is a single room, the loinge, in there:
 
 ```
-"use strict";
+"use strict"
 
+createItem("me", PLAYER(), {
+  loc:"lounge",
+  regex:/^me|myself|player$/,
+  examine: "Just a regular guy.",
+  hitpoints:100,
+})
 
-createItem("me",
-  PLAYER(),
-    { loc:"lounge", regex:/^me|myself|player$/, examine: "Just a regular guy.", }
-);
-
-createRoom("lounge",
-  { desc:"A smelly room with an old settee and a tv.", }
-);
+createRoom("lounge", {
+  desc:"The lounge is boring, you really need to put stuff in it.",
+  locs:["one", "two", "three"]
+})
 ```
 
-We use the `createItem` function to create an item, and `createRoom` to create a room. In fact, behind the scenes these are both objects in the same list, just as in Quest, but `createItem` and `createRoom` give them some useful defaults.
+As you can see, we use the `createItem` function to create an item (anything that is not a room, so that includes the player), and `createRoom` to create a room. In fact, behind the scenes these are both objects in the same list, just as in Quest, but `createItem` and `createRoom` give them some useful defaults.
 
-There is a lot of punctuation in JavaScript and we need to get it right. We will go through it, building it up to see why it is there. The `createItem` function has a parameter list that starts and ends with parentheses. JavaScript statements end with a semi-colon:
+There is a lot of punctuation in JavaScript and we need to get it right. We will go through it, building it up to see why it is there. The `createItem` function has a parameter list that starts and ends with parentheses. 
 
 ```
   createItem();
@@ -47,31 +49,32 @@ There is a lot of punctuation in JavaScript and we need to get it right. We will
 
 Also worth pointing out that strings in JavaScript can use either single or double quotes, but you need the same at each end!
 
-The `createItem` function (and the `createRoom`function`) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built in dictionary called "PLAYER", and then our own dictionary, which starts and ends with curly braces:
+The `createItem` function (and the `createRoom`function`) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built in dictionary using "PLAYER()", and then our own dictionary, which starts and ends with curly braces:
 
 ```
-  createItem("me", PLAYER, {});
+  createItem("me", PLAYER(), {});
 ```
 
-The "PLAYER" dictionary adds a whole bunch of defaults to the object, and there are a number of these defined in "templates.js". We will see more later.
+The player dictionary adds a whole bunch of defaults to the object, and there are a number of these defined in "templates.js". We will see more later.
 
 Now we can add values to our dictionary to customise the object. A dictionary is a set of name-value pairs, and will become attributes in the object. You can learn about the built-in ones [here](Properties-for-items).
 
-The name must be a string, composed of letters, digits and underscores. As it has to be a string, it does not need quote marks. The value can be anything! In this case we have three, "loc", "regex" and "examine". I am spacing it out over several lines so it is easier to see what goes where:
+The name part of a name-value pair must be a string, composed of letters, digits and underscores. As it has to be a string, it does not need quote marks. The value can be anything! In this case we have four, "loc", "regex", "examine" and hitpoints.
 
 ```
-  createItem("me",
-    PLAYER,
-    { loc:"lounge", regex:/^me|myself|player$/, examine: "Just a regular guy.", }
-  );
-
+createItem("me", PLAYER(), {
+  loc:"lounge",
+  regex:/^me|myself|player$/,
+  examine: "Just a regular guy.",
+  hitpoints:100,
+})
 ```
 
 The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. 
 
 Regular expressions are very power tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are anchors; they say that this must match the start and the end (otherwise "me" could match "meths-drinking tramp"). So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars.
 
-The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script) or even an array of strings and scripts.
+The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script).
 
 At this point we should have a working game. If you double-click the file "page.html" it should appear in your browser. You should be able to LOOK AT ME, and see the text "Just a regular guy."
 
