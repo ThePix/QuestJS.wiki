@@ -69,6 +69,28 @@ Alternatively, you can download fonts from [Google](https://fonts.google.com/) i
 
 Paste it into the top of the style.css file, and you are good to go.
 
+
+
+### Exotic alphabets
+
+Use the `encode` directive to translate text into another character set for messages in exotic languages. The directive requires two hexadecimal numbers, the first unicode character for upper case and lower case letters. You need a continuous block of 26 unicode characters for each set (or use the same for both upper and lower case).
+
+Some examples:
+
+```
+Some text in Greek: {encode:391:3AC:The quick brown fox jumped over the lazy dog}.
+Some text in Cyrillic: {encode:402:431:The quick brown fox jumped over the lazy dog}.
+Some text in Armenian {encode:531:561:The quick brown fox jumped over the lazy dog}.
+Some text in Devanagari: {encode:904:904:The quick brown fox jumped over the lazy dog}.
+Some text in Thai {encode:E01:E01:The quick brown fox jumped over the lazy dog}.
+Some text in Tibetan {encode:F20:F20:The quick brown fox jumped over the lazy dog}.
+Some text in Khmer {encode:1780:1780:The quick brown fox jumped over the lazy dog}.
+Some text in Javan {encode:A985:A985:The quick brown fox jumped over the lazy dog}.
+Some text in Nko {encode:7C1:7C1:The quick brown fox jumped over the lazy dog}.
+```
+
+Please use responsibly; these character sets are a part of some people's culture.
+
 ### Random
 
 The `random` directive will show one of the following options, picked at random:
