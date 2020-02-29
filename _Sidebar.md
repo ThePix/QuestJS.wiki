@@ -68,7 +68,6 @@
 
 * [Settings](Settings)
 * [The UI](The-UI)
-* [Unit testing](https://github.com/ThePix/QuestJS/wiki/Unit-testing)
 * [Menus and pauses](Menus-and-pauses)
 
 # Reference
