@@ -12,7 +12,7 @@ This is a small dungeon.{once: There is a bad sell in here.}
 The text processor takes the entire underlined section. The directive here is "once". Note that it is followed by a colon. Some directives take several parts; these will always be split up with colons. In this case there is just the one extra part. If this is the first time the message is show, that will be added to the text. Otherwise it will not.
 
 
-### Styling
+# Styling
 
 You can style text like this:
 
@@ -90,6 +90,7 @@ Some text in Nko {encode:7C1:7C1:The quick brown fox jumped over the lazy dog}.
 ```
 
 Please use responsibly; these character sets are a part of some people's culture.
+# Other directives
 
 ### Random
 
@@ -134,7 +135,7 @@ Text with the "once" directive will only be seen once, the first time the text i
 
 ### show
 
-To show an attribute, use show. You then need the object (or "player" for the currently player object, regardless of its actual name), then the attribute name, all separated by colons.
+To show an attribute, use `show`. You then need the object (or "player" for the currently player object, regardless of its actual name), then the attribute name, all separated by colons.
 
 ```
 You have {show:player:hitpoints} hit points.
@@ -185,6 +186,19 @@ These are also similar to "if" and "ifNot", but depend on whether the named obje
 This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 ```
 
+### Money
+
+Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the objects selling price is used if held by the player, or the selling price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used (if no price is set you will get an error message). If the object is the player, the player's "money" attribute is used.
+
+You can use a dollar sign as a short cut for this directive.
+
+```
+The carrot is {money:carrot}
+The carrot is {$:carrot}
+You see {$:12}
+```
+
+
 # Using Parameters
 
 _Now we leave Quest 5 far behind. Using parameters is more complicated, but very powerful. If you can get you head around it, there are all sorts of tricks you can use, in particular to make responses that are neutral with respect to the objects involved._
@@ -222,6 +236,13 @@ Simple text: p2=test2(one, two)
 Simple text: p2=It is Kyle reading the book.
 ```
 
+### Other directives
+
+Some of the directives already discussed supports params; "show", "money" and the various conditional directives. If the name of the object is actually the name of a parameter, this will be used instead.
+
+```
+"{nm:item:the:true} is {$:carrot}", {item:w.carrot}
+```
 
 ### nm and nms
 
