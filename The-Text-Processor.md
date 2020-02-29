@@ -14,11 +14,15 @@ The text processor takes the entire underlined section. The directive here is "o
 
 # Styling
 
-You can style text like this:
+Styling just changes the appearance of the text, not its content. You can also do this with HTML/CSS, but this is easier and less typing.
+
+Here is a simple example of styling text:
 
 ```
 This text has {i:a section} in italic.
 ```
+
+### Simple styling
 
 directive|effect
 ---|---
@@ -61,7 +65,7 @@ This text has {font:sans-serif:some of it} in a plain font.
 
 You need to be a little bit careful to ensure the player has the font on their computer. There is a page [here](https://web.mit.edu/jmorzins/www/fonts.html) which gives some suggested safe fonts. 
 
-Alternatively, you can download fonts from [Google](https://fonts.google.com/) in the stylesheet. You should pick out all the fonts you need, then go to the list of families at the bottom, go to "Embed", then "Import" and get some text like this:
+Alternatively, you can download fonts from [Google](https://fonts.google.com/) in the stylesheet. You should pick out all the fonts you need, then go to the list of families at the bottom, go to "Embed", then "Import" and get some text like this (in this example I am using two font families; Krona One and Trade Winds):
 
 ```
 @import url('https://fonts.googleapis.com/css?family=Krona+One|Trade+Winds&display=swap');
@@ -90,7 +94,11 @@ Some text in Nko {encode:7C1:7C1:The quick brown fox jumped over the lazy dog}.
 ```
 
 Please use responsibly; these character sets are a part of some people's culture.
-# Other directives
+
+
+# Text modifying
+
+These directives change the content of the text
 
 ### Random
 
@@ -127,8 +135,6 @@ const ROOM_TEMPLATE = [
 ]
 ```
 
-Note that `exits` and `exitsHere` are defined in the language file.
-
 ### once and notOnce
 
 Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notOnce" is used, the text is only seen after the first time.
@@ -141,18 +147,18 @@ To show an attribute, use `show`. You then need the object (or "player" for the 
 You have {show:player:hitpoints} hit points.
 ```
 
-You can actually omit the "show", and for compatibility with Quest 5, if "show" is omitted, ou can use a dot to separate the object name and attribute name, so these will give the same result as the above:
+You can actually omit the "show", and for compatibility with Quest 5, if "show" is omitted, you can use a dot to separate the object name and attribute name, so these will give the same result as the above:
 
 ```
 You have {player:hitpoints} hit points.
 You have {player.hitpoints} hit points.
 ```
 
-If the attribute is a function, it should return a string, and that will be used.
+If the attribute is a function, it should return a string; the function will be called and the resultant string inserted into the text.
 
 ### if and ifNot
 
-So far so good. At this point it deviates from Quest 5.
+_So far so good. At this point it deviates from Quest 5._
 
 These will test the value of an attribute. It needs the object name (or "player"), then the attribute name.
 
@@ -170,6 +176,7 @@ Is the player exactly forty? {if:player:age:40:yes:no}
 
 The `ifNot` directive is the same, but works in reverse.
 
+
 ### ifLessThan and ifMoreThan
 
 These are similar to "if" and "ifNot", but can only be used with integer values.
@@ -178,6 +185,7 @@ These are similar to "if" and "ifNot", but can only be used with integer values.
 Is the player forty or over? {ifMoreThan:player:age:39:yes:no}
 ```
 
+
 ### ifHere and ifNotHere
 
 These are also similar to "if" and "ifNot", but depend on whether the named object is in the room (i.e., `isAtLoc` returns true.
@@ -185,6 +193,7 @@ These are also similar to "if" and "ifNot", but depend on whether the named obje
 ```
 This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 ```
+
 
 ### Money
 
@@ -241,8 +250,9 @@ Simple text: p2=It is Kyle reading the book.
 Some of the directives already discussed supports params; "show", "money" and the various conditional directives. If the name of the object is actually the name of a parameter, this will be used instead.
 
 ```
-"{nm:item:the:true} is {$:carrot}", {item:w.carrot}
+msg("{nm:item:the:true} is {$:carrot}", {item:w.carrot})
 ```
+
 
 ### nm and nms
 
@@ -303,7 +313,7 @@ These will produce the pronoun for the given item. You can again add "true" as a
 - ob: The object; I, you, he, she, it or they
 - sb: The subject; me, you, him, her, it, them
 - ps: The possessive; mine, yours, his, hers, its, theirs
-- pa: The possive adjective; my, your, his, her, its, theirs
+- pa: The possessive adjective; my, your, his, her, its, theirs
 - rf: The reflexive; myself, yourself, etc.
 
 ### pa2
@@ -360,7 +370,7 @@ In addition to any parameters you send, params will also contain:
 * tpFirstTime: Will be true the first time this string has been done.
 
 
-# String Interpolation
+# A Note About String Interpolation
 
 JavaScript has its own equivalent of the text processor, and there are times you may find it easier to use that. To use string interpolation, you have to use backticks to surround your string, rather than single or double quotes. You can then put your JavaScript expression inside curly braces with a dollar sign at the start.
 
