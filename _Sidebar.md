@@ -83,4 +83,4 @@
 * [Unit testing](Unit-testing)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
-* [Notes about the editor situation](https://github.com/ThePix/QuestJS/wiki/Editor)
+* [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
