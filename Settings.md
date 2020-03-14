@@ -98,7 +98,7 @@ If you use COUNTABLEs, the player can type GET FIVE BRICKS. The parser convert t
 
 When "debug" is true, some extra commands are available. Set to `false` before releasing!
 
-"maxUndo" is the maximum number of times the player can undo (i.e., by default Quest 6 remembers the last ten turns).
+"maxUndo" is the maximum number of times the player can undo (i.e., by default Quest 6 remembers the last ten turns). Set to zero to disable.
 
 "moneyFormat" is clearly the format for money 
 
