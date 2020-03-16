@@ -124,15 +124,31 @@ The `command` directive (or just `cmd`) will add a hyperlink; when clicked it wi
 {cmd:drop hat:drop the hat}
 ```
 
-### exits and objects
+### exits and objects and rooms
 
-You can use `exits` and `objects` to get a list of available exists and a list of objects in the current room. These are useful for the room template. There are also "objectsHere" and "exitsHere" directives that you can wrap the whole thing in so "You can see" only appears if there is actually something here.
+There are a number of directives that are designed to be used with the room template. This is how Quest decides the format for a room description. This is the default, an array of four strings, giving four paragraphs in the description.
+
 ```
-const ROOM_TEMPLATE = [
-  "%",
-  "{exitsHere:You can go {exits}.}",
-  "{objectsHere:You can see {objects} here.}",
-]
+  roomTemplate:[
+    "#{cap:{hereName}}",
+    "{terse:{hereDesc}}",
+    "{objectsHere:You can see {objects} here.}",
+    "{exitsHere:You can go {exits}.}",
+  ],
+```
+
+The first line uses `hereName` to get the name of the current room (with "the" added if not flagged as a proper name). The `cap` directive make it start with a capital letter. The # at the start of the line makes it into a heading (and is not actually a feature of the text processor).
+
+The second line is the room description, using `hereDesc`, together with `terse` so the description is omitted in TERSE mode.
+
+The third line lists the items here. The `objectsHere` directive means that if no objects are here this will not appear. The four line does the same for exits.
+
+This offers a lot of flexibility. Here is an alternative version that puts everything in a single paragraph.
+
+```
+  roomTemplate:[
+    "You are in {hereName}. {terse:{hereDesc}} {objectsHere:You can see {objects} here.} {exitsHere:You can go {exits}.}",
+  ],
 ```
 
 ### once and notOnce
