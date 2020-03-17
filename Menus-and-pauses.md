@@ -6,26 +6,27 @@ Note that they are currently incompatible. If you use wait in a script, you cann
 
 If you have a lot of text to display, or you just want to add a dramatic pause, you can use the `wait` function. This needs to be sent a function; that function will run when the player clicks a link (i.e., the function needs to print all the text that appears). 
 
-Here is an example in the `intro` function which runs at the start of a game. The first line runs as normal, but the second line, inside the inner function, will be seen when the player clicks. The third line appears after a second click.
+Here is an example in the `settings.setup` function which runs at the start of a game. The first line runs as normal, but the second line, inside the inner function, will be seen when the player clicks. The third line appears after a second click.
 
 ```
-function intro() {
+settings.setup = function() {
   msg("{i:The \"Star Pixie\" left Earth orbit in 2843, on a centuries-long mission to boldly go, etc.}");
   wait(function() {
     msg("&nbsp;");
     msg("'Good morning,' says a female voice. ...");
+    wait(function() {
+      msg("&nbsp;");
+      msg("'Okay...'");
+      world.enterRoom();
+    });
   });
-  wait(function() {
-    msg("&nbsp;");
-    msg("'Okay...'");
-    world.enterRoom();
-  });
+  return true;
 };
 ```
 
-Note that unlike Quest 5, subsequent `wait` calls do not need to be nested. What the `wait` function does is add the functions to a queue, and each will get done in turn.
+Note that like Quest 5, subsequent `wait` calls need to be nested.
 
-Note also that the last one has `world.enterRoom()`. This code normally happens automatically, and displays the room title and description at the start of the game. However, if you have `wait` in your `intro`, that is suppressed so you can add it yourself, wherever is appropriate.
+Note also that the last one has `world.enterRoom()`. This code normally happens automatically, and displays the room title and description at the start of the game. However, if you have `wait` in your `intro`, you need to suppress it happening at first (which is done by havbing the function return `true`), and tell Quest where you want it to happen.
 
 For the `beforeEnter` and `beforeFirstEnter` scripts, if you add a `wait` to either one, you should also include a call to world.enterRoomAfterScripts, as here:
 ```
@@ -53,6 +54,23 @@ io.clickToContinueLink = function() {
 ```
 
 To change its style, change ".continue" in style.css.
+
+
+### Using pageDisplay
+
+An approach you may find easier is using `pageDisplay`, which takes an array of strings, each string being a page of text (you can use `|` to divide the text into paragraphs).
+
+```
+settings.setup = function() {
+  displayPages([
+    "{i:The \"Star Pixie\" left Earth orbit in 2843, on a centuries-long mission to boldly go, etc.}",
+    "'Good morning,' says a female voice. ...",
+    "'Okay...'",
+    '',
+  ], {clearScreen:true, startUp:true})*/
+  return true;
+}
+```
 
 # Menus
 
