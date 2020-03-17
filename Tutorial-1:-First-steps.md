@@ -1,4 +1,4 @@
-So you want to create a simple game in Quest 6? Here is how.
+So you want to create a simple game in Quest 6? Here is how if you want to write JavaScript code directly. There is an editor that is under development.
 
 ### Editor
 
@@ -7,7 +7,7 @@ You need a text editor to create games. You can use Notepad on Windows, and Mac 
 
 ### Files
 
-The first step is getting the files you need, so first get all the files. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
+The first step is getting the files you need, so we will do that first. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
 
 
 Because this is under development, there are a few test games included that we can delete. Each has a file and a folder, and both need to be deleted: "game-banks", "game-ee", "game-rpg", "game-eg" (though you might want to keep this last one; it is the example game, so might be useful for seeing how somethings are done).
