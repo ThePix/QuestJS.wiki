@@ -64,6 +64,7 @@
 * [Settings](Settings)
 * [The UI](The-UI)
 * [Menus and pauses](Menus-and-pauses)
+* [Character Creation](Character-Creation)
 
 # Functions
 
