@@ -22,14 +22,6 @@
 * [Timed events](Timed-events)
 * [Walk-throughs](Walk-throughs)
 
-# Functions
-
-* [String Functions](String-Functions)
-* [Printing Text Functions](Printing-Text)
-* [The `respond` function](The-respond-function)
-* [Other output functions](Other-output-or-display-functions)
-* [Other Functions](Other-Functions)
-
 # Commands
 
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
@@ -66,9 +58,18 @@
 
 # The User Experience
 
+* [Printing Text Functions](Printing-Text)
+* [Special Text Effects](Special-Text-Effects)
+* [Other output functions](Other-output-or-display-functions)
 * [Settings](Settings)
 * [The UI](The-UI)
 * [Menus and pauses](Menus-and-pauses)
+
+# Functions
+
+* [String Functions](String-Functions)
+* [The `respond` function](The-respond-function)
+* [Other Functions](Other-Functions)
 
 # Reference
 
