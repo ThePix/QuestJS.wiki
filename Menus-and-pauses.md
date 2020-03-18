@@ -4,75 +4,34 @@ Note that they are currently incompatible. If you use wait in a script, you cann
 
 # Pausing output
 
-If you have a lot of text to display, or you just want to add a dramatic pause, you can use the `wait` function. This needs to be sent a function; that function will run when the player clicks a link (i.e., the function needs to print all the text that appears). 
-
-Here is an example in the `settings.setup` function which runs at the start of a game. The first line runs as normal, but the second line, inside the inner function, will be seen when the player clicks. The third line appears after a second click.
+If you have a lot of text to display, or you just want to add a dramatic pause, you can use the `wait` function.
 
 ```
 settings.setup = function() {
   msg("{i:The \"Star Pixie\" left Earth orbit in 2843, on a centuries-long mission to boldly go, etc.}");
-  wait(function() {
-    msg("&nbsp;");
-    msg("'Good morning,' says a female voice. ...");
-    wait(function() {
-      msg("&nbsp;");
-      msg("'Okay...'");
-      world.enterRoom();
-    });
-  });
-  return true;
+  wait()
+  msg("&nbsp;");
+  msg("'Good morning,' says a female voice. ...");
+  wait()
+  msg("&nbsp;");
+  msg("'Okay...'");
 };
 ```
 
-Note that like Quest 5, subsequent `wait` calls need to be nested.
+Note that unlike Quest 5, subsequent `wait` calls do need to be nested.
 
-Note also that the last one has `world.enterRoom()`. This code normally happens automatically, and displays the room title and description at the start of the game. However, if you have `wait` in your `intro`, you need to suppress it happening at first (which is done by havbing the function return `true`), and tell Quest where you want it to happen.
+The `wait` function can be given a number, in which case it will wait for that many second before continuing.
 
-For the `beforeEnter` and `beforeFirstEnter` scripts, if you add a `wait` to either one, you should also include a call to world.enterRoomAfterScripts, as here:
-```
-  beforeFirstEnter:function() {
-    msg("There is an odd smell.");
-    wait (function() {
-      world.enterRoomAfterScripts();
-    } );
-  }
-```
-Again, this will ensure that the room name and description are displayed afterwards. However, note that any script on the exit will run immediately, without waiting.
-
-For `afterEnter` and `afterFirstEnter`, this should not be an issue. Having `wait` in an Exit's script or in `onExit` is probably a bad idea, as things will get out of sequence, but hopefully there will not be much call to do that!
-
-
-### Customising
-
-You can customise the link by adding your `clickToContinueLink` function to `io` in code.js. Here is an example:
-
-```
-io.clickToContinueLink = function() {
-  msg('<a class="continue" onclick="io.waitContinue()">Click...</a>');
-  io.continuePrintId = io.nextid - 1;
-}
-```
-
-To change its style, change ".continue" in style.css.
-
-
-### Using pageDisplay
-
-An approach you may find easier is using `pageDisplay`, which takes an array of strings, each string being a page of text (you can use `|` to divide the text into paragraphs).
-
-```
-settings.setup = function() {
-  displayPages([
-    "{i:The \"Star Pixie\" left Earth orbit in 2843, on a centuries-long mission to boldly go, etc.}",
-    "'Good morning,' says a female voice. ...",
-    "'Okay...'",
-    '',
-  ], {clearScreen:true, startUp:true})*/
-  return true;
-}
-```
 
 # Menus
+
+### Pre-amble
+
+_Menus (and any input functions) work rather differently to `wait`. This is necessary because they have to react to what the input is and that is likely to impact on subsequent output text. With `wait` we know in advance what is going to be displayed, all we are doing is delaying it. If a game asks the player her name, it is likely to use that in the next text, so we need a different system, and unfortunately it is not as straightforward._
+
+_In fact, if you are asking numerous questions at the start of the game, you are likely to be better of following the [Character Creation](Character-Creation) guide._
+
+
 
 Quest 6 offers two menus. Use `showMenu` to display a list of hyperlinks, one per menu option. The player can click on a hyperlink to select it. The `showDropDown` displays the options in a dropdown list. This may work better for long lists, and does allow the player to use the keyboard to make a selection, but perhaps does not look as good.
 
