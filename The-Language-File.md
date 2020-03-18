@@ -6,7 +6,7 @@ In theory, Quest 6 can be readily converted to another language. That said, I do
 Once other languages are available, selecting one is done via a line in settings.js.
 
 ```
-const LANG_FILENAME = "lang-en.js";
+settings.lang = "lang-en.js";
 ```
 
 # The language file
@@ -15,7 +15,7 @@ The language file must be in the "lang" folder. I suggest it is named "lang-" fo
 
 # Contents of the language file
 
-The language must define a dictionary, "lang", that defines all the setting for the language (it should also define a module export for the editor at the very end of lang-en.js, which does not need changing at all).
+The language is contained in a dictionary, "lang", that defines all the setting (it should also define a module export for the editor at the very end of lang-en.js, which does not need changing at all).
 
 The "lang" dictionary need a lot of data, we will take a quick look. There are broadly four things in there.
 
@@ -27,7 +27,7 @@ Every command has a regular expression, associated with the name of the command.
   MetaCredits:/^about$|^credits?$/,
 ```
 
-"MetaHelp" is the name of the command (you can find that in commands.js). The regular expression starts an ends with a slash, `/`, just as a string starts and ends with quote marks. The hat, `^`, matches the start of the string, the dollar, `$`, the end. A vertical bar, `|`, separates different options. The question mark indicates the preceding character is optional, so the command will therefore match ABOUT, CREDIT or CREDITS.
+"MetaCredits" is the name of the command (you can find that in commands.js). The regular expression starts and ends with a slash, `/`, just as a string starts and ends with quote marks. The hat, `^`, matches the start of the string, the dollar, `$`, the end. A vertical bar, `|`, separates different options. The question mark indicates the preceding character is optional, so the command will therefore match ABOUT, CREDIT or CREDITS.
 
 Brackets are used for _capture groups_. These are vital because they allow Quest to capture the matched text, match it to an object, and pass that to a command. Brackets also provide a way to group options. Here is an example:
 
@@ -112,7 +112,7 @@ The `toWords` function returns a number as a string, so _5_ becomes "five". The 
   },
 ```
 
-The `convertNumbers` function goes the other way, convert a word for a number in input text into digits. If you set CONVERT_NUMBERS_IN_PARSER to `false` in settings.js, it is not used.
+The `convertNumbers` function goes the other way, convert a word for a number in input text into digits. If you set `settings.convertNumbersInParser` to `false` in settings.js, it is not used.
 
 The big function is `conjugate`, which returns a verb is the form modified for the given item (so "go" becomes "goes" for a ball). The best way to do that is very much language dependent. In English we have only one regular verb form, which makes it much easier, but numerous irregular ones, handled via an arrange called "conjugations".
 
