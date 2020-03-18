@@ -1,6 +1,11 @@
+The printing of text is surprisingly complex as we need to be able to wait, handle fancy text effects and allow for player input (outside the normal command prompt).
+
+
+# The `msg` functions
+
 There are various output functions, falling into two categories. The `msg` function is the basic one, and will be used most often. Besides that there are various options for displaying different HTML elements. Then there are variations for different types of messages.
 
-If you set TYPEWRITER in settings.js to `true`, text printed with `msg` and `msgHeading` will be printed with a delay of TYPEWRITER_DELAY milliseconds between each character, and TYPEWRITER_DELAY_LINE milliseconds for a new line to give a typewriter effect. Set to `false` to turn off. Other functions here are not affected (so are best not used; you may find things appear out of order), and showMenu and showDropdown may look funny.
+All of these work by creating an HTML string (most after the text processor has done its thing), then submitting that string to the output queue.
 
 ### function msg(s, params, cssClass)
 
@@ -21,7 +26,7 @@ If "char" is set to an object with the alias "crowd", the player will see "The c
 For more on how you can use that, see [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor).
 
 
-# Different HTML Options
+## Different HTML Options
 
 Everything you see on a web page is contained in HTML elements. Different types of elements display in their own way.  These all take an optional "params" parameter, just as `msg` does. During testing, these are neither printed or saved.
 
@@ -46,29 +51,15 @@ Print out the given text as a heading. Note that the text must have a number aft
 Print out the given text, which should be an array of strings, inside an HTML `div`. The params will be passed to the text processor. You can use the cssClass to format a group of paragraphs (which you format in the styles.css file). Perhaps the player has picked up a piece of paper; you could put the text in a fancy font, with a border around it.
 
 
-### function msgFunction(f)
-
-Runs the given function. This is only useful if you use the typewriter effect; it ensures the function is run at the correct point in time with regards to the text appearing on the screen. If this is used after using `msg` (perhaps several times, including with `heading`), the function will only fire after the text is on the screen.
-
-In the example below, the `thunderClap` (which is presumably defined elsewhere) will run only after the preceding `msg` has finished printing out.
-
-```
-msg("You are in a a spooky house.")
-msgFunction(thunderClap)
-```
-
-Though this is only useful with the typewriter effect it is safe to use otherwise, so the function will still run if you turn off the typewriter during development.
-
-
 # Different contexts
 
-These reflect the different types of messages to display. If you prefer to have a single, uniform style, you can modify styles.css.
+These reflect the different types of messages to display. If you prefer to have a single, uniform style, you can modify styles.css. Personally, I think this is a good way to tell the player something has gone wrong, or the message is out of the game world or whatever.
 
 
 ### function failedmsg(s, params)
 ### function falsemsg(s, params)
 
-Print out the given text, using the class "failed", allowing you to differentiate between a successful command and a failed command (one the parser understood but did not work because of the player's situation).
+Print out the given text, using the class "failed", allowing you to differentiate between a successful command and a failed command (one the parser understood but that did not work because of the player's situation).
 
 Exactly what counts as a failure is debatable, and most text adventures do not bother to differentiate; if that is your choice, just omit the "failed" class from the styles.css file.
 
@@ -89,7 +80,7 @@ Print out the given text. This should be used for messages to the player about t
 
 ### function errormsg(s)
 
-Print out the given text. This should be used for error messages that indicate bug. If your game is free of bugs, the player will never see this.
+Print out the given text. This should be used for error messages that indicate a bug. If your game is free of bugs, the player will never see this.
 
 Does not use the text processor (as the bug might be in the text processor itself!).
 
@@ -103,10 +94,34 @@ Does not use the text processor.
 
 ### function debugmsg(s) 
 
-Print out the given text. This should be used for debugging messages when trying to work out why something is not working as it should, and will not be printed if DEBUG is `false`.
+Print out the given text. This should be used for debugging messages when trying to work out why something is not working as it should, and will not be printed if `settings.debug` is `false`.
 
 Does not use the text processor.
 
 Arguably, you are better off using the built-in `console.log` command, which prints in the console (press F12 to see), as it will show objects and arrays nicely, and the line number.
+
+
+# The messaging subsystem
+
+All the above functions send their resultant HTML string to `io.addToOutputQueue`, where it is put in a dictionary and added to the queue. Other dictionariers can appear in the queue; for example, the `wait` function will add a dictionary.
+
+Items are removed from the queue in the order they were added. Text entries are just printed, and other entries can force the game to wait. What this means is that calling `wait` will stop all subsequent output until the player clicks "Continue".
+
+Let us see that in action. When your games starts, Quest will run the settings.setup function, if it exists. We can use that to add some introductory text.
+
+```
+settings.setup = function() {
+  msg("Welcome to the Citadel of Culinary Horrors!")
+  wait()
+  msg("Do you dare venture within?")
+  wait()
+}
+```
+
+Quest will run the function, adding four events to the output queue, two texts and two waits, then will do the normal actions for the room, perhaps adding a description and a list of exits to the queue.
+
+However, only the first line of text will get printed, before the queue gets to the first "wait". The player clicks continue, and the output resumes... until the next wait.
+
+
 
 
