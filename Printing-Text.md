@@ -132,3 +132,6 @@ settings.setup = function() {
   wait(5)
 }
 ```
+
+
+You can use `io.addToOutputQueue` to add your own items to the print queue, and the time you are most likely to want to do that is with [special text effects](Special-Text-Effects).
