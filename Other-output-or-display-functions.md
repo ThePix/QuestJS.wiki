@@ -17,6 +17,15 @@ Otherwise if attname is:
 This is used by a lot of commands. For example, the EXAMINE command, an author can set the "examine" attribute to be a string, function or array, and this will sort out what to do with it. The return value therefore reflects what a command needs when deciding if it is successful.
 
 
+### function wait(delay)
+
+Causes the output to be delayed.
+
+Note that the text that is to be printed will still be determined immediately; this will not be a problem unless you are trying to react to something the player does between now and then. That said, the normal inputs are disabled while waiting.
+
+Use wait with no parameters (`wait()`) to have the output paused until the player clicks the word "Continue". Use with a number to have it pause that many seconds.
+
+
 ### function clearScreen()
 
 Clears the screen
