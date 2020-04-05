@@ -1,4 +1,10 @@
-For security reasons JavaScript cannot save a file to the local drive, but can to a special area called "LocalStorage". The alternative is to save to the server, but that then ties it to textadventures.co.uk, and would I guess require some effort on the server.
+There are two big issues with saving and loading...
+
+_Where to save_ For security reasons JavaScript cannot save a file to the local drive, but can to a special area called "LocalStorage". The alternative is to save to the server, but that then ties it to textadventures.co.uk, and would I guess require some effort on the server.
+
+_What to save_ Quest 5 saves _everything_. When the player loads a saved game, she is really loading a modified version of the original game. If the author has changed or even deleted his game, it does not matter; the player has everything in the save game. That works great most of the time. Where it fails is if the author updates his game, correcting bugs or extending it. When the player loads up her saved game, the bugs are still there, and the new areas inaccessible.
+
+Quest 6 uses a different approach; just saving certain attributes as required, and then loading them on top of the existing game. If an author modifies his game, that modified game will be used as the basis and the attributes of objects in the new game modified. This is, please note, something of a compromise and there are disadvantages, discussed below.
 
 
 # LocalStorage
