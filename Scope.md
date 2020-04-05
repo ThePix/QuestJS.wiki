@@ -41,3 +41,17 @@ Here are two examples that use the dictionary of options. The first to get cloth
 const clothing = scope(isWornBy, {npc:this})
 const l = scope(isInside, {container:this});
 ```
+
+### How Does `scopeSnapshot` work?
+
+The scope revolves around two attributes, scopeStatus and scopeStatusForRoom, so the first thing scopeSnapshot does is delete these for all objects.
+
+Next we find the highest level room the player is in and is reachable (so if the player is in a barred cage, in a lab, the lab is reachable too). Each room has scopeStatusForRoom flagged as REACHABLE. We then call scopeSnapshot on the room object, with `false` to set the reachable objects.
+
+Then we do the same thing again for visible, rather than reachable, and call scopeSnapshot on the highest room object, with `true`.
+
+The `scopeSnapshot` function takes a boolean, `true` if we are checking visible, `false` for reachable. It firstly checks to see if scopeStatus is already set - if it is, this object has already been done, so nothing more happens. If not, this object is set to be visible or reachable.
+
+If this is a container or has componentsd, then we need to check though them, and the rest of the function does that, calling `scopeSnapshot` for any contained objects as appropriate.
+
+
