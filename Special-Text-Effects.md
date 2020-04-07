@@ -16,34 +16,36 @@ The classic effect is typewriter, so we will start there. Each moment a new char
 This example shows how it is done; for your game just copy the code, and change the text between the double quotes:
 
 ```
-io.addToOutputQueue({text:"Here is some text that will printed as though from a typewriter.", action:'effect', tag:'p', effect:io.typewriterEffect})
+_msg("Here is some text that will printed as though from a typewriter.", {}, {action:'effect', tag:'p', effect:io.typewriterEffect})
 ```
+
+The `_msg` function requires three parameters, the string, a set of parameters for the text process, empty in the above, and the parameters for the print system. The last of these tell Quest to print using the HTML tag "p", as an "effect", and to use the built-in function "io.typewriterEffect" to handle the effect.
 
 # Unscrambler
 
 The unscrambler effect by default shows a line of random characters (but spaces are preserved). Each moment the line is re-written with the actual characters appearing from the left, and new random characters elsewhere.
 
 ```
-io.addToOutputQueue({text:"This text will be unscrambled one character at a time from the left.", action:'effect', tag:'p', effect:io.unscrambleEffect})
+_msg("This text will be unscrambled one character at a time from the left.", {}, {action:'effect', tag:'p', effect:io.unscrambleEffect})
 ```
 
 You can set `randomPlacing` to `true` to have characters at random positions set right. You can also add you own "pick" function for choosing characters (but ensure it cannot return `<` as that has a special meaning in HTML). This example has each character replaced by a dot at first, but the dots are replaced at random with the real character:
 
 ```
-io.addToOutputQueue({text:"The characters will appear randomly from dots.", action:'effect', tag:'p', effect:io.unscrambleEffect, randomPlacing:true, pick:function() {return '.' }})
+_msg("The characters will appear randomly from dots.", {}, {action:'effect', tag:'p', effect:io.unscrambleEffect, randomPlacing:true, pick:function() {return '.' }})
 ```
 
 We can even replace one string with another by using a "pick" that gets a character out of the original string. This time I have flagged it to include spaces, and the tag is "pre" (HTML will combine multiple spaces into one otherwise and the effect is not as cool). Both strings should be the same length.
 
 ```
-io.addToOutputQueue({text:"The real message is revealed!!", action:'effect', tag:'pre', effect:io.unscrambleEffect, randomPlacing:true, incSpaces:true, pick:function(i) {return 'At first this message is shown'.charAt(i) }})
+_msg("The real message is revealed!!", {}, {action:'effect', tag:'pre', effect:io.unscrambleEffect, randomPlacing:true, incSpaces:true, pick:function(i) {return 'At first this message is shown'.charAt(i) }})
 ```
 
 # Custom effects
 
 You can add your own effects too.
 
-This is the body of the typewriter function (which takes a single parameter, `data`, the dictionary sent to `io.addToOutputQueue`).
+This is the body of the typewriter function (which takes a single parameter, `data`, the dictionary sent to `_msg`).
 ```
   if (!data.position) {
     $("#output").append('<' + data.tag + ' id="n' + data.id + '" class=\"typewriter\"></' + data.tag + '>');
