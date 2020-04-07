@@ -3,18 +3,18 @@ You can give your NPC the illusion of autonomy by given him or her an agenda; a 
 The agenda attribute is, then, an array of strings. Each string is an instruction, most taking one turn.
 ```
     agenda:[
-      "giveText:Arthur stands up and stretches.", 
-      "giveText:'I'm going to find Lara, and show her the garden,' says Arthur.:'Whatever!'", 
+      "text:Arthur stands up and stretches.", 
+      "text:'I'm going to find Lara, and show her the garden,' says Arthur.:'Whatever!'", 
       "walkTo:Lara:'Hi, Lara,' says Arthur. 'Come look at the garden.'",
       "joinedBy:Lara:'Sure,' says Lara.",
       "walkTo:garden:'Look at all the beautiful flowers,' says Arthur.",
     ],
 ```
-Each instruction consists of a function name, followed by a number of parameters, all separated by colons. In the example above, the first two use the `giveText` function, which just prints each of the following parameters (so the second will print two messages) - as long as the player is in the same room as the NPC.
+Each instruction consists of a function name, followed by a number of parameters, all separated by colons. In the example above, the first two use the `text` function, which just prints each of the following parameters (so the second will print two messages) - as long as the player is in the same room as the NPC.
 
-The third line uses the `walkTo` function, so the NPC will move to the destination one room per turn. In this case the parameter is another NPC, so the destination will be the room she is in. You can also use "player" or the name of the room. In the turn that the NPC arrives at the destination, the other parameters will be printed out (using `giveText`, so the same rules apply).
+The third line uses the `walkTo` function, so the NPC will move to the destination one room per turn. In this case the parameter is another NPC, so the destination will be the room she is in. You can also use "player" or the name of the room. In the turn that the NPC arrives at the destination, the other parameters will be printed out (using `text`, so the same rules apply).
 
-The fourth line has another NPC join this one. Hereafter they will act as a group (use `disband` to have them break up). Again, the other parameters get printed using `giveText`.
+The fourth line has another NPC join this one. Hereafter they will act as a group (use `disband` to have them break up). Again, the other parameters get printed using `text`.
 
 The last line again uses `walkTo` to have the two NPCs head to another destination.
 
