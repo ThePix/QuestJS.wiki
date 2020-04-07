@@ -89,8 +89,6 @@ Does not use the text processor (as the bug might be in the text processor itsel
 
 Print out the given text. This should be used for messages that indicate the parser has failed to understand what the player is typing.
 
-Does not use the text processor.
-
 
 ### function debugmsg(s) 
 
@@ -103,11 +101,11 @@ Arguably, you are better off using the built-in `console.log` command, which pri
 
 # The messaging subsystem
 
-All the above functions send their resultant HTML string to `io.addToOutputQueue`, where it is put in a dictionary and added to the queue. Other items can appear in the queue; for example, the `wait` function will add an item.
+With the exception of `errormsg` and `debugmsg`, all the above functions send their resultant HTML string to `io.addToOutputQueue` via `_msg`, where it is put in a dictionary and added to the queue. Other items can appear in the queue; for example, the `wait` function will add an item.
 
 Items are removed from the queue in the order they were added. Text entries are just printed, and other entries can force the game to wait. What this means is that calling `wait` will stop all subsequent output until the player clicks "Continue".
 
-Let us see that in action. When your games starts, Quest will run the settings.setup function, if it exists. We can use that to add some introductory text.
+Let us see that in action. When your games starts, Quest will run the `settings.setup` function, if it exists. We can use that to add some introductory text.
 
 ```
 settings.setup = function() {
@@ -122,7 +120,7 @@ Quest will run the function, adding four events to the output queue, two texts a
 
 However, only the first line of text will get printed, before the queue gets to the first "wait". The player clicks continue, and the output resumes... until the next wait.
 
-You can use `wait` with a parameter to have it pause for a few seconds. In this example, the player does not have to click anything, the new text will appear after a 5 second pause.
+You can use `wait` with a parameter to have it pause for a few seconds. In this example, the player does not have to click anything, the new text will appear after a 5 second pause (you can also add a string as a second parameter telling the player to wait; it will disappear at the end of that time).
 
 ```
 settings.setup = function() {
@@ -134,4 +132,4 @@ settings.setup = function() {
 ```
 
 
-You can use `io.addToOutputQueue` to add your own items to the print queue, and the time you are most likely to want to do that is with [special text effects](Special-Text-Effects).
+You can use `_msg` to add your own items to the print queue, and the time you are most likely to want to do that is with [special text effects](Special-Text-Effects).
