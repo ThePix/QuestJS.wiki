@@ -150,6 +150,8 @@ This is the script that runs when the player uses the door. If this is a door (l
   north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
 ```
 
+If you write your own `use` function, it should take the character and the direction as parameters, and return `true` if the character moves, `false` otherwise. In addition, you can access the exit itself (and so any attributes of it) using `this`.
+
 ### `door` and `doorName`
 
 Used by the `useWithDoor` function.
