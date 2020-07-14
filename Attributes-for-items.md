@@ -97,7 +97,7 @@ If you use your own dictionary, you should also set "indefArticle" to the string
 
 # Location attributes
 
-Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location.
+Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, use `setRoom(char, roomName, dir)` for the player or an NPC, or the `moveToFrom` method described below for other items.
 
 ### `loc`
 
