@@ -121,4 +121,44 @@ If the bridge location is given a "west" exit going to "desert", then you are go
       },
     });
 
+## Items
 
+If you want to have ordinary items in the zone at the start of your game, you should give it the ZONE_ITEM template, with the parameters being the name of the zone, and the x and y co-ordinates. Note that you should not give a "loc" attribute. An example:
+
+    createItem("silver_coin", TAKEABLE(), ZONE_ITEM('desert', -2, 4), {
+      examine:"A curious silver coin; you do not recognise it. It says it is worth two dollars.",
+    });
+
+
+## Better descriptions
+
+You can modify the "desc" attribute of the zone to give a bit more variety to the descriptions as the player moves about the zone. The basic principle is to start with a variable, s; add text too it depending on the current x and y co-ordinates; then add `this.getFeatureDescs()` and return the results.
+
+How complicated you make it is up to you. It has the potentially to get very big; this example is relatively simple:
+
+    createRoom("desert", ZONE(), {
+      exits:[
+        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
+        {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+      ],
+      desc:function() {
+        let s = ''
+        if (game.player.positionY === 0) {
+          if (game.player.positionX === 5) {
+            return 'You are stood on a road heading west through a desert, and east over a bridge.'
+          }
+          else {
+            return 'You are stood on a road running east to west through a desert.'
+          }
+        }
+        else if (game.player.positionY > 0) {
+          s = 'You are stood in the desert, north of the road.'
+        }
+        else {
+          s = 'You are stood in the desert, south of the road.'
+        }
+        return s + this.getFeatureDescs()
+      },
+    });
+
+It gives a road; the player's y co-ordinate is zero, she is on the road, if it is positive she is north of it, if negative south of it. If on the roads and x is 5, she is by the bridge.
