@@ -44,15 +44,17 @@ You can have as many features as you want; this could be a way to help the playe
 We could allow the player to enter the tower. To do that we need to go back to the "desert" object, and add an "inExits" attribute.
 
     createRoom("desert", ZONE(), {
-      inExits:[
-        {x:-7, y:4, dest:'inside_tower', msg:'You step inside the tower.'},
+      exits:[
+        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
       ],
       desc:function() {
         return 'You are stood in the desert.' + this.getFeatureDescs()
       },
     });
 
-The "inExits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same s the tower. You also need to set the destination with "dest", the name of the room the player will go to. The "msg" is the text that will be shown.
+The "exits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same as the tower - plus a direction, "dir". You also need to set the destination with "dest", the name of the room the player will go to. The "msg" is the text that will be shown.
+
+Note that features can be dynamic. You could change the co-ordinates to have the feature move around the zone, perhaps chasing or evading the player. This will not help her navigate the wilderness!
 
 
 ## Borders
@@ -90,5 +92,33 @@ The first border above uses Pythagoras. If x squared plus y squared is greater t
 The second defines a region to the southeast the player cannot go. The border is a diagonal line, running from sw to ne. It can be helpful to consider what happens if the player goes due north, south, east or west when thinking about these. If the player heads east, then x will increase, but y stays at zero. When y gets to 5, the function will return `false`, but at 6 it returns `true`; at that point the player has hit the border. Similarly when heading south, the player will hit a border when y is 5. If you draw a line between these two, you can see where the border is.
 
 I suggest some extensive testing...
+
+
+## Other exits
+
+We can already go in the tower, but you can also use the compass exits to leave a zone. Let us suppose there is a bridge over the canyon due east of the origin. Compass exits are 
+
+    createRoom("desert", ZONE(), {
+      exits:[
+        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
+        {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+      ],
+      desc:function() {
+        return 'You are stood in the desert.' + this.getFeatureDescs()
+      },
+    });
+
+Note that it can only handle "in", "up", "down" and the eight compass directions.
+
+If the bridge location is given a "west" exit going to "desert", then you are good to go. That said, if there are multiple access points to the zone and the player can leave from one and return to a different one, or if you have more than one zone, you have a bit more work to do, as you need to ensure that hen the player goes into he zone, the x and y co-ordinates are right. You could do that in various places, for example in the "use" script of the exit that takes he player to the zone, but the easiest is to do it in a "beforeEnter" script on the location the player is going from. Here is an example:
+
+    createRoom("bridge", {
+      desc:'From the bridge you can just how deep the canyon is.',
+      west:new Exit('desert'),
+      beforeEnter:function() {
+        game.player.positionX = 5
+        game.player.positionY = 0
+      },
+    });
 
 
