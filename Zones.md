@@ -1,6 +1,6 @@
 ## What is a zone?
 
-A zone is significant number of locations (at least ten, potentially dozens) that the player can traverse more or less without restriction (i.e., can go any compass direction from most locations). An example would be a desert or Savannah; the player would expect to be able to head off in any direction. Each location has a position in a grid, so a player going n, e, s, w or ne, nw, sw, se will return to the original location.
+A zone is significant number of locations (at least ten, potentially dozens) that the player can traverse more or less without restriction (i.e., can go any compass direction from most locations). An example would be a desert or Savannah; the player would expect to be able to head off in any direction. Each location has a position in a grid, so a player going n, then e, then s and then w (or ne, nw, sw, se) will trace out a square, returning to the original location.
 
 
 ## How do we create a zone?
@@ -13,7 +13,7 @@ In Quest 6 you can create a zone very easily using a single location, by giving 
       },
     });
 
-Quest tracks the players position as co-ordinates, using two attributes, positionX and positionY (as you go east, x increases; as you go north, y increases). You need to ensure both these are set before the player goes into the desert. The easiest way (assuming a single point of entry to the desert) is to set them up in the player object at the start.
+Quest tracks the player's position as co-ordinates, using two attributes, positionX and positionY (as you go east, x increases; as you go north, y increases). You should ensure both these are set before the player goes into the desert (they will default to 0, 0 otherwise). The easiest way (assuming a single point of entry to the desert) is to set them up in the player object at the start.
 
     createItem("me", PLAYER(), { 
       loc:"temple",
@@ -35,31 +35,18 @@ Let us put a tower in the desert. A tower will be visible from some distance awa
       examine:"The tower looks ancient, but in a fair state of repair. It is about four storeys high.",
     });
 
-The ZONE_FEATURE template requires four parameters; the first is the nameof the zone (the room we created earlier). The next two given the x and y co-ordinates of the location the feature is in. The four is the range; the player will be able to see the tower if within 3 squares.
+The ZONE_FEATURE template requires four parameters; the first is the name of the zone (the room we created earlier). The next two given the x and y co-ordinates of the location the feature is in. The fourth is the range; hoe close the player has to be to see the feature. In this case she will be able to see the tower if within 3 squares.
 
-If the player is within range, the "featureLook" text will get added to the location description (and the # replaced by the direction of the feature). If the player is in the same location as the feature, the "featureLookHere" text is used. The "examine" text is used if the player does EXAMINE TOWER, as with any item.
+If the player is within range, the "featureLook" text will get added to the location description (and the # replaced by the direction of the feature). If the player is in the same location as the feature, the "featureLookHere" text is used instead. The "examine" text is used if the player does EXAMINE TOWER, as with any item.
 
 You can have as many features as you want; this could be a way to help the player navigate he wilderness; head north to the tower, then west to the oasis, etc.
-
-We could allow the player to enter the tower. To do that we need to go back to the "desert" object, and add an "inExits" attribute.
-
-    createRoom("desert", ZONE(), {
-      exits:[
-        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
-      ],
-      desc:function() {
-        return 'You are stood in the desert.' + this.getFeatureDescs()
-      },
-    });
-
-The "exits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same as the tower - plus a direction, "dir". You also need to set the destination with "dest", the name of the room the player will go to. The "msg" is the text that will be shown.
 
 Note that features can be dynamic. You could change the co-ordinates to have the feature move around the zone, perhaps chasing or evading the player. This will not help her navigate the wilderness!
 
 
 ## Borders
 
-You will likely want to limit the extent of the wilderness (otherwise players will inevitably get lost). Borders are added to the "borders" attribute, and again you can have several. We will add two; a canyon to the southeast and a circular invisible barrier around every.
+You will likely want to limit the extent of the wilderness (otherwise some players will inevitably go stupid distances and get themselves lost). Borders are added to the "borders" attribute, and again you can have several. We will add two; a canyon to the southeast and a circular invisible barrier around everything.
 
 Borders are items with the ZONE_BORDER template, and some special attributes.
 
@@ -85,18 +72,16 @@ Borders are items with the ZONE_BORDER template, and some special attributes.
 
 The template needs to be given the name of the zone. The "borderMsg" attribute will be used when the player tries to go beyond the border, and "borderDesc" will be added to the location description when the player is adjacent to the border (and is optional). I have chosen to flag both as scenery.
 
-The complicated bit is the "border" attribute. This is a function that takes he x and y co-ordinates, and must return `true` if the given location is outside the border and `false` if it is inside. This does require some maths! 
+The complicated bit is the "border" attribute. This is a function that takes he x and y co-ordinates, and must return `true` if the given location is outside the border and `false` if it is inside. This does require some maths...
 
-The first border above uses Pythagoras. If x squared plus y squared is greater than 7 squared, return true; i.e., if the location is more than seven away from the origin, it is out-of-bounds.
+The first border above uses Pythagoras! If x squared plus y squared is greater than 7 squared, return true; i.e., if the location is more than seven away from the origin, it is out-of-bounds.
 
-The second defines a region to the southeast the player cannot go. The border is a diagonal line, running from sw to ne. It can be helpful to consider what happens if the player goes due north, south, east or west when thinking about these. If the player heads east, then x will increase, but y stays at zero. When y gets to 5, the function will return `false`, but at 6 it returns `true`; at that point the player has hit the border. Similarly when heading south, the player will hit a border when y is 5. If you draw a line between these two, you can see where the border is.
-
-I suggest some extensive testing...
+The second defines a region to the southeast the player cannot go. The border is a diagonal line, running from sw to ne. It can be helpful to consider what happens if the player goes due north, south, east or west when thinking about these. If the player heads east, then x will increase, but y stays at zero. As x rises to 5, the function will return `false`, but at 6 it returns `true`; at that point the player has hit the border. Similarly when heading south, the player will hit a border when y is 5. If you draw a line between these two, you can see where the border is.
 
 
-## Other exits
+## Exits
 
-We can already go in the tower, but you can also use the compass exits to leave a zone. Let us suppose there is a bridge over the canyon due east of the origin. Compass exits are 
+We need at least one way for the player to escape the desert. Perhaps the player can enter the tower with "in", and let us suppose there is a bridge over the canyon due east of the origin. To do that we need to go back to the "desert" object, and add an "exits" attribute.
 
     createRoom("desert", ZONE(), {
       exits:[
@@ -108,9 +93,11 @@ We can already go in the tower, but you can also use the compass exits to leave 
       },
     });
 
+The "exits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same as the tower - plus a direction, "dir". You also need to set the destination with "dest", the name of the room the player will go to. The "msg" is the text that will be shown.
+
 Note that it can only handle "in", "up", "down" and the eight compass directions.
 
-If the bridge location is given a "west" exit going to "desert", then you are good to go. That said, if there are multiple access points to the zone and the player can leave from one and return to a different one, or if you have more than one zone, you have a bit more work to do, as you need to ensure that hen the player goes into he zone, the x and y co-ordinates are right. You could do that in various places, for example in the "use" script of the exit that takes he player to the zone, but the easiest is to do it in a "beforeEnter" script on the location the player is going from. Here is an example:
+It is worth discussing the exit going the other way. If the bridge location is given a "west" exit going to "desert", then you are good to go. However, if there are multiple access points to the zone and the player can leave from one and return to a different one, or if you have more than one zone, you have a bit more work to do, as you need to ensure that when the player goes into the zone, the x and y co-ordinates are right. You could do that in various places, for example in the "use" script of the exit that takes he player to the zone, but the easiest is to do it in a "beforeEnter" script on the location the player is going from. Here is an example:
 
     createRoom("bridge", {
       desc:'From the bridge you can just how deep the canyon is.',
@@ -121,9 +108,10 @@ If the bridge location is given a "west" exit going to "desert", then you are go
       },
     });
 
+
 ## Items
 
-If you want to have ordinary items in the zone at the start of your game, you should give it the ZONE_ITEM template, with the parameters being the name of the zone, and the x and y co-ordinates. Note that you should not give a "loc" attribute. An example:
+If you want to have ordinary items in the zone at the start of your game, you should give them the ZONE_ITEM template, with the parameters being the name of the zone, and the x and y co-ordinates. Note that you should not give a "loc" attribute. An example:
 
     createItem("silver_coin", TAKEABLE(), ZONE_ITEM('desert', -2, 4), {
       examine:"A curious silver coin; you do not recognise it. It says it is worth two dollars.",
@@ -142,23 +130,28 @@ How complicated you make it is up to you. It has the potentially to get very big
         {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
       ],
       desc:function() {
+        // start with a variable, s
         let s = ''
+        // add text too it depending on the current x and y co-ordinates
         if (game.player.positionY === 0) {
           if (game.player.positionX === 5) {
-            return 'You are stood on a road heading west through a desert, and east over a bridge.'
+            s +='You are stood on a road heading west through a desert, and east over a bridge.'
           }
           else {
-            return 'You are stood on a road running east to west through a desert.'
+            s +='You are stood on a road running east to west through a desert.'
           }
         }
         else if (game.player.positionY > 0) {
-          s = 'You are stood in the desert, north of the road.'
+          s += 'You are stood in the desert, north of the road.'
         }
         else {
-          s = 'You are stood in the desert, south of the road.'
+          s += 'You are stood in the desert, south of the road.'
         }
-        return s + this.getFeatureDescs()
+        // add this.getFeatureDescs()
+        s += this.getFeatureDescs()
+        // return the results
+        return s
       },
     });
 
-It gives a road; the player's y co-ordinate is zero, she is on the road, if it is positive she is north of it, if negative south of it. If on the roads and x is 5, she is by the bridge.
+This adds a road to the desert. If the player's y co-ordinate is zero, she is on the road, if it is positive she is north of it, if negative south of it. If on the road and x is 5, she is by the bridge.
