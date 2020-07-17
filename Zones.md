@@ -1,0 +1,94 @@
+## What is a zone?
+
+A zone is significant number of locations (at least ten, potentially dozens) that the player can traverse more or less without restriction (i.e., can go any compass direction from most locations). An example would be a desert or Savannah; the player would expect to be able to head off in any direction. Each location has a position in a grid, so a player going n, e, s, w or ne, nw, sw, se will return to the original location.
+
+
+## How do we create a zone?
+
+In Quest 6 you can create a zone very easily using a single location, by giving it the ZONE template. Here is a simple example for a desert.
+
+    createRoom("desert", ZONE(), {
+      desc:function() {
+        return 'You are stood in the desert.' + this.getFeatureDescs()
+      },
+    });
+
+Quest tracks the players position as co-ordinates, using two attributes, positionX and positionY (as you go east, x increases; as you go north, y increases). You need to ensure both these are set before the player goes into the desert. The easiest way (assuming a single point of entry to the desert) is to set them up in the player object at the start.
+
+    createItem("me", PLAYER(), { 
+      loc:"temple",
+      regex:/^(me|myself|player)$/,
+      positionX:0,
+      positionY:0,
+    });
+
+At some point in your game, have an exit going to "desert", and that will take the player to the desert. A very boring desert; every location is identical, but if you drop an object in a location, you will be able to leave it and come back to it. It is also infinite in all directions, and there is no way out of it.
+
+
+## Features
+
+Let us put a tower in the desert. A tower will be visible from some distance away, so we will flag this as a feature of the zone.
+
+    createItem("tower", ZONE_FEATURE('desert', -7, 4, 3), {
+      featureLook:"There is a tower to the #.",
+      featureLookHere:"There is a tall stone tower here.",
+      examine:"The tower looks ancient, but in a fair state of repair. It is about four storeys high.",
+    });
+
+The ZONE_FEATURE template requires four parameters; the first is the nameof the zone (the room we created earlier). The next two given the x and y co-ordinates of the location the feature is in. The four is the range; the player will be able to see the tower if within 3 squares.
+
+If the player is within range, the "featureLook" text will get added to the location description (and the # replaced by the direction of the feature). If the player is in the same location as the feature, the "featureLookHere" text is used. The "examine" text is used if the player does EXAMINE TOWER, as with any item.
+
+You can have as many features as you want; this could be a way to help the player navigate he wilderness; head north to the tower, then west to the oasis, etc.
+
+We could allow the player to enter the tower. To do that we need to go back to the "desert" object, and add an "inExits" attribute.
+
+    createRoom("desert", ZONE(), {
+      inExits:[
+        {x:-7, y:4, dest:'inside_tower', msg:'You step inside the tower.'},
+      ],
+      desc:function() {
+        return 'You are stood in the desert.' + this.getFeatureDescs()
+      },
+    });
+
+The "inExits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same s the tower. You also need to set the destination with "dest", the name of the room the player will go to. The "msg" is the text that will be shown.
+
+
+## Borders
+
+You will likely want to limit the extent of the wilderness (otherwise players will inevitably get lost). Borders are added to the "borders" attribute, and again you can have several. We will add two; a canyon to the southeast and a circular invisible barrier around every.
+
+Borders are items with the ZONE_BORDER template, and some special attributes.
+
+    createItem("barrier", ZONE_BORDER('desert'), {
+      examine:"It is invisible!",
+      scenery:true,
+      border:function(x, y) {
+        return (x * x + y * y > 49)
+      },
+      borderMsg:"You try to head #, but hit an invisible barrier.",
+      borderDesc:"The air seems to kind of shimmer.",
+    });
+
+    createItem("canyon", ZONE_BORDER('desert'), {
+      examine:"It looks very deep!",
+      scenery:true,
+      border:function(x, y) {
+        return (x - y > 5)
+      },
+      borderMsg:"You cannot go #, the canyon is too wide to jump and too steep to climb.",
+      borderDesc:"A deep canyon runs from the southwest to the north east.",
+    });
+
+The template needs to be given the name of the zone. The "borderMsg" attribute will be used when the player tries to go beyond the border, and "borderDesc" will be added to the location description when the player is adjacent to the border (and is optional). I have chosen to flag both as scenery.
+
+The complicated bit is the "border" attribute. This is a function that takes he x and y co-ordinates, and must return `true` if the given location is outside the border and `false` if it is inside. This does require some maths! 
+
+The first border above uses Pythagoras. If x squared plus y squared is greater than 7 squared, return true; i.e., if the location is more than seven away from the origin, it is out-of-bounds.
+
+The second defines a region to the southeast the player cannot go. The border is a diagonal line, running from sw to ne. It can be helpful to consider what happens if the player goes due north, south, east or west when thinking about these. If the player heads east, then x will increase, but y stays at zero. When y gets to 5, the function will return `false`, but at 6 it returns `true`; at that point the player has hit the border. Similarly when heading south, the player will hit a border when y is 5. If you draw a line between these two, you can see where the border is.
+
+I suggest some extensive testing...
+
+
