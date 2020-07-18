@@ -155,3 +155,74 @@ How complicated you make it is up to you. It has the potentially to get very big
     });
 
 This adds a road to the desert. If the player's y co-ordinate is zero, she is on the road, if it is positive she is north of it, if negative south of it. If on the road and x is 5, she is by the bridge.
+
+
+## Drawing a map
+
+Zones have a built-in map facility, so drawing a map is trivial; just add a "size" attribute.
+
+    createRoom("desert", ZONE(), {
+      exits:[
+        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
+        {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+      ],
+      size:10,
+      desc:function() {
+        return 'You are stood in the desert.' + this.getFeatureDescs()
+      },
+    });
+
+The map is assumed to be centred at 0,0, and to extend "size" locations in all four directions. Go into your game, navigate to the zone, and type MAP. You should see a yellow blob - all the locations the player can access - surrounded by light grey. Each feature should appear as a blue circle, and the player as a black square.
+
+The map is useful for checking your zone is set up how you think it should be (the borders and features are in the right place) so is worth turning on whilst testing even if you do not want the player to access it - just delete the "size" attribute to prevent the player using it. Note that you could add the attribute during play to alow the player to see the map after a certain point in the game.
+
+If the player can access the map, you have various options for customising it.
+
+You can modify various defaults in the zone object.
+
+    createRoom("desert", ZONE(), {
+      exits:[
+        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
+        {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+      ],
+      size:10,
+      desc:function() {
+        return 'You are stood in the desert.' + this.getFeatureDescs()
+      },
+      insideColour:'green',         // Locations the player can access
+      outsideColour:'transparent',  // Locations the player cannot access
+      mapBorder:false,              // Hide the map border
+      featureColour:'blue',         // Default colour for features
+      playerColour:'black',         // Colour of the player
+      cellSize:20,                  // The size of each location, if less than 10 the player will disappear!
+      mapFont:'italic 10px serif'   // Style of the labels for features
+    });
+
+You can change the colour of a feature and give it a label using "zoneColour" and "zoneMapName" attributes, for example:
+
+    createItem("cactus", ZONE_FEATURE('desert', -1, 4, 2), {
+      featureLook:"There is a big cactus to the #.",
+      zoneColour:'green',
+      zoneMapName:'Strange cactus',
+      examine:"Prickly!",
+    });
+
+You can also add your own SVG elements to the map using the three attributes "mapCells", "mapFeatures" and "mapLabels". Each of these is an array of strings, with each string defining one SVG element. Elements in "mapCells" with appear over the map, but under the features, whilst those in "mapFeatures" will appear over the features, but under the labels, and those in "mapLabels" will appear over the labels but under the player.
+
+This simple example draws a grey rectangle representing the east-west road.
+
+    createRoom("desert", ZONE(), {
+      exits:[
+        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
+        {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+      ],
+      size:10,
+      desc:function() {
+        return 'You are stood in the desert.' + this.getFeatureDescs()
+      },
+      mapCells:[
+        '<rect x="0" y="162" width="336" height="12" stroke="none" fill="#666"/>'
+      ],
+    });
+
+SVG is a complex technology, and you can use it to draw anything, but how to do that is beyond the scope of this article.
