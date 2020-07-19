@@ -195,7 +195,7 @@ You can modify various defaults in the zone object.
       featureColour:'blue',         // Default colour for features
       playerColour:'black',         // Colour of the player
       cellSize:20,                  // The size of each location, if less than 10 the player will disappear!
-      mapFont:'italic 10px serif'   // Style of the labels for features
+      mapFont:'italic 10px serif',   // Style of the labels for features
     });
 
 You can change the colour of a feature and give it a label using "zoneColour" and "zoneMapName" attributes, for example:
@@ -206,6 +206,8 @@ You can change the colour of a feature and give it a label using "zoneColour" an
       zoneMapName:'Strange cactus',
       examine:"Prickly!",
     });
+
+SVG is an extension to HTML, so you can use any colour that is understood by HTML, which is over a hundred named colours, plus colours in the format `#rrggbb` or `#rgb` (or "transparent").
 
 You can also add your own SVG elements to the map using the three attributes "mapCells", "mapFeatures" and "mapLabels". Each of these is an array of strings, with each string defining one SVG element. Elements in "mapCells" with appear over the map, but under the features, whilst those in "mapFeatures" will appear over the features, but under the labels, and those in "mapLabels" will appear over the labels but under the player.
 
