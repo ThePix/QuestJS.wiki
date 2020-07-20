@@ -4,6 +4,11 @@ Attributes of Exits are not currently saved, except "locked" and "hidden".
 
 # Rooms
 
+### `name`, `alias`, `properName`
+
+Room names work the same as item names, and this is discussed more there. The important attributes are `name` (set implicitly from the createRoom function), `alias` and `properName`.
+
+
 ### `desc`
 
 This can be a string or a function (taking a single parameter, this room), or an array of strings and functions, and will be used when a room is entered.
