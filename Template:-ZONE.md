@@ -2,6 +2,8 @@
 
 A zone is significant number of locations (at least ten, more likely dozens or even hundreds) that the player can traverse more or less without restriction (i.e., can go any compass direction from most locations). An example would be a desert or Savannah; the player would expect to be able to head off in any direction. Each location has a position in a grid, so a player going n, then e, then s and then w (or ne, nw, sw, se) will trace out a square, returning to the original location.
 
+This example, which is in the example game, has 144 locations - but many are identical.
+
 Note that NPCs may be unable to navigate their own path across a zone (they can still follow the player or a location by location script).
 
 
