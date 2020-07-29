@@ -59,3 +59,21 @@ You can also just test the game state or the product of a function. Here is an e
   const landh = room.getSaveString();
   test.assertMatch(/customSaveExitnorth\:\"locked\/\"/, landh);
 ```
+
+### Limitations
+
+In an idea world, the game would reset after each test. This makes testing easier as you know the game state at that point. I culd not work out asuitable way to do that, which means you need to track the state to some degree.
+
+### Code Coverage
+
+Once you have your testing in place, you might wonder how much of your code you are actually testing. Having two dozen tests for one command and no tests for the other seventeen is not great! Chrome has a built in coverage tool. Open the developer tools with F12, and you should see a coverage tab third along in the lower section. When you run your tests, you should see each file listed, together with a bar indicating how big it is and how much has been used.
+
+![image](https://user-images.githubusercontent.com/9852110/88791757-1f5f6f80-d192-11ea-8510-de9c06016359.png)
+
+Files with a lot of red in the bar need more testing!
+
+That said, there will be several files that belong to the Quest 6 libraries and other libraries. In the image above, the file at the top that is nearly all red in JQuery; it is not mine, it is from a well-established library, so I can safely ignore it.
+
+If you double click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly hat needs to be tested.
+
+Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
