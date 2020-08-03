@@ -73,6 +73,10 @@
 * [The `respond` function](The-respond-function)
 * [Other Functions](Other-Functions)
 
+# Miscellany
+
+* [Adding a playing board](Showing-a-board)
+
 # Reference
 
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
