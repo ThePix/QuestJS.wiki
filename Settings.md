@@ -92,7 +92,7 @@ By default Quest 6 does not count it as a turn if the player types something tha
 
 You also have the option to disable saving.
 
-Quest 5 considers "<br>" in a string to be a line break. Quest 6 does not work quite the same so you can have it use whatever you want.
+Quest 5 considers "&lt;br>" in a string to be a line break. Quest 6 does not work quite the same so you can have it use whatever you want.
 
 If you use COUNTABLEs, the player can type GET FIVE BRICKS. The parser convert the word "FIVE" to the digit "5" (and any number from 0 to 20), which the COUNTABLE system can then handle. If "convertNumbersInParser" is set to false, the player will have to type the digits, not the word for the number. However, you may not want that if you have items with numbers in their names (though there are ways around that using the items "regex" attribute). Commands will process faster if this is set to false (say around 20% faster, though on my system they take around 2 ms, so not noticeable anyway).
 
