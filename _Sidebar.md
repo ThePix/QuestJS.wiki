@@ -91,3 +91,4 @@
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
 * [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
+* [The Cloak of Darkness](The-Cloak-of-Darkness)
