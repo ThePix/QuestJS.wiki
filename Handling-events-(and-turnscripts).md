@@ -2,7 +2,7 @@ Quest 6 does not have turnscripts as such. Instead you can use any object (excep
 
 Note that you cannot add a turnscript to an NPC, as they are handled by a [separate system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda).
 
-The system has a few extra options that makes it rather more flexible, but we will start with a simple turnscript. This is not attached to another object, and we do not
+The system has a few extra options that makes it rather more flexible, but we will start with a simple example. This is not attached to another object, so in effect is just like a Quest 5 turnscript.
 
 ```
 createItem("event0", 
@@ -36,7 +36,7 @@ createItem("event2",
   }
 );
 ```
-In the ladst example, there is an "eventCondition" attribute. The event will only fire when twelve turns have passed AND the player is in the given room. This is useful if you want to make sure the player witnesses the event.
+In the last example, there is an "eventCondition" attribute. The event will only fire when twelve turns have passed AND the player is in the given room. This is useful if you want to make sure the player witnesses the event.
 ```
 createItem("event3", 
   {
