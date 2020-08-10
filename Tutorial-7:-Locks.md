@@ -27,17 +27,19 @@ Now we need to sort of the exit. When the player tries to use an exit, Quest run
 
 ```
 createRoom("kitchen", {
-  desc:'A clean room.',
+  desc:'A clean room{if:clock:scenery:, a clock hanging on the wall}. There is a sink in the corner.',
   west:new Exit("lounge"),
-  down:new Exit('basement', {
-    isHidden:function() {
-      return w.trapdoor.closed;
+  down:new Exit('basement', {isHidden:function() { return w.trapdoor.closed; }, msg:function(isMultiple, char) {
+    if (char === game.player) {
+      msg("You go through the trapdoor, and down the ladder.");
+    } else {
+      msg("You watch " + char.byname({article:DEFINITE}) + " disappear through the trapdoor.");
     }
-   }),
+  }}),
   north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
-  afterEnterFirst:function() {
+  afterFirstEnter:function() {
     msg("A fresh smell here!");
-  }
+  },
 });
 ```
 
@@ -50,14 +52,17 @@ createRoom("garage", {
 });
 ```
 
-The only problem is that the garage_door object is in the kitchen. We need the garage door to be in two places at once. No problem just give it an "altLocs" attribute, and set that to an array of other locations.
+The remaining issue is that the garage_door object is in the kitchen. We need the garage door to be in two places at once. No problem - just give it an "IsAtLoc" function that returns true for both kitchen and garage.
 
 ```
-createItem("garage_door",
-  OPENABLE(false),
-  LOCKED_WITH("garage_key"),
-  { loc:"kitchen", examine: "The door to the garage.", alias: "garage door", altLocs:["garage"] }
-);
+createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
+  examine: "The door to the garage.",
+  alias: "garage door",
+  isAtLoc:function(loc) {
+    if (typeof loc !== "string") loc = loc.name
+    return (loc == "kitchen" || loc == "garage");
+  }
+});
 ```
 
 Continued in [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)...
