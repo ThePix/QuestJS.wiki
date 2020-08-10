@@ -246,7 +246,7 @@ The bar is a bit more complicated. Note that the message has a turnscript attach
 
 Some players will try to examine the walls. We do not want Quest to say there are no walls, so we will implement them. Each has a special "isAtLoc" function that will return true if the location is a room and it is the parser wanting to know. Add any synonyms you can think of - “carpet” for example - (no need to set them all to be scenery).
 
-    createItem('walls', SURFACE(), {
+    createItem('walls', {
       examine:function() {
         if (cloakHere() && game.player.isAtLoc('bar')) {
           msg("It is too dark to see the walls.")
@@ -261,7 +261,7 @@ Some players will try to examine the walls. We do not want Quest to say there ar
       },
     })
 
-    createItem('ceiling', SURFACE(), {
+    createItem('ceiling', {
       examine:function() {
         if (cloakHere() && game.player.isAtLoc('bar')) {
           msg("It is too dark to see the ceiling.")
@@ -276,7 +276,7 @@ Some players will try to examine the walls. We do not want Quest to say there ar
       },
     })
 
-    createItem('floor', SURFACE(), {
+    createItem('floor', {
       regex:/^carpet$/,
       examine:function() {
         if (cloakHere() && game.player.isAtLoc('bar')) {
