@@ -1,13 +1,15 @@
-The settings.js file gives the creator the opportunity to customise the game to his or her liking.
+The settings.js file gives the authorthe opportunity to customise the game to his or her liking.
 
-In fact, there are two files, one in "lib" where the defaults are set, and one in "game" for authors. You just need to include the vaslues you want to change in your own settings.js file.
+In fact, there are two files, one in "lib" where the defaults are set, and one in "game" for authors. You just need to include the values you want to change in your own settings.js file.
+
+Settings are all attributes of the `settings` object, and you can add your own custom attributes.
 
 The values in the code snippets below are the defaults, except where noted.
 
 
 ### Meta-Data
 
-The first section is a set of constants.
+The first section is a set of constants for meta-data.
 
 ```
 settings.title = "A First Step..."
@@ -15,13 +17,14 @@ settings.author = "The Pixie"
 settings.version = "1.0"
 settings.thanks = ["Kyle", "Lara"];
 ```
-Basic info about your game. Note that the first two are required (there is no default), and these are the only setting you must have in "game.settings.js". The "thanks" setting is an empty array by default; it is show here with two entries to show how it should be formatted.
+
+Basic info about your game. Note that the first two are required (there is no default), and these are the only setting you must have in "settings.js". The "thanks" setting is an empty array by default; it is show here with two entries to show how it should be formatted.
 
 
 ### Side Pane
 
 ```
-settings.panes = 'left'
+settings.panes = 'Left'
 settings.compass = true
 settings.divider = "div.png"
 settings.statusPane = "Status"
