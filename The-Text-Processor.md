@@ -11,6 +11,7 @@ This is a small dungeon.{once: There is a bad sell in here.}
 ```
 The text processor takes the entire underlined section. The directive here is "once". Note that it is followed by a colon. Some directives take several parts; these will always be split up with colons. In this case there is just the one extra part. If this is the first time the message is show, that will be added to the text. Otherwise it will not.
 
+NOTE: _The text processor in Quest 5 has an `eval` directive (you can just use equals as a shortcut) that allows you to just put code into your text processor directive. This is not possible n Quest 6; running arbitrary code is a security risk in a browser so is (or should be) prohibited. As an alternative, you should create your own directives as discussed at the end of this page._
 
 # Styling
 
@@ -351,7 +352,7 @@ Are similar directives needed for other pronouns? Let me know!
 
 # Customising
 
-You can add your own text processor directives using the `addTPDirective` function. This needs a name and a function. The function should take a string array as a parameter (the input text, split on colons), and return a string.
+You can add your own text processor directives using the `tp.addDirective` function. This needs a name and a function. The function should take a string array as a parameter (the input text, split on colons), and return a string.
 
 Here is an example:
 
@@ -365,9 +366,17 @@ Note that the parameter `arr` is joined with colons, as this is how it was broke
 
 ```
   tp.addDirective("fancy2", function(arr, params) {
-    var font = arr.shift();
+    const font = arr.shift();
     return '<span style="font-family:' + font + '">' + arr.join(":") + "</span>"; 
   });
+```
+
+This example calls a function; if the function returns true, the second section is shown, otherwise the third is.
+
+```
+tp.addDirective("cloakHere", function(arr, params) {
+  return cloakHere() ? arr[0] : arr[1]
+});
 ```
 
 You can use this to do anything. It could just insert a standard piece of text, similar to a macro. as such, this is currently the way to do "eval" in the quest 5 text processor (JavaScript can handle `eval` but it is considered insecure, so I am trying to avoid it).
