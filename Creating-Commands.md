@@ -28,7 +28,7 @@ Note that anything the player types is massaged first, so any spaces at the star
 
 ### The Regular Expression
 
-Regular expressions are a powerful tool in most modern programming languages, but are not straightforward. However, we only need a very superficial understanding, and will take it in easy steps.
+Regular expressions are a powerful tool in most modern programming languages (and implemented almost the same across all languages, which is very unusual!), but are not straightforward. However, we only need a very superficial understanding, and will take it in easy steps.
 
 There are four parts to the input text, where each part is either an object or not. Looking at the first one, it breaks up like this:
 
@@ -39,7 +39,7 @@ IN TO  not object
 BIG BOX    object
 ```
 
-All commands will alternate like that (Quest cannot handle commands without a separator between objects). So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has a match the start of the input text, and a $ at the end. Each of the above parts then goes into brackets, so we end up like this:
+All commands will alternate like that (Quest cannot handle commands without a separator between objects). So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has to match the start of the input text, and a $ at the end. Each of the above parts then goes into brackets, so we end up like this:
 
 ```
 /^
@@ -104,21 +104,21 @@ The first and third are easy, we just want to ignore them (by the way, if you wa
 
 The other two we need to tell Quest where to look and whether multiple objects are allowed. This is done with attributes called "scope" and "multiple". The "multiple" just needs to be set to true if multiples are allowed, or false (or omitted) otherwise.
 
-For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `IsHeldNotWorn`, `isWorn`, `isPresent`, `isHere`, `isReachable` and `isVisible`. Note that these are functions, not strings, so no quote marks:
+For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `IsHeldNotWorn`, `isWorn`, `isPresent`, `isHere`, `isReachable` and `isVisible`. Note that these are functions of the parser object:
 
 ```
 [
   {ignore:true},
-  {scope:isHeld, multiple:true},
+  {scope:parser.isHeld, multiple:true},
   {ignore:true},
-  {scope:isPresent, attName:"container"},
+  {scope:parser.isPresent, attName:"container"},
 ]
 ```
 
 You can add your own scope testing functions very easily. Here is an example that tests if the item is in a location called "spellbook".
 
 ```
-isLearntSpell = function(item) {
+parser.isLearntSpell = function(item) {
   return (item.loc == "spellbook");
 };
 ```
@@ -147,6 +147,7 @@ There are various options for an object. Some will allow you to prioritise some 
 
 How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
 
+
 # Command scripts
 
 I am using the Quest terminology of "scripts", that is not so common in JavaScript - despite the name!
@@ -159,9 +160,9 @@ The simplest way is to use a property of the items (see also the [tutorial](http
 
 Note that the parser will give higher priority to command-item matches where the item has the correct attribute.
 
-The value of this attribute can be a string or function (equivalent to a script in Quest 5), and can varying from item to item, even for the same command.
+The value of this attribute can be a string or function (equivalent to a script in Quest 5), and can vary from item to item, even for the same command.
 
-You can specify which attribute the command should use with the "attName" attribute of the command; if you do not it will use the name of the command, in lower case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
+You can specify which attribute the command should use with the "attName" attribute of the command; if you do not it will use the name of the command, in lower-case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
 
 If the attribute is a string, it will be printed. If it is a function, the function will be called. Otherwise an error message will be displayed.
 
@@ -173,7 +174,7 @@ Here is the "Look at" command. The "attName" attribute is set to "examine", so i
     attName:'examine',
     objects:[
       {ignore:true},
-      {scope:isPresent}
+      {scope:parser.isPresent}
     ]
   }),
 ```
@@ -185,7 +186,7 @@ If the command was called "Examine", we could omit the "attName" attribute:
     regex:/^(x|look at|examine) (.+)$/,
     objects:[
       {ignore:true},
-      {scope:isPresent}
+      {scope:parser.isPresent}
     ]
   }),
 ```
@@ -197,7 +198,7 @@ What happens if an item has no attribute? You need to include a default to handl
     regex:/^(take|get|pick up) (.+)$/,
     objects:[
       {ignore:true},
-      {scope:isHere, multiple:true},
+      {scope:parser.isHere, multiple:true},
     ],
     defmsg:function(char, item) {
       return "You can't take that!";
@@ -212,7 +213,7 @@ This does exactly the same:
     regex:/^(take|get|pick up) (.+)$/,
     objects:[
       {ignore:true},
-      {scope:isHere, multiple:true},
+      {scope:parser.isHere, multiple:true},
     ],
     defmsg:"You can't take that!",
   }),
@@ -251,7 +252,7 @@ createItem("knife",
 
 In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter. The "take" attribute is done in the TAKEABLE template.
 
-If the command allows multiple items, Quest will first go through each one and try it. If any one of them results is a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier, and add "prefix(item, isMultiple) + " to the output so the object name gets added if there is more than one object.
+If the command allows multiple items, Quest will first go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier, and add "prefix(item, isMultiple) + " to the output so the object name gets added if there is more than one object.
 
 We can easily allow the player to tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work (behind the scenes two new commands will be created to handle that).
 
@@ -260,7 +261,7 @@ We can easily allow the player to tell an NPC to use the this command too, just 
 
 The most flexible method, this attaches a custom function to the command itself. If your command requires two or more objects, you will need to use this method.
 
-**The objects list of lists**
+**The 'objects' list of lists**
 
 It takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the player has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
 ```
@@ -325,7 +326,7 @@ The first part of the code sets up some variables. Then we handle the container,
 
 Then we go through each item in turn, testing if the character will do it, checking if the container will accept it.
 
-Note that the `msg` commands all start with a prefix. If the player types PUT ALL IN BOX, the prefix will be used, added before each response so the player know what it relates too.
+Note that the `msg` commands all start with a prefix. If the player types PUT ALL IN BOX, the prefix will be used, added before each response so the player know what it relates to.
 
 Note that to move the object we use its `moveFromTo` function. For most objects, this just sets the "loc" attribute to the destination, but some objects may work differently. For example, COUNTABLE objects need to add the count to the destination and deduct it from the source.
 
@@ -336,9 +337,9 @@ The command, then, is just this:
     regex:/^(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
     objects:[
       {ignore:true},
-      {scope:isHeld, multiple:true},
+      {scope:parser.isHeld, multiple:true},
       {ignore:true},
-      {scope:isPresent, attName: "container"},
+      {scope:parser.isPresent, attName: "container"},
     ],
     script:function(objects) {
       return handlePutInContainer(game.player, objects);
@@ -354,11 +355,11 @@ Then we can add two more commands to handle instructing an NPC:
   new Cmd('NpcPut/in1', {
     regex:/^(.+), ?(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
     objects:[
-      {scope:isHere, attName:"npc"},
+      {scope:parser.isHere, attName:"npc"},
       {ignore:true},
-      {scope:isHeld, multiple:true},
+      {scope:parser.isHeld, multiple:true},
       {ignore:true},
-      {scope:isPresent, attName: "container"},
+      {scope:parser.isPresent, attName: "container"},
     ],
     script:function(objects) {
       var npc = objects[0][0];
@@ -374,11 +375,11 @@ Then we can add two more commands to handle instructing an NPC:
   new Cmd('NpcPut/in2', {
     regex:/^tell (.+) to (put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
     objects:[
-      {scope:isHere, attName:"npc"},
+      {scope:parser.isHere, attName:"npc"},
       {ignore:true},
-      {scope:isHeld, multiple:true},
+      {scope:parser.isHeld, multiple:true},
       {ignore:true},
-      {scope:isPresent, attName: "container"},
+      {scope:parser.isPresent, attName: "container"},
     ],
     script:function(objects) {
       var npc = objects[0][0];
@@ -420,7 +421,7 @@ new Cmd('Burn', {
   regex:/^(burn) (.+)$/,
   objects:[
     {ignore:true},
-    {scope:isPresent}
+    {scope:parser.isPresent}
   ],
   useThisScriptForNpcs:true,
   script:function(objects) {
