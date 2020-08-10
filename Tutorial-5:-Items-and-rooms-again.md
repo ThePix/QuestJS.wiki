@@ -25,7 +25,7 @@ createItem("light_switch", SWITCHABLE(true), {
 
 The light switch gets the SWITCHABLE template, and is sent `true` so the switch will be on at the start, so we can see if it works. It is otherwise pretty simple.
 
-The basement has a "lightSource" function. By default a room's "lightSource" function just returns LIGHT_FULL - the room is lit. For the basement, it returns `LIGHT_FULL` if the switch is on, and `LIGHT_NONE` otherwise (these are integer constants, which allows for a range of lighting levels, but may be a Boolean one day!).
+The basement has a "lightSource" function. By default a room's "lightSource" function just returns LIGHT_FULL - the room is lit. For the basement, it returns `World.LIGHT_FULL` if the switch is on, and `World.LIGHT_NONE` otherwise (these are integer constants, which allows for a range of lighting levels, but may be a Boolean one day!).
 
 There is also a "darkDesc", a description that will get used when the room is dark.
 
@@ -40,12 +40,12 @@ createRoom("basement", {
     isHidden:function() { return false; }
   }),
   lightSource:function() {
-    return w.light_switch.switchedon ? LIGHT_FULL : LIGHT_NONE;
+    return w.light_switch.switchedon ? World.LIGHT_FULL : World.LIGHT_NONE;
   }
 });
 ```
 
-> JavaScript has a conditional operator denoted by a question mark and a colon If the condition before the question mark is `true`, the value left on the colon is returned, otherwise the value on the right is. In the above code, if `w.light_switch.switchedon` is true, then `LIGHT_FULL` is the result, otherwise `LIGHT_NONE` is the result.
+> JavaScript has a conditional operator denoted by a question mark and a colon. If the condition before the question mark is `true`, the value left on the colon is returned, otherwise the value on the right is. In the above code, if `w.light_switch.switchedon` is true, then `World.LIGHT_FULL` is the result, otherwise `World.LIGHT_NONE` is the result.
 
 We also need an exit down from the kitchen to the basement, with a trapdoor object.
 
