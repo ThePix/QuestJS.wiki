@@ -21,7 +21,9 @@ The specification can be found [here](http://www.firthworks.com/roger/cloak/inde
 * The message reads either “You have won” or “You have lost”, depending on how much it was disturbed by the player while the room was dark.
 * The act of reading the message ends the game.
 
-As you can see, there is really not much to it! So how would one go about creating that in Quest 6?
+As you can see, there is really not much to it! And in fact, it is really a bit vague in parts; in my opinion it would be better ifit stated exactly what should happen - even going so far as giving a handful of walk-throughs with the expected responses. The Quest 5 documentation discusses where it is less clear; I am adopting the same understanding here as there.
+
+So how would one go about creating that in Quest 6?
 
 
 # The settings.js file
@@ -175,9 +177,9 @@ The cloakroom is only complicated in its "desc" attribute which returns a string
     })
 
 
-# The data.js file - top
+# The data.js file - bar
 
-
+The bar is a bit more complicated. Note that the message has a turnscript attached and is used to track the win or lose status.
 
     createRoom("bar", {
       desc:function() {
