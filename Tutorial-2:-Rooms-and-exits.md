@@ -3,7 +3,7 @@
 
 ### Room descriptions
 
-If you look back at the room, you will see it has a "desc" attribute; the description the player sees when entering the room. As with the "examine" attribute of the player, this can be a string or a function. If it is just a string, we can fake objects in the room. Change it to this:
+If you look back at the room, you will see it has a "desc" attribute; the description the player sees when entering the room. As with the "examine" attribute of the player, this can be a string or a function (that returns a string). If it is just a string, we can fake objects in the room. Change it to this:
 
 ```
 createRoom("lounge", {
@@ -17,7 +17,7 @@ Now go back to your browser, refresh/reload the page, and try to look at the TV.
 It's just scenery.
 ```
 
-That is much better than being told it does not exist when the player can see it right there in the description, but we do not have to go to the effort of actually creating the object.
+That is much better than being told it does not exist when the player can see it right there in the description, but we do not have to go to the effort of actually creating the object (though it would be better if you _did_ create the object).
 
 
 ### A second room
@@ -96,6 +96,6 @@ createRoom("kitchen", {
 
 Here we are giving the exit the name of the destination as usual, but also a dictionary of further options. Using a dictionary to hold options is very useful because you can just put in the ones you are interested in. If later, say in Quest 6.1, more options are added, all your existing exits will still work using their original dictionaries. You will find many functions in Quest 6 will take a dictionary of options.
 
-In this case the exit will sometimes be locked and sometimes unlocked. For now, just true changing the "locked" attribute between `true`and `false` to confirm it works - we will look at unlocking it in the game later.
+In this case the exit will sometimes be locked and sometimes unlocked. For now, just try changing the "locked" attribute between `true`and `false` to confirm it works - we will look at unlocking it in the game later.
 
 Continue to [items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)...
