@@ -1,9 +1,12 @@
 ... Continued from [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again).
 
-The player has a problem that if the basement is dark, she cannot see the light switch to turn it on. We will give her a torch. This illustrates that we can combine templates; the torch is both TAKABLE and SWITCHABLE.
+
+### A simple torch
+
+The player has a problem that if the basement is dark, she cannot see the light switch to turn it on. We will give her a torch. This illustrates that we can combine templates; the torch is both TAKEABLE and SWITCHABLE.
 
 ```
-createItem("torch", TAKABLE(), SWITCHABLE(false), {
+createItem("torch", TAKEABLE(), SWITCHABLE(false), {
   loc:"lounge",
   examine:"A small black torch.",
   alt:["flashlight"],
@@ -27,11 +30,14 @@ createItem("torch", TAKABLE(), SWITCHABLE(false), {
 
 > Unlike scripts in Quest 5, a JavaScript function can be sent parameters and can return a value, as the "byname" function does here.
 
-We have a couple of functions here. The "lightSource" function we saw in the basement. Items by default return LIGHT_NONE; we want the torch to return LIGHT_FULL when it is turned on.
+We have a couple of functions here. The "lightSource" function we saw in the basement. Items by default return World.LIGHT_NONE; we want the torch to return World.LIGHT_FULL when it is turned on.
 
-The "byname" is what Quest 6 uses to decide what to call an item. It takes one parameter, a dictionary, which can contain any number of options. The first is article and can be "DEFINITE" (to indicate "the"), INDEFINITE (to indicate "a"), or absent (nothing to be added). The second parameter in "modified", and if true it means Quest wants any modifier added to the name. In this case we want "providing light" added.
+The "byname" is what Quest 6 uses to decide what to call an item. It takes one parameter, a dictionary, which can contain any number of options. In this instasnce, the first is "article" and can be "DEFINITE" (to indicate "the"), INDEFINITE (to indicate "a"), or absent (nothing to be added). The second parameter in "modified", and if `true` it means Quest wants any modifier added to the name. In this case we want "providing light" added.
 
 You should now be able to grab the torch, open the trapdoor, go down to the basement and turn on the light.
+
+
+### A torch that runs down
 
 Let us suppose the torch has limited power, and will die after so many turns. We need a turnscript! A turnscript is something that can exist on its own, but they can also be attached to other things. We will attach ours to the torch. In fact, we add four new attributes: three functions and two numbers.
 
