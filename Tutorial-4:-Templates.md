@@ -1,6 +1,6 @@
 ... Continued from [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items).
 
-Templates are how we give items a set of attributes. They work like types in Quest 5. And are nothing like templates in Quest 5!
+Templates are how we give items a set of attributes. They work like types in Quest 5 - and are nothing like templates in Quest 5!
 
 _Technical note: JavaScript is an object-orientated language (though its use of prototypes is very unusual and many say the way it is object-orientated sucks big time), so we could create a class for each type, and have sub-classes, etc. This turns out to be a bit clumsy when it comes to setting attributes. We would send out custom attributes to the constructor, which would then pass them to the super constructor. And then it would overwrite the attributes itself. That is by no means insurmountable, but templates seems to offer a simpler way forward._
 
@@ -21,7 +21,7 @@ Add this to an item to allow it to be picked up.
 
 ### WEARABLE(layer, slots)
 
-Add this to have an item takeable and wearable. Quest 6 uses the same concept of layers and slots as Quest 5. The layer should be a number, and might be 1 for underwear, 2 for shirt and trousers and 3 for a coat. Slots should be an array of body locations that the item covers. A character can only where one item is a slot in each layer, and cannot wear or remove items in lower layers in a slot if wearing a garment at a higher layer in the same slot (so could not take off a shirt whilst wearing a coat).
+Add this to have an item takeable and wearable. Quest 6 uses the same concept of layers and slots as Quest 5. The layer should be a number, and might be 1 for underwear, 2 for shirt and trousers and 3 for a coat. Slots should be an array of body locations that the item covers. A character can only wear one item in a slot in each layer, and cannot wear or remove items in lower layers in a slot if wearing a garment at a higher layer in the same slot (so could not take off a shirt whilst wearing a coat).
 
 You can alternatively just use `WEARABLE()` to ignore the system altogether.
 
