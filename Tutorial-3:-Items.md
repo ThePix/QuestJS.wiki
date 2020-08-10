@@ -32,7 +32,7 @@ createItem("ornate_doll", TAKEABLE(), {
 
 Note that the name cannot include spaces, so we give the proper name in the alias attribute. The doll's location is the name of the cabinet, not the alias.
 
-You can use more than one template. These boots use both TAKEABLE and WEARABLE (in fact, TAKEABLE is implicit in WEARABLE, so is not required):
+These boots use WEARABLE (TAKEABLE is implicit in WEARABLE, so is not required):
 
 ```
 createItem("boots", TAKEABLE(), WEARABLE(), {
@@ -54,6 +54,6 @@ createItem("Lara", NPC(true), {
 });
 ```
 
-Note that NPC should be sent `true` for a female NPC, `false` for male; this will set up the pronouns correctly (but you could override that and set your own value if desired). Also, "properName" is set to `true`, so Mary never gets "a" or "the" before her name.
+Note that NPC should be sent `true` for a female NPC, `false` for male; this will set up the pronouns correctly (but you could override that and set your own value if desired). Also, "properName" is set to `true`, so Lara never gets "a" or "the" before her name.
 
 Continues in [templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates).
