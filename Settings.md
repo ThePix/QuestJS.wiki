@@ -69,13 +69,13 @@ This less so:
 
 ```
 settings.roomTemplate = [
-  "%",
+  "{hereDesc}",
   "{objectsHere:You can see {objects} here.}",
   "{exitsHere:You can go {exits}.}",
 ]
 ```
 
-This defines what the player sees on entering a room (or typing LOOK). Each entry in the array will be a paragraph of text. The percentage sign, %, indicates the description for the room. The second line is a list of objects here, the third line a list of possible exits (but the text processor directives mean that these are only used if there is something to list).
+This defines what the player sees on entering a room (or typing LOOK). Each entry in the array will be a paragraph of text, and they all use the text processor. The first line gives the description for the room (the text processor directive `hereDesc` should not be used in any other context). The second line is a list of objects here, the third line a list of possible exits (but the text processor directives mean that these are only used if there is something to list).
 
 
 ### Game play settings
