@@ -10,9 +10,9 @@ You need a text editor to create games. You can use Notepad on Windows, and Mac 
 The first step is getting the files you need, so we will do that first. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
 
 
-Because this is under development, there are a few test games included that we can delete. Each has a file and a folder, and both need to be deleted: "game-banks", "game-ee", "game-rpg", "game-eg" (though you might want to keep this last one; it is the example game, so might be useful for seeing how somethings are done).
+Because this is under development, there are a few test games included that we can delete. Each has a file and a folder, and both need to be deleted. The file is named "page-???" and the folder "game-???". You need to keep file "page.html" and the folder "game" you might want to keep "page-eg.html" and the folder "game-eg" as they are the example game, and you may find it useful to refer to them.
 
-The lib folder you need; it contains a whole load of code that you will not need to ever touch (which is not to say you _cannot_ edit it). The images folder has images in it; you will probably want to add your own images and delete the existing ones, but leave them for now. The lang folder has all the language code - currently only English. You need this one too.
+The "lib" folder you need; it contains a whole load of code that you will not need to ever touch (which is not to say you _cannot_ edit it). The "images" folder has images in it; you will probably want to add your own images and delete the existing ones, but leave them for now. The "lang" folder has all the language code - currently only English. You need this one too.
 
 The game folder is where your game lives. It already has some files, this is where you create your world. You should see "settings.js", which obviously has settings, "data.js", where we create the rooms and items in your world, and "code.js", where any supporting code can go. There is also "style.css" which controls the interface - fonts, colours, etc.
 
@@ -21,7 +21,7 @@ The game folder is where your game lives. It already has some files, this is whe
 
 We will create a very simple world, with just the player in a room, and check all is working right.
 
-Open up "data.js", and you should find a player object already there. The "loc" - the location - is set to "lounge", and there is a single room, the loinge, in there:
+Open up "data.js", and you should find a player object already there. The "loc" - the location - is set to "lounge", and there is a single room, the lounge, in there:
 
 ```
 "use strict"
@@ -44,7 +44,7 @@ As you can see, we use the `createItem` function to create an item (anything tha
 There is a lot of punctuation in JavaScript and we need to get it right. We will go through it, building it up to see why it is there. The `createItem` function has a parameter list that starts and ends with parentheses. 
 
 ```
-  createItem();
+  createItem()
 ```
 
 Also worth pointing out that strings in JavaScript can use either single or double quotes, but you need the same at each end!
@@ -64,17 +64,17 @@ The name part of a name-value pair must be a string, composed of letters, digits
 ```
 createItem("me", PLAYER(), {
   loc:"lounge",
-  regex:/^me|myself|player$/,
+  regex:/^(me|myself|player)$/,
   examine: "Just a regular guy.",
   hitpoints:100,
 })
 ```
 
-Note that you need a comma between each name-value pair. If each pair is on a line on its own, I also add one after the last pair, though it is nit required.
+Note that you need a comma between each name-value pair. If each pair is on a line on its own, I also add one after the last pair, though it is not required (it is annoying when you add another line and realise you have forgotten it).
 
 The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. 
 
-Regular expressions are very power tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are anchors; they say that this must match the start and the end (otherwise "me" could match "meths-drinking tramp"). So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars.
+Regular expressions are very powerful tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are anchors; they say that this must match the start and the end (otherwise "me" could match "meths-drinking tramp"). So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars and inside parenthesis.
 
 The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script).
 
