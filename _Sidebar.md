@@ -81,6 +81,7 @@
 
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
+* [Creating objects on the fly](Creating-objects-on-the-fly)
 * [Outstanding features](Outstanding-Features)
 * [Scope](Scope)
 * [Save/load](Save-Load)
