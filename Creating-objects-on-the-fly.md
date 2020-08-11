@@ -1,0 +1,24 @@
+# Background
+
+Secure JavaScript (i.e., JavaScript that gives the least risk to the user) cannot convert a string to a script. An obvious result is that you cannot use the `eval` function, which is in both Quest 5 and JavaScript. That is not much of a big deal. What is a big problem is that if you save an object during play, when that object is loaded into the game again, none of its scripts will work.
+
+The solution to that is an entirely different approach to saving games, which is a little more restricted - you cannot have objects that change their scripts for example - but does allow an author to update her game and players to then load an old save game into the new version. However, the new save system does not allow new objects to be created.
+
+So what are we to do if we want to create an item?
+
+# Cloning
+
+While you cannot create a completely new item, you can create a clone of an existing one. A shop is a great example of when this is useful. Rather than have the player buy the only bottle of milk in the shop, clone the bottle of milk, and give that to the player.
+
+What is the difference? Well, behind the scenes a clone gets its scripts by copying them from the prototype, so there is no security risk. For authors, the difference is that you need to have a prototype set up in advance.
+
+To clone an object, use the `cloneObject` function. This takes three parameters, the prototype, the name of the location to put the clone in and a name for the prototype. In fact the location and name are optional; if no name is given a new one is generated based on the name of the prototype (but will be unique). The function returns the clone.
+
+Clones are not exact copies; these attributes will be different:
+
+* name: Each clone will have a unique name
+* clonePrototype: Set to the prototype (if you clone a clone, this will be set to the original clone)
+* loc: Set to the location specified when the clone was created (undefined if none was set)
+* getSaveString: This attribute is used when saving the game, and is different for clones
+
+You can, of course, modify the clone once it has been created (but do not change any scripts).
