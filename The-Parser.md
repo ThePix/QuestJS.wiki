@@ -43,11 +43,11 @@ You can use the arrow keys with shift as a short hand for the four cardinal dire
 
 ### Context sensitive
 
-The parser will attempt to guess what object the player referred to in two ways. It first looks for objects in the command's scope; for example, the REMOVE command has a scope of "isWorn", so the parser will look first at items that are worn, before falling back on any object visible if that fails. If a command has multiple objects, each can be given its own scope.
+The parser will attempt to guess what object the player referred to in two ways. It first looks for objects in the **command's scope**; for example, the REMOVE command has a scope of "isWorn", so the parser will look first at items that are worn, before falling back on any object visible if that fails. If a command has multiple objects, each can be given its own scope.
 
-Secondly the parser will give priority to certain objects. It gives higher priority if the item has the right attribute. If you are in a room with a "garage key" and a "garage door", and type OPEN GARAGE, the parser will assume you mean the door, because that has an "open" attribute.
+Secondly the parser will give priority to certain objects. It gives higher priority if the item has the right **attribute**. If you are in a room with a "garage key" and a "garage door", and type OPEN GARAGE, the parser will assume you mean the door, because that has an "open" attribute.
 
-In the `objects` attribute of a command, you can give an "items" attribute, and list the names of items to take priority; this will give the item a score of 14. Otherwise, an item with an exact match (name or regex) gets a score of 8, whilst a partial match with the alias (first few letters) scores 4. Items with the right attribute (as set with "attName" on the `objects`) get a bonus of 6. Items can be given an innate bonus by giving them a parsePriority attribute.
+In the `objects` attribute of a command, you can give an **"items"** attribute, and list the names of items to take priority; this will give the item a score of 14. Otherwise, an item with an exact match (name or regex) gets a score of 8, whilst a partial match with the alias (first few letters) scores 4. Items with the right attribute (as set with "attName" on the `objects`) get a bonus of 6. Items can be given an innate bonus by giving them a **parsePriority** attribute (or set to a negative number if you want the parser to favour every other object).
 
 This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the player can type M,GET M and the parse will understand that Mary should get the map.
 
