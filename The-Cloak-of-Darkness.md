@@ -8,6 +8,8 @@ There are two version written for Quest. For Quest 3.5, see [here](http://www.fi
 
 A version for Quest 5 can be found [here](http://docs.textadventures.co.uk/quest/cloak_of_darkness.html), and I will be freely coping from that here (I wrote it, so I am allowed to!).
 
+The game can be found [here](http://textadventures.co.uk/games/view/y02ja5kbyuccmbcelrooza/cloak-of-darkness).
+
 
 # The Specification
 
