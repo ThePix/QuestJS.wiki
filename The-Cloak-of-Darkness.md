@@ -4,11 +4,11 @@ IFWiki says of it:
 
 _This adventure is a tiny adventure designed to be easy to port to a given Authoring system. It is, if you will, the interactive fiction equivalent of “Hello, world!”_
 
-There are two version written for Quest. For Quest 3.5, see [here](http://www.firthworks.com/roger/cloak/quest/index.html), source code [here](http://www.firthworks.com/roger/cloak/quest/source.html)); this was written in October 2003 and if you look at the source code you will see it is very different to the version of Quest that we know today.
+There are three versions written for Quest. For Quest 3.5, see [here](http://www.firthworks.com/roger/cloak/quest/index.html), source code [here](http://www.firthworks.com/roger/cloak/quest/source.html)); this was written in October 2003 and if you look at the source code you will see it is very different to the version of Quest that we know today.
 
 A version for Quest 5 can be found [here](http://docs.textadventures.co.uk/quest/cloak_of_darkness.html), and I will be freely coping from that here (I wrote it, so I am allowed to!).
 
-The game can be found [here](http://textadventures.co.uk/games/view/y02ja5kbyuccmbcelrooza/cloak-of-darkness).
+The Quest 6 version can be found [here](http://textadventures.co.uk/games/view/y02ja5kbyuccmbcelrooza/cloak-of-darkness).
 
 
 # The Specification
@@ -23,7 +23,7 @@ The specification can be found [here](http://www.firthworks.com/roger/cloak/inde
 * The message reads either “You have won” or “You have lost”, depending on how much it was disturbed by the player while the room was dark.
 * The act of reading the message ends the game.
 
-As you can see, there is really not much to it! And in fact, it is really a bit vague in parts; in my opinion it would be better ifit stated exactly what should happen - even going so far as giving a handful of walk-throughs with the expected responses. The Quest 5 documentation discusses where it is less clear; I am adopting the same understanding here as there.
+As you can see, there is really not much to it! And in fact, it is really a bit vague in parts; in my opinion it would be better if it stated exactly what should happen - even going so far as giving a handful of walk-throughs with the expected responses. The Quest 5 documentation discusses where it is less clear; I am adopting the same understanding here as there.
 
 So how would one go about creating that in Quest 6?
 
@@ -98,7 +98,7 @@ There are six sections to this. The first creates a new function that we can use
 
 # The data.js file - player
 
-The player object is pretty much the default, except thelocation has been changed. We also have the cloak object, a WEARABLE, set to be already worn.
+The player object is pretty much the default, except the location has been changed. We also have the cloak object, a WEARABLE, set to be already worn.
 
     createItem("me", PLAYER(), {
       loc:"lobby",
@@ -115,7 +115,7 @@ The player object is pretty much the default, except thelocation has been change
 
 # The data.js file - lobby
 
-The lobby is the first room, and the introductory text is here as the "beforeFirstEnter" attribute (I could have done that in settings.intro, but I prefer to keep story text out of there). The exit north is notablre because you cannot go that way - the "use" attribute prints a message and returns `false`. There is also an "onSmell" attribute that will be used if the player does SMELL.
+The lobby is the first room, and the introductory text is here as the "beforeFirstEnter" attribute (I could have done that in settings.intro, but I prefer to keep story text out of that file). The exit north is notable because you cannot go that way - the "use" attribute prints a message and returns `false`. There is also an "onSmell" attribute that will be used if the player does SMELL.
 
     createRoom("lobby", {
       desc:"There is something oppressive about the {cloakHere:dark:dingy} {once:room}{notOnce:foyer}; a presence in the air that almost suffocates you. It's former glory has all but faded, the walls still sport old posters from productions that ended over twenty years ago. Paint is peeling, dust is everywhere and it smells decidedly musty. You can see doors to the north, west and south.",
@@ -240,13 +240,9 @@ The bar is a bit more complicated. Note that the message has a turnscript attach
 
 
 
-
-
-
-
 # The data.js file - ubiquitous item
 
-Some players will try to examine the walls. We do not want Quest to say there are no walls, so we will implement them. Each has a special "isAtLoc" function that will return true if the location is a room and it is the parser wanting to know. Add any synonyms you can think of - “carpet” for example - (no need to set them all to be scenery).
+Some players will try to examine the walls. We do not want Quest to say there are no walls, so we will implement them. Each has a special "isAtLoc" function that will return `true` if the location is a room and it is the parser wanting to know (i.e., `situation === world.PARSER`; this means there is no need to set them all to be scenery). Add any synonyms you can think of - “carpet” for example. 
 
     createItem('walls', {
       examine:function() {
@@ -296,14 +292,9 @@ Some players will try to examine the walls. We do not want Quest to say there ar
 
 
 
-
-
-
-
-
 # The data.js file - commands
 
-There is one new command - HANG UP. All the swcript does is check for various situations where it would fail. If it gets to the end, the object is put on the hook.
+There is one new command - HANG UP.
 
     commands.push(new Cmd('HangUp', {
       regex:/^(hang up|hang) (.+)$/,
@@ -329,9 +320,9 @@ There is one new command - HANG UP. All the swcript does is check for various si
       }  
     }))
 
+There are three attributes to note here. The first is "regex"; this is a regular expression that Quest needs to match against the player's input for the command to be used. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case ignore the first, and treat the second as an object, looking first for something the player is holding. It is worth noting that this allows Quest 6 to make educated guesses about what the player is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, Quest 6 will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
 
+The script checks for various situations where it would fail. If it gets to the end, the object is put on the hook.
 
-
-
-
+More details on commands can be found [here](https://github.com/ThePix/QuestJS/wiki/Creating-Commands)
 
