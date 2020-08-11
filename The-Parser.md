@@ -50,3 +50,8 @@ Secondly the parser will give priority to certain objects. It gives higher prior
 In the `objects` attribute of a command, you can give an "items" attribute, and list the names of items to take priority; this will give the item a score of 14. Otherwise, an item with an exact match (name or regex) gets a score of 8, whilst a partial match with the alias (first few letters) scores 4. Items with the right attribute (as set with "attName" on the `objects`) get a bonus of 6. Items can be given an innate bonus by giving them a parsePriority attribute.
 
 This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the player can type M,GET M and the parse will understand that Mary should get the map.
+
+
+### Debugging
+
+If you are wondering about the parser's decisions, type PARSER during play to turn the debugger on. Now each time you type a command, it will tell you what it is consider as a match for both the command and the candidate objects.
