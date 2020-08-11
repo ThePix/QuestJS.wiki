@@ -8,7 +8,10 @@ The Quest system has been around for twenty years. Quest 6 draws on that experie
 
 What makes Quest 6 different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
 
-**Games run in the browser.** Everyone has a web browser, which means everyone already has all the software they need to run your game. You can just upload the files to your web site, or zip them and upload them to textadventures.co.uk, and it will just work. Also, because the game runs in the browser, not on a server, there is no lag and no timeout, and players can save their game progress on their own PCs to "localStorage".
+**Games run in the browser.** Everyone has a web browser, which means everyone already has all the software they need to run your game.Players can save their game progress on their own PCs to "localStorage". Compared to Quest 5 (and most other systems too):
+
+* Games can be _easily_ uploaded to any web site (as well as textadventures.co.uk)
+* As games run on the player's PC there is no lag and no time-out
 
 **Anything can be customised.** The whole system is written in the same language you create your game in, and the entire framework is part of your game package. Anything you want to change, you can. You can re-write the parser, you can rebuild the interface from scratch or you can just slightly tweak how containers work. It is all there for you.
 
