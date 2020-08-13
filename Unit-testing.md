@@ -77,3 +77,34 @@ That said, there will be several files that belong to the Quest 6 libraries and 
 If you double click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly hat needs to be tested.
 
 Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
+
+
+# Testing random events
+
+What do you do if your game has randomness? For an RPG, combat may depending on the roll of virtual dice, which can make testing tricky. How can you check the outcome if it cannot be predicted?
+
+The trick is to re-write the `random.int` function, so it is predictable. If the code below, the `random.int` function returns the first element of an array, removing that from the array.
+
+    random.buffer = []
+  
+    random.int = function() {
+      return random.buffer.shift()
+    }
+
+In the tests, you first load up the array with some values, then check what is produced when they are used:
+
+    test.title("Random");
+    random.buffer.push(4)
+    random.buffer.push(19)
+    test.assertEqual(4, random.int())
+    test.assertEqual(19, random.int())
+
+All of this should be inside the `test.tests` function.
+
+Note that all the functions in `random` ultimately use the `random.int` function, so that is the only one you need to re-write. For example:
+
+    random.buffer.push(3)
+    random.buffer.push(8)
+    test.assertEqual(11, random.dice('2d6'))
+
+This also illustrates that `random.int` will return any number given, whether it makes sense or not. In this example you roll a 3 and an 8 on a six-sided dice!
