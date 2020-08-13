@@ -1,6 +1,6 @@
-For my own peace of mind, I have developed a unit testing regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected.
+For my own peace of mind, I have developed a _unit testing_ regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected.
 
-This means that if I discover a better way to do something, after I have implemented it, I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you should consider too.
+This means that if I discover a better way to do something, after I have implemented it I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you should consider too.
 
 Your tests should go in a file called "game/tests.js". When you come to release your game, set settings.test to false in "game/settings.js", and then you can skip the file from your game package (and "lib/test-lib.js").
 
@@ -21,7 +21,7 @@ The `test.title` function just says what this section of the tests is. If you ge
 
 The `test.assertCmd` function runs the command, and compares the output with what was expected. The first parameter is the command, just as the player might type it. The second parameter is the expected response, and can be either a string for an exact match or a regular expression. It can also be an array of strings and/or regular expressions for commands that output more than one paragraph, as in the third one above.
 
-You should test failures too! It is important that you test that the player cannot do things she should not. In the second test above, we are testing the player cannot get the knife.
+_You should test failures too!_ It is important that you test that the player cannot do things she should not be able to, and that the game gives a sensible response. In the second test above, we are testing the player cannot get the knife she is already carrying.
 
 
 ### Menus
@@ -35,17 +35,17 @@ To handle a menu, you must first set `test.menuResponseNumber` to the number of 
 
 ### Cheating...
 
-Often you will only be interested in the first one or two paragraphs that get out put (you do not really want to test the list of objects and the list of exits every time you move to another room), so we have the `padArray` function. This takes an array of strings you do want to test, and adds a set number of generic arrays that match anything.
+Often you will only be interested in the first one or two paragraphs that get output (you do not really want to test the list of objects and the list of exits every time you move to another room), so we have the `padArray` function. This takes an array of strings you do want to test, and adds a set number of generic arrays that match anything.
 
 ```
   test.assertCmd("e", test.padArray(["The kitchen is very messy."], 2));
 ```
-You need to think carefully when this is appropriate to use; it is kind of cheating tests.
+You need to think carefully when this is appropriate to use; it is kind of cheating the tests.
 
 
 ### Other than commands
 
-You can also just test the game state or the product of a function. Here is an example that tests locking and hiding exits. The `test.assertEqual` compares an expected value against the actual value, while `test.assertMatch` compares a regular expression against a string. Note that it is often help to set up the situation first.
+You can also just test the game state or the product of a function. Here is an example that tests locking and hiding exits. The `test.assertEqual` compares an expected value against the actual value, while `test.assertMatch` compares a regular expression against a string. Note that it is often helpful to set up the situation first.
 ```
   test.title("Lock and hide");
   const room = w.far_away;
@@ -62,7 +62,9 @@ You can also just test the game state or the product of a function. Here is an e
 
 ### Limitations
 
-In an idea world, the game would reset after each test. This makes testing easier as you know the game state at that point. I culd not work out asuitable way to do that, which means you need to track the state to some degree.
+In an idea world, the game would reset after each test. This makes testing easier as you know the game state at that point. I could not work out a suitable way to do that, which means you need to track the state to some degree.
+
+Sometimes it will complains that two strings are different, but they look identical to you. Web browsers collapse multiple spaces to show just one, so the most likely reason is one of the strings has two or more spaces together. It could also be that there is a character that does not get displayed. If you are struggling, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
 
 ### Code Coverage
 
@@ -72,18 +74,18 @@ Once you have your testing in place, you might wonder how much of your code you 
 
 Files with a lot of red in the bar need more testing!
 
-That said, there will be several files that belong to the Quest 6 libraries and other libraries. In the image above, the file at the top that is nearly all red in JQuery; it is not mine, it is from a well-established library, so I can safely ignore it.
+That said, there will be several files that belong to the Quest 6 libraries and other libraries. In the image above, the file at the top that is nearly all red is JQuery; it is not mine, it is from a well-established library, so I can safely ignore it.
 
-If you double click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly hat needs to be tested.
+If you double-click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly hat needs to be tested.
 
 Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
 
 
 # Testing random events
 
-What do you do if your game has randomness? For an RPG, combat may depending on the roll of virtual dice, which can make testing tricky. How can you check the outcome if it cannot be predicted?
+What do you do if your game has randomness? For an RPG, combat may depend on the roll of virtual dice, which can make testing tricky. How can you check the outcome if it cannot be predicted?
 
-The trick is to re-write the `random.int` function, so it is predictable. If the code below, the `random.int` function returns the first element of an array, removing that from the array.
+The way to do this is to re-write the `random.int` function, so it is predictable. In the code below, the `random.int` function returns the first element of an array, removing that from the array.
 
     random.buffer = []
   
