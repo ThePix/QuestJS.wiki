@@ -107,6 +107,10 @@ The `random` directive will show one of the following options, picked at random:
 ```
 {random:one:two:three}
 ```
+As with Quest 5, The text processor is invoked when text is printed to screen and this means random text will be randomised every time it is printed. That is good if you want some random event to add interest, but not so good if the ball has a random colour each time the player looks at it. In the latter situation, you should invoke the text processor when the item is created, with the `processText` function. This example shows how you could set the examine attribute of a ball:
+
+    examine:processText("The ball is {random:blue:rted:green}.),
+
 
 ### Images
 
