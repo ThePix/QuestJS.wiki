@@ -68,6 +68,71 @@ _activeSpell:_ A weapon can have a single spell or enchantment on it by setting 
 
 
 
+# Skills and spells
+
+These are not Quest 6 objects, so are handled a little different. Note that this means they do not get saved, so do not change their attributes during play.
+
+Skills and spells are added to the game using the `skills.add` function, which takes a `Skill` or `Spell` object. To display properly in the GUI, they need an icon attribute and a tooltip. Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
+
+```
+skills.add(new Skill("Double attack", {
+  icon:"sword2",
+  tooltip:"Attack one foe twice, but at -2 to the attack roll",
+  processAttack:function(attack) {
+    attack.offensiveBonus -= 2
+    attack.attackNumber = 2
+  },
+}))
+```
+
+Here are three spells:
+
+```
+// Example of a spell that affects everyone
+skills.add(new Spell("Fireball", {
+  castingScript:function() {
+    msg("The room is momentarily filled with fire.")
+  },
+  noTarget:true,
+  damage:'2d6',
+  tooltip:"A fireball that fills the room (but does not affect you!)", 
+  getPrimaryTargets:getAll,
+  processAttack:function(attack) {
+    attack.element = "fire";
+  },
+}))
+
+// Example of a spell with a single target
+skills.add(new Spell("Lightning bolt", {
+  castingScript:function() {
+    msg("The room is momentarily filled with fire.")
+  },
+  damage:'3d6',
+  icon:'lightning',
+  tooltip:"A lightning bolt jumps from your out-reached hand to you foe!", 
+  processAttack:function(attack) {
+    attack.element = "storm";
+  },
+}))
+
+// Example of a spell that affects the target, lasting 3 turns
+// The "incompatible" attribute means that casting it will terminate any other spell with a name that ends "skin"
+skills.add(new Spell("Stoneskin", {
+  castingScript:function() {
+    msg("Your skin becomes as hard as stone - and yet still just as flexible.")
+  },
+  ongoing:true,
+  noTarget:true,
+  duration:3,
+  incompatible:[/skin$/],
+  modifyAttack:function(attack) {
+    attack.armourModifier += 2
+  },
+}))
+```
+
+The big practical difference between a skill and a spell is that a skill is related to a weapon (or unarmed) attack and a spell is not. 
+
 
 
 
