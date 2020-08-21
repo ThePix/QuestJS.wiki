@@ -326,3 +326,41 @@ The script checks for various situations where it would fail. If it gets to the 
 
 More details on commands can be found [here](https://github.com/ThePix/QuestJS/wiki/Creating-Commands)
 
+
+# The styles.css file
+
+This is where the style of the page is set - what font to use, the colours, etc. Here is the file contents:
+
+```
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500&display=swap');
+
+body {
+  color: #bbb;
+  background-color:#333;
+  font-family: 'Lora', serif;
+  margin: 0;
+  height: calc(100vh);
+}
+
+#main {
+  border-left: #bbb solid 1px;
+  padding-left: 20px;
+  border-right: #bbb solid 1px;
+  padding-right: 20px;
+}
+
+#textbox {
+  color: #bbb;
+  background-color:#333;
+  font-family: 'Lora', serif;
+  font-size: 12pt;
+}
+
+.inputtext {
+  color: #888;
+}
+```
+
+The first line says that the browser is to download a font to be used on the page. There are then four sections that each start with an identifier (the first starts with "body"), followed by a set of attributes in curly braces. Each of these sets the style for a specific element (and elements that are contained by it).
+
+More on this can be found [here](The-UI).
