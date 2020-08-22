@@ -1,23 +1,31 @@
 # Random functions
 
-### function randomInt(n1, n2)
+### function random.int(n1, n2)
 
 Returns a random number from 0 to n1 if n2 is omitted, or from n1 to n2, inclusive.
 
 
-### function randomChance(percentile)
+### function random.chance(percentile)
 
 Returns true percentile out of 100 times, false otherwise.
 
 
-### function randomFromArray(arr, remove)
+### function random.fromArray(arr, remove)
 
 Returns a random element from the array, or null if it is empty. If `remove` is true, the selected element is removed from the array, prventing it being selected a second time.
 
 
-### function diceRoll(dice)
+### function random.shuffle(arr)
 
-Returns a random number based in the standard RPG dice notation. For example 2d6+3 means roll two six sided dice and add three. Returns null if the string cannot be interpreted. Returns the value (non-random) if dice is a number.
+Returns the given array, in random order using the Fisher-Yates algorithm.
+
+
+### function random.dice(dice)
+
+Loads up a buffer with the given number or array of numbers. The random.int function will grab the first number from the buffer and return that instead of a random number, if there is anything in the buffer. Note that the other random functions all use random.int, so you can use random.prime to force any of them to return a certain value. Note that there is no checking, so random.int(4) could return 7 or even "seven". It is up to you to ensure the numbers you prime the buffer with make sense. This is most useful when testing, as you know in advance what the random number will be.
+
+
+###
 
 # Scope functions
 
