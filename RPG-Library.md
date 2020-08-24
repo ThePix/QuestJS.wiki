@@ -136,3 +136,26 @@ The big practical difference between a skill and a spell is that a skill is rela
 
 
 
+icon and tooltip: Used in the UI.
+
+
+
+processAttack(attack): This function is run when a character performs an attack, before the attack is assigned to a target. For example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`.
+
+modifyAttack(attack): This function is run when a character receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
+
+targetEffect(attack, report, isPrimary, count): This function is run when a character performs an attack, and the attack is assigned to a specific target. The attack object given is a clone of the primary attack (a clone is spawned for each target), so comments should be added to the array `report`, not the attack object. `isPrimary` note if this is a primary target, while `count` indicates which one it is (the first primary target is 0, the first secondary target is likewise 0).
+
+getPrimaryTargets(target): This function should return an array of all the primary targets. The default just returns the given target. You can use a built in function, `getAll` or `getFoes`, or your own.
+
+getSecondTargets(target): This function should return an array of all the primary targets. The default returns an empty array. You can use a built in function, `getAll` or `getFoes`, or your own.
+
+noTarget: If `true`, the parser will not object if the player does not specify a target.
+
+automaticSuccess: A Boolean; if true the effect is automatically applied, otherwise it only applies if the attack roll is successful.
+
+ongoing: This Boolean indicates if the effect is on-going, lasting a number of rounds, rather than instant.
+
+duration: An integer indicating how many rounds an on-going effect will last.
+
+incompatibile: An array of regular expressions. Any activeEffects on the target that match one of these will be terminated if they match (and the effect is successful). In the above examples, casting _Stoneskin_ will cancel _Steelskin_.
