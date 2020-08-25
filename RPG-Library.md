@@ -50,6 +50,12 @@ _getEquippedWeapon:_ A function that returns the currently equipped weapon. By d
 
 _isHostile:_ A function that returns whether the NPC is currently hostile. The default function just returns `true`, so all NPCs are hostile all of the time.
 
+_processAttack(attack):_ This function is run when a character performs an attack, before the attack is assigned to a target. For example, you can use it to track magic points (and set `attack.abort = true` if out).
+
+_modifyAttack(attack):_ This function is run when a character receives an attack; it could be used t make the character immune to fire, for example.
+
+
+
 ### WEAPON
 
 Use this template for weapons, obviously. The important attributes are:
@@ -168,6 +174,8 @@ getSecondTargets(target): This function should return an array of all the primar
 
 onPrimaryFailure(attack): This function will be called for every primary target that is missed. It is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
 
+terminatingScript(item): This function will be called when an on-going spell terminates. It can return a string if it has anything to report.
+
 noTarget: If `true`, the parser will not object if the player does not specify a target.
 
 noWeapon: If `true`, then the skill does not use a weapon. This is automatically set to true for spells.
@@ -207,6 +215,7 @@ attackNumber|yes|no|The number of attacks per target
 armourModifier|yes|yes|This number is added to the armour of all targets.
 armourMultiplier|yes|yes|This number is multiplied with the armour of all targets (before armourModifier is added). Set to zero have a skill ignore armour.
 offensiveBonus|yes|yes|Bonus t the attack roll.
+abort|yes|no|If true, the second stage will not be run (use if, for example, the attacker is out of magic points)
 primaryTargets|yes|no|An array of targets. I suggest not changing.
 secondaryTargets|yes|special|An array of targets. I suggest not changing except that you might want to empty the list if the primary attack fails. Only try to change in second stage in "onPrimaryFailure", which is designed for that purpose.
 element|yes|yes|The magical element the attack uses (fore, frost, etc.).
