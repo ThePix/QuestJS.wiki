@@ -1,31 +1,6 @@
 This is a work in progress, so very much subject to change and no guarantee it will actually work yet.
 
 
-# User Interface
-
-Authors can, of course, set this up however they like, but I envisage two modes, with the player able to choose which they prefer.
-
-### Classic Interface
-
-This is the usual text input. Commands that will hopefully be supported include:
-
-```
-EQUIP SWORD
-ATTACK ORC
-CAST DARKNESS
-CAST SHOCKBOLT AT GOBLIN
-
-ENCHANT SWORD
-BREW POTION OF MIGHT
-
-BANISH DEMON
-REPEL ZOMBIE
-```
-
-### Graphical User Interface
-
-In this mode the player will do everything with the mouse. Te current weapon is displayed at the top right, and clicking on it allows another weapon to be selected. Click an enemy on the left, then select "Attack" to attack it with that weapon.
-
 
 
 # Objects
@@ -196,75 +171,3 @@ primarySuccess, secondarySuccess, primaryFailure, secondaryFailure: Responses to
 
 statForOffensiveBonus: What statistic to use for the offensive bonus. Skills default to "offensiveBonus" and spells to "spellCasting".
 
-
-# Attacks
-
-When an attack is made (or any spell cast) an Attack object is created. Some of the function attributes of a skill can modify an attack, so you need to know what the attributes of an Attack object are.
-
-It should also be noted that there are two distinct stages to an attack. In the first stage, no target is assigned; changes here will affect them all. In the second stage the attack has been cloned and assigned to one target; changes to the attack object will apply to that target only.
-
-Some attributes are noted as not editable. In fact you are able to do so, but bad things may happen (or nothing at all) so you should not.
-
-name|first|second|comment
----|---|---|---
-report|special|An array of output. More on this later.
-attacker|no|no|The attacker.
-skill|no|no|The skill (or spell). Do not use it to modify the skill, changes will not be saved.
-weapon|no|no|The weapon used (may be `undefined`).
-attackNumber|yes|no|The number of attacks per target
-armourModifier|yes|yes|This number is added to the armour of all targets.
-armourMultiplier|yes|yes|This number is multiplied with the armour of all targets (before armourModifier is added). Set to zero have a skill ignore armour.
-offensiveBonus|yes|yes|Bonus t the attack roll.
-abort|yes|no|If true, the second stage will not be run (use if, for example, the attacker is out of magic points)
-primaryTargets|yes|no|An array of targets. I suggest not changing.
-secondaryTargets|yes|special|An array of targets. I suggest not changing except that you might want to empty the list if the primary attack fails. Only try to change in second stage in "onPrimaryFailure", which is designed for that purpose.
-element|yes|yes|The magical element the attack uses (fore, frost, etc.).
-damageBonus|yes|yes|See below.
-damageNumber|yes|yes|See below.
-damageSides|yes|yes|See below.
-damageMultiplier|yes|yes|See below.
-secondaryDamageBonus|yes|yes|See below.
-secondaryDamageNumber|yes|yes|See below.
-secondaryDamageSides|yes|yes|See below.
-secondaryDamageMultiplier|yes|yes|See below.
-
-Damage and secondary damage is calculated:
-
-```
-{damageBonus + damageNumber * [random.int(damageSides) - armour] } * damageMultiplier
-```
-
-Note that "damageMultiplier" and "secondaryDamageMultiplier" get modified when determining elemental effects, but you can apply your own affects too.
-
-It is generally better to adjust rather than set values. That is, rather than set damageMultiplier to 2, set it to be twice its current value:
-
-```
-damageMultiplier *= 2
-```
-
-This allows other things to have their own effect too. An amulet might double damage, a spell double it again and a weakness to that element double it again. Multipiers should always be modified by multiplying or dividing. Other attributes should be modified by adding or subtracting.
-
-### The "report" attribute
-
-One of the big problems with combat is what gets reported to the player. How can we make the attacks read like prose? Or do we just give the hard facts?
-
-Well, you can decide for yourself! Just add an "output" function to settings.
-
-
-```
-settings.attackOutputLevel = 2
-settings.output = function(report) {
-  for (let el of report) {
-    if (el.level <= settings.attackOutputLevel) {
-      if (el.level === 1) {
-        msg(el.t)
-      }
-      else {
-        metamsg(el.t)
-      }
-    }
-  }
-}
-```
-
-For this to work, all the output from your combat scripts need to go into the report, and in a certain manner. The "report" attribute of the Attack object is an array of dictionaries, and each dictionary has a "t" attribute - the text - and a "level" attribute.
