@@ -68,11 +68,11 @@ _activeSpell:_ A weapon can have a single spell or enchantment on it by setting 
 
 
 
-# Skills and spells
+# Skills
 
-These are not Quest 6 objects, so are handled a little different. Note that this means they do not get saved, so do not change their attributes during play.
+This is a general term to cover skills, spells, powers, effects and things like that. These are not Quest 6 objects, so are handled a little differently. Note that this means they do not get saved, so do not change their attributes during play.
 
-Skills and spells are added to the game using the `skills.add` function, which takes a `Skill` or `Spell` object. To display properly in the GUI, they need an icon attribute and a tooltip. Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
+Skills and spells are added to the game using the `skills.add` function, which takes a `Skill` or `Spell` object. To display properly in the GUI, they need an icon attribute and a tooltip (but if there are only for monsters and NPCs that is not necessary). Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
 
 ```
 skills.add(new Skill("Double attack", {
@@ -88,30 +88,47 @@ skills.add(new Skill("Double attack", {
 Here are three spells:
 
 ```
-// Example of a spell that affects everyone
-skills.add(new Spell("Fireball", {
-  castingScript:function() {
-    msg("The room is momentarily filled with fire.")
-  },
-  noTarget:true,
-  damage:'2d6',
-  tooltip:"A fireball that fills the room (but does not affect you!)", 
-  getPrimaryTargets:getAll,
+// Example of a spell that targets one person
+skills.add(new Spell("Ice shard", {
+  damage:'3d6',
+  icon:'lightning',
+  tooltip:"A shard of ice pierces your foe!",
+  primarySuccess:"A shard of ice jumps from your finger to your target!",
   processAttack:function(attack) {
-    attack.element = "fire";
+    attack.element = "frost";
   },
 }))
 
-// Example of a spell with a single target
-skills.add(new Spell("Lightning bolt", {
-  castingScript:function() {
-    msg("The room is momentarily filled with fire.")
+// Example of a spell that affects everyone in the room other than the cast
+skills.add(new Spell("Fireball", {
+  noTarget:true,
+  damage:'2d6',
+  tooltip:"A fireball that fills the room (but does not affect you!)",
+  primarySuccess:"{nv:target:reel:true} from the explosion.",
+  primaryFailure:"{nv:target:ignore:true} it.",
+  getPrimaryTargets:getAll,
+  processAttack:function(attack) {
+    attack.element = "fire";
+    attack.report.push({t:"The room is momentarily filled with fire.", level:1})
   },
+}))
+
+// Example of a spell that has one primary target, if that is a hit all other foes in the room are secondary targets
+skills.add(new Spell("Lightning bolt", {
   damage:'3d6',
+  secondaryDamage:'2d6',
   icon:'lightning',
-  tooltip:"A lightning bolt jumps from your out-reached hand to you foe!", 
+  tooltip:"A lightning bolt jumps from your out-reached hand to you foe!",
+  primarySuccess:"A lightning bolt jumps from your out-reached hand to your target!",
+  secondarySuccess:"A smaller bolt jumps your target to {nm:target:the}!",
+  primaryFailure:"A lightning bolt jumps from your out-reached hand to your target, fizzling out before it can actually do anything.",
+  secondaryFailure:"A smaller bolt jumps your target, but entirely misses {nm:target:the}!",
+  getSecondaryTargets:getFoesBut,
   processAttack:function(attack) {
     attack.element = "storm";
+  },
+  onPrimaryFailure:function(attack) {
+    attack.secondaryTargets = []
   },
 }))
 
@@ -133,8 +150,7 @@ skills.add(new Spell("Stoneskin", {
 
 The big practical difference between a skill and a spell is that a skill is related to a weapon (or unarmed) attack and a spell is not. 
 
-
-
+### Attributes
 
 icon and tooltip: Used in the UI.
 
@@ -144,13 +160,21 @@ processAttack(attack): This function is run when a character performs an attack,
 
 modifyAttack(attack): This function is run when a character receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
 
-targetEffect(attack, report, isPrimary, count): This function is run when a character performs an attack, and the attack is assigned to a specific target. The attack object given is a clone of the primary attack (a clone is spawned for each target), so comments should be added to the array `report`, not the attack object. `isPrimary` note if this is a primary target, while `count` indicates which one it is (the first primary target is 0, the first secondary target is likewise 0).
+targetEffect(attack, isPrimary, count): This function is run when a character performs an attack, the attack is assigned to a specific target, has been determined to be successful and any reduction in hits applied (so the target could already be dead at this point!). `isPrimary` note if this is a primary target, while `count` indicates which one it is (the first primary target is 0, the first secondary target is likewise 0).
 
 getPrimaryTargets(target): This function should return an array of all the primary targets. The default just returns the given target. You can use a built in function, `getAll` or `getFoes`, or your own.
 
-getSecondTargets(target): This function should return an array of all the primary targets. The default returns an empty array. You can use a built in function, `getAll` or `getFoes`, or your own.
+getSecondTargets(target): This function should return an array of all the primary targets. The default returns an empty array. You can use a built-in function, `getAll`, `getFoes`, getAllBut` or `getFoesBut` (latter do exclude the main target), or your own.
+
+onPrimaryFailure(attack): This function will be called for every primary target that is missed. It is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
 
 noTarget: If `true`, the parser will not object if the player does not specify a target.
+
+noWeapon: If `true`, then the skill does not use a weapon. This is automatically set to true for spells.
+
+damage: The damage the skill does on a successful hit against primary targets, a string in the usual RPG format (eg "2d6+1"). This is only used if "noWeapon" is `true` (otherwise the damage is taken from the weapon). If "noWeapon" is true, and this is absent, no damage is done (though you could have it done in a function).
+
+secondaryDamage: The damage the skill does on a successful hit against secondary targets, a string in the usual RPG format. If present, this is used regardless of "noWeapon". If absent, no damage is done (though you could have it done in a function).
 
 automaticSuccess: A Boolean; if true the effect is automatically applied, otherwise it only applies if the attack roll is successful.
 
@@ -159,3 +183,79 @@ ongoing: This Boolean indicates if the effect is on-going, lasting a number of r
 duration: An integer indicating how many rounds an on-going effect will last.
 
 incompatibile: An array of regular expressions. Any activeEffects on the target that match one of these will be terminated if they match (and the effect is successful). In the above examples, casting _Stoneskin_ will cancel _Steelskin_.
+
+primarySuccess, secondarySuccess, primaryFailure, secondaryFailure: Responses to give in the respective situation. You can use "target" as a text processor parameter.
+
+statForOffensiveBonus: What statistic to use for the offensive bonus. Skills default to "offensiveBonus" and spells to "spellCasting".
+
+
+# Attacks
+
+When an attack is made (or any spell cast) an Attack object is created. Some of the function attributes of a skill can modify an attack, so you need to know what the attributes of an Attack object are.
+
+It should also be noted that there are two distinct stages to an attack. In the first stage, no target is assigned; changes here will affect them all. In the second stage the attack has been cloned and assigned to one target; changes to the attack object will apply to that target only.
+
+Some attributes are noted as not editable. In fact you are able to do so, but bad things may happen (or nothing at all) so you should not.
+
+name|first|second|comment
+---|---|---|---
+report|special|An array of output. More on this later.
+attacker|no|no|The attacker.
+skill|no|no|The skill (or spell). Do not use it to modify the skill, changes will not be saved.
+weapon|no|no|The weapon used (may be `undefined`).
+attackNumber|yes|no|The number of attacks per target
+armourModifier|yes|yes|This number is added to the armour of all targets.
+armourMultiplier|yes|yes|This number is multiplied with the armour of all targets (before armourModifier is added). Set to zero have a skill ignore armour.
+offensiveBonus|yes|yes|Bonus t the attack roll.
+primaryTargets|yes|no|An array of targets. I suggest not changing.
+secondaryTargets|yes|special|An array of targets. I suggest not changing except that you might want to empty the list if the primary attack fails. Only try to change in second stage in "onPrimaryFailure", which is designed for that purpose.
+element|yes|yes|The magical element the attack uses (fore, frost, etc.).
+damageBonus|yes|yes|See below.
+damageNumber|yes|yes|See below.
+damageSides|yes|yes|See below.
+damageMultiplier|yes|yes|See below.
+secondaryDamageBonus|yes|yes|See below.
+secondaryDamageNumber|yes|yes|See below.
+secondaryDamageSides|yes|yes|See below.
+secondaryDamageMultiplier|yes|yes|See below.
+
+Damage and secondary damage is calculated:
+
+```
+{damageBonus + damageNumber * [random.int(damageSides) - armour] } * damageMultiplier
+```
+
+Note that "damageMultiplier" and "secondaryDamageMultiplier" get modified when determining elemental effects, but you can apply your own affects too.
+
+It is generally better to adjust rather than set values. That is, rather than set damageMultiplier to 2, set it to be twice its current value:
+
+```
+damageMultiplier *= 2
+```
+
+This allows other things to have their own effect too. An amulet might double damage, a spell double it again and a weakness to that element double it again. Multipiers should always be modified by multiplying or dividing. Other attributes should be modified by adding or subtracting.
+
+### The "report" attribute
+
+One of the big problems with combat is what gets reported to the player. How can we make the attacks read like prose? Or do we just give the hard facts?
+
+Well, you can decide for yourself! Just add an "output" function to settings.
+
+
+```
+settings.attackOutputLevel = 2
+settings.output = function(report) {
+  for (let el of report) {
+    if (el.level <= settings.attackOutputLevel) {
+      if (el.level === 1) {
+        msg(el.t)
+      }
+      else {
+        metamsg(el.t)
+      }
+    }
+  }
+}
+```
+
+For this to work, all the output from your combat scripts need to go into the report, and in a certain manner. The "report" attribute of the Attack object is an array of dictionaries, and each dictionary has a "t" attribute - the text - and a "level" attribute.
