@@ -94,10 +94,11 @@ In the sentence, "Mary picks up her ball herself", "Mary" is the _subject_ and c
   ],
 ```
 
+Note that lang.exits is used to contain a lot of data about directions; make sure you use the most recent version from lang-en.js (rather than the above, which is out-of-date).
 
 ### Language functions
 
-Then there is a set of functions that perform language specific duties. 
+Then there are some functions that perform language specific duties. 
 
 `addDefiniteArticle` and `addIndefiniteArticle` both return the item's name, with either "the" or "a" added as appropriate.
 
@@ -125,5 +126,5 @@ I am concerned changes in word order between languages could mess things up badl
 
 Because I am building this from the ground up, the values have been designed from the start to accept the player or an NPC as a second parameter, making it much easier to tell NPCs what to do. This will make translation more complicated, however.
 
-I have no intention of making error and debugging messages translatable (Quest 5 is the same). I think it more useful to have very specific error messages, rather than a limited number that are translated. Unless there is a bug in your game, the player should not see either when playing a published game, so this should be fine.
+I have no intention of making error and debugging messages translatable (Quest 5 is the same). I think it more useful to have very specific error messages, rather than a limited number that are translated. Unless there is a bug in your game, the player should not see either when playing a published game, so this should be fine during play, if inconvenient when authoring.
 
