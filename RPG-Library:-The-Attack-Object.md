@@ -10,14 +10,28 @@ There are two distinct stages to an attack. In the first stage, no target is ass
 
 When an attack is made (or any spell cast) an Attack object is created, based on the weapon if applicable, or otherwise the skill (using a default if not specified). Lists of primary and secondary targets are made.
 
-This is passed to various interested parties giving them the opportunity to respond to and modify the attack - the skill, the attacker, active effects on the weapon, active effects on the attacker, the room the target is in, and any active effects on the room. Any of these with a "modifyOutgoingAttack" function will have that function called, and sent the attack object, giving them the potential to change both themselves and the attack.
+This is passed to various interested parties giving them the opportunity to respond to and modify the attack:
+
+* the skill
+* the attacker
+* active effects on the weapon
+* active effects on the attacker
+* anything the attacker is carrying (which could choose whether to be active depending on whether equipped or worn)
+* the room the target is in
+* any active effects on the room
+
+Any of these with a "modifyOutgoingAttack" function will have that function called, and sent the attack object, giving them the potential to change both themselves and the attack.
 
 
 ### Stage Two
 
-Prior to stage two, new Attack objects are cloned, and then passed to each target (if there are multiple attacks against one target, a clone is created for each one). Stage two therefore applies to the clone of the original attack.
+Prior to stage two, the parent Attack object is cloned, and it is the clone that is then passed to each target (if there are multiple attacks against one target, a clone is created for each one). Stage two therefore applies to the clone of the original attack, and any changes made apply to only the clone.
 
 In stage two, the attack is considered from the target point of view, so is incoming. Therefore spells, items, whatever need a "modifyIncomingAttack" function to modify the attack (this means an amulet could modify both an attack made by the wear, and an attack targeting the wearing, or just one of the other).
+
+* active effects on the target
+* anything the targetis carrying (which could choose whether to be active depending on whether equipped or worn)
+* the target
 
 
 # Attributes
@@ -28,18 +42,17 @@ Some attributes are noted as not editable. In fact you are able to do so, but ba
 
 name|first|second|comment
 ---|---|---|---
-report|special|An array of output. More on this later.
 attacker|no|no|The attacker.
 skill|no|no|The skill (or spell). Do not use it to modify the skill, changes will not be saved.
 weapon|no|no|The weapon used (may be `undefined`).
 attackNumber|yes|no|The number of attacks per target
 armourModifier|yes|yes|This number is added to the armour of all targets.
 armourMultiplier|yes|yes|This number is multiplied with the armour of all targets (before armourModifier is added). Set to zero have a skill ignore armour.
-offensiveBonus|yes|yes|Bonus t the attack roll.
+offensiveBonus|yes|yes|Bonus to the attack roll.
 abort|yes|no|If true, the second stage will not be run (use if, for example, the attacker is out of magic points)
 primaryTargets|yes|no|An array of targets. I suggest not changing.
 secondaryTargets|yes|special|An array of targets. I suggest not changing except that you might want to empty the list if the primary attack fails. Only try to change in second stage in "onPrimaryFailure", which is designed for that purpose.
-element|yes|yes|The magical element the attack uses (fore, frost, etc.).
+element|yes|yes|The magical element the attack uses (fire, frost, etc.).
 damageBonus|yes|yes|See below.
 damageNumber|yes|yes|See below.
 damageSides|yes|yes|See below.
@@ -91,4 +104,4 @@ settings.output = function(report) {
 
 For this to work, all the output from your combat scripts need to go into the attack and collected, to be sent to this function on completion. The "report" attribute of the Attack object is an array of dictionaries, and each dictionary has a "t" attribute - the text - and a "level" attribute.
 
-However, the easiest way to do output is to call the "msg" function of the attack itself. You can optionally include a number indecating the level of detail (1 is the most basic, while 4 reports die rolls, etc). The string will be passed through the text processor before adding, with the attack sent as a parameter, so you can refer to "weapon", "attacker" and "target".
+However, the easiest way to do output is to call the "msg" function of the attack itself. You can optionally include a number indicating the level of detail (1 is the most basic, while 4 reports die rolls, etc). The string will be passed through the text processor before adding, with the attack sent as a parameter, so you can refer to "weapon", "attacker" and "target".
