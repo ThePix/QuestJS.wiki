@@ -88,6 +88,7 @@
 * [UNDO](The-UNDO-Command)
 * [The parser](The-Parser)
 * [Debugging](Debugging)
+* [Authoring several games at once](Authoring-several-games-at-once)
 * [Unit testing](Unit-testing)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
