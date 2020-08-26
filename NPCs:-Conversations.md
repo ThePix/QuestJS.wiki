@@ -12,7 +12,7 @@ By default, TALK TO and ASK/TELL ABOUT are turned off. This is so Quest can tell
 If you are using TALK TO, but not ASK/TELL ABOUT, it is a good idea to change `settings.noTalkTo` to make that clear:
 
 ```
-settings.noAskTell = "Use TALK TO &lt;character&gt; to talk to people."
+settings.noAskTell = "Use TALK TO <character> to talk to people."
 settings.noTalkTo = false
 ```
 
@@ -20,6 +20,6 @@ Conversely, if you are using ASK/TELL ABOUT, but not TALK TO, update NO_TALK_TO.
 
 ```
 settings.noAskTell = false
-settings.noTalkTo = "Use ASK &lt;character&gt; ABOUT &lt;subject&gt; to talk to people."
+settings.noTalkTo = "Use ASK/TELL <character> ABOUT/TO <subject> to talk to people."
 ```
 
