@@ -1,0 +1,60 @@
+
+### WEAPON
+
+Use this template for weapons, obviously; it needs the damage as a string. For example: 
+
+```
+createItem("knife", WEAPON("d4+2"), {
+  loc:"me",
+  image:"knife",
+  offensiveBonus:1,
+});
+
+The important attributes are:
+
+_loc:_ The name of the location as usual.
+
+_image:_ The name of a file to use for its image. The file should be 120 by 30 pixels, and have a name of the form `icon-[name].png`; only the actual name should be given.
+
+_offensiveBonus:_ A bonus (or penalty) to the hit roll (defaults to zero).
+
+_element:_ A weapon can be associated with an element gives increased or decreased damage against some foes (defaults to none).
+
+_activeEffects:_ A weapon can have spells or enchantments on it by adding the name of the spell to this array.
+
+_modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack though this function.
+
+
+### SHIELD
+
+A template for shields. Like weapons, shields have to be equipped. Has a built-in "modifyIncomingAttack" attribute, but could modify it for special effects.
+
+```
+createItem("target shield", SHIELD(2), {
+  loc:"me",
+});
+```
+
+
+### SPELLBOOK
+
+Makes a spell book from a list of spell names.
+
+```
+createItem("spellbook", SPELLBOOK(["Fireball", "Stoneskin"]), {
+  loc:"practice_room",
+});
+```
+
+### Armour
+
+There is no template for armour; armour is any WEARABLE with an "armour" attribute.
+
+```
+createItem("helmet", WEARABLE(2, ['head']), {
+  loc:"practice_room",
+  armour:10,
+});
+```
+
+The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant. I would suggest ensuring the player does not get as much as 50 armour total (i.e., +5 armour bonus) as that will stop so much damage, so it needs to be rationed out. That said, chest and head armour should be proportionally more as these are more vital areas.
