@@ -45,7 +45,7 @@ Here is a simple example that will let anyone lock the door, but it can only be 
 
 # KEY
 
-You can use any object as a key for LOCKED_WITH; all the KEY template really does is give the item an icon in list of items at the side.
+You can use any object as a key for LOCKED_WITH; all the KEY template really does is give the item an icon in list of items at the side (but does automatically include TAKEABLE).
 
 
 # LOCKED_DOOR
@@ -60,4 +60,4 @@ createItem("garage_door", LOCKED_DOOR("garage_key", "kitchen", "garage"), {
 });
 ```
 
-Note that you _must_ create the door after both rooms have already been created (i.e., lower down the file) and obviously the two rooms need an exit going to the other.
+Note that you _must_ create the door after both rooms have already been created (i.e., lower down the file) and obviously the two rooms need an exit going to the other. Bedefault, a locked door is scenery.
