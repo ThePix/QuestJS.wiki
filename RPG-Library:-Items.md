@@ -9,6 +9,7 @@ createItem("knife", WEAPON("d4+2"), {
   image:"knife",
   offensiveBonus:1,
 });
+```
 
 The important attributes are:
 
@@ -24,10 +25,19 @@ _activeEffects:_ A weapon can have spells or enchantments on it by adding the na
 
 _modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack though this function.
 
+For weapons that take ammo, use the LIMITED_USE_WEAPON template instead, which also requires the initial ammo.
+
+```
+createItem("shotgun", LIMITED_USE_WEAPON("4d4", 1), {
+  loc:"practice_room",
+  image:"shortgun",
+});
+```
+
 
 ### SHIELD
 
-A template for shields. Like weapons, shields have to be equipped. Has a built-in "modifyIncomingAttack" attribute, but could modify it for special effects.
+A template for shields. Like weapons, shields have to be equipped. Has a built-in "modifyIncomingAttack" attribute, but you could modify it for special effects.
 
 ```
 createItem("target shield", SHIELD(2), {
@@ -57,4 +67,6 @@ createItem("helmet", WEARABLE(2, ['head']), {
 });
 ```
 
-The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant. I would suggest ensuring the player does not get as much as 50 armour total (i.e., +5 armour bonus) as that will stop so much damage, so it needs to be rationed out. That said, chest and head armour should be proportionally more as these are more vital areas.
+The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant. I would suggest ensuring the player does not get as much as 50 armour total (i.e., +5 armour bonus) as that will stop so much damage, so it needs to be rationed out. That said, chest and head armour should be proportionally more as these are more vital areas. Armour that covers more of the body should also have a higher armour value.
+
+You really need to set armour to have a layer and slots to prevent the player wearing, say, fourteen helmets.
