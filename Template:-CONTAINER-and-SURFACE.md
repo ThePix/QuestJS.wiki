@@ -12,6 +12,8 @@ createItem("jewellery_box", TAKEABLE(), CONTAINER(true), {
 });
 ```
 
+To make a container locked, you can use the LOCK_WITH template, discussed [here](https://github.com/ThePix/QuestJS/wiki/Template:-OPENABLE,-LOCKED_WITH,-LOCKED_DOOR-and-KEY).
+
 
 ### `container`, `closed`, `locked`, `transparent`, `openable`
 
