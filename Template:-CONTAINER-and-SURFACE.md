@@ -43,6 +43,10 @@ Checks if the given character has the key (or keys) required to open this contai
 
 Checks if the container will allow the given character to put the given object in it. If not, it should give a message and return `false`.
 
+### `putInResponse()`
+
+Called (if it exists) whenever something is put in the container.
+
 
 # SURFACE
 
