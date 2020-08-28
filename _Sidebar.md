@@ -27,6 +27,7 @@
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
 * [Complex commands](Creating-Commands)
 * [Note on command results](Command-results)
+* [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
 
 # Templates
 
@@ -77,20 +78,20 @@
 # Miscellany
 
 * [Adding a playing board](Showing-a-board)
+* [Creating objects on the fly](Creating-objects-on-the-fly)
+* [The parser](The-Parser)
+* [Scope](Scope)
+* [Authoring several games at once](Authoring-several-games-at-once)
+* [Unit testing](Unit-testing)
 
 # Reference
 
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
-* [Creating objects on the fly](Creating-objects-on-the-fly)
 * [Outstanding features](Outstanding-Features)
-* [Scope](Scope)
 * [Save/load](Save-Load)
 * [UNDO](The-UNDO-Command)
-* [The parser](The-Parser)
 * [Debugging](Debugging)
-* [Authoring several games at once](Authoring-several-games-at-once)
-* [Unit testing](Unit-testing)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
 * [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
