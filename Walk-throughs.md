@@ -6,13 +6,13 @@ Here is a very simple example:
 
 ```
 const walkthroughs = {
-  one:[
+  a:[
     "n", "w", "n",
   ]
 }
 ```
 
-To use the walk-through, go into the game, and type WT <name>. In the above example, that would be WT ONE.
+To use the walk-through, go into the game, and type WT <name>. In the above example, that would be WT A (do not use numbers, either digits or words, the parser may get confused).
 
 NOTE 1: _The walk-though command is only available if `DEBUG` is set to `true` in setting.js. Remember to set it to `false` before releasing your game._
 
