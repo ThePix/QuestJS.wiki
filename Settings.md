@@ -16,9 +16,12 @@ settings.title = "A First Step..."
 settings.author = "The Pixie"
 settings.version = "1.0"
 settings.thanks = ["Kyle", "Lara"];
+settings.warnings = 'No warning relevant for this game.'
 ```
 
 Basic info about your game. Note that the first two are required (there is no default), and these are the only setting you must have in "settings.js". The "thanks" setting is an empty array by default; it is show here with two entries to show how it should be formatted.
+
+The "warnings" setting is useful for players who might have issues with certain games (for example, a description of a lavish meal might upset someone with an eating disorder, and graphics depictions of violence or sex should also be mentioned). Players can choose to use the WARNING command to see this information. You may also want to include further warnings tat show automatically when your game starts in most extreme cases. I appreciate this is somewhat subjective.
 
 
 ### Side Pane
@@ -86,7 +89,6 @@ settings.lookCountsAsTurn = false
 settings.saveDisabled = false
 settings.splitLinesOn = "<br>"
 settings.convertNumbersInParser = true
-settings.debug = true
 settings.maxUndo = 10
 settings.moneyFormat = "$!"
 ```
@@ -162,3 +164,18 @@ Note that Quest 6 cam handle dates about a quarter of a million years into the f
 These are used when the game starts, if set. "setup" must be a function, and "intro" a string. Note that "intro" is printed first so the player has something to read while "setup" runs.
 
 To see how to create a dialog box at start up for character creation, see [here](Character-Creation).
+
+
+### development settings
+
+```
+settings.debug = true
+settings.test = false
+settings.shortcutCommand = 'test'
+```
+
+When "debug" is `true` some extra commands are added to your game (see [here](https://github.com/ThePix/QuestJS/wiki/Debugging)).
+
+Set "test" to `true` to allow unit testing (see [here](https://github.com/ThePix/QuestJS/wiki/Unit-testing)).
+
+The "shortcutCommand" fires when the player presses 0 on the number pad. By default it runs the unit tests, but can be set to anything. If you are testing by using a walk-though called "wt1" you could set it to 'wt wt1', then you just need to press one button to run the walk-through.
