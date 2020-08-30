@@ -43,7 +43,7 @@
 * [Zone](https://github.com/ThePix/QuestJS/wiki/Template:-ZONE)
 * [Merchandise](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH) (including how to create a shop)
 * [Shiftable](https://github.com/ThePix/QuestJS/wiki/Template:-SHIFTABLE) (can be pushed from one room to another)
-* [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE) (lifts/elevators, buses, trains, simple vehicles)
+* [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON) (lifts/elevators, buses, trains, simple vehicles)
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates)
 
 # Handing NPCs
