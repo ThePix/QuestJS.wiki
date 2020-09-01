@@ -14,6 +14,23 @@ const walkthroughs = {
 
 To use the walk-through, go into the game, and type WT <name>. In the above example, that would be WT A (do not use numbers, either digits or words, the parser may get confused).
 
-NOTE 1: _The walk-though command is only available if `DEBUG` is set to `true` in setting.js. Remember to set it to `false` before releasing your game._
 
-NOTE 2: _Currently walk-throughs cannot handle menu choices._
+### handling menu choices
+
+Use a dictionary rather than a string to handle menu options. The "cmd" attruibute should be the command. the "menu" attribute can be a number or array of numbers - the menu choice.
+
+```
+const walkthroughs = {
+  a:[
+    "e",
+    "s",
+    {menu:0, cmd:'talk to lara'},
+    {menu:[0, 2], cmd:'talk to kyle'},
+  ],
+}
+```
+
+Note that menu options start at zero.
+
+
+NOTE 1: _The walk-though command is only available if `DEBUG` is set to `true` in setting.js. Remember to set it to `false` before releasing your game._
