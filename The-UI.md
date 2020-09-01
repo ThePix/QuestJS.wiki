@@ -56,7 +56,7 @@ Alternatively, remove the DIVIDER constant altogether. You can then set up `.pan
 [Border images](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image) give a lot of scope for further customisation.
 
 
-### Further options
+### Further UI Options
 
 You can add a function called "ioCreateCustom" to add features to the page. This example adds another `div` that shows the player's health graphically. This could be positioned using CSS in the styles.css file.
 
@@ -81,3 +81,19 @@ const ioUpdateCustom = function() {
   $('#hits-indicator').css('padding-right', 120 * game.player.health / game.player.maxHealth);
 };
 ```
+
+
+### Other Miscellaneous Options
+
+You can use afterSave and afterLoad to have something happen after a game is saved or loaded.
+
+```
+settings.afterSave = function(filename) {
+  // do stuff
+}
+
+settings.afterLoad = function() {
+  // do stuff
+}
+```
+
