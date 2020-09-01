@@ -55,3 +55,8 @@ This means that if there is a "box" and a "big box" and only the big box can be 
 ### Debugging
 
 If you are wondering about the parser's decisions, type PARSER during play to turn the debugger on. Now each time you type a command, it will tell you what it is consider as a match for both the command and the candidate objects.
+
+
+### Access the command
+
+You can use `parser.currentCommand` to access information about the current command. The "cmd" attribute is the command that goes matched and "string" is what the player actually typed. The "all" attribute will be true if ALL was used, while the "matches", "objects" and "objectTexts" arrays will list matched items and text.
