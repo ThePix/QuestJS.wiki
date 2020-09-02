@@ -40,10 +40,34 @@ Returns a list of items at the current location and not scenery (i.e., listed if
 
 # Array functions
 
-### function arraySubtract(a, b)
+### function array.subtract(a, b)
 
 Returns a new array, as a, but excluding any member that is in b.
 
-### function arrayCompare(a, b)
+### function array.compare(a, b)
 
-Returns true if each element in a matches the corresponding element in b.
+Returns true if each element in a matches the corresponding element in b, in the same order.
+
+
+### function array.compareUnordered(a, b)
+
+Returns true if each element in a matches the elements in b, but not necessarily in the same order (assumes each element is unique; repeated elements may give spurious results).
+
+
+
+### function array.filterByAttribute(a, name. value)
+
+Returns a new array based on `a`, but including only those objects for which the attribute `name` is equal to `value`. To filter for objects that do not have the attribute you can filter for the value `undefined` (or just omit the third parameter).
+
+
+### function array.remove(a, el)
+
+Removes the element el from the array, a.  Unlike array.subtract, no new array is created; the original array is modified, and nothing is returned.
+
+
+### function array.att(a, name)
+
+Returns a new array based on `a`, by extracting the value of the given attribute (which defaults to "name" if not specified). If an element has a function for the given attribute, the function is run and the return value used (undefined if none is returned). If an element does not have the attribute, undefined is used.
+
+If you have an array of objects or exit, use this to get an array of names.
+
