@@ -97,6 +97,15 @@ Some text in Nko {encode:7C1:7C1:The quick brown fox jumped over the lazy dog}.
 Please use responsibly; these character sets are a part of some people's culture.
 
 
+### Popup
+
+You can have a link in your text that will toggle a box of text. This could be used to offer a kind of glossary - click on a term to see a definition. The `popup` directive has two parts, the first being the link text and the second being the text to display.
+
+```
+There is a sizeable {popup:desert:A desert is a large dry area.} to the west.
+```
+
+
 # Text modifying
 
 These directives change the content of the text
