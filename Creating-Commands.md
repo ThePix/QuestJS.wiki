@@ -349,31 +349,14 @@ The command, then, is just this:
 
 **Instructing NPCs**
 
-Then we can add two more commands to handle instructing an NPC:
+Then we can add a further command to handle instructing an NPC. There are two forms, TELL NPC TO... and NPC,..., so we give it two regular expressions:
 
 ```  
   new Cmd('NpcPut/in1', {
-    regex:/^(.+), ?(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
-    objects:[
-      {scope:parser.isHere, attName:"npc"},
-      {ignore:true},
-      {scope:parser.isHeld, multiple:true},
-      {ignore:true},
-      {scope:parser.isPresent, attName: "container"},
+    regexes:[
+      /^(.+), ?(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
+      /^tell (.+) to (put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
     ],
-    script:function(objects) {
-      var npc = objects[0][0];
-      npc.actedThisTurn = true;
-      if (!npc.npc) {
-        msg(CMD_NOT_NPC(npc));
-        return FAILED; 
-      }
-      objects.shift();
-      return handlePutInContainer(npc, objects);
-    },
-  }),
-  new Cmd('NpcPut/in2', {
-    regex:/^tell (.+) to (put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
     objects:[
       {scope:parser.isHere, attName:"npc"},
       {ignore:true},
