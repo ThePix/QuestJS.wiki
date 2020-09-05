@@ -21,3 +21,6 @@ createItem("postit_note", TAKEABLE(), {
 
 _NOTE: Several other templates (such as WEARABLE and EDIBLE) include this one, so there is no need to use both._
 
+### Handling Location
+
+The standard TAKE and DROP commands use the "moveToFrom" function attribute, which uses the "loc" attribute. If your item handles its location another way, then you will need a custom "moveToFrom" function attribute (as the ROPE and COUNTABLE templates do).
