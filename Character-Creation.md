@@ -47,3 +47,11 @@ settings.startingDialogOnClick = function() {
   p.alias = $("#namefield").val();
 }        
 ```
+
+One useful thing to do in `settings.startingDialogInit` is to move the focus to the first field.
+
+```
+settings.startingDialogInit = function() {
+  $('#namefield').focus();
+}
+```
