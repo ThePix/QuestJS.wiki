@@ -78,6 +78,25 @@ We then put that into one line (note where spaces have been added - where the pl
 /^(put|place|drop) (.+) (in to|into|in) (.+)$/
 ```
 
+_A note about non-greedy_
+
+The `+` is greedy - that means it will gobble up as many characters as it can. Occasionally you are better using `+?` which is non-greedy, it will try to use as few characters as possible. Suppose the command is USE CROWBAR TO SMASH WINDOW, and out regular expression is:
+
+```
+^(use|using) (.+) (to |)(smash|break|destroy) (.+)$
+```
+
+As the TO is optional, the first greedy `.+` will grab "CROWBAR TO". The regular expression matches, so javaScript is happy. But there is no CROWBAR TO object, so Quest reported just that. Instead we need:
+
+```
+^(use|using) (.+?) (to |)(smash|break|destroy) (.+)$
+```
+
+Now the `.+?` is non-greedy, so only grabs "APPLE". This still gives a regular expression match, but now quest has CROWBAR to match to an object. If your wildcard is before an optional word, always use the non-greedy form.
+
+So when do I need the greedy form? To be honest, I am not sure you ever do!
+
+
 ### The "objects" array
 
 Now we need to do that array. We have four groups, so the array needs four elements. Each element is a dictionary, i.e., a set of name/value pairs, just like the command itself.
