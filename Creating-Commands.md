@@ -78,7 +78,13 @@ We then put that into one line (note where spaces have been added - where the pl
 /^(put|place|drop) (.+) (in to|into|in) (.+)$/
 ```
 
-_A note about non-greedy_
+
+#### Checking Your Regular Expressions
+
+If you are at all unsure of your regulkar expression, it is a good idea to check it. You can do that online [here](https://regex101.com/). Put your regular expression in the top (everything except the slashes at either end), and then type the commands that should - and should not - match it. It will tell you exactkly what gets put in each capture group too.
+
+
+#### A Note About Non-greedy
 
 The `+` is greedy - that means it will gobble up as many characters as it can. Occasionally you are better using `+?` which is non-greedy, it will try to use as few characters as possible. Suppose the command is USE CROWBAR TO SMASH WINDOW, and out regular expression is:
 
