@@ -7,7 +7,7 @@ You need a text editor to create games. You can use Notepad on Windows, and Mac 
 
 ### Files
 
-The first step is getting the files you need, so we will do that first. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
+The first step to actually creating a game is getting the files you need. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
 
 
 Because this is under development, there are a few test games included that we can delete. Each has a file and a folder, and both need to be deleted. The file is named "page-???" and the folder "game-???". You need to keep file "page.html" and the folder "game" you might want to keep "page-eg.html" and the folder "game-eg" as they are the example game, and you may find it useful to refer to them.
@@ -39,7 +39,7 @@ createRoom("lounge", {
 })
 ```
 
-As you can see, we use the `createItem` function to create an item (anything that is not a room, so that includes the player), and `createRoom` to create a room. In fact, behind the scenes these are both objects in the same list, just as in Quest, but `createItem` and `createRoom` give them some useful defaults.
+As you can see, we use the `createItem` function to create an item (anything that is not a room, so that includes the player), and `createRoom` to create a location. In fact, behind the scenes these are both objects in the same list, just as in Quest 5, but `createItem` and `createRoom` give them some useful defaults.
 
 There is a lot of punctuation in JavaScript and we need to get it right. We will go through it, building it up to see why it is there. The `createItem` function has a parameter list that starts and ends with parentheses. 
 
@@ -47,15 +47,15 @@ There is a lot of punctuation in JavaScript and we need to get it right. We will
   createItem()
 ```
 
-Also worth pointing out that strings in JavaScript can use either single or double quotes, but you need the same at each end!
-
 The `createItem` function (and the `createRoom`function`) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built in dictionary using "PLAYER()", and then our own dictionary, which starts and ends with curly braces:
+
+Also worth pointing out that strings in JavaScript can use either single or double quotes, but you need the same at each end!
 
 ```
   createItem("me", PLAYER(), {});
 ```
 
-The player dictionary adds a whole bunch of defaults to the object, and there are a number of these defined in "templates.js". We will see more later.
+The player template adds a whole bunch of defaults to the object. There are a number of templates defined in "lib/templates.js"; we will see more later.
 
 Now we can add values to our dictionary to customise the object. A dictionary is a set of name-value pairs, and will become attributes in the object. You can learn about the built-in ones [here](Properties-for-items).
 
@@ -72,11 +72,9 @@ createItem("me", PLAYER(), {
 
 Note that you need a comma between each name-value pair. If each pair is on a line on its own, I also add one after the last pair, though it is not required (it is annoying when you add another line and realise you have forgotten it).
 
-The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. 
+The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. Regular expressions are very powerful tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are anchors; they say that this must match the start and the end (otherwise "me" could match "meths-drinking tramp"). So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars and inside parenthesis.
 
-Regular expressions are very powerful tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are anchors; they say that this must match the start and the end (otherwise "me" could match "meths-drinking tramp"). So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars and inside parenthesis.
-
-The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script).
+The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script). We will not be using "hitpoints" during the tutorial, but it does show how to add a numeric attribute.
 
 At this point we should have a working game. If you double-click the file "page.html" it should appear in your browser. You should be able to LOOK AT ME, and see the text "Just a regular guy."
 
@@ -84,8 +82,8 @@ At this point we should have a working game. If you double-click the file "page.
 
 We better look quickly at what to do if it does not work. You need to open the developer tools in your browser. In Chrome that is under "More tool", In Firefox it is under "Web tools". MS Edge just has Developer Tools in the tools menu.
 
-You can use [CTRL]-[SHFT]-I as a short cut. Or [CTRL]-[SHFT]-J - though in Firefox, it looks a bit different, but you can also do [CTRL]-[SHFT]-K in Firefox. On a Mac, I guess that would be [Command]-[SHFT]-I. You can try F12 too.
+You can use [CTRL]-[SHFT]-I as a short cut. Or [CTRL]-[SHFT]-J - though in Firefox, it looks a bit different, but you can also do [CTRL]-[SHFT]-K in Firefox. On a Mac, I guess that would be [Command]-[SHFT]-I. You can try F12 too, which is my preference.
 
-Make sure you have "Console" selected. Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. 
+Make sure you have "Console" selected at the top (you may need to pull the divider to the left to see the list of tabs across the top). Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. 
 
 Continue to [Rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)...
