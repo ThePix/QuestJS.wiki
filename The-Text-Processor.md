@@ -97,6 +97,15 @@ Some text in Nko {encode:7C1:7C1:The quick brown fox jumped over the lazy dog}.
 Please use responsibly; these character sets are a part of some people's culture.
 
 
+### Link
+
+You can link to other web pages (and so to other games) with the `link` directive. The first parameter is the text that will appear on the page, the second is the address. Note that the page will open in a new tab, so the player will not lose their game if she clicks on it!
+
+```
+Learn more about Quest 6 {link:here:https://github.com/ThePix/QuestJS/wiki}.
+```
+
+
 ### Popup
 
 You can have a link in your text that will toggle a box of text. This could be used to offer a kind of glossary - click on a term to see a definition. The `popup` directive has two parts, the first being the link text and the second being the text to display.
