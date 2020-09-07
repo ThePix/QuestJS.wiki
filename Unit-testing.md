@@ -85,23 +85,14 @@ Some things are easier to test than others. Functions are easy, so should always
 
 What do you do if your game has randomness? For an RPG, combat may depend on the roll of virtual dice, which can make testing tricky. How can you check the outcome if it cannot be predicted?
 
-The way to do this is to re-write the `random.int` function, so it is predictable. In the code below, the `random.int` function returns the first element of an array, removing that from the array.
-
-    random.buffer = []
-  
-    random.int = function() {
-      return random.buffer.shift()
-    }
+The way to do this is to "prime" the `random.int` function, so it is predictable. The `random.prime` function takes a number or array of numbers to a buffer. If there is a number in that buffer, `random.int` will return that number instead of a random one.
 
 In the tests, you first load up the array with some values, then check what is produced when they are used:
 
     test.title("Random");
-    random.buffer.push(4)
-    random.buffer.push(19)
+    random.prime([4, 19])
     test.assertEqual(4, random.int())
     test.assertEqual(19, random.int())
-
-All of this should be inside the `test.tests` function.
 
 Note that all the functions in `random` ultimately use the `random.int` function, so that is the only one you need to re-write. For example:
 
