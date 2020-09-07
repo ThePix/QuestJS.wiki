@@ -22,7 +22,7 @@ If you already know JavaScript, you already have a great head-start. If you do n
 
 ### What does Quest 6 code look like?
 
-Quest 6 has been designed to make it as easy - and as quick - as possible for anyone to write in code. It is in JavaScript, and that determines much of how it is written, but nevertheless, simple items and locations can be created without much effort at all. This example creates two rooms, plus a single item and the player.
+Quest 6 has been designed to make it as easy - and as quick - as possible for anyone to write in code. It is in JavaScript, and that determines much of how it is written, but nevertheless, simple items and locations can be created without much effort at all. This example creates two rooms, plus a single item and the player. You do have to be careful with your brackets and commas, but you can probably work out what most lines do just by looking at them.
 
 ```
 createItem("me", PLAYER(), { 
@@ -54,3 +54,5 @@ createItem("hat", WEARABLE(), {
 ```
 
 If you want to do complicated stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do.
+
+Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) if you want to look further.
