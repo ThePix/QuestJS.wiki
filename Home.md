@@ -18,3 +18,39 @@ What makes Quest 6 different to earlier versions of Quest is that it is written 
 Quest 6 (like Quest 5) is open source.
 
 If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet!
+
+
+### What does Quest 6 code look like?
+
+Quest 6 has been designed to make it as easy - and as quick - as possible for anyone to write in code. It is in JavaScript, and that determines much of how it is written, but nevertheless, simple items and locations can be created without much effort at all. This example creates two rooms, plus a single item and the player.
+
+```
+createItem("me", PLAYER(), { 
+  loc:"lounge",
+  regex:/^(me|myself|player)$/,
+  examine:'Just a regular guy',
+})
+
+
+createRoom("lounge", {
+  desc:'A small room with an [old settee:couch:sofa] and a [tv:telly].',
+  east:new Exit('kitchen'),
+})
+
+
+createRoom("kitchen", {
+  desc:"The kitchen looks clean and well-equipped.",
+  afterFirstEnter:function() {
+    msg("You can smell freshly baked bread!")
+  },
+  west:new Exit("lounge"),
+})
+
+
+createItem("hat", WEARABLE(), {
+  examine:"It is straw boater, somewhat the worse for wear.",
+  loc:"lounge",
+})
+```
+
+If you want to do complicated stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do.
