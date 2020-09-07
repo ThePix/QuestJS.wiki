@@ -49,7 +49,7 @@ Gets the current game date/time as a nicely formatted string. Set up the format 
 
 ### function getDir(s)
 
-Converts the string to the standard direction name, so "down", "dn" and "d" will all return "down". Uses the EXITS array, so language neutral.
+Converts the string to the standard direction name, so "down", "dn" and "d" will all return "down". Uses the `lang.exit_list` array, so language neutral.
 
 
 # Language specific string functions
