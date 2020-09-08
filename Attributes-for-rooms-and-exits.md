@@ -1,4 +1,4 @@
-Note that attributes will only be saved if they are string, integer or Boolean. Functions and objects will not be saved.
+Note that attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays and objects will not be saved.
 
 Attributes of Exits are not currently saved, except "locked" and "hidden".
 
@@ -6,14 +6,14 @@ Attributes of Exits are not currently saved, except "locked" and "hidden".
 
 ### `name`, `alias`, `properName`
 
-Room names work the same as item names, and this is discussed more there. The important attributes are `name` (set implicitly from the createRoom function), `alias` and `properName`.
+Room names work the same as [item names](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items), and this is discussed more there. The important attributes are `name` (set implicitly from the createRoom function), `alias` and `properName`.
 
 
 ### `desc`
 
-This can be a string or a function (taking a single parameter, this room), or an array of strings and functions, and will be used when a room is entered.
+This can be a string or a function, and will be used when a room is entered.
 
-If it is a single string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing DEFAULT_DESCRIPTION in lang-en.js. You can add alternative names, too, separated by colons. For example:
+If it is a single string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing `lang.default_description`. You can add alternative names, too, separated by colons. For example:
 ```
   new Room("lounge", {
     examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
@@ -26,7 +26,7 @@ The player will see:
 
 ... And will be able to LOOK AT COUCH, etc.
 
-If this is a function it needs no parameters. The function should return `true` to indicate the action was successful.
+If this is a function it needs no parameters, but should return the description as a string (rather than print it itself).
 
 Note that by default the "desc" attribute will not be saved. If you want it to be saved for a specific item, set "mutableDesc" to true on the item (and make sure the "desc" attribute is a string).
 
@@ -48,9 +48,9 @@ If your description is not a simple string, you can still fake objects in it, ju
 
 An `Exit` object.
 
-Note that the attribute names depend on what you have set in EXITS, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language.
+Note that the attribute names depend on what you have set in lang.exit_list, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language.
 
-If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard". You will need to set CUSTOM_EXITS to true in "setting.js", and set up the exits in "game/exits.js" (see "game4/exits.js" for how to do that).
+If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard". You will need to set `settings.custom_exits` to the file name containing the data.
 
 Create an exit like this:
 ```
@@ -115,7 +115,7 @@ This example has two events, but you can have as many or as few as you like.
 
 ### `description()`
 
-This is called when the player enters a room or does LOOK, and gives the room description, based on the template set up in ROOM_TEMPLATE, and the "desc" attribute. You will probably never need to touch this.
+This is called when the player enters a room or does LOOK, and gives the room description, based on the template set up in `settings.room_template`, and the "desc" attribute. You will probably never need to touch this.
 
 ### `onSmell` and `onListen`
 
@@ -169,19 +169,21 @@ If it return `true`, the player will be unable to see this exit.
 
 Used when the player uses the exit (if the default `use` script).
 
-### `display`
+### `scenery`
 
-Set `display` to `DSPY_SCENERY` (as with objects) to make an exit scenery (but hidden does not work this way, so not that much like objects!). Note that by default this will not get saved when the players saves the game, so do not change the value during play.
+Set `scenery` to `true` (as with objects) to make an exit scenery. Note that by default this will not get saved when the players saves the game, so do not change the value during play.
 
 An exit set to scenery will not appear on the compass rose.
 
 ### `alsoDir`
 
-Sometimes you want an exit to be two (or more?) directions, for example, a staircase to the west could be used with UP or WEST. For a simple exit with no attributes, just create two exits. If more complicated, just create one, but add an `alsoDir` attribute. This should be an array listing all the other directions.
+Sometimes you want an exit to be two (or more?) directions, for example, a staircase to the west could be used with UP or WEST. For a simple exit with no attributes, it is not much bother to just create two exits. If more complicated, however, just create one, but add an `alsoDir` attribute. This should be an array listing all the other directions.
+
 ```
   west:Exit("cargo_bay", {
     msg:"You walk down the narrow stair way to the middle deck.",
     alsoDir:["up"],
   }),
 ```
+
 The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
