@@ -43,6 +43,17 @@ Often you will only be interested in the first one or two paragraphs that get ou
 You need to think carefully when this is appropriate to use; it is kind of cheating the tests.
 
 
+### Extra Output
+
+Web pages do not always display text exactly - for example two spaces together will be displayed as one. This means you can occasionally have a test fail, and yet the two strings look identical. One solution is to add a third parameter to `test.assertCmd`, set to `true`.
+
+```
+  test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",], true);
+```
+
+This will compare each dissimilar string character by character, and tell you the ASCII code and position where they are different (in the console window, to F12 to see). If the first difference is due to character number 32, that is an extraneous space character. Count along the string to that position to find it.
+
+
 ### Other than commands
 
 You can also just test the game state or the product of a function. Here is an example that tests locking and hiding exits. The `test.assertEqual` compares an expected value against the actual value, while `test.assertMatch` compares a regular expression against a string. Note that it is often helpful to set up the situation first.
@@ -81,7 +92,7 @@ If you double-click on a file, it will appear in the upper pane, and lines that 
 Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
 
 
-# Testing random events
+### Testing random events
 
 What do you do if your game has randomness? For an RPG, combat may depend on the roll of virtual dice, which can make testing tricky. How can you check the outcome if it cannot be predicted?
 
