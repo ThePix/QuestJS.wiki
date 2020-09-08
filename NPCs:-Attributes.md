@@ -2,11 +2,11 @@
 
 Most of the standard attributes also apply to NPCs. See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items) for more.
 
-# Custom Attributes
+# Attributes to Customise an NPC
 
 You can replace these with your own values to make each NPC unique.
 
-###  askoptions, telloptions
+###  askOptions, tellOptions
 
 Arrays for ASK/ABOUT and TELL/ABOUT. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations) for more.
 
