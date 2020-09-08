@@ -1,12 +1,12 @@
 This lists the attributes you might want to add or modify for items in your game. Several are functions; I am wanting to pass responsibility for decisions to the item, so, for example, the container can decide if it is blocking access to its contents (which by default depends on the "closed" attribute, but can be modified for your container).
 
-Note that attributes will only be saved if they are string, integer or Boolean. Functions, arrays and objects will not be saved.
+Note that attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays and objects will not be saved.
 
 # Names
 
 There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", however, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
 
-When you refer to an object in text the player will see, you should be using the `byname` function, as again this will allow Quest to decide exactly how to modify the name.
+When you refer to an object in text the player will see, you should be using the `byname` function (or use a text processor directive), as again this will allow Quest to decide exactly how to modify the name.
 
 ### `name`
 
@@ -30,8 +30,8 @@ A [regular expression](Regular-expressions) allowing alternative names to be mat
 
 A couple of examples; note `^` and `$` to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
 ```
-regex:/^me|myself|player$/
-regex:/^shoes?|boots?$/
+regex:/^(me|myself|player)$/
+regex:/^(shoe|boot)s?$/
 ```
 
 ### `pluralAlias`
@@ -50,10 +50,10 @@ You can use this to override how Quest adds "a" to an item. By default, nothing 
 
 A function that returns a string; the alias. The options parameter should be a dictionary; the following entries are currently recognised (all are optional):
 
-* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (or whatever is appropriate)
+* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (if appropriate)
 * modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
-* count: The count (of a COUNTABLE) to be prepended to the name if true
-* possessive: Gives the possessive form (appending `'s` by default) if true
+* count: The count (of a COUNTABLE) to be prepended to the name if `true`
+* possessive: Gives the possessive form (appending `'s` by default) if `true`
 
 This is built-in, but you might want to override for items that have an alias that changes. For example:
 
@@ -107,7 +107,7 @@ _Only use this attribute to determine an item's location when you are certain it
 
 ### `isAtLoc(room_name, situation)`
 
-Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
+Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
 
 ```
 createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
@@ -129,7 +129,27 @@ createItem("walls", {
 });
 ```
 
-In fact, for walls you will probably want to flag it as scenery, and in that case your "isAtLoc" function needs to also take account of the situation - the walls are there id the player does EXAMINE WALL, but not if the player does LOOK. The best way to do that is to use "complexIsAtLoc", which will handle the complexities of the situation behind the scenes.
+In fact, for walls you will probably want to flag it as scenery, and in that case your "isAtLoc" function needs to also take account of the situation - the walls are there if the player does EXAMINE WALL, but not if the player does LOOK. The best way to do that is to use "complexIsAtLoc", which will handle the complexities of the situation behind the scenes, and is discussed in the next section.
+
+
+Let us look at the situation attribute in more detail.
+
+If the parser is asking if the item is there, situation will be `world.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `world.LOOK`. A scenery object would return true for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `world.SIDE_PANE`. If the situation is `world.ALL`, then the item should just be there (this is used to determine in a container holds the item or an NPC has it).
+
+This example is for a component, which should be present for the parser so the player can interact with it, but not otherwise, as it will be listed as the whole item.
+
+```
+  isAtLoc:function(loc, situation) {
+    if (situation !== world.PARSER) return false;
+    let cont = w[this.loc];
+    if (cont.isAtLoc(loc)) { return true; }
+    return cont.isAtLoc(loc);
+  },
+```
+
+### `complexIsAtLoc(loc)`
+
+This is like isAtLoc, but for complex items. It is used by `isAtLoc`, if it exists, to determine the items location, while `isAtLoc` can worry about the "situation". In the example below, the item is present in every room, but flagged as scenery.
 
 ```
 createItem("walls", {
@@ -161,28 +181,15 @@ createItem("sand", {
 });
 ```
 
-Let us look at the situation attribute in more detail.
-
-If the parser is asking if the item is there, situation will be `display.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `display.LOOK`. A scenery object would return true for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `diaplay.SIDE_PANE`. If the situation is `display.ALL`, then the item should just be there (this is used to determine in a container holds the item or an NPC has it).
-
-This example is for a component, which should be present for the parser so the player can interact with it, but not otherwise, as it will be listed as the whole item.
-
-```
-  isAtLoc:function(loc, situation) {
-    if (situation !== display.PARSER) return false;
-    let cont = w[this.loc];
-    if (cont.isAtLoc(loc)) { return true; }
-    return cont.isAtLoc(loc);
-  },
-```
 
 ### `countAtLoc(loc)`
 
 For a COUNTABLE item, returns the number at the given location. Otherwise returns 1 if the item is there, 0 otherwise.
 
+
 ### `moveToFrom(fromLoc, toLoc, count)`
 
-Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items currently location if not set).
+Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items currently location if not set, so should be supplied for items that do not use "loc").
 
 If fromLoc is the same as toLoc, nothing happens (i.e., the next three functions will not get called).
 
@@ -196,13 +203,14 @@ Note that if this function uses `moveToFrom` to subsequently move the item, you 
 
 ### `itemTaken(item, count)`, `itemDropped(item, count)`
 
-As long as `moveToFrom` has been used, these will be called when an item moved. This means you can have a container or room respond when an item is put there or is taken away.
+As long as `moveToFrom` has been used, these will be called when an item moves. This means you can have a container or room respond when an item is put there or is taken away.
 
 ### `previousLoc`
 
 Stores the previous location for the player and NPCs (as long as they are moved using `world.setRoom`). Note that by default this will initially be `undefined` (but you could give it a value in `createItem`), so if you use this, you might need to check that.
 
-This could be useful for a lift system. When the player enters the lift, you want to know what floor she is currently on, which you can get from what the `previousLoc` value. If the game starts in the lift, you might want to set `previousLoc` to "lobby", say, to have the lift start the gamer on that floor.
+This could be useful for a lift system. When the player enters the lift, you want to know what floor she is currently on, which you can get from what the `previousLoc` value. If the game starts in the lift, you might want to set `previousLoc` to "lobby", say, to have the lift start the game on that floor.
+
 
 # Other
 
@@ -239,23 +247,18 @@ As an example of a fairly complex system, this is how the verbs for a wearable a
 
 
 
-### `display`
+### `scenery'
 
-This determines how visible an object is (so covered the "scenery" and "visible" flags in Quest 5); an integer which should be set to one of these constants:
+Just as with Quest 5, setting this to true makes the object scenery, so it will not appear in a room description (say when the player does LOOK), but the player can still interact with it.
+
+If the player picks up an item, this attribute will automatically be set to false.
+
+It can be a good idea to check the value of this attribute in a room description via the text processor, so the item only gets mentioned when the attribute is true. When the player picks it up, `scener` is set to false, and the room description no longer says it is there.
 
 ```
-const DSPY_DISPLAY = 10;    // Item accessible and in lists and inventories
-const DSPY_LIST_EXCLUDE = 9;// Item accessible and in inventories, but not lists
-const DSPY_INV_EXCLUDE = 8; // Item accessible and in lists, but not inventories
-const DSPY_SCENERY = 5;     // Item exist and accessible, but not mentioned at all
-const DSPY_HIDDEN = 2;      // Item exists here, but not accessible (inc turnscripts)
-const DSPY_NOT_HERE = 1;    // Item does not exist yet, but is ready to
-const DSPY_DELETED = 0;     // Item no longer exists
+The shed is disappointingly empty{if:flashlight:scenery:, apart from a torch in the far corner}.
 ```
 
-Defaults to `DSPY_DISPLAY` (but `DSPY_SCENERY` for the player).
-
-Set to `DSPY_NOT_HERE` to have the item in effect be somewhere else (that may not make sense at first glance but it is often useful to have items appear or disappear; the most convenient way is to have it in the room all the time, but set it to `DSPY_NOT_HERE` at first, then later change it to `DSPY_DISPLAY`).
 
 ### `examine`
 
@@ -280,9 +283,9 @@ Note that by default the "examine" attribute will not be saved. If you want it t
 If the player does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs.
 
 
-### `takeable`, `player`
+### `takeable`, `player`, `room`, `wearable`, `countable`, etc.
 
-Boolean flags.
+Most templates set a Boolean flag, so items can be identified as that type. Should not be changed!
 
 
 ### `lightSource()`
