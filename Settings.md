@@ -14,6 +14,7 @@ The first section is a set of constants for meta-data.
 ```
 settings.title = "A First Step..."
 settings.author = "The Pixie"
+settings.subtitle = "An example game for Quest 6"
 settings.version = "1.0"
 settings.thanks = ["Kyle", "Lara"];
 settings.warnings = 'No warning relevant for this game.'
