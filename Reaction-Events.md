@@ -1,0 +1,13 @@
+A reaction event is an event that happens in reaction to something else. The player drops an item, and that causes it to smash, or causes an NPC to appear or whatever.
+
+Often we want to check before hand if we want to stop the action altogether, and we otherwise want to react after the event.
+
+
+### When a character moves to a different location
+
+It may be you want to check what happens when an item is carried to another room. An example of this is the ROPE template, if the rope is tied to something in one room, the player will not be able to move that far away from there. Characters, including the player, have a "onGoCheckList" attribute and a "onGoActionList" attribute. Both are string arrays - a list of objects that are interested in these events. Before a character moves, the "onGoCheck" function of every object listed in "onGoCheckList" will be run and if any return `false` (or fail to return anything!) will stop the move happening.
+
+After the character moves, the "onGoAction" function of every object listed in "onGoActionList" will be run.
+
+Do not use `world.setRoom` to move the character in either of these functions (moving other characters should be fine as long as that does not then cause the original character to move).
+
