@@ -11,3 +11,9 @@ After the character moves, the "onGoAction" function of every object listed in "
 
 Do not use `world.setRoom` to move the character in either of these functions (moving other characters should be fine as long as that does not then cause the original character to move).
 
+
+### When at item is moved
+
+The `onMove(toLoc, fromLoc, end)` function on the item will be called (`end` is used for ropes), `itemTaken(this, end)` will be called for the location it went from and `itemDropped(this, end)` for the location it went to.
+
+For a garment, `afterWear(char)` and `afterRemove(char)` are called when a garment is taken on and off.
