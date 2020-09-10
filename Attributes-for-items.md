@@ -276,6 +276,14 @@ The function should return `true` to indicate the action was successful.
 
 Note that by default the "examine" attribute will not be saved. If you want it to be saved for a specific item, set "mutableExamine" to true on the item (and make sure the "examine" attribute is a string).
 
+Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if it is a string. You can add it to your own function like this:
+
+```
+  examine:function(isMultiple) {
+    msg(prefix(this, isMultiple) + "The rope is about 40' long." + this.examineAddendum())
+    return true
+  },
+```
 
 
 ### `excludeFromAll`
