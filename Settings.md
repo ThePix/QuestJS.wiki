@@ -1,8 +1,8 @@
-The settings.js file gives the authorthe opportunity to customise the game to his or her liking.
+The settings.js file gives the author the opportunity to customise the game to his or her liking.
 
 In fact, there are two files, one in "lib" where the defaults are set, and one in "game" for authors. You just need to include the values you want to change in your own settings.js file.
 
-Settings are all attributes of the `settings` object, and you can add your own custom attributes.
+Settings are all attributes of the `settings` object, and you can add also your own custom attributes - but be aware that none of these attributes are saved when the player saves their game, so they should not be used to track game state (i.e., in general they should never change during play; the only exception might be player customisation of the interface).
 
 The values in the code snippets below are the defaults, except where noted.
 
@@ -22,7 +22,7 @@ settings.warnings = 'No warning relevant for this game.'
 
 Basic info about your game. Note that the first two are required (there is no default), and these are the only setting you must have in "settings.js". The "thanks" setting is an empty array by default; it is show here with two entries to show how it should be formatted.
 
-The "warnings" setting is useful for players who might have issues with certain games (for example, a description of a lavish meal might upset someone with an eating disorder, and graphics depictions of violence or sex should also be mentioned). Players can choose to use the WARNING command to see this information. You may also want to include further warnings tat show automatically when your game starts in most extreme cases. I appreciate this is somewhat subjective.
+The "warnings" setting is useful for players who might have issues with certain games (for example, a description of a lavish meal might upset someone with an eating disorder, and graphics depictions of violence or sex should definitely be mentioned). Players can choose to use the WARNING command to see this information. You may also want to include further warnings that show automatically when your game starts in more extreme cases. I appreciate this is somewhat subjective.
 
 
 ### Side Pane
@@ -66,7 +66,6 @@ settings.cursor = ">"           // prompt for the commands
 settings.cmdEcho = true         // input commands are repeated on screen
 settings.typewriter = false     // if true there is a delay between each character when text is printed
 settings.typewriterDelay = 25
-settings.typewriterDelayLine = 100
 ```
 
 This less so:
@@ -81,6 +80,16 @@ settings.roomTemplate = [
 
 This defines what the player sees on entering a room (or typing LOOK). Each entry in the array will be a paragraph of text, and they all use the text processor. The first line gives the description for the room (the text processor directive `hereDesc` should not be used in any other context). The second line is a list of objects here, the third line a list of possible exits (but the text processor directives mean that these are only used if there is something to list).
 
+This alternative adds the room name as a heading, allows TERSE/BRIEF and VERBOSE to control the room description, and has no exit list.
+
+```
+settings.roomTemplate = [
+  "#{cap:{hereName}}",
+  "{terse:{hereDesc}}",
+  "{objectsHere:You can see {objects} here.}",
+]
+```
+
 
 ### Game play settings
 
@@ -94,7 +103,7 @@ settings.maxUndo = 10
 settings.moneyFormat = "$!"
 ```
 
-By default Quest 6 does not count it as a turn if the player types something that the parser cannot understand (which is different to when the parser understands but the character cannot do the action). By default, Quest 6 also does not consider LOOK to take a turn.
+By default Quest 6 does not count it as a turn if the player types something that the parser cannot understand (which is different to when the parser understands but the character cannot do the action). Also by default, Quest 6 also does not consider LOOK to take a turn. The first two allow you to change that.
 
 You also have the option to disable saving.
 
@@ -108,7 +117,7 @@ When "debug" is true, some extra commands are available. Set to `false` before r
 
 "moneyFormat" is clearly the format for money 
 
-There are also various settings connected to conversations, but these are discussed in the pages on conversations and better read in that context.
+There are also various settings connected to specific features, but these are discussed in the pages on about the relevant feature and better read in that context.
 
 
 ### File settings
@@ -116,8 +125,8 @@ There are also various settings connected to conversations, but these are discus
 For all these settings, filenames should be given without the path or extension.
 
 ```
-settings.lang = "lang-en.js"      // Set to the language file of your choice
-settings.customExits = false      // Set to true to use custom exits, in exits.js
+settings.lang = "lang-en"      // Set to the language file of your choice
+settings.customExits = false      // Set to the filename to use otherwise
 settings.libraries = ["saveload", "text", "io", "command", "defaults", "templates", "world", "npc", "parser", "commands"]
 settings.customLibraries = []
 settings.files = ["code", "data"] // Additional files to load
@@ -125,17 +134,17 @@ settings.files = ["code", "data"] // Additional files to load
 
 "lang" allows you to set the language. "customExits" allows you to override the normal "north", "south", set it to the name of the file in your game folder.
 
-"customLibraries" allows you to add custom libraries to your game. A library is a set of files (or just one) that might be used across multiple games, possibly shared with out authors. Each entry in the array should be a dictionary with a "folder" entry, a string, and a "files" entry, an array of filenames.
+"customLibraries" allows you to add custom libraries to your game. A library is a set of files (or just one) that might be used across multiple games, possibly shared with other authors. Each entry in the array should be a dictionary with a "folder" entry, a string, and a "files" entry, an array of filenames.
 
 The "files" array is an array of files specific to your game. By convention, "code.js" has functions, commands and other stuff, while "data.js" has all the objects, but you may want to add other files (I like to have one for NPCs for example).
 
 
 ### Date and time
 
-This is how it is set up in settings.js.
+If you want to track time, you may want to investigate what the options mean [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString).
 
 ```
-  dateTime:{
+  settings.dateTime = {
     year:"numeric",
     month:"short",
     day:"2-digit",
@@ -144,10 +153,8 @@ This is how it is set up in settings.js.
     secondsPerTurn:60,
     locale:'en-GB',
     start:new Date('February 14, 2019 09:43:00'),
-  },
+  }
 ```
-
-If you want to track time, you may want to investigate what the options mean [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString).
 
 The most important one is the start time, which you can set like this:
 
@@ -155,9 +162,9 @@ The most important one is the start time, which you can set like this:
 settings.dateTime.start = new Date('April 14, 2387 09:43:00')
 ```
 
-Use the `getDateTime()` function to get the current game time as a string.
+Use the `getDateTime()` function to get the current game time as a string (`game.elapsedTime` is used to record the number of seconds that have passed _in game_ since the game started).
 
-Note that Quest 6 cam handle dates about a quarter of a million years into the future or past, beyond that it will become less and less accurate (but may get confused by changes to the calender, for example at the missing days of 1752!).
+Note that Quest 6 can handle dates about a quarter of a million years into the future or past, beyond that it will become less and less accurate (but may get confused by changes to the calender, for example with the missing days of 1752!).
 
 
 ### `setup` and `intro`
@@ -167,7 +174,9 @@ These are used when the game starts, if set. "setup" must be a function, and "in
 To see how to create a dialog box at start up for character creation, see [here](Character-Creation).
 
 
-### development settings
+### Development settings
+
+Useful when writing your game.
 
 ```
 settings.debug = true
