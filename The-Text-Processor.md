@@ -119,6 +119,10 @@ There is a sizeable {popup:desert:A desert is a large dry area.} to the west.
 
 These directives change the content of the text
 
+### Date and time
+
+Use `dateTime` to display the current in game date and time. The format is set in [settings](https://github.com/ThePix/QuestJS/wiki/Settings).
+
 ### Random
 
 The `random` directive will show one of the following options, picked at random:
