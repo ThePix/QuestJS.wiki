@@ -28,7 +28,7 @@ Here is an example, with each one response, which will be used if the player typ
     ],
 ```
 
-It does not matter if Kyle has his own "sayResponses", the question will take priority for the next five turns (modify TURNS_QUESTIONS_LAST_TURN in settings.js to change that). What we do need is to create a Question object. This is just an object with the QUESTION template.
+It does not matter if Kyle has his own "sayResponses", the question will take priority for the next five turns (modify `settings.turnsQuestionsLast` in settings.js to change that). What we do need is to create a Question object. This is just an object with the QUESTION template.
 
 Each potential answer is given in an array called "responses". There are only two in this example, but you can have dozens if the question is open-ended. Each answer has a "regex" to match against, and a "response" to run when it matches:
 
