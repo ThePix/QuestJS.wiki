@@ -87,7 +87,7 @@ findCmd('MetaHint').script = function() {
 }
 ```
 
-it assumes there is a "hint" diction, with an attribute "data" containing all the hints. It might look like this:
+It assumes there is a "hint" dictionary, with an attribute "data" containing all the hints. It should be set up like this:
 
 ```
 const hint = {}
