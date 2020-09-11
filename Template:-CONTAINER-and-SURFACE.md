@@ -43,9 +43,6 @@ Checks if the given character has the key (or keys) required to open this contai
 
 Checks if the container will allow the given character to put the given object in it. If not, it should give a message and return `false`.
 
-### `putInResponse()`
-
-Called (if it exists) whenever something is put in the container.
 
 
 # SURFACE
@@ -69,3 +66,17 @@ By recursion, I mean putting one container inside another, when the second conta
 > PUT BOX IN BAG
 
 Containers and surfaces have a "testRecurision" function that will check for this. Note that it relies on a container having a "loc" property set for any container or surface. This means that a container that straddles two rooms may have issues, and you may need to modify its "testRecurision" function to take account of that.
+
+
+# Reacting to items going in and out
+
+Use `itemDropped(item)` and `itemTaken(item)` to have a container or surface react to an item being put in/on or take out/off.
+
+```
+  itemDropped:function(item) {
+    if (w.control_rod.loc === this.name) {
+      msg("The reactor starts to glow with a blue light, and you can hear it is now buzzing.")
+      w.reactor_room.reactorRunning = true
+    }
+  },
+```
