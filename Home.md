@@ -56,3 +56,9 @@ createItem("hat", WEARABLE(), {
 If you want to do complicated stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do.
 
 Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) if you want to look further.
+
+If you want to see what games look like:
+
+* There is a tutorial on how to play parser games [here](http://textadventures.co.uk/submit/gamedetails/q16v8_fowu6twsvfduz4vg).
+* There is a "Cloak of Darkness" sample game, more about that [here](https://github.com/ThePix/QuestJS/wiki/The-Cloak-of-Darkness).
+* There is an example game where I test most of the features [here](http://textadventures.co.uk/games/view/48pkf40on0soigganjtatq/first-steps).
