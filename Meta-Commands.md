@@ -1,7 +1,7 @@
 I call something a meta-command if it is about the game system, rather than the game world. LOOK, NORTH and GET HAT are all the game world; they are telling the player character to do something in that world. HELP and TRANSCRIPT are not like that, they are about the player herself interacting with the game system instead.
 
 
-# HELP, ABOUT/CREDITS and WARNINGS
+### HELP, ABOUT/CREDITS and WARNINGS
 
 These three commands tell the player about the game - how to play it, who wrote it, what warning are relevant. They all use scripts defined in the language file, as they are mostly about outputting text.
 
@@ -23,12 +23,12 @@ lang.aboutScript = function() {
 ```
 
 
-# SPOKEN, INTRO and UNSPOKEN
+### SPOKEN, INTRO and UNSPOKEN
 
 The SPOKEN command will have Quest read aloud the text. Given you will have missed the introiductory text at this point, the INTRO command will repeat it (though that relies on games using it properly!). UNSPOKEN turns off this feature.
 
 
-# VERBOSE, TERSE, BRIEF
+### VERBOSE, TERSE, BRIEF
 
 This control when room descriptions are given. With VERBOSE, a room is described every time the player enters it, with TERSE only the first time, with BRIEF never (but the player can see descriptions with LOOK).
 
@@ -46,7 +46,7 @@ settings.roomTemplate = [
 I am not sure how much a player will ever use TERSE or BRIEF, but they were present in early adventure games, and it seems therefore to be required in modern games.
 
 
-# TRANSCRIPT
+### TRANSCRIPT
 
 The TRANSCRIPT or SCRIPT command can be used to handle saving the input and output in a transcript. This can be useful during beta-testing; the betas-tester plays your game recording a transcript, and then sends it to you. You can then see exactly what got tested and how he got to a situation causing a bug.
 
@@ -59,8 +59,64 @@ Everything gets saved to memory, and will be lost if the player goes to another 
 The player can add a comment to the transcript by starting text with a *.
 
 
-# SAVE and LOAD
+### SAVE and LOAD
 
 The details of how a game is saved is discussed elsewhere.
 
 Typing SAVE or LOAD tells the player about the save/load system. SAVE or LOAD with a filename will save or load the game. You can also DELETE a file, or use DIR to see a list of saved games.
+
+# Customising
+
+One approach to customising a command is to just add a new one with the same regular expression. If you use `unshift`, your command will be earlier in the list, so get picked in preference.
+
+An alternative approach is to give the existing command a new script. Here is an example for the hint command. It starts by using `findCmd` to get the named command, then sets it "script" attribute:
+
+```
+findCmd('MetaHint').script = function() {
+  if (typeof hint.data[game.player.hintCounter].hint === 'string') {
+    metamsg(hint.data[game.player.hintCounter].hint)
+  }
+  else if (typeof hint.data[game.player.hintCounter].hint === 'function') {
+    hint.data[game.player.hintCounter].hint()
+  }
+  else {
+    console.log(hint.data[game.player.hintCounter].name)
+    console.log("hint.data[game.player.hintCounter].hint is a " + (typeof hint.data[game.player.hintCounter].hint))
+  }
+  return world.SUCCESS_NO_TURNSCRIPTS;
+}
+```
+
+it assumes there is a "hint" diction, with an attribute "data" containing all the hints. It might look like this:
+
+```
+const hint = {}
+
+hint.data = [
+  { name:'waitAtStart', hint:'Just type WAIT to get to the next stage.'},
+  { name:'northToKitchen', hint:'Type NORTH to go into the kitchen.'},
+]
+```
+
+Two functions are included, the first for progressing the hint, the second for testing the progress.
+
+```
+hint.now = function(name) {
+  const n = hint.data.findIndex(el => el.name === name)
+  if (n === -1) throw "No hint found called " + name
+  if (n > game.player.hintCounter) {
+    game.player.hintCounter = n
+    if (hint.data[n].tutorial) {
+      for (let s of hint.data[n].tutorial.split('|')) tmsg(s)
+    }
+  }
+}
+
+hint.before = function(name) {
+  const n = hint.data.findIndex(el => el.name === name)
+  if (n === -1) throw "No hint found called " + name
+  return (n > game.player.hintCounter) 
+}
+```
+
+
