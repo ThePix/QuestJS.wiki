@@ -13,13 +13,13 @@ settings.lang = "lang-en.js";
 
 The language file must be in the "lang" folder. I suggest it is named "lang-" followed by an identifier for the language, followed by ".js".
 
-# Contents of the language file
+### Contents of the language file
 
 The language is contained in a dictionary, "lang", that defines all the setting (it should also define a module export for the editor at the very end of lang-en.js, which does not need changing at all).
 
 The "lang" dictionary need a lot of data, we will take a quick look. There are broadly four things in there.
 
-### Regular Expressions
+### Regular Expressions for Commands
 
 Every command has a regular expression, associated with the name of the command. Here is an example:
 
@@ -47,13 +47,25 @@ Here is a more complicated example, with four capture groups, two of which are d
 
 The PUT/ON command expects exactly two capture groups, and furthermore it expects them in that order. Your translated text must do the same; the order must be the same. Is that going to be a problem in some languages where the word order is different? I do not know. If it is, get in contact. The solution will be additional commands with alternative word orders, but I will only do that when the need arises.
 
-### Messages
+### Standard Responses
 
-There are numerous messages, most are functions that accept some parameters and return a string (and often use functions defined in this file); a few are simple strings.
+The next section is the "standard responses". These are all strings, most of which use text processor directives to effectively react to the specific situation. There are organised according to templates, just to make it easier to find each one (and if you are not using a template, you can just skip those strings), with more geneal ones at the end.
 
-### Data
+### Complex Responses
 
-The next section is data used by the functions and parts of messages. In a sense, it tells Quest how your language works.
+These are responses that are too complicated to do in a string, so need a function. There are only a handful, and all but the first two are for NPCs. The first is very important, however.
+
+### Meta-command responses
+
+A mix of strings and functions
+
+### Language Data
+
+A number of simple phrased or even just words used in various places, mostly strings but also regular expressions.
+
+### Language Constructs
+
+Like language data, but the strings are structured, so there is a dictionary of pronouns, a dictionary of display verbs, an array of directions, a dictionary of verb conjugations.
 
 **Pronouns** The "pronouns" value is a dictionary of dictionaries. You can add further entries as required by your language, but you need "secondperson" as the PLAYER templates uses it, "thirdperson" as the ITEMS template uses it, and "male" and "female" as the NPC template uses it.
 ```
@@ -94,7 +106,7 @@ In the sentence, "Mary picks up her ball herself", "Mary" is the _subject_ and c
   ],
 ```
 
-Note that lang.exits is used to contain a lot of data about directions; make sure you use the most recent version from lang-en.js (rather than the above, which is out-of-date).
+Note that lang.exit_list is used to contain a lot of data about directions; make sure you use the most recent version from lang-en.js (rather than the above, which is out-of-date!).
 
 ### Language functions
 
@@ -128,3 +140,21 @@ Because I am building this from the ground up, the values have been designed fro
 
 I have no intention of making error and debugging messages translatable (Quest 5 is the same). I think it more useful to have very specific error messages, rather than a limited number that are translated. Unless there is a bug in your game, the player should not see either when playing a published game, so this should be fine during play, if inconvenient when authoring.
 
+# Recommended Approach
+
+If you want to translate the language file, I would suggest you start by creating a simple game that will test your translations, and either give it unit tests or a walk-though, so you can quickly go through the responses.
+
+Copy the lang-en.js file, and set your game to use the copy.
+
+Now start translating! I suggest starting with the language data and language construct sections (both of which should be pretty straightforward), and then the language functions (which will not!). The most important function is `conjugate`, and how complex that is will depend on your language. Eglish has a whole bunch of exceptions, but there is just one rule, with only two variations, so relatively easy.
+
+# Customising
+
+If you want to just change a few language settings (you still want English, but want to customise the responses), you are better off changing the `lang` dictionary. If you want to do that in setting.js, it has to be done inside the `settings.setup` function.
+
+```
+settings.setup = function() {
+  // other stuff
+  lang.inventoryPreamble = "Lara is carrying"
+}
+```
