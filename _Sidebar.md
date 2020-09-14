@@ -28,6 +28,7 @@
 * [Complex commands](Creating-Commands)
 * [Note on command results](Command-results)
 * [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
+* [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language)
 
 # Templates
 
@@ -41,6 +42,7 @@
 * [Edible](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
 * [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
 * [Countable](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
+* [Rope](https://github.com/ThePix/QuestJS/wiki/Template:-ROPE)
 * [Zone](https://github.com/ThePix/QuestJS/wiki/Template:-ZONE)
 * [Merchandise](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH) (including how to create a shop)
 * [Shiftable](https://github.com/ThePix/QuestJS/wiki/Template:-SHIFTABLE) (can be pushed from one room to another)
