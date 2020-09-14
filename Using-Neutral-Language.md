@@ -36,9 +36,9 @@ When you want to refer to an object’s name, use the "byname" function, which w
 
 To illustrate, here are three objects.
 
-Name|teapot|shoes|Zoë
+Name|teapot|shoes|Zoe
 ---|---|---|---
-Alias|||Zoe
+Alias|||Zoë
 pronouns|thirdperson|plural|female
 byname|teapot|shoes|Zoë
 INDEFINITE|a teapot|some shoes|Zoë
