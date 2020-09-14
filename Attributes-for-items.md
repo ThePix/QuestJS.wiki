@@ -6,13 +6,20 @@ Note that attributes will only be saved if they are string, number, Boolean, str
 
 There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", however, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
 
-When you refer to an object in text the player will see, you should be using the `byname` function (or use a text processor directive), as again this will allow Quest to decide exactly how to modify the name.
+When you refer to an object in text the player will see, you should be using the `lang.getName` function (or use a text processor directive), as again this will allow Quest to decide exactly how to modify the name. You can include a number of options:
+
+* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (if appropriate)
+* modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
+* [itemname]_count: The count (of a COUNTABLE) to be prepended to the name
+* possessive: Gives the possessive form (appending `'s` by default) if `true`
+
+
 
 ### `name`
 
 This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, _but you should not anyway_!
 
-A name can only include letters, digits and underscores. I suggest using lower case, except for proper names, which should be capitalised, and substituting spaces for underscores (so the alias will be set properly).
+A name can only include letters, digits and underscores. I suggest using lower case, except for proper names, which should be properly capitalised, and substituting spaces for underscores (so the alias will be set properly).
 
 ### `alias`
 
@@ -28,7 +35,7 @@ This is what is displayed in the pane on the left. It is not used when trying to
 
 A [regular expression](Regular-expressions) allowing alternative names to be matched. The parser will consider a match with this or the alias to be good. Otherwise a partial match with the alias will be taken as a lesser match.
 
-A couple of examples; note `^` and `$` to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
+A couple of examples; note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
 ```
 regex:/^(me|myself|player)$/
 regex:/^(shoe|boot)s?$/
@@ -36,7 +43,7 @@ regex:/^(shoe|boot)s?$/
 
 ### `pluralAlias`
 
-This is used by COUNTABLE items, and can also be used for others where there might be more than one and they are grouped together. It will be set by default by appending an "s". You only need to use it if your object has an unusual plural form (and might be refered to in the plural).
+This is only used by COUNTABLE items, and can also be used for others where there might be more than one and they are grouped together. It will be set by default by appending an "s". You only need to use it if your object has an unusual plural form (and might be referred to in the plural).
 
 ### `properName`
 
@@ -46,27 +53,15 @@ A Boolean. Set to true for if this item has a proper name, to prevent "a" or "th
 
 You can use this to override how Quest adds "a" to an item. By default, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise.
 
-### `byname(options)`
+### `getNameModifier(options)`
 
-A function that returns a string; the alias. The options parameter should be a dictionary; the following entries are currently recognised (all are optional):
-
-* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (if appropriate)
-* modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
-* count: The count (of a COUNTABLE) to be prepended to the name if `true`
-* possessive: Gives the possessive form (appending `'s` by default) if `true`
-
-This is built-in, but you might want to override for items that have an alias that changes. For example:
+Gets a string that can be appended to the name in `lang.getName` if the "modified" option is set. In this example, "providing light" is added, in brackets,if the torch is turned on:
 
 ```
-      byname:function(options){
-        var res = this.alias;
-        if (options.article) { res = options.article + " " + this.alias; }
-        if (this.switchedon && options.modified) { res += " (providing light)"; }
-        return res;
-      },
+  getNameModifier:function(options) {
+    return (this.switchedon ? " (providing light)" : '')
+  },
 ```
-
-You can add your own options too. Note that listAlias uses this, so options here also apply there.
 
 ### `pronouns`
 
@@ -93,6 +88,10 @@ You can modify `lang.pronouns` in the language file (lang-en.js).
 If `item` is set to be female, for example, `item.pronouns.subjective` will be "she". You can use "massnoun" for underwear, and "plural" for pants, for example.
 
 If you use your own dictionary, you should also set "indefArticle" to the string to prefix for the indefinite article (probably "a ", "some" or "").
+
+### `byname(options)`
+
+This was used at one time where `lang.getName` is now. Originally it made sense to have a function that is an attribute of the object, but that does not work to well with internationalisation - for example, forming the possessive in English is generally done by adding apostrophe s, but in German is done by modifying the ending in a number of ways. This necessarily has to be done in the language file, and so the functionality of "byname" is now in `lang.getName.`
 
 
 # Location attributes
