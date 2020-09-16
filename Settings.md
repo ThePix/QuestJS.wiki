@@ -20,7 +20,7 @@ settings.thanks = ["Kyle", "Lara"];
 settings.warnings = 'No warning relevant for this game.'
 ```
 
-Basic info about your game. Note that the first two are required (there is no default), and these are the only setting you must have in "settings.js". The "thanks" setting is an empty array by default; it is show here with two entries to show how it should be formatted.
+Basic info about your game. Note that the first two are required (there is no default), and these are the only setting you must have in "settings.js". The "thanks" setting is an empty array by default; it is shown here with two entries to show how it should be formatted.
 
 The "warnings" setting is useful for players who might have issues with certain games (for example, a description of a lavish meal might upset someone with an eating disorder, and graphics depictions of violence or sex should definitely be mentioned). Players can choose to use the WARNING command to see this information. You may also want to include further warnings that show automatically when your game starts in more extreme cases. I appreciate this is somewhat subjective.
 
@@ -44,15 +44,15 @@ settings.inventories = [
 ]
 ```
 
-The `panes` value can be set to "Left", "Right" or "None". If set to anything else, the panes will be hidden, and still get drawn. Setting the value to "None" stops them getting drawn at all, so will be faster (though doubtful anyone will notice).
+The `panes` value can be set to "Left", "Right" or "None". If set to anything else, the panes will be hidden, but still get drawn. Setting the value to "None" stops them getting drawn at all, so will be faster (though doubtful anyone will notice).
 
-The `compass` value turns the compass on or off. The `divider` is the name of an image file in the `images` folder. This will be inserted between each component of the panes.
+The `compassPane` value turns the compass on or off. 
 
 The `statusPane` value sets the name of the status pane. Set to `false` to turn it off. The status values will be set out in a table to keep values neatly aligned, use `statusWidthLeft` and `statusWidthRight` to adjust the column widths.
 
-The "status" value is an array of functions, where each function should return an HTML string defining two TD elements, the name and the value.
+The "status" value is an array of functions, where each function should return an HTML string defining two TD elements, the name and the value (this will get inserted into a TR, so the `<tr>` tags should not be included).
 
-The "inventories" value is an array of dictionaries. Set to an empty array to turn off inventories.
+The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories.
 
 
 ### Main Pane
@@ -60,7 +60,6 @@ The "inventories" value is an array of dictionaries. Set to an empty array to tu
 These are pretty self-explanatory.
 
 ```
-settings.roomHeadings = true    //  a heading is given when the player enters a room
 settings.textInput = true       // player types commands
 settings.cursor = ">"           // prompt for the commands
 settings.cmdEcho = true         // input commands are repeated on screen
