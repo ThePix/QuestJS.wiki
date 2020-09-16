@@ -1,67 +1,22 @@
-You can customise the UI in three places. The first is "styles.css", which unsurprisingly has the CSS styles for the game. The second is the "settings.js" file. The third is the files in the "images" folder.
+You can customise the UI in two places. The first is "styles.css", which has the CSS styles for the game. That is the colours, the fonts and stuff like that.
 
-The "settings.js" file is also discussed [here](Settings).
+The "styles.css" file is discussed [here](Styling).
 
-### Fonts
+The second is the "settings.js" file, which controls whether the various elements are displayed and the actual text that will appear there (and other things unrelated to the interface..
 
-As with Quest 5, you can use Google fonts. You can addas many as you like. Go [here](https://fonts.google.com/) to select the fonts. Select the ones you want by clicking the plus sign at the top right of the font. The web site will remember each selection. When you have all that you want, click the bar at the bottom, to see the list.
+The "settings.js" file is discussed [here](Settings).
 
-About half way down the box you should see "@IMPORT", click on that and something like this should appear:
 
-```
-<style>
-@import url('https://fonts.googleapis.com/css?family=Charm|Lato');
-</style>
-```
 
-You just need that middle line. Copy that one line to the top of the "style.css" file.
-
-Go back to the web page, and a bit lower down you will see a number of lines like this (one line for each font you picked):
-
-```
-font-family: 'Lato', sans-serif;
-font-family: 'Charm', cursive;
-```
-
-You need to copy these to the styles you want them to apply to. Here is an example of the first few lines of the "styles.css" file adding two new fonts, and applying "Montserrat" as the default to the body element:
-
-```
-@import url('https://fonts.googleapis.com/css?family=Montserrat|ZCOOL+XiaoWei');
-
-body {
-  color: black;
-  font-family: 'Montserrat', sans-serif;;
-}
-```
-
-The important elements are probably `#main` for the main text and `.sidepanes` for the sine panes, if used.
-
-Ensure you select fonts that are easy to read, and, for the side panes, reasonably compact.
-
-### The side panes
-
-You can control the position of the side panes in "settings.js" with the `PANES` value. The background is a file called "images\back.png", and the dividers in "images\div.png" (you can change the background image in styles/style.css", and the divider is set with the DIVIDER constant in "settings.js"). Take a look to see how they are designed to fit together. They should both be 160 pixels wide.
-
-Alternatively, remove the DIVIDER constant altogether. You can then set up `.paneDiv` in style.css, setting the style for each pane, giving it a fancy border.
-```
-.paneDiv {
-  background-color: #ffff00;
-  width:150px;
-  margin-left:5px;
-  border: black solid 1px;
-  border-radius: 3px;
-}
-```
-
-[Border images](https://developer.mozilla.org/en-US/docs/Web/CSS/border-image) give a lot of scope for further customisation.
 
 
 ### Further UI Options
 
-You can add a function called "ioCreateCustom" to add features to the page. This example adds another `div` that shows the player's health graphically. This could be positioned using CSS in the styles.css file.
+You can add a function called `settings.customUI` to add additional features to the page. This example adds another `div` that shows the player's health graphically. This could be positioned using CSS in the styles.css file (you cannot position using JavaScript in this function as it is called before the page has been fully created). This needs to go in setting.js so it is set up before the UI is created (in io.js).
+
 
 ```
-const ioCreateCustom = function() {
+settings.customUI = function() {
   document.writeln('<div id="rightpanel" class="sidepanes sidepanesRight">');
   document.writeln('<div id="rightstatus">');
   document.writeln('<table align="center">');
@@ -72,12 +27,13 @@ const ioCreateCustom = function() {
   document.writeln('</div>');
 };
 ```
-This needs to go in setting.js so it is set up before the UI is created (in io.js).
 
-You can add a function, ioUpdateCustom, to have Quest update you UI each turn, for example, to set the value of the player's health in the indicator.
+What it does is use `document.writeln` to add additional HTML to the page. It adds a new DIV element containing all the things we want. It uses the existing CSS classes "sidepanes" and "sidepanesRight", the latter styles it like the standard side panes, the latter positions it on the right.
+
+You can add a function, `settings.updateCustomUI`, to have Quest update you UI each turn, for example, to set the value of the player's health in the indicator.
 
 ```
-const ioUpdateCustom = function() {
+settings.updateCustomUI = function() {
   $('#hits-indicator').css('padding-right', 120 * game.player.health / game.player.maxHealth);
 };
 ```
@@ -85,15 +41,4 @@ const ioUpdateCustom = function() {
 
 ### Other Miscellaneous Options
 
-You can use afterSave and afterLoad to have something happen after a game is saved or loaded.
-
-```
-settings.afterSave = function(filename) {
-  // do stuff
-}
-
-settings.afterLoad = function() {
-  // do stuff
-}
-```
-
+You can use `settings.afterLoad` to have something happen after a game is saved or loaded. This can be useful if your custom UI needs updating.
