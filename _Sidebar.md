@@ -64,6 +64,7 @@
 
 # The User Experience
 
+* [Game-play considerations](https://github.com/ThePix/QuestJS/wiki/The-User-Interface-and-Game-play)
 * [Printing Text Functions](Printing-Text)
 * [Special Text Effects](Special-Text-Effects)
 * [Other output functions](Other-output-or-display-functions)
