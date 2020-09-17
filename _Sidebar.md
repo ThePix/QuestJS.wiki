@@ -68,8 +68,9 @@
 * [Printing Text Functions](Printing-Text)
 * [Special Text Effects](Special-Text-Effects)
 * [Other output functions](Other-output-or-display-functions)
-* [Settings](Settings)
 * [The UI](The-UI)
+* [Settings](Settings)
+* [Styling with CSS](Styling)
 * [Menus and pauses](Menus-and-pauses)
 * [Character Creation](Character-Creation)
 
