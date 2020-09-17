@@ -87,7 +87,7 @@ Have a statement at the start of your game explaining that this is a beta versio
 
 Obviously when you release, this text should be modified or deleted!
 
-One way to approach beta-testing is to record a transcript with SCRIPT ON. The tester can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW will display the transcipt. This can be copy-and-pasted to the author, who can then quickly search though for errors and comments.
+One way to approach beta-testing is to record a transcript with SCRIPT ON. The tester can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search though for errors and comments.
 
 ### Several Rounds, Many Testers
 
