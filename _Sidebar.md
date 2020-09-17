@@ -101,3 +101,4 @@
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
 * [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
 * [The Cloak of Darkness](The-Cloak-of-Darkness)
+* [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
