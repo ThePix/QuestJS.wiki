@@ -87,6 +87,7 @@
 * [Scope](Scope)
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Unit testing](Unit-testing)
+* [Emsembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 
 # Reference
 
@@ -102,3 +103,5 @@
 * [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
 * [The Cloak of Darkness](The-Cloak-of-Darkness)
 * [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
+* [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
+* [No command line (text input)](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
