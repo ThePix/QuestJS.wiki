@@ -316,9 +316,9 @@ Note that JavaScript is very relaxed about the parameters passed to a script. If
 
 ### Other Quest 5 script commands
 
-The `picture` and `msg` functions are the same in JavaScript, though they can be used with additional parameters in Quest 6, as discussed elsewhere.
+The `picture`, `wait` and `msg` functions are the same in JavaScript, though they can be used with additional parameters in Quest 6, as discussed elsewhere.
 
-Use `clearScreen` instead of the `ClearScreen` function. Instead of `error("message")` do `throw new Error("message").
+Use `clearScreen` instead of the `ClearScreen` function. Instead of `error("message")` do `throw new Error("message"). Insstead of `finish` do `io.finish()`.
 
 Instead of `set`, you can just set attributes directly.
 ```
@@ -335,15 +335,13 @@ const objName = 'table'
 w[objName][att] = 14
 ```
 
-The `wait` statement in ASL is a bit different, as is `showMenu`as they require callback functions... 
-
 The `firsttime` function also requires a unique id, as there is no (obvious) way to otherwise tell one call from another. You are probably best avoiding this altogether.
 
-Because of the way Quest 6 saves a game, creating and destroying things during game play is problematic. Therefore these commands have no simple alternative: `create`, `create exit`, `create timer`, `create turnscript`, `destroy`.
+Because of the way Quest 6 saves a game, creating and destroying things during game play is problematic. Therefore these commands have no simple alternative: `create`, `create exit`, `create timer`, `create turnscript`, `destroy`. You should clone objects rather than creating them during play.
 
-These commands still need to be implemented: `finish`, `firsttime`, `get input`, `play sound`, `stop sound`.
+These commands still need to be implemented: `play sound`, `stop sound`.
 
-There is no equivalent to `on ready` (should only be used by the built-in libraries), `request` (already deprecated in Quest 5), 'rundelegate' (not required) and `start transaction` (not required).
+There is no equivalent to `on ready` (should only be used by the built-in libraries), `request` (already deprecated in Quest 5), 'rundelegate' (not required) and `start transaction` (not required). I do not think there is a need for them.
 
 
 ### Functions
@@ -456,16 +454,16 @@ WriteVerb|lang.nounVerb
 
 ASL|Quest 6
 ---|---
-DiceRoll|diceRoll
+DiceRoll|random.dice
 GetRandomDouble
-GetRandomInt|randomInt
+GetRandomInt|random.int
 PickOneChild|
 PickOneChildOfType|
 PickOneExit|
-PickOneObject|randomFromArray
-PickOneString|randomFromArray
+PickOneObject|random.fromArray
+PickOneString|random.fromArray
 PickOneUnlockedExit|
-RandomChance|randomChance
+RandomChance|random.chance
 
 
 #### Maths functions
