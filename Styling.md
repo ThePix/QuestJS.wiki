@@ -1,3 +1,5 @@
+The best way to use CSS with Quest 6 is to start with the "game/styles.css" file, and modify that to your liking. Make a few changes, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected.
+
 ### Cascading Style Sheets (CSS)
 
 A Quest 6 game is essentially just a web page, and like all web pages you can use Cascading Style Sheets (CSS) to add styling. CSS is a vast topic - think of all the fancy web pages you have ever seen, most of that was done with CSS. There are plenty of resources on the internet about CSS, this page is only going to give an overview, and then look specifically at how Quest 6 relates to CSS.
@@ -16,12 +18,6 @@ body {
 In this example, the styling will be applied to the "body" element. The first name value says the text colour will be blue. The second sets two values for the font; the family will be serif and the size 14 point.
 
 Styles _cascade_ so all the elements that are inside the "body" element will also get these setting, unless there is an explicit setting otherwise.
-
-
-### Quest 6
-
-The best way to use CSS with Quest 6 is to start with the "game/styles.css" file, and modify that to your liking. Make a few changes, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected.
-
 
 ### Selectors
 
@@ -55,7 +51,7 @@ One final selector type to be aware of is `>` which indicates an element contain
 
 This is important when supporting dark mode, which we will get onto next.
 
-### The "body" selector
+### Supporting Dark Mode
 
 We have already seen an example of the body selector in use, but we will look again to discuss dark mode. Users with some visual impairment may find it easier to see light text on a dark background, and Quest 6 offers the DARK command to handle that. However we do need to setup the CSS accordingly.
 
