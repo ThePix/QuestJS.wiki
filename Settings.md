@@ -54,6 +54,8 @@ The "status" value is an array of functions, where each function should return a
 
 The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories.
 
+Note that the default help command will modify its text based on these settings, so it will be automatically customised for your game.
+
 
 ### Main Pane
 
