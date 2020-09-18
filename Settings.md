@@ -44,9 +44,9 @@ settings.inventories = [
 ]
 ```
 
-The `panes` value can be set to "Left", "Right" or "None". If set to anything else, the panes will be hidden, but still get drawn. Setting the value to "None" stops them getting drawn at all, so will be faster (though doubtful anyone will notice).
+The `panes` value can be set to "left", "right" or "none". If set to anything else, the panes will be hidden, but still get drawn. Setting the value to "none" stops them getting drawn at all, so will be faster (though doubtful anyone will notice).
 
-The `compassPane` value turns the compass on or off. 
+The `compassPane` value turns the compass on or off. Set `symbolsForCompass` to true to have arrows, etc. instead of characters in the compass rose.
 
 The `statusPane` value sets the name of the status pane. Set to `false` to turn it off. The status values will be set out in a table to keep values neatly aligned, use `statusWidthLeft` and `statusWidthRight` to adjust the column widths.
 
