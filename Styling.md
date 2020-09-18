@@ -6,7 +6,7 @@ A Quest 6 game is essentially just a web page, and like all web pages you can us
 
 CSS tells the browser how to display an element of a web page. That information can put in various places, but for our game it will all be one file, called "styles.css" in your game folder.
 
-CSS information consists of a select, followed by a set of name-value pairs inside curly braces, each terminated by a semi-colon. Here is an example:
+CSS information consists of a selector, followed by a set of name-value pairs inside curly braces, each terminated by a semi-colon. Here is an example:
 
 ```
 body {
@@ -15,7 +15,7 @@ body {
 }
 ```
 
-In this example, the styling will be applied to the "body" element. The first name value says the text colour will be blue. The second sets two values for the font; the family will be serif and the size 14 point.
+In this example, the styling will be applied to the "body" element; this is the selector. The first name-value says the text colour will be blue. The second sets two values for the font; the family will be serif and the size 14 point.
 
 Styles _cascade_ so all the elements that are inside the "body" element will also get these setting, unless there is an explicit setting otherwise.
 
@@ -23,15 +23,15 @@ Styles _cascade_ so all the elements that are inside the "body" element will als
 
 CSS selectors can be quite complicated, so this is just a quick overview of the important points.
 
-In the example above, "body" is the selector; this will be applied to every "body" element on the page (in fact there will only ever be one, but other elements can appear multiple times). A selector with a . at the start will be applied to elements of that class, whilst a # at the start will select the element with that id (there should be only the one).
+In the example above, "body" is the selector; this will be applied to every "body" element on the page (in fact there will only ever be one, but other elements can appear multiple times). A selector with a `.` at the start will be applied to elements of that _class_, whilst a `#` at the start will select the element with that _id_ (of which there should be only the one).
 
-Here is another example. The first of these will be applied to the one element with an id equal to "main" (which is the main page, rather than the side panel). The second will apply to any element with class equal to "defaultP" (which is every paragraph of standard output text). The third actually has two selectors, separated by a comma. It will get applied to any element with the tags "h2" and "h4" (the heading for the title, and the headings for the room names).
+Here is another example. The first of these will be applied to the one element with an _id_ equal to "main" (which is the main page, rather than the side panel). The second will apply to any element with _class_ equal to "default-p" (which is every paragraph of standard output text). The third actually has two selectors, separated by a comma. It will get applied to any element with the tags "h2" and "h4" (the heading for the title, and the headings for the room names).
 
 ```
 #main {
   background-color: #d0d0d0;
 }
-.defaultP {
+.default-p {
   text-align: justify;
   text-justify: inter-word;
 }
@@ -40,7 +40,7 @@ h2, h4 {
 }
 ```
 
-One final selector type to be aware of is `>` which indicates an element containing another. Here is an example of that in use. It is best read from right to left. It will select the element with the id "textbox" that is inside an element with the tag "div" that is itself inside an element with the tag "div" that is inside an element with the class set to "dark-body".
+One final selector type to be aware of is `>` which indicates an element containing another. Here is an example of that in use. It is best read from right to left. It will select the element with the _id_ "textbox" that is inside an element with the tag "div" that is itself inside an element with the tag "div" that is inside an element with the _class_ set to "dark-body".
 
 ```
 .dark-body > div > div > #textbox {
@@ -84,11 +84,11 @@ That is pretty straightforward, but you may also need to change any number of ot
 }
 ```
 
-The "#textbox" element is the widget the player types into, and widgets need to have the style set individually.
+The "#textbox" element is the widget the player types into, and widgets need to have the style set individually (that is, it does not cascade from elements that contain it).
 
-When dark mode is applied to the body element, the second bit comes into play. Suddenly there is an element that matches the selctor, so now the "#textbox" element gets the colours from the second part, white text on black.
+When dark mode is applied to the body element, the second bit comes into play. Suddenly there is an element that matches the selector, so now the "#textbox" element gets the colours from the second part, white text on black.
 
-There are potentially quite a few elements that you need to do this for to properly support dark mode (less so if you do not use sde panes). That said, they are all there in the default file, so hopefully this will get you going. Of course, if your game defaults to light on dark, you do not need to wrry about dark mode.
+There are potentially quite a few elements that you need to do this for to properly support dark mode (less so if you do not use a side panel). That said, they are all there in the default file, so hopefully this will get you going. Of course, if your game defaults to light on dark, you do not need to worry about dark mode.
 
 
 ### Quest 6 Elements
@@ -100,10 +100,10 @@ body: Everything on the page is inside the body element
 h2: Heading, the game title
 h3: Heading, the game sub-title
 h4: Heading, the location name
-.default-p: Standard output from the game
 .input-text: Text the player has typed will be echoed back to the screen with this
 #textbox: The widget the player types into
 
+.default-p: Standard output from the game
 .meta: Output that is about the game, rather than of the game (used by HELP and ABOUT).
 .parser: Messages from the parser saying it does not understand
 .error: Errors in the code will be reported with this
@@ -113,7 +113,7 @@ h4: Heading, the location name
 .side-panes-left, .side-panes-right, .side-panes-none: One of these will be added to the above to control where the side panel goes
 .pane-div: Each panel in the side panel
 .pane-div-finished: A single panel in the side panel that appears when the game ends
-#panes h4: The titles for the panes
+.side-pane-heading: The titles for the panes
 #compass-table: The compass (which uses a table to lay out the buttons)
 td.compass-button: The compass button
 span.compass-button: The text on the compass button
@@ -131,7 +131,7 @@ span.compass-button: The text on the compass button
 
 ### A Note About Colours
 
-CSS an understand over a hundred different colour names, you can see the full list [here](https://en.wikipedia.org/wiki/Web_colors#Extended_colors).
+CSS can understand over a hundred different colour names, you can see the full list [here](https://en.wikipedia.org/wiki/Web_colors#Extended_colors).
 
 In addition you can define a colour as a string starting with a #, either 3 or 6 hexadecimal digits, or as an RGB value. Here is red is the four different systems:
 
@@ -165,7 +165,7 @@ About half way down the box you should see "@IMPORT", click on that and somethin
 </style>
 ```
 
-You just need that middle line. Copy that one line to the top of the "style.css" file.
+You just need that middle line (which should include all the fonts you picked). Copy that one line to the top of the "style.css" file.
 
 Go back to the web page, and a bit lower down you will see a number of lines like this (one line for each font you picked):
 
@@ -181,7 +181,7 @@ You need to copy these to the styles you want them to apply to. Here is an examp
 
 body {
   color: black;
-  font-family: 'Montserrat', sans-serif;;
+  font-family: 'Lato', sans-serif;;
 }
 ```
 
