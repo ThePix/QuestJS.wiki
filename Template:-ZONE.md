@@ -9,6 +9,13 @@ Note that NPCs may be unable to navigate their own path across a zone (they can 
 
 ## How do we create a zone?
 
+Zones are in an optional library, so the first step is to tell Quest to include. Somewhere in your settings.js file add this line:
+
+```
+settings.libraries.push('zone')
+```
+
+
 In Quest 6 you can create a zone very easily using a single location, by giving it the ZONE template. Here is a simple example for a desert.
 
     createRoom("desert", ZONE(), {
