@@ -2,7 +2,7 @@ The system is made up of numerous files in a number of folders.
 
 # Folders
 
-The top level has the page.html file which is what the player actually sees. You can rename this to whatever you like (though if you upload to textadventures.co.uk, the site may expect it to be page.html or index.html).
+The top level has the page.html file which is what the player actually sees. You can rename this to whatever you like (if you upload to textadventures.co.uk, the site seems to find it whatever).
 
 * game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder, but need to then change it inside page.html too on line 21. This means you can have several games underdevelopment at once.
 * images: Image files
@@ -11,7 +11,7 @@ The top level has the page.html file which is what the player actually sees. You
 
 # Architecture
 
-The player types a command or clicks something in the interface, which passes a command string to the parser. The commands feed into the parser, and one is selectyed and passed to the game world. Changes in the game world are repoted back to the player via the interface.
+The player types a command or clicks something in the interface, which passes a command string to the parser. The commands feed into the parser, and one is selectyed and passed to the game world. Changes in the game world are reported back to the player via the interface.
 
 ![](https://raw.githubusercontent.com/ThePix/QuestJS/master/architecture.png)
 
@@ -37,17 +37,17 @@ The JavaScript relating to input and output.
 
 # Parser
 
-Having had a quick read around, I can find no better way to parse player input than searching through an array of commands and testing regexs. JavaScript supports regexs exactly as Quest does (as far as I can tell), so these can be copied straight across. Translating patterns is not straight forward. For example, "get #object#;take #object#" needs to become /^(get|take) (?<object>.*)$/. Tricking if you have multiple objects.
+Having had a quick read around, I can find no better way to parse player input than searching through an array of commands and testing regexs. JavaScript supports regexs exactly as Quest does (as far as I can tell), so these can be copied straight across. Translating patterns is not straight forward. For example, "get #object#;take #object#" needs to become /^(get|take) (?<object>.*)$/. Tricky if you have multiple objects.
 
 ### `lib\parser.js`
 
-Unlike Quest 5, the parser in context sensitive, and will try to guess what you mean based on the objects present. The parser will get all the commands with a matching Regex, then try and match objects, and score each from that, and will go with the highest scoring. You can add a score to a command to make it higher (or lower) priority.
+Unlike Quest 5, the parser is context sensitive, and will try to guess what you mean based on the objects present. The parser will get all the commands with a matching Regex, then try and match objects, and score each from that, and will go with the highest scoring. You can add a score to a command to make it higher (or lower) priority.
 
 This is pretty much done. It is (I think) language neutral, using constants defined in "settings.js".
 
 ### `lib\commands.js`
 
-An array of commands. Many of the commands hand off the real work to the item, which is a more object-orientated way. The `createItem` function therefore gives an item with lots of default "It does not work that way" messages. Adding a template overrides that, to allow the item to perform.
+An array of commands. Many of the commands hand off the real work to the item, which is a more object-orientated way (and similar to how verbs work in Quest 5). The `createItem` function therefore gives an item with lots of default "It does not work that way" messages. Adding a template overrides that, to allow the item to perform.
 
 ### `lib\command.js`
 
@@ -57,7 +57,7 @@ JavaScript to support functions (such as class definitions).
 
 The world model is a set of objects that define some default behaviour in world.js, contained in a dictionary, `w`. Objects can be given templates (dictionaries or functions that return dictionaries) to give standard behaviour, such as takeable or wearable.
 
-Objects are referenced by their name attributes, which are strings. References to objects are by the name as a string. The player's current location, for example, is it the object's "loc" attribute, as a string.
+Objects are referenced by their name attributes, which are strings. References to objects are by the name as a string. The player's current location, for example, is the object's "loc" attribute, as a string.
 
 ### `lib\world.js`
 
@@ -73,8 +73,7 @@ The three basis templates; object, item and room.
 
 ### `lib\npc.js'
 
-The NPC template (also TOPIC). Note that this file can be omitted if there are no NPCs in a game.
-
+The NPC template (also TOPIC). Note that this file can be omitted if there are no NPCs in a game (but you would want to also remove it from the list of library files).
 
 # General functions
 
@@ -94,9 +93,9 @@ Functions to support saving and loading.
 
 The user can make changes here to modify how the game looks ad plays. Currently allows the panes to be on the right, left or off; the inventories to be set up, the compass rose to be turned off and labels given. Also a setup function where the title and introduction can be defined, as well as other stuff.
 
-### `game\settings.js`
+### `lib\settings.js`
 
-Creators can customise the nature of their game by changing this.
+Al the default settings.
 
 ### `lang\lang-en.js`
 
@@ -114,11 +113,7 @@ The creator's code, other than items and rooms, goes in here.
 
 ### `game\settings.js`
 
-Configuration for the game.
-
-### `game\exits.js`
-
-If CUSTOM_EXITS is set to `true` in "settings.js", this file will be loaded, before the interface is created. This allows you to define custom exits. To do that the best approach is to copy the defaults from "lang-en.js" into your new file. You must delete "let" from the first line.
+Configuration for the game, where the author can override any value in `lib\settings.js`.
 
 ### `game\style.css`
 
@@ -126,6 +121,4 @@ CSS styles.
 
 ### Other files
 
-You can include as many files as you like; you may find it helpful to break up the code across sevberal files, or to havew NPCs defined n their own file (though that may not be compatible with the editor). Modify the FILES constant in the "settings.js" file to tell Quest which files you want included. Note that they will get added in that order, after evetything else.
-
-CSS data.
+You can include as many files as you like; you may find it helpful to break up the code across several files, or to have NPCs defined n their own file (though that may not be compatible with the editor). Modify the `settings.files` value in the "settings.js" file to tell Quest which files you want included. Note that they will get added in that order, after everything else.
