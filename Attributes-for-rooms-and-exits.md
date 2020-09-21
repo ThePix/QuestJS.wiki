@@ -44,13 +44,13 @@ If your description is not a simple string, you can still fake objects in it, ju
 ```
 
 
-### Compass direction
+### Direction attributes
 
 An `Exit` object.
 
 Note that the attribute names depend on what you have set in lang.exit_list, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language.
 
-If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard". You will need to set `settings.custom_exits` to the file name containing the data.
+If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard" (you will need to set `settings.custom_exits` to the file name containing the data; see [here](https://github.com/ThePix/QuestJS/wiki/Alternative-directions)).
 
 Create an exit like this:
 ```
@@ -74,6 +74,8 @@ The default "use" function will look for an attribute called "msg", which can be
 You can also use your own (it will be sent the exit itself, the character using it and the direction as parameters).
 
 Note that exits are not saved, so any attributes set on the exit, as opposed to the room, will not get saved. That said, the "locked" and "hidden" attributes WILL get saved, as they get added to the room before the room is saved. However, the best solution may be to link the state of the exit to an item or room.
+
+When the game starts, every location (in fact, every object) will be checked to ensure all direction attributes are Exit objects, and other attributes are not. It will also check the exit destination exists - if you want your exit to go nowhere, use the special name "_".
 
 ### `lightSource()`
 
@@ -187,3 +189,11 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
 ```
 
 The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
+
+### `origin`
+
+Where the exits comes from, i.e., the location it is part of. This is set automatically.
+
+### `dir`
+
+The direction of the attribute, i.e., the name of the attribute. This is set automatically.
