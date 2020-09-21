@@ -41,7 +41,7 @@ When testing your game, you may find you want to run a walk-through _a lot_. To 
 Name|Short cut
 ---|---
 a|alt-KeyPad0
+b|ctrl-alt-KeyPad0
 c|ctrl-KeyPad0
-s|shft-KeyPad0
 
 You need to have "num lock" on (and a keypad on your keyboard).
