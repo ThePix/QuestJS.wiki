@@ -182,11 +182,9 @@ Useful when writing your game.
 ```
 settings.debug = true
 settings.test = false
-settings.shortcutCommand = 'test'
 ```
 
 When "debug" is `true` some extra commands are added to your game (see [here](https://github.com/ThePix/QuestJS/wiki/Debugging)).
 
 Set "test" to `true` to allow unit testing (see [here](https://github.com/ThePix/QuestJS/wiki/Unit-testing)).
 
-The "shortcutCommand" fires when the player presses 0 on the number pad. By default it runs the unit tests, but can be set to anything. If you are testing by using a walk-though called "wt1" you could set it to 'wt wt1', then you just need to press one button to run the walk-through.
