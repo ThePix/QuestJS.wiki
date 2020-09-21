@@ -1,3 +1,5 @@
+NOTE: _The walk-though command is only available if `DEBUG` is set to `true` in setting.js. Remember to set it to `false` before releasing your game._
+
 Walk-throughs can be very useful when testing your game as they can get you past the bit of your game you have already done very easily. They can also be used for testing, but can lead to you only ever trying one route, so are limited and should be used with care.
 
 You can have several walk-throughs in your game. Create a dictionary called "walkthroughs". Each entry is a walkthrough, i.e., an array of commands to be performed.
@@ -32,5 +34,14 @@ const walkthroughs = {
 
 Note that menu options start at zero.
 
+### Shortcuts
 
-NOTE 1: _The walk-though command is only available if `DEBUG` is set to `true` in setting.js. Remember to set it to `false` before releasing your game._
+When testing your game, you may find you want to run a walk-through _a lot_. To make that faster, there are three short-cuts.
+
+Name|Short cut
+---|---
+a|alt-KeyPad0
+c|ctrl-KeyPad0
+s|shft-KeyPad0
+
+You need to have "num lock" on (and a keypad on your keyboard).
