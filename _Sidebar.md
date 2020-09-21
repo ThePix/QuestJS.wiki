@@ -89,6 +89,7 @@
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Unit testing](Unit-testing)
 * [Emsembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
+* [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
 
 # Reference
 
