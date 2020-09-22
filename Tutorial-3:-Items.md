@@ -2,7 +2,7 @@
 
 Let us create a simple item:
 
-```
+```javascript
 createItem("coin", TAKEABLE(),  {
   loc:"lounge",
   examine: "A gold coin.",
@@ -13,7 +13,7 @@ We have given it a name, "coin", then given it some default values from TAKEABLE
 
 Here are another two items:
 
-```
+```javascript
 createItem("glass_cabinet", CONTAINER(), {
   loc:"lounge",
   transparent:true,
@@ -34,7 +34,7 @@ The doll's location is the name of the cabinet, not the alias.
 
 These boots use WEARABLE (TAKEABLE is implicit in WEARABLE, so is not required):
 
-```
+```javascript
 createItem("boots", WEARABLE(), {
   loc:"lounge",
   pronouns:lang.pronouns.plural,
@@ -46,7 +46,7 @@ They also have the "pronouns" attribute set to the special value `lang.pronouns.
 
 Here is an NPC item:
 
-```
+```javascript
 createItem("Lara", NPC(true), {
   loc:"lounge",
   examine:"A normal-sized rabbit.",
