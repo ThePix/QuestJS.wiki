@@ -107,3 +107,4 @@
 * [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 * [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
 * [No command line (text input)](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
+* [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
