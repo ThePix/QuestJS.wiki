@@ -6,7 +6,7 @@ With a complex system, it is best to work in steps, and get each bit working at 
 
 The basement and switch look like this:
 
-```
+```javascript
 createRoom("basement", {
   desc:'A dank room.',
   darkDesc:"It is dark, but you can just see the trapdoor above you.",
@@ -33,7 +33,7 @@ You should be able to go into the basement, take a look around, and then turn of
 
 We need to update the basement giving the exit a dictionary so we can then override the "isHidden" function to always return false (by default, it will return true if the room is dark).
 
-```
+```javascript
 createRoom("basement", {
   desc:"A dank room",
   up:new Exit('kitchen', {
@@ -49,7 +49,7 @@ createRoom("basement", {
 
 We also need an exit down from the kitchen to the basement, with a trapdoor object.
 
-```
+```javascript
 createRoom("kitchen", {
   desc:'A clean room.',
   west:"lounge",
