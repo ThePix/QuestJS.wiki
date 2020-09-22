@@ -5,7 +5,7 @@
 
 If you look back at the room, you will see it has a "desc" attribute; the description the player sees when entering the room. As with the "examine" attribute of the player, this can be a string or a function (that returns a string). If it is just a string, we can fake objects in the room. Change it to this:
 
-```
+```javascript
 createRoom("lounge", {
   desc:'A smelly room with an [old settee:couch:sofa] and a [tv:telly].',
 });
@@ -24,7 +24,7 @@ That is much better than being told it does not exist when the player can see it
 
 Add another room to the "data.js" file:
 
-```
+```javascript
 createRoom("kitchen", {
   desc:'A clean room.',
   west:new Exit("lounge"),
@@ -38,7 +38,7 @@ createRoom("kitchen", {
 
 We have an exit, heading to the lounge (which is a `new` object of the type `Exit`). We also need to create an exit going the other way:
 
-```
+```javascript
 createRoom("lounge", {
   east:new Exit("kitchen"),
   desc:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
@@ -51,7 +51,7 @@ Now if you reload the page, you can move from one room to the other.
 
 You may have noticed that the kitchen has a script (or a function in the usual JavaScript terminology) that fires when the player first enters the room. It was defined like this
 
-```
+```javascript
   afterFirstEnter:function() {
     msg("A fresh smell here!");
   },
@@ -71,7 +71,7 @@ There are five attributes for rooms that can be given scripts that will run as t
 
 You can also have a function fire when the player uses an exit. Let us create a third room:
 
-```
+```javascript
 createRoom("garage", {
   desc:'An empty garage.',
   south:new Exit('kitchen'),
@@ -80,7 +80,7 @@ createRoom("garage", {
 
 Edit the kitchen like this, to illustrate how we can develop the `Exit` object.
 
-```
+```javascript
 createRoom("kitchen", {
   desc:'A clean room.',
   west:"lounge",
