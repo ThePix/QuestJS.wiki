@@ -5,7 +5,7 @@
 
 The player has a problem that if the basement is dark, she cannot see the light switch to turn it on. We will give her a torch. This illustrates that we can combine templates; the torch is both TAKEABLE and SWITCHABLE.
 
-```
+```javascript
 createItem("torch", TAKEABLE(), SWITCHABLE(false), {
   loc:"lounge",
   examine:"A small black torch.",
@@ -41,7 +41,7 @@ You should now be able to grab the torch, open the trapdoor, go down to the base
 
 Let us suppose the torch has limited power, and will die after so many turns. We need a turnscript! A turnscript is something that can exist on its own, but they can also be attached to other things. We will attach ours to the torch. In fact, we add four new attributes: three functions and two numbers.
 
-```
+```javascript
 createItem("flashlight", TAKEABLE(), SWITCHABLE(false), {
   loc:"lounge",
   examine:"A small red torch.",
