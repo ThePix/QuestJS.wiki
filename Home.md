@@ -24,7 +24,7 @@ If you already know JavaScript, you already have a great head-start. If you do n
 
 Quest 6 has been designed to make it as easy - and as quick - as possible for anyone to write in code. It is in JavaScript, and that determines much of how it is written, but nevertheless, simple items and locations can be created without much effort at all. This example creates two rooms, plus a single item and the player. You do have to be careful with your brackets and commas, but you can probably work out what most lines do just by looking at them.
 
-```
+```javascript
 createItem("me", PLAYER(), { 
   loc:"lounge",
   regex:/^(me|myself|player)$/,
