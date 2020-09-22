@@ -7,7 +7,7 @@ These three commands tell the player about the game - how to play it, who wrote 
 
 For the HELP command, you can append your own game-specific help to the end of the built-in help by setting an array of strings called `settings.additionalHelp`. For the ABOUT command, you can give a list of people you are thanking in `settings.thanks`, again an array of strings. For WARNINGS, use `settings.warnings`, which can be a string or again an array of strings. These should be set in the settings.js file.
 
-```
+```javascript
 settings.additionalHelp = ['HINT: To get you started, you might want to investigate the tower.']
 settings.thanks = ['Kyle', 'Lara'];
 settings.warnings = 'No warnings are applicable to this game.'
@@ -15,7 +15,7 @@ settings.warnings = 'No warnings are applicable to this game.'
 
 You can, alternatively, create functions from scratch for any of these. In that case, the function needs to go into a different file (I suggest code.js). The scripts need to be called `lang.helpScript`, `lang.aboutScript` and `lang.warningsScript` respectively. Here is an example for `lang.aboutScript`. Note that must return `world.SUCCESS_NO_TURNSCRIPTS`.
 
-```
+```javascript
 lang.aboutScript = function() {
   metamsg("This game was only made possible by the generous contribution by the Pixie Foundation.")
   return world.SUCCESS_NO_TURNSCRIPTS
@@ -34,7 +34,7 @@ This control when room descriptions are given. With VERBOSE, a room is described
 
 This is controlled in the room template, using the text processor, which defaults to this:
 
-```
+```javascript
 settings.roomTemplate = [
   "#{cap:{hereName}}",
   "{terse:{hereDesc}}",
@@ -60,6 +60,8 @@ The player can add a comment to the transcript by starting text with a *.
 
 If settings.debug` is `true` then you can use `settings.transcriptFromStart = true` in settings.js to have the transcript going from the start (so your beta-testers do not have to remember to). You can also do ctrl-Enter to quickly open a new tab with the transcript.
 
+Once you have a transcript, it is worthwhile pasting it into a word processor like MS Word or LibreOffice, and do a grammar and spell check. It will probably pick up things the Notepad++ spell check cannot.
+
 
 ### SAVE and LOAD
 
@@ -73,7 +75,7 @@ One approach to customising a command is to just add a new one with the same reg
 
 An alternative approach is to give the existing command a new script. Here is an example for the hint command. It starts by using `findCmd` to get the named command, then sets it "script" attribute:
 
-```
+```javascript
 findCmd('MetaHint').script = function() {
   if (typeof hint.data[game.player.hintCounter].hint === 'string') {
     metamsg(hint.data[game.player.hintCounter].hint)
@@ -91,7 +93,7 @@ findCmd('MetaHint').script = function() {
 
 It assumes there is a "hint" dictionary, with an attribute "data" containing all the hints. It should be set up like this:
 
-```
+```javascript
 const hint = {}
 
 hint.data = [
@@ -102,7 +104,7 @@ hint.data = [
 
 Two functions are included, the first for progressing the hint, the second for testing the progress.
 
-```
+```javascript
 hint.now = function(name) {
   const n = hint.data.findIndex(el => el.name === name)
   if (n === -1) throw "No hint found called " + name
