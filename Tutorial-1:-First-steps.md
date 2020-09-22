@@ -23,7 +23,7 @@ We will create a very simple world, with just the player in a room, and check al
 
 Open up "data.js", and you should find a player object already there. The "loc" - the location - is set to "lounge", and there is a single room, the lounge, in there:
 
-```
+```javascript
 "use strict"
 
 createItem("me", PLAYER(), {
@@ -43,7 +43,7 @@ As you can see, we use the `createItem` function to create an item (anything tha
 
 There is a lot of punctuation in JavaScript and we need to get it right. We will go through it, building it up to see why it is there. The `createItem` function has a parameter list that starts and ends with parentheses. 
 
-```
+```javascript
   createItem()
 ```
 
@@ -51,7 +51,7 @@ The `createItem` function (and the `createRoom`function`) can take any number of
 
 Also worth pointing out that strings in JavaScript can use either single or double quotes, but you need the same at each end!
 
-```
+```javascript
   createItem("me", PLAYER(), {});
 ```
 
@@ -61,7 +61,7 @@ Now we can add values to our dictionary to customise the object. A dictionary is
 
 The name part of a name-value pair must be a string, composed of letters, digits and underscores. As it has to be a string, it does not need quote marks. The value can be anything! In this case we have four, "loc", "regex", "examine" and hitpoints.
 
-```
+```javascript
 createItem("me", PLAYER(), {
   loc:"lounge",
   regex:/^(me|myself|player)$/,
