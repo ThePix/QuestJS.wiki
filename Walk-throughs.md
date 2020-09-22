@@ -6,7 +6,7 @@ You can have several walk-throughs in your game. Create a dictionary called "wal
 
 Here is a very simple example:
 
-```
+```javascript
 const walkthroughs = {
   a:[
     "n", "w", "n",
@@ -17,11 +17,11 @@ const walkthroughs = {
 To use the walk-through, go into the game, and type WT <name>. In the above example, that would be WT A (do not use numbers, either digits or words, the parser may get confused).
 
 
-### handling menu choices
+### Handling menu choices
 
 Use a dictionary rather than a string to handle menu options. The "cmd" attruibute should be the command. the "menu" attribute can be a number or array of numbers - the menu choice.
 
-```
+```javascript
 const walkthroughs = {
   a:[
     "e",
@@ -45,3 +45,63 @@ b|ctrl-alt-KeyPad0
 c|ctrl-KeyPad0
 
 You need to have "num lock" on (and a keypad on your keyboard).
+
+### Quickly getting to one point
+
+Once you have the first draft of your game, it can be useful to quickly get to one point in the game when you realise there is an error there that needs to be resolved. If you have a walk-through that gets you all the way to the end, you can very quickly do this by just commenting out the bits you do not want. The best way to do this is using a multi-line comment (`/*` and `*/`), with an empty comment at the end. Thus, your walk-through might look like this:
+
+```javascript
+const walkthroughs = {
+  a:[
+    "get hat",
+    "wear hat",
+    "x grass",
+    "smell",
+    "x box",
+    "read label",
+    "open box",
+    "get crowbar",
+    "remove hat",
+    "put it in box",
+    "close lid",
+    "crowbar shed",
+    "east",
+    "get torch",
+    "out",
+    "sw",
+    "turn on torch",
+    "down",
+    "turn on light",
+   /*  */
+  ]
+}
+```
+
+The comment at the end does nothing, but if we insert a break part way though, it becomes the end of the comment. Say I have an issue inside the shed, I can comment out everything after getting to that point by adding `/*`, when I am done, remove those two characters.
+
+```javascript
+const walkthroughs = {
+  a:[
+    "get hat",
+    "wear hat",
+    "x grass",
+    "smell",
+    "x box",
+    "read label",
+    "open box",
+    "get crowbar",
+    "remove hat",
+    "put it in box",
+    "close lid",
+    "crowbar shed",
+    "east",/*
+    "get torch",
+    "out",
+    "sw",
+    "turn on torch",
+    "down",
+    "turn on light",
+   /*  */
+  ]
+}
+```
