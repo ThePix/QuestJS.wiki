@@ -58,6 +58,8 @@ Everything gets saved to memory, and will be lost if the player goes to another 
 
 The player can add a comment to the transcript by starting text with a *.
 
+If settings.debug` is `true` then you can use `settings.transcriptFromStart = true` in settings.js to have the transcript going from the start (so your beta-testers do not have to remember to). You can also do ctrl-Enter to quickly open a new tab with the transcript.
+
 
 ### SAVE and LOAD
 
