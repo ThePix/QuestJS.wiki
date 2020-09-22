@@ -4,7 +4,7 @@ Let us suppose the charger is made up of two sub-components, a compartment and a
 
 We can use the COMPONENT template to create a component. We will do the compartment first, as it is easiest. It is a container, so needs that template too. The description uses the text processor to show its state:
 
-```
+```javascript
 createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
   alias:"compartment",
   examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.",
@@ -13,7 +13,7 @@ createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
 
 The button is more complicated as we need to give is a "push" attribute, which will fire when the player pushes it. This checks that the torch is in place and the compartment is closed. If so, the torch is charged.
 
-```
+```javascript
 createItem("charger_button", COMPONENT("charger"), {
   examine:"A big red button.",
   alias:"button",
@@ -30,10 +30,12 @@ createItem("charger_button", COMPONENT("charger"), {
   }
 });
 ```
+
 That should now work.
 
 We can add a couple of improvements. Firstly, we will only allow the player to put a single item in the compartment. You can have a container restrict what goes into it by giving it a "testRestrictions" function. This will get sent the object that is to go in the container. You could use it to stop specific items going in. We want to restrict the number, so we get the current contents with the "getContents" attribute, and if the length of that list is more than one, we give a message and return false.
-```
+
+```javascript
 createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
   alias:"compartment",
   examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.", 
@@ -52,7 +54,7 @@ We can also have the charger description include the state of the compartment. T
 
 Here is the code, it can go in the data.js file, I suggest just after the charger components, or in code.js.
 
-```
+```javascript
 tp.addDirective("charger_state", function() {
   if (w.charger_compartment.closed) {
     return "The compartment is closed";
@@ -67,7 +69,7 @@ tp.addDirective("charger_state", function() {
 
 What is does is call a function `tp.addDirective`, sending it two things; the name and the function (which must return a string). We can then access it in any string:
 
-```
+```javascript
 createItem("charger", {
   loc:"garage",
   examine: "A device bigger than a washing machine to charge a torch? It has a compartment and a button. {charger_state}.", 
@@ -80,7 +82,7 @@ A better way to handle interacting devices is to have the one the player interac
 
 We need to update the "push" attribute of the button, to check if the item has the "chargeResponse" attribute, and to use it if it has.
 
-```
+```javascript
 createItem("charger_button", COMPONENT("charger"), {
   examine:"A big red button.",
   alias:"button",
@@ -103,7 +105,7 @@ createItem("charger_button", COMPONENT("charger"), {
 
 The torch then needs a "chargeResponse" function that looks like this (just showing the end of its code; note that this replaces the "charge" function, which is no longer needed):
 
-```
+```javascript
   power:1,
   chargeResponse:function(participant) {
     msg(pronounVerb(participant, "push", true) + " the button. There is a brief hum of power, and a flash.");
