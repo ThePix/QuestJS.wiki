@@ -6,7 +6,7 @@ There are two parts to this. First the command, and then the response for the to
 
 The code for the command looks like this:
 
-```
+```javascript
 new Cmd('Charge', {
   regex:/^(?:charge|recharge) (.+)$/,
   objects:[
@@ -29,7 +29,7 @@ By default, a command will look for an attribute in the object that is the same 
 
 So that is our command, but we also need it to be added to the list of commands, so the full code is this:
 
-```
+```javascript
 commands.push(new Cmd('Charge', {
   regex:/^(?:charge|recharge) (.+)$/,
   objects:[
@@ -46,7 +46,7 @@ This needs to go in the "data.js" file (I suggest keeping commands together, eit
 
 So now we should be able to type CHARGE TORCH, but it will say it cannot be charged. We need to go to the torch and give it its own charge response. We can add this after the "power" attribute (and I am only showing the torch from there downwards):
 
-```
+```javascript
     power:3,
     charge:function() {
       if (game.player.loc != "garage") {
@@ -71,7 +71,7 @@ In the next section we will look at how to implement talking to NPCs, but before
 
 To get it to work properly - that is, have appropriate responses -  you need your scripts to handle a "char" parameter, which could be the player or the NPC. In the "default" function below, we use the "sb" text processor directive to insert the subjective pronoun of the character into the string.
 
-```
+```javascript
 commands.push(new Cmd('Charge', {
   npcCmd:true,
   regex:/^(?:charge|recharge) (.+)$/,
@@ -88,7 +88,7 @@ commands.push(new Cmd('Charge', {
 
 And...
 
-```
+```javascript
     power:3,
     charge:function(isMultiple, char) {
       if (game.player.loc != "garage") {
