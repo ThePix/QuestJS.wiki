@@ -1,3 +1,10 @@
+_Quest 6 uses JavaScript version ES6, which was released in 2015, and became available in browsers not long after. Users with older browsers will not be able to play Quest 6 games, but I think such users will be very few, given the way browsers nag you to update so much! This table (from [here(https://www.w3schools.com/js/js_es6.asp)] indicates when each browser included ES6._
+
+Chrome 58|Edge 14|Firefox 54|Safari 10|Opera 55
+---|---|---|---|---
+Jan 2017|Aug 2016|Mar 2017|Jul 2016|Aug 2018
+
+
 JavaScript has some important differences if you are used to ASL, the coding language for Quest 5.
 
 ASL is a somewhat cut down language, and as it runs on top of the Quest player, you do not have access to everything, so is a little limited. One of the biggest limitations is that you cannot pass parameters to a script or return a value (well, you can, using delegates, but the editor does not support it, so it is a bad idea).
