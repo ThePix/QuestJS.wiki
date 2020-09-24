@@ -23,7 +23,9 @@ The error message should say the line number and file, and is usually right abou
 ![error1](https://user-images.githubusercontent.com/9852110/71088240-e3911000-2195-11ea-8b11-d26bc95a089a.png)
 ![error2](https://user-images.githubusercontent.com/9852110/71088241-e3911000-2195-11ea-935d-03b0b3b4f361.png)
 
-If you cannot see the error there, look further down the list. In particular, see if any code you have recently changed is in the list. That is probably where the issue is.
+If you cannot see the error there, look further down the list. In particular, see if any code you have recently changed is in the list. That is probably where the issue is. This can happen when you send something to `msg` that is not a string (and you see "Uncaught TypeError: Cannot read property 'split' of undefined"); it is a line in io.js that threw the exception, you have to look down and see what bit of your code was involved.
+
+Note that it has an annoying habit of split line numbers; I have stared at line 28 for ages before realising the error is online 289!
 
 ### Custom messages
 
