@@ -112,3 +112,31 @@ Note that all the functions in `random` ultimately use the `random.int` function
     test.assertEqual(11, random.dice('2d6'))
 
 This also illustrates that `random.int` will return any number given, whether it makes sense or not. In this example you roll a 3 and an 8 on a six-sided dice!
+
+
+### Testing events
+
+You can readily test events just by calling the `eventScript` function on ab object. If you want five turns to pas, call it five turns. You can then compare values before and after.
+
+```
+  test.assertEqual("In flight", probe.status)
+  test.assertEqual(1, probe.launchCounter)
+  for (let i = 0; i < 5; i++) probe.eventScript()
+  test.assertEqual("Exploring", probe.status)
+  test.assertEqual(6, probe.launchCounter)
+```
+
+If your events produce output (some text appears on screen), you can stop it appearing by setting `test.testing` to `true` (turn it back to `false` after). You can also capture it in `test.output`, allowing you to test what it is.
+
+```
+  test.testing = true;
+  test.testOutput = [];
+  test.assertEqual("In flight", probe.status)
+  test.assertEqual(1, probe.launchCounter)
+  for (let i = 0; i < 5; i++) probe.eventScript()
+  test.assertEqual("Exploring", probe.status)
+  test.assertEqual(6, probe.launchCounter)
+  test.testing = false;
+  test.assertEqual("'Bio-probe I has successfully landed on the planet.'", test.testOutput[0])
+```
+
