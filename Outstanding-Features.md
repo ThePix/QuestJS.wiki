@@ -14,6 +14,8 @@ It would be nice to be able to convert files from Quest 5. Initial thoughts were
 
 Changing from ASL to JavaScript will be quite a challenge, and I doubt will ever be perfect.
 
+There is a convertor in Ruby that does some of the work, but the output still needs a lot of work.
+
 
 ### Change scripts
 
@@ -39,14 +41,12 @@ I know a lot of people like them, but I cannot work up much enthusiasm. They can
 
 ### Map
 
-This is done with JavaScript in Quest 5, using a library, so could be imported. Alternatively, use SVG, allowing rooms to be custom shapes, with each room having its own drawing function. Nothing so far, however.
+This is done with JavaScript in Quest 5, using a library, so could be imported. Alternatively, use SVG, allowing rooms to be custom shapes, with each room having its own drawing function. See board for how that could be done.
 
 
 ### Walkthrough
 
-Handling choosing an option from showmenu is not yet supported.
-
-No idea how we might record them.
+Mostly done, but no idea how we might record them. May not be possible, given the disconnect from the editor to the player (unless done as part of the transcript).
 
 
 ### Gamebook
