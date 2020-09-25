@@ -62,6 +62,8 @@ If settings.debug` is `true` then you can use `settings.transcriptFromStart = tr
 
 Once you have a transcript, it is worthwhile pasting it into a word processor like MS Word or LibreOffice, and do a grammar and spell check. It will probably pick up things the Notepad++ spell check cannot.
 
+If you have a transcript recorded, do SCRIPT SHOW W to copy the commands only to the clipboard read to be pasted into a walk-through.
+
 
 ### SAVE and LOAD
 
