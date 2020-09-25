@@ -44,11 +44,6 @@ I know a lot of people like them, but I cannot work up much enthusiasm. They can
 This is done with JavaScript in Quest 5, using a library, so could be imported. Alternatively, use SVG, allowing rooms to be custom shapes, with each room having its own drawing function. See board for how that could be done.
 
 
-### Walkthrough
-
-Mostly done, but no idea how we might record them. May not be possible, given the disconnect from the editor to the player (unless done as part of the transcript).
-
-
 ### Gamebook
 
 There will be no gamebook mode, as there are good alternatives, such as Squiffy, already. Note that Alex took the same view.
