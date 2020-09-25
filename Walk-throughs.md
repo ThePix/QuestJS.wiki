@@ -34,6 +34,10 @@ const walkthroughs = {
 
 Note that menu options start at zero.
 
+### Recording
+
+To record a set of commands, use the transcript system. Start recording with SCRIPT ON. Stop with SCRIPT OFF. Once you have a transcript recorded, you can extract the commands only to the clipboard with SCRIPT SHOW W. Paste that into your file. This will not currently handler menu choices!
+
 ### Shortcuts
 
 When testing your game, you may find you want to run a walk-through _a lot_. To make that faster, there are three short-cuts.
