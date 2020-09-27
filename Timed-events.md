@@ -1,8 +1,6 @@
-Timed events happen at a certain time in the real world, as opposed to the game world.
+Timed events happen at a certain time in the real world, as opposed to the game world. You should think carefully about whether they are a good idea. A useful discussion can be found [here](https://intfiction.org/t/in-which-one-of-the-systems-can-events-happen-by-themselves/47095/17).
 
-You should think carefully about whether they are a good idea. A useful discussion can be found [here](https://intfiction.org/t/in-which-one-of-the-systems-can-events-happen-by-themselves/47095/17).
-
-The system maintains a ticker that fires every second. Events can be registered to fire at a specific second.
+The system in Quest 6 maintains a ticker that fires every second. Events can be registered to fire at a specific second.
 
 There are two parts to creating a timed event. We have to do this in two stages to ensure the event state is saved when the player saves the game. Functions do not get saved, so the the first stage is to register a function that is the event, and so this must be done when the game is setting up, and so should be done in code.js. Here are a couple of trivial examples that just print a message, then scroll the page (scrolling is not usually required in Quest 6, it just happens when the player takes a turn; it is required here because the player is not taking a turn).
 ```
