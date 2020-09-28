@@ -26,8 +26,8 @@ const walkthroughs = {
   a:[
     "e",
     "s",
-    {menu:0, cmd:'talk to lara'},
-    {menu:[0, 2], cmd:'talk to kyle'},
+    {cmd:"talk to lara", menu:0},
+    {cmd:"talk to kyle", menu:[0, 2]},
   ],
 }
 ```
@@ -40,7 +40,7 @@ To record a set of commands, use the transcript system. Start recording with SCR
 
 This is a very short example of what will be in the clipboard.
 
-```
+```javascript
   recorded:[
     "west",
     {"cmd":"TalkTo Lara","menu":[1]},
@@ -50,7 +50,7 @@ This is a very short example of what will be in the clipboard.
 
 Here is what is should look like in code, between the curly braces.
 
-```
+```javascript
 const walkthroughs = {
   recorded:[
     "west",
