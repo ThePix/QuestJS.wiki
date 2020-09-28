@@ -112,7 +112,7 @@ Quest 5 considers "&lt;br>" in a string to be a line break. Quest 6 does not wor
 
 If you use COUNTABLEs, the player can type GET FIVE BRICKS. The parser convert the word "FIVE" to the digit "5" (and any number from 0 to 20), which the COUNTABLE system can then handle. If "convertNumbersInParser" is set to false, the player will have to type the digits, not the word for the number. However, you may not want that if you have items with numbers in their names (though there are ways around that using the items "regex" attribute). Commands will process faster if this is set to false (say around 20% faster, though on my system they take around 2 ms, so not noticeable anyway).
 
-When "debug" is true, some extra commands are available. Set to `false` before releasing!
+Set "playMode" to "dev" or "beta" when developing or beta-testing your game - see [here](https://github.com/ThePix/QuestJS/wiki/Debugging#development-mode) for why!
 
 "maxUndo" is the maximum number of times the player can undo (i.e., by default Quest 6 remembers the last ten turns). Set to zero to disable.
 
