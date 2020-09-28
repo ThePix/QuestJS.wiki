@@ -44,19 +44,28 @@ If you send an object or array, the entire object or array will be there and you
 
 You can also type into the console. Want to know the state of the "torch" object? Just type `w.torch` (and press enter twice) and all the attributes will be listed, and you can check they are what you expect them to be.
 
-# Development Mode
+# Play Mode
 
-Quest 6 has two modes of play, one for development and one for play. You can switch between the two by setting `settings.debug` to `true` or `false` respectively. Set it to `false` before you release your game.
+Quest 6 has a number of play modes to facilitate development, set with `settings.playMode`. Use 'dev' when developing your game, 'beta' for beta-testing, and 'play' when the game is released.
 
-If the player tries to leave the page (after making at least some interaction), she will get a warning that data will be lost. This is turned off in development mode (as you tend to reload your game frequently).
+Name|dev|beta|play
+---|---|---|---
+Leave page warning|n|y|y
+Keyboard shortcuts|y|y|n
+Transcript from start|n|y|n
+`debugmsg` visible|y|y|n
+Object checking at start|y|n|n
+Debugging commands|y|n|n
 
-Ctrl-Enter can be used as a short cut for SCRIPT SHOW, and the KeyPad-0 can be used as a shortcut for various commands in development mode.
+If the player tries to leave the page (after making at least some interaction), she will get a warning that data will be lost. This is turned off in dev mode (as you tend to reload your game frequently).
 
-If `settings.transcriptFromStart` is true, transcripts will be recorded from that start only if in development mode.
+Ctrl-Enter can be used as a short cut for SCRIPT SHOW, and the KeyPad-0 can be used as a shortcut for various commands in dev and beta mode.
 
-Messages printed with the `debugmsg` function will only be seen in development mode.
+Transcripts are automatically on from that start in beta mode.
 
-If in development mode, at the start of thegame Quest will check: that the location exists for every object with a location set; that every direction attribute is an Exit object that is set to an actual location (unless the location is "_"); and that every attribute that is not a direction is not an exit.
+Messages printed with the `debugmsg` function will only be seen in dev and beta mode.
+
+If in dev mode, at the start of the game Quest will check: that the location exists for every object with a location set; that every direction attribute is an Exit object that is set to an actual location (unless the location is "_"); and that every attribute that is not a direction is not an exit.
 
 When in development mode, a number of extra commands are available, as discussed in the next section.
 
