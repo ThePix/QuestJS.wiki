@@ -36,7 +36,32 @@ Note that menu options start at zero.
 
 ### Recording
 
-To record a set of commands, use the transcript system. Start recording with SCRIPT ON. Stop with SCRIPT OFF. Once you have a transcript recorded, you can extract the commands only to the clipboard with SCRIPT SHOW W. Paste that into your file. This will not currently handler menu choices!
+To record a set of commands, use the transcript system. Start recording with SCRIPT ON. Stop with SCRIPT OFF. Once you have a transcript recorded, you can extract just the commands to the clipboard with TRANSCRIPT WALKTHROUGH or just SCRIPT W. Paste that into your file, inside the `walkthroughs` object.
+
+This is a very short example of what will be in the clipboard.
+
+```
+  recorded:[
+    "west",
+    {"cmd":"TalkTo Lara","menu":[1]},
+    "east",
+  ],
+```
+
+Here is what is should look like in code, between the curly braces.
+
+```
+const walkthroughs = {
+  recorded:[
+    "west",
+    {"cmd":"TalkTo Lara","menu":[1]},
+    "east",
+  ],
+}
+```
+
+Obviously you can then change the name "recorded" to whatever.
+
 
 ### Shortcuts
 
