@@ -48,9 +48,9 @@ I am not sure how much a player will ever use TERSE or BRIEF, but they were pres
 
 ### TRANSCRIPT
 
-The TRANSCRIPT or SCRIPT command can be used to handle saving the input and output in a transcript. This can be useful during beta-testing; the betas-tester plays your game recording a transcript, and then sends it to you. You can then see exactly what got tested and how he got to a situation causing a bug.
+The TRANSCRIPT or SCRIPT command can be used to handle saving the input and output in a transcript. This can be useful during beta-testing; the beta-tester plays your game recording a transcript, and then sends it to you. You can then see exactly what got tested and how he got to a situation causing a bug.
 
-The command on its own tells the player the options for the command. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW to display it. To empty the data, use SCRIPT CLEAR. 
+The command on its own tells the player the options for the command, and whether it is currently on. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW to display it. To empty the data, use SCRIPT CLEAR. 
 
 You can add options to the SCRIPT SHOW to hide various types of text. Use M to hide meta-information, I to hide your input, P to hide parser errors (when the parser says it has no clue what you mean), E to hide programming errors and D to hide debugging messages. These can be combined, so SCRIPT SHOW ED will hide programming errors and debugging messages, and SCRIPT SHOW EDPID will show only the output game text.
 
@@ -58,11 +58,11 @@ Everything gets saved to memory, and will be lost if the player goes to another 
 
 The player can add a comment to the transcript by starting text with a *.
 
-If settings.debug` is `true` then you can use `settings.transcriptFromStart = true` in settings.js to have the transcript going from the start (so your beta-testers do not have to remember to). You can also do ctrl-Enter to quickly open a new tab with the transcript.
+If `settings.playMode` is set to "beta" then the transcript will be automatically going from the start (so your beta-testers do not have to remember to). You can also do ctrl-Enter to quickly open a new tab showing the transcript (a shortcut for SCRIPT SHOW).
 
 Once you have a transcript, it is worthwhile pasting it into a word processor like MS Word or LibreOffice, and do a grammar and spell check. It will probably pick up things the Notepad++ spell check cannot.
 
-If you have a transcript recorded, do SCRIPT SHOW W to copy the commands only to the clipboard read to be pasted into a walk-through.
+You can use the transcript facility to record a walk-through. Start it as normal, but do SCRIPT W to copy the commands only to the clipboard ready to be pasted into a walk-through (see[here](https://github.com/ThePix/QuestJS/wiki/Walk-throughs)).
 
 
 ### SAVE and LOAD
