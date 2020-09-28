@@ -44,9 +44,23 @@ If you send an object or array, the entire object or array will be there and you
 
 You can also type into the console. Want to know the state of the "torch" object? Just type `w.torch` (and press enter twice) and all the attributes will be listed, and you can check they are what you expect them to be.
 
-# Debugging commands
+# Development Mode
 
-If `settings.debug` is `true`, some extra commands will be available. Set it to `false` before you release the game to disable them.
+Quest 6 has two modes of play, one for development and one for play. You can switch between the two by setting `settings.debug` to `true` or `false` respectively. Set it to `false` before you release your game.
+
+If the player tries to leave the page (after making at least some interaction), she will get a warning that data will be lost. This is turned off in development mode (as you tend to reload your game frequently).
+
+Ctrl-Enter can be used as a short cut for SCRIPT SHOW, and the KeyPad-0 can be used as a shortcut for various commands in development mode.
+
+If `settings.transcriptFromStart` is true, transcripts will be recorded from that start only if in development mode.
+
+Messages printed with the `debugmsg` function will only be seen in development mode.
+
+If in development mode, at the start of thegame Quest will check: that the location exists for every object with a location set; that every direction attribute is an Exit object that is set to an actual location (unless the location is "_"); and that every attribute that is not a direction is not an exit.
+
+When in development mode, a number of extra commands are available, as discussed in the next section.
+
+# Debugging Commands
 
 ### Walk-through
 
