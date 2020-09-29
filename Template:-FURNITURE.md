@@ -16,3 +16,11 @@ createItem("settee", FURNITURE({sit:true, recline:true}), {
 ```
 
 When it is used, a function can be triggered, "onsitting", "onstanding" or "onreclining" as appropriate, as seen above.
+
+By default, USE with furniture defaults to reclining, then sitting if available. Use "useCmd" to modify; for example we might want our settee to default to sitting:
+
+```
+createItem("settee", FURNITURE({sit:true, recline:true, useCmd:"SitOn"}), {
+  loc:"dining_room",
+...
+```
