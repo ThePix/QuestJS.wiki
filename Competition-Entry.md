@@ -10,7 +10,7 @@ Before you start creating, think about your game:
 
 ### Time
 
-IFComp requires that games can be played in two hours. This is a practical necessity with dozens of games submitted each year. There were 81 in 2019), that adds up to nearly of week of solid playing time! They do not have time for longer games. Aim for a 1.5 to 2 hour play time.
+IFComp requires that games can be played in two hours. This is a practical necessity with dozens of games submitted each year. There were 81 in 2019 -  that adds up to nearly of week of solid playing time! They do not have time for longer games. Aim for a 1.5 to 2 hour play time.
 
 ### Originality
 
@@ -22,7 +22,7 @@ Do not make the puzzles too tricky. With only two hours playing time, if a playe
 
 ### Compare to Other Entries
 
-Take a look at some other entries from previous years, and see what works and what does not. See what the standard is. Just as important, read the reviews and see what the judges think worked and what did not. Think if common critisms might also apply to your own work, and modify it accordingly.
+Take a look at some other entries from previous years, and see what works and what does not. See what the standard is. Just as important, read the reviews and see what the judges think worked and what did not. Think if common criticisms might also apply to your own work, and modify it accordingly.
 
 
 # Implementation
@@ -31,7 +31,7 @@ Take a look at some other entries from previous years, and see what works and wh
 
 Include some in-game system to help players get to the end. They only have two hours and if they are stuck on a puzzle with no way to cheat, they just will not see the end of your game. Make sure the clues are both good (easy to follow) and comprehensive (cover all possible problems).
 
-IFComp requires a walk-through to prove the game is winnable, but a long list of commands is actually pretty useless to the player. Providing a walk-through that tells the player what to do, rather than what to type, will ensure they can get to the end and hopefully still enjoy the trip.
+IFComp requires a walk-through to prove the game is winnable, but a long list of commands is actually pretty useless to the player. Providing a walk-through that tells the player what to _do_, rather than what to _type_, will ensure they can get to the end and hopefully still enjoy the trip.
 
 ### About
 
@@ -55,7 +55,7 @@ Unfortunately, it is easy for players to miss feelies; if they play on-line, the
 
 Think carefully what elements of the user interface (UI) you want to include. By default, Quest includes a command line and the panes on the side, and you can also add hyperlinks too. Are they all appropriate to your game?
 
-Turning off the command bar will make it much easier to build your game, as you very much limit what the player can do, but at the cost of destroying the illusion of freedom for the player. For a traditional game, you might prefer to have only the command line.
+Turning off the command bar will make it much easier to build your game, as you very much limit what the player can do, but at the cost of destroying the illusion of freedom for the player. On the other hand, for a traditional game, you might prefer to have only the command line.
 
 Also think about the colours and the font. Be sure to pick a font that reflects the style of your game, and is easy to read. If using dark writing on a light background, consider implementing dark mode.
 
@@ -81,13 +81,9 @@ Some things you might want to check, depending on your game:
 
 ### Beta-Testing
 
-When you are ready for beta-testing, publish your game as normal, but ensure it is “Unlisted”. This is important as the rules of IfComp mean your game will be disqualified if it is released opening before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
+When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is “Unlisted”. This is important as the rules of IfComp mean your game will be disqualified if it is released opening before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
 
-Have a statement at the start of your game explaining that this is a beta version, what version it is and how testers can send you comments. When you upload a new version, make sure you have changed the text to say it is the new version. Hopefully your testers will tell you which version they were looking at.
-
-Obviously when you release, this text should be modified or deleted!
-
-One way to approach beta-testing is to record a transcript with SCRIPT ON. The tester can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search though for errors and comments.
+More on beta-testing [here](https://github.com/ThePix/QuestJS/wiki/Debugging#beta-testing).
 
 ### Several Rounds, Many Testers
 
