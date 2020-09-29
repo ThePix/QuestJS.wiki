@@ -118,6 +118,7 @@ In "beta" mode, a transcript is started automatically when the game starts, and 
 ```
   lang.betaTestIntro = function() {
     metamsg("This beta version " + settings.version + )
+    io.scriptStart()
   }
 ```
 
