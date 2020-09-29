@@ -39,7 +39,7 @@ createRoom("lounge", {
 })
 ```
 
-As you can see, we use the `createItem` function to create an item (anything that is not a room, so that includes the player), and `createRoom` to create a location. In fact, behind the scenes these are both objects in the same list, just as in Quest 5, but `createItem` and `createRoom` give them some useful defaults.
+As you can see, we use the `createItem` function to create an item (anything that is not a room, so that includes the player), and `createRoom` to create a location. In fact, behind the scenes these are both objects in the same list, just as in Quest 5, but `createItem` and `createRoom` give them some useful defaults (the first line, `"use strict"` is an instruction to the browser and should be the first line in every file).
 
 There is a lot of punctuation in JavaScript and we need to get it right. We will go through it, building it up to see why it is there. The `createItem` function has a parameter list that starts and ends with parentheses. 
 
@@ -86,4 +86,23 @@ You can use [CTRL]-[SHFT]-I as a short cut. Or [CTRL]-[SHFT]-J - though in Firef
 
 Make sure you have "Console" selected at the top (you may need to pull the divider to the left to see the list of tabs across the top). Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. 
 
-Continue to [Rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)...
+### Settings
+
+Let's take a quick look at the "settings.js" file. 
+
+```javascript
+"use strict"
+
+settings.title = "Your new game"
+settings.author = "Your name here"
+settings.version = "0.1"
+settings.thanks = [];
+settings.warnings = "No warning have been set for this game."
+settings.playMode = "play"
+```
+
+Change the title to whatever you want, and set the author to you. Just be careful the quotes are preserved.
+
+Also change `settings.playMode` to "dev" (short for "development"). You may have noticed you get a warning when reloading the page. In "dev" mode, that is disabled, and there are other slight changes too (details [here](https://github.com/ThePix/QuestJS/wiki/Debugging#play-mode)).
+
+Now you have made the game yours, continue to [Rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)...
