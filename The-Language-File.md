@@ -114,6 +114,8 @@ Then there are some functions that perform language specific duties.
 
 `addDefiniteArticle` and `addIndefiniteArticle` both return the item's name, with either "the" or "a" added as appropriate.
 
+The `getName` function returns he name of the given object. Usually that is the alias, but depending on the options used, it could (in English) have "a" or "the" prepended, or "'s" appended. To be able to handle a COUNTABLE item, it can be quite complex.
+
 The `toWords` function returns a number as a string, so _5_ becomes "five". The `toOrdinal` function does likewise, but would convert _5_ to "fifth". If you are happy with using numerals, a quick solution is this:
 
 ```
