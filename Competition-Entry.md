@@ -79,6 +79,8 @@ Some things you might want to check, depending on your game:
 * Everything mentioned in a description is actually implemented
 * The appropriate display and inventory verbs are there, and inappropriate ones are absent (if using the side pane)
 
+All that said, if the competition deadline is approaching, you might want to start beta-testing earlier, whilist still working on certain sections of the game. Let the testers know what is a work-in-progress.
+
 ### Beta-Testing
 
 When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is “Unlisted”. This is important as the rules of IfComp mean your game will be disqualified if it is released opening before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
