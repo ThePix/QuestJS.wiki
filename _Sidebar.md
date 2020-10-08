@@ -90,6 +90,7 @@
 * [Unit testing](Unit-testing)
 * [Emsembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 * [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
+* [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
 
 # Reference
 
