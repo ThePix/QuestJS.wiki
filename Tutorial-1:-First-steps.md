@@ -1,23 +1,24 @@
 So you want to create a simple game in Quest 6? Here is how if you want to write JavaScript code directly. There is an editor that is under development.
 
+
 ### Programs
 
-You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too, including a spell-checker plug-in, which you should also get.
+You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too, including a spell-checker plug-in, which you should also get. For Mac, you might want to try CODA, Textmate or Atom. On Linux try Notepadqq or SciTE. I am not familiar with any of them, so cannot offer any specific recommendation. That said, if you are just starting out, you may prefer to stick with the basic versions you already have.
 
-You also need an app to unzip and zip files. On Windows I recommend 7Zip (it is free).
+You also need software to unzip and zip files. On Windows I recommend [7Zip](https://www.7-zip.org/) (it is free), but you can just use Windows Explorer. Mac and Linux also have free apps available, for instance iZip and FreeArc, but again I not familiar with any of them.
 
 
 ### Setting Up
 
-The first step to actually creating a game is getting the files you need. Go to [this page](https://github.com/ThePix/QuestJS/blob/master/QuestJS-0-1.zip) and click the download button (towards the right, about halfway down).
+The first step to actually creating a game is getting the files. Go to [this page](https://github.com/ThePix/QuestJS/blob/master/QuestJS-0-1.zip) and click the download button (towards the right, about halfway down).
 
-This is the base game in a ZIP file. I suggest you create a new folder; you can then unzip the files into that folder. You should find you now have a page.html file, and three folders, game, lang and lib (containing 5, 1 and 17 files respectively).
+This is the base game in a ZIP file. I suggest you create a new folder; you can then unzip the files into that folder. You should find you now have a "page.html" file, and three folders, "game", "lang" and "lib" (containing 4, 1 and 17 files respectively).
 
-The game folder is where your game lives. It already has some files, this is where you create your world. You should see "settings.js", which obviously has settings, "data.js", where we create the rooms and items in your world, and "code.js", where any supporting code can go. There is also "style.css" which controls the interface - fonts, colours, etc.
+The "game" folder is where you create your game, and already has some files. You should see "settings.js", which obviously has settings, "data.js", where we create the rooms and items in your world, and "code.js", where any supporting code can go. There is also "style.css" which controls the interface - fonts, colours, etc.
 
-You should not ever need to touch the other two folders and the page.html file.
+You should not ever need to touch the other two folders.
 
-That said, if you now double-click on page.html, you should see the base game, and already be able to do LOOK, WAIT and EXAMINE ME. It is worth doing that now to confirm everything is working so far.
+The "page.html" file is the web page that runs your game - and again you should never need to change it. If you double-click on it, you should see the base game, and already be able to do LOOK, WAIT and EXAMINE ME. It is worth doing that now to confirm everything is working so far.
 
 
 ### The Player and a room
