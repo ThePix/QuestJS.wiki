@@ -1,20 +1,23 @@
 So you want to create a simple game in Quest 6? Here is how if you want to write JavaScript code directly. There is an editor that is under development.
 
-### Editor
+### Programs
 
 You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too, including a spell-checker plug-in, which you should also get.
 
-
-### Files
-
-The first step to actually creating a game is getting the files you need. Go to the "Code" tab above, and either clone or download the repository. If you have Github, then clone, otherwise download the .zip file and decompress it.
+You also need an app to unzip and zip files. On Windows I recommend 7Zip (it is free).
 
 
-Because this is under development, there are a few test games included that we can delete. Each has a file and a folder, and both need to be deleted. The file is named "page-???" and the folder "game-???". You need to keep file "page.html" and the folder "game" you might want to keep "page-eg.html" and the folder "game-eg" as they are the example game, and you may find it useful to refer to them.
+### Setting Up
 
-The "lib" folder you need; it contains a whole load of code that you will not need to ever touch (which is not to say you _cannot_ edit it). The "images" folder has images in it; you will probably want to add your own images and delete the existing ones, but leave them for now. The "lang" folder has all the language code - currently only English. You need this one too.
+The first step to actually creating a game is getting the files you need. Go to [this page](https://github.com/ThePix/QuestJS/blob/master/QuestJS-0-1.zip) and click the download button (towards the right, about halfway down).
+
+This is the base game in a ZIP file. I suggest you create a new folder; you can then unzip the files into that folder. You should find you now have a page.html file, and three folders, game, lang and lib (containing 5, 1 and 17 files respectively).
 
 The game folder is where your game lives. It already has some files, this is where you create your world. You should see "settings.js", which obviously has settings, "data.js", where we create the rooms and items in your world, and "code.js", where any supporting code can go. There is also "style.css" which controls the interface - fonts, colours, etc.
+
+You should not ever need to touch the other two folders and the page.html file.
+
+That said, if you now double-click on page.html, you should see the base game, and already be able to do LOOK, WAIT and EXAMINE ME. It is worth doing that now to confirm everything is working so far.
 
 
 ### The Player and a room
@@ -76,8 +79,6 @@ The "loc" attribute determines where the object is (the location). It should be 
 
 The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script). We will not be using "hitpoints" during the tutorial, but it does show how to add a numeric attribute.
 
-At this point we should have a working game. If you double-click the file "page.html" it should appear in your browser. You should be able to LOOK AT ME, and see the text "Just a regular guy."
-
 ### Trouble-shooting
 
 We better look quickly at what to do if it does not work. You need to open the developer tools in your browser. In Chrome that is under "More tool", In Firefox it is under "Web tools". MS Edge just has Developer Tools in the tools menu.
@@ -85,6 +86,7 @@ We better look quickly at what to do if it does not work. You need to open the d
 You can use [CTRL]-[SHFT]-I as a short cut. Or [CTRL]-[SHFT]-J - though in Firefox, it looks a bit different, but you can also do [CTRL]-[SHFT]-K in Firefox. On a Mac, I guess that would be [Command]-[SHFT]-I. You can try F12 too, which is my preference.
 
 Make sure you have "Console" selected at the top (you may need to pull the divider to the left to see the list of tabs across the top). Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. 
+
 
 ### Settings
 
@@ -104,5 +106,7 @@ settings.playMode = "play"
 Change the title to whatever you want, and set the author to you. Just be careful the quotes are preserved.
 
 Also change `settings.playMode` to "dev" (short for "development"). You may have noticed you get a warning when reloading the page. In "dev" mode, that is disabled, and there are other slight changes too (details [here](https://github.com/ThePix/QuestJS/wiki/Debugging#play-mode)).
+
+You should check you game frequently. Reload the page in your browser, and see if the title has been changed.
 
 Now you have made the game yours, continue to [Rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)...
