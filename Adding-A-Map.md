@@ -29,12 +29,59 @@ settings.mapBorderColour = 'white'
 settings.mapStyle = {right:'0', top:'200px', width:'300px', height:'300px', 'background-color':'#333' }
 ```
 
-By default, a location is only displayed after it is visited. Setting the first of the above to true will have the whole map displayed from the start (useful when debugging!). mapMaxRooms is set to 1000 by default; if you have more rooms than that, set it to a higher number (it is just used prevent an infinite loop if something goes badly wrong). The cell size is the width and height of the squares used to represent a location in pixels, while the scale is the number of pixels from the centre of one to the centre of the next. You can also set the colour of the square and of its border.
+By default, a location is only displayed after it is visited. Setting the first of the above to `true` will have the whole map displayed from the start (useful when debugging!). "mapMaxRooms" is set to 1000 by default; if you have more rooms than that, set it to a higher number (it is just used prevent an infinite loop if something goes badly wrong). The cell size is the width and height of the squares used to represent a location in pixels, while the scale is the number of pixels from the centre of one to the centre of the next. You can also set the colour of the square and of its border.
 
 The last is a bit more complicated as it does several settings at once, but controls the position and colour of the map itself (using CSS).
 
+You can also set values for a location to modify just that one place.
 
+```
+mapIgnore
+mapWidth
+mapHeight
+mapColour
+```
 
+If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore rooms only linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). The others are pretty obvious.
+
+# More than one isolated region
+
+If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. To change that, you need to add your own `map.getStartingLocations`, which returns an array of starting locations, one for each region.
+
+This example sets up three locations as starting points. The x-coordinate for each is set to a big enough value to keep each region's map separate.
+
+```
+map.getStartingLocations = function() {
+    const start1 = w.earth_starport
+    start1.mapX = 0
+    start1.mapY = 0
+    start1.mapZ = 0
+    const start2 = w.mars_starport
+    start2.mapX = 1000
+    start2.mapY = 0
+    start2.mapZ = 0
+    const start3 = w.titan_starport
+    start3.mapX = 2000
+    start3.mapY = 0
+    start3.mapZ = 0
+    return [start1, start2, start3]
+}
+```
+
+# Other Shapes
+
+You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. This example gives a circular room, but using the "path" SVG element, you could make it any shape you like.
+
+```
+mapDrawBase = function(o) {
+  let s = '<circle cx="'
+  s += this.mapX
+  s += '" cy="'
+  s += this.mapY
+  s += '" r="10" stroke="red" fill="yellow"/>'
+  return s
+}
+```
 
 
 
