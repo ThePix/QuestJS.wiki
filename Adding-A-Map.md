@@ -68,6 +68,12 @@ map.getStartingLocations = function() {
 }
 ```
 
+# Location labels
+
+You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be centred on the location, but you can adjust the vertical position with "settings.mapLabelOffset".
+
+The style of the text can be set in the styles.css file, modifying the "map-text" class (right at the end of the file).
+
 # Other Shapes
 
 You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. This example gives a circular room, but using the "path" SVG element, you could make it any shape you like.
