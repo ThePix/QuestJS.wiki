@@ -15,7 +15,7 @@ For a simple game, that may be all you have to do. What counts as a simple game?
 * Every exit goes to the obvious neighbour in that direction in the grid
 * Every exit has a proper returning exit
 
-# Basic Customising
+# Basic Customisation
 
 You can customise the map in various ways by setting these options in settings.js.
 
@@ -70,13 +70,15 @@ map.getStartingLocations = function() {
 
 # Location labels
 
-You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be centred on the location, but you can adjust the vertical position with "settings.mapLabelOffset".
+You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be centred on the location, but you can adjust the vertical position with "".
 
-The style of the text can be set in the settings.js file, for example.
+The style of the text can be set in the settings.js file, for example, this gives rather small text, rotated slightly to allow for longer names.
 
 ```
 settings.mapLabelStyle = {'font-size':'8pt', 'font-weight':'bold'}
 settings.mapLabelColour = 'blue'
+settings.mapLabelOffset = -5
+settings.mapLabelRotate = -20
 ```
 
 You can set the "mapLabel" attribute of a location to have that shown instead of its alias.
@@ -104,6 +106,51 @@ There are two ways to do that, depending on whether you want the entire thing to
 
 ### Just one part
 
-To have it just show one part at a time, the best approach is to use the "Other Shapes" technique just described. Draw a rectangle that extends to where it meets the rest of the location, with no border. Then add a second SVG element (and perhaps more) to draw in the borders as lines or paths.
+To have it just show one part at a time, the best approach is to use the "Other Shapes" technique just described. Draw a rectangle that extends to where it meets the rest of the location, with no border. Then add a second SVG element (and perhaps more) to draw in the borders as lines or paths. This does require some understanding of SVG and coordinates!
 
+Here is an example:
+
+```
+createRoom("garden_east", {
+  desc:"The east end of the garden is boring, the author really needs to put stuff in it.",
+  east:new Exit('kitchen'),
+  west:new Exit('garden_west'),
+  mapDrawBase:function(o) {
+    let s = '<rect x="'
+    s += this.mapX - 25
+    s += '" y="'
+    s += this.mapY - 16
+    s += '" width="41" height="32" stroke="none" fill="#8f8"/>'
+    s += map.polyline([
+      [this.mapX - 25, this.mapY - 16],
+      [this.mapX + 16, this.mapY - 16],
+      [this.mapX + 16, this.mapY + 16],
+      [this.mapX - 25, this.mapY + 16],
+    ], 'stroke="black"')
+    console.log(s)
+    return s
+  },
+})
+
+createRoom("garden_west", {
+  desc:"The west end of the garden is boring, the author really needs to put stuff in it.",
+  east:new Exit('garden_east'),
+  mapDrawBase:function(o) {
+    let s = '<rect x="'
+    s += this.mapX - 16
+    s += '" y="'
+    s += this.mapY - 16
+    s += '" width="41" height="32" stroke="none" fill="#8f8"/>'
+    s += map.polyline([
+      [this.mapX + 25, this.mapY - 16],
+      [this.mapX - 16, this.mapY - 16],
+      [this.mapX - 16, this.mapY + 16],
+      [this.mapX + 25, this.mapY + 16],
+    ], 'stroke="black"')
+    return s
+  },
+})
+```
+
+### One big whole
 
