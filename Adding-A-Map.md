@@ -72,22 +72,38 @@ map.getStartingLocations = function() {
 
 You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be centred on the location, but you can adjust the vertical position with "settings.mapLabelOffset".
 
-The style of the text can be set in the styles.css file, modifying the "map-text" class (right at the end of the file).
+The style of the text can be set in the settings.js file, for example.
+
+```
+settings.mapLabelStyle = {'font-size':'8pt', 'font-weight':'bold'}
+settings.mapLabelColour = 'blue'
+```
+
+You can set the "mapLabel" attribute of a location to have that shown instead of its alias.
 
 # Other Shapes
 
 You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. This example gives a circular room, but using the "path" SVG element, you could make it any shape you like.
 
 ```
-mapDrawBase = function(o) {
-  let s = '<circle cx="'
-  s += this.mapX
-  s += '" cy="'
-  s += this.mapY
-  s += '" r="10" stroke="red" fill="yellow"/>'
-  return s
-}
+  mapDrawBase:function(o) {
+    let s = '<circle cx="'
+    s += this.mapX
+    s += '" cy="'
+    s += this.mapY
+    s += '" r="10" stroke="red" fill="yellow"/>'
+    return s
+  },
 ```
 
+# Multi-locations
+
+A multi-location is a place that is sufficiently big that you represent it with more than one location in the game. A street, for example, might have a location at he south end, the middle and the north end. From an aesthetic point of view, it will look better if these locations appear to be a single place in the map.
+
+There are two ways to do that, depending on whether you want the entire thing to appear when the player enters any location. For the street example, suppose the player walks into he south end of the street. Does the map now display the street, or just the south end of it?
+
+### Just one part
+
+To have it just show one part at a time, the best approach is to use the "Other Shapes" technique just described. Draw a rectangle that extends to where it meets the rest of the location, with no border. Then add a second SVG element (and perhaps more) to draw in the borders as lines or paths.
 
 
