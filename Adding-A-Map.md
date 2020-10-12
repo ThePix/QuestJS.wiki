@@ -11,8 +11,8 @@ settings.libraries.push('map')
 For a simple game, that may be all you have to do. What counts as a simple game? As far as the map is concerned a game is simple if:
 
 * Every location can be accessed from the room the player starts in using only the compass directions and up/down
-* Every location can be laid out in a neat grid
-* Every exit goes to the obvious neighbour in that direction in the grid
+* Every location can be laid out in a neat grid in 3 dimensions
+* Every exit goes to the obvious neighbour in that direction in the grid (if the direction is up, the location is directly above, etc.)
 * Every exit has a proper returning exit
 
 # Basic Customisation
@@ -154,3 +154,49 @@ createRoom("garden_west", {
 
 ### One big whole
 
+If you have the map drawn from the start, this is easier; you just have one location draw the entire set.
+
+```
+createRoom("street_middle", {
+  desc:"The lounge is boring, the author really needs to put stuff in it.",
+  west:new Exit('hall'),
+  north:new Exit('street_north'),
+  south:new Exit('street_south'),
+  mapDrawBase:function(o) {
+    let s = '<rect x="'
+    s += this.mapX - 16
+    s += '" y="'
+    s += this.mapY - 66
+    s += '" width="32" height="132" stroke="black" fill="silver"/>'
+    return s
+  },
+})
+
+createRoom("street_north", {
+  desc:"The street_north is boring, the author really needs to put stuff in it.",
+  south:new Exit('street_middle'),
+  mapDrawBase:function(o) { return '' }
+})
+
+createRoom("street_south", {
+  desc:"The street_south is boring, the author really needs to put stuff in it.",
+  north:new Exit('street_middle'),
+  mapDrawBase:function(o) { return '' }
+})
+```
+
+If you only want a location to appear on the map when visited, and the map is arranged so there is only one of the set that can be visited first, just make sure that is the location that draws the image (so "street_middle" in the example above).
+
+It gets more complicated if the player could potentially visit any first. Map uses the "visited" attribute of a location to decide whether to draw it or not, so the trick is to set that for the location that draws the image. Note that the "beforeFirstEnter" and "afterFirstEnter" scripts also use the "visited" attribute, so make sure the location hat does the drawing does not use either of these scripts (and indeed anything that uses the "visited" location will be inaccurate).
+
+This example updates "street_north" so the player can enter the street at that location first.
+
+```
+createRoom("street_north", {
+  desc:"The street_north is boring, the author really needs to put stuff in it.",
+  west:new Exit('garden'),
+  south:new Exit('street_middle'),
+  mapDrawBase:function(o) { return '' },
+  afterFirstEnter:function() { w.street_middle.visited++ },
+})
+```
