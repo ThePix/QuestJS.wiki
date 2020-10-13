@@ -6,7 +6,7 @@ By default, the map library is not included in a Quest 6 game (though the file i
 settings.libraries.push('map')
 ```
 
-# Simple Games
+### Simple Games
 
 For a simple game, that may be all you have to do. What counts as a simple game? As far as the map is concerned a game is simple if:
 
@@ -15,7 +15,7 @@ For a simple game, that may be all you have to do. What counts as a simple game?
 * Every exit goes to the obvious neighbour in that direction in the grid (if the direction is up, the location is directly above, etc.)
 * Every exit has a proper returning exit
 
-# Basic Customisation
+### Basic Customisation
 
 You can customise the map in various ways by setting these options in settings.js.
 
@@ -44,11 +44,11 @@ mapColour
 
 If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore rooms only linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). The others are pretty obvious.
 
-# More than one isolated region
+### More than one isolated region
 
 If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. To change that, you need to add your own `map.getStartingLocations`, which returns an array of starting locations, one for each region.
 
-This example sets up three locations as starting points. The x-coordinate for each is set to a big enough value to keep each region's map separate.
+This example sets up three locations as starting points. The x-coordinate for each is set to a big enough value to keep each region's map separate. The code should go in code.js.
 
 ```
 map.getStartingLocations = function() {
@@ -68,7 +68,7 @@ map.getStartingLocations = function() {
 }
 ```
 
-# Location labels
+### Location labels
 
 You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be centred on the location, but you can adjust the vertical position with "".
 
@@ -83,7 +83,7 @@ settings.mapLabelRotate = -20
 
 You can set the "mapLabel" attribute of a location to have that shown instead of its alias.
 
-# Other Shapes
+### Other Shapes
 
 You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. This example gives a circular room, but using the "path" SVG element, you could make it any shape you like.
 
@@ -98,7 +98,27 @@ You can give a location it own "mapDrawBase" function to make it any shape. The 
   },
 ```
 
-# Multi-locations
+### Custom marker
+
+By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `map.marker` function to have it display anything you want. The example draws an arrow. The code should go in code.js.
+
+```
+map.marker = function(x, y) {
+  let s = '<line x1="'
+  s += (x - 15)
+  s += '" y1="'
+  s += (y - 40)
+  s += '" x2="'
+  s += (x - 5)
+  s += '" y2="'
+  s += (y - 15)
+  s += '" stroke="#000" stroke-width="5" marker-end="url(#arrow)" />'
+  return s
+}
+```
+
+
+### Multi-locations
 
 A multi-location is a place that is sufficiently big that you represent it with more than one location in the game. A street, for example, might have a location at he south end, the middle and the north end. From an aesthetic point of view, it will look better if these locations appear to be a single place in the map.
 
