@@ -26,6 +26,7 @@ settings.mapCellSize = 25
 settings.mapScale = 30
 settings.mapLocationColour = 'black'
 settings.mapBorderColour = 'white'
+settings.mapExitColour = 'blue'
 settings.mapStyle = {right:'0', top:'200px', width:'300px', height:'300px', 'background-color':'#333' }
 ```
 
@@ -70,7 +71,7 @@ map.getStartingLocations = function() {
 
 ### Location labels
 
-You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be centred on the location, but you can adjust the vertical position with "".
+You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be centred on the location, but you can adjust the vertical position with "settings.mapLabelOffset".
 
 The style of the text can be set in the settings.js file, for example, this gives rather small text, rotated slightly to allow for longer names.
 
@@ -122,9 +123,9 @@ map.marker = function(x, y) {
 
 A multi-location is a place that is sufficiently big that you represent it with more than one location in the game. A street, for example, might have a location at he south end, the middle and the north end. From an aesthetic point of view, it will look better if these locations appear to be a single place in the map.
 
-There are two ways to do that, depending on whether you want the entire thing to appear when the player enters any location. For the street example, suppose the player walks into he south end of the street. Does the map now display the street, or just the south end of it?
+There are two ways to do that, depending on whether you want the entire thing to appear when the player enters any location. For the street example, suppose the player walks into the south end of the street. Does the map now display the entire street, or just the south end of it?
 
-### Just one part
+#### Just one part
 
 To have it just show one part at a time, the best approach is to use the "Other Shapes" technique just described. Draw a rectangle that extends to where it meets the rest of the location, with no border. Then add a second SVG element (and perhaps more) to draw in the borders as lines or paths. This does require some understanding of SVG and coordinates!
 
@@ -174,13 +175,13 @@ createRoom("garden_west", {
 
 The `map.polyline` function draws a series of straight lines, from one set of points to the next. It therefore expects to be sent an array where each element is itself an array of two numbers representing an absolute position (these examples have four points, so draw three lines). You can optionally also provide SVG attributes; here it sets the stroke colour to black.
 
-### One big whole
+#### One big whole
 
 If you have the map drawn from the start, this is easier; you just have one location draw the entire set.
 
 ```
 createRoom("street_middle", {
-  desc:"The lounge is boring, the author really needs to put stuff in it.",
+  desc:"The street is boring, the author really needs to put stuff in it.",
   west:new Exit('hall'),
   north:new Exit('street_north'),
   south:new Exit('street_south'),
@@ -209,13 +210,13 @@ createRoom("street_south", {
 
 If you only want a location to appear on the map when visited, and the map is arranged so there is only one of the set that can be visited first, just make sure that is the location that draws the image (so "street_middle" in the example above).
 
-It gets more complicated if the player could potentially visit any first. Map uses the "visited" attribute of a location to decide whether to draw it or not, so the trick is to set that for the location that draws the image. Note that the "beforeFirstEnter" and "afterFirstEnter" scripts also use the "visited" attribute, so make sure the location hat does the drawing does not use either of these scripts (and indeed anything that uses the "visited" location will be inaccurate).
+It gets more complicated if the player could potentially visit any first. Map uses the "visited" attribute of a location to decide whether to draw it or not, so the trick is to set that for the location that draws the image. Note that the "beforeFirstEnter" and "afterFirstEnter" scripts also use the "visited" attribute, so make sure the location that does the drawing does not use either of these scripts (and indeed anything that uses the "visited" attribute for the location, as it will be inaccurate).
 
 This example updates "street_north" so the player can enter the street at that location first.
 
 ```
 createRoom("street_north", {
-  desc:"The street_north is boring, the author really needs to put stuff in it.",
+  desc:"The north end of the street is also boring, the author really needs to put stuff in it.",
   west:new Exit('garden'),
   south:new Exit('street_middle'),
   mapDrawBase:function(o) { return '' },
@@ -225,7 +226,7 @@ createRoom("street_north", {
 
 ### Non-simple Exits
 
-Sometimes exits are not so simple, and may take the player somewhere the auto-mapper would not expect. Let us suppose you can go east from the dining room, and that takes you to the garden, which is one grid-square south as well as one west. There are two things we need to do, both in the exit itself. We also need to look at the reverse exit too, and that is easy - just tell the auto-mapper to ignore it. Here is how to do that:
+Sometimes exits are not so simple, and may take the player somewhere the auto-mapper would not expect. Let us suppose you can go west from the dining room, and that takes you to the garden, which is one grid-square south as well as one west. There are two things we need to do in the exit itself. We also need to look at the reverse exit too, and that is easy - just tell the auto-mapper to ignore it. Let us do that one first:
 
 ```
 createRoom("garden_east", {
@@ -237,13 +238,13 @@ createRoom("garden_east", {
 
 The "mapIgnore" flag tells the auto-mapper to just skip this exit; that means it will also skip any beyond that. Therefore you should set the exit heading back to the starting point to be ignored so the mapper can still find locations beyond this point.
 
-Back to the dining room, and we need to tell the auto-mapper what where correct destination is. In this case it is the Y value that is anomolous, so we set mapOffsetY to -1. If you look at the map now, that works... kind of. It has drawn an exit from the dining room to the garden, but from the centre of each, so it looks like you go SE from the dining room to get to the garden.
+Back to the dining room, and we need to tell the auto-mapper where correct destination is. In this case it is the Y value that is anomalous, so we set mapOffsetY to -1. If you look at the map now, that works... kind of. It has drawn an exit from the dining room to the garden, but from the centre of each, so it looks like you go SE from the dining room to get to the garden. That is not what we want.
 
 We need to add a custom draw to get it to look right, by giving the exit a "mapDraw" function. In this example, I use `map.polyline`. The attributes "mapX" and "mapY" give the coordinates, and I just displace them a bit to have the exit touch the locations at the right place (in this case by 15 pixels, but it depends on how your map is set up; you might want to experiment.
 
 ```
 createRoom("dining_room", {
-  desc:"The lounge is boring, the author really needs to put stuff in it.",
+  desc:"The dining room is boring, the author really needs to put stuff in it.",
   east:new Exit('lounge'),
   west:new Exit('garden_east', {mapOffsetY:-1, mapDraw:function(fromRoom, toRoom) {
     return map.polyline(
@@ -275,6 +276,6 @@ Here is an alternative version that gives a curve.
   }}),
 ```
 
-The `map.quadtraic` function draws a quadratic Bézier curve. Like `map.polyline`, expects to be sent an array where each element is itself an array of two numbers representing a position, but is a little more complicated. The first pair should be the absolute position of the start of the curve, but the other two are relative positions, the first of the control point, the second of the end of the curve. You can optionally also provide SVG attributes too.
+The `map.quadratic` function draws a quadratic Bézier curve. Like `map.polyline`, expects to be sent an array where each element is itself an array of two numbers representing a position, but is a little more complicated. The first pair should be the absolute position of the start of the curve, but the other two are relative positions, the first of the control point, the second of the end of the curve. You can optionally also provide SVG attributes too.
 
-
+You could also use the mapDraw script to have an exit a different colour or a dashed line, or to add an arrow head to it.
