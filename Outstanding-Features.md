@@ -29,7 +29,7 @@ Having played around with Quest 6 somewhat, I am increasingly of the opinion tha
 Ideally would have, but players can scroll back through previous commands, so not that important. I think the only reason for wanting it is that Inform supports it, and the only reason Inform supports it is that it is based on technology from an era when going back though the input buffer and editing that did not exist.
 
 
-### Images, videos, sounds
+### Images, videos
 
 As they are supported by JavaScript, should be easy. Images can be added by the text processor.
 
@@ -41,7 +41,7 @@ I know a lot of people like them, but I cannot work up much enthusiasm. They can
 
 ### Map
 
-This is done with JavaScript in Quest 5, using a library, so could be imported. Alternatively, use SVG, allowing rooms to be custom shapes, with each room having its own drawing function. See board for how that could be done.
+This is partly done. For simple games, it is very easy. If you game is not simple, well, neither is mapping, so some work required.
 
 
 ### Gamebook
