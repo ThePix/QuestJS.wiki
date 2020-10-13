@@ -172,6 +172,8 @@ createRoom("garden_west", {
 })
 ```
 
+The `map.polyline` function draws a series of straight lines, from one set of points to the next. It therefore expects to be sent an array where each element is itself an array of two numbers representing an absolute position (these examples have four points, so draw three lines). You can optionally also provide SVG attributes; here it sets the stroke colour to black.
+
 ### One big whole
 
 If you have the map drawn from the start, this is easier; you just have one location draw the entire set.
@@ -237,17 +239,42 @@ The "mapIgnore" flag tells the auto-mapper to just skip this exit; that means it
 
 Back to the dining room, and we need to tell the auto-mapper what where correct destination is. In this case it is the Y value that is anomolous, so we set mapOffsetY to -1. If you look at the map now, that works... kind of. It has drawn an exit from the dining room to the garden, but from the centre of each, so it looks like you go SE from the dining room to get to the garden.
 
-We need to add a custom draw to get it to look right, by giving the exit a "mapDraw" function. In this example, I use `map.polyline`. The attributes "mapX" and "mapY" give the coordinates, and I just displace them a bit to have the exit touch the locations at the right place.
+We need to add a custom draw to get it to look right, by giving the exit a "mapDraw" function. In this example, I use `map.polyline`. The attributes "mapX" and "mapY" give the coordinates, and I just displace them a bit to have the exit touch the locations at the right place (in this case by 15 pixels, but it depends on how your map is set up; you might want to experiment.
 
 ```
 createRoom("dining_room", {
   desc:"The lounge is boring, the author really needs to put stuff in it.",
   east:new Exit('lounge'),
   west:new Exit('garden_east', {mapOffsetY:-1, mapDraw:function(fromRoom, toRoom) {
-    return map.polyline([[fromRoom.mapX - 15, fromRoom.mapY], [toRoom.mapX, toRoom.mapY - 15]], 'stroke="#00f" stroke-width="5"')
+    return map.polyline(
+      [
+        [fromRoom.mapX - 15, fromRoom.mapY],
+        [toRoom.mapX, toRoom.mapY - 15]
+      ],
+      'stroke="#00f" stroke-width="5"'
+    )
   }}),
   south:new Exit('kitchen'),
   mapLabel:'D-Room',
 })
 ```
+
+
+Here is an alternative version that gives a curve.
+
+```
+  west:new Exit('garden_east', {mapOffsetY:-1,  mapDraw:function(fromRoom, toRoom) {
+    return map.quadratic(
+      [
+        [fromRoom.mapX - 15, fromRoom.mapY],
+        [-35, 0],
+        [-35, 35]
+      ],
+      'stroke="#00f" stroke-width="5"'
+    )
+  }}),
+```
+
+The `map.quadtraic` function draws a quadratic Bézier curve. Like `map.polyline`, expects to be sent an array where each element is itself an array of two numbers representing a position, but is a little more complicated. The first pair should be the absolute position of the start of the curve, but the other two are relative positions, the first of the control point, the second of the end of the curve. You can optionally also provide SVG attributes too.
+
 
