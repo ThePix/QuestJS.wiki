@@ -220,3 +220,34 @@ createRoom("street_north", {
   afterFirstEnter:function() { w.street_middle.visited++ },
 })
 ```
+
+### Non-simple Exits
+
+Sometimes exits are not so simple, and may take the player somewhere the auto-mapper would not expect. Let us suppose you can go east from the dining room, and that takes you to the garden, which is one grid-square south as well as one west. There are two things we need to do, both in the exit itself. We also need to look at the reverse exit too, and that is easy - just tell the auto-mapper to ignore it. Here is how to do that:
+
+```
+createRoom("garden_east", {
+  desc:"The east end of the garden is boring, the author really needs to put stuff in it.",
+  east:new Exit('kitchen'),
+  north:new Exit('dining_room', {mapIgnore:true}),
+})
+```
+
+The "mapIgnore" flag tells the auto-mapper to just skip this exit; that means it will also skip any beyond that. Therefore you should set the exit heading back to the starting point to be ignored so the mapper can still find locations beyond this point.
+
+Back to the dining room, and we need to tell the auto-mapper what where correct destination is. In this case it is the Y value that is anomolous, so we set mapOffsetY to -1. If you look at the map now, that works... kind of. It has drawn an exit from the dining room to the garden, but from the centre of each, so it looks like you go SE from the dining room to get to the garden.
+
+We need to add a custom draw to get it to look right, by giving the exit a "mapDraw" function. In this example, I use `map.polyline`. The attributes "mapX" and "mapY" give the coordinates, and I just displace them a bit to have the exit touch the locations at the right place.
+
+```
+createRoom("dining_room", {
+  desc:"The lounge is boring, the author really needs to put stuff in it.",
+  east:new Exit('lounge'),
+  west:new Exit('garden_east', {mapOffsetY:-1, mapDraw:function(fromRoom, toRoom) {
+    return map.polyline([[fromRoom.mapX - 15, fromRoom.mapY], [toRoom.mapX, toRoom.mapY - 15]], 'stroke="#00f" stroke-width="5"')
+  }}),
+  south:new Exit('kitchen'),
+  mapLabel:'D-Room',
+})
+```
+
