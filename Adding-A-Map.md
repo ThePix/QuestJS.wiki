@@ -252,7 +252,6 @@ createRoom("dining_room", {
         [fromRoom.mapX - 15, fromRoom.mapY],
         [toRoom.mapX, toRoom.mapY - 15]
       ],
-      'stroke="#00f" stroke-width="5"'
     )
   }}),
   south:new Exit('kitchen'),
@@ -271,11 +270,33 @@ Here is an alternative version that gives a curve.
         [-35, 0],
         [-35, 35]
       ],
-      'stroke="#00f" stroke-width="5"'
+      'fill:none'
     )
   }}),
 ```
 
-The `map.quadratic` function draws a quadratic Bézier curve. Like `map.polyline`, expects to be sent an array where each element is itself an array of two numbers representing a position, but is a little more complicated. The first pair should be the absolute position of the start of the curve, but the other two are relative positions, the first of the control point, the second of the end of the curve. You can optionally also provide SVG attributes too.
+The `map.quadratic` function draws a quadratic Bézier curve. Like `map.polyline`, expects to be sent an array where each element is itself an array of two numbers representing a position, but is a little more complicated. The first pair should be the absolute position of the start of the curve, but the other two are relative positions, the first of the control point, the second of the end of the curve. You can also provide SVG attributes too. In this case `'fill:none'` is needed to prevent the curve getting filled in. Other values get inherited from the general settings for exits.
 
-You could also use the mapDraw script to have an exit a different colour or a dashed line, or to add an arrow head to it.
+You could also use the mapDraw script to have an exit a different colour or a dashed line. This version adds an arrow head to it.
+
+```
+  west:new Exit('garden_east', {mapOffsetY:-1,  mapDraw:function(fromRoom, toRoom) {
+    let s = map.quadratic(
+      [
+        [fromRoom.mapX - 15, fromRoom.mapY],
+        [-35, 0], 
+        [-35, 25]
+      ],
+      'fill:none'
+    )
+    s += map.polyline(
+      [
+        [toRoom.mapX, toRoom.mapY - 20],
+        [toRoom.mapX-5, toRoom.mapY - 30],
+        [toRoom.mapX+5, toRoom.mapY - 30]
+      ],
+      'stroke:none'
+    )
+    return s
+  }}),
+```
