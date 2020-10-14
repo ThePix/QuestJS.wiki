@@ -1,4 +1,4 @@
-The Quest 6 map system is designed to be as easy as possible, whilst still allowing authors as much flexibility as possible.
+The Quest 6 map system is designed to be as easy as possible, whilst still allowing authors as much flexibility as possible. It uses SVG, and there is a quick guide to SVG at the end of this page.
 
 By default, the map library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file:
 
@@ -47,12 +47,12 @@ If "mapIgnore" is set to `true`, this room will not get included when Quest maps
 
 ### More than one isolated region
 
-If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. To change that, you need to add your own `map.getStartingLocations`, which returns an array of starting locations, one for each region.
+If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. To change that, you need to add your own `settings.mapGetStartingLocations`, which returns an array of starting locations, one for each region.
 
-This example sets up three locations as starting points. The x-coordinate for each is set to a big enough value to keep each region's map separate. The code should go in code.js.
+This example sets up three locations as starting points. The x-coordinate for each is set to a big enough value to keep each region's map separate. The code should go in settings.js.
 
 ```
-map.getStartingLocations = function() {
+settings.mapGetStartingLocations = function() {
     const start1 = w.earth_starport
     start1.mapX = 0
     start1.mapY = 0
@@ -101,10 +101,10 @@ You can give a location it own "mapDrawBase" function to make it any shape. The 
 
 ### Custom marker
 
-By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `map.marker` function to have it display anything you want. The example draws an arrow. The code should go in code.js.
+By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `settings.mapMarker` function to have it display anything you want. The example draws an arrow. The code should go in settings.js.
 
 ```
-map.marker = function(x, y) {
+settings.mapMarker = function(x, y) {
   let s = '<line x1="'
   s += (x - 15)
   s += '" y1="'
@@ -259,7 +259,6 @@ createRoom("dining_room", {
 })
 ```
 
-
 Here is an alternative version that gives a curve.
 
 ```
@@ -299,4 +298,66 @@ You could also use the mapDraw script to have an exit a different colour or a da
     )
     return s
   }}),
+```
+
+### Responding to mouse clicks
+
+You can have your map respond to the player clicking on it by adding a `settings.mapClick` function in settings.js. This example just displays the room name, but you could teleport the player to that room, or give information about it or anything you want.
+
+```
+settings.mapClick = function(name) {
+  console.log("Map clicked: " + name)
+}
+```
+
+For rooms with their own `mapDrawBase` function you will need to add some extra code for this to work. This is calling a function, `map.getClickAttrs` that returns a string that needs to be inserted in the SVG for the base shape.
+
+```
+  mapDrawBase:function(o) {
+    let s = '<circle cx="'
+    s += this.mapX
+    s += '" cy="'
+    s += this.mapY
+    s += '" r="10" stroke="red" fill="yellow"' + map.getClickAttrs(this) + '/>'
+    return s
+  },
+```
+
+Note that if you go for the "One big whole" option for large rooms, mouse clicks will seem to come from the room that draws the map, whichever part the player clicks.
+
+
+# A Quick Guide to SVG
+
+SVG (scalable vector graphics) is a way to describe an image; a set of instructions telling the computer how to draw the picture. Each instruction can draw a line, a series of lines, a shape, some text, etc. and is called an element.
+
+Elements very much resemble elements in HTML. This is what the text elements look like:
+
+```
+<text class="map-text" x="0" y="5" fill="blue">Lounge</text>
+```
+
+Here `text` is the tag name, "<text>" is the start tag and "</text>" the end tag. "Lounge" is the content. It has a number of attributes that the browser uses to determine where to put the text and how to draw it; "map-text" is just a CSS style, while "x" and "y" give the position, and "fill" the colour.
+
+Here are some more elements. They are a little different as it has no content. Instead of an end tag they have a slash before the angle bracket at the end to signify it is an empty element. They have a different set of attributes, as the browser needs different information. The stroke, by the way, is the line, i.e., the border of the shape.
+
+```
+<rect x="-66" y="34" width="32" height="32" fill="yellow" stroke="black"/>
+<circle cx="14" cy="65" r="16" fill="#328" stroke="black"/>
+<line x1="0" y1="80" x2="100" y2="20" stroke="black"/>
+<polyline points="100,100 150,25 150,75 200,0" fill="none" stroke="black"/>
+<polygon points="100,100 150,25 150,75 200,0" fill="none" stroke="black"/>
+<ellipse cx="100" cy="50" rx="100" ry="50"/>
+```
+
+Polyline and polygon are a series of connected lines; polygon closes the shape, joining the last point to the first. "rect" is short for rectangle.
+
+For complex shapes with curves, you need to use the `path` element. This example creates a heart shape. The basic principle is that the "d" attribute contains a series of instructions, each being a letter usually followed by some number. In the example, the "M" instruction says to move to those coordinates, while the "z" at the end says close the shape. After that it gets complicated (see [here](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d) for more).
+
+```
+<path d="M 10,30
+         A 20,20 0,0,1 50,30
+         A 20,20 0,0,1 90,30
+         Q 90,60 50,90
+         Q 10,60 10,30
+         z"/>
 ```
