@@ -48,7 +48,7 @@ If "mapIgnore" is set to `true`, this room will not get included when Quest maps
 
 ### More than one isolated region
 
-If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. By setting `settings.mapAutomapFrom` you can have it start from a number of locations. It is important that these locations cannot be accessed by the compass/vertical direction - Quest will get confused if they can.
+If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. By setting `settings.mapAutomapFrom` you can have it start from a number of locations. It is important that these locations cannot be accessed from each other by the compass/vertical directions - Quest will get confused if they can.
 
 ```
 settings.mapAutomapFrom = ['lounge', 'glade']
@@ -125,6 +125,17 @@ settings.mapMarker = function(x, y) {
 }
 ```
 
+This example uses the `map.polygon` helper function to draw an arrow, in this case partly transparent.
+
+```
+settings.mapMarker = function(loc) {
+  return map.polygon(loc, [
+    [0,0], [-5,-25], [-7, -20], [-18, -45], [-20, -40], [-25, -42], [-10, -18], [-15, -20]
+  ], 'stroke:none;fill:black;pointer-events:none;opacity:0.3')
+}
+```
+
+
 ### Going Off-Grid
 
 Quest assumes each room is sat neatly on a grid. If you go south from one location, the next location is directly below it and exactly one unit length (specifically `settings.mapScale`) down. However, you are not restricted to that. You can tell Quest that a room is not in the expected location using "mapOffset" values for the exit. This example has the conservatory shifted half a unit length to the left, relative to the hall. For the reverse direction, the negative offset is required so the hall is shifted half a unit to the right (and you will get a warning in the console if that is not the case).
@@ -142,6 +153,7 @@ createRoom("conservatory", {
 })
 ```
 
+Note that all exits are relative, so for exits from the conservatory, it is effectively on a new grid. A location south of there will be assumed to be directly south of it, rather than the hall.
 
 ### Multi-locations
 
@@ -186,18 +198,18 @@ createRoom("garden_west", {
     s += '" y="'
     s += this.mapY - 16
     s += '" width="41" height="32" stroke="none" fill="#8f8"/>'
-    s += map.polyline([
-      [this.mapX + 25, this.mapY - 16],
-      [this.mapX - 16, this.mapY - 16],
-      [this.mapX - 16, this.mapY + 16],
-      [this.mapX + 25, this.mapY + 16],
-    ], 'stroke="black"')
+    s += map.polyline(this, [
+      [25, -16],
+      [-16, -16],
+      [-16, 16],
+      [25, 16],
+    ], 'stroke:black')
     return s
   },
 })
 ```
 
-The `map.polyline` function draws a series of straight lines, from one set of points to the next. It therefore expects to be sent an array where each element is itself an array of two numbers representing an absolute position (these examples have four points, so draw three lines). It also requires a room; coordinates are relative to the centre of this room. You can optionally also provide SVG attributes; here it sets the stroke colour to black.
+The `map.polyline` function draws a series of straight lines, from one set of points to the next. It therefore expects to be sent an array where each element is itself an array of two numbers representing an absolute position (these examples have four points, so draw three lines). It also requires a room; coordinates are relative to the centre of this room. You can optionally also provide SVG attributes in CSS format; here it sets the stroke colour to black.
 
 #### One big whole
 
@@ -399,3 +411,21 @@ For complex shapes with curves, you need to use the `path` element. This example
          Q 10,60 10,30
          z"/>
 ```
+
+### Built-in SVG shortcuts
+
+There are a number of functions that will produce the SVG for you, some of which have already been encountered. They all take a location (the drawing will be relative to the centre of the location), a series of points (as an array of arrays), and optionally some styling information in CSS format.
+
+The rectRoom and polyroom functions produce a rectangle and a polygon respectively that supports mouse clicks.
+
+```
+map.polygon
+map.polyline
+map.polyroom
+map.bezier
+map.rectRoom
+map.rectangle
+```
+
+
+
