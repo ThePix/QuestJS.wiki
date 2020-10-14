@@ -1,6 +1,6 @@
 The Quest 6 map system is designed to be as easy as possible, whilst still allowing authors as much flexibility as possible. It uses SVG, and there is a quick guide to SVG at the end of this page.
 
-By default, the map library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file:
+By default, the map library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file (and indeed all options here that start "settings" should go in that file):
 
 ```
 settings.libraries.push('map')
@@ -13,7 +13,7 @@ For a simple game, that may be all you have to do. What counts as a simple game?
 * Every location can be accessed from the room the player starts in using only the compass directions and up/down
 * Every location can be laid out in a neat grid in 3 dimensions
 * Every exit goes to the obvious neighbour in that direction in the grid (if the direction is up, the location is directly above, etc.)
-* Every exit has a proper returning exit
+* If an exit has a returning exit, it is in the opposite direction
 
 ### Basic Customisation
 
@@ -47,9 +47,15 @@ If "mapIgnore" is set to `true`, this room will not get included when Quest maps
 
 ### More than one isolated region
 
-If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. To change that, you need to add your own `settings.mapGetStartingLocations`, which returns an array of starting locations, one for each region.
+If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. By setting `settings.mapAutomapFrom` you can have it start from a number of locations. It is important that these locations cannot be accessed by the compass/vertical direction - Quest will get confused if they can.
 
-This example sets up three locations as starting points. The x-coordinate for each is set to a big enough value to keep each region's map separate. The code should go in settings.js.
+```
+settings.mapAutomapFrom = ['lounge', 'glade']
+```
+
+Quest will put each map section on the map horizontally displaced from each other 10000 pixels. If that is not what you want, you can add your own `settings.mapGetStartingLocations`, which returns an array of starting locations, one for each region.
+
+This example sets up three locations as starting points. The x-coordinate for each is set to a big enough value to keep each region's map separate.
 
 ```
 settings.mapGetStartingLocations = function() {
@@ -101,7 +107,7 @@ You can give a location it own "mapDrawBase" function to make it any shape. The 
 
 ### Custom marker
 
-By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `settings.mapMarker` function to have it display anything you want. The example draws an arrow. The code should go in settings.js.
+By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `settings.mapMarker` function to have it display anything you want. The example draws an arrow.
 
 ```
 settings.mapMarker = function(x, y) {
@@ -118,12 +124,29 @@ settings.mapMarker = function(x, y) {
 }
 ```
 
+### Going Off-Grid
+
+Quest assumes each room is sat neatly on a grid. If you go south from one location, the next location is directly below it and exactly one unit length (specifically `settings.mapScale`) down. However, you are not restricted to that. You can tell Quest that a room is not in the expected location using "mapOffset" values for the exit. This example has the conservatory shifted half a unit length to the left, relative to the hall. For the reverse direction, the negative offset is required so the hall is shifted half a unit to the right (and you will get a warning in the console if that is not the case).
+
+```
+createRoom("hall", {
+  desc:"The hall is boring, the author really needs to put stuff in it.",
+  west:new Exit('kitchen'),
+  south:new Exit('conservatory', {mapOffsetX:-0.5}),
+})
+
+createRoom("conservatory", {
+  desc:"The conservatory is boring, the author really needs to put stuff in it.",
+  north:new Exit('hall', {mapOffsetX:0.5}),
+})
+```
+
 
 ### Multi-locations
 
-A multi-location is a place that is sufficiently big that you represent it with more than one location in the game. A street, for example, might have a location at he south end, the middle and the north end. From an aesthetic point of view, it will look better if these locations appear to be a single place in the map.
+A multi-location is a place that is sufficiently big that you represent it with more than one location in the game. A street, for example, might have a location at the south end, the middle and the north end. From an aesthetic point of view, it will look better if these locations appear to be a single place in the map.
 
-There are two ways to do that, depending on whether you want the entire thing to appear when the player enters any location. For the street example, suppose the player walks into the south end of the street. Does the map now display the entire street, or just the south end of it?
+There are two ways to do that, depending on whether you want the entire thing to appear when the player enters any of these locations. For the street example, suppose the player walks into the south end of the street. Does the map now display the entire street, or just the south end of it?
 
 #### Just one part
 
@@ -141,13 +164,13 @@ createRoom("garden_east", {
     s += this.mapX - 25
     s += '" y="'
     s += this.mapY - 16
-    s += '" width="41" height="32" stroke="none" fill="#8f8"/>'
-    s += map.polyline([
-      [this.mapX - 25, this.mapY - 16],
-      [this.mapX + 16, this.mapY - 16],
-      [this.mapX + 16, this.mapY + 16],
-      [this.mapX - 25, this.mapY + 16],
-    ], 'stroke="black"')
+    s += '" width="41" height="32" stroke="none" fill="#8f8"' + map.getClickAttrs(this) + '/>'
+    s += map.polyline(this, [
+      [-25, -16],
+      [16, -16],
+      [16, 16],
+      [-25, 16],
+    ], 'stroke:black;fill:none')
     console.log(s)
     return s
   },
@@ -173,7 +196,7 @@ createRoom("garden_west", {
 })
 ```
 
-The `map.polyline` function draws a series of straight lines, from one set of points to the next. It therefore expects to be sent an array where each element is itself an array of two numbers representing an absolute position (these examples have four points, so draw three lines). You can optionally also provide SVG attributes; here it sets the stroke colour to black.
+The `map.polyline` function draws a series of straight lines, from one set of points to the next. It therefore expects to be sent an array where each element is itself an array of two numbers representing an absolute position (these examples have four points, so draw three lines). It also requires a room; coordinates are relative to the centre of this room. You can optionally also provide SVG attributes; here it sets the stroke colour to black.
 
 #### One big whole
 
@@ -247,10 +270,10 @@ createRoom("dining_room", {
   desc:"The dining room is boring, the author really needs to put stuff in it.",
   east:new Exit('lounge'),
   west:new Exit('garden_east', {mapOffsetY:-1, mapDraw:function(fromRoom, toRoom) {
-    return map.polyline(
+    return map.polyline(fromRoom,
       [
-        [fromRoom.mapX - 15, fromRoom.mapY],
-        [toRoom.mapX, toRoom.mapY - 15]
+        [-15, 0],
+        [0, -15]
       ],
     )
   }}),
@@ -263,9 +286,9 @@ Here is an alternative version that gives a curve.
 
 ```
   west:new Exit('garden_east', {mapOffsetY:-1,  mapDraw:function(fromRoom, toRoom) {
-    return map.quadratic(
+    return map.bezier(fromRoom,
       [
-        [fromRoom.mapX - 15, fromRoom.mapY],
+        [-15, 0],
         [-35, 0],
         [-35, 35]
       ],
@@ -274,31 +297,37 @@ Here is an alternative version that gives a curve.
   }}),
 ```
 
-The `map.quadratic` function draws a quadratic Bézier curve. Like `map.polyline`, expects to be sent an array where each element is itself an array of two numbers representing a position, but is a little more complicated. The first pair should be the absolute position of the start of the curve, but the other two are relative positions, the first of the control point, the second of the end of the curve. You can also provide SVG attributes too. In this case `'fill:none'` is needed to prevent the curve getting filled in. Other values get inherited from the general settings for exits.
+The `map.bezier` function draws a Bézier curve. Like `map.polyline`, expects to be sent a room, and an array where each element is itself an array of two numbers representing a position, but is a little more complicated. The first pair should be the position of the start of the curve relative to the room, but the other points are then relative to that starting position. The last pair of coordinates gives the end of the curve, the middle pairs, of which they can be one or two, give the control points.
 
-You could also use the mapDraw script to have an exit a different colour or a dashed line. This version adds an arrow head to it.
+You can also provide SVG attributes too. In this case `'fill:none'` is needed to prevent the curve getting filled in. Other values get inherited from the general settings for exits.
+
+
+### One-way exits
+
+If your exit has no return, the map will happily cope with that. The big problem is drawing an arrow so the player can see it is one way. You could also use the mapDraw script to have an exit a different colour or a dashed line. This version of the previous example adds an arrow head to it.
 
 ```
   west:new Exit('garden_east', {mapOffsetY:-1,  mapDraw:function(fromRoom, toRoom) {
-    let s = map.quadratic(
+    let s = map.bezier(fromRoom,
       [
-        [fromRoom.mapX - 15, fromRoom.mapY],
+        [-15, 0],
         [-35, 0], 
         [-35, 25]
       ],
       'fill:none'
     )
-    s += map.polyline(
+    s += map.polyline(toRoom,
       [
-        [toRoom.mapX, toRoom.mapY - 20],
-        [toRoom.mapX-5, toRoom.mapY - 30],
-        [toRoom.mapX+5, toRoom.mapY - 30]
+        [0, -20],
+        [-5, -30],
+        [+5, -30]
       ],
       'stroke:none'
     )
     return s
   }}),
 ```
+
 
 ### Responding to mouse clicks
 
@@ -324,6 +353,14 @@ For rooms with their own `mapDrawBase` function you will need to add some extra 
 ```
 
 Note that if you go for the "One big whole" option for large rooms, mouse clicks will seem to come from the room that draws the map, whichever part the player clicks.
+
+### Further customisations
+
+We have already looked at giving a location it own "mapDrawBase" function. You can also give a room its own custom label by giving it a "mapDrawLabel" function.
+
+In addition, a location can have a "mapDrawFeatures" function that you can use to add further details. These will appear above the location, but under the label. This could be used to indicate the position of NPCs or quest items, for example.
+
+All three of these functions should return SVG code in a string. By default, the SVG string for the base room and label (but not the features) is calculated once, then stored with the location. You might want the location to be draw differently as the game progresses. In that case set the location's "mapRedrawEveryTurn" to `true`.
 
 
 # A Quick Guide to SVG
