@@ -27,6 +27,7 @@ settings.mapScale = 30
 settings.mapLocationColour = 'black'
 settings.mapBorderColour = 'white'
 settings.mapExitColour = 'blue'
+settings.mapExitWidth = 5
 settings.mapStyle = {right:'0', top:'200px', width:'300px', height:'300px', 'background-color':'#333' }
 ```
 
