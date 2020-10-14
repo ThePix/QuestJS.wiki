@@ -371,11 +371,25 @@ For rooms with their own `mapDrawBase` function you will need to add some extra 
 
 Note that if you go for the "One big whole" option for large rooms, mouse clicks will seem to come from the room that draws the map, whichever part the player clicks.
 
+### Tracking
+
+If you want to display the location of some object - perhaps an NPC the player must avoid - use the `settings.mapExtras` function. This should return an array of SVG strings. Here is a simple example that will draw a small square in he relevant room for the three characters. The `map.rectangle` function does most of the work; it takes the room the character is in, and draws a box relative to that.
+
+```
+settings.mapExtras = function() {
+  return [
+    map.rectangle(w[w.Robot.loc], [[-10,-10], [10, 10]], 'fill:silver;stroke:black'),
+    map.rectangle(w[w.Kyle.loc], [[-5,-5], [10, 10]], 'fill:blue;stroke:black'),
+    map.rectangle(w[w.Lara.loc], [[0,0], [10, 10]], 'fill:red;stroke:black'),
+  ]
+}
+```
+
 ### Further customisations
 
 We have already looked at giving a location it own "mapDrawBase" function. You can also give a room its own custom label by giving it a "mapDrawLabel" function.
 
-In addition, a location can have a "mapDrawFeatures" function that you can use to add further details. These will appear above the location, but under the label. This could be used to indicate the position of NPCs or quest items, for example.
+In addition, a location can have a "mapDrawFeatures" function that you can use to add further details. These will appear above the location, but under the label. This could be used to indicate the special status of the location, for example.
 
 All three of these functions should return SVG code in a string. By default, the SVG string for the base room and label (but not the features) is calculated once, then stored with the location. You might want the location to be draw differently as the game progresses. In that case set the location's "mapRedrawEveryTurn" to `true`.
 
