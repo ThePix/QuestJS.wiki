@@ -6,6 +6,10 @@ By default, the map library is not included in a Quest 6 game (though the file i
 settings.libraries.push('map')
 ```
 
+The player can use the MAP command to toggle the map (but it defaults to visible).
+
+_NOTE:_ This is not properly compatible with the ZONE template, which has its own mapping system (maybe one day).
+
 ### Simple Games
 
 For a simple game, that may be all you have to do. What counts as a simple game? As far as the map is concerned a game is simple if:
