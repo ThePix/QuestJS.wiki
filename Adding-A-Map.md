@@ -37,7 +37,20 @@ settings.mapStyle = {right:'0', top:'200px', width:'300px', height:'300px', 'bac
 
 By default, a location is only displayed after it is visited. Setting the first of the above to `true` will have the whole map displayed from the start (useful when debugging!). "mapMaxRooms" is set to 1000 by default; if you have more rooms than that, set it to a higher number (it is just used prevent an infinite loop if something goes badly wrong). The cell size is the width and height of the squares used to represent a location in pixels, while the scale is the number of pixels from the centre of one to the centre of the next. You can also set the colour of the square and of its border.
 
-The last is a bit more complicated as it does several settings at once, but controls the position and colour of the map itself (using CSS).
+The last is a bit more complicated as it does several settings at once, but controls the position and colour of the map itself (using CSS). This is quite powerful, and you could use it to add a background image or a fancy border. This example adds a fairly plain border, but CSS has a lot of potential here.
+
+```jaescript
+settings.mapStyle = {
+  right:'0',
+  top:'200px',
+  width:'400px',
+  height:'400px',
+  'background-color':'#ddd',
+  border:'3px black solid',
+ }
+```
+
+Note that "background-color" must be in quotes as it includes a hyphen.
 
 You can also set values for a location to modify just that one place.
 
