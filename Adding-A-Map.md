@@ -8,16 +8,18 @@ settings.libraries.push('map')
 
 The player can use the MAP command to toggle the map (but it defaults to visible).
 
-_NOTE:_ This is not properly compatible with the ZONE template, which has its own mapping system (maybe one day).
+_NOTE:_ This is not properly compatible with the ZONE template, which has its own mapping system (maybe one day that will be resolved...).
 
 ### Simple Games
 
-For a simple game, that may be all you have to do. What counts as a simple game? As far as the map is concerned a game is simple if:
+For a simple game that may be all you have to do. What counts as a simple game? As far as the map is concerned a game is simple if:
 
 * Every location can be accessed from the room the player starts in using only the compass directions and up/down
 * Every location can be laid out in a neat grid in 3 dimensions
 * Every exit goes to the obvious neighbour in that direction in the grid (if the direction is up, the location is directly above, etc.)
 * If an exit has a returning exit, it is in the opposite direction
+
+If you are not sure, try it and see. Quest will display warnings in the console if it is struggling (on Windows, press F12, and select the console tab). If there are no errors or warnings, you are good to go (if there are some, read on, and hopefully you will find how to resolve them).
 
 ### Basic Customisation
 
@@ -25,7 +27,6 @@ You can customise the map in various ways by setting these options in settings.j
 
 ```javascript
 settings.mapShowNotVisited = true
-settings.mapMaxRooms = 5000
 settings.mapCellSize = 25
 settings.mapScale = 30
 settings.mapLocationColour = 'black'
@@ -35,9 +36,11 @@ settings.mapExitWidth = 5
 settings.mapStyle = {right:'0', top:'200px', width:'300px', height:'300px', 'background-color':'#333' }
 ```
 
-By default, a location is only displayed after it is visited. Setting the first of the above to `true` will have the whole map displayed from the start (useful when debugging!). "mapMaxRooms" is set to 1000 by default; if you have more rooms than that, set it to a higher number (it is just used prevent an infinite loop if something goes badly wrong). The cell size is the width and height of the squares used to represent a location in pixels, while the scale is the number of pixels from the centre of one to the centre of the next. You can also set the colour of the square and of its border.
+By default, a location is only displayed after it is visited. Setting the first of the above to `true` will have the whole map displayed from the start. This is especially useful when debugging your map.
 
-The last is a bit more complicated as it does several settings at once, but controls the position and colour of the map itself (using CSS). This is quite powerful, and you could use it to add a background image or a fancy border. This example adds a fairly plain border, but CSS has a lot of potential here.
+The cell size is the default width and height of the squares used to represent a location in pixels, while the scale is the number of pixels from the centre of one to the centre of the next. You can also set various default colours.
+
+The last is a bit more complicated as it does several settings at once, but controls the position and style of the map itself (using CSS). This is quite powerful, and you could use it to add a background image or a fancy border. The example below adds a fairly plain border, but CSS has a lot of potential here.
 
 ```jaescript
 settings.mapStyle = {
@@ -50,7 +53,7 @@ settings.mapStyle = {
  }
 ```
 
-Note that "background-color" must be in quotes as it includes a hyphen.
+Note that "background-color" must be in quotes as it includes a hyphen (and CSS requires the US spelling of colour).
 
 You can also set values for a location to modify just that one place.
 
@@ -59,6 +62,19 @@ mapIgnore
 mapWidth
 mapHeight
 mapColour
+```
+
+An example in use:
+
+```javascript
+createRoom("lounge", {
+  desc:"The lounge is boring, the author really needs to put stuff in it.",
+  west:new Exit('dining_room'),
+  south:new Exit('hall'),
+  mapColour:'red',
+  mapWidth:45,
+  mapHeight:45,
+})
 ```
 
 If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore rooms only linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). All exits to this room will also get ignored.
@@ -73,7 +89,7 @@ If your game is split into different regions with no standard exits connecting t
 settings.mapAutomapFrom = ['lounge', 'glade']
 ```
 
-Quest will put each map section in its own region, completely isolated from each other. If that is not what you want, you can add your own `settings.mapGetStartingLocations`, which should return an array of starting locations, one for each region, and gives you the opportunity to set the "mapX","mapY", "mapZ" and "mapRegion" values for each. This example sets up three locations as starting points.
+Quest will put each map section in its own region, completely isolated from each other. If that is not what you want, you can add your own `settings.mapGetStartingLocations`, which should return an array of starting locations, one for each region, and gives you the opportunity to set the "mapX","mapY", "mapZ" and "mapRegion" values for each. This example sets up two locations in the same region as starting points.
 
 ```javascript
 settings.mapGetStartingLocations = function() {
@@ -91,12 +107,11 @@ settings.mapGetStartingLocations = function() {
 }
 ```
 
-This might be useful if there is some link between areas in the same region, but it is not one the automapper can cope with (such as IN or OUT, or even CLIMB).
-
+This might be useful if there is some link between the two areas, but it is not one the automapper can cope with (such as IN or OUT, or even CLIMB).
 
 ### Location labels
 
-You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be centred on the location, but you can adjust the vertical position with "settings.mapLabelOffset".
+You can have labels displayed for each location by setting "settings.mapDrawLabels" to `true`. Labels will be horizontally centred on the location, but you can adjust the vertical position with "settings.mapLabelOffset".
 
 The style of the text can be set in the settings.js file, for example, this gives rather small text, rotated slightly to allow for longer names.
 
@@ -107,11 +122,11 @@ settings.mapLabelOffset = -5
 settings.mapLabelRotate = -20
 ```
 
-You can set the "mapLabel" attribute of a location to have that shown instead of its alias.
+You can set the "mapLabel" attribute of a location to a string, to have that shown instead of its alias.
 
 ### Other Shapes
 
-You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. This example gives a circular room, but using the "path" SVG element, you could make it any shape you like.
+You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. This example gives a circular room, but using the "path" SVG element, you could make it any shape you like (hexagon, star, bus...).
 
 ```javascript
   mapDrawBase:function(o) {
@@ -126,24 +141,7 @@ You can give a location it own "mapDrawBase" function to make it any shape. The 
 
 ### Custom marker
 
-By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `settings.mapMarker` function to have it display anything you want. The example draws an arrow.
-
-```javascript
-settings.mapMarker = function(x, y) {
-  let s = '<line x1="'
-  s += (x - 15)
-  s += '" y1="'
-  s += (y - 40)
-  s += '" x2="'
-  s += (x - 5)
-  s += '" y2="'
-  s += (y - 15)
-  s += '" stroke="#000" stroke-width="5" marker-end="url(#arrow)" />'
-  return s
-}
-```
-
-This example uses the `map.polygon` helper function to draw an arrow, in this case partly transparent.
+By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `settings.mapMarker` function to have it display anything you want. This example uses the `map.polygon` helper function to draw an arrow, which is partly transparent.
 
 ```javascript
 settings.mapMarker = function(loc) {
@@ -156,7 +154,7 @@ settings.mapMarker = function(loc) {
 
 ### Going Off-Grid
 
-Quest assumes each room is sat neatly on a grid. If you go south from one location, the next location is directly below it and exactly one unit length (specifically `settings.mapScale`) down. However, you are not restricted to that. You can tell Quest that a room is not in the expected location using "mapOffset" values for the exit. This example has the conservatory shifted half a unit length to the left, relative to the hall. For the reverse direction, the negative offset is required so the hall is shifted half a unit to the right (and you will get a warning in the console if that is not the case).
+Quest assumes each room is sat neatly on a grid. If you go south from one location, the next location is directly below it and exactly one unit length (specifically `settings.mapScale`) down on the map. However, you are not restricted to that. You can tell Quest that a room is not in the expected location using "mapOffset" values for the exit. This example has the conservatory shifted half a unit length to the left, relative to the hall. For the reverse direction, the negative offset is required so the hall is shifted half a unit to the right (and you will get a warning in the console if that is not the case).
 
 ```javascript
 createRoom("hall", {
@@ -171,7 +169,7 @@ createRoom("conservatory", {
 })
 ```
 
-Note that all exits are relative, so for exits from the conservatory, it is effectively on a new grid. A location south of there will be assumed to be directly south of it, rather than the hall.
+Note that all exits are relative, so for exits from the conservatory, it is effectively on a new grid. A location south of there will be assumed to be directly south of the conservatory, rather than the hall.
 
 ### Multi-locations
 
@@ -191,11 +189,10 @@ createRoom("garden_east", {
   east:new Exit('kitchen'),
   west:new Exit('garden_west'),
   mapDrawBase:function(o) {
-    let s = '<rect x="'
-    s += this.mapX - 25
-    s += '" y="'
-    s += this.mapY - 16
-    s += '" width="41" height="32" stroke="none" fill="#8f8"' + map.getClickAttrs(this) + '/>'
+    let s = map.rectRoom(this, [
+      [-25, -16],
+      [41, 32],
+    ], 'stroke:none;fill:#8f8')
     s += map.polyline(this, [
       [-25, -16],
       [16, -16],
@@ -211,11 +208,10 @@ createRoom("garden_west", {
   desc:"The west end of the garden is boring, the author really needs to put stuff in it.",
   east:new Exit('garden_east'),
   mapDrawBase:function(o) {
-    let s = '<rect x="'
-    s += this.mapX - 16
-    s += '" y="'
-    s += this.mapY - 16
-    s += '" width="41" height="32" stroke="none" fill="#8f8"/>'
+    let s = map.rectRoom(this, [
+      [-16, -16],
+      [41, 32],
+    ], 'stroke:none;fill:#8f8')
     s += map.polyline(this, [
       [25, -16],
       [-16, -16],
@@ -231,7 +227,7 @@ The `map.polyline` function draws a series of straight lines, from one set of po
 
 #### One big whole
 
-If you have the map drawn from the start, this is easier; you just have one location draw the entire set.
+If you have the map drawn from the start, this is easier; you just have one location draw the entire set (note that labels will only appear as the player visits the location).
 
 ```javascript
 createRoom("street_middle", {
@@ -292,9 +288,9 @@ createRoom("garden_east", {
 
 The "mapIgnore" flag tells the auto-mapper to just skip this exit; that means it will also skip any beyond that. Therefore you should set the exit heading back to the starting point to be ignored so the mapper can still find locations beyond this point.
 
-Back to the dining room, and we need to tell the auto-mapper where correct destination is. In this case it is the Y value that is anomalous, so we set mapOffsetY to -1. If you look at the map now, that works... kind of. It has drawn an exit from the dining room to the garden, but from the centre of each, so it looks like you go SE from the dining room to get to the garden. That is not what we want.
+Back to the dining room, and we need to tell the auto-mapper where the correct destination is. In this case it is the Y value that is anomalous, so we set mapOffsetY to -1. If you look at the map now, that works... kind of. It has drawn an exit from the dining room to the garden, but from the centre of each, so it looks like you go SE from the dining room to get to the garden. That is not what we want.
 
-We need to add a custom draw to get it to look right, by giving the exit a "mapDraw" function. In this example, I use `map.polyline`. The attributes "mapX" and "mapY" give the coordinates, and I just displace them a bit to have the exit touch the locations at the right place (in this case by 15 pixels, but it depends on how your map is set up; you might want to experiment.
+We need to add a custom draw to get it to look right, by giving the exit a "mapDraw" function. In this example, I use `map.polyline`, which draws the line relative to the given room. The attributes "mapX" and "mapY" give the coordinates, and I just displace them a bit to have the exit touch the locations at the right place (in this case by 15 pixels, but it depends on how your map is set up; you might want to experiment.
 
 ```javascript
 createRoom("dining_room", {
