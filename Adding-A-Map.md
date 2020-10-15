@@ -2,7 +2,7 @@ The Quest 6 map system is designed to be as easy as possible, whilst still allow
 
 By default, the map library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file (and indeed all options here that start "settings" should go in that file):
 
-```
+```javascript
 settings.libraries.push('map')
 ```
 
@@ -23,7 +23,7 @@ For a simple game, that may be all you have to do. What counts as a simple game?
 
 You can customise the map in various ways by setting these options in settings.js.
 
-```
+```javascript
 settings.mapShowNotVisited = true
 settings.mapMaxRooms = 5000
 settings.mapCellSize = 25
@@ -41,7 +41,7 @@ The last is a bit more complicated as it does several settings at once, but cont
 
 You can also set values for a location to modify just that one place.
 
-```
+```javascript
 mapIgnore
 mapWidth
 mapHeight
@@ -56,13 +56,13 @@ The others are pretty obvious.
 
 If your game is split into different regions with no standard exits connecting them, the auto-mapping system will only find the rooms in the region the player starts in by default. By setting `settings.mapAutomapFrom` you can have it start from a number of locations. It is important that these locations cannot be accessed from each other by the compass/vertical directions - Quest will get confused if they can.
 
-```
+```javascript
 settings.mapAutomapFrom = ['lounge', 'glade']
 ```
 
 Quest will put each map section in its own region, completely isolated from each other. If that is not what you want, you can add your own `settings.mapGetStartingLocations`, which should return an array of starting locations, one for each region, and gives you the opportunity to set the "mapX","mapY", "mapZ" and "mapRegion" values for each. This example sets up three locations as starting points.
 
-```
+```javascript
 settings.mapGetStartingLocations = function() {
     const start1 = w.lounge
     start1.mapX = 0
@@ -87,7 +87,7 @@ You can have labels displayed for each location by setting "settings.mapDrawLabe
 
 The style of the text can be set in the settings.js file, for example, this gives rather small text, rotated slightly to allow for longer names.
 
-```
+```javascript
 settings.mapLabelStyle = {'font-size':'8pt', 'font-weight':'bold'}
 settings.mapLabelColour = 'blue'
 settings.mapLabelOffset = -5
@@ -100,7 +100,7 @@ You can set the "mapLabel" attribute of a location to have that shown instead of
 
 You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. This example gives a circular room, but using the "path" SVG element, you could make it any shape you like.
 
-```
+```javascript
   mapDrawBase:function(o) {
     let s = '<circle cx="'
     s += this.mapX
@@ -115,7 +115,7 @@ You can give a location it own "mapDrawBase" function to make it any shape. The 
 
 By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `settings.mapMarker` function to have it display anything you want. The example draws an arrow.
 
-```
+```javascript
 settings.mapMarker = function(x, y) {
   let s = '<line x1="'
   s += (x - 15)
@@ -132,7 +132,7 @@ settings.mapMarker = function(x, y) {
 
 This example uses the `map.polygon` helper function to draw an arrow, in this case partly transparent.
 
-```
+```javascript
 settings.mapMarker = function(loc) {
   return map.polygon(loc, [
     [0,0], [-5,-25], [-7, -20], [-18, -45], [-20, -40], [-25, -42], [-10, -18], [-15, -20]
@@ -145,7 +145,7 @@ settings.mapMarker = function(loc) {
 
 Quest assumes each room is sat neatly on a grid. If you go south from one location, the next location is directly below it and exactly one unit length (specifically `settings.mapScale`) down. However, you are not restricted to that. You can tell Quest that a room is not in the expected location using "mapOffset" values for the exit. This example has the conservatory shifted half a unit length to the left, relative to the hall. For the reverse direction, the negative offset is required so the hall is shifted half a unit to the right (and you will get a warning in the console if that is not the case).
 
-```
+```javascript
 createRoom("hall", {
   desc:"The hall is boring, the author really needs to put stuff in it.",
   west:new Exit('kitchen'),
@@ -172,7 +172,7 @@ To have it just show one part at a time, the best approach is to use the "Other 
 
 Here is an example:
 
-```
+```javascript
 createRoom("garden_east", {
   desc:"The east end of the garden is boring, the author really needs to put stuff in it.",
   east:new Exit('kitchen'),
@@ -220,7 +220,7 @@ The `map.polyline` function draws a series of straight lines, from one set of po
 
 If you have the map drawn from the start, this is easier; you just have one location draw the entire set.
 
-```
+```javascript
 createRoom("street_middle", {
   desc:"The street is boring, the author really needs to put stuff in it.",
   west:new Exit('hall'),
@@ -255,7 +255,7 @@ It gets more complicated if the player could potentially visit any first. Map us
 
 This example updates "street_north" so the player can enter the street at that location first.
 
-```
+```javascript
 createRoom("street_north", {
   desc:"The north end of the street is also boring, the author really needs to put stuff in it.",
   west:new Exit('garden'),
@@ -269,7 +269,7 @@ createRoom("street_north", {
 
 Sometimes exits are not so simple, and may take the player somewhere the auto-mapper would not expect. Let us suppose you can go west from the dining room, and that takes you to the garden, which is one grid-square south as well as one west. There are two things we need to do in the exit itself. We also need to look at the reverse exit too, and that is easy - just tell the auto-mapper to ignore it. Let us do that one first:
 
-```
+```javascript
 createRoom("garden_east", {
   desc:"The east end of the garden is boring, the author really needs to put stuff in it.",
   east:new Exit('kitchen'),
@@ -283,7 +283,7 @@ Back to the dining room, and we need to tell the auto-mapper where correct desti
 
 We need to add a custom draw to get it to look right, by giving the exit a "mapDraw" function. In this example, I use `map.polyline`. The attributes "mapX" and "mapY" give the coordinates, and I just displace them a bit to have the exit touch the locations at the right place (in this case by 15 pixels, but it depends on how your map is set up; you might want to experiment.
 
-```
+```javascript
 createRoom("dining_room", {
   desc:"The dining room is boring, the author really needs to put stuff in it.",
   east:new Exit('lounge'),
@@ -302,7 +302,7 @@ createRoom("dining_room", {
 
 Here is an alternative version that gives a curve.
 
-```
+```javascript
   west:new Exit('garden_east', {mapOffsetY:-1,  mapDraw:function(fromRoom, toRoom) {
     return map.bezier(fromRoom,
       [
@@ -322,9 +322,11 @@ You can also provide SVG attributes too. In this case `'fill:none'` is needed to
 
 ### One-way exits
 
-If your exit has no return, the map will happily cope with that. The big problem is drawing an arrow so the player can see it is one way. You could also use the mapDraw script to have an exit a different colour or a dashed line. This version of the previous example adds an arrow head to it.
+If your exit has no return, the map will happily cope with that. The problem is how it gets drawn. Firstly, you will want a way to indicate it is one way, and secondly only half will get drawn by default (arguably the latter is a solution to the former, but not a great solution). Your should therefore give any one-way exit its own "mapDraw" function, so it is clear.
 
-```
+This version of the previous example adds an arrow head to it to indicate it is one way.
+
+```javascript
   west:new Exit('garden_east', {mapOffsetY:-1,  mapDraw:function(fromRoom, toRoom) {
     let s = map.bezier(fromRoom,
       [
@@ -334,7 +336,7 @@ If your exit has no return, the map will happily cope with that. The big problem
       ],
       'fill:none'
     )
-    s += map.polyline(toRoom,
+    s += map.polygon(toRoom,
       [
         [0, -20],
         [-5, -30],
@@ -351,7 +353,7 @@ If your exit has no return, the map will happily cope with that. The big problem
 
 You can have your map respond to the player clicking on it by adding a `settings.mapClick` function in settings.js. This example just displays the room name, but you could teleport the player to that room, or give information about it or anything you want.
 
-```
+```javascript
 settings.mapClick = function(name) {
   console.log("Map clicked: " + name)
 }
@@ -359,7 +361,7 @@ settings.mapClick = function(name) {
 
 For rooms with their own `mapDrawBase` function you will need to add some extra code for this to work. This is calling a function, `map.getClickAttrs` that returns a string that needs to be inserted in the SVG for the base shape.
 
-```
+```javascript
   mapDrawBase:function(o) {
     let s = '<circle cx="'
     s += this.mapX
@@ -370,27 +372,55 @@ For rooms with their own `mapDrawBase` function you will need to add some extra 
   },
 ```
 
-Note that if you go for the "One big whole" option for large rooms, mouse clicks will seem to come from the room that draws the map, whichever part the player clicks.
+Note that if you go for the "One big whole" option for large rooms, mouse clicks will seem to come from the room that draws the map, whichever part the player clicks. Although rooms from other layers are displayed, they ignore mouse clicks.
 
-### Tracking
-
-If you want to display the location of some object - perhaps an NPC the player must avoid - use the `settings.mapExtras` function. This should return an array of SVG strings. Here is a simple example that will draw a small square in he relevant room for the three characters. The `map.rectangle` function does most of the work; it takes the room the character is in, and draws a box relative to that.
-
-```
-settings.mapExtras = function() {
-  return [
-    map.rectangle(w[w.Robot.loc], [[-10,-10], [10, 10]], 'fill:silver;stroke:black'),
-    map.rectangle(w[w.Kyle.loc], [[-5,-5], [10, 10]], 'fill:blue;stroke:black'),
-    map.rectangle(w[w.Lara.loc], [[0,0], [10, 10]], 'fill:red;stroke:black'),
-  ]
-}
-```
 
 ### Further customisations
 
 We have already looked at giving a location it own "mapDrawBase" function. You can also give a room its own custom label by giving it a "mapDrawLabel" function.
 
-In addition, a location can have a "mapDrawFeatures" function that you can use to add further details. These will appear above the location, but under the label. This could be used to indicate the special status of the location, for example.
+In addition, a location can have a "mapDrawFeatures" function that you can use to add further details. These will appear above the location (i.e., drawn over the top off, not positioned higher on the screen), but under the label. This could be used to indicate the special status of the location, for example.
+
+You can also add functions `settings.mapDefs` and `settings.mapExtras` to add anything you want. The former will appear under the rest of the map, thelater will be over the map, but under the labels. Bother should return arrays of SVG strings.
+
+Here is a fairly complex example that shows the position of three NPCs on the map (if in the same region and level), and adds a compass in the bottom right (drawn relative to the current room to keep it in the same position).
+
+```javascript
+settings.mapExtras = function() {
+  const result = []
+  const room = w[game.player.loc]
+
+  // track three NPCs
+  for (let o of [w.Robot, w.Lara, w.Kyle]) {
+    if (w[o.loc].mapZ !== room.mapZ || w[o.loc].mapRegion !== room.mapRegion) continue
+    result.push(o.mapDraw())
+  }
+
+  // Add a compass
+  result.push(map.polygon(room, [
+    [150, 100],
+    [147, 117],
+    [130, 120],
+    [147, 123],
+    [150, 160],
+    [153, 123],
+    [170, 120],
+    [153, 117],
+  ], 'stroke:black;fill:yellow;'))
+  result.push(map.text(room, 'N', [150, 100], 'fill:black;font-size:14pt'))
+  return result
+}
+```
+
+The NPCs are set up to draw their own symbols, for example:
+
+```javascript
+createItem("Robot", NPC(false), {
+  loc:'street_north',
+  agenda:['patrol:street_middle:street_south:street_middle:street_north'],
+  mapDraw:function() { return map.rectangle(w[this.loc], [[-10,-10], [10, 10]], 'fill:silver;stroke:black') }
+})
+```
 
 All three of these functions should return SVG code in a string. By default, the SVG string for the base room and label (but not the features) is calculated once, then stored with the location. You might want the location to be draw differently as the game progresses. In that case set the location's "mapRedrawEveryTurn" to `true`.
 
@@ -444,15 +474,18 @@ For complex shapes with curves, you need to use the `path` element. This example
 
 There are a number of functions that will produce the SVG for you, some of which have already been encountered. They all take a location (the drawing will be relative to the centre of the location), a series of points (as an array of arrays), and optionally some styling information in CSS format.
 
-The rectRoom and polyroom functions produce a rectangle and a polygon respectively that supports mouse clicks.
+The `map.rectRoom` and `map.polyroom` functions produce a rectangle and a polygon respectively that supports mouse clicks.
 
-```
+The `map.text` function takes slightly different paramters; the room, then the text to display, then an array of thye points (i.e., not an array of arrays), followed by the optional styling. It will be centred on the given point.
+
+```javascript
 map.polygon
 map.polyline
 map.polyroom
 map.bezier
 map.rectRoom
 map.rectangle
+map.text
 ```
 
 
