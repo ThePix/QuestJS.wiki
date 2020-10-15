@@ -48,7 +48,9 @@ mapHeight
 mapColour
 ```
 
-If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore rooms only linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). The others are pretty obvious.
+If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore rooms only linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). All exits to this room will also get ignored.
+
+The others are pretty obvious.
 
 ### More than one isolated region
 
@@ -58,27 +60,26 @@ If your game is split into different regions with no standard exits connecting t
 settings.mapAutomapFrom = ['lounge', 'glade']
 ```
 
-Quest will put each map section on the map horizontally displaced from each other 10000 pixels. If that is not what you want, you can add your own `settings.mapGetStartingLocations`, which returns an array of starting locations, one for each region.
-
-This example sets up three locations as starting points. The x-coordinate for each is set to a big enough value to keep each region's map separate.
+Quest will put each map section in its own region, completely isolated from each other. If that is not what you want, you can add your own `settings.mapGetStartingLocations`, which should return an array of starting locations, one for each region, and gives you the opportunity to set the "mapX","mapY", "mapZ" and "mapRegion" values for each. This example sets up three locations as starting points.
 
 ```
 settings.mapGetStartingLocations = function() {
-    const start1 = w.earth_starport
+    const start1 = w.lounge
     start1.mapX = 0
     start1.mapY = 0
     start1.mapZ = 0
-    const start2 = w.mars_starport
+    start1.mapRegion = 0
+    const start2 = w.glade
     start2.mapX = 1000
     start2.mapY = 0
     start2.mapZ = 0
-    const start3 = w.titan_starport
-    start3.mapX = 2000
-    start3.mapY = 0
-    start3.mapZ = 0
-    return [start1, start2, start3]
+    start2.mapRegion = 0
+    return [start1, start2]
 }
 ```
+
+This might be useful if there is some link between areas in the same region, but it is not one the automapper can cope with (such as IN or OUT, or even CLIMB).
+
 
 ### Location labels
 
@@ -392,6 +393,15 @@ We have already looked at giving a location it own "mapDrawBase" function. You c
 In addition, a location can have a "mapDrawFeatures" function that you can use to add further details. These will appear above the location, but under the label. This could be used to indicate the special status of the location, for example.
 
 All three of these functions should return SVG code in a string. By default, the SVG string for the base room and label (but not the features) is calculated once, then stored with the location. You might want the location to be draw differently as the game progresses. In that case set the location's "mapRedrawEveryTurn" to `true`.
+
+
+# Trouble-shooting
+
+As a general rule, I suggest starting with the basics and gradually modify the locations and settings to get what you want. If you hit an error, it will be whatever you just worked on.
+
+You can set `settings.reportAllSvg` to `true` to see any SVG code Quest is displaying in the console. How easy it is to then see what is going wrong depends on how easily you read SVG! I suggest having the map only show where the player has visited, and then, in game, navigate to where the problem is. You can then compare the SVG in the previous location - which was presumably okay - with the SVG in the new location. The error will be in the new bit, which should narrow it down to a few lines.
+
+If `settings.playMode` is set to "dev", you can use the DEBUG MAP command to get a list of locations and the coordinates assigned to them by the auto-mapper.
 
 
 # A Quick Guide to SVG
