@@ -1,5 +1,9 @@
 The Quest 6 map system is designed to be as easy as possible, whilst still allowing authors as much flexibility as possible. It uses SVG, and there is a quick guide to SVG at the end of this page.
 
+An important audience for interactive fiction is the visually impaired, and authors should bear that in mind when designing games. Games should be playable without the map, and although it is possible to make the map interactive, you should ensure the same outcome can be achieved with the map turned off.
+
+### Adding The Quest Map
+
 By default, the map library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file (and indeed all options here that start "settings" should go in that file):
 
 ```javascript
