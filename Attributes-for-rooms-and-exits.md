@@ -87,7 +87,7 @@ A count of how many times the player has visited this room.
 
 ### `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`, `onExit()`
 
-Functions that run when the player enters or exits a room.
+Functions that run when the player enters or exits a room. Note that the TRANSIT template uses the "beforeEnter" attribute; if you want to add this to a location that uses that template you will need to copy-and-paste the code from the template to your custom function.
 
 ### `afterEnterIf()`
 
