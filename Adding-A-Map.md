@@ -46,18 +46,19 @@ The cell size is the default width and height of the squares used to represent a
 
 The last is a bit more complicated as it does several settings at once, but controls the position and style of the map itself (using CSS). This is quite powerful, and you could use it to add a background image or a fancy border. The example below adds a fairly plain border, but CSS has a lot of potential here.
 
-```jaescript
+```javascript
 settings.mapStyle = {
   right:'0',
   top:'200px',
   width:'400px',
   height:'400px',
   'background-color':'#ddd',
+  'background-image':'url(game-map/paper.jpg)',
   border:'3px black solid',
  }
 ```
 
-Note that "background-color" must be in quotes as it includes a hyphen (and CSS requires the US spelling of colour).
+Note that "background-color" and "background-image" must be in quotes as they include a hyphen (and CSS requires the US spelling of colour). Also note how the URL for the background is done.
 
 You can also set values for a location to modify just that one place.
 
