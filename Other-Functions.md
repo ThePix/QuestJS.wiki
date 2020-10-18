@@ -1,38 +1,46 @@
 # Random functions
 
-### function random.int(n1, n2)
+### random.int(n1, n2)
 
 Returns a random number from 0 to n1 if n2 is omitted, or from n1 to n2, inclusive.
 
-
-### function random.chance(percentile)
+### random.chance(percentile)
 
 Returns true percentile out of 100 times, false otherwise.
 
-
-### function random.fromArray(arr, remove)
+### random.fromArray(arr, remove)
 
 Returns a random element from the array, or null if it is empty. If `remove` is true, the selected element is removed from the array, prventing it being selected a second time.
 
-
-### function random.shuffle(arr)
+### random.shuffle(arr)
 
 Returns the given array, in random order using the Fisher-Yates algorithm.
 
-
-### function random.dice(dice)
+### random.dice(dice)
 
 Loads up a buffer with the given number or array of numbers. The random.int function will grab the first number from the buffer and return that instead of a random number, if there is anything in the buffer. Note that the other random functions all use random.int, so you can use random.prime to force any of them to return a certain value. Note that there is no checking, so random.int(4) could return 7 or even "seven". It is up to you to ensure the numbers you prime the buffer with make sense. This is most useful when testing, as you know in advance what the random number will be.
 
-
-### function random.prime(number or array)
+### random.prime(number or array)
 
 Loads up a buffer with the given number or array of numbers. The random.int function will grab the first number from the buffer and return that instead of a random number, if there is anything in the buffer. Note that the other random functions all use random.int, so you can use random.prime to force any of them to return a certain value. Note that there is no checking, so random.int(4) could return 7 or even "seven". It is up to you to ensure the numbers you prime the buffer with make sense.
 
 This is most useful when testing, as you know in advance what the random number will be.
 
+# Exit functions
 
-###
+### util.niceDirection(dir)
+
+Given a string direction, eg "north", returns a string as it might be said in a sentence, eg "the north" (such as "Lara enters from _the north_").
+
+### util.reverseDirection = function(dir)
+
+Given a string direction, eg "north", returns the opposite direction as a string, eg "south".
+
+### util.reverseDirectionObj
+
+Given a string direction, eg "north", returns the opposite direction as an object (from `lang.exit_list`).
+
+
 
 # Scope functions
 
