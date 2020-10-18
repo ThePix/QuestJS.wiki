@@ -1,4 +1,4 @@
-NOTE: _The walk-though command is only available if `settings.playMode` is set to "dev" in setting.js. Remember to set it to `false` before releasing your game._
+NOTE: _The walk-though command is only available if `settings.playMode` is set to "dev" in setting.js. Remember to set it to "play" before releasing your game._
 
 Walk-throughs can be very useful when testing your game as they can get you past the bit of your game you have already done very easily. They can also be used for testing, but can lead to you only ever trying one route, so are limited and should be used with care.
 
