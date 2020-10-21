@@ -4,26 +4,38 @@ Most errors manifest with an error message, either on the page or in the console
 
 # The Console
 
-Press F12 (or Crtl-Shft-I or Crtl-Shft-J or via a menu) whilst in your browser to open the "Developer Tools". There will be various tabs; select the second, "Console" (if you do not see the tabs, try dragging the divider to make the window larger). Any errors in your JavaScript code will appear here - as well as any messages you send there.
+Press F12 (or Crtl-Shft-I or Crtl-Shft-J or via a menu) whilst in your browser to open the "Developer Tools" - as far as I can tell, this is the same for all browsers; they look a little different, but the same things are there. I recommend having this open whenever you are working on your game.
+
+The console will appear as a split screen with the web page. It may be at the right, the left or the bottom; there will be an option somewhere allowing you to move it where you want. I prefer to have it to the right.
+
+There will be various tabs; "Elemnents", "Console", and others. If you do not see the tabs, try dragging the divider between the web page and developer tools to make the latter larger.
+
+The "Elements" tab will show a representation of your web page, laid out so you can see each element. Hover over an element to highlight it on the web page. Clicking on an element to see its styling data in the panel below. This can be very useful if you cannot work out why that window is so small or that text is blue.
+
+The "Console" tab will show any hidden output from the web page, including any errors in your JavaScript code.
 
 ### Error messages
 
-If Quest hits an error that has been anticipated, it will produce an error message. This will usually tell you exactly what is wrong where.
+If Quest hits an error that has been anticipated, it will produce an error message. A generic error will appear on the web page, but the details will be in the console. There will usually tell you exactly what is wrong where, and then a stack trace, indicating where in the code it happened.
 
-For example, when you load the page (and `settings.debug` is `true`), Quest will check through every exit and give an error message if one is not a proper Exit object or if it goes to an unknown room.
+You may also see warning here too. For example, when you load the page (and `settings.playMode` is "dev"), Quest will check through every exit and give an error message if one is not a proper Exit object or if it goes to an unknown room.
 
 ### Exceptions
 
-An exception occurs when the browser cannot cope with the code. The browser will put the details into the console.
+An exception occurs when the browser cannot cope with the code. The browser will again put the details into the console, together with a stack trace.
 
-This will be a chain of lines of code, a "stack trace", so the top one is probably the only one you need to look at; those lower down will be due to knock-on effects of the first one  - useful for determine where Quest was, but not where the error is. That said, if the top one mentions "jquery", ignore it and look a the one below.
+### Stack trace
 
-The error message should say the line number and file, and is usually right about where the error is, even if the cause is not so obvious. In the top image, the error is in the file lang-en.js, line 252. In the lower image, ignore the JQuery stuff, and look below it. Again, the error is in lang-en.js, this time line 821.
+This will be a chain of lines of code. The top one is where the stack trace was called from; the next line down was what called the function the first was in. The third line with be the line that called that function and so on.
+
+So which line is the error in?
+
+For a start, you can ignore any lines in JQuery files. JQuery is a well established library, and it is very unlikely you will find an error there.  Thereafter, start at the top, and work down. Chances are it in one of your files rather than a library file. Also bear in mind it is probably in a file you have recently changed.
+
+If the top line is "errormsg", you can ignore that; that is just the function printing the message. Chances are the next line is in a library where some checking is being done. It might be worth looking there to see what is being checked, but the error is more likely in the next line. But also read the error message carefully; it might suggest something else entirely.
 
 ![error1](https://user-images.githubusercontent.com/9852110/71088240-e3911000-2195-11ea-8b11-d26bc95a089a.png)
 ![error2](https://user-images.githubusercontent.com/9852110/71088241-e3911000-2195-11ea-935d-03b0b3b4f361.png)
-
-If you cannot see the error there, look further down the list. In particular, see if any code you have recently changed is in the list. That is probably where the issue is. This can happen when you send something to `msg` that is not a string (and you see "Uncaught TypeError: Cannot read property 'split' of undefined"); it is a line in io.js that threw the exception, you have to look down and see what bit of your code was involved.
 
 Note that it has an annoying habit of split line numbers; I have stared at line 28 for ages before realising the error is online 289!
 
