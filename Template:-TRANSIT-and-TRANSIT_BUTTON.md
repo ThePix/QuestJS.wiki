@@ -4,7 +4,7 @@ This is applicable to any transport systems that has a specific set of destinati
 
 This is a simple system. It is assumed the lift is always on the same floor as the player. It could be extended to force the player to press the "call lift" button, and then wait for the lift to arrive, but, while that would be more realist, it is unlikely to make the game more fun, so we will not bother here.
 
-A limitation of this system is that the lift can have only one way out. You cannot have a lift where you can enter it from the west, go to another floor, then exit to the east (but you can have other rooms within the lift, and the player can move between them).
+A limitation of this system is that the lift can have only one way out. You cannot have a lift where you can enter it from the west, go to another floor, then exit to the east. This is how most lifts are, but does not work so well for a bus or train, and you might want to use in/out.
 
 So the first thing we need is the lift itself. This is unusual for a room as it has a template, TRANSIT. The template needs to be given the direction of the lift door. Besides that, the room needs an exit, obviously in that direction. Here is an example:
 
@@ -103,3 +103,9 @@ createRoom("bus",
 );
 ```
 An alternative way to restrict access to the bus would be to have a script on the exit leading to it do the job. You would need to do that on every exit that goes to the bus.
+
+### Rooms inside the transit
+
+You can add rooms to the transit location, allowing the player to, for example, walk up the train to the restaurant.
+
+That said, by default this is not possible if you are using the built-in map system (you could add it yourself, but it will not be simple).
