@@ -4,13 +4,13 @@ An important audience for interactive fiction is the visually impaired, and auth
 
 ### Adding The Quest Map
 
-By default, the map library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file (and indeed all options here that start "settings" should go in that file):
+By default, the map library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file (and indeed all options that start "settings" should go in that file):
 
 ```javascript
 settings.libraries.push('map')
 ```
 
-The player can use the MAP command to toggle the map (but it defaults to visible).
+The player can now use the MAP command to toggle the map (but it defaults to visible).
 
 _NOTE:_ This is not properly compatible with the ZONE template, which has its own mapping system (maybe one day that will be resolved...).
 
@@ -23,7 +23,7 @@ For a simple game that may be all you have to do. What counts as a simple game? 
 * Every exit goes to the obvious neighbour in that direction in the grid (if the direction is up, the location is directly above, etc.)
 * If an exit has a returning exit, it is in the opposite direction
 
-If you are not sure, try it and see. Quest will display warnings in the console if it is struggling (on Windows, press F12, and select the console tab). If there are no errors or warnings, you are good to go (if there are some, read on, and hopefully you will find how to resolve them).
+If you are not sure, try it and see. Quest will display warnings in the console if it is struggling (press F12, and select the console tab). If there are no errors or warnings, you are good to go (if there are some, read on, and hopefully you will find how to resolve them).
 
 ### Basic Customisation
 
@@ -127,7 +127,7 @@ settings.mapLabelOffset = -5
 settings.mapLabelRotate = -20
 ```
 
-You can set the "mapLabel" attribute of a location to a string, to have that shown instead of its alias.
+You can set the "mapLabel" attribute of a location to a string, to have that text shown instead of its alias.
 
 ### Other Shapes
 
