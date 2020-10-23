@@ -111,3 +111,4 @@
 * [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
 * [No command line (text input)](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
+* [A note about colour](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour)
