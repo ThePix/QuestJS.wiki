@@ -39,11 +39,6 @@ As they are supported by JavaScript, should be easy. Images can be added by the 
 I know a lot of people like them, but I cannot work up much enthusiasm. They can be added via the text processor, but the items with dropdown lists in the text is a long way off.
 
 
-### Map
-
-This is partly done. For simple games, it is very easy. If you game is not simple, well, neither is mapping, so some work required.
-
-
 ### Gamebook
 
 There will be no gamebook mode, as there are good alternatives, such as Squiffy, already. Note that Alex took the same view.
