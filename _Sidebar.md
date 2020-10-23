@@ -74,6 +74,7 @@
 * [Menus and pauses](Menus-and-pauses)
 * [Character Creation](Character-Creation)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
+* [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
 
 # Functions
 
