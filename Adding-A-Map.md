@@ -1,6 +1,10 @@
-The Quest 6 map system is designed to be as easy as possible, whilst still allowing authors as much flexibility as possible. It uses SVG, and there is a quick guide to SVG at the end of this page.
+The Quest 6 map system is designed to be as easy as possible, whilst still allowing authors as much flexibility as possible. It uses SVG, and there is a quick guide to SVG at the end of this page, though you do not need to know any SVG to use most of the features.
 
 An important audience for interactive fiction is the visually impaired, and authors should bear that in mind when designing games. Games should be playable without the map, and although it is possible to make the map interactive, you should ensure the same outcome can be achieved with the map turned off.
+
+![quest-map](https://user-images.githubusercontent.com/9852110/97026973-04628880-1552-11eb-81cc-39c7f3bc16ef.png)
+
+_NOTE:_ This is not properly compatible with the ZONE template, which has its own mapping system (maybe one day that will be resolved...).
 
 ### Adding The Quest Map
 
@@ -10,13 +14,11 @@ By default, the map library is not included in a Quest 6 game (though the file i
 settings.libraries.push('map')
 ```
 
-The player can now use the MAP command to toggle the map (but it defaults to visible).
-
-_NOTE:_ This is not properly compatible with the ZONE template, which has its own mapping system (maybe one day that will be resolved...).
+That is it for simple games. The player can now use the MAP command to toggle the map, but it defaults to visible. Away you go!
 
 ### Simple Games
 
-For a simple game that may be all you have to do. What counts as a simple game? As far as the map is concerned a game is simple if:
+What counts as a simple game? As far as the map is concerned a game is simple if:
 
 * Every location can be accessed from the room the player starts in using only the compass directions and up/down
 * Every location can be laid out in a neat grid in 3 dimensions
@@ -60,7 +62,7 @@ settings.mapStyle = {
 
 Note that "background-color" and "background-image" must be in quotes as they include a hyphen (and CSS requires the US spelling of colour). Also note how the URL for the background is done.
 
-You can also set values for a location to modify just that one place.
+You can also set values for a specific  location to modify just that one place.
 
 ```javascript
 mapIgnore
@@ -82,7 +84,7 @@ createRoom("lounge", {
 })
 ```
 
-If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore rooms only linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). All exits to this room will also get ignored.
+If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore rooms any linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). All exits to this room will also get ignored.
 
 The others are pretty obvious.
 
@@ -131,7 +133,7 @@ You can set the "mapLabel" attribute of a location to a string, to have that tex
 
 ### Other Shapes
 
-You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. This example gives a circular room, but using the "path" SVG element, you could make it any shape you like (hexagon, star, bus...).
+You can give a location it own "mapDrawBase" function to make it any shape. The function should return a string containing the SVG shape. The first example gives a circular room, the second uses a helper function that draws a polygon. Using the "path" SVG element, you could make it any shape you like (hexagon, star, bus...).
 
 ```javascript
   mapDrawBase:function(o) {
@@ -141,6 +143,10 @@ You can give a location it own "mapDrawBase" function to make it any shape. The 
     s += this.mapY
     s += '" r="10" stroke="red" fill="yellow"/>'
     return s
+  },
+
+  mapDrawBase:function() {
+    return map.polyroom(this, [[0, 20], [20, 0], [0, -20], [-20, 0]], 'stroke:black;fill:#cfc')
   },
 ```
 
@@ -279,7 +285,7 @@ createRoom("street_north", {
 })
 ```
 
-### Non-simple Exits
+### More complicated Exits
 
 Sometimes exits are not so simple, and may take the player somewhere the auto-mapper would not expect. Let us suppose you can go west from the dining room, and that takes you to the garden, which is one grid-square south as well as one west. There are two things we need to do in the exit itself. We also need to look at the reverse exit too, and that is easy - just tell the auto-mapper to ignore it. Let us do that one first:
 
@@ -363,6 +369,14 @@ This version of the previous example adds an arrow head to it to indicate it is 
 ```
 
 
+### Moveable locations
+
+Some locations can move; examples include a lift or bus. If you use the TRANSIT template, this is all handled for you. The location will appear on the map in each position it can be accessed from (assuming is is access via compass directions, rather than in/out).
+
+Otherwise, you may find it gets quite complicated - I know I did!
+
+Quest will store all the positions of a location (that it can find), and then draw each on the map where relevant. Note that if your moveable location has a custom "mapDrawBase" function, it should accept two parameters, the current level and a dictionary with the values of mapX, mapY, etc. to use.
+
 ### Responding to mouse clicks
 
 You can have your map respond to the player clicking on it by adding a `settings.mapClick` function in settings.js. This example just displays the room name, but you could teleport the player to that room, or give information about it or anything you want.
@@ -395,7 +409,7 @@ We have already looked at giving a location it own "mapDrawBase" function. You c
 
 In addition, a location can have a "mapDrawFeatures" function that you can use to add further details. These will appear above the location (i.e., drawn over the top off, not positioned higher on the screen), but under the label. This could be used to indicate the special status of the location, for example.
 
-You can also add functions `settings.mapDefs` and `settings.mapExtras` to add anything you want. The former will appear under the rest of the map, thelater will be over the map, but under the labels. Bother should return arrays of SVG strings.
+You can also add functions `settings.mapDefs` and `settings.mapExtras` to add anything you want. The former will appear under the rest of the map, the later will be over the map, but under the labels. Bother should return arrays of SVG strings.
 
 Here is a fairly complex example that shows the position of three NPCs on the map (if in the same region and level), and adds a compass in the bottom right (drawn relative to the current room to keep it in the same position).
 
@@ -439,13 +453,15 @@ createItem("Robot", NPC(false), {
 All three of these functions should return SVG code in a string. By default, the SVG string for the base room and label (but not the features) is calculated once, then stored with the location. You might want the location to be draw differently as the game progresses. In that case set the location's "mapRedrawEveryTurn" to `true`.
 
 
-# Trouble-shooting
+### Trouble-shooting
 
 As a general rule, I suggest starting with the basics and gradually modify the locations and settings to get what you want. If you hit an error, it will be whatever you just worked on.
 
 You can set `settings.reportAllSvg` to `true` to see any SVG code Quest is displaying in the console. How easy it is to then see what is going wrong depends on how easily you read SVG! I suggest having the map only show where the player has visited, and then, in game, navigate to where the problem is. You can then compare the SVG in the previous location - which was presumably okay - with the SVG in the new location. The error will be in the new bit, which should narrow it down to a few lines.
 
 If `settings.playMode` is set to "dev", you can use the DEBUG MAP command to get a list of locations and the coordinates assigned to them by the auto-mapper.
+
+Setting a room colour to "none" will allow you to see through it, which might help work out what the exits are doing.
 
 
 # A Quick Guide to SVG
@@ -502,5 +518,25 @@ map.rectangle
 map.text
 ```
 
+### Creating SVG Images
 
+For complex images, I suggest using [InkScape](https://inkscape.org/), which you can download for free, and is a far easier way to create complex shapes. It saves files in SVG format, which is just a text file, and it is pretty easy to extra the bits you want. Remove the first two lines, then the "svg" tag, with attributes (this may be around twenty lines), and also the very last line ("</svg>").
 
+Quest is perfectly happy for you to use several shapes for a location. However, if your image is a single shape, you just need the path attribute of that shape, and you may find it easier to make that an attribute of the room. Your "mapDrawBase" function can then use that, which means you can use pretty much the same "mapDrawBase" function each time.
+
+```
+createRoom("bus", TRANSIT("south"), {
+  desc:"The bus is boring, the author really needs to put stuff in it.",
+  south:new Exit('street_north'),
+  mapColour:'red',
+  mapSvg:'M 129.27804,338.45161 ... 438.05715,234.53902 z',
+  mapDrawBase:function(level) {
+    let s = '  <path style="fill:#888" d="' + this.mapSvg + '" id="bus-path" transform="translate('
+    s += (this.mapX-25) + ' ' + (this.mapY-25)
+    s += ') scale(0.1 0.1)"' + (this.mapZ === level ? map.getClickAttrs(this) : '') + 'n/>'
+    return s
+  },
+})
+```
+
+Note that this transforms the image, scaling and transforming it. You can adjust the values for you images.
