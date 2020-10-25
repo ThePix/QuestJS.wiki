@@ -109,3 +109,9 @@ An alternative way to restrict access to the bus would be to have a script on th
 You can add rooms to the transit location, allowing the player to, for example, walk up the train to the restaurant.
 
 That said, by default this is not possible if you are using the built-in map system (you could add it yourself, but it will not be simple).
+
+### A Modular Game
+
+The transit system lends itself well to building a modular adventure, in which new regions are added at a later date and/or created by other authors.
+
+Each region would be defined in its own file (or set of files), and would include the button for the transit. Adding the file to the list of files in settings.js will add it to the game world. Because of the way games are saved during play, your players will be able to access the new region with characters that have already explored the earlier regions. Just head to the transit system; the new button will be there and useable.
