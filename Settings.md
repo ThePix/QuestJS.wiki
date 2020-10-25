@@ -30,7 +30,7 @@ The "warnings" setting is useful for players who might have issues with certain 
 ```
 settings.panes = 'Left'
 settings.compass = true
-settings.divider = "div.png"
+symbolsForCompass = true
 settings.statusPane = "Status"
 settings.statusWidthLeft = 120
 settings.statusWidthRight = 40
