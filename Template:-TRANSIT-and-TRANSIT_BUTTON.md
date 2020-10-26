@@ -8,30 +8,23 @@ A limitation of this system is that the lift can have only one way out. You cann
 
 So the first thing we need is the lift itself. This is unusual for a room as it has a template, TRANSIT. The template needs to be given the direction of the lift door. Besides that, the room needs an exit, obviously in that direction. Here is an example:
 
-```
-createRoom("lift",
-  TRANSIT("east"),
-  {
-    desc:'A curious lift.',
-    east:new Exit('dining_room'),
-  }
-);
+```javascript
+createRoom("lift", TRANSIT("east"), {
+  desc:'A curious lift.',
+  east:new Exit('dining_room'),
+})
 ```
 
 Now we need some buttons to move the lift. These use the TRANSIT_BUTTON template, with the name of the lift object.
 
-```
-createItem("button_g",
-  TRANSIT_BUTTON("lift"),
-  {
-    alias:"Button: G",
-    examine:"A button with the letter G on it.",
-    transitDest:"dining_room",
-    transitAlreadyHere:"You press the button; nothing happens.",
-    transitGoToDest:"You press the button; the door closes ...",
-    
-  }
-);
+```javascript
+createItem("button_g", TRANSIT_BUTTON("lift"), {
+  alias:"Button: G",
+  examine:"A button with the letter G on it.",
+  transitDest:"dining_room",
+  transitAlreadyHere:"You press the button; nothing happens.",
+  transitGoToDest:"You press the button; the door closes ...",
+})
 ```
 
 The three important attributes are:
@@ -47,31 +40,25 @@ Let us suppose the lift is old-fashioned, and has a guy in it to operate it (thi
 
 The menu will appear after the player enters the room, so this needs to be in the `afterEnter` script. There is a helper function that does all that for us, `transitOfferMenu`. We also need to set the "transitMenuPrompt" attribute.
 
-```
-createRoom("lift",
-  TRANSIT("east"),
-  {
-    desc:'A curious lift.',
-    east:new Exit('dining_room'),
-    transitMenuPrompt:'Where do you want to go?',
-    afterEnter:transitOfferMenu,
-  }
-);
+```javascript
+createRoom("lift", TRANSIT("east"), {
+  desc:'A curious lift.',
+  east:new Exit('dining_room'),
+  transitMenuPrompt:'Where do you want to go?',
+  afterEnter:transitOfferMenu,
+})
 ```
 
 For the buttons, we have one new attribute, "transitDestAlias", which is how the destination will appear in the menu. The button is now hidden as the player cannot use them herself. You can set a button to be locked to prevent it appearing in the list of destinations offered to the player.
 
 ```
-createItem("button_g",
-  TRANSIT_BUTTON("lift"),
-  {
-    hidden:true,
-    transitDest:"dining_room",
-    transitDestAlias:"Ground floor",
-    transitAlreadyHere:"You press the button; nothing happens.",
-    transitGoToDest:"You press the button; the door closes and the lift heads to the ground floor. The door opens again.",
-  }
-);
+createItem("button_g", TRANSIT_BUTTON("lift"), {
+  hidden:true,
+  transitDest:"dining_room",
+  transitDestAlias:"Ground floor",
+  transitAlreadyHere:"You press the button; nothing happens.",
+  transitGoToDest:"You press the button; the door closes and the lift heads to the ground floor. The door opens again.",
+})
 ```
 
 ### Tickets, please!
@@ -82,25 +69,22 @@ We also have the `transitOnMove` attribute set to a function. This fires when th
 
 That means we have to stop the player getting on the bus if she does not have enough cash. For that we have the `transitCheck` function, which fires before the menu is offered (note that it is not used if the player presses a button). If all is well, it should return `true`. If not, it should give a message and then return `false`.
 
-```
-createRoom("bus",
-  TRANSIT("east"),
-  {
-    desc:'You step up into the bus.',
-    east:new Exit('bus_station'),
-    transitMenuPrompt:'Where do you want to go?',
-    afterEnter:transitOfferMenu,
-    transitAutoMove:true,
-    transitOnMove:function(toLoc, fromLoc) { player.cash -= 25; },
-    transitCheck:function() {
-      if (player.cash < 25) {
-        msg("You do not have enough money");
-        return false;
-      }
-      return true;
-    },
-  }
-);
+```javascript
+createRoom("bus", TRANSIT("east"), {
+  desc:'You step up into the bus.',
+  east:new Exit('bus_station'),
+  transitMenuPrompt:'Where do you want to go?',
+  afterEnter:transitOfferMenu,
+  transitAutoMove:true,
+  transitOnMove:function(toLoc, fromLoc) { player.cash -= 25; },
+  transitCheck:function() {
+    if (player.cash < 25) {
+      msg("You do not have enough money")
+      return false
+    }
+    return true
+  },
+})
 ```
 An alternative way to restrict access to the bus would be to have a script on the exit leading to it do the job. You would need to do that on every exit that goes to the bus.
 
