@@ -13,14 +13,17 @@
 * [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)
 * [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
 
-# Features
+# Basics
 
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
 * [The Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Timed events](Timed-events)
-* [Walk-throughs](Walk-throughs)
+* [Creating objects on the fly](Creating-objects-on-the-fly)
+* [String Functions](String-Functions)
+* [The `respond` function](The-respond-function)
+* [Other Functions](Other-Functions)
 
 # Commands
 
@@ -75,40 +78,34 @@
 * [Character Creation](Character-Creation)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
-
-# Functions
-
-* [String Functions](String-Functions)
-* [The `respond` function](The-respond-function)
-* [Other Functions](Other-Functions)
+* [Adding a playing board](Showing-a-board)
 
 # Miscellany
 
-* [Adding a playing board](Showing-a-board)
-* [Creating objects on the fly](Creating-objects-on-the-fly)
-* [The parser](The-Parser)
-* [Scope](Scope)
 * [Authoring several games at once](Authoring-several-games-at-once)
+* [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
 * [Emsembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 * [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
-* [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
-
-# Reference
-
-* [Implementation notes](Implementation-notes) (initialisation order, data structures)
-* [Files](Files)
-* [Outstanding features](Outstanding-Features)
-* [Translate from Quest 5](https://github.com/ThePix/QuestJS/wiki/Quest-5-to-6-Translator)
-* [Save/load](Save-Load)
-* [UNDO](The-UNDO-Command)
-* [Debugging](Debugging)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
-* [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
-* [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
-* [The Cloak of Darkness](The-Cloak-of-Darkness)
 * [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 * [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
 * [No command line (text input)](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
+
+# Reference
+
+* [Debugging](Debugging) (trouble-shooting)
+* [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
+* [The parser](The-Parser)
+* [Scope](Scope)
+* [Implementation notes](Implementation-notes) (initialisation order, data structures)
+* [Files](Files)
+* [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
+* [Outstanding features](Outstanding-Features)
+* [Translate from Quest 5](https://github.com/ThePix/QuestJS/wiki/Quest-5-to-6-Translator)
+* [Save/load](Save-Load)
+* [UNDO](The-UNDO-Command)
+* [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
+* [The Cloak of Darkness](The-Cloak-of-Darkness)
 * [A note about colour](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour)
