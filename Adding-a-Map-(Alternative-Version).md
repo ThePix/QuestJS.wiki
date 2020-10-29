@@ -2,6 +2,8 @@ Quest 6 has two options built-in if you want to add a map to your game. The stan
 
 The "alt-map" is a very different approach. You create a map in your preferred drawing package, and Quest will display it on the page, with a marker indicating the player position, and controls allowing the player to zoom and scroll.
 
+If you have a "simple" game (as defined on the other page), the other version is the easiest. However, as your game gets more complicated that system will get more and more complex. This system requires some initial effort to set up, but thereafter is probably simpler.
+
 ![quest-alt-map](https://user-images.githubusercontent.com/9852110/97443927-7e648a00-1923-11eb-9501-43618f039fc7.png)
 
 You have a number of options with regards to your map image. I recommend GIMP if you want a pixel editor or Inkscape for vector graphics, as both have a lot of features and both are free. Alternatively, draw it on paper, and scan it into your computer. The file should be a format browsers will all handle, so PNG, JPG/JPEG or SVG are best.
