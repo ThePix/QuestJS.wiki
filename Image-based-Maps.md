@@ -18,12 +18,28 @@ You need to tell Quest to import the library file.
 settings.libraries.push('image-map')
 ```
 
-There are then a numberof settings, most of which are required.
+There are then a number of settings. The most import is the "mapImages" attribute. This is an array of dictionaries, with each element of the array corresponding to a map image
 
 ```javascript
-settings.mapImage = 'game-alt-map/map.png'
-settings.mapImageWidth = 1000
-settings.mapImageHeight = 1000
+settings.mapImages = [
+  {
+    name:'Halmuth',
+    file:'game-alt-map/halmuth.png',
+    width:1000,
+    height:1000,
+  },
+  {
+    name:'Small scale',
+    file:'game-alt-map/country.png',
+    width:1000,
+    height:1000,
+  },
+]
+```
+
+These are optional:
+
+```javascript
 settings.mapScrollSpeed = 1
 settings.mapStyle = {
   right:'0',
@@ -50,7 +66,7 @@ settings.mapMarker = function(loc) {
 
 ```
 
-The first three tell Quest about your image. The fourth determines how fast the map scrolls. The next two determine how the map and the scroll arrows are displayed, while the last is used to draw the marker.
+The first determines how fast the map scrolls. The next two determine how the map and the scroll arrows are displayed, while the last is used to draw the marker.
 
 ### Locations
 
