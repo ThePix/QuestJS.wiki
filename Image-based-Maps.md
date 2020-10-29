@@ -4,7 +4,9 @@ In this approach to mapping, you create a map in your preferred drawing package,
 
 ### The Map Image
 
-You have a number of options with regards to your map image. I recommend GIMP if you want a pixel editor or Inkscape for vector graphics, as both have a lot of features and both are free. Alternatively, draw it on paper, and scan it into your computer. The file should be a format browsers will all handle, so PNG, JPG/JPEG or SVG are best.
+The first thing you need is the image.
+
+You have a number of options; I recommend [GIMP](https://www.gimp.org/) if you want a pixel editor or [Inkscape](https://inkscape.org/) for vector graphics, as both have a lot of features and both are free; they are both available on Windows, macOS and Linux. Alternatively, draw it on paper, and scan it into your computer. The file should be a format browsers will all handle, so PNG, JPG/JPEG or SVG are best.
 
 I suggest a lot of space around your map, as the player will sometimes be visiting the outer lying locations. You might want to divide the image into thirds, both horizontally and vertically, and do all your drawing in the central block. I would recommend making your image at least 1000 pixels on each side.
 
@@ -18,7 +20,7 @@ You need to tell Quest to import the library file.
 settings.libraries.push('image-map')
 ```
 
-There are then a number of settings. The most import is the "mapImages" attribute. This is an array of dictionaries, with each element of the array corresponding to a map image
+There are then a number of settings. The most import is the "mapImages" attribute. This is an array of dictionaries, with each element of the array corresponding to a map image. In this example, two map images are used. Each needs a filename (with path and extension), the width and height of the image in pixels, and the name.
 
 ```javascript
 settings.mapImages = [
@@ -37,7 +39,7 @@ settings.mapImages = [
 ]
 ```
 
-These are optional:
+These are optional settings to customise it:
 
 ```javascript
 settings.mapScrollSpeed = 1
@@ -66,7 +68,7 @@ settings.mapMarker = function(loc) {
 
 ```
 
-The first determines how fast the map scrolls. The next two determine how the map and the scroll arrows are displayed, while the last is used to draw the marker.
+The first determines how fast the map scrolls. The next two determine how the map itself and the scroll arrows are displayed, while the last is used to draw the marker.
 
 ### Locations
 
@@ -93,7 +95,10 @@ createRoom("museum_of_curios_upstairs", {
   down:new Exit('museum_of_curios'),
 })
 ```
-If a location has no coordinates, Quest will assume they are the same as the previous room. You do need to set the coordinates for the starting location.
+
+If a location has no coordinates, Quest will assume they are the same as the previous room. You MUST set the coordinates for the starting location.
+
+You can also set the "mapRegion" attribute if this is the first location on a different map. This should be the name you gave the map in `settings.mapImages`. If you do not set this for the starting location, Quest will use the first one in the list.
 
 ### Flagging a location
 
