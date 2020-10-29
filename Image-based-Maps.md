@@ -1,8 +1,4 @@
-Quest 6 has two options built-in if you want to add a map to your game. The standard version is described [here](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map); each location is draw as a shape (be default a square), with lines indicating how they link together. If is functional, but may not be that aesthetic - it does not look like a real map.
-
-The "alt-map" is a very different approach. You create a map in your preferred drawing package, and Quest will display it on the page, with a marker indicating the player position, and controls allowing the player to zoom and scroll.
-
-If you have a "simple" game (as defined on the other page), the other version is the easiest. However, as your game gets more complicated that system will get more and more complex. This system requires some initial effort to set up, but thereafter is probably simpler.
+In this approach to mapping, you create a map in your preferred drawing package, and Quest will display it on the page, with a marker indicating the player position, and controls allowing the player to zoom and scroll.
 
 ![quest-alt-map](https://user-images.githubusercontent.com/9852110/97443927-7e648a00-1923-11eb-9501-43618f039fc7.png)
 
