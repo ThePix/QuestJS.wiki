@@ -74,7 +74,7 @@ The first determines how fast the map scrolls. The next two determine how the ma
 
 Having done that, the locations are very easy - you just need to set their x and y values. Note that the coordinates start in the top left corner of the map.
 
-```
+```javascript
 createRoom("street_of_the_gods", {
   desc:"The street is boring, the author really needs to put stuff in it.",
   west:new Exit('museum_of_curios'),
@@ -102,4 +102,32 @@ You can also set the "mapRegion" attribute if this is the first location on a di
 
 ### Flagging a location
 
-To do...
+You can flag points on the map to let the player know it is somewhere to go. For example, if the player is given a quest to get the Eye of Dathmir, you could flag on the map of the land what city she needs to go to, and then on the city map flag which building to search.
+
+These locations are set in an array called `settings.mapPointsOfInterest`. If the point is not on the first map, you need to set the mapRegion. You also need to set the coordinates, the fill colour and, of course, the text.
+
+```javascript
+settings.mapPointsOfInterest = [
+  {mapX:620, mapY:470, fill:'red', text:'Eye of Dathmi'},
+  {mapX:140, mapY:830, mapRegion:'Small scale', fill:'red', text:'Eye of Dathmi'},
+]
+```
+
+That will be here for the entire game. You might want it only to appear once the player has been asked to get the thing, and to disappear once she has it. This can be done by adding an "isActive" attribute, a function that returns `true` only when the marker should appear. Remember that only objects in the world are saved, so the quest state has to be stored on such an object; in this example on the eye itself.
+
+```javascript
+settings.mapPointsOfInterest = [
+  {
+    mapX:620, mapY:470, fill:'red',
+    text:'Eye of Dathmi',
+    isActive:function() { return w.eye_of_dathmir.questActive },
+  },
+  {
+    mapX:140, mapY:830, mapRegion:'Small scale', fill:'red',
+    text:'Eye of Dathmi',
+    isActive:function() { return w.eye_of_dathmir.questActive },
+  },
+]
+```
+
+
