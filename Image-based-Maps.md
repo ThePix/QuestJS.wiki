@@ -2,14 +2,20 @@ In this approach to mapping, you create a map in your preferred drawing package,
 
 ![quest-alt-map](https://user-images.githubusercontent.com/9852110/97443927-7e648a00-1923-11eb-9501-43618f039fc7.png)
 
+### The Map Image
+
 You have a number of options with regards to your map image. I recommend GIMP if you want a pixel editor or Inkscape for vector graphics, as both have a lot of features and both are free. Alternatively, draw it on paper, and scan it into your computer. The file should be a format browsers will all handle, so PNG, JPG/JPEG or SVG are best.
+
+I suggest a lot of space around your map, as the player will sometimes be visiting the outer lying locations. You might want to divide the image into thirds, both horizontally and vertically, and do all your drawing in the central block. I would recommend making your image at least 1000 pixels on each side.
+
+You might want to get a fancy background, like the ancient paper in the image above. Make sure the image is royalty free and has no watermarks, and is of a high enough resolution. Have the background on one layer, and draw on another layer, so you can erase mistakes. For the above, I used a GIMP paintbrush that varied the pen and dark brown rather than black to make it more like it was hand-drawn.
 
 ### Settings
 
-As with map, you need to tell Quest to import the library file.
+You need to tell Quest to import the library file.
 
 ```javascript
-settings.libraries.push('alt-map')
+settings.libraries.push('image-map')
 ```
 
 There are then a numberof settings, most of which are required.
