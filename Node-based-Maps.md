@@ -7,7 +7,7 @@ The Quest 6 node-based map system is designed to be as easy as possible, whilst 
 By default, the map library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file (and indeed all options that start "settings" should go in that file):
 
 ```javascript
-settings.libraries.push('map')
+settings.libraries.push('node-map')
 ```
 
 That is it for simple games. The player can now use the MAP command to toggle the map, but it defaults to visible. Away you go!
