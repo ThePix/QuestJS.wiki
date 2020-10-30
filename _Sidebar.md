@@ -77,6 +77,7 @@
 * [Settings](Settings)
 * [Styling with CSS](Styling)
 * [Character Creation](Character-Creation)
+* [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
 * [Node-based maps](https://github.com/ThePix/QuestJS/wiki/Node-based-Maps)
