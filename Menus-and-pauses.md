@@ -4,6 +4,13 @@ Note that they are currently incompatible. If you use wait in a script, you cann
 
 _If you are asking numerous questions at the start of the game, you are likely to be better off following the [Character Creation](Character-Creation) guide._
 
+# Clearing the screen
+
+The function `clearScreen` clears the screen.
+
+```
+clearScreen()
+```
 
 # Pausing output
 
