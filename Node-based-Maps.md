@@ -458,3 +458,45 @@ You can set `settings.reportAllSvg` to `true` to see any SVG code Quest is displ
 If `settings.playMode` is set to "dev", you can use the DEBUG MAP command to get a list of locations and the coordinates assigned to them by the auto-mapper.
 
 Setting a room colour to "none" will allow you to see through it, which might help work out what the exits are doing.
+
+
+### Built-in SVG shortcuts
+
+There are a number of functions that will produce the SVG for you, some of which have already been encountered. They all take a location (the drawing will be relative to the centre of the location), a series of points (as an array of arrays), and optionally some styling information in CSS format.
+
+The `map.rectRoom` and `map.polyroom` functions produce a rectangle and a polygon respectively that supports mouse clicks.
+
+The `map.text` function takes slightly different paramters; the room, then the text to display, then an array of thye points (i.e., not an array of arrays), followed by the optional styling. It will be centred on the given point.
+
+```javascript
+map.polygon
+map.polyline
+map.polyroom
+map.bezier
+map.rectRoom
+map.rectangle
+map.text
+```
+
+### Creating SVG Images
+
+For complex images, I suggest using [InkScape](https://inkscape.org/), which you can download for free, and is a far easier way to create complex shapes. It saves files in SVG format, which is just a text file, and it is pretty easy to extra the bits you want. Remove the first two lines, then the "svg" tag, with attributes (this may be around twenty lines), and also the very last line ("</svg>").
+
+Quest is perfectly happy for you to use several shapes for a location. However, if your image is a single shape, you just need the path attribute of that shape, and you may find it easier to make that an attribute of the room. Your "mapDrawBase" function can then use that, which means you can use pretty much the same "mapDrawBase" function each time.
+
+```
+createRoom("bus", TRANSIT("south"), {
+  desc:"The bus is boring, the author really needs to put stuff in it.",
+  south:new Exit('street_north'),
+  mapColour:'red',
+  mapSvg:'M 129.27804,338.45161 ... 438.05715,234.53902 z',
+  mapDrawBase:function(level) {
+    let s = '  <path style="fill:#888" d="' + this.mapSvg + '" id="bus-path" transform="translate('
+    s += (this.mapX-25) + ' ' + (this.mapY-25)
+    s += ') scale(0.1 0.1)"' + (this.mapZ === level ? map.getClickAttrs(this) : '') + 'n/>'
+    return s
+  },
+})
+```
+
+Note that this transforms the image, scaling and transforming it. You can adjust the values for you images.
