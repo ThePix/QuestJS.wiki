@@ -13,7 +13,7 @@
 * [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)
 * [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
 
-# Basics
+# Quest Basics
 
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
@@ -32,6 +32,7 @@
 * [Note on command results](Command-results)
 * [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
 * [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language)
+* [The parser](The-Parser)
 
 # Templates
 
@@ -78,7 +79,19 @@
 * [Character Creation](Character-Creation)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
+* [Node-based maps](https://github.com/ThePix/QuestJS/wiki/Node-based-Maps)
+* [Image-based maps](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps)
 * [Adding a playing board](Showing-a-board)
+
+# Web Basics
+
+* HTML
+* CSS
+* SVG
+* [Colours](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour)
+* [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
+
+
 
 # Miscellany
 
@@ -89,7 +102,6 @@
 * [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
-* [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
 * [No command line (text input)](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
 
@@ -97,7 +109,6 @@
 
 * [Debugging](Debugging) (trouble-shooting)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
-* [The parser](The-Parser)
 * [Scope](Scope)
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
