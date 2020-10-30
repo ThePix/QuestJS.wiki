@@ -49,6 +49,7 @@ If you choose to have the command bar in addition to either hyperlinks or the ga
 * [Settings](Settings) Numerous game settings can be defined in the settings.js file, most of them relate to the user interface.
 * [Styling with CSS](Styling) Colours, fonts, etc. are defined in styles.css, which uses CSS.
 * [Character Creation](Character-Creation) A customisable dialog panel that is displayed at the start of the game, where you could ask the player to create an individual character.
+* [Images](https://github.com/ThePix/QuestJS/wiki/Images) Images can be inserted into the text, or in their own pane.
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds) You can add one-off and ambient sounds very easily.
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map) Quest 6 has two map systems, this page introduces them.
 * [Node-based maps](https://github.com/ThePix/QuestJS/wiki/Node-based-Maps) A set of shapes, liked by lines showing exactly where the player can go.
