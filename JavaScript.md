@@ -1,15 +1,14 @@
-_Quest 6 uses JavaScript version ES6, which was released in 2015, and became available in browsers not long after. Users with older browsers will not be able to play Quest 6 games, but I think such users will be very few, given the way browsers nag you to update so much! This table (from [here(https://www.w3schools.com/js/js_es6.asp)] indicates when each browser included ES6._
+_Quest 6 uses JavaScript version ES6 (ECMAScript 2015), which was released in 2015, and became available in browsers not long after. Users with older browsers will not be able to play Quest 6 games, but I think such users will be very few, given the way browsers nag you to update so much! This table (from [here](https://www.w3schools.com/js/js_es6.asp)] indicates when each browser included ES6._
 
 Chrome 58|Edge 14|Firefox 54|Safari 10|Opera 55
 ---|---|---|---|---
 Jan 2017|Aug 2016|Mar 2017|Jul 2016|Aug 2018
 
-
 JavaScript has some important differences if you are used to ASL, the coding language for Quest 5.
 
 ASL is a somewhat cut down language, and as it runs on top of the Quest player, you do not have access to everything, so is a little limited. One of the biggest limitations is that you cannot pass parameters to a script or return a value (well, you can, using delegates, but the editor does not support it, so it is a bad idea).
 
-JavaScript is a fully-fledge programming language, and as _everything_ is written in JavaScript, you have access to everything. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
+JavaScript is a fully-fledge programming language, and as _everything_ is written in JavaScript, you have access to _everything_. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
 
 The basic structure of an ASL script will be the same in JavaScript; the order of each line, the arrangement of blocks and loops. Also, `if` and `else` are used the same.
 
@@ -25,7 +24,7 @@ In JavaScript the global world includes every built in function, elements of the
 
 ### Numbers
 
-ASL has two types of numbers, `int`, short for integer, i.e., a whole number, and `double`, short for double-precision floating-point number, which is a number with a decimal part (and rarely if ever used in Quest). JavaScript is rather unusual in just having one type, `number`, which is equivalent to a `double`, but can be used as an `int` with no prblem in most cases.
+ASL has two types of numbers, `int`, short for integer, i.e., a whole number, and `double`, short for double-precision floating-point number, which is a number with a decimal part (and rarely if ever used in Quest). JavaScript is rather unusual for a programming language in just having one type, `number`, which is equivalent to a `double`, but can be used as an `int` with no problem in most cases.
 
 The issue to be aware of is division, as the result of dividing an `int` by an `int` is another `int` in Quest 5, so 3 divided by 2 is 1. In JavaScript it is 1.5. Arguably the ASL result is the surprise, but just be aware it is different.
 
@@ -54,7 +53,7 @@ const list = []                 // list cannot change...
 list.push(n)                    // but its contents can
 ```
 
-If you are unsure if a variable will change, use `let`. There is also an older keyword, `var`, which is much like `let`.
+If you are unsure if a variable will change, use `let`. There is also an older keyword, `var`, which is much like `let`, but has some odd behaviour and no advantages, so I suggest avoiding it.
 
 [In fact, you do not need to declare them if your file is not in "strict" mode, but you will have less bugs if you use "strict" mode, so declare your variables.]
 
@@ -70,7 +69,7 @@ You will find a lot of web pages by people insisting semi-colons should be used.
 
 ### Testing equality and inequality
 
-I you want to compare two variables to see if they are equal, in ASL you use an equals sign. For not equal, use less than then greater than:
+If you want to compare two variables to see if they are equal, in ASL you use an equals sign. For not equal, use less than then greater than:
 
 ```
 if (height = 12) {
@@ -116,16 +115,27 @@ if (HasString(table, "alias")) {
 ```
 In JavaScript you can just access it directly. If you are not worried about what type the attribute is, you just want to know if it exists:
 ```
-if (w.table.alias)) {
-  msg(w.table.alias))
+if (w.table.alias) {
+  msg(w.table.alias)
 }
 ```
+
+That said, it the attribute "alias" could be zero or false, be aware that JavaScript will treat these as not existing. If that is possible, and you want to know if the attribute exists, check against whether it is undefined.
+
+```
+if (w.table.alias !== undefined) {
+  msg(w.table.alias)
+}
+```
+
 If you need to ensure the type of the attribute, use `typeof`:
+
 ```
-if (typeof w.table.alias === 'string')) {
-  msg(w.table.alias))
+if (typeof w.table.alias === 'string') {
+  msg(w.table.alias)
 }
 ```
+
 In ASL you would probably not use GetString as you can use the . operator there too (the function exists for the visual editor), however it is common to use GetBoolean as that handles the case where the attribute does not exist.
 
 ```
@@ -133,7 +143,9 @@ if (GetBoolean(table, "smashed")) {
   msg(GetString(table, "alias"))
 }
 ```
+
 Not a problem in JavaScript, as a missing attribute is the same as one set to false inside an `if` statement.
+
 ```
 if (w.table.smashed)) {
   msg(w.table.alias))
@@ -145,7 +157,7 @@ if (w.table.smashed)) {
 
 ### Dictionaries and lists
 
-_Lists are usually called arrays, but I will stick to the Quest 5 terminanology here._
+_Lists are usually called arrays, but I will stick to the Quest 5 terminology here._
 
 Dictionaries and lists are built in to JavaScript, making them easier to use, but somewhat different to ASL. Here is the ASL to create a list and a dictionary, in each case adding three items, then printing the first.
 
@@ -162,7 +174,9 @@ dictionary add(myDictionary, "second", "two")
 dictionary add(myDictionary, "third", "three")
 msg(StringDictionaryItem(myDictionary, "first")
 ```
+
 In JavaScript:
+
 ```
 const myList = []
 mylist.push("one")
@@ -176,7 +190,9 @@ myDictionary["second"] = "two"
 myDictionary["third"] = "three"
 msg(myDictionary["first"])
 ```
+
 Or even quicker:
+
 ```
 const myList = ["one", "two", "three"]
 msg(mylist[0])
@@ -232,6 +248,7 @@ foreach (key, myDictionary) {
 ```
 
 JavaScript use `for`, but in a different format. Note that you have to use `of` for a list and `in` for a dictionary.
+
 ```
 for (let s of myList) {
   msg(s)
@@ -246,10 +263,13 @@ for (let key in myDictionary) {
 This is a cool feature in JavaScript that ASL does not have. If you are converting code, you can ignore it, but it is great when writing new code.
 
 There are often times when you do arithmetic on two values and assign the result to one of them. Let us say the player buys an object, and you need to determine how much money the player now has. In ASL (and JavaScript):
+
 ```
 player.money = player.money - item.price
 ```
+
 In JavaScript you can also do this:
+
 ```
 player.money -= item.price
 ```
@@ -264,16 +284,20 @@ Another short cut, when adding or subtracting 1. Is ASL (or JavaScript):
 ```
 player.counter = player.counter - 1
 ```
+
 In JavaScript:
+
 ```
 player.counter--
 ```
+
 You can use `++` to increment.
 
 
 ### The `switch` statement
 
 In ASL:
+
 ```
 switch (s) {
   case ("cat") {
@@ -286,7 +310,9 @@ switch (s) {
     msg("No idea")
   }
 ```
+
 In JavaScript, less curly braces, but more colons and the word `break` after each script:
+
 ```
 switch (s) {
   case ("cat"):
@@ -313,27 +339,32 @@ In JavaScript that is not necessary, you just call the function.
 ```
   myObject.specialscript()
 ```
+
 This makes it very easy to pass parameters to a script. In ASL you need to put them into a dictionary first. It also means you can get a return value from a script, something that requires delegates in ASL.
 
 ```
   const result = myObject.specialscript(4, player)
 ```
-Note that JavaScript is very relaxed about the parameters passed to a script. Ifyou send more than the script is expecting, it will just discard the excess ones. If you send too few it will pad them out with the special `undefined` value. 
+
+Note that JavaScript is very relaxed about the parameters passed to a script. If you send more than the script is expecting, it will just discard the excess ones. If you send too few it will pad them out with the special `undefined` value. This is both a blessing and a curse...
 
 
 ### Other Quest 5 script commands
 
 The `picture`, `wait` and `msg` functions are the same in JavaScript, though they can be used with additional parameters in Quest 6, as discussed elsewhere.
 
-Use `clearScreen` instead of the `ClearScreen` function. Instead of `error("message")` do `throw new Error("message"). Insstead of `finish` do `io.finish()`.
+Use `clearScreen` instead of the `ClearScreen` function. Instead of `error("message")` do `throw new Error("message"). Instead of `finish` do `io.finish()`.
 
 Instead of `set`, you can just set attributes directly.
+
 ```
 set(myObject, "size" 7)
 att = "count"
 set(myObject, att, 14)
 ```
+
 In Quest 6
+
 ```
 w.myObject.size = 7
 const att = "count"
@@ -342,11 +373,9 @@ const objName = 'table'
 w[objName][att] = 14
 ```
 
-The `firsttime` function also requires a unique id, as there is no (obvious) way to otherwise tell one call from another. You are probably best avoiding this altogether.
+The `firsttime` function requires a unique id, as there is no (obvious) way to otherwise tell one call from another. You are probably best avoiding this altogether.
 
 Because of the way Quest 6 saves a game, creating and destroying things during game play is problematic. Therefore these commands have no simple alternative: `create`, `create exit`, `create timer`, `create turnscript`, `destroy`. You should clone objects rather than creating them during play.
-
-These commands still need to be implemented: `play sound`, `stop sound`.
 
 There is no equivalent to `on ready` (should only be used by the built-in libraries), `request` (already deprecated in Quest 5), 'rundelegate' (not required) and `start transaction` (not required). I do not think there is a need for them.
 
