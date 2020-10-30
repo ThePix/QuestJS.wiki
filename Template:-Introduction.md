@@ -4,16 +4,11 @@ When creating an object, you pass to the `createItem` or `createRoom` the name a
 
 This example has four dictionaries, three of which are from templates:
 
-```
-createItem("jewellery_box",
-  TAKEABLE(),
-  CONTAINER(true),
-  LOCKED_WITH("jewellery_box_key"),
-  {
-    loc:"glass_cabinet",
-    examine:"A nice box."
-  },
-);
+```javascript
+createItem("jewellery_box", TAKEABLE(), CONTAINER(true), LOCKED_WITH("jewellery_box_key"), {
+  loc:"glass_cabinet",
+  examine:"A nice box."
+});
 ```
 
 Each template is actually a function that returns a dictionary, which allows them to take parameters, as is seen with CONTAINER and LOCKED_WITH above, and allows you to extend them in your custom templates.
