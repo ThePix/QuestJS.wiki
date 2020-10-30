@@ -27,6 +27,7 @@
 
 # Commands
 
+* [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-Commands)
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
 * [Complex commands](Creating-Commands)
 * [Note on command results](Command-results)
@@ -68,14 +69,13 @@
 
 # The User Experience
 
-* [Game-play considerations](https://github.com/ThePix/QuestJS/wiki/The-User-Interface-and-Game-play)
+* [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience)
 * [Printing Text Functions](Printing-Text)
 * [Special Text Effects](Special-Text-Effects)
-* [Other output functions](Other-output-or-display-functions)
+* [Menus and pauses](Menus-and-pauses)
 * [The UI](The-UI)
 * [Settings](Settings)
 * [Styling with CSS](Styling)
-* [Menus and pauses](Menus-and-pauses)
 * [Character Creation](Character-Creation)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
