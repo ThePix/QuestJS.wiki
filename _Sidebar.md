@@ -86,7 +86,7 @@
 # Web Basics
 
 * [HTML](https://github.com/ThePix/QuestJS/wiki/HTML) (the basic elements of a web page)
-* CSS (how to style web pages)
+* [CSS](https://github.com/ThePix/QuestJS/wiki/CSS) (how to style web pages)
 * [SVG](https://github.com/ThePix/QuestJS/wiki/A-Quick-Guide-to-SVG) (scalable vector graphics)
 * [Colours](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour)
 * [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
