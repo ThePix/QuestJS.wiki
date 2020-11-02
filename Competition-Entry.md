@@ -98,6 +98,11 @@ Ask on the Quest forum, you might also want to ask people outside the Quest comm
 Remember to credit your testers; they worked hard too. If this is for a competition, you may get a lower score if you do not, as people will assume the game is untested.
 
 
+### Blurb and cover
+
+IFComp had over 100 entries in 2020, and just getting people to play your game may be an issue. Therefore you need to craft your blurb and cover too. Note that it is important to accurately reflect your game; you want to attract players who enjoy this type of game. A more in-depth discussion [here](https://heterogenoustasks.wordpress.com/2019/09/03/how-to-write-a-good-if-comp-blurb/).
+
+
 # Further Reading
 
 A good good article for further reading: http://www.xyzzynews.com/xyzzy.18d.html
