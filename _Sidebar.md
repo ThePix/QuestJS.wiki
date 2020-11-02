@@ -84,6 +84,15 @@
 * [Image-based maps](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps)
 * [Adding a playing board](Showing-a-board)
 
+# Role-playing Games
+
+* [Introduction](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction)
+* [Items](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items)
+* [NPCs and Monsters](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters)
+* [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells)
+* [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object)
+* [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface)
+
 # Web Basics
 
 * [HTML](https://github.com/ThePix/QuestJS/wiki/HTML) (the basic elements of a web page)
