@@ -15,11 +15,11 @@ _getArmour():_ Returns the value of the "armour" attribute by default (but RPG_P
 
 ### RPG_PLAYER
 
-The should be used for the player rather than the normal PLAYER template. It combines PLAYER and RPG_TEMPLATE.
+This should be used for the player rather than the normal PLAYER template. It combines PLAYER and RPG_TEMPLATE.
 
 
 ### RPG_NPC
 
-The should be used for all NPCs (including any monsters) rather than the normal NPC template. It combines NPC and RPG_TEMPLATE, and can be sent a Boolean, `true` if female, `false` if male (but as with NPC you can override that.
+This should be used for all NPCs (including any monsters) rather than the normal NPC template. It combines NPC and RPG_TEMPLATE, and can be sent a Boolean, `true` if female, `false` if male (but as with NPC you can override that).
 
 
