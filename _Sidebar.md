@@ -127,4 +127,4 @@
 * [UNDO](The-UNDO-Command)
 * [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
 * [The Cloak of Darkness](The-Cloak-of-Darkness)
-* [A note about colour](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour)
+* [Testing with Selenium](https://github.com/ThePix/QuestJS/wiki/Testing-With-Selenium)
