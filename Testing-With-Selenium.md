@@ -61,4 +61,4 @@ Selenium gives the option to "asset" or "verify" the current state of the web pa
 When you run a test, Selenium will open a new window, with your web page in it, and repeat what you have just done.
 
 
-_NOTE:_ With Selenium installed in Chrome, I started to get warning in the console. To disable them, in the developer tools, click the cog wheel in the upper right corner, and go down to Sources; disable the options: "Enable javascript source maps" "Enable CSS source maps".
+_NOTE:_ With Selenium installed in Chrome, I started to get warning in the console. To disable them, in the developer tools, click the cog wheel in the upper right corner, and go down to Sources; disable the options: "Enable javascript source maps" "Enable CSS source maps". May need to close Chrome or perhaps just the tab for this to take effect.
