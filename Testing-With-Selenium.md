@@ -52,4 +52,13 @@ Now in your browser, go to [http://localhost:8000/page.html](http://localhost:80
 
 In Chrome, you can access extensions via the jigsaw-piece-shaped icon in the tool bar. Select _Selenium IDE_. Say you want to start a new project, give it a name, and the starting web address, http://localhost:8000/page.html. You should now be recording your first test.
 
-Selenium will record every mouse click and text input. However, you also want it to check the outcome, so right click on what has changed (the new text normally), select _Selenium - Text - Value_, or whatever as appropriate.
+Selenium will record every mouse click and text input. However, you also want it to check the outcome, so right click on what has changed (the new text normally), select _Selenium - Verify - Text_, or whatever as appropriate.
+
+To end the recording, go to the Selenium window and click the stop button (towards the top, far right). To start a new one, click the record button in the same location.
+
+Selenium gives the option to "asset" or "verify" the current state of the web page. The different is what happens if the state is not asit should be. With "assert", it gives up, terminating the test at that point. With verify it notes the failure but continues.
+
+When you run a test, Selenium will open a new window, with your web page in it, and repeat what you have just done.
+
+
+_NOTE:_ With Selenium installed in Chrome, I started to get warning in the console. To disable them, in the developer tools, click the cog wheel in the upper right corner, and go down to Sources; disable the options: "Enable javascript source maps" "Enable CSS source maps".
