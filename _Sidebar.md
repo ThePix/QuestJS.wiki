@@ -106,7 +106,7 @@
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
-* [Emsembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
+* [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 * [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
