@@ -68,6 +68,7 @@ Obviously, if you are using custom file/folder names adjust accordingly. If you 
 
 Optionally, you may want to then delete files from the folders you are not using. This will make you game smaller - though not by much, so arguably not worth the bother. Where it may be significant is the images, videos and sounds folder, if there are files in there you are sure are not used.
 
+You can delete any language files you are not using from the "lang" folder, and any library file not used from "lib" (any starting with an underscore are required, as are any you have included with `settings.libraries.push` in your settings.js file).
 
 ### Beta testing
 
