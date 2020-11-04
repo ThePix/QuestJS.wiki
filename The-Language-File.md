@@ -142,6 +142,8 @@ Because I am building this from the ground up, the values have been designed fro
 
 I have no intention of making error and debugging messages translatable (Quest 5 is the same). I think it more useful to have very specific error messages, rather than a limited number that are translated. Unless there is a bug in your game, the player should not see either when playing a published game, so this should be fine during play, if inconvenient when authoring.
 
+I am aware that there is an issue with clicking an action from an item in the side pane. Currently, the verb is used to find the right command; that will not work if the verb is not in English. This is under consideration.
+
 # Recommended Approach
 
 If you want to translate the language file, I would suggest you start by creating a simple game that will test your translations, and either give it unit tests or a walk-though, so you can quickly go through the responses.
