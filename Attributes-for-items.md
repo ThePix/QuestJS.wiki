@@ -53,15 +53,7 @@ A Boolean. Set to true for if this item has a proper name, to prevent "a" or "th
 
 You can use this to override how Quest adds "a" to an item. By default, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise.
 
-### `getNameModifier(options)`
 
-Gets a string that can be appended to the name in `lang.getName` if the "modified" option is set. In this example, "providing light" is added, in brackets,if the torch is turned on:
-
-```
-  getNameModifier:function(options) {
-    return (this.switchedon ? " (providing light)" : '')
-  },
-```
 
 ### `pronouns`
 
@@ -212,39 +204,6 @@ This could be useful for a lift system. When the player enters the lift, you wan
 
 
 # Other
-
-### `getVerbs()`
-
-Should return a list of verbs to be displayed in the panes. As this is a function, and it can return a list dynamically, depending on the current state of the item (is it currently held? for example).
-
-As an example of a fairly complex system, this is how the verbs for a wearable are handled.
-
-
-```
-  getVerbs:function() {
-    if (!this.isAtLoc(game.player.name)) {
-      return [VERBS.examine, VERBS.take];
-    }
-    else if (this.worn) {
-      if (this.getWearRemoveBlocker(game.player, false)) {
-        return [VERBS.examine];
-      }
-      else {
-        return [VERBS.examine, VERBS.remove];
-      }
-    }
-    else {
-      if (this.getWearRemoveBlocker(game.player, true)) {
-        return [VERBS.examine, VERBS.drop];
-      }
-      else {
-        return [VERBS.examine, VERBS.drop, VERBS.wear];
-      }
-    }
-  },
-```
-
-
 
 ### `scenery'
 
