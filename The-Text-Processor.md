@@ -56,6 +56,14 @@ Some text {rainbow:red:blue:with some not so varied colour}.
 
 Colours must be either standard web colour names or hexadecimal triples; for more on both see [here](https://en.wikipedia.org/wiki/Web_colors). Bear in mind about 5% of the population has some degree of colour-blindness, so choose your colours thoughtfully.
 
+### Blur
+
+You can blur text with the "blur" directive. This requires a number, the degree of blur. A value of 0 will look like normal, 2 or 3 are readable, higher than that, and it will be obscured.
+
+```
+{blur:3:If you were not so drunk you could read this}.
+```
+
 ### Fonts
 
 Use the "font" directive to change the font family.
