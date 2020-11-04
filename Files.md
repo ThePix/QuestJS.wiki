@@ -7,11 +7,11 @@ The top level has the page.html file which is what the player actually sees. You
 * game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder, but need to then change it inside page.html too on line 21. This means you can have several games underdevelopment at once.
 * images: Image files
 * lang: Language files (authors can select the language in settings.js)
-* lib: Other JavaScript files
+* lib: Other JavaScript files. Those that start with an underscore are required, others are optional.
 
 # Architecture
 
-The player types a command or clicks something in the interface, which passes a command string to the parser. The commands feed into the parser, and one is selectyed and passed to the game world. Changes in the game world are reported back to the player via the interface.
+The player types a command or clicks something in the interface, which passes a command string to the parser. The commands feed into the parser, and one is selected and passed to the game world. Changes in the game world are reported back to the player via the interface.
 
 ![](https://raw.githubusercontent.com/ThePix/QuestJS/master/architecture.png)
 
@@ -31,7 +31,7 @@ This is the actual web page. It loads in the other files, and besides that is pr
 
 The CSS styles. These can be edited by uses to change the look-and-feel.
 
-### `lib\io.js`
+### `lib\_io.js`
 
 The JavaScript relating to input and output.
 
@@ -39,17 +39,17 @@ The JavaScript relating to input and output.
 
 Having had a quick read around, I can find no better way to parse player input than searching through an array of commands and testing regexs. JavaScript supports regexs exactly as Quest does (as far as I can tell), so these can be copied straight across. Translating patterns is not straight forward. For example, "get #object#;take #object#" needs to become /^(get|take) (?<object>.*)$/. Tricky if you have multiple objects.
 
-### `lib\parser.js`
+### `lib\_parser.js`
 
 Unlike Quest 5, the parser is context sensitive, and will try to guess what you mean based on the objects present. The parser will get all the commands with a matching Regex, then try and match objects, and score each from that, and will go with the highest scoring. You can add a score to a command to make it higher (or lower) priority.
 
 This is pretty much done. It is (I think) language neutral, using constants defined in "settings.js".
 
-### `lib\commands.js`
+### `lib\_commands.js`
 
 An array of commands. Many of the commands hand off the real work to the item, which is a more object-orientated way (and similar to how verbs work in Quest 5). The `createItem` function therefore gives an item with lots of default "It does not work that way" messages. Adding a template overrides that, to allow the item to perform.
 
-### `lib\command.js`
+### `lib\_command.js`
 
 JavaScript to support functions (such as class definitions).
 
@@ -59,33 +59,33 @@ The world model is a set of objects that define some default behaviour in world.
 
 Objects are referenced by their name attributes, which are strings. References to objects are by the name as a string. The player's current location, for example, is the object's "loc" attribute, as a string.
 
-### `lib\world.js`
+### `lib\_world.js`
 
 Various functions that relate to the world model.
 
-### `lib\templates.js`
+### `lib\_templates.js`
 
 A template is a dictionary (or function that returns a dictionary). Creators can give a template to an object to add default behaviour, such as wearable.
 
-### `lib\defaults.js`
+### `lib\_defaults.js`
 
 The three basis templates; object, item and room.
 
-### `lib\npc.js'
+### `lib\_npc.js'
 
 The NPC template (also TOPIC). Note that this file can be omitted if there are no NPCs in a game (but you would want to also remove it from the list of library files).
 
 # General functions
 
-### `lib\util.js`
+### `lib\_util.js`
 
 Various functions that can be used by any component. Will probably be broken into other files as it gets bigger.
 
-### `lib\text.js`
+### `lib\_text.js`
 
 The text processor.
 
-### `lib\saveload.js`
+### `lib\_saveload.js`
 
 Functions to support saving and loading.
 
@@ -93,7 +93,7 @@ Functions to support saving and loading.
 
 The user can make changes here to modify how the game looks ad plays. Currently allows the panes to be on the right, left or off; the inventories to be set up, the compass rose to be turned off and labels given. Also a setup function where the title and introduction can be defined, as well as other stuff.
 
-### `lib\settings.js`
+### `lib\_settings.js`
 
 Al the default settings.
 
