@@ -1,6 +1,13 @@
-A switchable item can be turned on and off. It is very easy to set up, the template takes a Boolean indicating if it is already turned on.
+A switchable item can be turned on and off. It is very easy to set up, the template takes a Boolean indicating if it is already turned on, and optionally a phrase to add to the name when it is on.
+
+Here are two examples, the first includes the optional phrase. If the player picks up the torch and turns it on, in her inventory is will have "a torch (providing light)". The second has no phrase, as it operates a light hanging from the ceiling.
 
 ```
+createItem("torch", SWITCHABLE(false, 'providing light'), {
+  loc:"shed",
+  examine:"A reliable torch.",
+});
+
 createItem("light_switch", SWITCHABLE(false), {
   loc:"basement",
   examine:"A switch, presumably for the light.",
@@ -9,7 +16,7 @@ createItem("light_switch", SWITCHABLE(false), {
 
 You can test the "switchedon" attribute to determine its state. This is different to Quest 5, where you would have the switch make changes in your game world when it changes state. In Quest 6, only the switch changes, but other objects can refer to that.
 
-Lewt us suppose the switch above is in the basement. By default all rooms are light sources, but we can make that conditional on the switch (the exit has been set up so it can still be used if the room is in darkness):
+So we want to connect the switch above to the room, and have the room only lit when the switch is on. By default all rooms are light sources, but we can make that conditional on the switch (the exit has been set up so it can still be used if the room is in darkness):
 
 ```
 createRoom("basement", {
