@@ -1,0 +1,27 @@
+There are many occasions when it is useful to have a random number, where it is the combination of a safe or used to determine if the player stuck the dragon with the glowing sword of Felduuk.
+
+### random.int(n1, n2)
+
+Returns a random number from 0 to n1 if n2 is omitted, or from n1 to n2, inclusive.
+
+### random.chance(percentile)
+
+Returns `true` _percentile_ out of 100 times, false otherwise.
+
+### random.fromArray(arr, remove)
+
+Returns a random element from the array, or null if it is empty. If `remove` is `true`, the selected element is removed from the array, preventing it being selected a second time.
+
+### random.shuffle(arr)
+
+Returns the given array, in random order using the Fisher-Yates algorithm.
+
+### random.dice(dice)
+
+Returns a random number based on the standard RPG dice notation. For example 2d6+3 means roll two six sided dice and add three. Returns the number if sent a number. It can cope with complex strings such as 2d8-3d6. You can also specify unusual dice, i.e., not a sequence from one to n, by separating each value with a colon, so d1:5:6 rolls a three sided die, with 1, 5 and 6 on the sides. It will cope with any number of parts, so -19+2d1:5:6-d4 will be fine.
+
+### random.prime(number or array)
+
+Loads up a buffer with the given number or array of numbers. The random.int function will grab the first number from the buffer and return that instead of a random number, if there is anything in the buffer. Note that the other random functions all use random.int, so you can use `random.prime` to force any of them to return a certain value (be aware that some may use it several times). Note that there is no checking, so random.int(4) could return 7 or even "seven". It is up to you to ensure the numbers you prime the buffer with make sense.
+
+This is most useful when testing, as you know in advance what the random number will be.
