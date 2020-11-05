@@ -15,7 +15,7 @@ NOTE: _The text processor in Quest 5 has an `eval` directive (you can just use e
 
 # Styling
 
-Styling just changes the appearance of the text, not its content. You can also do this with HTML/CSS, but this is easier and less typing.
+Styling just changes the appearance of the text, not its content. You can also do this with HTML/CSS, but for short sections within a paragrap this is easier and less typing. If you want to change the whole paragraph, you are better off using a CSS class with the [`msg` function](https://github.com/ThePix/QuestJS/wiki/Printing-Text).
 
 Here is a simple example of styling text:
 
