@@ -279,3 +279,32 @@ createItem("book", TAKEABLE(), {
 ```
 
 The alternative is with the "verbFunction" attribute. This must be a function, that takes a list of verbs. You can then add new verbs as the situation dictates - or remove them, if necessary.
+
+# A Note About Name Modifiers
+
+A name modifier is a brief word or phrase that flags the current state of an object. It might flag a hat as "worn" or a torch as "providing light". Templates do this for you in a lot of instances, but you might want to add you own. Just add a "nameModifierFunction" function that accepts a list for the parameter.
+
+```javascript
+createItem("dynamite", TAKEABLE(), {
+  loc:"shed",
+  examine:"A stick of dynamite. Be very careful...",
+  nameModifierFunction:function(list) {
+    if (this.hasBeenLit) list.push('fuse burning')
+  },
+})
+```
+
+The function could also be used to remove modifiers.
+
+You can modify the format of the modifiers but adding your own `util.getNameModifiers` function (say in code.js). This version puts them in square brackets, separated by a vertical bar - all the action takes place in the penultimate line.
+
+```javascript
+util.getNameModifiers = function(item, options) {
+  if (!options.modified) return ''
+  const list = []
+  for (let f of item.nameModifierFunctions) f(item, list)
+  if (item.nameModifierFunction) item.nameModifierFunctions(list)
+  if (list.length === 0) return ''
+  return ' [' + list.join('|') + ']'
+}
+```
