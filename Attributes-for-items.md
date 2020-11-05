@@ -36,6 +36,7 @@ This is what is displayed in the pane on the left. It is not used when trying to
 A [regular expression](Regular-expressions) allowing alternative names to be matched. The parser will consider a match with this or the alias to be good. Otherwise a partial match with the alias will be taken as a lesser match.
 
 A couple of examples; note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
+
 ```
 regex:/^(me|myself|player)$/
 regex:/^(shoe|boot)s?$/
@@ -100,7 +101,7 @@ _Only use this attribute to determine an item's location when you are certain it
 
 Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
 
-```
+```javascript
 createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
   examine: "The door to the garage.",
   alias: "garage door",
@@ -112,7 +113,7 @@ createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
 
 For an item that is everywhere, check if the "room" is actually a room (so it does not appear in the player inventory or containers):
 
-```
+```javascript
 createItem("walls", {
   examine:"They're walls, what are you expecting?", 
   regex:/^wall$/,
@@ -129,7 +130,7 @@ If the parser is asking if the item is there, situation will be `world.PARSER`. 
 
 This example is for a component, which should be present for the parser so the player can interact with it, but not otherwise, as it will be listed as the whole item.
 
-```
+```javascript
   isAtLoc:function(loc, situation) {
     if (situation !== world.PARSER) return false;
     let cont = w[this.loc];
@@ -142,7 +143,7 @@ This example is for a component, which should be present for the parser so the p
 
 This is like isAtLoc, but for complex items. It is used by `isAtLoc`, if it exists, to determine the items location, while `isAtLoc` can worry about the "situation". In the example below, the item is present in every room, but flagged as scenery.
 
-```
+```javascript
 createItem("walls", {
   examine:"They're walls, what are you expecting?", 
   regex:/^wall$/,
@@ -153,7 +154,7 @@ createItem("walls", {
 
 In these two examples, the sky will be in any room flagged at an "exteriorRoom" and sand in any room that starts "beach"; again both are scenery.
 
-```
+```javascript
 createItem("sky", { 
   complexIsAtLoc:function(room_name) {
     return w[room_name].exteriorRoom;
@@ -205,7 +206,7 @@ This could be useful for a lift system. When the player enters the lift, you wan
 
 # Other
 
-### `scenery'
+### `scenery`
 
 Just as with Quest 5, setting this to true makes the object scenery, so it will not appear in a room description (say when the player does LOOK), but the player can still interact with it.
 
@@ -224,7 +225,7 @@ This can be a string or a function, and will be used when an item is looked at.
 
 If this is a function, it can be given two parameters. The first is a Boolean that will be true if this is one of several objects being examined. To allow for that, you should prefix the output with `prefix(item, isMultiple)`, for example like this:
 
-```
+```javascript
 msg(prefix(item, isMultiple) + "A funny-looking thing.");
 ```
 
@@ -236,7 +237,7 @@ Note that by default the "examine" attribute will not be saved. If you want it t
 
 Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if it is a string. You can add it to your own function like this:
 
-```
+```javascript
   examine:function(isMultiple) {
     msg(prefix(this, isMultiple) + "The rope is about 40' long." + this.examineAddendum())
     return true
@@ -263,3 +264,18 @@ A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
 Returns the file name of the item's icon. As this is a function, the name returned could depend on the item state, for example, whether a container is open or closed.
 
+# A Note About Verbs
+
+An item's verbs are the options that appear under it in the list in the side pane. All items have "Examine", and if it has a "use" attribute, it will also have "Use". Templates add others. You can add your own too. There are two techniques. The first is as an array. Use the "heldVerbs", "hereVerbs" and wornVerbs" attributes.
+
+This example will add "Read", but only when the item is held.
+
+```javascript
+createItem("book", TAKEABLE(), { 
+  loc:"lounge",
+  examine:"A leather-bound book.",
+  heldVerbs:["Read"], 
+}
+```
+
+The alternative is with the "verbFunction" attribute. This must be a function, that takes a list of verbs. You can then add new verbs as the situation dictates - or remove them, if necessary.
