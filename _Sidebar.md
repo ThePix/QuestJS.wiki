@@ -22,6 +22,8 @@
 * [Timed events](Timed-events)
 * [Creating objects on the fly](Creating-objects-on-the-fly)
 * [String Functions](String-Functions)
+* [Random Functions](https://github.com/ThePix/QuestJS/wiki/Random-functions)
+* [Array/List Functions](https://github.com/ThePix/QuestJS/wiki/Array-functions)
 * [The `respond` function](The-respond-function)
 * [Other Functions](Other-Functions)
 
