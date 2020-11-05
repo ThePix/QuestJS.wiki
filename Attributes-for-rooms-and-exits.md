@@ -14,12 +14,14 @@ Room names work the same as [item names](https://github.com/ThePix/QuestJS/wiki/
 This can be a string or a function, and will be used when a room is entered.
 
 If it is a single string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing `lang.default_description`. You can add alternative names, too, separated by colons. For example:
-```
+
+```javascript
   new Room("lounge", {
     examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
     east:new Exit('kitchen'),
   }),
 ```
+
 The player will see:
 
 > "A smelly room with an old settee and a tv."
@@ -35,7 +37,7 @@ Note that by default the "desc" attribute will not be saved. If you want it to b
 
 If your description is not a simple string, you can still fake objects in it, just put all the names in an array called "backgroundNames".
 
-```
+```javascript
   new Room("lounge", {
     examine:"A smelly room with an old settee and a tv.",
     east:new Exit('kitchen'),
@@ -53,7 +55,8 @@ Note that the attribute names depend on what you have set in lang.exit_list, whi
 If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard" (you will need to set `settings.custom_exits` to the file name containing the data; see [here](https://github.com/ThePix/QuestJS/wiki/Alternative-directions)).
 
 Create an exit like this:
-```
+
+```javascript
   west:new Exit("lounge"),
   north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
   down:new Exit('basement', {msg:function(isMultiple, char) {
@@ -63,8 +66,8 @@ Create an exit like this:
       msg("You watch " + char.byname({article:DEFINITE}) + " disappear through the trapdoor.");
     }
   }}),
-
 ```
+
 The first example is a simple exit from one room to another. The other two show how an exit can be customised.
 
 The "use" attribute is a script that is run when the player uses the exit. In this case it is set to a built-in function that links it to a door. 
@@ -91,9 +94,9 @@ Functions that run when the player enters or exits a room. Note that the TRANSIT
 
 ### `afterEnterIf()`
 
-A further functions that run when the player enters a room. It is often the case, I have found, that you want a one off-event when the player enters the room, but not necessarily the first time. To handle this you could use `afterEnter()`, checking the condition, and adding a flag to test if it has already happened. Alternatively you can use this.
+A further function that run when the player enters a room. It is often the case, I have found, that you want a one off-event when the player enters the room, but not necessarily the first time. To handle this you could use `afterEnter()`, checking the condition, and adding a flag to test if it has already happened, however, this is perhaps a better alternative.
 
-The attribute should be a dictionary. Each entry in the dictionary should itself be a diction, with a test function and an action function. The "test" function should return `true` when you want the event to trigger. The "action" function should do the work.
+The attribute should be a dictionary. Each entry in the dictionary should itself be a dictionary, with a test function and an action function. The "test" function should return `true` when you want the event to trigger. The "action" function should do the work.
 
 This example has two events, but you can have as many or as few as you like.
 
@@ -133,20 +136,18 @@ Note that the destinations of all the exits for this room will be saved. The onl
 
 # Exits
 
-### `name`
+### `name`, `dir` and `origin`
 
-The destination of the exit. The attribute name is implicit when you create the exit, so do this:
+The destination and direction of the exit. The attributes are implicit when you create the exit, so do this:
 
-```
-  north:new Exit("garage"),
+```javascript
+  new Room("lounge", {
+    examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
+    east:new Exit('kitchen'),
+  }),
 ```
 
-Not this:
-```
-  north:new Exit({name:"garage"},),
-```
-However, it is worth listing as you may need to refer to it later.
-
+... and the "name" attribute will get set to "kitchen", the "dir" to "east" and the "origin" to "lounge".
 
 
 ### `use`
@@ -190,10 +191,3 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
 
 The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
 
-### `origin`
-
-Where the exits comes from, i.e., the location it is part of. This is set automatically.
-
-### `dir`
-
-The direction of the attribute, i.e., the name of the attribute. This is set automatically.
