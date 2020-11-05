@@ -4,7 +4,7 @@ The parser draws on Quest 5 a lot, but does innovate to some degree.
 
 ### No concatenated commands
 
-There will be no facility to concatenate commands, i.e., you will not be able to do GET THE SPADE, THEN GIVE IT TO MARY. Some reasons for that are:
+There is be no facility to concatenate commands, i.e., you will not be able to do GET THE SPADE, THEN GIVE IT TO MARY. Some reasons for that are:
 
 * It is harder to parse multiple commands
 * There is a question of whether turn scripts should run between commands. If so, then the situation could change what the player wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn (though TAKE ALL is just one turn).
@@ -37,9 +37,9 @@ The ALL option excludes scenery items.
 
 If you made a mistake, scroll back through the commands and edit what your previously typed. Its 2018!
 
-### Compass shortcuts
+### Shortcuts
 
-You can use the arrow keys with shift as a short hand for the four cardinal directions, or, with number lock on, all either compass directions on the number pad.
+You can use the arrow keys on the number pad (with number lock on) as a short hand for the compass direction, `-` and `+` for UP and DOWN (this feels right, as the `-` is above the `+`), `/` and `*` for IN and OUT. You can also `5` for LOOK or the dot for WAIT. In "dev" mode, the `0` can be used for TEST, or with Alt and Ctrl for WT A and WT C respectively.
 
 ### Context sensitive
 
