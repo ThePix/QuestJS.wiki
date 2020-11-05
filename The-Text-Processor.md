@@ -5,7 +5,7 @@ The text processor allows authors to put codes in text that will get translated 
 To use the text processor, you can simply add a directive in curly braces in any text that gets displayed. In this simple example (the same one as the Quest 5 documentation in fact), a room description is set to say that room smells only the first time the text is printed:
 
 ```
-This is a small dungeon.{once: There is a bad sell in here.}
+This is a small dungeon.{once: There is a bad smell in here.}
                         ------------------------------------
                          ^^^^
 ```
