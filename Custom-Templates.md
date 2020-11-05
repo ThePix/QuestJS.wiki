@@ -90,3 +90,29 @@ For WEARABLE, we also need a name modifier, so let us add that. It looks very si
     })
   }
 ```
+
+If you are "inheriting" from another template, note that only one `onCreation` will get run. If the original has one and you add one to your own template, only the later will be run. The way around that is to add the original `onCreation` to the dictionary with another name, and have your `onCreation` call that.
+
+Here is an example from the RPG library, which inherits fromthe standard NPC.
+
+```
+const RPG_NPC = function(female) {
+  const res = NPC(female);
+
+  // ...
+  
+  res.oldRpgOnCreation = res.onCreation
+  res.onCreation = function(o) {
+    o.oldRpgOnCreation(o)
+    o.verbFunctions.push(function(o, verbList) {
+      verbList.push(lang.verbs.attack)
+    })
+    o.nameModifierFunctions.push(function(o, list) {
+      if (o.dead) list.push(lang.invModifiers.dead)
+    })
+  }
+  return res;
+}
+```
+
+Note that in the WEARABLE example above, this deliberately replaced the original `onCreation` in TAKEABLE.
