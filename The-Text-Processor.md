@@ -39,6 +39,10 @@ small|80% the size
 tiny|60% the size
 smallcaps|small capitals
 
+### Capitalise
+
+Use `cap` to capitalise the first letter of the text.
+
 ### Colours
 
 You can also use "colour" (or "color") and "back" to set the foreground and background colour, together with a colour.
@@ -246,7 +250,7 @@ This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 ```
 
 
-### Money
+### Money and other numbers
 
 Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the objects selling price is used if held by the player, or the selling price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used (if no price is set you will get an error message). If the object is the player, the player's "money" attribute is used.
 
@@ -257,7 +261,6 @@ The carrot is {money:carrot}
 The carrot is {$:carrot}
 You see {$:12}
 ```
-
 
 # Using Parameters
 
@@ -295,6 +298,10 @@ Simple text: p2=test1
 Simple text: p2=test2(one, two)
 Simple text: p2=It is Kyle reading the book.
 ```
+
+Use `number` or `ordinal` to convert a number to words.
+
+
 
 ### Other directives
 
