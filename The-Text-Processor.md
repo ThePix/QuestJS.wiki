@@ -25,19 +25,20 @@ This text has {i:a section} in italic.
 
 ### Simple styling
 
-directive|effect
----|---
-i|italic
-b|bold
-u|underlined
-s|strike-through
-sup|superscript
-sub|subscript
+directive|effect|example
+---|---|---
+i|italic|_example_
+b|bold|**example**
+u|underlined|___example___
+s|strike-through|~~example~~
+code|mono-spaced font|`example`
+sup|superscript|<sup>example</sup>
+sub|subscript|<sub>example</sub>
 huge|200% the size
 big|150% the size
 small|80% the size
-tiny|60% the size
-smallcaps|small capitals
+tiny|60% the size|<span style="font-size:0.6em;">example</span>
+smallcaps|small capitals|<span style="font-variant:small-caps;">example</span>
 
 ### Capitalise
 
