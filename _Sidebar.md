@@ -114,6 +114,7 @@
 * [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 * [No command line (text input)](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
+* [Changing the player character](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
 
 # Reference
 
