@@ -10,7 +10,7 @@ You also need software to unzip and zip files. On Windows I recommend [7Zip](htt
 
 ### Setting Up
 
-The first step to actually creating a game is getting the files. Go to [this page](https://github.com/ThePix/QuestJS/blob/master/QuestJS-0-1.zip) and click the download button (towards the right, about halfway down).
+The first step to actually creating a game is getting the files. Go to the Code page, linked towards the top, far left of this page (or click [here](https://github.com/ThePix/QuestJS). You will see a longish list of files and folders, look for the QuestJS zip file. Its exact name will depend on what the most recent version is, but it will be something like QuestJS-0-2.zip. Click on the name, and then click the download button (towards the right, about halfway down).
 
 This is the base game in a ZIP file. I suggest you create a new folder; you can then unzip the files into that folder. You should find you now have a "page.html" file, and three folders, "game", "lang" and "lib" (containing 4, 1 and 17 files respectively).
 
