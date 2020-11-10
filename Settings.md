@@ -140,31 +140,7 @@ The "files" array is an array of files specific to your game. By convention, "co
 
 ### Date and time
 
-If you want to track time, you may want to investigate what the options mean [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString).
-
-```
-  settings.dateTime = {
-    year:"numeric",
-    month:"short",
-    day:"2-digit",
-    hour:"2-digit",
-    minute:"2-digit",
-    secondsPerTurn:60,
-    locale:'en-GB',
-    start:new Date('February 14, 2019 09:43:00'),
-  }
-```
-
-The most important one is the start time, which you can set like this:
-
-```
-settings.dateTime.start = new Date('April 14, 2387 09:43:00')
-```
-
-Use the `getDateTime()` function to get the current game time as a string (`game.elapsedTime` is used to record the number of seconds that have passed _in game_ since the game started).
-
-Note that Quest 6 can handle dates about a quarter of a million years into the future or past, beyond that it will become less and less accurate (but may get confused by changes to the calender, for example with the missing days of 1752!).
-
+See [here](https://github.com/ThePix/QuestJS/wiki/Date-and-Time).
 
 ### `setup` and `intro`
 
