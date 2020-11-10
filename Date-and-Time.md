@@ -1,0 +1,210 @@
+Quest tracks time by the second, and by default 60 seconds elapses each turn (change `settings.dateTime.secondsPerTurn` to modify). The total elapsed time is stored in `game.elapsedTime`. To have an action take longer, simply add the extra seconds to `game.elapsedTime` in your command.
+
+For an exit, you can set an "extraTime" attribute, and this will be added to the elapsed time. This is in addition to the usual 60 seconds, and is in seconds, so if it takes ten minutes to walk to the house, it should be set to `9*60` (Quest is perfectly happy to have mathematic expressions as attribute values, and doing so for time can make it more obvious where the number comes from).
+
+You can set the start time like this:
+
+```javascript
+settings.dateTime.start = new Date('April 14, 2387 09:43:00')
+```
+
+Then use `util.getDateTime()` to get the current game time as a string, or the "dateTime" text processor directive.
+
+### Basic Date Formatting
+
+Quest 6 uses the standard JavaScript date formatting, which can be customised by modifying the `settings.dateTime` object. This is an example (note that it sets the start time too, you do not need to do both this _and_ the above).
+
+```javascript
+  settings.dateTime = {
+    year:"numeric",
+    month:"short",
+    day:"2-digit",
+    hour:"2-digit",
+    minute:"2-digit",
+    secondsPerTurn:60,
+    locale:'en-GB',
+    start:new Date('February 14, 2019 09:43:00'),
+  }
+```
+
+You may want to investigate what the options mean [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString).
+
+Note that Quest 6 can handle dates about a quarter of a million years into the future or past, beyond that it will become less and less accurate (but may get confused by changes to the calendar, for example with the missing days of 1752!).
+
+
+### Custom Calendars
+
+If you are setting your game in a fantasy world and you want to track time, you may want to create your own calendar, with its own months and days of the week. This is not trivial; at least some familiarity with JavaScript will be useful. The system is designed to be flexible and comprehensive, with ease of use less of a priority.
+
+With a custom calendar set up, the `util.getDateTime()` function will automatically use that rather than the normal calendar. Plus, you get some bonus options, selectable by sending a dictionary as a parameter. Use "format" to select a format (we will set these up later), use "add" to get a time so many seconds into the future (or past if negative), use "is" for a specific date and time (relative to the game start time).
+
+```javascript
+util.getDateTime({format:'time'})
+util.getDateTime({add:10000000})
+```
+
+These can also be used with the text processor directive, but you have to get the order right: format, is, add. The "format" is set in the first example, "add" in the second (note the extra colons).
+
+```
+It is {dateTime:time}.
+It will be {dateTime:::1000} in 1000 seconds.'))
+```
+
+This cannot cope with negative values by the way - but you can get around that by starting the calendar sufficiently in the past (say 4000 BC), but have the year report relative to your zero (so if the year is less than 4000, report as BC, otherwise as AD). Be careful what happens around the year zero - in our calendar here is no year zero.
+
+
+#### Basic data
+
+Again, it uses the `settings.dateTime` object. We start by giving it some data. I am going to create a standard calendar (but ignoring leap years), as this will hopefully make it clearer what I am doing.
+
+```javascript
+  startTime:1234567890,
+  data:[
+    { name:'second', number:60 },
+    { name:'minute', number:60 },
+    { name:'hour', number:24 },
+    { name:'day', number:365 },
+    { name:'year', number:999999 },
+  ],
+  months:[
+    { name:'January', n:31},
+    { name:'February', n:28},
+    { name:'March', n:31},
+    { name:'April', n:30},
+    { name:'May', n:31},
+    { name:'June', n:30},
+    { name:'July', n:31},
+    { name:'August', n:31},
+    { name:'September', n:30},
+    { name:'October', n:31},
+    { name:'November', n:30},
+    { name:'December', n:31},
+  ],
+  days:['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+```
+
+The "startTime" is the number of second after the calendar started to the start of the game. 
+
+The "data" attribute is an array of time divisions, each has a name and the number of them in the higher division. Thus, for the first the name is "second", the smallest time division we are concerned with, and the number is 60 because there are 60 seconds in a minute. Weeks and months are complicated, so I just do 365 days in a year for now (if I wanted to handle leap years I would stop at days, and sort that out elsewhere). Note that the last entry has a very big number; we never want to have dates that might exceed that.
+
+Then there are two more lists, one defining the months and the other the days of the week. The former also needs the number of days in each month. These are for use later.
+
+#### Formats
+
+You can specify any number of formats. There might be a time you just want the day of the week, and another occasion you just need the time. Each format is an entry in a dictionary. Note that one must be called "def", which will be the default ("default" is a keyword, which is why "def" is used).
+
+In this example only two are set.
+
+```javascript
+  formats:{
+    def:'%dayOfWeek% %dayOfYear%, %year%, %hour%:%minute% %ampm%',
+    time:'%hour%:%minute% %ampm%',
+  },
+```
+
+Each format is a string composed of ordinary characters and function names surrounded by percentage signs. Looking at the time format, this has the "hour" function, followed by a colon, then the "minute" function, a space and then the "ampm" function (which will add either "am" or "pm").
+
+Now we just need to define those functions...
+
+#### Functions
+
+Every function you cite in a format needs to be defined in the functions dictionary.  That means six for the formats above (and that will be pretty typical).
+
+Each should take a dictionary as a parameter and return a string. The dictionary parameter will have a number of entries depending on the "data" attribute we set earlier. In this case these will be "second", "minute", "hour", "day" and year" because these are the names in the `settings.dateTime.data` array.
+
+```javascript
+  functions:{
+    year:function(dict) { return dict.year },
+
+    hour:function(dict) { return dict.hour < 13 ? dict.hour : (dict.hour - 12) },
+
+    minute:function(dict) { return dict.minute < 10 ? '0' + dict.minute : dict.minute },
+
+    dayOfWeek:function(dict) { 
+      return settings.dateTime.days[(dict.day + 365 * dict.year) % settings.dateTime.days.length] 
+    },
+
+    dayOfYear:function(dict) {
+      let day = dict.day
+      for (let el of settings.dateTime.months) {
+        if (el.n > day) return (day + 1) + ' ' + el.name
+        day -= el.n
+      }
+      return 'failed'
+    },
+
+    ampm:function(dict) {
+      if (dict.minute === 0 && dict.hour === 0) return 'midnight'
+      if (dict.minute === 0 && dict.hour === 12) return 'noon'
+      return dict.hour < 12 ? 'am' : 'pm'
+    },
+  },
+```
+
+The first function is the year. This is very easy, it just returns the value of "year" from the dictionary. The hour one is a little more complicated as it has to subtract 12 if this is after midday. The minute one has to add a zero before the number if it is only single digits.
+
+Day of the week has to get the number of days since the calendar began, `(dict.day + 365 * dict.year` and use modulo arithmetic to determine the day of the week, getting the name from the array we set up earlier.
+
+The day of the year goes though each month successively reducing `day` until we find the month it falls in, then returns the resultant number with the month.
+
+Finally "ampm" returns "midnight" or "noon" if it is either specific time or "am" or "pm" depending on the value of "hour".
+
+
+#### Altogether now
+
+Here is what it looks like when completed:
+
+```javascript
+settings.dateTime = {
+  startTime:1234567890,
+  data:[
+    { name:'second', number:60 },
+    { name:'minute', number:60 },
+    { name:'hour', number:24 },
+    { name:'day', number:365 },
+    { name:'year', number:999999 },
+  ],
+  months:[
+    { name:'January', n:31},
+    { name:'February', n:28},
+    { name:'March', n:31},
+    { name:'April', n:30},
+    { name:'May', n:31},
+    { name:'June', n:30},
+    { name:'July', n:31},
+    { name:'August', n:31},
+    { name:'September', n:30},
+    { name:'October', n:31},
+    { name:'November', n:30},
+    { name:'December', n:31},
+  ],
+  days:['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+
+  formats:{
+    def:'%dayOfWeek% %dayOfYear%, %year%, %hour%:%minute% %ampm%',
+    time:'%hour%:%minute% %ampm%',
+  },
+
+  functions:{
+    year:function(dict) { return dict.year },
+    hour:function(dict) { return dict.hour < 13 ? dict.hour : (dict.hour - 12) },
+    minute:function(dict) { return dict.minute < 10 ? '0' + dict.minute : dict.minute },
+    dayOfWeek:function(dict) { 
+      return settings.dateTime.days[(dict.day + 365 * dict.year) % settings.dateTime.days.length] 
+    },
+    dayOfYear:function(dict) {
+      let day = dict.day
+      for (let el of settings.dateTime.months) {
+        if (el.n > day) return (day + 1) + ' ' + el.name
+        day -= el.n
+      }
+      return 'failed'
+    },
+    ampm:function(dict) {
+      if (dict.minute === 0 && dict.hour === 0) return 'midnight'
+      if (dict.minute === 0 && dict.hour === 12) return 'noon'
+      return dict.hour < 12 ? 'am' : 'pm'
+    },
+  },
+}
+```
