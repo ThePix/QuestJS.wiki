@@ -1,4 +1,4 @@
-In this approach to mapping, you create a map in your preferred drawing package, and Quest will display it on the page, with a marker indicating the player position, and controls allowing the player to zoom and scroll.
+In this approach to mapping, you create a map in your preferred drawing package, and Quest will display it on the page, with a marker indicating the player position. The player can use the mouse wheel to scroll in and out, and drag to move. The map will re-centre after every command.
 
 ![quest-alt-map](https://user-images.githubusercontent.com/9852110/97443927-7e648a00-1923-11eb-9501-43618f039fc7.png)
 
@@ -50,15 +50,6 @@ settings.mapStyle = {
   height:'400px',
   'background-color':'#ddd', 
   border:'3px black solid',
-}
-settings.mapArrowsStyle = {
-  fill:'#ffff00', 
-  stroke:'#000000', 
-  'stroke-width':'0.264583px',
-  'stroke-linecap':'butt',
-  'stroke-linejoin':'miter', 
-  'stroke-opacity':0.5, 
-  opacity:0.5
 }
 settings.mapMarker = function(loc) {
   return map.polygon(loc, [
