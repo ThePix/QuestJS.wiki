@@ -47,6 +47,10 @@ Converts the given number to Roman numerals.
 
 Gets the current game date/time as a nicely formatted string. Set up the format in settings.js.
 
+### function displayMoney(n)
+
+Gets the given number as a string formatted as currency. Set up the format in settings.js.
+
 ### function getDir(s)
 
 Converts the string to the standard direction name, so "down", "dn" and "d" will all return "down". Uses the `lang.exit_list` array, so language neutral.
