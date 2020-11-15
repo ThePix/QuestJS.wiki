@@ -144,8 +144,9 @@ The `random` directive will show one of the following options, picked at random:
 ```
 As with Quest 5, The text processor is invoked when text is printed to screen and this means random text will be randomised every time it is printed. That is good if you want some random event to add interest, but not so good if the ball has a random colour each time the player looks at it. In the latter situation, you should invoke the text processor when the item is created, with the `processText` function. This example shows how you could set the examine attribute of a ball:
 
-    examine:processText("The ball is {random:blue:rted:green}.),
-
+```javascript
+examine:processText("The ball is {random:blue:rted:green}.),
+```
 
 ### Images
 
@@ -168,7 +169,7 @@ The `command` directive (or just `cmd`) will add a hyperlink; when clicked it wi
 
 There are a number of directives that are designed to be used with the room template. This is how Quest decides the format for a room description. This is the default, an array of four strings, giving four paragraphs in the description.
 
-```
+```javascript
   roomTemplate:[
     "#{cap:{hereName}}",
     "{terse:{hereDesc}}",
@@ -185,7 +186,7 @@ The third line lists the items here. The `objectsHere` directive means that if n
 
 This offers a lot of flexibility. Here is an alternative version that puts everything in a single paragraph.
 
-```
+```javascript
   roomTemplate:[
     "You are in {hereName}. {terse:{hereDesc}} {objectsHere:You can see {objects} here.} {exitsHere:You can go {exits}.}",
   ],
@@ -272,7 +273,8 @@ You can send a set of parameters to the `msg` function, as a dictionary. The tex
 ### param
 
 The simplest way to use parameters is just to access them via the `param` directive. You can either provide a string, which is used as is; or an object or object name together with an attribute name, to have the attribute inserted.
-```
+
+```javascript
   msg("Here is some {param:my_text}.", {my_text:"interesting text"});
   -> Here is some interesting text.
   msg("Here is a {param:my_item:alias}.", {my_item:"coin"});
@@ -286,7 +288,7 @@ If the attribute is a function, it will be run, and the value returned will be i
 
 This rather contrived example is taken from the unit tests:
 
-```
+```javascript
   w.book.func1 = function() { return "test1" }
   w.book.func2 = function(a, b) { return "test2(" + a + ", " + b + ")" }
   w.book.func3 = function(a) { return "It is " + w[a].alias + " reading the book." }
@@ -308,16 +310,16 @@ Use `number` or `ordinal` to convert a number to words.
 
 Some of the directives already discussed supports params; "show", "money" and the various conditional directives. If the name of the object is actually the name of a parameter, this will be used instead.
 
-```
+```javascript
 msg("{nm:item:the:true} is {$:carrot}", {item:w.carrot})
 ```
 
 
 ### nm and nms
 
-To print the name of an object, use the `nm` directive. Behind the scenes this uses the `byname` function of the object, and you can specify if "the" or "a" should be prepended as required. You can add `true` as a further parameter to have it capitalised, as in the third and fourth examples.
+To print the name of an object, use the `nm` directive. Behind the scenes this uses the `getName` function in lang-en.js (so it is language neutral), and you can specify if "the" or "a" should be prepended as required. You can add `true` as a further parameter to have it capitalised, as in the third and fourth examples.
 
-```
+```javascript
   msg("Here is {nv:my_item:the}.", {my_item:"Kyle"});
   -> Here is Kyle.
   msg("Here is {nv:my_item:the}.", {my_item:"umbrella"});
@@ -330,7 +332,7 @@ To print the name of an object, use the `nm` directive. Behind the scenes this u
 
 To get the possessive form, use `nms`. This will append `'s` to the name, or replace it with "your" or "my" if appropriate.
 
-```
+```javascript
   msg("It is {nms:chr:the} book.", {chr:game.player})
   -> It is your book.
   msg("It is {nms:chr:the} book.", {chr:w.Kyle})
@@ -339,8 +341,9 @@ To get the possessive form, use `nms`. This will append `'s` to the name, or rep
 
 ### cj, nv and pv
 
-To conjugate a verb, use cj (conjugate; which just gives the correct form of the verb), nv (noun-verb; prepends the name of the object to the verb) or pv (pronoun-verb; prepends the correct pronoun to the verb). Add a third parameter, `true, to capitalise.
-```
+To conjugate a verb, use cj (conjugate; which just gives the correct form of the verb), nv (noun-verb; prepends the name of the object to the verb) or pv (pronoun-verb; prepends the correct pronoun to the verb). Add a third parameter, `true`, to capitalise.
+
+```javascript
   // Using the name
   msg("{nv:my_item:be} here.", {my_item:"Kyle");
   -> Kyle is here.
@@ -362,7 +365,7 @@ To conjugate a verb, use cj (conjugate; which just gives the correct form of the
 
 These will produce the pronoun for the given item. You can again add "true" as an additional parameter to capitalise.
 
-```
+```javascript
   msg("Kyle is {pa:my_item} bear.", {my_item:game.player);
   -> Kyle is your bear.
   msg("Kyle is {pa:my_item} bear.", {my_item:"Lara");
@@ -379,7 +382,7 @@ These will produce the pronoun for the given item. You can again add "true" as a
 
 The "pa2" directive expects to be given two items. It will give the possessive adjective on the first object if they use different pronouns, or the possessive form of the name if they use the same pronouns. If that does not make sense, take a look at the examples, which use the same string, but different characters.
 
-```
+```javascript
 msg("'Please stop!' exclaims {nm:chr1:the} when {nv:char:rips} {poss:chr1:chr2} book to shred.", {chr1:w.Kyle, chr2:game.player});
 -> 'Please stop!' exclaims Kyle when you rip his book to shred.
 
@@ -398,7 +401,7 @@ You can add your own text processor directives using the `tp.addDirective` funct
 
 Here is an example:
 
-```
+```javascript
   tp.addDirective("fancy", function(arr, params) {
     return '<span style="font-family:Montserrat">' + arr.join(":") + "</span>"; 
   });
@@ -406,7 +409,7 @@ Here is an example:
 
 Note that the parameter `arr` is joined with colons, as this is how it was broken up. You may want to use the first one to set a value, as in this example:
 
-```
+```javascript
   tp.addDirective("fancy2", function(arr, params) {
     const font = arr.shift();
     return '<span style="font-family:' + font + '">' + arr.join(":") + "</span>"; 
@@ -415,7 +418,7 @@ Note that the parameter `arr` is joined with colons, as this is how it was broke
 
 This example calls a function; if the function returns true, the second section is shown, otherwise the third is.
 
-```
+```javascript
 tp.addDirective("cloakHere", function(arr, params) {
   return cloakHere() ? arr[0] : arr[1]
 });
@@ -423,7 +426,7 @@ tp.addDirective("cloakHere", function(arr, params) {
 
 You can use this to do anything. It could just insert a standard piece of text, similar to a macro. as such, this is currently the way to do "eval" in the quest 5 text processor (JavaScript can handle `eval` but it is considered insecure, so I am trying to avoid it).
 
-```
+```javascript
   tp.addDirective("title", function(arr, params) {
     return TITLE; 
   });
@@ -449,11 +452,13 @@ These two are the same:
 ```
 
 You can mix both types. In this example, the description only includes the clock if the clock's display attribute is equal to the DSPY_SCENERY. We need to insert that value into the text processor command.
-```
+
+```javascript
 createRoom("kitchen", {
   desc:`A clean room{if:clock:display:${DSPY_SCENERY}:, a clock hanging on the wall}.`,
 ...
 ```
+
 The clock is scenery until picked up. At that point it stops being part of the room description.
 
 Note that JavaScript string interpolation will happen when the string is created; the text processor does its magic when the string is displayed. We need to use the text processor in that last example because the string is created at the start of the game, and we need it to change depending on the game state at the time it is used. `DSPY_SCENERY`, however, is a constant, so we can safely have that set in stone when the game starts.
