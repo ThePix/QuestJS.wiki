@@ -2,46 +2,14 @@ You can customise the UI in two places. The first is "styles.css", which has the
 
 The "styles.css" file is discussed [here](Styling).
 
-The second is the "settings.js" file, which controls whether the various elements are displayed and the actual text that will appear there (and other things unrelated to the interface.
-
-
-### Side Pane
-
-```
-settings.panes = 'Left'
-settings.compass = true
-symbolsForCompass = true
-settings.statusPane = "Status"
-settings.statusWidthLeft = 120
-settings.statusWidthRight = 40
-settings.status = [
-  function() { return "<td>Health points:</td><td>" + game.player.hitpoints + "</td>"; },
-]
-settings.inventories = [
-  {name:'Items Held', alt:'itemsHeld', test:util.isHeldNotWorn, getLoc:function() { return game.player.name; } },
-  {name:'Items Worn', alt:'itemsWorn', test:util.isWorn, getLoc:function() { return game.player.name; } },
-  {name:'Items Here', alt:'itemsHere', test:util.isHere, getLoc:function() { return game.player.loc; } },
-]
-```
-
-The `panes` value can be set to "left", "right" or "none". If set to anything else, the panes will be hidden, but still get drawn. Setting the value to "none" stops them getting drawn at all, so will be faster (though doubtful anyone will notice).
-
-The `compassPane` value turns the compass on or off. Set `symbolsForCompass` to true to have arrows, etc. instead of characters in the compass rose.
-
-The `statusPane` value sets the name of the status pane. Set to `false` to turn it off. The status values will be set out in a table to keep values neatly aligned, use `statusWidthLeft` and `statusWidthRight` to adjust the column widths.
-
-The "status" value is an array of functions, where each function should return an HTML string defining two TD elements, the name and the value (this will get inserted into a TR, so the `<tr>` tags should not be included).
-
-The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories.
-
-Note that the default help command will modify its text based on these settings, so it will be automatically customised for your game.
+The second is the "settings.js" file, which controls whether the various elements are displayed and the actual text that will appear there (and other things unrelated to the interface. Other options in the "settings.js" file are discussed [here](Settings).
 
 
 ### Main Pane
 
 These are pretty self-explanatory.
 
-```
+```javascript
 settings.textInput = true       // player types commands
 settings.cursor = ">"           // prompt for the commands
 settings.cmdEcho = true         // input commands are repeated on screen
@@ -51,7 +19,7 @@ settings.typewriterDelay = 25
 
 This less so:
 
-```
+```javascript
 settings.roomTemplate = [
   "{hereDesc}",
   "{objectsHere:You can see {objects} here.}",
@@ -63,7 +31,7 @@ This defines what the player sees on entering a room (or typing LOOK). Each entr
 
 This alternative adds the room name as a heading, allows TERSE/BRIEF and VERBOSE to control the room description, and has no exit list.
 
-```
+```javascript
 settings.roomTemplate = [
   "#{cap:{hereName}}",
   "{terse:{hereDesc}}",
@@ -71,14 +39,109 @@ settings.roomTemplate = [
 ]
 ```
 
-Other options in the "settings.js" file are discussed [here](Settings).
+
+### Side Pane
+
+```javascript
+settings.panes = 'left'
+settings.compass = true
+symbolsForCompass = true
+settings.inventories = [
+  {name:'Items Held', alt:'itemsHeld', test:util.isHeldNotWorn, getLoc:function() { return game.player.name; } },
+  {name:'Items Worn', alt:'itemsWorn', test:util.isWorn, getLoc:function() { return game.player.name; } },
+  {name:'Items Here', alt:'itemsHere', test:util.isHere, getLoc:function() { return game.player.loc; } },
+]
+```
+
+The `panes` value can be set to "left", "right" or "none". If set to anything else, the UI will not get drawn properly (and an error message will appear in the console telling you). Setting the value to "none" stops them getting drawn at all, so will be faster (though doubtful anyone will notice).
+
+The `compassPane` value turns the compass on or off. Set `symbolsForCompass` to true to have arrows, etc. instead of characters in the compass rose.
+
+The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories.
+
+Note that the default help command will modify its text based on these settings, so it will be automatically customised for your game.
+
+
+### Status Attributes
+
+Adding status attributes is quite unlike Quest 5. Rather than flag an attribute of the game or player as a status attribute, we set up an array of functions; each function can display anything from the game.
+
+```javascript
+settings.statusPane = "Status"
+settings.statusWidthLeft = 120
+settings.statusWidthRight = 40
+settings.status = [
+  function() { return "<td>Health points:</td><td>" + game.player.hitpoints + "</td>"; },
+]
+```
+
+The `settings.statusPane` value sets the name of the status pane; if set to `false` the status pane will be turned off.
+
+The status values will be set out in a table to keep values neatly aligned, use `settings.statusWidthLeft` and `settings.statusWidthRight` to adjust the column widths. Unless you have changed the width of the side pane, these should add up to 160.
+
+The `settings.status` value is an array of functions, where each function should return an HTML string defining two TD elements, the name and the value (this will get inserted into a TR, so the `<tr>` tags should not be included). The HTML, then, might look like this:
+
+```javascript
+<td>Health points:</td><td>14</td>
+```
+
+Although this is more complicated than the Quest 5 version, it is far more flexible, and if you want to do something that is not just a simple number it will be more straightforward. For example, you might want to report the player status as a phrase, without a label. Just return the value in a single table cell set to span two columns.
+
+```javascript
+  function() { return '<td colspan="2">' + game.player.status + "</td>" },
+```
+This example will show both the current hits and maximum hits.
+
+```javascript
+  function() { return "<td>Health points:</td><td>" + game.player.hitpoints + "/" + game.player.maxhitpoints + "</td>" },
+```
+
+You could even change the background colour to red when hits go below 20%.
+
+```javascript
+  function() { return '<td>Health points:</td><td' + (game.player.hitpoint / game.player.maxhitpoints < 0.2 ? ' style="background:red"' : '') + '>' + game.player.hitpoints + "/" + game.player.maxhitpoints + "</td>" },
+```
+
+This is getting more complicated, and it might be better to move the work to the player object. Give the player a "getHitsStatus" attribute:
+
+```javascript
+  getHitsStatus:function() {
+    let s = '<td>Health points:</td><td'
+    if (game.player.hitpoint / game.player.maxhitpoints < 0.2) s += ' style="background:red"'
+    s += '>' + game.player.hitpoints + "/" + game.player.maxhitpoints + "</td>"
+    return s
+  }
+
+Call that in the status array:
+
+```javascript
+settings.status = [
+  function() { return player.getHitsStatus() },
+]
+```
+
+
+This example adds a dollar sign before and a "k" after the value.
+
+```javascript
+  function() { return "<td>Bonus:</td><td>$" + game.player.bonus + "k</td>" },
+```
+
+Or better, use the `displayMoney` function.
+
+```javascript
+  function() { return "<td>Bonus:</td><td>" + displayMoney(game.player.bonus) + "</td>" },
+```
+
+
+_Note:_ The status pane does not use the text processor
+
 
 ### Further UI Options
 
 You can add a function called `settings.customUI` to add additional features to the page. This example adds another `div` that shows the player's health graphically. This could be positioned using CSS in the styles.css file (you cannot position using JavaScript in this function as it is called before the page has been fully created). This needs to go in setting.js so it is set up before the UI is created (in io.js).
 
-
-```
+```javascript
 settings.customUI = function() {
   document.writeln('<div id="rightpanel" class="sidepanes sidepanesRight">');
   document.writeln('<div id="rightstatus">');
@@ -93,15 +156,10 @@ settings.customUI = function() {
 
 What it does is use `document.writeln` to add additional HTML to the page. It adds a new DIV element containing all the things we want. It uses the existing CSS classes "sidepanes" and "sidepanesRight", the latter styles it like the standard side panes, the latter positions it on the right.
 
-You can add a function, `settings.updateCustomUI`, to have Quest update you UI each turn, for example, to set the value of the player's health in the indicator.
+You can add a function, `settings.updateCustomUI`, to have Quest update your UI each turn, for example, to set the value of the player's health in the indicator.
 
-```
+```javascript
 settings.updateCustomUI = function() {
   $('#hits-indicator').css('padding-right', 120 * game.player.health / game.player.maxHealth);
 };
 ```
-
-
-### Other Miscellaneous Options
-
-You can use `settings.afterLoad` to have something happen after a game is saved or loaded. This can be useful if your custom UI needs updating.
