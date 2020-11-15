@@ -25,71 +25,6 @@ Basic info about your game. Note that the first two are required (there is no de
 The "warnings" setting is useful for players who might have issues with certain games (for example, a description of a lavish meal might upset someone with an eating disorder, and graphics depictions of violence or sex should definitely be mentioned). Players can choose to use the WARNING command to see this information. You may also want to include further warnings that show automatically when your game starts in more extreme cases. I appreciate this is somewhat subjective.
 
 
-### Side Pane
-
-```
-settings.panes = 'Left'
-settings.compass = true
-symbolsForCompass = true
-settings.statusPane = "Status"
-settings.statusWidthLeft = 120
-settings.statusWidthRight = 40
-settings.status = [
-  function() { return "<td>Health points:</td><td>" + game.player.hitpoints + "</td>"; },
-]
-settings.inventories = [
-  {name:'Items Held', alt:'itemsHeld', test:util.isHeldNotWorn, getLoc:function() { return game.player.name; } },
-  {name:'Items Worn', alt:'itemsWorn', test:util.isWorn, getLoc:function() { return game.player.name; } },
-  {name:'Items Here', alt:'itemsHere', test:util.isHere, getLoc:function() { return game.player.loc; } },
-]
-```
-
-The `panes` value can be set to "left", "right" or "none". If set to anything else, the panes will be hidden, but still get drawn. Setting the value to "none" stops them getting drawn at all, so will be faster (though doubtful anyone will notice).
-
-The `compassPane` value turns the compass on or off. Set `symbolsForCompass` to true to have arrows, etc. instead of characters in the compass rose.
-
-The `statusPane` value sets the name of the status pane. Set to `false` to turn it off. The status values will be set out in a table to keep values neatly aligned, use `statusWidthLeft` and `statusWidthRight` to adjust the column widths.
-
-The "status" value is an array of functions, where each function should return an HTML string defining two TD elements, the name and the value (this will get inserted into a TR, so the `<tr>` tags should not be included).
-
-The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories.
-
-Note that the default help command will modify its text based on these settings, so it will be automatically customised for your game.
-
-
-### Main Pane
-
-These are pretty self-explanatory.
-
-```
-settings.textInput = true       // player types commands
-settings.cursor = ">"           // prompt for the commands
-settings.cmdEcho = true         // input commands are repeated on screen
-settings.typewriter = false     // if true there is a delay between each character when text is printed
-settings.typewriterDelay = 25
-```
-
-This less so:
-
-```
-settings.roomTemplate = [
-  "{hereDesc}",
-  "{objectsHere:You can see {objects} here.}",
-  "{exitsHere:You can go {exits}.}",
-]
-```
-
-This defines what the player sees on entering a room (or typing LOOK). Each entry in the array will be a paragraph of text, and they all use the text processor. The first line gives the description for the room (the text processor directive `hereDesc` should not be used in any other context). The second line is a list of objects here, the third line a list of possible exits (but the text processor directives mean that these are only used if there is something to list).
-
-This alternative adds the room name as a heading, allows TERSE/BRIEF and VERBOSE to control the room description, and has no exit list.
-
-```
-settings.roomTemplate = [
-  "#{cap:{hereName}}",
-  "{terse:{hereDesc}}",
-  "{objectsHere:You can see {objects} here.}",
-]
-```
 
 
 ### Game play settings
@@ -136,6 +71,10 @@ settings.files = ["code", "data"] // Additional files to load
 "customLibraries" allows you to add custom libraries to your game. A library is a set of files (or just one) that might be used across multiple games, possibly shared with other authors. Each entry in the array should be a dictionary with a "folder" entry, a string, and a "files" entry, an array of filenames.
 
 The "files" array is an array of files specific to your game. By convention, "code.js" has functions, commands and other stuff, while "data.js" has all the objects, but you may want to add other files (I like to have one for NPCs for example).
+
+### The User Interface
+
+See [here](https://github.com/ThePix/QuestJS/wiki/The-UI).
 
 
 ### Date and time
