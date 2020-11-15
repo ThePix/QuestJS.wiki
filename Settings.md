@@ -88,6 +88,8 @@ These are used when the game starts, if set. "setup" must be a function, and "in
 To see how to create a dialog box at start up for character creation, see [here](Character-Creation).
 
 
+
+
 ### Development settings
 
 Useful when writing your game.
@@ -103,3 +105,7 @@ When "reportAllSvg" is `true`, the draw function will output the raw SVG to the 
 
 Set "test" to `true` to allow unit testing (see [here](https://github.com/ThePix/QuestJS/wiki/Unit-testing)).
 
+
+### Other Miscellaneous Options
+
+You can use `settings.afterLoad` to have something happen after a game is saved or loaded. This can be useful if your custom UI needs updating.
