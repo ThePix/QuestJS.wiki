@@ -1,13 +1,19 @@
 The system is made up of numerous files in a number of folders.
 
-# Folders
+# Base file
 
 The top level has the page.html file which is what the player actually sees. You can rename this to whatever you like (if you upload to textadventures.co.uk, the site seems to find it whatever).
 
-* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder, but need to then change it inside page.html too on line 21. This means you can have several games underdevelopment at once.
-* images: Image files
+# Folders
+
+* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder name, but need to then change it inside page.html too on line 21. This means you can have several games under development at once.
+* images: Image files*
+* audio: Sound files*
+* video: Video files* (to be implemented!)
 * lang: Language files (authors can select the language in settings.js)
 * lib: Other JavaScript files. Those that start with an underscore are required, others are optional.
+
+*These folders are optional. You can change their names, but must also set the new name in setting.js; `settings.imagesFolder`, `settings.soundsFolder` or `settings.videosFolder`.
 
 # Architecture
 
@@ -17,9 +23,9 @@ The player types a command or clicks something in the interface, which passes a 
 
 # User Interface
 
-This is where I started, and is pretty much done. It originally used AngularJS, but I ran into problems, and was using it for so little, it was easier to remove it. It does use JQuery.
+This is where I started, and is pretty much done. It originally used AngularJS, but I ran into problems and was using it for so little, and I decided it was easier to remove it. It does use JQuery.
 
-The panes can be switch or removed, the inventories modified, the compass turned off and the command line turned off in the settings file (see below). You can scroll back though your previous commands. Shift-arrow will move you in the compass direction.
+The panes can be removed, the inventories modified, the compass turned off and the command line turned off in the settings file (see below). You can scroll back though your previous commands. Shift-arrow will move you in the compass direction.
 
 Should be entirely language neutral.
 
