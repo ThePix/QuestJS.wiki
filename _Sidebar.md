@@ -115,6 +115,7 @@
 * [No command line (text input)](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
 * [Changing the player character](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
+* [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
 
 # Reference
 
