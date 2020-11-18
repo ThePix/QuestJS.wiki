@@ -8,7 +8,22 @@ You can set the start time like this:
 settings.dateTime.start = new Date('April 14, 2387 09:43:00')
 ```
 
-Then use `util.getDateTime()` to get the current game time as a string, or the "dateTime" text processor directive.
+Then use `util.getDateTime()` to get the current game time as a string, or the "dateTime" text processor directive. If you want the actual data, it is more convenient to use `util.getDateTimeDict()`, which will return the time as a dictionary, like this:
+
+```
+{
+  date: 14
+  hour: 13
+  minute: 31
+  month: "February"
+  second: 0
+  weekday: "Thursday"
+  year: 2019
+}
+```
+
+You can then do as you like with the data.
+
 
 ### Basic Date Formatting
 
@@ -32,11 +47,19 @@ You may want to investigate what the options mean [here](https://developer.mozil
 Note that Quest 6 can handle dates about a quarter of a million years into the future or past, beyond that it will become less and less accurate (but may get confused by changes to the calendar, for example with the missing days of 1752!).
 
 
+### The `hour` text processor directive
+
+If you are tracking time, it can be useful to have descriptions change depending on the time of day. To facilitate this, there is the `hour` text processor directive. This requires 3 parameters; the start hour, the end hour, and the string to print if it is between the two.
+
+```
+The market square is large. {hour:0:8:It is quiet this early in the morning}{hour:9:17:It is busy}{hour:17:24:Despite the market being closed, they are still many people around}.
+```
+
 ### Custom Calendars
 
 If you are setting your game in a fantasy world and you want to track time, you may want to create your own calendar, with its own months and days of the week. This is not trivial; at least some familiarity with JavaScript will be useful. The system is designed to be flexible and comprehensive, with ease of use less of a priority.
 
-With a custom calendar set up, the `util.getDateTime()` function will automatically use that rather than the normal calendar. Plus, you get some bonus options, selectable by sending a dictionary as a parameter. Use "format" to select a format (we will set these up later), use "add" to get a time so many seconds into the future (or past if negative), use "is" for a specific date and time (relative to the game start time).
+With a custom calendar set up, the `util.getDateTime()` and `util.getDateTimeDict()` functions will automatically use that rather than the normal calendar. Plus, you get some bonus options, selectable by sending a dictionary as a parameter. Use "format" to select a format (we will set these up later), use "add" to get a time so many seconds into the future (or past if negative), use "is" for a specific date and time (relative to the game start time).
 
 ```javascript
 util.getDateTime({format:'time'})
