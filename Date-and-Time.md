@@ -24,6 +24,18 @@ Then use `util.getDateTime()` to get the current game time as a string, or the "
 
 You can then do as you like with the data.
 
+As Quest works in seconds, it is often useful to convert a number of days, hours, minutes and seconds to just seconds. The `util.seconds` funmction does just that. The `util.elapsed` function returns true if that number of second has elapsed in the game.
+
+```
+util.seconds(30, 4)    // get the number of seconds in four and a half minutes
+util.seconds(0, 0, 3)    // get the number of seconds in 3 hours
+util.seconds(0, 0, 0, 1)    // get the number of seconds in 1 day
+
+util.elapsed(30, 4)    // true if four and a half minutes (or more) has elapsed
+util.elapsed(0, 0, 3)    // true if three hours (or more) has elapsed
+util.elapsed(0, 0, 0, 1)    // true if one day (or more) has elapsed
+```
+
 
 ### Basic Date Formatting
 
@@ -231,3 +243,5 @@ settings.dateTime = {
   },
 }
 ```
+
+You can add your own `util.seconds` function by setting `settings.dateTime.convertSeconds`. The `util.elapsed` function will then use that to work correctly with the new time scheme. That said, I am doubtful messing with the time is a good idea, as it will be too disorientating for the player.
