@@ -8,7 +8,7 @@ JavaScript has some important differences if you are used to ASL, the coding lan
 
 ASL is a somewhat cut down language, and as it runs on top of the Quest player, you do not have access to everything, so is a little limited. One of the biggest limitations is that you cannot pass parameters to a script or return a value (well, you can, using delegates, but the editor does not support it, so it is a bad idea).
 
-JavaScript is a fully-fledge programming language, and as _everything_ is written in JavaScript, you have access to _everything_. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
+JavaScript is a fully-fledge programming language, and as _everything_ in Quest 6 is written in JavaScript, you have access to _everything_. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
 
 The basic structure of an ASL script will be the same in JavaScript; the order of each line, the arrangement of blocks and loops. Also, `if` and `else` are used the same.
 
@@ -30,7 +30,7 @@ The issue to be aware of is division, as the result of dividing an `int` by an `
 
 To convert back to a whole number used one of these:
 
-```
+```javascript
 Math.round(5.5)    // round to the nearest whole number, or the greater number if 0.5
 Math.round(-5.5)   // so these would be 6 and -5
 
@@ -45,7 +45,7 @@ Math.ceiling(-5.5)   // so these would be 6 and -5
 
 In JavaScript you have to declare a variable before you use. If it is going to change, use `let`, if it is not going to change, use`const`.
 
-```
+```javascript
 const height = obj.getHeight()  // height cannot change
 let n                           // n can change
 n = height + 4                  // so now n changes
@@ -64,7 +64,7 @@ I started putting a semi-colon at the end of each line, but they are optional, s
 
 If you have two statements on the same line, then you do need a semi-colon to separate them, but really this is to be avoided anyway. 
 
-You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue. The only time there seems to be an issue is with lines that start with `(` or `[`, so be aware of that, and recognise that you are very unlikely to do that.
+You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue. The only time there seems to be an issue is with lines that start with `(` or `[`, so be aware of that, and recognise that you are very unlikely to ever do that - I never have.
 
 
 ### Testing equality and inequality
@@ -78,9 +78,9 @@ if (height <> 12) {
 
 ```
 
-Most modern programming languages use two equals signs to differentiate from when you are assigning a value, and an exclamation mark and equals sign for "not equals". JavaScript is the same, but will first try to "coerce" the types, which can give some unexpected behaviour. It is safer to use three equals signed:
+Most modern programming languages use two equals signs to differentiate from when you are assigning a value, and an exclamation mark and equals sign for "not equals". JavaScript is the same, but will first try to "coerce" the types, which can give some unexpected behaviour. It is safer to use three equals signs:
 
-```
+```javascript
 if (height === 12) {
 
 if (height !== 12) {
@@ -94,12 +94,30 @@ or      ||
 not     !
 ```
 
+JavaScript considers several value to be false, besides actual `false`. That is to say, the `if` statement below will fail if `n` evaluates to any of these.
+
+```javascript
+if (n) msg("This is true")
+```
+
+These so=called "falsy" values are:
+
+```javascript
+false
+null
+undefined
+0
+''
+NaN
+```
+
+A variable that has not been given a value is `undefined`, as is any attribute that has not been set or even does not exist (in effect). A mathematical expression that used a value that was not a number will result in `NaN`.
 
 ### Strings
 
 As in ASL, a string can be denoted by double quotes, but you can also use singles - as long as they are the same at both ends. This allows you to include quotes in your string.
 
-```
+```javascript
 s = "Strings with double quotes are cool, aren't they?"
 s = '"No!" she said emphatically.'
 ```
@@ -108,21 +126,24 @@ s = '"No!" she said emphatically.'
 ### Get and Has functions
 
 ASL has a bunch of functions for checking if an object has a certain attribute or to get its value.
+
 ```
 if (HasString(table, "alias")) {
   msg(GetString(table, "alias"))
 }
 ```
+
 In JavaScript you can just access it directly. If you are not worried about what type the attribute is, you just want to know if it exists:
-```
+
+```javascript
 if (w.table.alias) {
   msg(w.table.alias)
 }
 ```
 
-That said, it the attribute "alias" could be zero or false, be aware that JavaScript will treat these as not existing. If that is possible, and you want to know if the attribute exists, check against whether it is undefined.
+That said, if the attribute "alias" could be zero or false, be aware that JavaScript will treat these as not existing. If that is possible, and you want to know if the attribute exists, check against whether it is undefined.
 
-```
+```javascript
 if (w.table.alias !== undefined) {
   msg(w.table.alias)
 }
@@ -130,13 +151,13 @@ if (w.table.alias !== undefined) {
 
 If you need to ensure the type of the attribute, use `typeof`:
 
-```
+```javascript
 if (typeof w.table.alias === 'string') {
   msg(w.table.alias)
 }
 ```
 
-In ASL you would probably not use GetString as you can use the . operator there too (the function exists for the visual editor), however it is common to use GetBoolean as that handles the case where the attribute does not exist.
+In ASL you would probably not use GetString as you can use the `.` operator there too (the function exists for the visual editor), however it is common to use GetBoolean as that handles the case where the attribute does not exist.
 
 ```
 if (GetBoolean(table, "smashed")) {
@@ -146,18 +167,24 @@ if (GetBoolean(table, "smashed")) {
 
 Not a problem in JavaScript, as a missing attribute is the same as one set to false inside an `if` statement.
 
-```
+```javascript
 if (w.table.smashed)) {
   msg(w.table.alias))
 }
 ```
 
+However, if you need to tet if the attribute has been set to false, rather than not existing, you need to do this:
 
+```javascript
+if (w.table.smashed !== false)) {
+  msg(w.table.alias))
+}
+```
 
 
 ### Dictionaries and lists
 
-_Lists are usually called arrays, but I will stick to the Quest 5 terminology here._
+_Lists are usually called arrays, but I will stick to the Quest 5 terminology here (is some languages they are quite different things)._
 
 Dictionaries and lists are built in to JavaScript, making them easier to use, but somewhat different to ASL. Here is the ASL to create a list and a dictionary, in each case adding three items, then printing the first.
 
@@ -177,7 +204,7 @@ msg(StringDictionaryItem(myDictionary, "first")
 
 In JavaScript:
 
-```
+```javascript
 const myList = []
 mylist.push("one")
 mylist.push("two")
@@ -193,7 +220,7 @@ msg(myDictionary["first"])
 
 Or even quicker:
 
-```
+```javascript
 const myList = ["one", "two", "three"]
 msg(mylist[0])
 
@@ -223,14 +250,14 @@ for (i, 3, 7, 2) {
 
 In JavaScript it looks like this, which is more complicated, but more flexible:
 
-```
+```javascript
 for (let i = 3; i <= 7; i += 2) {
   msg(i)
 }
 ```
 
 The `for` statement has three parts:
-```
+```javascript
 let i = 3   // Initialisation: declare a variable i and set to 3
 i <= 7      // Condition: continue while i is 7 or less
 i += 2      // Step: after each iteration add 2
@@ -249,7 +276,7 @@ foreach (key, myDictionary) {
 
 JavaScript use `for`, but in a different format. Note that you have to use `of` for a list and `in` for a dictionary.
 
-```
+```javascript
 for (let s of myList) {
   msg(s)
 }
@@ -270,7 +297,7 @@ player.money = player.money - item.price
 
 In JavaScript you can also do this:
 
-```
+```javascript
 player.money -= item.price
 ```
 
@@ -287,7 +314,7 @@ player.counter = player.counter - 1
 
 In JavaScript:
 
-```
+```javascript
 player.counter--
 ```
 
@@ -313,7 +340,7 @@ switch (s) {
 
 In JavaScript, less curly braces, but more colons and the word `break` after each script:
 
-```
+```javascript
 switch (s) {
   case ("cat"):
     msg("It's a cat!")
@@ -336,13 +363,13 @@ ASL has some special commands to run scripts, `do` for a script attached to an o
 
 In JavaScript that is not necessary, you just call the function.
 
-```
+```javascript
   myObject.specialscript()
 ```
 
 This makes it very easy to pass parameters to a script. In ASL you need to put them into a dictionary first. It also means you can get a return value from a script, something that requires delegates in ASL.
 
-```
+```javascript
   const result = myObject.specialscript(4, player)
 ```
 
@@ -365,7 +392,7 @@ set(myObject, att, 14)
 
 In Quest 6
 
-```
+```javascript
 w.myObject.size = 7
 const att = "count"
 w.myObject[att] = 14
