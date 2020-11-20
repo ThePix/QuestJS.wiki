@@ -69,6 +69,12 @@ util.elapsed(0, 0, 3)    // true if three hours (or more) has elapsed
 util.elapsed(0, 0, 0, 1)    // true if one day (or more) has elapsed
 ```
 
+If you prefer to use actual times, use the `util.isAfter` function. This can be sent a full date and time, in which case it will return `true` if he game time is after that moment, or just a time in 24 hour clock, and then it will return `true` it it is later than that time, regardless of the date.
+
+```
+if (util.isAfter('February 14, 2019 09:43:00')) msg("Since the explosion, the shed is just a pile of rubble.")
+if (util.isAfter('0903') && !util.isAfter('1718')) msg("The shop is currently open.")
+```
 
 
 ### The `hour` text processor directive
@@ -263,14 +269,12 @@ You can add your own `util.seconds` function by setting `settings.dateTime.conve
 
 The `dateTime` directive will work fine. The `hour` text directive will work with custom date-times as long as there is an "hour" entry in the data list. 
 
-The functions `util.getDateTimeDict` and `util.getDateTime` will both work as expected. If your have set up seconds, minutes and hours as normal, then `util.seconds` and `util.elapsed` functions will also work okay. If you have a custom time system you will need to define a `settings.dateTime.convertSeconds` function. This example has 100 seconds in a minute, 100 minutes in an hour and 10 hours in a day.
+The functions `util.getDateTimeDict` and `util.getDateTime` will both work as expected. The `util.isAfter` function will _not_ work.
+
+If your have set up seconds, minutes and hours as normal, then `util.seconds` and `util.elapsed` functions will also work okay. If you have a custom time system you will need to define a `settings.dateTime.convertSeconds` function. This example has 100 seconds in a minute, 100 minutes in an hour and 10 hours in a day.
 
 ```
 settings.dateTime.convertSeconds = function(seconds, minutes = 0, hours = 0, days = 0) {
   return ((((days * 10) + hours) * 100) + minutes) * 100 + seconds
 }
 ```
-
-
-
-settings.dateTime.convertSeconds(seconds, minutes, hours, days)
