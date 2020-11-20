@@ -1,6 +1,9 @@
-Quest tracks time by the second, and by default 60 seconds elapses each turn (change `settings.dateTime.secondsPerTurn` to modify). The total elapsed time is stored in `game.elapsedTime`. To have an action take longer, simply add the extra seconds to `game.elapsedTime` in your command.
+Quest tracks time by the second, and by default 60 seconds elapses each turn (change `settings.dateTime.secondsPerTurn` to modify). The total elapsed time is stored in `game.elapsedTime`.
 
-For an exit, you can set an "extraTime" attribute, and this will be added to the elapsed time. This is in addition to the usual 60 seconds, and is in seconds, so if it takes ten minutes to walk to the house, it should be set to `9*60` (Quest is perfectly happy to have mathematic expressions as attribute values, and doing so for time can make it more obvious where the number comes from).
+Note that Quest 6 can handle dates about a quarter of a million years into the future or past, beyond that it will become less and less accurate. That said, I do not think it can handle anomalies, for example the missing days of 1752, and I suspect it will assume the Gregorian calendar for earlier dates, even though the Julian calendar was used prior to 1582, so may get the day of the week wrong for earlier dates. 
+
+
+### Setting up
 
 You can set the start time like this:
 
@@ -24,18 +27,6 @@ Then use `util.getDateTime()` to get the current game time as a string, or the "
 
 You can then do as you like with the data.
 
-As Quest works in seconds, it is often useful to convert a number of days, hours, minutes and seconds to just seconds. The `util.seconds` funmction does just that. The `util.elapsed` function returns true if that number of second has elapsed in the game.
-
-```
-util.seconds(30, 4)    // get the number of seconds in four and a half minutes
-util.seconds(0, 0, 3)    // get the number of seconds in 3 hours
-util.seconds(0, 0, 0, 1)    // get the number of seconds in 1 day
-
-util.elapsed(30, 4)    // true if four and a half minutes (or more) has elapsed
-util.elapsed(0, 0, 3)    // true if three hours (or more) has elapsed
-util.elapsed(0, 0, 0, 1)    // true if one day (or more) has elapsed
-```
-
 
 ### Basic Date Formatting
 
@@ -56,7 +47,28 @@ Quest 6 uses the standard JavaScript date formatting, which can be customised by
 
 You may want to investigate what the options mean [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleString).
 
-Note that Quest 6 can handle dates about a quarter of a million years into the future or past, beyond that it will become less and less accurate (but may get confused by changes to the calendar, for example with the missing days of 1752!).
+
+### Actions that take longer
+
+To have an action take longer than the standard minute, simply add the extra seconds to `game.elapsedTime` in your command (or subtract for shorter times).
+
+For an exit, you can set an "extraTime" attribute, and this will be added to the elapsed time. This is in addition to the usual 60 seconds, and is in seconds, so if it takes ten minutes to walk to the house, it should be set to `9*60` (Quest is perfectly happy to have mathematic expressions as attribute values, and doing so for time can make it more obvious where the number comes from).
+
+
+### Useful functions
+
+As Quest works in seconds, it is often useful to convert a number of days, hours, minutes and seconds to just seconds. The `util.seconds` function does just that. The `util.elapsed` function returns true if that number of second has elapsed in the game.
+
+```
+util.seconds(30, 4)    // get the number of seconds in four and a half minutes
+util.seconds(0, 0, 3)    // get the number of seconds in 3 hours
+util.seconds(0, 0, 0, 1)    // get the number of seconds in 1 day
+
+util.elapsed(30, 4)    // true if four and a half minutes (or more) has elapsed
+util.elapsed(0, 0, 3)    // true if three hours (or more) has elapsed
+util.elapsed(0, 0, 0, 1)    // true if one day (or more) has elapsed
+```
+
 
 
 ### The `hour` text processor directive
@@ -67,7 +79,7 @@ If you are tracking time, it can be useful to have descriptions change depending
 The market square is large. {hour:0:8:It is quiet this early in the morning}{hour:9:17:It is busy}{hour:17:24:Despite the market being closed, they are still many people around}.
 ```
 
-### Custom Calendars
+# Custom Calendars
 
 If you are setting your game in a fantasy world and you want to track time, you may want to create your own calendar, with its own months and days of the week. This is not trivial; at least some familiarity with JavaScript will be useful. The system is designed to be flexible and comprehensive, with ease of use less of a priority.
 
@@ -245,3 +257,20 @@ settings.dateTime = {
 ```
 
 You can add your own `util.seconds` function by setting `settings.dateTime.convertSeconds`. The `util.elapsed` function will then use that to work correctly with the new time scheme. That said, I am doubtful messing with the time is a good idea, as it will be too disorientating for the player.
+
+
+### Functions and text directives
+
+The `dateTime` directive will work fine. The `hour` text directive will work with custom date-times as long as there is an "hour" entry in the data list. 
+
+The functions `util.getDateTimeDict` and `util.getDateTime` will both work as expected. If your have set up seconds, minutes and hours as normal, then `util.seconds` and `util.elapsed` functions will also work okay. If you have a custom time system you will need to define a `settings.dateTime.convertSeconds` function. This example has 100 seconds in a minute, 100 minutes in an hour and 10 hours in a day.
+
+```
+settings.dateTime.convertSeconds = function(seconds, minutes = 0, hours = 0, days = 0) {
+  return ((((days * 10) + hours) * 100) + minutes) * 100 + seconds
+}
+```
+
+
+
+settings.dateTime.convertSeconds(seconds, minutes, hours, days)
