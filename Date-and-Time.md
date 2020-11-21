@@ -69,13 +69,35 @@ util.elapsed(0, 0, 3)    // true if three hours (or more) has elapsed
 util.elapsed(0, 0, 0, 1)    // true if one day (or more) has elapsed
 ```
 
-If you prefer to use actual times, use the `util.isAfter` function. This can be sent a full date and time, in which case it will return `true` if he game time is after that moment, or just a time in 24 hour clock, and then it will return `true` it it is later than that time, regardless of the date.
+If you prefer to use actual times, use the `util.isAfter` function. This can be sent a full date and time, in which case it will return `true` if he game time is after that moment, or just a time in 24 hour clock, and then it will return `true` it it is later than that time, regardless of the date. You can also pass it the number of seconds since the game started.
 
 ```
 if (util.isAfter('February 14, 2019 09:43:00')) msg("Since the explosion, the shed is just a pile of rubble.")
 if (util.isAfter('0903') && !util.isAfter('1718')) msg("The shop is currently open.")
+if (util.isAfter(3*60)) msg("The gnome has disappeared.")
 ```
 
+This makes it easy to set up a shop, for example, that is only open certain times of the day. As you may have several such businesses, we will create one function to cover them all (and assign it to the `util` object with the existing time functions).
+
+```jabascript
+util.openingTimes = function () {
+  if (util.isAfter('1700')) return falsemsg('The business is now closed.')
+  if (!util.isAfter('0800')) return falsemsg('The business closed until eight.')
+  return true
+}
+```
+
+All is does is tests if it is after five in the afternoon, if it is, it returns false and gives a message. Then it checks if it is before eight in the morning, if it is, it returns false and gives a message. If neither failed, it returns `true`.
+
+We than need to add that to the exits going into the shop (do not add to the exits out of the stop; you do not want the player trapped there overnight). To have an exit use our script, just set its "isUnlocked" attribute, as seen here:
+
+```javascript
+createRoom("wheat_road", {
+  desc:"The east side of Halmuth is the poorer side of the city. ...",
+  west:new Exit('market_square'),
+  northwest:new Exit('madame_rels', {isUnlocked:util.openingTimes}),
+})
+```
 
 ### The `hour` text processor directive
 
@@ -110,8 +132,11 @@ This cannot cope with negative values by the way - but you can get around that b
 
 Again, it uses the `settings.dateTime` object. We start by giving it some data. I am going to create a standard calendar (but ignoring leap years), as this will hopefully make it clearer what I am doing.
 
+I am assuming we are crrating a new `settings.dateTime` object, so the default values will be lost, specifically "secondsPerTurn", so we need to include that. Also, the start time should be set here.
+
 ```javascript
   startTime:1234567890,
+  secondsPerTurn:60,
   data:[
     { name:'second', number:60 },
     { name:'minute', number:60 },
@@ -135,8 +160,6 @@ Again, it uses the `settings.dateTime` object. We start by giving it some data. 
   ],
   days:['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
 ```
-
-The "startTime" is the number of second after the calendar started to the start of the game. 
 
 The "data" attribute is an array of time divisions, each has a name and the number of them in the higher division. Thus, for the first the name is "second", the smallest time division we are concerned with, and the number is 60 because there are 60 seconds in a minute. Weeks and months are complicated, so I just do 365 days in a year for now (if I wanted to handle leap years I would stop at days, and sort that out elsewhere). Note that the last entry has a very big number; we never want to have dates that might exceed that.
 
@@ -269,7 +292,7 @@ You can add your own `util.seconds` function by setting `settings.dateTime.conve
 
 The `dateTime` directive will work fine. The `hour` text directive will work with custom date-times as long as there is an "hour" entry in the data list. 
 
-The functions `util.getDateTimeDict` and `util.getDateTime` will both work as expected. The `util.isAfter` function will _not_ work.
+The functions `util.getDateTimeDict` and `util.getDateTime` will both work as expected. The `util.isAfter` function will _not_ work for full date-time strings, but will work with twentyfour hour clock (as long as you still have "hour" and "minute" in your data) and with numbers..
 
 If your have set up seconds, minutes and hours as normal, then `util.seconds` and `util.elapsed` functions will also work okay. If you have a custom time system you will need to define a `settings.dateTime.convertSeconds` function. This example has 100 seconds in a minute, 100 minutes in an hour and 10 hours in a day.
 
