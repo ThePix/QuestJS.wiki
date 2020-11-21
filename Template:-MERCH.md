@@ -1,4 +1,4 @@
-The MERCH template allows the author to create items to use as merchandise in a shop. I am going to go somewhat outside the template to discuss all the options for creating a shop.
+The MERCH template allows the author to create items to use as merchandise in a shop. I am going to go somewhat outside the template to discuss all the options for creating a shop. For how to have the shop only open at certain times of the day, go [here](https://github.com/ThePix/QuestJS/wiki/Date-and-Time).
 
 The MERCH template requires two parameters, the cost of the item and either the name of the shop or an array of shops where it is available. Here is an example:
 
