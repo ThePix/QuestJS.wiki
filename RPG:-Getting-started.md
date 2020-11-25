@@ -188,4 +188,26 @@ skills.add(new SpellSelf("Unlock", {
 }))
 ```
 
+### Skills
 
+No need to limit flasy moves to wizards, you can give fighters special skills too. They would very much like spells, but you use _Skill_ objects. In the first of these two examples, the character will do two attacks against a single target. In the second, the character all foes are targeted.
+
+```
+skills.add(new Skill("Double attack", {
+  modifyOutgoingAttack:function(attack) {
+    attack.offensiveBonus -= 2
+    attack.attackNumber = 2
+  },
+}))
+
+skills.add(new Skill("Sweeping attack", {
+  getPrimaryTargets:getFoes,
+  modifyOutgoingAttack:function(attack) {
+    if (options.secondary) {
+      attack.damageNumber = 0;
+      attack.damageBonus = 4;
+    }
+    attack.offensiveBonus -= 3;
+  },
+}))
+```
