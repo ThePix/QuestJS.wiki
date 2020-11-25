@@ -1,5 +1,3 @@
-RPG Tutorial
-
 Let us create a simple RPG, to see what can be done and how. I would advise you first to go though the basic tutorial, so you have some familiarity with Quest 6. However, you _must_ read the first page, which describes how to set up the files.
 
 https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps
@@ -7,10 +5,10 @@ https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps
 So now you have a settings.js file, you can add this line, which will tell Quest to include the RPG library file.
 
 ```
-settings.libraries.push('image-map')
+settings.libraries.push('rpg')
 ```
 
-Now go to the data.js file. We need to change the player because there are all sorts of extra bits required for a player in an RPG, so the player needs to look something like this:
+Now go to the data.js file. We need to change the player because there are all sorts of extra bits required for a player in an RPG, so we have to use the RPG_PLAYER template rather than PLAYER. The player needs to look something like this:
 
 ```
 createItem("me", RPG_PLAYER(), {
@@ -28,9 +26,7 @@ createItem("me", RPG_PLAYER(), {
 })
 ```
 
-The important points to note are that we have to use the RPG_PLAYER template rather than PLAYER, and there are various initial values set.
-
-Let us give the plater a weapon, shield and some armour. The WEAPON template needs to be given the damage the weapon does as a parameter (in standard RPG format), while the SHIELD template needs a number, the bonus it gives. Armour is just any WEARABLE item with an "armour" attribute.
+Let us give the player a weapon, shield and some armour. The WEAPON template needs to be given the damage the weapon does as a parameter (in standard RPG format), while the SHIELD template needs a number, the bonus it gives. Armour is just any WEARABLE item with an "armour" attribute.
 
 ```
 createItem("knife", WEAPON("d4+2"), {
@@ -49,7 +45,7 @@ createItem("helmet", WEARABLE(2, ['head']), {
 
 ### Monsters
 
-Now we need something to fight. We need to use the RPG_NPC template, which is based on the standard NPC template, but extends it somewhat. It takes a Boolean as a parameter, `true` if female.
+Now we need something to fight. We need to use the RPG_NPC template, which is based on the standard NPC template, but extends it somewhat (extact as the RPG_PLAYER extends PLAYER in fact). It takes a Boolean as a parameter; `true` if female.
 
 ```
 createItem("goblin", RPG_NPC(false), {
@@ -59,9 +55,9 @@ createItem("goblin", RPG_NPC(false), {
 })
 ```
 
-RPG_NPCs can either use weapons or can be considered weapons themselves - generally the latter is easier. This RPG_NPC therefore has a "damage" attribute.
+RPG_NPCs can either use weapons or can be considered weapons themselves - generally the latter is easier. This RPG_NPC therefore has a "damage" attribute set as well as health.
 
-By default, RPG_NPCs are automatically hostile, but you can add a "isHostile" function to modify that. This example simply returns `false`, unless the player has a flag, "hasStolenCarrot" set to true.
+By default, RPG_NPCs are automatically hostile, but you can add an "isHostile" function to modify that. This example simply returns `false`, unless the player has a flag, "hasStolenCarrot" set to true.
 
 ```
 createItem("rabbit", RPG_NPC(false), {
@@ -75,16 +71,18 @@ createItem("rabbit", RPG_NPC(false), {
 
 ### Attacks
 
-Before we get to spells it is worth discussing attacks. When a character makes an attack, an `Attack` object is created, with certain attributes, depending on the attack. The `Attack` object is passed around allowing various things to modify it - if the player is cursed, the curse will get a chance, if the weapon is magicm, that will get a chance, the location also will have a chance.
+Before we get to spells it is worth discussing attacks. When a character makes an attack, an `Attack` object is created, with certain attributes, depending on the attack. The `Attack` object is passed around allowing various things to modify it - if the player is cursed, the curse will get a chance, if the weapon is magic, that will get a chance, the location also will have a chance.
 
 The `Attack` object will then be cloned, with a clone assigned to each target. Now the target gets the chance to modify the attack, because he has a shield or blessing or whatever.
 
 Finally the attack is actually resolved, and damage applied if applicable.
 
+Attack objects exist only while the attack is resolved, and are then destroyed, so will not get saved when the player saves the game.
+
 
 ### Spells
 
-Spells are stored in SPELLBOOKs. The SPELLBOOK template should be given a list of spells as a parameter.
+Spells are stored in SPELLBOOKs. Well, actually only the name is stored there, the spell itself is elsewhere. The SPELLBOOK template should, therefore, be given a list of spells as a parameter.
 
 ```
 createItem("spellbook", SPELLBOOK(["Fireball", "Stoneskin", "Steelskin", "Lightning bolt", "Ice shard"]), {
@@ -92,7 +90,7 @@ createItem("spellbook", SPELLBOOK(["Fireball", "Stoneskin", "Steelskin", "Lightn
 });
 ```
 
-Now we need some spells. This is rather more complicated, basically because there is so much a spell can potentially do.
+So now we need some spells. This is rather more complicated, because there is so much a spell can potentially do.
 
 All spells (and skills, which we will look at later) belong to the `skills` object, so when we create a spell, we add it to that. Note that the skills object will not be saved when the player saves the game, so you should consider a spell to be set in stone once created; never change any of its attributes.
 
@@ -102,7 +100,7 @@ The basic format for adding a spell is to create a new `Spell` object, and add i
 skills.add(new Spell(spellName, spellAttributes))
 ```
 
-However, there are a lot of options with your spell attributes, as these four examples will illustrate. The first is _Fireball_.
+However, there are a lot of options for your spell attributes, as these four examples will illustrate. The first is _Fireball_.
 
 ```
 skills.add(new Spell("Fireball", {
@@ -154,7 +152,9 @@ skills.add(new Spell("Commune with animal", {
 }))
 ```
 
-The _StoneSkin_ similar has targetEffect:function
+The _StoneSkin_ also has "targetEffect", but the real work is done in the background. The target here will be the caster, because the spell object is actually a _SpellSelf_. On-going spells get added to a list attached to the character, and any attacks will give each of those spells a chance to modify the attack. If the attack was made by the player, "modifyOutgoingAttack" is used. For attacks where the character is the target, "modifyIncomingAttack" will get run. In this case, then, while the spell is active, whenever the character is attacked the spell's "modifyIncomingAttack" will cause the armour modifier to be increased by 2.
+
+I could add a "duration" as with the previous spell, but chose not to. This will last indefinitely... Or at least until another similar spell is cast on the character. The spell will terminate when a spell that matches any regular expressions in the "incompatible" list. If the player later learns "Ironskin", casting that will cancel the ongoing "Stoneskin". Perhaps an enemy could cast "Paperskin" to remove the effects?
 
 ```
 skills.add(new SpellSelf("Stoneskin", {
@@ -167,7 +167,11 @@ skills.add(new SpellSelf("Stoneskin", {
     attack.armourModifier += 2
   },
 }))
+```
 
+Spells target RPG_NPCs only, so the _Unlock_ spell has no targets as such. Instead, it has a function, targetEffect, that finds any locked doors ner the caster.
+
+```
 skills.add(new SpellSelf("Unlock", {
   targetEffect:function(attack) {
     const room = w[attack.attacker.loc]
@@ -184,5 +188,4 @@ skills.add(new SpellSelf("Unlock", {
 }))
 ```
 
-Note that the third and four actually create new `SpellSelf` objects, for spells that affect the caster. That may not seem intuitive for an _Unlock_ spell, but spell targets have to be RPG_NPCs, and locked chests and doors are not.
 
