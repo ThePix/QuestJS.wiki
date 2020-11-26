@@ -31,9 +31,17 @@ You should capitalise proper names and use lower case otherwise so they are disp
 
 This is what is displayed in the pane on the left. It is not used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
 
+### `parserAltNames`
+
+A list of alternative names the parser can use to match against. If the parser does not get a full match with the alias or one of these then it will try matching against the start, so if we have a flashlight set up, using the example code below, the parse will match "f" or "t" (if it has no better match).
+
+```
+parserAltNames:['torch'],
+```
+
 ### `regex`
 
-A [regular expression](Regular-expressions) allowing alternative names to be matched. The parser will consider a match with this or the alias to be good. Otherwise a partial match with the alias will be taken as a lesser match.
+A [regular expression](Regular-expressions) allowing alternative names to be matched. The parser will consider a match with this or the alias or a "parserAltNames" to be good. Otherwise a partial match with the alias or "parserAltNames" will be taken as a lesser match.
 
 A couple of examples; note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
 
