@@ -116,3 +116,18 @@ const RPG_NPC = function(female) {
 ```
 
 Note that in the WEARABLE example above, this deliberately replaced the original `onCreation` in TAKEABLE.
+
+
+### Icons
+
+To give items that use your template an icon, give it an "icon" function. The simple version just returns the name of the icon, but the second example shows how it can change depending on state.
+
+```
+  res.icon = () => 'key12'
+
+  res.icon = function() {
+    return this.closed ? 'closed12' : 'opened12'
+  }
+```
+
+The icon itself should go into the icons folder. You need two, a light version, prefixed "l_" and a dark version, prefixed "d_". Thus, for the key the files will be "d_key12.png" and "l_key12.png". Icons should be 12 pixels square.
