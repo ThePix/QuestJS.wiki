@@ -8,12 +8,13 @@ The top level has the page.html file which is what the player actually sees. You
 
 * game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder name, but need to then change it inside page.html too on line 21. This means you can have several games under development at once.
 * images: Image files*
+* icons: Icon image files*
 * audio: Sound files*
 * video: Video files* (to be implemented!)
 * lang: Language files (authors can select the language in settings.js)
 * lib: Other JavaScript files. Those that start with an underscore are required, others are optional.
 
-*These folders are optional. You can change their names, but must also set the new name in setting.js; `settings.imagesFolder`, `settings.soundsFolder` or `settings.videosFolder`.
+*These folders are optional. You can change their names, but must also set the new name in setting.js; `settings.imagesFolder`, `settings.iconsFolder`, `settings.soundsFolder` or `settings.videosFolder`.
 
 # Architecture
 
