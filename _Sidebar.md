@@ -46,6 +46,7 @@
 * [Wearable](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE)
 * [Furniture](https://github.com/ThePix/QuestJS/wiki/Template:-FURNITURE)
 * [Switchable](https://github.com/ThePix/QuestJS/wiki/Template:-SWITCHABLE)
+* [Readable](https://github.com/ThePix/QuestJS/wiki/Template:-READABLE)
 * [Edible](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
 * [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
 * [Countable](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
