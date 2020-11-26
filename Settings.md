@@ -72,6 +72,19 @@ settings.files = ["code", "data"] // Additional files to load
 
 The "files" array is an array of files specific to your game. By convention, "code.js" has functions, commands and other stuff, while "data.js" has all the objects, but you may want to add other files (I like to have one for NPCs for example).
 
+You can also change the default folders:
+
+```
+settings.imagesFolder = 'images/',
+settings.iconsFolder = 'icons/',  // set to false to turn icons off
+settings.soundsFolder = 'audio/',
+settings.videosFolder = 'video/',
+settings.soundsFileExt = '.mp3',
+```
+
+Note that folders have a slash at the end. This allows you to set them to an empty string, and then to have all the files in one big folder. This is generally bad practice, but may be necessary for some web sites when you upload.
+
+
 ### The User Interface
 
 See [here](https://github.com/ThePix/QuestJS/wiki/The-UI).
