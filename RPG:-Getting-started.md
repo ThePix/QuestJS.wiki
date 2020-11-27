@@ -214,3 +214,50 @@ skills.add(new Skill("Sweeping attack", {
 ```
 
 All the spells and skills known to a character are contained in a attribute called "skillsLearnt", which is an array of their names (so will get saved properly).
+
+
+### Magic Effects
+
+The _Stoneskin_ spell gets added to a list attribute of the character, "activeEffects". This string list can be used to add any number of magical effects to a character or item. Here is a flaming sword; it is made into a flaming sword by giving it the "Flaming weapon" active effect.
+
+```
+createItem("flaming_sword", WEAPON("3d6+2"), {
+  loc:"me",
+  image:"sword",
+  activeEffects:["Flaming weapon"],
+})
+```
+
+We do now need to create that effect. Effects are added to quest just like spells and skills. This example just changes the attack's element to "fire".
+
+```
+skills.add(new Effect("Flaming weapon", {
+  modifyOutgoingAttack:function(attack) {
+    attack.element = 'fire'
+  },
+}))
+```
+
+For this to have an effect on some targets, we need them to have active effects too. We will set some effects first. These all affect an attribute called "damageMultiplier" of the attack. There could be several effects doing things here, so we cannot just set the multiplier to 2 to double it. What if something has previously trebled it? If ou want two times the damage, you should multiply the multiplier by two. JavaScript has a special operator that both multiplies and assigns, `*=`, and the code `attack.damageMultiplier *= 2` says multiply the value by two, then set the variable to that value.
+
+```
+skills.add(new Effect("Fire vulnerability", {
+  modifyIncomingAttack:function(attack) {
+    if (attack.element === 'fire') attack.damageMultiplier *= 2
+  },
+}))
+
+skills.add(new Effect("Fire protection", {
+  modifyIncomingAttack:function(attack) {
+    if (attack.element === 'fire') attack.damageMultiplier /= 2
+  },
+}))
+
+skills.add(new Effect("Fire immunity", {
+  modifyIncomingAttack:function(attack) {
+    if (attack.element === 'fire') attack.damageMultiplier = 0
+  },
+}))
+```
+
+These can be given to characters or items, possibly during play. 
