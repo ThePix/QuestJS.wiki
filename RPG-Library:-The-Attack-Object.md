@@ -1,5 +1,8 @@
 In theory, an RPG is all about role-playing. In practice, RPGs are most heavily concerned with combat, and so in a sense, this is the heart of the library.
 
+Attack objects exist only while the attack is resolved, and are then destroyed, so will not get saved when the player saves the game.
+
+
 
 # Attacks
 
