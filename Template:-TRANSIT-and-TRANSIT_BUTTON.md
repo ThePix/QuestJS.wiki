@@ -53,6 +53,8 @@ Otherwise, you can add the name of the location as an option.
 The lift is at "{transitDest:lift}".
 ```
 
+By default the alias of the room the lift currently exits to will be displayed, but you can use the "title" attribute of a transit button to specify other text.
+
 ### Destination from options
 
 Let us suppose the lift is old-fashioned, and has a guy in it to operate it (this is also a better way to handle a bus or ferry). As the player steps in, he asks her where she wants to go. We still want the buttons, as they tell the system where the lift can go (though if you are building this from scratch you would probably do it another way!).
