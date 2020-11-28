@@ -34,6 +34,25 @@ The three important attributes are:
 
 That is it. You can have as many buttons as you like. You can set a button to be hidden, and have it appear later in the game. You can also set a button to be locked (`locked:true`), and when the player tries to use it the "transitLocked" attribute gets displayed.
 
+
+### `transitDest` text processor directive
+
+Usually a lift will have something inside it indicating the floor it is on. You can add that to the description using the `transitDest` text processor directive. If this is used whilst the player is in the lift, Quest will automatically assume yo mean that transit location.
+
+```javascript
+createRoom("lift", TRANSIT("east"), {
+  regex:/elevator/,
+  desc:function() {
+    return 'The lift is small; according the plaque it is limited to just three people. There are three buttons, labelled one to three. A label above indicates the lift is at "{transitDest}".'
+  },
+```
+
+Otherwise, you can add the name of the location as an option.
+
+```
+The lift is at "{transitDest:lift}".
+```
+
 ### Destination from options
 
 Let us suppose the lift is old-fashioned, and has a guy in it to operate it (this is also a better way to handle a bus or ferry). As the player steps in, he asks her where she wants to go. We still want the buttons, as they tell the system where the lift can go (though if you are building this from scratch you would probably do it another way!).
