@@ -34,6 +34,7 @@ The three important attributes are:
 
 That is it. You can have as many buttons as you like. You can set a button to be hidden, and have it appear later in the game. You can also set a button to be locked (`locked:true`), and when the player tries to use it the "transitLocked" attribute gets displayed.
 
+The "currentButtonName" is used to track the current situation of the transit location; it will contain the name of the button for the current destination. It is generally a bad idea to set this yourself, due to other things going on in the background, but you can check what it is.
 
 ### `transitDest` text processor directive
 
