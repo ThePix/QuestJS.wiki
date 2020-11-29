@@ -152,10 +152,18 @@ The destination and direction of the exit. The attributes are implicit when you 
 
 ### `use`
 
-This is the script that runs when the player uses the door. If this is a door (locked or not), you can use the built-in `useWithDoor` function.
+This is the script that runs when the player uses the door. The default is just to move the player to the exit's destination,
+
+If this is a door (locked or not), you can use the built-in `util.useWithDoor` function.
 
 ```
-  north:new Exit("garage", {use:useWithDoor, door:"garage_door", doorName:"garage door"},),
+  north:new Exit("garage", {use:util.useWithDoor, door:"garage_door", doorName:"garage door"},),
+```
+
+If the exit can never be used - it is just decoration or leads off scene - use `util.cannotUse`. The default message will say the door is locked, but you can add your own.
+
+```
+  south:new Exit("_", {use:util.cannotUse, msg:'It is generally a bad idea to go into air locks.'}),
 ```
 
 If you write your own `use` function, it should take the character and the direction as parameters, and return `true` if the character moves, `false` otherwise. In addition, you can access the exit itself (and so any attributes of it) using `this`.
