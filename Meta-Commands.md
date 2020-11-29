@@ -5,7 +5,7 @@ I call something a meta-command if it is about the game system, rather than the 
 
 These three commands tell the player about the game - how to play it, who wrote it, what warning are relevant. They all use scripts defined in the language file, as they are mostly about outputting text.
 
-For the HELP command, you can append your own game-specific help to the end of the built-in help by setting an array of strings called `settings.additionalHelp`. For the ABOUT command, you can give a list of people you are thanking in `settings.thanks`, again an array of strings. For WARNINGS, use `settings.warnings`, which can be a string or again an array of strings. These should be set in the settings.js file.
+For the HELP and ABOUT commands, you can append your own game-specific help to the end of the built-in help by setting an array of strings called `settings.additionalHelp` or `settings.additionalAbout`. For the ABOUT command, you can also give a list of people you are thanking in `settings.thanks`, again an array of strings. For WARNINGS, use `settings.warnings`, which can be a string or again an array of strings. These should be set in the settings.js file.
 
 ```javascript
 settings.additionalHelp = ['HINT: To get you started, you might want to investigate the tower.']
@@ -13,12 +13,17 @@ settings.thanks = ['Kyle', 'Lara'];
 settings.warnings = 'No warnings are applicable to this game.'
 ```
 
-You can, alternatively, create functions from scratch for any of these. In that case, the function needs to go into a different file (I suggest code.js). The scripts need to be called `lang.helpScript`, `lang.aboutScript` and `lang.warningsScript` respectively. Here is an example for `lang.aboutScript`. Note that must return `world.SUCCESS_NO_TURNSCRIPTS`.
+You can, alternatively, create functions from scratch for any of these. In that case, the function needs to go into a different file (I suggest code.js).  You need to find the relevant command, and then set its "script" attribution. Note that it must return `world.SUCCESS_NO_TURNSCRIPTS`.
 
 ```javascript
-lang.aboutScript = function() {
-  metamsg("This game was only made possible by the generous contribution by the Pixie Foundation.")
-  return world.SUCCESS_NO_TURNSCRIPTS
+findCmd('MetaHelp').script = function() {
+  metamsg("Help is available on a number of topics...");
+  metamsg("{color:red:HELP GENERAL} or {color:red:HELP GEN}: How to play parser games");
+  metamsg("{color:red:HELP GAME}: Suggestions on what to actually do");
+  metamsg("{color:red:HELP NPC}: Interacting with other characters");
+  metamsg("{color:red:HELP SYSTEM}: About the game system");
+  metamsg("{color:red:HELP CREDITS}: Credits, obviously!");
+  return world.SUCCESS_NO_TURNSCRIPTS;
 }
 ```
 
@@ -71,11 +76,32 @@ The details of how a game is saved is discussed elsewhere.
 
 Typing SAVE or LOAD tells the player about the save/load system. SAVE or LOAD with a filename will save or load the game. You can also DELETE a file, or use DIR to see a list of saved games.
 
-# Customising
+### HINT
 
-One approach to customising a command is to just add a new one with the same regular expression. If you use `unshift`, your command will be earlier in the list, so get picked in preference.
+The default HINT command just says there are no hints. There are a lot of ways to set up hints, making it difficult to build something in, but we will look at some alternatives.
 
-An alternative approach is to give the existing command a new script. Here is an example for the hint command. It starts by using `findCmd` to get the named command, then sets it "script" attribute:
+However you handle hints, you need to give  the existing command a new script. Here is an example for the hint command. It starts by using `findCmd` to get the named command, then sets it "script" attribute. This simple version just prints the same message whatever the player's progress.
+
+```javascript
+findCmd('MetaHint').script = function() {
+  metamsg('See if you can stop the profession using the doomsday machine. Perhaps try to cut the power?')
+}
+```  
+
+This version is location-based. If the current location has a "hint" attribute, that will get displayed.
+
+```javascript
+findCmd('MetaHint').script = function() {
+  if (w[game.player.loc].hint) {
+    metamsg(w[game.player.loc].hint);
+  }
+  else {
+    return lang.hintScript()
+  }
+}
+```  
+
+This is a much more involved version that tracks the player's progress, giving hints about how to achieve the next stage (you can see it in action [here](http://textadventures.co.uk/games/view/q16v8_fowu6twsvfduz4vg/a-tutorial-for-playing-parser-based-games)).
 
 ```javascript
 findCmd('MetaHint').script = function() {
