@@ -1,14 +1,14 @@
 _By default, this feature is turned off. To turn it on, go to the setting.js file, and find the NO_TALK_TO constant. Set it to be false._
 
-```
-const NO_TALK_TO = false;
+```javascript
+settings.noTalkTo = false
 ```
 
 A dynamic conversation uses items as conversation topics, with the topics getting displayed and hidden as the game progresses. We do not have to do anything to an NPC except ensure he or she has no "talkto" attribute (besides the default one).
 
 What we need is some topics...
 
-```
+```javascript
 createItem("Mary_The_Garden", TOPIC(true), {
   loc:"Mary",
   alias:"What's the deal with the garden?",
@@ -43,16 +43,16 @@ A topic will only be offered to the player if its location is the NPC, and the `
 
 In the example below, the second line has four conditions, the first three are the defaults just described; the fourth further checks if the NPC is at s specific locations; the topic will only be displayed if she is.
 
-```
+```javascript
     isTopicVisible:function(char) {
       return this.showTopic && !this.hideTopic && char === this.loc && char.isAtLoc("kitchen");
     },
 ```
 
-Note that dynamic conversations can use either hyperlinks or drop-down menus, depending on the setting of USE_DROPDOWN_FOR_CONV in settings.js.
+Note that dynamic conversations can use either hyperlinks or drop-down menus, depending on the setting of `settings.dropdownForConv` in settings.js.
 
-```
-const USE_DROPDOWN_FOR_CONV = true;
+```javascript
+settings.dropdownForConv = true
 ```
 
 While hyperlinks might look better, a dropdown can be used without a mouse, and may be better for the visually impaired (though that needs to be confirmed).
