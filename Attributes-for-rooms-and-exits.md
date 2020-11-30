@@ -168,6 +168,22 @@ If the exit can never be used - it is just decoration or leads off scene - use `
 
 If you write your own `use` function, it should take the character and the direction as parameters, and return `true` if the character moves, `false` otherwise. In addition, you can access the exit itself (and so any attributes of it) using `this`.
 
+Here is an example. It checks a couple of situations where the exit cannot be used, and just prints a message and returns false. If the exit can be, the default function is used to sort it all out.
+
+```
+  west:new Exit("ballroom_hall", {use:function(char, dir) {
+    if (w.ballroom.state === 1) {
+      msg("You wonder if you can slip out unnoticed. Probably not.")
+      return false
+    }
+    if (w.ballroom.state === 2) {
+      msg("The door is locked.")
+      return false
+    }
+    return util.defaultExitUse(char, dir, this)
+  }}),
+```
+
 ### `door` and `doorName`
 
 Used by the `useWithDoor` function.
