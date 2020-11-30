@@ -213,6 +213,16 @@ You have {player.hitpoints} hit points.
 
 If the attribute is a function, it should return a string; the function will be called and the resultant string inserted into the text.
 
+### select
+
+Inside of showing the number, you can use the number to select a value from a list. Both attributes must be on the same number. In this example, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
+
+```
+  w.Kyle.colours = ['red', 'green', 'blue']
+  w.Kyle.colour = 1
+  msg("Kyle is {select:Kyle:colours:colour}.")
+```
+
 ### if and ifNot
 
 _So far so good. At this point it deviates from Quest 5._
