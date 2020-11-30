@@ -8,7 +8,7 @@ _If you are asking numerous questions at the start of the game, you are likely t
 
 The function `clearScreen` clears the screen.
 
-```
+```javascript
 clearScreen()
 ```
 
@@ -16,7 +16,7 @@ clearScreen()
 
 If you have a lot of text to display, or you just want to add a dramatic pause, you can use the `wait` function.
 
-```
+```javascript
 settings.setup = function() {
   msg("{i:The \"Star Pixie\" left Earth orbit in 2843, on a centuries-long mission to boldly go, etc.}");
   wait()
@@ -47,7 +47,7 @@ We will continue to look at `showMenu`, but everything applies also to `showDrop
 
 The function takes three parameters, the title as a string, the options as an array and the function to run when a selection is made.
 
-```
+```javascript
 showMenu('What is your favourite color?', ['Blue', 'Red', 'Yellow', 'Pink'], function(result) {
    msg("You picked " + result + ".");
 });
@@ -57,7 +57,7 @@ The function has a parameter, result. This is the string the player selected.
 
 In the example, each option in the array is a string, but objects can also be included. In this example, three objects and a string are available to be chosen. The function checks the type of `result` to decide how to handle it.
 
-```
+```javascript
     showMenu("What object?", [w.book, w.coin, w.Kyle, 'None of them'], function(result) {
       if (typeof result === 'string') {
         msg("You picked " + result + ".");
@@ -68,6 +68,32 @@ In the example, each option in the array is a string, but objects can also be in
     })
 ```
 
+Here is a more advanced use, that separates out the options into an attribute of the object. Note that the function called cannot use `this` so has to access the "useOptions" attribute with `w.phone.useOptions`. Also, as Quest 6 only saves certain types of attributes, the useOptions attribute will not be saved, and as we want the list of options to vary through the course of the game, these needs to be saved in a separate string array. It is vital that the names in that array match the ones in "useOptions".
+
+```javascript
+createItem("phone", TAKEABLE(), {
+  examine:'The phone is the elite version, with a polished silver finish.',
+  useOptions:[
+    {name:'Phone Mike', func:function() {
+      msg("You try to phone Mike, but there is no reply.")
+    }},
+    {name:'Search for "delores mining"', func:function() {
+      msg('You Google "delores mining" on your phone, and find an interesting article.')
+    }},
+    {name:'Nothing', func:function() {
+    }},
+  ],
+  activeOptions:['Phone Mike', 'Nothing'],
+  use:function() {
+    showDropDown("Use your phone to..?", this.activeOptions, function(result) {
+      const option = w.phone.useOptions.find(el => el.name === result)
+      option.func()
+    })
+  },
+  loc:"me",
+})
+```
+
 Note that the player cannot ignore a menu. Quest 5 allowed the player to just do something else, and the menu would disappear. In Quest 6, if a menu is displayed, one option must be selected. You may want to give the player the option to do nothing therefore, as in the example above.
 
 Note that menus may not work properly in the "intro" or "setup" functions, and are best avoided at the start of your game. If you want to do some sort of character creation you are better served by a dialogue box.
@@ -76,7 +102,7 @@ Note that menus may not work properly in the "intro" or "setup" functions, and a
 
 There are two functions, `showYesNoMenu` and `showYesNoDropDown` that are really just short-cuts to the above functions using built in arrays.
 
-```
+```javascript
 showYesNoMenu("Are you sure?", function(result) {
   msg("You said " + result + ".")
 })
@@ -88,7 +114,7 @@ You may also want to ask an open ended question. Quest 6 has the `askQuestion` f
 
 This means that text input only works if the game is set up for text input.
 
-```
+```javascript
 askQuestion("What colour?", function(result) {
   msg("You picked " + result + ".");
 })
