@@ -117,11 +117,11 @@
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
 * [Changing the player character](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
 * [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
+* [Debugging](Debugging) (trouble-shooting)
+* [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
 
 # Reference
 
-* [Debugging](Debugging) (trouble-shooting)
-* [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
 * [Scope](Scope)
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
