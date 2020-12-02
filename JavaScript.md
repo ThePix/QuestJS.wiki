@@ -10,16 +10,18 @@ ASL is a somewhat cut down language, and as it runs on top of the Quest player, 
 
 JavaScript is a fully-fledge programming language, and as _everything_ in Quest 6 is written in JavaScript, you have access to _everything_. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
 
-The basic structure of an ASL script will be the same in JavaScript; the order of each line, the arrangement of blocks and loops. Also, `if` and `else` are used the same.
+### Basics
 
-As with ASL, comments are denoted by two slashes. `//`. You can have block quotes too with `/*` and `*/`.
+The basic structure of an ASL script will be the same in JavaScript; that is to say, the order of each line and what each line does. The arrangement of blocks and loops will be almost identical; `if` and `else` are used the same and curly braces, `{` and `}` are used to denote the start and end for both.
+
+As with ASL, comments are denoted by two slashes, `//`. You can have block quotes too; these start with `/*` and end with `*/` and can extend over multiple lines.
 
 
 ### The world, w
 
 In ASL the global world of the code contains all the objects in the game. If there is an object called "table", you can just refer to it as `table`.
 
-In JavaScript the global world includes every built in function, elements of the web page, etc. It is therefore necessary to have a sealed off section that is the game world. This is called "w". To access an object called "table", you have to go via `w`, so must use `w.table` or `w["table"] to get it.
+In JavaScript the global world includes every built-in function, elements of the web page, etc. It is therefore necessary to have a sealed off section that is the game world. This is called "w". To access an object called "table", you have to go via `w`, so must use `w.table` or `w["table"] to get it.
 
 
 ### Numbers
@@ -43,7 +45,7 @@ Math.ceiling(-5.5)   // so these would be 6 and -5
 
 ### Declare variables
 
-In JavaScript you have to declare a variable before you use. If it is going to change, use `let`, if it is not going to change, use`const`.
+In JavaScript you have to declare a variable before you use. If it is going to change, use `let`, if it is not going to change, use `const`.
 
 ```javascript
 const height = obj.getHeight()  // height cannot change
@@ -62,7 +64,7 @@ If you are unsure if a variable will change, use `let`. There is also an older k
 
 I started putting a semi-colon at the end of each line, but they are optional, so lately I have not bothered.
 
-If you have two statements on the same line, then you do need a semi-colon to separate them, but really this is to be avoided anyway. 
+If you have two statements on the same line, then you do need a semi-colon to separate them, but really this is to be avoided anyway (except in a for loop, as we will see later). 
 
 You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue. The only time there seems to be an issue is with lines that start with `(` or `[`, so be aware of that, and recognise that you are very unlikely to ever do that - I never have.
 
@@ -75,7 +77,6 @@ If you want to compare two variables to see if they are equal, in ASL you use an
 if (height = 12) {
 
 if (height <> 12) {
-
 ```
 
 Most modern programming languages use two equals signs to differentiate from when you are assigning a value, and an exclamation mark and equals sign for "not equals". JavaScript is the same, but will first try to "coerce" the types, which can give some unexpected behaviour. It is safer to use three equals signs:
@@ -89,6 +90,7 @@ if (height !== 12) {
 For Boolean operations:
 
 ```
+ASL     JS
 and     &&
 or      ||
 not     !
@@ -100,18 +102,23 @@ JavaScript considers several value to be false, besides actual `false`. That is 
 if (n) msg("This is true")
 ```
 
-These so=called "falsy" values are:
+These so-called "falsy" values are:
 
 ```javascript
 false
 null
 undefined
 0
-''
+''  // i.e., a string of length zero
 NaN
 ```
 
 A variable that has not been given a value is `undefined`, as is any attribute that has not been set or even does not exist (in effect). A mathematical expression that used a value that was not a number will result in `NaN`.
+
+If you want to know if a variable exists, as opposed to whether it has been assigned a value, you cannot compare if to `undefined` as JS will complain that it does not exist. Instead, test if its type is "undefined".
+
+```
+if (typeof myVariable === "undefined") msg("That does not exist!")
 
 ### Strings
 
@@ -173,7 +180,7 @@ if (w.table.smashed)) {
 }
 ```
 
-However, if you need to tet if the attribute has been set to false, rather than not existing, you need to do this:
+However, if you need to test if the attribute has been set to false, rather than not existing, you need to do this:
 
 ```javascript
 if (w.table.smashed !== false)) {
@@ -184,7 +191,7 @@ if (w.table.smashed !== false)) {
 
 ### Dictionaries and lists
 
-_Lists are usually called arrays, but I will stick to the Quest 5 terminology here (is some languages they are quite different things)._
+_Lists are usually called arrays, but I will stick to the Quest 5 terminology here (in some languages they are quite different things)._
 
 Dictionaries and lists are built in to JavaScript, making them easier to use, but somewhat different to ASL. Here is the ASL to create a list and a dictionary, in each case adding three items, then printing the first.
 
@@ -248,7 +255,7 @@ for (i, 3, 7, 2) {
 }
 ```
 
-In JavaScript it looks like this, which is more complicated, but more flexible:
+In JavaScript it looks like this (the one time you should have multiple statements on the same line), which is more complicated, but more flexible:
 
 ```javascript
 for (let i = 3; i <= 7; i += 2) {
@@ -274,7 +281,7 @@ foreach (key, myDictionary) {
 }
 ```
 
-JavaScript use `for`, but in a different format. Note that you have to use `of` for a list and `in` for a dictionary.
+JavaScript uses `for`, but in a different format. Note that you have to use `of` for a list and `in` for a dictionary.
 
 ```javascript
 for (let s of myList) {
@@ -367,13 +374,22 @@ In JavaScript that is not necessary, you just call the function.
   myObject.specialscript()
 ```
 
-This makes it very easy to pass parameters to a script. In ASL you need to put them into a dictionary first. It also means you can get a return value from a script, something that requires delegates in ASL.
+This makes it very easy to pass parameters to a script - in ASL you need to put them into a dictionary first. It also means you can get a return value from a script, something that requires delegates in ASL.
 
 ```javascript
   const result = myObject.specialscript(4, player)
 ```
 
 Note that JavaScript is very relaxed about the parameters passed to a script. If you send more than the script is expecting, it will just discard the excess ones. If you send too few it will pad them out with the special `undefined` value. This is both a blessing and a curse...
+
+
+### Objects and `this`
+
+In ASL objects in the language are also objects in the game. Confusingly there is also a concept of objects that prevades most modern programming languages. The idea is that the language models the real world, and it is convenient therefore to capture that by associating data and functions with the thing they belong to. It is not actually that far from the ASL idea, you just need to be away that objects are more general than just the items in the game world.
+
+Just to muddy the waters a bit, JavaScript is a bit odd because objects and dictionaries are the same thing. And we have already discussed dictionaries so you know all about them already!
+
+ASL has a special word `this` that can be used to refer to the object the script belongs to. JavaScript is just the same. An issue to be aware of is that if you have a script in a dictionary that is attached to an object, `this` will refer to the dictionary, which may not be what you expect.
 
 
 ### Other Quest 5 script commands
