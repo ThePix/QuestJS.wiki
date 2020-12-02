@@ -14,32 +14,32 @@ createItem("Mary_The_Garden", TOPIC(true), {
   alias:"What's the deal with the garden?",
   nowShow:["Mary_The_Garden_Again"],
   script:function() {
-    msg("You ask May about the garden, but she's not talking.");
+    msg("You ask May about the garden, but she's not talking.")
   },
-});
+})
 
 createItem("Mary_The_Garden_Again", TOPIC(false), {
   loc:"Mary",
   alias:"Seriously, what's the deal with the garden?",
   script:function() {
-    msg("You ask May about the garden, but she's STILL not talking.");
+    msg("You ask May about the garden, but she's STILL not talking.")
   },
-});
+})
 
 createItem("Mary_The_Weather", TOPIC(true), {
   loc:"Mary",
   alias:"The weather",
   script:function() {
-    msg("You talk to Mary about the weather.");
+    msg("You talk to Mary about the weather.")
   },
-});
+})
 ```
 
 Each topic is an item, with the TOPIC template, which should be sent `true` if it is visible from the start. Its "loc" attribution has to be set to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The script function will be run if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
 
-The "nowShow" attribute is an array of topic names that should be available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (this is not limited to the NPC; topics for other NPCs can also be shown and hidden). By default a topic is hidden after use, set "hideAfter"to `false` to stop that.
+The "nowShow" attribute is an array of topic names that should be available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (these are not limited to the NPC; topics for other NPCs can also be shown and hidden). By default a topic is hidden after use, set "hideAfter" to `false` to stop that.
 
-A topic will only be offered to the player if its location is the NPC, and the `isTopicVisible` function is used to determine that. By default this is whether the `loc` attribute is equal to the NPC name, `showTopic` is `true` and `hideTopic` is `false`, but you can add further conditions to determine exactly when a topic is available by giving it a custom `isTopicVisible` function.
+A topic will only be offered to the player if its location is the NPC, and the "isTopicVisible" function is used to determine that. By default this is whether the `loc` attribute is equal to the NPC name, "showTopic" is `true` and "hideTopic" is `false`, but you can add further conditions to determine exactly when a topic is available by giving it a custom "isTopicVisible" function.
 
 In the example below, the second line has four conditions, the first three are the defaults just described; the fourth further checks if the NPC is at s specific locations; the topic will only be displayed if she is.
 
@@ -48,6 +48,12 @@ In the example below, the second line has four conditions, the first three are t
       return this.showTopic && !this.hideTopic && char === this.loc && char.isAtLoc("kitchen");
     },
 ```
+
+You can set a conversation topic to expire after so many turns, by giving it a "countdown" attribute. The countdown starts from when "showTopic" is true. This is useful for responses to early topics; if a character asks the player's opinion on something, it is a bit weird if the player does not answer until the next day. clearly some care is required to ensure the game does not become unwinnable.
+
+
+
+### Hyperlinks or Dropdowns
 
 Note that dynamic conversations can use either hyperlinks or drop-down menus, depending on the setting of `settings.dropdownForConv` in settings.js.
 
