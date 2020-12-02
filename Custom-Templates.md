@@ -1,9 +1,10 @@
 Quest 6 has a number of built-in templates (what in Quest 5 would be called types), but you may well want to add your own. How do you do that?
 
 A template is actually just either a dictionary or a function that returns a dictionary. Using a function is best if there are options you want to set or if you are extending an existing type. Let us suppose you want a weapon type. You could do it as a dictionary:
-```
+
+```javascript
 const WEAPON = {
-  isWeapon:true,
+  weapon:true,
   damage:"1d4",
   bonus:0,
 }
@@ -12,11 +13,13 @@ createItem("great_sword", TAKEABLE(), WEAPON,
   { damage: "2d6", }
 );
 ```
+
 Or as a function, extending the built-in TAKEABLE_DICTIONARY, and requiring the damage as a parameter:
-```
+
+```javascript
 const WEAPON = function(damage) {
   const res = $.extend({}, TAKEABLE_DICTIONARY);
-  res.isWeapon = true;
+  res.weapon = true;
   res.damage = damage;
   res.bonus = 0;
   return res;
@@ -26,7 +29,7 @@ createItem("great_sword", WEAPON("2d6"),
   {  }
 );
 ```
-Note that both define a `isWeapon` so we can later check if an item is of this type.
+Note that both define a `weapon` attribute so we can later check if an item is of this type.
 
 
 
@@ -39,7 +42,7 @@ The solution is to give each item a list of functions, one for each template, an
 
 This example is from TAKEABLE, and only handles the verbs; there is no name modifier. Note that you cannot use `this`.
 
-```
+```javascript
   onCreation:function(o) {
     o.verbFunctions.push(function(o, list) {
       list.push(o.isAtLoc(game.player.name) ? "Drop" : "Take")
@@ -51,7 +54,7 @@ It is complicated because we are defining a function that is adding another func
 
 Here is a more involved example, from the WEARABLE template. Note, however, that the first two and last two lines are identical.
 
-```
+```javascript
   res.onCreation = function(o) {
     o.verbFunctions.push(function(o, list) {
       if (!o.isAtLoc(game.player.name)) {
@@ -70,7 +73,7 @@ Here is a more involved example, from the WEARABLE template. Note, however, that
 
 For WEARABLE, we also need a name modifier, so let us add that. It looks very similar, as again we are adding a function to a list, asnd again that function takes an object and a list as parameters.
 
-```
+```javascript
   res.onCreation = function(o) {
     o.verbFunctions.push(function(o, list) {
       if (!o.isAtLoc(game.player.name)) {
@@ -95,7 +98,7 @@ If you are "inheriting" from another template, note that only one `onCreation` w
 
 Here is an example from the RPG library, which inherits fromthe standard NPC.
 
-```
+```javascript
 const RPG_NPC = function(female) {
   const res = NPC(female);
 
@@ -122,7 +125,7 @@ Note that in the WEARABLE example above, this deliberately replaced the original
 
 To give items that use your template an icon, give it an "icon" function. The simple version just returns the name of the icon, but the second example shows how it can change depending on state.
 
-```
+```javascript
   res.icon = () => 'key12'
 
   res.icon = function() {
