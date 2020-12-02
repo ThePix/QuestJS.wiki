@@ -1,0 +1,26 @@
+# OPENABLE
+
+An openable object is like a [container](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER-and-SURFACE), but in the reverse sense of a surface - it can be opened and closed, but cannot hold something. When using the template, it takes a single Boolean, indicating whether it starts open.
+
+The only important attribute is "closed". However, you can override the default open and close messages with your own `openMsg` and `closeMsg` functions.
+
+
+```
+createItem("secret_door", OPENABLE(false), {
+  loc:"lab",
+  scenery:true,
+  examine:'The door blends perfectly with the wall.',
+  openMsg:function(isMultiple, char) {
+    msg(prefix(this, isMultiple) + "The door silently opens.");
+  },
+  closeMsg:function(isMultiple, char) {
+    msg(prefix(this, isMultiple) + "The door silently closes, and is hardly noticeable.");
+  },
+});
+```
+
+### Other Attributes
+
+The "openable" attribute will be `true`.
+
+If the item has "onOpen" or "onClose" attributes, these functions will be run when the item is opened or closed (after the message).
