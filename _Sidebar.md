@@ -42,8 +42,9 @@
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction)
 * [Takeable](https://github.com/ThePix/QuestJS/wiki/Template:-TAKEABLE)
+* [Openable](https://github.com/ThePix/QuestJS/wiki/Template:-OPENABLE)
 * [Container and surface](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER-and-SURFACE)
-* [Openable, locked with, locked door, key](https://github.com/ThePix/QuestJS/wiki/Template:-OPENABLE,-LOCKED_WITH,-LOCKED_DOOR-and-KEY)
+* [Locks and keys](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY)
 * [Wearable](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE)
 * [Furniture](https://github.com/ThePix/QuestJS/wiki/Template:-FURNITURE)
 * [Switchable](https://github.com/ThePix/QuestJS/wiki/Template:-SWITCHABLE)
