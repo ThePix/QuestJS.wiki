@@ -47,7 +47,7 @@
 * [Locks and keys](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY)
 * [Wearable](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE)
 * [Furniture](https://github.com/ThePix/QuestJS/wiki/Template:-FURNITURE)
-* [Switchable](https://github.com/ThePix/QuestJS/wiki/Template:-SWITCHABLE)
+* [Button and Switch](https://github.com/ThePix/QuestJS/wiki/Template:-BUTTON-and-SWITCHABLE)
 * [Readable](https://github.com/ThePix/QuestJS/wiki/Template:-READABLE)
 * [Edible](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
 * [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
