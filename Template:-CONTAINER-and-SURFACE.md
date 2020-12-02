@@ -4,7 +4,7 @@ The CONTAINER template should be sent a Boolean, indicating if it can be opened 
 
 Here is an example of a container that can be picked up, and starts the game open.
 
-```
+```javascript
 createItem("jewellery_box", TAKEABLE(), CONTAINER(true), { 
   loc:"glass_cabinet",
   examine:"A nice box.",  
@@ -43,6 +43,9 @@ Checks if the given character has the key (or keys) required to open this contai
 
 Checks if the container will allow the given character to put the given object in it. If not, it should give a message and return `false`.
 
+### See also...
+
+Containers use the OPENABLE template to handle opening/closing; more details [here](https://github.com/ThePix/QuestJS/wiki/Template:-OPENABLE).
 
 
 # SURFACE
@@ -51,7 +54,7 @@ A surface (an object things can be put on, such as a table) is similar to a cont
 
 Surfaces are very easy to set up, as this example shows.
 
-```
+```javascript
 createItem("big_kitchen_table",  SURFACE(), {
   loc:"kitchen",
   examine: "A Formica table.",
@@ -61,7 +64,7 @@ createItem("big_kitchen_table",  SURFACE(), {
 
 # A note about recursion
 
-By recursion, I mean putting one container inside another, when the second container is already insider the first. Suppose we have a box, and instead the box there is a bag. How do we hand:
+By recursion, I mean putting one container inside another, when the second container is already insider the first. Suppose we have a box, and inside the box there is a bag. How do we handle:
 
 > PUT BOX IN BAG
 
