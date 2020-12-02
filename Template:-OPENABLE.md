@@ -23,4 +23,8 @@ createItem("secret_door", OPENABLE(false), {
 
 The "openable" attribute will be `true`.
 
-If the item has "onOpen" or "onClose" attributes, these functions will be run when the item is opened or closed (after the message).
+If the item has "onOpen" or "onClose" attributes, these functions will be run when the item is opened or closed (after the message is printed).
+
+### Locking
+
+If you want to lock your openable item, see [here](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY).
