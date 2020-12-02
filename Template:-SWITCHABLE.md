@@ -2,8 +2,8 @@ A switchable item can be turned on and off. It is very easy to set up, the templ
 
 Here are two examples, the first includes the optional phrase. If the player picks up the torch and turns it on, in her inventory is will have "a torch (providing light)". The second has no phrase, as it operates a light hanging from the ceiling.
 
-```
-createItem("torch", SWITCHABLE(false, 'providing light'), {
+```javascript
+createItem("torch", TAKEABLE(), SWITCHABLE(false, 'providing light'), {
   loc:"shed",
   examine:"A reliable torch.",
 });
@@ -18,7 +18,7 @@ You can test the "switchedon" attribute to determine its state. This is differen
 
 So we want to connect the switch above to the room, and have the room only lit when the switch is on. By default all rooms are light sources, but we can make that conditional on the switch (the exit has been set up so it can still be used if the room is in darkness):
 
-```
+```javascript
 createRoom("basement", {
   desc:"A dank room, with piles of crates everywhere.",
   darkDesc:"It is dark, but you can just see the outline of the trapdoor above you.",
@@ -47,4 +47,8 @@ createItem("light_switch", SWITCHABLE(false), {
 });
 ```
 
-The SWITCH ON and SWITCH OFF commands call `doSwitchon()` and `doswitchOff()` respectively to do the work (but not print anything to screen). As well as setting `switchedon` they ensure the game world lighting is updated and call `onSwitchOn()` and `onSwitchOff()`, which are functions authors can use to have events fire when the item is operated. If your switch changes state other than via a player command, you should do it with `doSwitchon()` and `doswitchOff()` too.
+The SWITCH ON and SWITCH OFF commands call `doSwitchon()` and `doswitchOff()` respectively to do the work (but not print anything to screen). As well as setting `switchedon` they ensure the game world lighting is updated. If your switch changes state other than via a player command, you should do it with `doSwitchon()` and `doswitchOff()` too.
+
+### Events
+
+The `onSwitchOn()` and `onSwitchOff()` events will be called when the item is switched on and off.
