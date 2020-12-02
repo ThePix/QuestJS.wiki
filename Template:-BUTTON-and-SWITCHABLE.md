@@ -1,3 +1,62 @@
+# BUTTON
+
+A button is very simple, though by default it does not do anything.
+
+
+```
+createItem("charger_button", BUTTON(), {
+  examine:"A big red button.",
+})
+```
+
+The player can press it, but nothing happens. You can make it do somthing by adding a custom "push" attribute, as in this example:
+
+```
+createItem("charger_button", COMPONENT("charger"), BUTTON(), {
+  examine:"A big red button.",
+  alias:"button",
+  push:function(isMultiple, char) {
+    const contents = w.charger_compartment.getContents(world.ALL)[0]
+    if (!w.charger_compartment.closed || !contents) {
+      msg(lang.pronounVerb(char, "push", true) + " the button, but nothing happens.");
+      return false
+    }
+    else if (!contents.chargeResponse) {
+      msg(lang.pronounVerb(char, "push", true) + " the button. There is a brief hum of power, but nothing happens.")
+      return false
+    }
+    else {
+      return contents.chargeResponse(char)
+    }
+  }
+})
+```
+
+### Events
+
+If you use the default "push" function, the "onPress(char)" event will fire when the button is pressed. This offers an alternative approach to replacing the "push" function. The big difference is if you do it this way you get the default message.
+
+```
+createItem("charger_button", COMPONENT("charger"), BUTTON(), {
+  examine:"A big red button.",
+  alias:"button",
+  onPress:function(char) {
+    const contents = w.charger_compartment.getContents(world.ALL)[0]
+    if (!w.charger_compartment.closed || !contents) {
+      msg("Nothing seems to happens.");
+    }
+    else if (!contents.chargeResponse) {
+      msg("There is a brief hum of power, but nothing happens.")
+    }
+    else {
+      contents.chargeResponse(char)
+    }
+  }
+})
+```
+
+# SWITCHABLE
+
 A switchable item can be turned on and off. It is very easy to set up, the template takes a Boolean indicating if it is already turned on, and optionally a phrase to add to the name when it is on.
 
 Here are two examples, the first includes the optional phrase. If the player picks up the torch and turns it on, in her inventory is will have "a torch (providing light)". The second has no phrase, as it operates a light hanging from the ceiling.
