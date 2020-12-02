@@ -145,10 +145,52 @@ The `toWords` function returns a number as a string, so _5_ becomes "five". The 
 
 The `convertNumbers` function goes the other way, convert a word for a number in input text into digits. If you set `settings.convertNumbersInParser` to `false` in settings.js, it is not used.
 
-The big function is `conjugate`, which returns a verb is the form modified for the given item (so "go" becomes "goes" for a ball). The best way to do that is very much language dependent. In English we have only one regular verb form, which makes it much easier, but numerous irregular ones, handled via an arrange called "conjugations".
+##### Conjugating...
+
+The big function is `conjugate`, which returns a verb is the form modified for the given item (so "go" becomes "goes" for a ball). The best way to do that is very much language dependent. In English we have only one regular verb form, which makes it much easier, but numerous irregular ones, handled via an array called "conjugations".
+
+```
+  conjugate:function(item, verb) {
+    let gender = item.pronouns.subjective;
+    if (gender === "he" || gender === "she") { gender = "it"; }
+    const arr = lang.conjugations[gender.toLowerCase()];
+
+    if (!arr) {
+      errormsg("No conjugations found: conjugations_" + gender.toLowerCase());
+      return verb;
+    }
+    for (let conj of arr) {
+      if (conj.name === verb) {
+        return conj.value;
+      }
+    }
+    
+    for (let conj of arr) {
+      const name = conj.name;
+      const value = conj.value;
+      if (name.startsWith("@") && verb.endsWith(name.substring(1))) {
+        return lang.conjugate (item, verb.substring(0, verb.length - name.length + 1)) + value;
+      }
+      else if (name.startsWith("*") && verb.endsWith(name.substring(1))) {
+        return item, verb.substring(0, verb.length - name.length + 1) + value;
+      }
+    }
+    return verb;
+  },
+```
+
 
 Then there are a number of convenience functions that use `conjugate` to form a pair from a noun or pronoun with the verb, optionally capitalised.
 
+```
+  pronounVerb:function(item, verb, capitalise) {
+    let s = item.pronouns.subjective + " " + lang.conjugate (item, verb);
+    s = s.replace(/ +\'/, "'");  // yes this is a hack!
+    return capitalise ? sentenceCase(s) : s;
+  },
+```
+
+The full list is `pronounVerb`, `pronounVerbForGroup`, `verbPronoun`, `nounVerb`, `verbNoun`. In English it is usual to have the noun before the verb, but occasionally it is reversed, so there are functions for that. You may not need that. These functions should only be used in the language file (possibly via the text processor) so if you omit some - or add your own - it should be fine.
 
 # Notes
 
