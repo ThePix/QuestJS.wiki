@@ -6,16 +6,14 @@ The template need to be sent a dictionary, with one or more of "sit", "recline",
 createItem("settee", FURNITURE({sit:true, recline:true}), {
   loc:"dining_room",
   examine:"A comfy-looking settee.",
-  onsitting:function(char) {
+  onSit:function(char) {
     msg("The settee makes a strange noise when " + nounVerb(char, "sit") + " on it.");
   },
-  onreclining:function(char) {
+  onRecline:function(char) {
     msg("The settee makes a strange noise when " + nounVerb(char, "lie") + " on it.");
   },
 });
 ```
-
-When it is used, a function can be triggered, "onSit", "onStand" or "onRecline" as appropriate, as seen above.
 
 By default, USE with furniture defaults to reclining, then sitting if available. Use "useCmd" to modify; for example we might want our settee to default to sitting:
 
@@ -26,6 +24,11 @@ createItem("settee", FURNITURE({sit:true, recline:true, useCmd:"SitOn"}), {
 ```
 
 Furniture does not record who is on it; it is done with the characters. The character's "posture" attribute notes his posture, while "postureFurniture" has the furniture he is on. Note that the latter may be `undefined` if, say, the player is sitting on the floor. If the player is standing on the floor (i.e., the default state) posture will be `undefined`.
+
+### Events
+
+When it is used, a function can be triggered, "onSit", "onStand" or "onRecline" as appropriate, as seen above.
+
 
 ### Other postures
 
