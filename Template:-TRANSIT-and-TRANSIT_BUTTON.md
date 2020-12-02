@@ -36,6 +36,29 @@ That is it. You can have as many buttons as you like. You can set a button to be
 
 The "currentButtonName" is used to track the current situation of the transit location; it will contain the name of the button for the current destination. It is generally a bad idea to set this yourself, due to other things going on in the background, but you can check what it is.
 
+### Buttons in a loop
+
+As the buttons are very similar, you might want to create them in a loop. That is, you set up a `for` loop to iterate through a list, and create a button for each entry.
+
+This example sets up two list, the first is the name of the destinations on each floor. The second is the alias - what the player will see. Then there is the loop, which runs createItem for each entry. It counts down so the buttons appear in the side pane highest at the top.
+
+```
+const liftDests = ['lobby', 'shops', 'entertainment', 'sun deck']
+const liftDestNames = ['Lobby', 'Shopping', 'Entertainment', 'Sun Deck']
+
+for (let i = liftDests.length-1; i >= 0; i--) {
+  createItem("button_" + (i+1), TRANSIT_BUTTON("elevator"), {
+    alias:"Button: " + (i+1) + ' (' + liftDestNames[i] + ')',
+    examine:"A button with the number " + (i+1) + " on it.",
+    transitDest:liftDests[i],
+    title:'Deck ' + (i+1) + ': ' + liftDestNames[i],
+    transitAlreadyHere:"You press the button; nothing happens.",
+    transitGoToDest:"You press the button; the door closes ...",
+  })
+}
+```
+
+
 ### `transitDest` text processor directive
 
 Usually a lift will have something inside it indicating the floor it is on. You can add that to the description using the `transitDest` text processor directive. If this is used whilst the player is in the lift, Quest will automatically assume yo mean that transit location.
