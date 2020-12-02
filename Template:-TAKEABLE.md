@@ -24,3 +24,31 @@ _NOTE: Several other templates (such as WEARABLE and EDIBLE) include this one, s
 ### Handling Location
 
 The standard TAKE and DROP commands use the "moveToFrom" function attribute, which uses the "loc" attribute. If your item handles its location another way, then you will need a custom "moveToFrom" function attribute (as the ROPE and COUNTABLE templates do).
+
+### Events
+
+When an object is moved from a source location to a destination location (in fact any time "moveToFrom" is used):
+
+* the source location's `itemTaken(item)` function is run
+* the destination location's `itemDropped(item)` function is run
+* the item's `onMove(toLoc, fromLoc)` function is run
+
+### Other attributes
+
+The attribute "takeable" will be `true`.
+
+The function `takeFromLoc(char)` can be used to change when an item is taken from. This can be useful for weird objects, such as ropes, where you need to consider which end of the rope is picked up.
+
+
+### Extending
+
+The TAKEABLE template is a function. If you want to add the template to a custom template you are better using the dictionary TAKEABLE_DICTIONARY, and doing it like this:
+
+```
+const TEAPOT = function() {
+  const res = $.extend({}, TAKEABLE_DICTIONARY)
+  res.teapot = true
+...
+  return res
+}
+```
