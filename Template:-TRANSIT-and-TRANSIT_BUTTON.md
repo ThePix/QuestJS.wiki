@@ -116,6 +116,10 @@ You can add rooms to the transit location, allowing the player to, for example, 
 
 That said, by default this is not possible if you are using the built-in map system (you could add it yourself, but it will not be simple).
 
+### Events
+
+The "onTransitMove(toLoc, fromLoc)" event will be called on the location when it moves.
+
 ### A Modular Game
 
 The transit system lends itself well to building a modular adventure, in which new regions are added at a later date and/or created by other authors.
