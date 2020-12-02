@@ -61,6 +61,9 @@ createItem("big_kitchen_table",  SURFACE(), {
 });
 ```
 
+# Reacting to what the player does
+
+Both containers and surfaces can react to items going in or out. This is discussed under the TAKEABLE template, [here](https://github.com/ThePix/QuestJS/wiki/Template:-TAKEABLE#events).
 
 # A note about recursion
 
