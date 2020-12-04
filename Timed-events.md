@@ -41,3 +41,40 @@ game.registerEvent("sayOften", function() {
 ```
 
 NOTE: Currently events, once created, last forever; even if they are not repeating, they are still in memory. If you only create a few dozen events, that should be no problem. If you have thousands, you might want to look at purging `game.timerEvents` occasionally.
+
+
+
+### Scheduling Events
+
+What if you have things happening to a timetable? You might be writing a detective story, and he murderer is still active; the player has to act to stop more people being murdered. There are, therefore, events scheduled to fire at various points throughout the game. What is the best way to do that?
+
+We can tap into the [agenda system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) for NPCs. We do not need a full NPC, just an AGENDA_FOLLOWER, set up like this:
+
+```javascript
+createItem("timetable", AGENDA_FOLLOWER(), {
+  counter:0,
+  agenda:[
+    'wait',
+    'run:script', 
+    'wait:2',
+    'run:script:2',
+    'waitFor:checkStuff',
+    'run:otherScript'
+  ],
+  script:function(n) {
+    this.counter += (n[0] ? parseInt(n[0]) : 1) 
+  },
+  otherScript:function(n) {
+    msg("Counter is " + this.counter) 
+  },
+  checkStuff:function() { return this.flag },
+})
+```
+
+The important attribute is "agenda". This is an array of steps.
+
+Each instruction consists of a function name, followed by a number of parameters, all separated by colons. In the example above, the first step waits for a turn. The second runs the "script" script. The third step waits for 2 turns/ The fourth again called the "script" script, but this time with a parameter, 2. Then it waits until the "check" function returns true. Finally the "otherScript" script is run. The scripts here are trivial, but could potentially do anything; move NPCs around, change the weather, start the apocalyse...
+
+You can set the "suspended" attribute to `true` to temporarily halt an agenda. Set back to `false` to get it going again.
+
+NPC agendas have several options for instructions, but most are not really applicable here, and some will just not work. Those in the example above will probably do all you need, given the functions can do anything.
