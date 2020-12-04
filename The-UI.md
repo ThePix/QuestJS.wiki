@@ -51,6 +51,8 @@ settings.inventories = [
   {name:'Items Worn', alt:'itemsWorn', test:util.isWorn, getLoc:function() { return game.player.name; } },
   {name:'Items Here', alt:'itemsHere', test:util.isHere, getLoc:function() { return game.player.loc; } },
 ]
+settings.panesCollapseAt = 700
+settings.mapAndImageCollapseAt = 1200
 ```
 
 The `panes` value can be set to "left", "right" or "none". If set to anything else, the UI will not get drawn properly (and an error message will appear in the console telling you). Setting the value to "none" stops them getting drawn at all, so will be faster (though doubtful anyone will notice).
@@ -61,6 +63,7 @@ The "inventoryPane" value is an array of dictionaries. Set to an empty array to 
 
 Note that the default help command will modify its text based on these settings, so it will be automatically customised for your game.
 
+The side pane will disappear when the screen width is less than `settings.panesCollapseAt`; this is for mobile users. However, you will want to set this to zero if you have no text input to ensure the side pane is always there. The map and/or image windows will disappear when the screen width is less than `settings.mapAndImageCollapseAt`.
 
 ### Status Attributes
 
