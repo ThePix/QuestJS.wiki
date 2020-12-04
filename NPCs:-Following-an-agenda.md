@@ -78,7 +78,7 @@ _text:_   Print the array as text if the player is here, otherwise nothing happe
 
 _setItemAtt:_ Sets one attribute on the given item, it will guess if Boolean, integer or string. The first value is the item name, the second the attribute name, the third the value. The rest are passed to _text_.
 
-_wait:_ Do nothing for one turn.
+_wait:_ Do nothing for one turn. Or give it a number, to wait that many turns.
 
 _waitFor:_ If the first value is a function attribute of the NPC, the other values are passed to that function. If the function retirns `true`, this will be removed from the agenda, otherwise it will stay there to be called again next turn.
 
