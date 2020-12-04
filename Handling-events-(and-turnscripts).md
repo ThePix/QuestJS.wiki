@@ -66,4 +66,76 @@ The default "eventIsActive" attribute is a function that just returns the value 
     },
 ```
 
+# Scheduling Events
 
+What if you have things happening to a timetable? You might be writing a detective story, and he murderer is still active; the player has to act to stop more people being murdered. There are, therefore, events scheduled to fire at various points throughout the game. What is the best way to do that?
+
+We can tap into the [agenda system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) for NPCs. We do not need a full NPC, just an AGENDA_FOLLOWER, set up like this:
+
+```javascript
+createItem("timetable", AGENDA_FOLLOWER(), {
+  counter:0,
+  agenda:[
+    'wait',                            // wait one turn
+    'run:script',                      // run the script "script" on this object
+    'wait:2',                          // wait two turns
+    'run:script:2',                    // run the script "script" on this object with the parameter "2"
+    'waitFor:checkStuff',              // wait until the "check" script returns true
+    'run:otherScript'                  // run the script "otherScript" on this object
+    'wait:3',                          // wait three turns
+    'waitFor:checkStuff:otherScript'   // wait until the "check" script returns true, and immediate run "otherScript"
+  ],
+  script:function(n) {
+    this.counter += (n[0] ? parseInt(n[0]) : 1) 
+  },
+  otherScript:function(n) {
+    msg("Counter is " + this.counter) 
+  },
+  checkStuff:function() { return this.flag },
+})
+```
+
+The important attribute is "agenda". This is an array of steps.
+
+Each instruction consists of a function name, followed by a number of parameters, all separated by colons (and a comment in the example above). The scripts here are trivial, but could potentially do anything; move NPCs around, change the weather, start the apocalyse...
+
+You can set the "suspended" attribute to `true` to temporarily halt an agenda. Set back to `false` to get it going again.
+
+NPC agendas have several options for instructions, but most are not really applicable here, and some will just not work. Those in the example above will probably do all you need, given the functions can do anything. In fact, as a general strategy, I would suggest you use "wait" to delay for a set time, then "waitFor" to ensure conditions are right, and use that to call the function. Repeat as often as you need.
+
+### Branching
+
+You can change the schedule at any time with `setAgenda`. The old agenda will be forgotten, and the new one started (suspended will be set to false whatever its previous state).
+
+This allows you to change the scheduled events depending on what the player did. In this rather bland example, the "doStuffTwo" function sets a new agenda, depending on the state of the flag.
+
+```javascript
+createItem("timetable", AGENDA_FOLLOWER(), {
+  counter:0,
+  agenda:[
+    'waitFor:checkStuffOne:doStuffOne'
+    'waitFor:checkStuffTwo:doStuffTwo'
+  ],
+  doStuffOne:function(n) {
+    // ...
+  },
+  doStuffTwo:function(n) {
+    if (this.flagThree) {
+      this.setAgenda([
+        'waitFor:checkStuffThree:doStuffThree'
+        'waitFor:checkStuffFour:doStuffFour'
+      ])
+    }
+    else {
+      this.setAgenda([
+        'waitFor:checkStuffFive:doStuffFive'
+        'waitFor:checkStuffSix:doStuffSix'
+      ])
+    }
+  },
+  checkStuffOne:function() { return this.flagOne },
+  checkStuffTwo:function() { return this.flagTwo },
+  checkStuffOne:function() { return this.flagOne },
+  // ...
+})
+```
