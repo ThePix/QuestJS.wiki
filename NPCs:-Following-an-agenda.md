@@ -1,7 +1,8 @@
 You can give your NPC the illusion of autonomy by given him or her an agenda; a list of instructions to follow.
 
 The agenda attribute is, then, an array of strings. Each string is an instruction, most taking one turn.
-```
+
+```javascript
     agenda:[
       "text:Arthur stands up and stretches.", 
       "text:'I'm going to find Lara, and show her the garden,' says Arthur.:'Whatever!'", 
@@ -10,6 +11,7 @@ The agenda attribute is, then, an array of strings. Each string is an instructio
       "walkTo:garden:'Look at all the beautiful flowers,' says Arthur.",
     ],
 ```
+
 Each instruction consists of a function name, followed by a number of parameters, all separated by colons. In the example above, the first two use the `text` function, which just prints each of the following parameters (so the second will print two messages) - as long as the player is in the same room as the NPC.
 
 The third line uses the `walkTo` function, so the NPC will move to the destination one room per turn. In this case the parameter is another NPC, so the destination will be the room she is in. You can also use "player" or the name of the room. In the turn that the NPC arrives at the destination, the other parameters will be printed out (using `text`, so the same rules apply).
@@ -26,7 +28,7 @@ You can set the "suspended" attribute to `true` to temporarily halt an agenda. I
 
 In this example, the NPC starts asleep ("suspended" set to `true`); talking to him will wake him up, at which point he will follow the agenda.
 
-```
+```javascript
 createItem("Arthur",
   NPC(false),
   { 
@@ -74,7 +76,11 @@ Also, the `walkTo` agenda item uses a function, "inTheGardenWithLara". The agend
 
 ### Agenda functions
 
-_text:_   Print the array as text if the player is here, otherwise nothing happens. Used by several other functions, so this applies to them too.
+_text:_   If the first parameter is the name of a function attribute of the NPC,  that function is run, sent the other parameters. it should return `true` to move on to the next step, or `false` to continue this step.
+
+If the first parameter is _not_ the name of a function attribute of the NPC and the NPC is with the player, the array is put back together as a single string and printed. You can use a vertical bar, `|`, to break the text into multiple paragraphs.
+
+Used by several other functions, so this applies to them too. You can use _run_ instead of _text_.
 
 _setItemAtt:_ Sets one attribute on the given item, it will guess if Boolean, integer or string. The first value is the item name, the second the attribute name, the third the value. The rest are passed to _text_.
 
