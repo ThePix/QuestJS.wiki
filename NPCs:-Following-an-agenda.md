@@ -86,7 +86,7 @@ _setItemAtt:_ Sets one attribute on the given item, it will guess if Boolean, in
 
 _wait:_ Do nothing for one turn. Or give it a number, to wait that many turns.
 
-_waitFor:_ If the first value is a function attribute of the NPC, the other values are passed to that function. If the function retirns `true`, this will be removed from the agenda, otherwise it will stay there to be called again next turn.
+_waitFor:_ If the first value is a function attribute of the NPC, the other values are passed to that function. If the function returns `true`, this will be removed from the agenda, otherwise it will stay there to be called again next turn.
 
 If the first value is _not_ a function attribute of the NPC, wait until the object named in the first value (or the player, if the first value is "player") is here, then print the rest of the array using _text_. This may be repeated any number of times.
 
@@ -106,19 +106,47 @@ _walkRandom:_ Moves this NPC to a random connected location (i.e., a location co
 
 _walkTo:_  Move to the given location, using available, unlocked exits, one room per turn, then print the rest of the array as text. Use "player" to go to the room the player is in (if the player moves, the NPC will head to the new position, but will be omniscient!). Use an item (i.e., an object not flagged as a room) to have the NPC move to the room containing the item. This may be repeated any number of turns until the NPC reaches the destination. An error will be thrown if the destination is not reachable.
 
+### Note on waitFor
+
+You can add extra attributes to `waitFor` to have something trigger the turn the test comes `true`. The test function will be passed all the remaining parameters, which gives you the opportunity to make the function general. in the agenda below, a test function "checkCharArrivesAt" takes the name of an NPC and a location as parameters. There is a problem there that when the test passes, all those parameters get passed to the `text` instruction. It is going to try to find a function `w.Lara.Kyle`. the trick is to consume those parameters in the check function. In this we are using two, so we need two `unshift` calls on the array. Now "askForCarrots" will be passed to `text`.
+
+```javascript
+createItem("Lara", NPC(true), {
+  agenda:[
+    'waitFor:checkCharArrivesAt:Kyle:kitchen:askForCarrots',
+  ],
+  checkCharArrivesAt:function(arr) {
+    const c = w[arr[0]]
+    const loc = arr[1]
+    arr.shift()
+    arr.shift()
+    return c.loc === loc
+  },
+  askForCarrots:function(n) {
+    this.msg("'Hi, Kyle, can I have some carrots?'") 
+  },
+})
+```
+
+The same applies to `wait`, but it is far simpler to just wait one less turn, and then have a `text` instruction. You may be able to do that with `waitfor`, but there is a good chance you need something to happen that very turn.
+
 ### Custom agenda functions.
 
 You can add your own functions to the `agenda` object like this (in the file code.js):
-```
+
+```javascript
 agenda.myCustomAgendaAction = function(npc, arr) {
   // do stuff
   return true;
 }
 ```
+
 If it returns `true`, this action will get removed from the NPCs agenda, if it returns `false` it is not removed, and next turn this action will get repeated.
 
 The `npc` is obviuously the NPC doing the action, `arr` is an array of arguments, i.e., everything sent to the agenda item that was separated by colons. To illustrate, the above might be used like this:
-```
+
+```javascript
 "myCustomAgendaAction:Arthur:Some additional text."
 ```
+
 The value of `arr` will thenb be an array `["Arthur", "Some additional text."]`.
