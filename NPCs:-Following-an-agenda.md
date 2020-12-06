@@ -150,3 +150,8 @@ The `npc` is obviuously the NPC doing the action, `arr` is an array of arguments
 ```
 
 The value of `arr` will thenb be an array `["Arthur", "Some additional text."]`.
+
+
+### Debugging
+
+Set `settings.agendaDebugging` to `true` to have agenda instructions noted on screen.
