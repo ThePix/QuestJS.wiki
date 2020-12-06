@@ -24,11 +24,6 @@ These are very useful in Quest 5, but I do not know if they can be implemented i
 Having played around with Quest 6 somewhat, I am increasingly of the opinion that these are unnecessary.
 
 
-### OOPS
-
-Ideally would have, but players can scroll back through previous commands, so not that important. I think the only reason for wanting it is that Inform supports it, and the only reason Inform supports it is that it is based on technology from an era when going back though the input buffer and editing that did not exist.
-
-
 ### Hyperlinks
 
 I know a lot of people like them, but I cannot work up much enthusiasm. They can be added via the text processor, but the items with dropdown lists in the text is a long way off.
