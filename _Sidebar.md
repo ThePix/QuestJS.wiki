@@ -81,6 +81,7 @@
 * [The UI](The-UI)
 * [Settings](Settings)
 * [Styling with CSS](Styling)
+* [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
 * [Character Creation](Character-Creation)
 * [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
