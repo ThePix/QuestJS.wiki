@@ -216,4 +216,4 @@ Here is how it could be implemented. Note that at each step we change an attribu
 
 This is a simple system. In principle, your system could go down different branches depending on what the player does. Perhaps Kyle just gives up if the player tips away the soup three times...
 
-
+Note that the "stepped" function can be used with different arays.
