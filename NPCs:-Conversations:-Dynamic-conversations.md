@@ -63,3 +63,72 @@ settings.dropdownForConv = true
 
 While hyperlinks might look better, a dropdown can be used without a mouse, and may be better for the visually impaired (though that needs to be confirmed).
 
+### ... or something else
+
+You might prefer a list of options to appear over the side pane. This feel must more nature if the player is using the sidepanes to play your game, as everything clickable is in the same place.
+
+This is not built in, but can be added without too much trouble, and hooks into the existing system. The first thing we need to do is hijack "talkto" for all the NPCs. That can be done by setting it on `npc_utilities`, however, the timing is important. This has to be done _after_ `npc_utilities` has been created (in lib/_npc.js), and _before_ you create any NPCs. The best place, then, is probably at the top of the file when you create your NPCs.
+
+```
+npc_utilities.talkto = function() {
+  if (!game.player.canTalk(this)) return false
+  const topics = this.getTopics(this)
+  if (topics.length === 0) return failedmsg(lang.no_topics, {char:game.player, item:this})
+  topics.push(lang.never_mind)
+  showSidePaneOptions(this, topics, function(result) {
+    $('#sidepane-menu').remove()
+    if (result !== lang.never_mind) {
+      result.runscript()
+    }
+  })
+  return world.SUCCESS_NO_TURNSCRIPTS;
+}
+``` 
+
+Placement of the second function is not so important. It can go in code.js, or you may prefer to keep it with the one above.
+
+```
+function showSidePaneOptions(item, options, fn) {
+  const opts = {article:DEFINITE, capital:true}
+  io.input('', options, fn, function(options) {
+    let s = '<div id="sidepane-menu"><p class="sidepane-menu-title">Talk to ' + lang.getName(item, {article:DEFINITE}) + ':</p>'
+    for (let i = 0; i < options.length; i++) {
+      s += '<p value="' + i + '" onclick="io.menuResponse(' + i + ')" class="sidepane-menu-option">';
+      s += (typeof options[i] === 'string' ? options[i] : lang.getName(options[i], opts))
+      s += '</p>';
+    }
+    s += '</div>'
+    $('body').append(s)
+  })
+}
+```
+
+Finally you need to set up some styles. These have to go in style.css.
+
+```
+#sidepane-menu {
+  font-size: 9pt;
+  font-family: 'Montserrat', sans-serif;
+  position: absolute;
+  top: 320px;
+  left: 40px;
+  z-index:50;
+  padding:2px;
+  width:240px;
+  background-color: #eef;
+  border:solid black 1px;
+}
+
+
+.sidepane-menu-title {
+  font-style:italic;
+  color:green;
+}
+
+.sidepane-menu-option {
+  background-color: #faf;
+  border:solid black 1px;
+  cursor: pointer;
+  padding:5px;
+}
+```
