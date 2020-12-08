@@ -126,6 +126,8 @@ const getAggression = function() { return $('#aggressiveSlider').slider("option"
 const getEager = function() { return $('#eagerSlider').slider("option", "value") }
 ```
 
+This could also be used to allow the player to choose how defensively he fights in an RPG-style game.
+
 
 ### And more...
 
