@@ -133,3 +133,24 @@ Firstly, JavaScript does not support [multiple inheritance](https://en.wikipedia
 
 Secondly, the use of templates allows us to send parameters. We can give the flashlight a SWITCHABLE template, and at the same time set it to be turned on. Okay, we could have a class that inherits from switchable, but is turned on, but some templates are rather more complicated. You could add these parameters as additional attributes for your object, but the advantage of sending them to the template as parameters is that it is immediately clear what they relate to. It is less typing too!
 
+# No Named Capture Groups
+
+Quest 5 uses named capture groups. JavaScript supports named capture groups. So why does Quest 6 not use them?
+
+Simply because they are not universally implemented across all browser. This table indicates the version and date that various browsers introduced them:
+
+Browser|version|date
+---|---|---
+Edge|79|15/Jan/20
+Firefox|78|30/Jun/20
+Chrome|64|24/Jan/18
+Safari|11.1|29Mar/18
+Opera|51|7/Feb/18
+Android browser|81|21/Apr/20
+Chrome for Android*|87|17/Nov/20
+
+Data from [here](https://caniuse.com/?search=RegExp%20named%20groups)
+
+The first upload of Quest 6 to Github was 2/Dec/18. Edge and Chrome had named capture groups for eleven months by then, but it would be some time before Firefix would. And who knows how many users had updated their browser?
+
+Even as I write this (08/Dec/20), only 91% of users have browsers that can use this feature, so even now I would be reluctant to use it. In two years time I expect the situation will be different, but I have to go with what it is right now.
