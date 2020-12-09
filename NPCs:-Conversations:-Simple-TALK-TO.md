@@ -1,6 +1,8 @@
-The first is very simple, just give the character a "talkto" attribute. For example:
+The simple TALK TO system gives the player the options of either talking to an NPC or not. There is no choice in what they will talk about.
 
-```
+This is very simple, just give the character a "talkto" attribute. For example:
+
+```javascript
 createItem("Mary", NPC(true),{ 
   loc:"lounge",
   examine:"An attractive young lady.",
@@ -14,9 +16,9 @@ Note that "properName" is set to `true`, so Quest knows not to put "the" or "a" 
 This is a bit dull, if the player repeatedly does TALK TO MARY, they will just be saying hello to each other all the time.
 
 
-We can make the "talkto" attribute a function, and have it print something different every time (at least, as many as the author is willing to write). Quest will automatically do the counting in the "talktoCount" attribute, so the function can just use that with a `switch`. Here is an example:
+We can make the "talkto" attribute a function, and have it print something different every time (at least, as many as you are willing to write). Quest will automatically do the counting in the "talktoCount" attribute, so the function can just use that with a `switch`. Here is an example:
 
-```
+```javascript
 createItem("Mary",  NPC(true), { 
   loc:"lounge",
   examine:"An attractive young lady.",
