@@ -12,7 +12,7 @@ Responses are held in an array for each NPC called "sayResponses". Each entry is
 
 Here is an example, with each one response, which will be used if the player types SAY HI or SAY HELLO.
 
-```
+```javascript
     sayResponses:[
       {
         regex:/^(hi|hello)$/,
@@ -51,9 +51,9 @@ createItem("kyle_question", QUESTION(), {
 });  
 ```
 
-You can add a default by including a response has no regex. This must be at the end, as Quest checks them in order, and goes with the first it finds that matches. Here the above question has been modified so if the player says anythinbg other than "yes" or "no", Kyle will complain, and the question is asked again. Note that this does not guarantee the player will give an answer; he is not obliged to say anything within the five turn limit.
+You can add a default by including a response that has no regex. This must be at the end, as Quest checks them in order, and goes with the first it finds that matches. Here the above question has been modified so if the player says anything other than "yes" or "no", Kyle will complain, and the question is asked again. Note that this does not guarantee the player will give an answer; he is not obliged to say anything within the five turn limit.
 
-```
+```javascript
 createItem("kyle_question", QUESTION(), {
   responses:[
     {
@@ -80,7 +80,7 @@ createItem("kyle_question", QUESTION(), {
 
 If you ask the player for their name, you need to respond to any text at all. That means just the one response, but set up to take a string parameter,
 
-```
+```javascript
 createItem("name_question", QUESTION(), {
   responses:[
     {
@@ -93,11 +93,11 @@ createItem("name_question", QUESTION(), {
 });
 ```
 
-By default, Quest will first report that the player has said whatever, then will check for responses. If you set `GIVE_PLAYER_SAY_MSG` to false in setting.js, your response can report what the player said, which may be better as it can tell the player what the game understand the player to have said.
+By default, Quest will first report that the player has said whatever, then will check for responses. If you set `settings.givePlayerAskTellMsg` to `false` in setting.js, your response can report what the player said, which may be better as it can tell the player what the game understand the player to have said.
 
 The example above, could be modified to include the player talking (only the first response is shown):
 
-```
+```javascript
 createItem("name_question", QUESTION(), {
   responses:[
     {
