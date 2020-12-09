@@ -1,12 +1,12 @@
-_By default, this feature is turned off. To turn it on, go to the setting.js file, and find the NO_ASK_TELL constant. Set it to be false._
+_By default, this feature is turned off, as this allows Quest to tell the player that she is not going to get anywhere using ASK/TELL ABOUT. To turn it on, go to the setting.js file, and add this:_
 
-```
-const NO_ASK_TELL = false;
+```javascript
+settings.noAskTell = false
 ```
 
 One approach to conversations is to allow the player to ask the NPC about each topic, in the form ASK KYLE ABOUT THE GARDEN. By default, Quest will just response that the NPC has nothing to say on the subject, but we can give Kyle some opinions by giving him an "askoptions" attribute.
 
-```
+```javascript
 createItem("Kyle", NPC(false),
 { 
   loc:"lounge",
@@ -46,11 +46,11 @@ action|either "tell" or "ask"
 
 The last entry has no "test"; this is the default that gets used when all else fails. Note that it has "failed" set to true, so this will count as a failed turn to the player.
 
-It would be possible to add new topics as the game progresses, but currently they would not be saved with the game when the player does SAVE. A better way is to test the game progress in the "test" function. In the example below, another option has been added; this will be used if the text matches AND the garden has been fixed. If the garden has not been fixed, it will fall through to the next option.
+It would be possible to add new topics as the game progresses, but currently they would not be saved with the game when the player does SAVE. A better way is to test the game progress in the "test" function. In the example below, another option has been added; this will be used if the text matches _and_ the garden has been fixed. If the garden has not been fixed, it will fall through to the next option.
 
 A counter has also been added, together with another entry, so there is less repetition (and this also has a "script"). The regular expression in the first option has been expanded so it will match "house" or "home".
 
-```
+```javascript
 createItem("Kyle", NPC(false),
 { 
   loc:"lounge",
@@ -87,7 +87,7 @@ createItem("Kyle", NPC(false),
 
 At its simplest, the test function just matches any number of options, as in this example, which will match text containing either "house" or "home" (or both):
 
-```
+```javascript
 test:function(p) { return p.text.match(/(house|home)/); },
 ```
 
@@ -105,7 +105,7 @@ Is that a problem? It depends on how likely the player is to try the alternative
 
 Let us suppose there is, there are a number of approaches. The simplest is to simply have an earlier entry that matches "housefly". Quest will go though until it finds a match, use that, then stop.
 
-```
+```javascript
     {
       test:function(p) { return p.text.match(/(housefly)/); }, 
       msg:"'I don't like that pesk fly,' says Kyle.",
@@ -118,7 +118,7 @@ Let us suppose there is, there are a number of approaches. The simplest is to si
 
 Another approach is to specify an exact word match by putting a word boundary marker at the start and end of the word. A word boundary is either the start or end of a word; the point where the string changes from letters and number to white space or punctuation or vice verse. This is represented by a backslash, followed by the letter "b".
 
-```
+```javascript
     {
       test:function(p) { return p.text.match(/(\bhouse\b|\bhome\b)/); }, 
       msg:"'I like it,' says Kyle.",
@@ -129,7 +129,7 @@ Another approach is to specify an exact word match by putting a word boundary ma
 
 You may want responses to vary depending on the state of the game. Just add the condition to the test. Let us suppose we have an attribute of Kyle that gets updated as the game advances called status:
 
-```
+```javascript
     {
       test:function(p) { return p.text.match(/(house|home)/) && w.Kyle.status > 2; }, 
       msg:"'I don't like it any more,' says Kyle.",
@@ -151,7 +151,7 @@ The player can use the TOPICS command to see some suggested topics for a charact
 
 To be included in the list, a topic must be given a name (if you want it to have a name, but not get listed, flag it as "silent"). In the below example, the TOPICS command will pick up the two topics "House" and "Garden". Note that a topic will only be suggested if the test passes with its name as the text, so the list will change dynamically as the game state changes. In the example below, the "Garden" topic will disappear from the list once the garden is fixed. Note that we had to add an addition check to the last option to ensure it does not get picked up; for ASK KYLE ABOUT GARDEN only the first is used, so that was not necessary for TOPICS FOR KYLE, all the options are checked.
 
-```
+```javascript
   askoptions:[
     {
       name:"House",
@@ -182,7 +182,7 @@ To be included in the list, a topic must be given a name (if you want it to have
 
 You may well want a topic only to appear once it has been mentioned. You can readily do that by flagging the response as "silent", but then adding a "mentions" entry to any response that mentions the topic, with an array listing each name as a string. The name has to match perfectly.
 
-```
+```javascript
   askOptions:[
     {
       name:'Park',
@@ -205,7 +205,7 @@ You may well want a topic only to appear once it has been mentioned. You can rea
 
 Note that the list of topics mentioned belongs to the player, so following on from the above example, we could have other characters with a "Swings" entry; that would also be listed for the other character once Kyle mentions it.
 
-Also note that this does not stop the player asking about swings or change the response before it is mentioned. it only affects the TOPICS command.
+Also note that this does not stop the player asking about swings or change the response before it is mentioned. It only affects the TOPICS command.
 
 An alternative way to have the TOPICS command change dynamically is to give your NPCs their own custom "topics" function.
 
@@ -231,8 +231,8 @@ test:function(p) { return p.text.match(/mess/) && p.text2 === 'why'; },
 
 The ASK/ABOUT command uses the `respond` function, allowing you to nest responses with each other. For more, see [here](https://github.com/ThePix/QuestJS/wiki/The-respond-function).
 
-By default, Quest will report that the player is asking the question, and then resolve the response, if any. To disable that, set GIVE_PLAYER_ASK_TELL_MSG to `false` in settings.js.
+By default, Quest will report that the player is asking the question, and then resolve the response, if any. To disable that, set `settings.givePlayerAskTellMsg` to `false` in settings.js.
 
 You can also do TELL/ABOUT in just the same way.
 
-If you choose to do this you should give the player some big hints about what an NPC should be asked about to complete the game AND try to cover all reasonable options. This makes this approach to conversations perhaps the most work, but it is properly open-ended, in the spirit of a parser game (unlike dynamic conversations, which are more in the spirit of a game book).
+If you choose to do this you should give the player some big hints about what an NPC should be asked about to complete the game _and_ try to cover all reasonable options. This makes this approach to conversations perhaps the most work, but it is properly open-ended, in the spirit of a parser game (unlike dynamic conversations, which are more in the spirit of a game book).
