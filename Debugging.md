@@ -8,7 +8,7 @@ Press F12 (or Crtl-Shft-I or Crtl-Shft-J or via a menu) whilst in your browser t
 
 The console will appear as a split screen with the web page. It may be at the right, the left or the bottom; there will be an option somewhere allowing you to move it where you want. I prefer to have it to the right.
 
-There will be various tabs; "Elemnents", "Console", and others. If you do not see the tabs, try dragging the divider between the web page and developer tools to make the latter larger.
+There will be various tabs; "Elements", "Console", and others. If you do not see the tabs, try dragging the divider between the web page and developer tools to make the latter larger.
 
 The "Elements" tab will show a representation of your web page, laid out so you can see each element. Hover over an element to highlight it on the web page. Clicking on an element to see its styling data in the panel below. This can be very useful if you cannot work out why that window is so small or that text is blue.
 
@@ -16,7 +16,7 @@ The "Console" tab will show any hidden output from the web page, including any e
 
 ### Error messages
 
-If Quest hits an error that has been anticipated, it will produce an error message. A generic error will appear on the web page, but the details will be in the console. There will usually tell you exactly what is wrong where, and then a stack trace, indicating where in the code it happened.
+If Quest hits an error that has been anticipated, it will produce an error message. A generic error will appear on the web page, but the details will be in the console. It will usually tell you exactly what is wrong where, and then a stack trace, indicating where in the code it happened.
 
 You may also see warning here too. For example, when you load the page (and `settings.playMode` is "dev"), Quest will check through every exit and give an error message if one is not a proper Exit object or if it goes to an unknown room.
 
@@ -38,6 +38,14 @@ If the top line is "errormsg", you can ignore that; that is just the function pr
 ![error2](https://user-images.githubusercontent.com/9852110/71088241-e3911000-2195-11ea-935d-03b0b3b4f361.png)
 
 Note that it has an annoying habit of split line numbers; I have stared at line 28 for ages before realising the error is online 289!
+
+One error worth highlight is:
+
+```
+settings.js:60 Uncaught SyntaxError: Unexpected end of input
+```
+
+This happens when you failed to out in the closing brace, `}`. The browser may not realise until it comes to the end of the file, and it has still not found it, and so in this case the line number is not useful. The best advice I can offer is to go back to where you were last making changes and start from there.
 
 ### Custom messages
 
