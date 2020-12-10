@@ -4,7 +4,7 @@ You can use this pane for anything you want; in this instance we will use it to 
 
 Here is a very simple example to get us going.
 
-```
+```javascript
 settings.setup = function() {
   createPaneBox(2, "Extra options", '<input type="button" value="Click me" onclick="alert(\'Here!\')" />')
 }
@@ -16,7 +16,7 @@ If you put that in your game, you will find the button right up to the left; it 
 
 In this second example, the HTML string is being assembled bit by bit (otherwise the line would be _very_ long!). We have everything in a DIV with style set to centre its contents. Then there are two buttons. The `<br/>` is a line break, so the buttons are one on top of the other.
 
-```
+```javascript
 settings.setup = function() {
   game.player.hitpoints = 20;
   game.player.status = "You are feeling fine";
@@ -32,14 +32,14 @@ settings.setup = function() {
 
 ### Executing commands
 
-Of course, what we really want is for the buttons to actually _do_ something. This is done through their "onclick" attribute, into which you can put any JavaScript code. The simplest approach for us is to use the `parser.parse` function. Just pass the text the player would otherwise type.
+Of course, what we really want is for the buttons to actually _do_ something. This is done through their "onclick" attribute, into which you can put any JavaScript code. The simplest approach for us is to use the `parser.parse` function or the `runCmd` function (the difference being the latter will print the command out, as other clicks on the side pane do). Just pass the text the player would otherwise type.
 
-```
+```javascript
 settings.setup = function() {
   let html = '<div style="text-align: center">'
-  html += '<input type="button" value="Give parcel to Jim" onclick="parser.parse(\'give parcel to jim\')" />'
+  html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
   html += '<br/>'
-  html += '<input type="button" value="Hint" onclick="parser.parse(\'hint\')" />'
+  html += '<input type="button" value="Hint" onclick="runCmd(\'hint\')" />'
   html += '</div>'
   createPaneBox(2, "Extra options", html)
 }
@@ -47,16 +47,6 @@ settings.setup = function() {
 
 Note the back slashes before the quotes in the function call. The function calls are a string ('give parcel to jim') within a string ("parser.parse('give parcel to jim')"). So far so good. However, that string is itself within a string, and that needs a set of quote marks too. I have been using single quotes to denote strings, so the single quotes in the function call need to be "escaped" by prefixing with a back-slash to indicate they are contained within the string, not marking the start or end.
 
-### Recording the command for posterity
-
-When the player clicks the side pane components, they usually display the command executed in the output. It would be nice if this did that too. Instead of using `parser.parse`, modify the above to use the custom function `runCmd`. Here is the function (it can go in code.js)
-
-```
-function runCmd(cmd) {
-  io.msgInputText(cmd)
-  parser.parse(cmd)
-}
-```
 
 ### Dynamic Buttons
 
@@ -64,7 +54,7 @@ It might be cool if the buttons change to reflect the current situation. That fi
 
 Quest 6 has a function `settings.updateCustomUI` that is called (if it exists) after each turn just right for this purpose. We need the function to re-create the HTML each turn with the buttons we want. First, let us change the original code. As well as now using `runCmd` this gives the DIV an id that we can use later.
 
-```
+```javascript
 settings.setup = function() {
   let html = '<div style="text-align: center" id="cmdPane">'
   html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
@@ -77,7 +67,7 @@ settings.setup = function() {
 
 Now `settings.updateCustomUI`. Note that you can only have one of these functions in your game, but it can do other things besides this. As before we are going to build up the HTML - but not the DIV, as this will be inserted inside that. Note that the first bit only gets added if certain conditions are met.
 
-```
+```javascript
 settings.updateCustomUI = function() {
   let html = ''
   if (w.parcel.isAtLoc(game.player.name) && w.Jim.isHere()) {
@@ -95,7 +85,7 @@ Let's do something entirely different... How about a mood controller? We can let
 
 Again this goes into `settings.setup`; I am leaving the previous example to show how you can have as much as you want there. The empty line marks the break between the two.
 
-```
+```javascript
 settings.setup = function() {
   let html = '<div style="text-align: center" id="cmdPane">'
   html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
@@ -121,7 +111,7 @@ Sliders are a JQuery addition, so work a little differently to standard HTML con
 
 Here are a couple of functionsd that can be used to get the value (which will range from 0 to 100)
 
-```
+```javascript
 const getAggression = function() { return $('#aggressiveSlider').slider("option", "value") }
 const getEager = function() { return $('#eagerSlider').slider("option", "value") }
 ```
