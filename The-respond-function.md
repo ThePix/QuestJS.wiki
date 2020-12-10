@@ -1,6 +1,6 @@
-Often in a text adventure one action can have numerous outcomes, depending on the exact nature of the action and the situation at the time. The `respond` function is a general way to handle this situation. It takes three parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "actor" and "action" should be amongst them. The second parameter is an array of possible responses. The third is an optional function to run after the response has been handled, and will itself be sent the "params" dictionary, plus the response.
+Often in a text adventure one action can have numerous outcomes, depending on the exact nature of the action and the situation at the time. The `respond` function is a general way to handle this situation. It takes three parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "actor" should be amongst them. The second parameter is an array of possible responses. The third is an optional function to run after the response has been handled, and will itself be sent the "params" dictionary, plus the response.
 
-The responses in the array might look like this (which is from the ASK/ABOUT page, as ASK/ABOUT uses this function).
+The responses in the array might look like this (which is from the ASK/ABOUT page, as that also uses this functionality).
 
 ```
   [
@@ -32,12 +32,12 @@ Each entry in the array is a dictionary, with these values:
 
 name|type|comments
 ---|---|---
-test|function(p)|Should return `true` if this is a suitable response
-msg|string|A message to print if this response is used
-script|function(p)|A function to run if this response is used
-failed|Boolean|If `true` this indicates this response should be considered a failed command
+test|function(params)|A function that is sent the "params" dictionary, and should return `true` if this is a suitable response.
+msg|string|A message to print if this response is used. If "params" includes an actor, then the actors "msg" function is called (which means thetext is only seen if the player is present); oterwise the standard `msg` functin is used. Either way "params" will be used to provide parameters for the text processor.
+script|function(params)|A function to run if this response is used, and is sent the "params" dictionary.
+failed|Boolean|If `true` this indicates this response should be considered a failed command, and the function will return `false`.
 
-All are optional, but effectively you need either "msg" or "script", and all but the last need a "test".
+All but the last entry in the list should have a "test" attribute. All entries need one of "msg", "script" or "failed", but can have two or even three of them.
 
 ### Nested responses
 
@@ -73,6 +73,143 @@ Responses can be nested. In the above example, three responses are matching gard
   ],
 ```
 
-The advantage of nesting is that it may be easier for the creator to see what situations are properly covered. Whether that is helpful to you is for you to decide. There is no difference to the game-play.
+The advantage of nesting is that it can be easier for the creator to see what situations are properly covered where. You know all the responses about the garden are in that one place. It does add a level of complexity, and whether that is helpful to you is for you to decide; there is no difference to the game-play.
 
-Every responses array, including the top level one, which end with an entry with no test, the default catch-all. You can send the list to `util.verifyResponses` to confirm that that is the case.
+Every responses array, including the top level one, should end with an entry with no test, the default catch-all. You can send the list to `util.verifyResponses` to confirm that that is the case. This works recursively, so to give you a clue where it found an error reports the "depth". A depth of 1 is the top level, a depth of 2 indicates one level of nesting, and so on.
+
+
+### Handling steps for NPCs
+
+The [schedule](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turnscripts)) can be used to determine what phase we are in the game - is it dinner time, has the party started? But sometimes you need to orchestrate events on a turn by turn basis, and to have those events change depending on what the player is up to.
+
+By way of an example, let us set up a schedule, but each entry will have several steps that need to interact with the player. We start by waiting one turn to let the player get her bearings, then we do the starter, the main course and the desert.
+
+```
+createItem("dinner_timetable", AGENDA_FOLLOWER(), {
+  suspended:true,
+  agenda:[
+    'wait',
+    'run:stepped:starter',
+    'run:stepped:main',
+    'run:stepped:desert',
+  ],
+  stepped:function(arr) { return !respond({course:arr[0], actor:w.Kyle}, this.steps) },
+})
+```
+
+Each course is going to be handled by the function, `w.dinner_timetable.stepped`, which is going to use the `respond` function. If the respend function return `true`, we will continue with the same course, so need to return `false` for the agenda, so we need the exclamation mark to reverse the Boolean result. The `respond` function is set a dictionary that contains the name of the course and our actor. It is also given the responses, an array called steps, that we still need to add.
+
+All the clever stuff happens in that array. I am going to nest it, so each course has its own sub-list. Here is a start. It only has two courses, and each has only one step so far. At the top level, it just checks what course we are on. Each entry just gives a message, and flags "failed" as `true`, which will cause this phase of the agenda to terminate, and move us on to the next course. At this point, it should be playable.
+
+```
+createItem("dinner_timetable", AGENDA_FOLLOWER(), {
+  agenda:[
+    'wait',
+    'run:stepped:starter',
+    'run:stepped:main',
+    'run:stepped:desert',
+  ],
+  stepped:function(arr) { return !respond({course:arr[0], actor:w.Kyle}, this.steps) },
+  steps:[
+    {
+      test:function(p) { return p.course === 'starter' },
+      responses:[
+        {
+          msg:"Kyle eats the soup.",
+          failed:true,
+        },
+      ],
+    },
+    {
+      test:function(p) { return p.course === 'main' },
+      responses:[
+        {
+          msg:"Kyle produces the main course.",
+          failed:true,
+        },
+      ],
+    },
+    {
+      failed:true,
+    }      
+  ],
+})
+
+
+Let us suppose Kyle, the master chef, is making soup for the starter.
+
+* His first step is opening a can of soup, so this is top priority. However, he only needs to do this if the can is not already open.
+* His second step is pouring soup into bowls. However, he only needs to do this if they do not already have soup in.
+* His third step is microwaving the bowls. However, he only needs to do this if they do not already have HOT soup in.
+* His fourth step is to put the bowls on the table - but only if not already there.
+
+The system starts. The first step test says it is outstanding, so Kyle opens the soup. Now let us suppose the player pours the soup in the bowls. Now when we come to the steps we find that the first two steps are to be skipped, so we go straight to the third.
+
+Now suppose the player empties the bowls down the sink. We go through the list again, first step is done, but second step is outstanding, so now that is done.
+
+Here is how it could be implemented. Note that at each step we change an attribute that can later be used to test the current game state. It is important that these also get changed by other events going on. If the player empties the bowls, it is vital `w.bowls.state` gets set to zero.
+
+```
+createItem("dinner_timetable", AGENDA_FOLLOWER(), {
+  agenda:[
+    'wait',
+    'run:stepped:starter',
+    'run:stepped:main',
+    'run:stepped:desert',
+  ],
+  stepped:function(arr) { return !respond({course:arr[0], actor:w.Kyle}, this.steps) },
+  steps:[
+    {
+      test:function(p) { return p.course === 'starter' },
+      responses:[
+        {
+          test:function() { return !w.soup_can.opened },
+          script:function() {
+            w.soup_can.opened = true
+            msg("Kyle opens the soup can.")
+          },
+        },
+        {
+          test:function() { return w.bowls.state === 0 },
+          script:function() {
+            w.bowls.state = 1
+            msg("Kyle pours soup into the two bowls.")
+          },
+        },
+        {
+          test:function() { return w.bowls.state === 1 },
+          script:function() {
+            w.bowls.state = 2
+            msg("Kyle microwaves the two bowls.")
+          },
+        },
+        {
+          test:function() { return w.bowls.state === 2 },
+          script:function() {
+            w.bowls.state = 3
+            msg("Kyle serves the two bowls of delicious soup.")
+          },
+        },
+        {
+          msg:"Kyle eats the soup.",
+          failed:true,
+        },
+      ],
+    },
+    {
+      test:function(p) { return p.course === 'main' },
+      responses:[
+        {
+          msg:"Kyle produces the main course.",
+          failed:true,
+        },
+      ],
+    },
+    {
+      failed:true,
+    }      
+  ],
+})
+```
+
+This is a simple system. In principle, your system could go down different branches depending on what the player does. Perhaps Kyle just gives up if the player tips away the soup three times...
