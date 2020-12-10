@@ -4,7 +4,6 @@ The "styles.css" file is discussed [here](Styling).
 
 The second is the "settings.js" file, which controls whether the various elements are displayed and the actual text that will appear there (and other things unrelated to the interface. Other options in the "settings.js" file are discussed [here](Settings).
 
-
 ### Main Pane
 
 These are pretty self-explanatory.
@@ -166,3 +165,14 @@ settings.updateCustomUI = function() {
   $('#hits-indicator').css('padding-right', 120 * game.player.health / game.player.maxHealth);
 };
 ```
+
+
+### A note about how UI components are updated
+
+An important difference in approach between Quest 5 and 6 is that Quest 6 assumes one "source of truth", rather than assuming everything gets updated.
+
+To illustrate that, let us suppose we are tracking the player's score. This is a simple integer attribute of the player. However, we also want it be displayed on the screen. The Quest 5 approach is to maintain a second value somewhere, and this is what gets shown on the screen. The implication, then, is that when we update UI components, we send them the values they are to display. We want the score to be updated, so we send the new value to the display.
+
+Quest 6 takes a different approach; it shows the attribute itself, not a copy if it. The reason for that is that we can be sure it is right. However, this means UI components are set up very differently. We do not send the value of score to the UI component whenever it changes or whenever the UI needs updating. Instead, we hand it a function when we create the component. When the component needs to be updated, it calls the function to find the current score.
+
+Part of the reason for doing it this way is that change scripts are not possible, but I think it also gives us a lot more flexibility in what we display.
