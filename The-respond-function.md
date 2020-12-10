@@ -2,7 +2,7 @@ Often in a text adventure one action can have numerous outcomes, depending on th
 
 The responses in the array might look like this (which is from the ASK/ABOUT page, as that also uses this functionality).
 
-```
+```javascript
   [
     {
       test:function(p) { return p.text.match(/(house|home)/); }, 
@@ -43,7 +43,7 @@ All but the last entry in the list should have a "test" attribute. All entries n
 
 Responses can be nested. In the above example, three responses are matching garden. We could have a single test for that, and give it a "responses" array. Each test in that need only check the specific condition that applies for it; no need to check the text match again. The last entry in the "responses" needs no "test" of its own. These responses could have their own "responses" array, and these can go as deep as you like.
 
-```
+```javascript
   askoptions:[
     {
       test:function(p) { return p.text.match(/house/); }, 
@@ -84,7 +84,7 @@ The [schedule](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turns
 
 By way of an example, let us set up a schedule, but each entry will have several steps that need to interact with the player. We start by waiting one turn to let the player get her bearings, then we do the starter, the main course and the desert.
 
-```
+```javascript
 createItem("dinner_timetable", AGENDA_FOLLOWER(), {
   suspended:true,
   agenda:[
@@ -101,7 +101,7 @@ Each course is going to be handled by the function, `w.dinner_timetable.stepped`
 
 All the clever stuff happens in that array. I am going to nest it, so each course has its own sub-list. Here is a start. It only has two courses, and each has only one step so far. At the top level, it just checks what course we are on. Each entry just gives a message, and flags "failed" as `true`, which will cause this phase of the agenda to terminate, and move us on to the next course. At this point, it should be playable.
 
-```
+```javascript
 createItem("dinner_timetable", AGENDA_FOLLOWER(), {
   agenda:[
     'wait',
@@ -134,7 +134,7 @@ createItem("dinner_timetable", AGENDA_FOLLOWER(), {
     }      
   ],
 })
-
+```
 
 Let us suppose Kyle, the master chef, is making soup for the starter.
 
@@ -149,7 +149,7 @@ Now suppose the player empties the bowls down the sink. We go through the list a
 
 Here is how it could be implemented. Note that at each step we change an attribute that can later be used to test the current game state. It is important that these also get changed by other events going on. If the player empties the bowls, it is vital `w.bowls.state` gets set to zero.
 
-```
+```javascript
 createItem("dinner_timetable", AGENDA_FOLLOWER(), {
   agenda:[
     'wait',
