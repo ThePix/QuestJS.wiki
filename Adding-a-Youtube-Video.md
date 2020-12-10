@@ -1,0 +1,3 @@
+I have not done this, but I know someone who has...
+
+While this may get updated at some point, for now, just see [here](http://textadventures.co.uk/forum/questkit/topic/vqas_xivue_l3jugeo7t5a/quest-6-adding-youtube-api).
