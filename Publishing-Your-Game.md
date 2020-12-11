@@ -23,6 +23,17 @@ See below for what folders you need to include.
 On the Text Adventurers web site, log in, then click on Create at the top, then Upload game below that. Then just follow the instructions. You should upload you game as "Unlisted" until you have completed beta-testing.
 
 
+### Upload to Itch.io
+
+Uploading to Itch.io is free... Indeed, it does offer the opportunity to make money from your game. That said, do not expect to make a fortune from interactive fiction!
+
+As with TextAdventures.co.uk, Itch.io requires a .zip file, and all the notes above apply. In addition, note that you need to rename the .html file (probably "page.html") to "index.html" before zipping. It makes no different to Quest what the file is called, so you can keep it called "index.html" while you develop your game
+
+On the Itch.io web site, log in, then go to the _Creator Dashboard_, then click on _Create new project_. Then just follow the instructions. The default viewpoint is pretty small, you might want to try 900 by 700, and see how that looks. There are a lot of options to think about, but they can all be edited latter.
+
+Itch.io forces you to publish unlisted at first. Once you have it set up right, publish it publicly.
+
+
 ### Uploading to Your Own Website
 
 If you want to host the game on your own site, you should upload the game files directly, rather than in a ZIP file. You need to ensure they end up in the correct folders.
