@@ -86,7 +86,7 @@
 * [Character Creation](Character-Creation)
 * [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
-* [Youtube Video](https://github.com/ThePix/QuestJS/wiki/Adding-a-Youtube-Video)
+* [Youtube Video](https://gist.github.com/KVonGit/7934e8a7a6ac26fd7edcd6dda7f0bc04) (Contribution by KV)
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
 * [Node-based maps](https://github.com/ThePix/QuestJS/wiki/Node-based-Maps)
 * [Image-based maps](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps)
