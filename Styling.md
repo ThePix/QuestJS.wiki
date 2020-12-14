@@ -73,9 +73,9 @@ For reference:
 ```
 body: Everything on the page is inside the body element
 #main: The main page, i.e., everything but the side panel
-h2: Heading, the game title
-h3: Heading, the game sub-title
-h4: Heading, the location name
+.default-h2: Heading, the game title
+.default-h3: Heading, the game sub-title
+.default-h4: Heading, the location name
 .input-text: Text the player has typed will be echoed back to the screen with this
 #textbox: The widget the player types into
 
@@ -142,7 +142,12 @@ body {
 }
 ```
 
-The important elements are probably `#main` for the main text and `.sidepanes` for the sine panes, if used.
+The important elements are probably:
+
+* `body` for the main text
+* `.side-panes` for the side panes
+* `#input input` for where the player types
+* `.default-h2`, `.default-h3` and `.default-h4` for the headings
 
 Ensure you select fonts that are easy to read, and, for the side panes, reasonably compact.
 
