@@ -1,59 +1,35 @@
-The best way to use CSS with Quest 6 is to start with the "game/styles.css" file, and modify that to your liking. Make a few changes, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected.
+
 
 ### Cascading Style Sheets (CSS)
 
-A Quest 6 game is essentially just a web page, and like all web pages you can use Cascading Style Sheets (CSS) to add styling. CSS is a vast topic - think of all the fancy web pages you have ever seen, most of that was done with CSS. There are plenty of resources on the internet about CSS, this page is only going to give an overview, and then look specifically at how Quest 6 relates to CSS.
+A Quest 6 game is essentially just a web page, and like all web pages you can use Cascading Style Sheets (CSS) to add styling. CSS is a vast topic - think of all the fancy web pages you have ever seen, most of that was done (at least in part) with CSS. There are plenty of resources on the internet about CSS, however [this page](https://github.com/ThePix/QuestJS/wiki/CSS) gives an overview. Here we look specifically at how Quest 6 relates to CSS.
 
-CSS tells the browser how to display an element of a web page. That information can put in various places, but for our game it will all be one file, called "styles.css" in your game folder.
+### Files
 
-CSS information consists of a selector, followed by a set of name-value pairs inside curly braces, each terminated by a semi-colon. Here is an example:
+CSS information can put in various places, but in most instances it is best done in a file. In fact, Quest uses several files to set up the default view, the most important being assets/css/default.css.
 
-```
-body {
-  color: blue;
-  font: serif 14pt;
-}
-```
-
-In this example, the styling will be applied to the "body" element; this is the selector. The first name-value says the text colour will be blue. The second sets two values for the font; the family will be serif and the size 14 point.
-
-Styles _cascade_ so all the elements that are inside the "body" element will also get these setting, unless there is an explicit setting otherwise.
-
-### Selectors
-
-CSS selectors can be quite complicated, so this is just a quick overview of the important points.
-
-In the example above, "body" is the selector; this will be applied to every "body" element on the page (in fact there will only ever be one, but other elements can appear multiple times). A selector with a `.` at the start will be applied to elements of that _class_, whilst a `#` at the start will select the element with that _id_ (of which there should be only the one).
-
-Here is another example. The first of these will be applied to the one element with an _id_ equal to "main" (which is the main page, rather than the side panel). The second will apply to any element with _class_ equal to "default-p" (which is every paragraph of standard output text). The third actually has two selectors, separated by a comma. It will get applied to any element with the tags "h2" and "h4" (the heading for the title, and the headings for the room names).
+Authors can choose to add a built-in theme by including the them filename (or will be able to once they exist).
 
 ```
-#main {
-  background-color: #d0d0d0;
-}
-.default-p {
-  text-align: justify;
-  text-justify: inter-word;
-}
-h2, h4 {
-  font-family: 'Orbitron', serif;
-}
+settings.themes = ['cartoon']
 ```
 
-One final selector type to be aware of is `>` which indicates an element containing another. Here is an example of that in use. It is best read from right to left. It will select the element with the _id_ "textbox" that is inside an element with the tag "div" that is itself inside an element with the tag "div" that is inside an element with the _class_ set to "dark-body".
+Authors can also add their own CSS file, which should go in the same folder as their .js files. The name must end with .css, but otherwise you can call it what you like. In this example, it is "mystles.css".
 
 ```
-.dark-body > div > div > #textbox {
-  background-color: #111;
-  color: white;
-}
+settings.styleFile = 'mystyles'
 ```
 
-This is important when supporting dark mode, which we will get onto next.
+### Working with CSS
+
+The best way to use CSS with Quest 6 is to make a few changes, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected.
+
+
+
 
 ### Supporting Dark Mode
 
-We have already seen an example of the body selector in use, but we will look again to discuss dark mode. Users with some visual impairment may find it easier to see light text on a dark background, and Quest 6 offers the DARK command to handle that. However we do need to setup the CSS accordingly.
+Users with some visual impairment may find it easier to see light text on a dark background, and Quest 6 offers the DARK command to handle that. However we do need to setup the CSS accordingly.
 
 The way dark mode works is that an additional set of CSS instructions gets added, called ".dark-body", so the full CSS for body might look like this:
 
@@ -70,7 +46,7 @@ body {
 
 In normal mode the text is black, when the ".dark-body" is added, that overrides the default, and the text is white.
 
-That is pretty straightforward, but you may also need to change any number of other elements. The trick is to use selectors to refer back to ".dark-body". Here is the example from before, with more context.
+That is pretty straightforward, but you may also need to change any number of other elements. The trick is to use selectors to refer back to ".dark-body". Here is an example.
 
 ```
 #textbox {
@@ -78,7 +54,7 @@ That is pretty straightforward, but you may also need to change any number of ot
   outline: none;
   width:95%;
 }
-.dark-body > div > div > #textbox {
+.dark-body #textbox {
   background-color: black;
   color: white;
 }
@@ -88,7 +64,7 @@ The "#textbox" element is the widget the player types into, and widgets need to 
 
 When dark mode is applied to the body element, the second bit comes into play. Suddenly there is an element that matches the selector, so now the "#textbox" element gets the colours from the second part, white text on black.
 
-There are potentially quite a few elements that you need to do this for to properly support dark mode (less so if you do not use a side panel). That said, they are all there in the default file, so hopefully this will get you going. Of course, if your game defaults to light on dark, you do not need to worry about dark mode.
+There are potentially quite a few elements that you need to do this for to properly support dark mode (less so if you do not use a side panel). That said, they are all there in the default file, so hopefully this will get you going. Remember to check thoroughly in both modes.
 
 
 ### Quest 6 Elements
@@ -131,26 +107,7 @@ span.compass-button: The text on the compass button
 
 ### A Note About Colours
 
-CSS can understand over a hundred different colour names, you can see the full list [here](https://en.wikipedia.org/wiki/Web_colors#Extended_colors).
-
-In addition you can define a colour as a string starting with a #, either 3 or 6 hexadecimal digits, or as an RGB value. Here is red is the four different systems:
-
-```
-red
-#f00
-#ff0000
-rgb(255,0,0)
-```
-
-And white:
-
-```
-white
-#fff
-#ffffff
-rgb(255,255,255)
-```
-
+See [here](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour) for how colours should be used.
 
 
 ### A Note About Fonts
