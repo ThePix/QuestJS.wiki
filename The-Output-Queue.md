@@ -7,13 +7,13 @@ The `io.addToOutputQueue(data)` function is used to add an item to the queue, wh
 The items are dictionaries with various attributes:
 
 ```
-action: What to do, should be one of those listed below
-delay: How long to wait for, in seconds (only used for delay)
-name: Name of the audio element to play (only for sound and ambient)
+action:  What to do, should be one of those listed below
+delay:   How long to wait for, in seconds (only used for delay)
+name:    Name of the audio element to play (only for sound and ambient)
 onclick: Text to give to the element's "onclick" attribute.
-tag: HTML tag name to use for this element
-text: The actual text
-volume: How loud to play the sound (only for ambient)
+tag:     HTML tag name to use for this element
+text:    The actual text
+volume:  How loud to play the sound (only for ambient)
 
     Effects use further attributes
 ```
@@ -24,8 +24,11 @@ action|input disabled|output suspended|next|comment
 ---|---|---|---|---
 wait|y|y|n|Print a message, then wait for player click, calling `io.waitContinue()`
 delay|y|y|n|Optionally print a message, then wait for `delay` seconds, before calling `io.unpause()`
-output|n|n|y|Print the text to screen
+output|n|n|y|Print the text to screen using `io.print`, with itself as parameter
 clear|n|n|y|Empty the `#output` element
 ambient|n|n|n|Stop all current sounds, start name, looping
 sound|n|n|n|Start name
-effect|n|n|n|Calls its own `effect` function attribute, with itself as parameters
+effect|n|n|n|Calls its own `effect` function attribute, with itself as parameter
+
+Usually after one item is printed, it calls `io.outputFromQueue` (noted under the "next" column in the table). However, if an action sets `io.outputSuspended` this will cause `io.outputFromQueue` to terminate before doing anything.
+
