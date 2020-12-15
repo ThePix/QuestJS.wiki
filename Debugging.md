@@ -14,9 +14,24 @@ The "Elements" tab will show a representation of your web page, laid out so you 
 
 The "Console" tab will show any hidden output from the web page, including any errors in your JavaScript code.
 
-### Error messages
+# Errors
 
-If Quest hits an error that has been anticipated, it will produce an error message. A generic error will appear on the web page, but the details will be in the console. It will usually tell you exactly what is wrong where, and then a stack trace, indicating where in the code it happened.
+### File load error
+
+When the browser loads a JavaScript file it actually runs all the code on the page. The first type of error it will detect is, therefore, syntax errors; things like missing commas and brackets. These occur before Quest is properly running, and you will see things missing from page or not drawn correctly.
+
+Usually the message is clear, and it tells you the exact file and line number where it hit the problem. One error worth highlight is:
+
+```
+settings.js:60 Uncaught SyntaxError: Unexpected end of input
+```
+
+This happens when you failed to put in the closing brace, `}`. The browser may not realise until it comes to the end of the file and it has still not found it, and so in this case the line number is not useful. The best advice I can offer is to go back to where you were last making changes and start from there.
+
+
+### Run-time messages
+
+Once Quest is up and running (which should be just before settings.setup is run), it will react to most errors. A generic error will appear on the web page, but the details will be in the console. It will usually tell you exactly what is wrong where, and then a stack trace, indicating where in the code it happened.
 
 You may also see warning here too. For example, when you load the page (and `settings.playMode` is "dev"), Quest will check through every exit and give an error message if one is not a proper Exit object or if it goes to an unknown room.
 
@@ -24,13 +39,13 @@ You may also see warning here too. For example, when you load the page (and `set
 
 An exception occurs when the browser cannot cope with the code. The browser will again put the details into the console, together with a stack trace.
 
-### Stack trace
+### The stack trace
 
-This will be a chain of lines of code. The top one is where the stack trace was called from; the next line down was what called the function the first was in. The third line with be the line that called that function and so on.
+This is a chain of lines of code. The top one is where the stack trace was called from; the next line down was what called the function the first was in. The third line with be the line that called that function and so on.
 
 So which line is the error in?
 
-For a start, you can ignore any lines in JQuery files. JQuery is a well established library, and it is very unlikely you will find an error there.  Thereafter, start at the top, and work down. Chances are it in one of your files rather than a library file. Also bear in mind it is probably in a file you have recently changed.
+For a start, you can ignore any lines in JQuery files. JQuery is a well established library, and it is very unlikely you will find an error there.  Thereafter, start at the top, and work down. Chances are it is in one of your files rather than a library file (but not necessarily). Also bear in mind it is probably in a file you have recently changed.
 
 If the top line is "errormsg", you can ignore that; that is just the function printing the message. Chances are the next line is in a library where some checking is being done. It might be worth looking there to see what is being checked, but the error is more likely in the next line. But also read the error message carefully; it might suggest something else entirely.
 
@@ -39,17 +54,11 @@ If the top line is "errormsg", you can ignore that; that is just the function pr
 
 Note that it has an annoying habit of split line numbers; I have stared at line 28 for ages before realising the error is online 289!
 
-One error worth highlight is:
-
-```
-settings.js:60 Uncaught SyntaxError: Unexpected end of input
-```
-
-This happens when you failed to out in the closing brace, `}`. The browser may not realise until it comes to the end of the file, and it has still not found it, and so in this case the line number is not useful. The best advice I can offer is to go back to where you were last making changes and start from there.
+# Other Debugging Notes
 
 ### Custom messages
 
-You can also put code in your files that will print messages to the console. This can be very helpful when trying to work out the logic flow through your game, and checking if it is actually using the code you think it is.
+You can also put code in your files that will print messages to the console. This can be very helpful when trying to work out the logic flow through your game, and checking if it is actually using the code you think it is, and for seeing what the value of something is at that point.
 
 ```
 console.log("This is my string")
@@ -131,9 +140,9 @@ Beta-testing is getting other people to play your game with the purpose of findi
 
 That said, before beta-testing, be sure the game is as good as possible. Sending a game for beta-testing when you know there are errors wastes your time and your testers.
 
-When you are ready for beta-testing, set `settings.playMode` to "beta" and also set `settings.version` in settings.js.
+When you are ready for beta-testing, set `settings.playMode` to "beta" and also set `settings.version` in settings.js (it is important to track what version of your game is being tested).
 
-In "beta" mode, a transcript is started automatically when the game starts, and a message will be displayed saying this is a beta-version, and saying the version number. You can change the default message by adding a function to code.js, for example:
+In "beta" mode, a transcript is started automatically when the game starts, and a message will be displayed saying this is a beta-version, with the version number. You can change the default message by adding a function to code.js, for example:
 
 ```
   lang.betaTestIntro = function() {
@@ -144,7 +153,7 @@ In "beta" mode, a transcript is started automatically when the game starts, and 
 
 When you upload a new version, make sure you have changed the text to say it is the new version. Hopefully your testers will tell you which version they were looking at.
 
-One way to approach beta-testing is using the transcript facility. The tester can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW or Crtl-Enter will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search through for errors and comments.
+If your tester chooses to use the transcript facility, she can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW or Crtl-Enter will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search through for errors and comments.
 
-Obviously when you release your game, you should set `settings.playMode` to "play" (or just delete the line altogether).
+Obviously when you release your game, you should set `settings.playMode` to "play".
 
