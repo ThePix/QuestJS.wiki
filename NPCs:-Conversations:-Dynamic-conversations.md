@@ -68,7 +68,7 @@ You might prefer a list of options to appear over the side pane. This feel must 
 
 This is not built in, but can be added without too much trouble, and hooks into the existing system. The first thing we need to do is hijack "talkto" for all the NPCs. That can be done by setting it on `npc_utilities`, however, the timing is important. This has to be done _after_ `npc_utilities` has been created (in lib/_npc.js), and _before_ you create any NPCs. The best place, then, is probably at the top of the file when you create your NPCs.
 
-```
+```javascript
 npc_utilities.talkto = function() {
   if (!game.player.canTalk(this)) return false
   const topics = this.getTopics(this)
@@ -86,10 +86,10 @@ npc_utilities.talkto = function() {
 
 Placement of the second function is not so important. It can go in code.js, or you may prefer to keep it with the one above.
 
-```
+```javascript
 function showSidePaneOptions(item, options, fn) {
   const opts = {article:DEFINITE, capital:true}
-  io.input('', options, fn, function(options) {
+  io.input('', options, false, fn, function(options) {
     let s = '<div id="sidepane-menu"><p class="sidepane-menu-title">Talk to ' + lang.getName(item, {article:DEFINITE}) + ':</p>'
     for (let i = 0; i < options.length; i++) {
       s += '<p value="' + i + '" onclick="io.menuResponse(' + i + ')" class="sidepane-menu-option">';
@@ -104,7 +104,7 @@ function showSidePaneOptions(item, options, fn) {
 
 Finally you need to set up some styles. These have to go in style.css. Once you have the system working, you may want to modify the styles to suit your game; for example you will probably be using a different font family.
 
-```
+```javascript
 #sidepane-menu {
   font-size: 9pt;
   font-family: 'Montserrat', sans-serif;
