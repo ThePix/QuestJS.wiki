@@ -21,7 +21,7 @@ volume: How loud to play the sound (only for ambient)
 The actions allowed are:
 
 action|input disabled|output suspended|next|comment
----|---|---|---
+---|---|---|---|---
 wait|y|y|n|Print a message, then wait for player click, calling `io.waitContinue()`
 delay|y|y|n|Optionally print a message, then wait for `delay` seconds, before calling `io.unpause()`
 output|n|n|y|Print the text to screen
