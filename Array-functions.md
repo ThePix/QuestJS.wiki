@@ -1,39 +1,117 @@
-JavaScript has some built in array functions; these use `Array` rather than `array`.
+There are broadly three types of array functions available to authors. Those that are provided by Quest belong to the `array` object. JavaScript also has some functions that are associated with the `Array` object, and others that belong to the array itself.
 
-### function array.subtract(a, b)
+# Quest 6 `array` functions
+
+### array.subtract(a, b)
 
 Returns a new array, as a, but excluding any member that is in b.
 
-### function array.compare(a, b)
+### array.compare(a, b)
 
 Returns true if each element in a matches the corresponding element in b, in the same order.
 
-### function array.compareUnordered(a, b)
+### array.compareUnordered(a, b)
 
 Returns true if each element in a matches the elements in b, but not necessarily in the same order (assumes each element is unique; repeated elements may give spurious results).
 
-### function array.filterByAttribute(a, name, value)
+### array.filterByAttribute(a, name, value)
 
 Returns a new array based on `a`, but including only those objects for which the attribute `name` is equal to `value`. To filter for objects that do not have the attribute you can filter for the value `undefined` (or just omit the third parameter).
 
-### function array.remove(a, el)
+### array.remove(a, el)
 
 Removes the element el from the array, a.  Unlike array.subtract, no new array is created; the original array is modified, and nothing is returned.
 
-### function array.atts(a, name)
+### array.atts(a, name)
 
 Returns a new array based on `a`, by extracting the value of the given attribute (which defaults to "name" if not specified). If an element has a function for the given attribute, the function is run and the return value used (`undefined` if none is returned). If an element does not have the attribute, `undefined` is used.
 
 If you have an array of objects or exit, use this to get an array of names.
 
-### function array.next(ary, el, circular)
+### array.next(ary, el, circular)
 
 Returns the next element after el from the array, ary. If el is present more than once, it goes with the first. If `el` is the last element, and circular is `true` it return the first element or `false` otherwise.
 
-### function array.nextFlagged(ary, el, att, circular)
+### array.nextFlagged(ary, el, att, circular)
 
 Returns the next element after el from the array, ary, for which the attribute, att, is true. If el is present more than once, it goes with the first. If `el` is the last element, and circular is `true` it return the first element and `false` otherwise.
 
-### function array.clone(ary, options)
+### array.clone(ary, options)
 
 Returns a copy of the given array. Members of the array are not themselves cloned. If in the options you set "compress" to true, repeated elements will be omitted in the copy. If you set "reverse" to true, the order will be reversed. If "value" is set, the value of that attribute is used, and if "function" then the named attribute will be run and the result added to the array. If "attribute" is set, it will be run if a function, otherwise the value will be used.
+
+
+# JavaScript `Array` functions
+
+### Array.isArray(o)
+
+Returns `true` if the given thing is an array.
+
+
+# JavaScript functions on arrays
+
+Rather than pass the array as a parameter to the function, the function belongs to the array. The first example gives more details.
+
+### a.find(func)
+
+Say we have an array, `a`, and we want to find a certain element, we can use this function, which itself takes a function as a parameter. This secondary function will be passed each element in turn, and should return `true` if the element is suitable. The `find` function will return the first member of the array that fits, or `false` if none do.
+
+Here is an example that looks for a string that starts with a "t".
+
+```
+const a = ['one' ,'two', 'three', 'four']
+const func = function(el) { return el.startsWith('t') }
+const result = a.find(func)
+```
+
+It is common to combine the last two lines:
+
+```
+const a = ['one' ,'two', 'three', 'four']
+const result = a.find(function(el) { return el.startsWith('t') })
+```
+
+And indeed, it is even more common to use a special shortcut notation with `=>`:
+
+```
+const a = ['one' ,'two', 'three', 'four']
+const result = a.find(el => el.startsWith('t'))
+```
+
+### a.findIndex(func)
+
+As `find`, but returns the index of the element, rather than the element itself.
+
+
+### a.map(func)
+
+Returns a new array where each element of the original has been transformed by the given function. Say you want to get the names of several objects, you could do this. The first version gets the identifier name, the second the name the player would see.
+
+```
+const result = a.map(el => el.name)
+const result = a.map(el => lang.getName(el, {article:DEFINITE}))
+```
+
+
+### a.filter(func)
+
+Returns a new array containing only the element of the original that return `true` for the given function. Say you want to get a list of worn items, you could do this.
+
+```
+const result = a.filter(el => el.worn)
+```
+
+
+### pop, push, shift, unshift
+
+JavaScript has four functions for adding and removing elements from the start and end of an array.
+
+Where|Add|Remove
+---|---|---
+Start|`unshift`|`shift`
+End|`push`|`pop`
+
+```
+a.push('Hat')
+const s = a.pop()
+```
