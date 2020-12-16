@@ -10,7 +10,7 @@ Inputting text via the command bar is the traditional input method for interacti
 
 ### No Text Input
 
-I am going to assume a game with all interactions going through the side panes; no text input or hyperlinks.
+I am going to assume a game with all interactions going through the side panes; no text input or hyperlinks (if you want hyperlinks, see [here](https://github.com/ThePix/QuestJS/wiki/Hyperlinks)).
 
 If you decide to turn off the command bar, you need to address the limitations of the game panes. There are two parts: the compass rose with a built-in set of commands (going in 12 directions plus LOOK, HELP and WAIT); and the inventories.
 
