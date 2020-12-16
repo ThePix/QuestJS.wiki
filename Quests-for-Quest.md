@@ -1,3 +1,5 @@
+_NOTE: This is not yet in a satisfactory state, and may be subject to change._
+
 A quest is a task that the player is given within a game.
 
 In any game the player clearly has something to achieve to win the game, but there may be parts to that or besides that that have a defined set of steps to reach a specific goal. This is different to a puzzle because the player is told what is necessary for the next step - though that could require solving a puzzle. Quests are often given by other characters, and might include retrieving a certain object, handing a certain object to a specific individual, or whatever.
