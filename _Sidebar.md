@@ -83,6 +83,7 @@
 * [Styling with CSS](Styling)
 * [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
 * [Toolbar](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar) (status bar across the top)
+* [Hyperlinks](https://github.com/ThePix/QuestJS/wiki/Hyperlinks)
 * [Character Creation](Character-Creation)
 * [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
