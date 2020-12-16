@@ -24,11 +24,6 @@ These are very useful in Quest 5, but I do not know if they can be implemented i
 Having played around with Quest 6 somewhat, I am increasingly of the opinion that these are unnecessary.
 
 
-### Hyperlinks
-
-I know a lot of people like them, but I cannot work up much enthusiasm. They can be added via the text processor, but the items with dropdown lists in the text is a long way off.
-
-
 ### Gamebook
 
 There will be no gamebook mode, as there are good alternatives, such as Squiffy, already. Note that Alex took the same view.
