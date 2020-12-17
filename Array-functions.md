@@ -8,7 +8,13 @@ Returns a new array, as a, but excluding any member that is in b.
 
 ### array.compare(a, b)
 
-Returns true if each element in a matches the corresponding element in b, in the same order.
+Returns true if each element in a matches the corresponding element in b, in the same order. This is not quite the same as the arrays being equal. If the example below, `a` and `c` are equal, so `a === c` will be `true`. However, `a` and `b` are not equal, so `a === b` is `false`. Theydo all contain the same elements, so this function will return `true` for all of them.
+
+```
+const a = ['one' ,'two', 'three', 'four']
+const b = ['one' ,'two', 'three', 'four']
+const c = a
+```
 
 ### array.compareUnordered(a, b)
 
@@ -20,7 +26,7 @@ Returns a new array based on `a`, but including only those objects for which the
 
 ### array.remove(a, el)
 
-Removes the element el from the array, a.  Unlike array.subtract, no new array is created; the original array is modified, and nothing is returned.
+Removes the element `el` from the array, `a`.  Unlike array.subtract, no new array is created; the original array is modified, and nothing is returned.
 
 ### array.atts(a, name)
 
@@ -28,13 +34,13 @@ Returns a new array based on `a`, by extracting the value of the given attribute
 
 If you have an array of objects or exit, use this to get an array of names.
 
-### array.next(ary, el, circular)
+### array.next(a, el, circular)
 
-Returns the next element after el from the array, ary. If el is present more than once, it goes with the first. If `el` is the last element, and circular is `true` it return the first element or `false` otherwise.
+Returns the next element after `el` from the array, `a`. If `el` is present more than once, it goes with the first. If `el` is the last element, and circular is `true` it return the first element or `false` otherwise.
 
-### array.nextFlagged(ary, el, att, circular)
+### array.nextFlagged(a, el, att, circular)
 
-Returns the next element after el from the array, ary, for which the attribute, att, is true. If el is present more than once, it goes with the first. If `el` is the last element, and circular is `true` it return the first element and `false` otherwise.
+Returns the next element after el from the array, `a`, for which the attribute, `att`, is true. If `el` is present more than once, it goes with the first. If `el` is the last element, and circular is `true` it return the first element and `false` otherwise.
 
 ### array.clone(ary, options)
 
@@ -50,7 +56,7 @@ Returns `true` if the given thing is an array.
 
 # JavaScript functions on arrays
 
-Rather than pass the array as a parameter to the function, the function belongs to the array. The first example gives more details.
+Rather than pass the array as a parameter to the function, the function belongs to the array (so is written `a.func`). The first example gives more details.
 
 ### a.find(func)
 
@@ -101,6 +107,19 @@ Returns a new array containing only the element of the original that return `tru
 const result = a.filter(el => el.worn)
 ```
 
+### a.includes(el)
+
+Returns `true` if the array contains the given element.
+
+### a.some(func), a.every(func)
+
+Returns `true` if at least one or if every element of array returns true for the given function. In the example below, `result1` will be `true`, as there are some elements that start with "t", but `result2` will be `false` as not every element does.
+
+```
+const a = ['one' ,'two', 'three', 'four']
+const result1 = a.some(el => el.startsWith('t'))
+const result2 = a.every(el => el.startsWith('t'))
+```
 
 ### pop, push, shift, unshift
 
