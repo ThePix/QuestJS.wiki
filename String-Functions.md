@@ -1,9 +1,13 @@
-### function sentenceCase(str)
+A string in JavaScript can be terminated with single quotes, double quotes or backquotes, but you must use the same at the start and end. Using backquotes allows interpolation, but that is outside the scope of this discussion.
+
+# Quest 6 String Functions
+
+### sentenceCase(str)
 
 Returns the string with the first letter capitalised
 
 
-### function prefix(item, isMultiple)
+### prefix(item, isMultiple)
 
 If isMultiple is true, returns the item name to be prefixed to the command response. This is useful for commands that allow multiple objects, as you can just put this atthe start of the string.
 
@@ -12,7 +16,7 @@ msg(prefix(item, isMultiple) + "Okay.");
 ```
 
 
-### function formatList(itemArray, options)
+### formatList(itemArray, options)
 
 Creates a string from an array. If the array element is a string, that is used, if it is an item, its byname is used (and passed the `options`). Items are sorted alphabetically, based on the "name" attribute.
 
@@ -41,43 +45,94 @@ Note that you can add further options for your own game, and then write your own
 If you set `settings.oxfordComma` to `true`, extra commas will be (erroneously) added before the last joiner when there are three or more items.
 
 
-### function toRoman(number)
+### toRoman(number)
 
 Converts the given number to Roman numerals.
 
-### function getDateTime()
+### getDateTime()
 
 Gets the current game date/time as a nicely formatted string. Set up the format in settings.js.
 
-### function displayMoney(n)
+### displayMoney(n)
 
 Gets the given number as a string formatted as currency. Set up the format in settings.js.
 
-### function getDir(s)
+### getDir(s)
 
 Converts the string to the standard direction name, so "down", "dn" and "d" will all return "down". Uses the `lang.exit_list` array, so language neutral.
 
 
 # Language specific string functions
 
-### function conjugate(item, verb)
+### conjugate(item, verb)
 
 Returns the correct form of the given verb (string) for the given item.
 
 
-### function pronounVerb(item, verb, capitalise)
+### pronounVerb(item, verb, capitalise)
 
 Returns a string containing the pronoun for the item with the verb conjugated, capitalised if "capitalise" is true.
 
 
-### function nounVerb(item, verb, capitalise)
+### nounVerb(item, verb, capitalise)
 
 Returns a string containing the alias for the item with the verb conjugated, capitalised if "capitalise" is true.
 
-### function toWords(number)
+### toWords(number)
 
 Converts the given number to the actual words.
 
-### function toOrdinal(number)
+### toOrdinal(number)
 
 Converts the given number to the ordinal word (first, second, etc.).
+
+# JavaScript string functions
+
+These belong to the string itself, so take the form `s.func`.
+
+### length
+
+Technically not a function, so no brackets.
+
+```
+const s = 'This is a string'
+const length = s.length
+
+### replace(oldValue, newValue)
+
+Returns a new string, in which `oldValue` has been replaced by `newValue`.
+
+If `oldValue` is a string, it will only replace the first instance in the string. If you want to replace every instance, use a regular expression tagged as global.
+
+```
+const s = 'This is a string'
+const s2 = s.replace('s', '$')
+// s2 will be 'Thi$ is a string'
+const s3 = s.replace(/s/g, '$')
+// s2 will be 'Thi$ is a $tring'
+```
+
+### split(sep) and join(sep)
+
+The `split` function will break your string into bits, putting each bit into an array, which is returned. It will be split whereever there is a `sep`, so if `sep` is a space, it will be split wherever there is a space (and the spaces discarded). The separator can also be a regular expression.
+
+The `join` function does the reverse, going from an array to a single string, inserting `sep beween each element.
+
+```
+const s = 'This is a string'
+const a = s.split(' ')
+// a is now ['This', 'is', 'a', 'string']
+const s2 = a.join(' ')
+// s2 is now the same as s
+```
+
+### match(regex)
+
+Tests the string against the regular expression (if `regex` is a string it will get converted to a regular expression). If the "g" flag is not used, only the first complete match and its related capturing groups are returned. If the "g" flag is used for the regex (indicating "global"), all results matching the complete regular expression will be returned, but capturing groups will not (if you need both "g" and capture groups, use `matchAll`).
+
+Returns `null` if no match.
+
+### toUpperCase(), toLowerCase()
+
+Returns a new string with every character converted to upper or lower case.
+
