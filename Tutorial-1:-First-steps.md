@@ -3,7 +3,7 @@ So you want to create a simple game in Quest 6? Here is how if you want to write
 
 ### Programs
 
-You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too, including a spell-checker plug-in, which you should also get. For Mac, you might want to try CODA, Textmate or Atom. On Linux try Notepadqq or SciTE. I am not familiar with any of them, so cannot offer any specific recommendation. That said, if you are just starting out, you may prefer to stick with the basic versions you already have.
+You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too, including a spell-checker plug-in, which you should also get. For Mac, you might want to try CODA, Textmate or Atom. On Linux try Notepadqq or SciTE. I am not familiar with any of them, so cannot offer any specific recommendation. That said, if you are just starting out, you may prefer to stick with the basic versions you already have, and that is fine.
 
 You also need software to unzip and zip files. On Windows I recommend [7Zip](https://www.7-zip.org/) (it is free), but you can just use Windows Explorer. Mac and Linux also have free apps available, for instance iZip and FreeArc, but again I not familiar with any of them.
 
@@ -12,13 +12,15 @@ You also need software to unzip and zip files. On Windows I recommend [7Zip](htt
 
 The first step to actually creating a game is getting the files. Go to the Code page, linked towards the top, far left of this page (or click [here](https://github.com/ThePix/QuestJS). You will see a longish list of files and folders, look for the QuestJS zip file. Its exact name will depend on what the most recent version is, but it will be something like QuestJS-0-2.zip. Click on the name, and then click the download button (towards the right, about halfway down).
 
-This is the base game in a ZIP file. I suggest you create a new folder; you can then unzip the files into that folder. You should find you now have a "page.html" file, and three folders, "game", "lang" and "lib" (containing 4, 1 and 17 files respectively).
+This is the base game in a ZIP file. I suggest you create a new folder; you can then unzip the files into that folder. You should find you now have a "page.html" file, and some folders.
 
-The "game" folder is where you create your game, and already has some files. You should see "settings.js", which obviously has settings, "data.js", where we create the rooms and items in your world, and "code.js", where any supporting code can go. There is also "style.css" which controls the interface - fonts, colours, etc.
+The "game" folder is where you create your game, and already has some files. You should see "settings.js", which obviously has settings, "data.js", where we create the rooms and items in your world, and "code.js", where any supporting code can go.
 
-You should not ever need to touch the other two folders.
+From version 0.4, you will see an assets folder, which itself contains other folders, where you can put images, sounds, etc. The CSS folder has data on how your game will be displayed, so will be important if you want to change the colours or fonts.
 
-The "page.html" file is the web page that runs your game - and again you should never need to change it. If you double-click on it, you should see the base game, and already be able to do LOOK, WAIT and EXAMINE ME. It is worth doing that now to confirm everything is working so far.
+You should not ever need to touch the other two folders, "lang" and "lib".
+
+The "page.html" file is the web page that runs your game - and again you probably never need to change it. If you double-click on it, you should see the base game, and already be able to do LOOK, WAIT and EXAMINE ME. It is worth doing that now to confirm everything is working so far.
 
 
 ### The Player and a room
@@ -53,7 +55,7 @@ There is a lot of punctuation in JavaScript and we need to get it right. We will
 
 The `createItem` function (and the `createRoom`function`) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built in dictionary using "PLAYER()", and then our own dictionary, which starts and ends with curly braces:
 
-Also worth pointing out that strings in JavaScript can use either single or double quotes, but you need the same at each end!
+Perhaps worth pointing out at this point that strings in JavaScript can use either single or double quotes, but you need the same at each end!
 
 ```javascript
   createItem("me", PLAYER(), {});
@@ -63,7 +65,7 @@ The player template adds a whole bunch of defaults to the object. There are a nu
 
 Now we can add values to our dictionary to customise the object. A dictionary is a set of name-value pairs, and will become attributes in the object. You can learn about the built-in ones [here](Properties-for-items).
 
-The name part of a name-value pair must be a string, composed of letters, digits and underscores. As it has to be a string, it does not need quote marks. The value can be anything! In this case we have four, "loc", "regex", "examine" and hitpoints.
+The name part of a name-value pair must be a string, composed of letters, digits and underscores. As it has to be a string, it does not need quote marks. The value can be anything! In this case we have four name-value pairs, arranged one on each line, with the names; "loc", "regex", "examine" and "hitpoints".
 
 ```javascript
 createItem("me", PLAYER(), {
@@ -74,20 +76,21 @@ createItem("me", PLAYER(), {
 })
 ```
 
-Note that you need a comma between each name-value pair. If each pair is on a line on its own, I also add one after the last pair, though it is not required (it is annoying when you add another line and realise you have forgotten it).
+Note that you need a comma between each name-value pair. If each pair is on a line on its own, I also add one after the last pair, though it is not required - it is annoying when you add another line and realise you have forgotten it, so is a good habit to get into.
 
-The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. Regular expressions are very powerful tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are anchors; they say that this must match the start and the end (otherwise "me" could match "meths-drinking tramp"). So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars and inside parenthesis.
+The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes. The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. Regular expressions are very powerful tools used by most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are _anchors_; they say that this must match the start and the end - otherwise "me" could match "meths-drinking tramp". So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars and then grouped inside parenthesis.
 
-The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script). We will not be using "hitpoints" during the tutorial, but it does show how to add a numeric attribute.
+The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script), which we will look at later.
+
+We will not be using "hitpoints" during the tutorial; it is just to show how to add a numeric attribute.
 
 ### Trouble-shooting
 
-We better look quickly at what to do if it does not work. You need to open the developer tools in your browser. In Chrome that is under "More tool", In Firefox it is under "Web tools". MS Edge just has Developer Tools in the tools menu.
+We better look quickly at what to do if it does not work. You need to open the developer tools in your browser. Try pressing F12. If that fails, in Chrome it is under "More tool", in Firefox it is under "Web tools" and MS Edge just has Developer Tools in the tools menu. You can use [CTRL]-[SHFT]-I as a short cut or [CTRL]-[SHFT]-J or [CTRL]-[SHFT]-K in Firefox. On a Mac, I guess that would be [Command]-[SHFT]-I.
 
-You can use [CTRL]-[SHFT]-I as a short cut. Or [CTRL]-[SHFT]-J - though in Firefox, it looks a bit different, but you can also do [CTRL]-[SHFT]-K in Firefox. On a Mac, I guess that would be [Command]-[SHFT]-I. You can try F12 too, which is my preference.
+Hopefully you now have a split window, with the game in one part and the developer tools in the other. You can usually control how they are arranged; I prefer to have the developer tools on the right, and will be describing it on that assumption.
 
-Make sure you have "Console" selected at the top (you may need to pull the divider to the left to see the list of tabs across the top). Any errors will show up here. Look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. 
-
+So in the developer tools sections, make sure you have "Console" selected at the top (you may need to pull the divider to the left to see the list of tabs across the top). Any errors will show up here. Hopefully none so far, but when one or more appear look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors. 
 
 ### Settings
 
