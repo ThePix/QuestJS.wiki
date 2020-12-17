@@ -1,3 +1,9 @@
+_By default, this feature is turned off, as this allows Quest to tell the player that she is not going to get anywhere using TALK TO. To turn it on, go to the setting.js file, and add this:_
+
+```javascript
+settings.noTalkTo = false
+```
+
 The simple TALK TO system gives the player the options of either talking to an NPC or not. There is no choice in what they will talk about.
 
 This is very simple, just give the character a "talkto" attribute. For example:
