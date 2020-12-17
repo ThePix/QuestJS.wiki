@@ -1,5 +1,11 @@
 There are broadly three types of array functions available to authors. Those that are provided by Quest belong to the `array` object. JavaScript also has some functions that are associated with the `Array` object, and others that belong to the array itself.
 
+Arrays can be made by putting the values inside square brackets. This example creates an array with four elements. Arrays can contain any type; numbers, strings, other arrays, etc. and any particular array can contain a mixture.
+
+```
+const a = ['one' ,'two', 'three', 'four']
+```
+
 # Quest 6 `array` functions
 
 ### array.subtract(a, b)
