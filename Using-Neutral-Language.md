@@ -3,9 +3,30 @@ Often when creating a text adventure you will find you do not know what you are 
 You need your command to work - and to read properly - whether the player did ATTACK ZOMBIE, ATTACK CROWD or ATTACK MARY (we are assuming the script has already decided this _is_ something you can attack). If the response is “You attack it. It looks angry.” for all three, the player will not be impressed. We need to make our response language neutral.
 
 
-### Attributes
+# A Note About Pronouns
 
-To help you, Quest has a number of attributes and functions built-in. However, you do need to set up your objects correctly. The important attributes here are "properName" and "pronouns". You need to set "properName" to true to prevent "the" or "a" being prepended to a name (eg, for Mary). The "pronouns" attribute should be set to one of:
+By default, items in Quest 6 are refered to as "it", NPCs as "he" or "she" (depending on whether you use `NPC(false)` or `NPC(true)`) and the player as "you", but you can easily change any of them as it suits you by setting the "pronoun" attribute.
+
+It needs to be set to a dictionary that contains all the various forms of the pronouns. Here is an example:
+
+```javascript
+pronouns:{
+  subjective:"I",
+  objective:"me", 
+  possessive: "mine", 
+  poss_adj: "my", 
+  reflexive:"myself", 
+  possessive_name:'my',
+},
+```
+
+In fact, all the standard ones are built-in to Quest 6, so we can instead do this:
+
+```javascript
+pronouns:lang.pronouns.firstperson,
+```
+
+Here is the full list.
 
 ```
 lang.pronouns.thirdperson
@@ -16,15 +37,60 @@ lang.pronouns.plural
 lang.pronouns.firstperson
 lang.pronouns.secondperson
 ```
- 
-This defaults to `lang.pronouns.thirdperson` for most items, to `lang.pronouns.secondperson` for the player and either `lang.pronouns.male` or `lang.pronouns.female` for NPCs, so you only actually need to do it for the exceptions.
-    
 
-### Responses
+### Some examples
+
+This first example is set to use "they":
+
+```javascript
+createItem("boots", WEARABLE(),{
+   loc:"lounge",
+   pronouns:lang.pronouns.plural,
+   examine:"Some old boots.",
+})
+```
+
+A [mass noun](http://www.grammar-monster.com/glossary/mass_noun.htm) is something that is a little odd; the pronouns are the same as third person singular, but it does not use "a" or "an" for the indefinite article.
+
+```javascript
+createItem("underwear", WEARABLE(1, ["lower"]), { 
+  loc:"bedroom",
+  pronouns:lang.pronouns.massnoun,
+  examine:"Clean!",
+})
+```
+
+Here is a "non-binary" character who prefers to be referred to as "they".
+
+```javascript
+createItem("Leslie", NPC(),{
+  loc:"lounge",
+  properName:true, 
+  pronouns:lang.pronouns.plural,
+  examine:"They look happy to see you.",
+})
+```
+
+### Changing the player to first or third person
+
+Traditionally interactive fiction uses the second person ("you"), but traditional literature uses first person ("I") or more commonly third person ("he or "she"). By default Quest 6 follows the standard convention, using the second person, but you can change that in exactly the same way as above.
+
+```javascript
+createItem("Buddy", PLAYER(),{
+  loc:"lounge",
+  properName:true, 
+  pronouns:lang.pronouns.thirdperson,
+  examine:"Looking good!",
+})
+```
+
+   
+
+# Responses
 
 We can set the response to:
 
-```
+```javascript
 "You attack " + object.pronouns.subjective + "; " + object.pronouns.objective + " look angry.”
 ```
 
@@ -32,7 +98,7 @@ Now if the player attacks the crowd, she will see "You attack them; they look an
 
 ### Names
 
-When you want to refer to an object’s name, use the "byname" function, which will sort out exactly what it should be called, according to the options you give it. The most important option is "article", which can be "DEFINITE", to have "the" added, or INDEFINITE, to have "a" added - but only if appropriate for the object.
+When you want to refer to an object’s name, use the "lang.getName" function, which will sort out exactly what it should be called, according to the options you give it. The most important option is "article", which can be "DEFINITE", to have "the" added, or INDEFINITE, to have "a" added - but only if appropriate for the object.
 
 To illustrate, here are three objects.
 
@@ -46,12 +112,12 @@ DEFINITE|the teapot|the shoes|Zoë
 
 So back to attacking the crowd and Mary, we can now do this:
 
-```
-"You can see " + object.byname({article:INDEFINITE}) + "."
+```javascript
+"You can see " + lang.getName(object, {article:INDEFINITE}) + "."
 -> You can see a crowd.
 -> You can see Mary.
 
-"You attack " + object.byname({article:DEFINITE}) + ". " + object.gender + " look angry."
+"You attack " + lang.getName(object, {article:DEFINITE}) + ". " + object.gender + " look angry."
 -> You attack the crowd. they look angry.
 -> You attack Mary. she look angry.
 ```
@@ -60,35 +126,35 @@ So back to attacking the crowd and Mary, we can now do this:
 
 We need a capital at the start of the second sentence. We can use the `sentenceCase` function.
 
-```
-"You attack " + object.byname({article:DEFINITE}) + ". " + sentenceCase(object.gender) + " look angry."
+```javascript
+"You attack " + lang.getName(object, {article:DEFINITE}) + ". " + sentenceCase(object.gender) + " look angry."
 -> You attack the crowd. They look angry.
--> You attack Mary. Sshe look angry.
+-> You attack Mary. She look angry.
 ```
 
 ### Conjugation
 
 We also need to conjugate the verb so it is of the correct form. Quest has the `lang.conjugate` function for that, it takes the object that is doing the verb, followed by the verb as a string (use "be" for the verb "to be", by the way).
 
-```
-"You attack " + object.byname({article:DEFINITE}) + ". " + sentenceCase(object.gender) + " " + lang.conjugate(object, look) + " angry."
+```javascript
+"You attack " + lang.getName(object, {article:DEFINITE}) + ". " + sentenceCase(object.gender) + " " + lang.conjugate(object, look) + " angry."
 -> You attack the crowd. They look angry.
 -> You attack Mary. She looks angry.
 ```
 
 Because we often want to start a sentence with the object doing the verb, Quest has a `lang.pronounVerb` that will get the gender of the object, capitalise it and add the conjugated verb. Setting the third parameter to `true` capitalises the phrase for us.
 
-```
-"You attack " + object.byname({article:DEFINITE}) + ". " + lang.pronounVerb(object, "look", true) + " angry."
+```javascript
+"You attack " + lang.getName(object, {article:DEFINITE}) + ". " + lang.pronounVerb(object, "look", true) + " angry."
 ```
 
-### Using Text Processor Directives
+# Using Text Processor Directives
 
 Having said all that, a better way is to use the text processor. So why did I bother writing all that? Well, the text processor uses those same constructs in the background, and I think it is easier to understand the directives if we work our way to them slowly.
 
 Here is what it looks like:
 
-```
+```javascript
 "You attack {nm:object:the}. {pv:object:look:true} angry."
 ```
 
@@ -97,17 +163,39 @@ The first directive is "nm", which inserts the object's name, with the option "t
 More details [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#param); there are a lot of directives available to hopefully cover all eventualities.
 
 
-### Using Text Processor Directives Again
-
 For this to work, you need to send the text processor some parameters - it needs to know what the object is. This is done as a dictionary of name-value pairs, and can be done in the `msg` command. There is only one entry in this case, but you can have as many as you like:
 
-```
+```javascript
 msg("You attack {nm:object:the}. {pv:object:look:true} angry.", {object:object})
 ```
 
 Sometimes it is more convenient to set up the params at the start of the command script, so it can be used in several responses. Numerous built-in commands do this:
 
-```
+```javascript
 const tpParams = {object:object}
 msg("You attack {nm:object:the}. {pv:object:look:true} angry.", tpParams)
 ```
+
+
+# A note about conjugation
+
+The verb "to be" is a bit odd in English in that the conjugated forms are very different. You may be tempted to do this:
+
+```javascript
+msg("{nv:object:is:true} carrying a bike.", {object:object})
+```
+
+Quest is going to see "is" and conjugate it as a regular verb, and you will get something like "Mary isses carrying a bike." You need the infinitive form, i.e., "be" for this to work properly.
+
+```javascript
+msg("{nv:object:be:true} carrying a bike.", {object:object})
+```
+
+You can use an apostrophe to indicate you want a verbal contraction. This example will give "She's carrying a bike.".
+
+```javascript
+msg("{pv:object:;be:true} carrying a bike.", {object:object})
+```
+
+
+
