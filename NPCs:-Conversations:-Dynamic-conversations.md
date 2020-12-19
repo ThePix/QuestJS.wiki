@@ -62,11 +62,11 @@ settings.dropdownForConv = true
 
 While hyperlinks might look better, a dropdown can be used without a mouse, and may be better for the visually impaired (though that needs to be confirmed). Dropdowns may be more suitable if there are a lot of options, but it really come down to personal taste.
 
-### ... or something else
+### ... Or something else
 
-You might prefer a list of options to appear over the side pane. This feel must more nature if the player is using the sidepanes to play your game, as everything clickable is in the same region of the screen.
+You might prefer a list of options to appear over the side pane. This might feel more nature if the player is using the sidepanes to play your game, as everything clickable is in the same region of the screen.
 
-This is not built in, but can be added without too much trouble, and hooks into the existing system. The first thing we need to do is hijack "talkto" for all the NPCs. That can be done by setting it on `npc_utilities`, however, the timing is important. This has to be done _after_ `npc_utilities` has been created (in lib/_npc.js), and _before_ you create any NPCs. The best place, then, is probably at the top of the file when you create your NPCs.
+This is not built in, but can be added without too much trouble, and hooks into the existing system. The first thing we need to do is hijack "talkto" for all the NPCs. That can be done by setting it on `npc_utilities`, however, the timing is important. This has to be done _after_ `npc_utilities` has been created (in lib/_npc.js), and _before_ you create any NPCs. Unless you set it up otherwise, code.js will be the first of your files to be loaded (other than settings.js), so it should be safe in there, but if you are doing something odd with regards to file load order, be aware of this restriction.
 
 ```javascript
 npc_utilities.talkto = function() {
@@ -82,11 +82,7 @@ npc_utilities.talkto = function() {
   })
   return world.SUCCESS_NO_TURNSCRIPTS;
 }
-``` 
 
-Placement of the second function is not so important. It can go in code.js, or you may prefer to keep it with the one above.
-
-```javascript
 function showSidePaneOptions(item, options, fn) {
   const opts = {article:DEFINITE, capital:true}
   io.input('', options, false, fn, function(options) {
@@ -102,25 +98,23 @@ function showSidePaneOptions(item, options, fn) {
 }
 ```
 
-Finally you need to set up some styles. These have to go in style.css. Once you have the system working, you may want to modify the styles to suit your game; for example you will probably be using a different font family.
+Finally you need to set up some styles. These have to go in style.css. Once you have the system working, you may want to modify the styles to suit your game.
 
 ```javascript
 #sidepane-menu {
-  font-size: 9pt;
-  font-family: 'Montserrat', sans-serif;
   position: absolute;
-  top: 320px;
+  top: 400px;
   left: 40px;
   z-index:50;
-  padding:2px;
+  padding:5px;
   width:240px;
-  background-color: #eef;
-  border:solid black 1px;
+  background-color: #f9f9f9;
+  border:solid #ccc 1px;
 }
 
 .sidepane-menu-title {
   font-style:italic;
-  color:green;
+  padding:5px;
 }
 
 .sidepane-menu-option {
@@ -128,5 +122,9 @@ Finally you need to set up some styles. These have to go in style.css. Once you 
   border:solid black 1px;
   cursor: pointer;
   padding:5px;
+  border: black solid 1px;
+  border-radius: 4px;
+  background: #e1ebf2;
+  margin-top: 10px;
 }
 ```
