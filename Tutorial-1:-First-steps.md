@@ -3,7 +3,11 @@ So you want to create a simple game in Quest 6? Here is how if you want to write
 
 ### Programs
 
-You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. However, I recommend [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too, including a spell-checker plug-in, which you should also get. For Mac, you might want to try CODA, Textmate or Atom. On Linux try Notepadqq or SciTE. I am not familiar with any of them, so cannot offer any specific recommendation. That said, if you are just starting out, you may prefer to stick with the basic versions you already have, and that is fine.
+You need a text editor to create games. You can use Notepad on Windows, and Mac and Linux will have similar. If you are just starting out, you may prefer to stick with the basic software you already have, and that will work fine.
+
+I personally like [Notepad++](https://notepad-plus-plus.org/). It will allow you to have several files open at once, and will colour the JavaScript code. It has a load of other features too, including a spell-checker plug-in, which you should also get. For Mac, you might want to try CODA, Textmate or Atom. On Linux try Notepadqq or SciTE. I am not familiar with any of them, so cannot offer any specific recommendation.
+
+Another option is [Microsoft Visual Studio](https://visualstudio.microsoft.com/), which is available for Windows, Mac and Linux. It is a much bigger download, but is a proper "Integrated Development Environment" that supports JavaScript, and offers features like code completion.
 
 You also need software to unzip and zip files. On Windows I recommend [7Zip](https://www.7-zip.org/) (it is free), but you can just use Windows Explorer. Mac and Linux also have free apps available, for instance iZip and FreeArc, but again I not familiar with any of them.
 
