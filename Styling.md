@@ -6,24 +6,24 @@ A Quest 6 game is essentially just a web page, and like all web pages you can us
 
 ### Files
 
-CSS information can put in various places, but in most instances it is best done in a file. In fact, Quest uses several files to set up the default view, the most important being assets/css/default.css.
+CSS information can put in various places, but in most instances it is best done in a file. In fact, Quest uses several files to set up the view, the most important being assets/css/default.css.
 
-You can choose to add a built-in theme by including the them filename (or will be able to once they exist).
+You can choose to add a built-in theme. By default "sans-serif.css" is included, which adds a couple of fancy fonts. You will see this already in your settings.js file.
 
 ```
-settings.themes = ['cartoon']
+settings.themes = ['sans-serif']
 ```
 
 You can put your own CSS files in here too, and add them to the list. You will probably want to add them to the end so they take priority. Alternatively you may prefer to add a CSS file to the game folder with the .js files (this may be more convenient if you have several games under development with different styles). The name must end with .css, but otherwise you can call it what you like. In this example, it is "mystyles.css", in the first instance it would be in the assets/css folder, in the second in the game folder.
 
 ```
-settings.themes = ['cartoon', 'mystyles']
+settings.themes = ['sans-serif', 'mystyles']
 settings.styleFile = 'mystyles'
 ```
 
 ### Working with CSS
 
-The best way to use CSS with Quest 6 is to make a few changes, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected. It will show you the hierarchy of elements at the top or left, and if you click on one, the rules governing is style will appear at the bottom or right, and you can see if you rule is there and what might over-riding it.
+The best way to use CSS with Quest 6 is to make a few changes at a time, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected. It will show you the hierarchy of elements at the top or left, and if you click on one, the rules governing is style will appear at the bottom or right, and you can see if you rule is there and what might over-riding it.
 
 
 ### Supporting Dark Mode
@@ -150,3 +150,4 @@ The important elements are probably:
 
 Ensure you select fonts that are easy to read, and, for the side panes, reasonably compact.
 
+Look at assets/css/sans-serf.css for an example. If you are using different fonts, you should remove this from the settings.themes list to prevent the unused fonts getting downloaded needlessly.
