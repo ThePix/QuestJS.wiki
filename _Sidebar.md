@@ -36,7 +36,7 @@
 * [Complex commands](Creating-Commands)
 * [Note on command results](Command-results)
 * [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
-* [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language)
+* [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language) (including alternatives to "you")
 * [The parser](The-Parser)
 
 # Templates
