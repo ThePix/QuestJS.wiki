@@ -25,45 +25,53 @@ settings.styleFile = 'mystyles'
 
 The best way to use CSS with Quest 6 is to make a few changes at a time, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected. It will show you the hierarchy of elements at the top or left, and if you click on one, the rules governing is style will appear at the bottom or right, and you can see if you rule is there and what might over-riding it.
 
+This example sets two fonts, one for titles, the other for text. It then sets the background colour for the individual panes in the side-panes.
+
+```
+@import url('https://fonts.googleapis.com/css2?family=Ranchers&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gruppo&display=swap');
+
+body {
+  font-family: 'Gruppo', sans-serif;
+}
+
+.default-h2, .default-h3, .default-h4 {
+  font-family: 'Ranchers', cursive;
+} 
+
+.pane-div {
+  background-color: aliceblue;
+}  
+```
 
 ### Supporting Dark Mode
 
 Users with some visual impairment may find it easier to see light text on a dark background, and Quest 6 offers the DARK command to handle that. However we do need to setup the CSS accordingly.
 
-The way dark mode works is that an additional set of CSS instructions gets added, called ".dark-body", so the full CSS for body might look like this:
+The way dark mode works is that an additional set of CSS instructions gets added, called ".dark-body". Each CSS element that changes the colour needs to also have a dark mode version. The above CSS might look like this:
 
 ```
+@import url('https://fonts.googleapis.com/css2?family=Ranchers&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gruppo&display=swap');
+
 body {
-  color: black;
-  font-family: sans-serif;
+  font-family: 'Gruppo', sans-serif;
 }
-.dark-body {
-  background-color: black;
-  color: white;
+
+.default-h2, .default-h3, .default-h4 {
+  font-family: 'Ranchers', cursive;
+} 
+
+.pane-div {
+  background-color: aliceblue;
+}
+
+.dark-body .pane-div {
+  background-color: darkblue;
 }
 ```
 
 In normal mode the text is black, when the ".dark-body" is added, that overrides the default, and the text is white.
-
-That is pretty straightforward, but you may also need to change any number of other elements. The trick is to use selectors to refer back to ".dark-body". Here is an example.
-
-```
-#textbox {
-  border:none;
-  outline: none;
-  width:95%;
-}
-.dark-body #textbox {
-  background-color: black;
-  color: white;
-}
-```
-
-The "#textbox" element is the widget the player types into, and widgets need to have the style set individually (that is, it does not cascade from elements that contain it).
-
-When dark mode is applied to the body element, the second bit comes into play. Suddenly there is an element that matches the selector, so now the "#textbox" element gets the colours from the second part, white text on black.
-
-There are potentially quite a few elements that you need to do this for to properly support dark mode (less so if you do not use a side panel). That said, they are all there in the default file, so hopefully this will get you going. Remember to check thoroughly in both modes.
 
 
 ### Quest 6 Elements
