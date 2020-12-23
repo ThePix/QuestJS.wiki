@@ -8,6 +8,8 @@ Version|Date|Comments
 ---|---|---
 0.1|09/Oct/20|First version of the .zip file
 0.2|09/Nov/20|Second version, prompted by Windows corrupting the 0.1, and Github uploading that. Added support for both node maps and image maps, changing the POV, sounds.
+0.3|29/Nov/20|Date and time improved. Icons improved. READABLE added.
+0.4|12/Dec/20|The big changes in 0.4 were done by other people. KV added support for object links, and DakinQuelia very much improved the look-and-feel. In addition: All assets are now in an assets folder. Several bugs, mostly involving `lang` sorted. AGAIN and OOPS added. 
 
 As of 0.2, `settings.questVersion` records the version and the ABOUT command reports it.
 
