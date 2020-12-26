@@ -33,10 +33,6 @@ Note that this does mean the parser could be letting through objects that are no
 
 The ALL option excludes scenery items.
 
-### No support for OOPS
-
-If you made a mistake, scroll back through the commands and edit what your previously typed. Its 2018!
-
 ### Shortcuts
 
 You can use the arrow keys on the number pad (with number lock on) as a short hand for the compass direction, `-` and `+` for UP and DOWN (this feels right, as the `-` is above the `+`), `/` and `*` for IN and OUT. You can also `5` for LOOK or the dot for WAIT. In "dev" mode, the `0` can be used for TEST, or with Alt and Ctrl for WT A and WT C respectively.
