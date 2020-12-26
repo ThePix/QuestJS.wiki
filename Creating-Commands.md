@@ -24,7 +24,7 @@ Let us suppose we want to handle putting an item in a container. We want to be a
 >
 > PLACE TEAPOT IN CHEST
 
-Note that anything the player types is massaged first, so any spaces at the start or end are removed, multiple spaces together are reduced to a single white space and all letters are converted to lower case.
+Note that anything the player types is _normalised_ first; that is to say any spaces at the start or end are removed, multiple spaces together are reduced to a single white space and all letters are converted to lower case.
 
 ### The Regular Expression
 
@@ -39,7 +39,7 @@ IN TO  not object
 BIG BOX    object
 ```
 
-All commands will alternate like that (Quest cannot handle commands without a separator between objects). So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has to match the start of the input text, and a $ at the end. Each of the above parts then goes into brackets, so we end up like this:
+Most commands will alternate like that; in fact Quest will struggle to handle commands without a separator between objects. So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has to match the start of the input text, and a $ at the end. Each of the above parts then goes into brackets, so we end up like this:
 
 ```
 /^
@@ -81,12 +81,12 @@ We then put that into one line (note where spaces have been added - where the pl
 
 #### Checking Your Regular Expressions
 
-If you are at all unsure of your regulkar expression, it is a good idea to check it. You can do that online [here](https://regex101.com/). Put your regular expression in the top (everything except the slashes at either end), and then type the commands that should - and should not - match it. It will tell you exactkly what gets put in each capture group too.
+If you are at all unsure of your regular expression, it is a good idea to check it. You can do that online [here](https://regex101.com/). Put your regular expression in the top (everything except the slashes at either end), and then type the commands that should - and should not - match it. It will tell you exactly what gets put in each capture group too.
 
 
 #### A Note About Non-greedy
 
-The `+` is greedy - that means it will gobble up as many characters as it can. Occasionally you are better using `+?` which is non-greedy, it will try to use as few characters as possible. Suppose the command is USE CROWBAR TO SMASH WINDOW, and out regular expression is:
+The `+` is "greedy" - that means it will gobble up as many characters as it can. Occasionally you are better using `+?` which is "non-greedy", it will try to use as few characters as possible. Suppose the command is USE CROWBAR TO SMASH WINDOW, and our regular expression is:
 
 ```
 ^(use|using) (.+) (to |)(smash|break|destroy) (.+)$
@@ -172,6 +172,22 @@ There are various options for an object. Some will allow you to prioritise some 
 
 How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
 
+### Non-capturing groups
+
+Rather than use "ignore" to tell quest to ignore a capture group, you can alternatively use non-capture groups. These look like capture groups, but have a question mark then a colon after the opening parenthesis. Here is the above regex re-written with non-capturing groups.
+
+```
+^(?:use|using) (.+?) (to |)(?:smash|break|destroy) (.+)$
+```
+
+This means the objects array only needs two enries.
+
+```
+[
+  {scope:parser.isHeld, multiple:true},
+  {scope:parser.isPresent, attName:"container"},
+]
+```
 
 # Command scripts
 
@@ -187,7 +203,7 @@ Note that the parser will give higher priority to command-item matches where the
 
 The value of this attribute can be a string or function (equivalent to a script in Quest 5), and can vary from item to item, even for the same command.
 
-You can specify which attribute the command should use with the "attName" attribute of the command; if you do not it will use the name of the command, in lower-case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
+You can specify which attribute the command should use with the "attName" attribute of the command; by default it will use the name of the command, in lower-case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
 
 If the attribute is a string, it will be printed. If it is a function, the function will be called. Otherwise an error message will be displayed.
 
@@ -195,10 +211,9 @@ Here is the "Look at" command. The "attName" attribute is set to "examine", so i
 
 ```
   new Cmd('Look at', {
-    regex:/^(x|look at|examine) (.+)$/,
+    regex:/^(?:x|look at|examine) (.+)$/,
     attName:'examine',
     objects:[
-      {ignore:true},
       {scope:parser.isPresent}
     ]
   }),
@@ -208,21 +223,19 @@ If the command was called "Examine", we could omit the "attName" attribute:
 
 ```
   new Cmd('Examine', {
-    regex:/^(x|look at|examine) (.+)$/,
+    regex:/^(?:x|look at|examine) (.+)$/,
     objects:[
-      {ignore:true},
       {scope:parser.isPresent}
     ]
   }),
 ```
 
-What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This can be a string or a function that returns a string. As a function, this should take a "char" parameter (who is doing the action, usually the player, possibly an NPC), and "item" parameter, and should print a suitable message.
+What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This can be a string or it can be a function that returns a string. As a function, this should take a "char" parameter (who is doing the action, usually the player, possibly an NPC), and "item" parameter, and should print a suitable message.
 
 ```
   new Cmd('Take', {
-    regex:/^(take|get|pick up) (.+)$/,
+    regex:/^(?:take|get|pick up) (.+)$/,
     objects:[
-      {ignore:true},
       {scope:parser.isHere, multiple:true},
     ],
     defmsg:function(char, item) {
