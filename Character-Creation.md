@@ -122,3 +122,24 @@ Then we set up the sliders (none for wealth). The values need to be saved somewh
     $('#wealth-text').html('Wealth: ' + wealth)
   })
 ```
+
+
+# Delayed Dialogue
+
+By default, the dialogue will display immediately. You might want to delay it until you have set the scene. This is not handled a little differently.
+
+The first difference is that `settings.startingDialogEnabled` must be false (or not set), as we do not want the dialogue at the start. However, we do need to set it true later, specifically in `settings.startingDialogOnClick`, to prevent the set-up functions running a second time.
+
+You will need to call `settings.setUpDialog()` when you want the dialogue to appear. This example uses the `trigger` function so the dialogue is shown after the `wait` has ended.
+
+```javascript
+settings.setup = function() {
+  msg("So here is the situation...")
+  wait()
+  trigger(function() {
+    settings.setUpDialog()
+    return true
+  })
+}
+```
+
