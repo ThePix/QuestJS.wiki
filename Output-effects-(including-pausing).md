@@ -48,7 +48,7 @@ The `wait` function can be given a number, in which case it will wait for that m
 
 If you want something to happen after a pause, use the trigger function. This should be given a function parameter; the function will fire when the output gets to this point. In the example low, the function will be triggered by the player clicking for the `wait`1 function.
 
-```
+```javascript
   msg("'So these are all the facts I have. it is not much to go on, I know, but I hope one of you will be able to help me.'")
   wait()
   blankLine()
