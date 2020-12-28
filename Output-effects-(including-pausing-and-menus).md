@@ -1,8 +1,20 @@
 These are related as the text flow stops and waits for the player to click something before continuing.
 
-Note that they are currently incompatible. If you use wait in a script, you cannot use a menu or text input in the same script (but you can use `wait` in one script and menus and text inputs in another).
+# Adding a blank line
 
-_If you are asking numerous questions at the start of the game, you are likely to be better off following the [Character Creation](Character-Creation) guide._
+There are different ways to do this, but the simplest is to use the `blankLine` function.
+
+```javascript
+blankLine()
+```
+
+# Adding a horizontal rule
+
+The simplest way to add a horizontal line is to use the `hr` function.
+
+```javascript
+hr()
+```
 
 # Clearing the screen
 
@@ -40,10 +52,9 @@ The `wait` function can be given a number, in which case it will wait for that m
 _Menus (and any input functions) work rather differently to `wait`. This is necessary because they have to react to what the input is and that is likely to impact on subsequent output text. With `wait` we know in advance what is going to be displayed, all we are doing is delaying it. If a game asks the player her name, it is likely to use that in the next text, so we need a different system, and unfortunately it is not as straightforward._
 
 
+Quest 6 offers three menus (a fourth is discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations#-or-something-else)). Use `showMenu` to display a list of hyperlinks, one per menu option; the player can click on a hyperlink to select it. Or use `showMenuWithNumbers` for hyperlinks but also allow the player to type a response. Alternatively, the `showDropDown` function displays the options in a dropdown list. This may work better for long lists, but perhaps does not look as good.
 
-Quest 6 offers two menus. Use `showMenu` to display a list of hyperlinks, one per menu option. The player can click on a hyperlink to select it. The `showDropDown` displays the options in a dropdown list. This may work better for long lists, and does allow the player to use the keyboard to make a selection, but perhaps does not look as good.
-
-We will continue to look at `showMenu`, but everything applies also to `showDropDown`; they are fully interchangeable.
+We will continue to look at `showMenu`, but everything applies also to `showMenuWithNumbers` and `showDropDown`; they are fully interchangeable.
 
 The function takes three parameters, the title as a string, the options as an array and the function to run when a selection is made.
 
@@ -68,7 +79,7 @@ In the example, each option in the array is a string, but objects can also be in
     })
 ```
 
-Here is a more advanced use, that separates out the options into an attribute of the object. Note that the function called cannot use `this` so has to access the "useOptions" attribute with `w.phone.useOptions`. Also, as Quest 6 only saves certain types of attributes, the useOptions attribute will not be saved, and as we want the list of options to vary through the course of the game, these needs to be saved in a separate string array. It is vital that the names in that array match the ones in "useOptions".
+Here is a more advanced use, which separates out the options into an attribute of the object. Note that the function called cannot use `this` so has to access the "useOptions" attribute with `w.phone.useOptions`. Also, as Quest 6 only saves certain types of attributes, the useOptions attribute will not be saved, and as we want the list of options to vary through the course of the game, these needs to be saved in a separate string array. It is vital that the names in that array match the ones in "useOptions".
 
 ```javascript
 createItem("phone", TAKEABLE(), {
@@ -96,7 +107,7 @@ createItem("phone", TAKEABLE(), {
 
 Note that the player cannot ignore a menu. Quest 5 allowed the player to just do something else, and the menu would disappear. In Quest 6, if a menu is displayed, one option must be selected. You may want to give the player the option to do nothing therefore, as in the example above.
 
-Note that menus may not work properly in the "intro" or "setup" functions, and are best avoided at the start of your game. If you want to do some sort of character creation you are better served by a dialogue box.
+Note also that menus may not work properly in the "intro" or "setup" functions, and are best avoided at the start of your game. If you want to do some sort of character creation you are better served by a dialogue box.
 
 # Yes or No?
 
