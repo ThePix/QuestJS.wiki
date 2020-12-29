@@ -225,12 +225,13 @@ Just as with Quest 5, setting this to true makes the object scenery, so it will 
 
 If the player picks up an item, this attribute will automatically be set to false.
 
-It can be a good idea to check the value of this attribute in a room description via the text processor, so the item only gets mentioned when the attribute is true. When the player picks it up, `scener` is set to false, and the room description no longer says it is there.
+It can be a good idea to check the value of this attribute in a room description via the text processor, so the item only gets mentioned when the attribute is true. When the player picks it up, `scenery` is set to false, and the room description no longer says it is there.
 
 ```
 The shed is disappointingly empty{if:flashlight:scenery:, apart from a torch in the far corner}.
 ```
 
+By default, items flagged as scenery do not appear in the lists in the side panes. However, setting `settings.showSceneryInSidePanes` to `true` will change that; items will still not appear in the list for rooms, but will appear in the side panes.
 
 ### `examine`
 
