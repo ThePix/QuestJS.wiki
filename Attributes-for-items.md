@@ -193,7 +193,12 @@ Use this to move an item. This will ensure items that do not use the "loc" attri
 
 If fromLoc is the same as toLoc, nothing happens (i.e., the next three functions will not get called).
 
-For the player and NPCs, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things.
+For the player, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things. For NPCs, there is also `moveWithDescription`.
+
+### `world.setRoom(char, roomName, dir, forced)`
+
+Moves the given character to the given location. Can also be used to move an NPC, but just gives a message and set "loc", however, this does make it char-neutral 9i.e., you can use this if you do not know if this in the player or an NPC). Also calls onCarry, so rope works! You can suppress output (if, say, that is done elsewhere) by sending `false` for dir. If "force" is `true`, the move will happen even if the character is already in this room.
+
 
 ### `onMove(fromLoc, toLoc)`
 
