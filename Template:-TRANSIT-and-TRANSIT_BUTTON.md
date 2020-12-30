@@ -133,6 +133,15 @@ createRoom("bus", TRANSIT("east"), {
 ```
 An alternative way to restrict access to the bus would be to have a script on the exit leading to it do the job. You would need to do that on every exit that goes to the bus.
 
+### Setting the destination in code
+
+If you need to set the transit yourself (i.e., other than the player pressing the button, use `setdest`, with the name of the location to go to. Events will not be run and no messages will appear. It will not check if this is a legitimate destination or not.
+
+```
+w.lift.setDest('first_floor_lobby')
+```
+
+
 ### Rooms inside the transit
 
 You can add rooms to the transit location, allowing the player to, for example, walk up the train to the restaurant.
