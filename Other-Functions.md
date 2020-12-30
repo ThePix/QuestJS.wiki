@@ -1,3 +1,18 @@
+### doOnce(object, flag)
+
+If you want something to just happen once, you can use this function together with `if`:
+
+```
+if (doOnce(obj)) obj.singleTimeFunction()
+```
+
+Behind the scenes, the function will add an attribute to the object and return `true` the first time it is called for that object. Subsequent calls will find the attribute is there, and return `false`. This ensures the function is only every run once for that object.
+
+That is fine if there is just one such function for a particular object. If you have several, you will need to provide names for the flags, to ensure each is handled separately.
+
+```
+if (doOnce(obj, 'myCustomFlag')) obj.singleTimeFunction()
+```
 
 
 # Exit functions
