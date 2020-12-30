@@ -27,18 +27,19 @@ An alternative name, this is what Quest will match against when the player types
 
 You should capitalise proper names and use lower case otherwise so they are displayed properly.
 
-_NOTE:_ Obviously the parser uses the alias to match commands, but does so using its own set of attributes on the object. The only time you need to worry about that is if you change the alias during play. The easiest way is to just delete the attributes the parser uses, a dictionary called "parserOptionsSet", and let the parser re-create them.
+### `listalias`
+
+This is what is displayed in the pane on the left. It is not used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
+
+### `setAlias`
+
+Obviously the parser uses the alias to match commands, but does so using its own set of attributes on the object. The only time you need to worry about that is if you change the alias during play. The easiest way is to use `setAlias` (which will delete the attributes the parser uses, a dictionary called "parserOptionsSet", and let the parser re-create them). It will also update the list alias, but you can send a second string if you do not like the default.
 
 Here is an example:
 
 ```
-w.mysteryObject.alias = 'Orb of Nightmares'
-delete w.mysteryObject.parserOptionsSet
+w.mysteryObject.setAlias('Orb of Nightmares')
 ```
-
-### `listalias`
-
-This is what is displayed in the pane on the left. It is not used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
 
 ### `parserAltNames`
 
