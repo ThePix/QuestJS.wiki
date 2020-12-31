@@ -102,8 +102,8 @@ Finally you need to set up some styles. These have to go in style.css. Once you 
 
 ```javascript
 #sidepane-menu {
-  position: absolute;
-  top: 400px;
+  position: fixed;
+  top: 300px;
   left: 40px;
   z-index:50;
   padding:5px;
