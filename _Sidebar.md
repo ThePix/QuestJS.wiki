@@ -135,6 +135,7 @@
 
 # Reference
 
+* [List of settings](https://github.com/ThePix/QuestJS/wiki/List-of-Settings)
 * [Scope](Scope)
 * [The Output Queue](https://github.com/ThePix/QuestJS/wiki/The-Output-Queue)
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
