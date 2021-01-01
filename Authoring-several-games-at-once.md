@@ -1,18 +1,15 @@
 I have a problem that I have a lot of ideas for different games, and end up with several games in development at the same time. What is the best way to handle that?
 
-Keep the page.html file and game folder as a blank game, and make a copy of them when you start a new game. Call them whatever you like, but keep them in the same folder.
+Although Quest 6 defaults to using the "game" folder, you can specify a different one in the URL, by appending a question mark, then the folder name extension.
 
-Open up your copy of page.html, and go to line 21; it should look like this:
+Suppose we have a game called "house". Instead of using "game" as you game folder, use "game-house". To view the game, double click index.html as normal, to bring the default page up, but the add "?house" to the URL.
 
-```
-    const FOLDER = "game";
-```
+> file:///C:/Users/pixie/Documents/GitHub/QuestJS/index.html
+> file:///C:/Users/pixie/Documents/GitHub/QuestJS/index.html?house
 
-You can probably guess where this is going. Change the bit in double quotes to the name of the folder you created. You should now be able to open your copy of page.html in a browser, and it will load the files from your new folder.
+### Assets
 
-### Images
-
-You might want to have images in a separate folder. Just point the "imagesFolder" attribute of the `settings` object to the folder inside settings.js (the copied version!). For example:
+You might want to have images or whatever in a separate folder. Just point the "imagesFolder" attribute of the `settings` object to the folder inside settings.js (the copied version!). For example:
 
 ```
 settings.imagesFolder = 'myimages'
@@ -20,14 +17,7 @@ settings.imagesFolder = 'myimages'
 
 ### Packaging
 
-When you come to upload your game you need:
-
-* Your copy of page.html
-* Your copy of the game folder
-* The lib folder
-* The lang folder
-* Your image folder
-
+When you come to upload your game you will need to ensure that you include the correct game folder. Note that for uploading, this must be called "game". Your zip software may allow you to do that to inside the .zip file, which is the easiest way (7Zip does, the Windows built-in facility does not).
 
 ### Shared custom libraries
 
