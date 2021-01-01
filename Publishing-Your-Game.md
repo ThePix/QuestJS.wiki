@@ -1,5 +1,7 @@
 Uploading was briefly covered in the tutorial, but is worth expanding on.
 
+_If you have renamed the game folder, you will probably need to rename it to "game" in your upload (more [here](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once))._
+
 ### Pre-releasing Testing
 
 Before you even think about releasing your game, you need to thoroughly check to make sure it works properly, and that it has sensible responses for things that a player might reasonably type while playing it. To create a good game is a lot of hard work, and while it might be tempting to release your first efforts after a minimal amount of testing, your players won’t thank you for it. It will get poor reviews, and less people will want to try it out.
