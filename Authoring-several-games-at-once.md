@@ -4,7 +4,10 @@ Although Quest 6 defaults to using the "game" folder, you can specify a differen
 
 Suppose we have a game called "house". Instead of using "game" as you game folder, use "game-house". To view the game, double click index.html as normal, to bring the default page up, but the add "?house" to the URL.
 
+For example, before and after:
+
 > file:///C:/Users/pixie/Documents/GitHub/QuestJS/index.html
+>
 > file:///C:/Users/pixie/Documents/GitHub/QuestJS/index.html?house
 
 ### Assets
