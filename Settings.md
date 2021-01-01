@@ -11,7 +11,7 @@ The values in the code snippets below are the defaults, except where noted.
 
 The first section is a set of constants for meta-data.
 
-```
+```javascript
 settings.title = "A First Step..."
 settings.author = "The Pixie"
 settings.subtitle = "An example game for Quest 6"
@@ -29,7 +29,7 @@ The "warnings" setting is useful for players who might have issues with certain 
 
 ### Game play settings
 
-```
+```javascript
 settings.failCountsAsTurn = false
 settings.lookCountsAsTurn = false
 settings.saveDisabled = false
@@ -58,12 +58,13 @@ There are also various settings connected to specific features, but these are di
 
 For all these settings, filenames should be given without the path or extension.
 
-```
-settings.lang = "lang-en"      // Set to the language file of your choice
-settings.customExits = false      // Set to the filename to use otherwise
+```javascript
+settings.lang = "lang-en"                        // Set to the language file of your choice
+settings.customExits = false                     // Set to the filename to use otherwise
 settings.libraries = ["saveload", "text", "io", "command", "defaults", "templates", "world", "npc", "parser", "commands"]
 settings.customLibraries = []
-settings.files = ["code", "data"] // Additional files to load
+settings.files = ["code", "data"]                // Additional files to load
+settings.favicon = 'assets/icons/favicon.png'    // The icon that appears on the tab in the browser
 ```
 
 "lang" allows you to set the language. "customExits" allows you to override the normal "north", "south", set it to the name of the file in your game folder.
@@ -74,9 +75,9 @@ The "files" array is an array of files specific to your game. By convention, "co
 
 You can also change the default folders:
 
-```
+```javascript
 settings.imagesFolder = 'images/',
-settings.iconsFolder = 'icons/',  // set to false to turn icons off
+settings.iconsFolder = 'icons/',  // set to false to turn icons off, but then you MUST set settings.favicon
 settings.soundsFolder = 'audio/',
 settings.videosFolder = 'video/',
 settings.soundsFileExt = '.mp3',
@@ -109,7 +110,7 @@ Useful when writing your game.
 
 Set "playMode" to "dev" or "beta" when developing or beta-testing your game - see [here](https://github.com/ThePix/QuestJS/wiki/Debugging#development-mode) for why!
 
-```
+```javascript
 settings.reportAllSvg = true
 settings.test = false
 ```
