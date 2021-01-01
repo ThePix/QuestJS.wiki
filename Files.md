@@ -20,7 +20,7 @@ The top level has the index.html file which is what the player actually sees. Yo
 
 The player types a command or clicks something in the interface, which passes a command string to the parser. The commands feed into the parser, and one is selected and passed to the game world. Changes in the game world are reported back to the player via the interface.
 
-![](https://raw.githubusercontent.com/ThePix/QuestJS/master/architecture.png)
+![](https://user-images.githubusercontent.com/9852110/103443772-4bf44780-4c5a-11eb-9488-4eb2563c105e.png)
 
 # User Interface
 
