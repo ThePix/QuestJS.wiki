@@ -45,12 +45,12 @@ You should see this:
 Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
 ```
 
-Now in your browser, go to [http://localhost:8000/page.html](http://localhost:8000/page.html).
+Now in your browser, go to [http://localhost:8000/index.html](http://localhost:8000/index.html).
 
 
 ### Using Selenium
 
-In Chrome, you can access extensions via the jigsaw-piece-shaped icon in the tool bar. Select _Selenium IDE_. Say you want to start a new project, give it a name, and the starting web address, http://localhost:8000/page.html. You should now be recording your first test.
+In Chrome, you can access extensions via the jigsaw-piece-shaped icon in the tool bar. Select _Selenium IDE_. Say you want to start a new project, give it a name, and the starting web address, http://localhost:8000/index.html. You should now be recording your first test.
 
 Selenium will record every mouse click and text input. However, you also want it to check the outcome, so right click on what has changed (the new text normally), select _Selenium - Verify - Text_, or whatever as appropriate.
 
