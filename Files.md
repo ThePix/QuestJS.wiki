@@ -2,11 +2,11 @@ The system is made up of numerous files in a number of folders.
 
 # Base file
 
-The top level has the page.html file which is what the player actually sees. You can rename this to whatever you like (if you upload to textadventures.co.uk, the site seems to find it whatever).
+The top level has the index.html file which is what the player actually sees. You can rename this to whatever you like (if you upload to textadventures.co.uk, the site seems to find it whatever).
 
 # Folders
 
-* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder name, but need to then change it inside page.html too on line 21. This means you can have several games under development at once.
+* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder name, but need to then change it inside index.html too on line 21. This means you can have several games under development at once.
 * images: Image files*
 * icons: Icon image files*
 * audio: Sound files*
@@ -30,7 +30,7 @@ The panes can be removed, the inventories modified, the compass turned off and t
 
 Should be entirely language neutral.
 
-### `page.html`
+### `index.html`
 
 This is the actual web page. It loads in the other files, and besides that is pretty basic. The language file that is loaded is set in another file (settings.js).
 
