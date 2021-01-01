@@ -15,26 +15,37 @@ Here are some things to think about before unleashing your game on an unsuspecti
 * Make sure you test your game thoroughly.
 * Spell check!
 
+# Uploading to TextAdventures.co.uk or Itch.io
+
+These both require a ZIP file, and the same file can be used for both. You will also need an account on the site.
+
+### Creating a ZIP file
+
+How you create a ZIP file depends on your operating system and software. If you are using Windows, I recommend 7Zip, which is free and open source. There are versions for Mac and Linux, but it looks like they are unofficial, and I cannot comment on them, having never used them. You might also want to look at FreeArc for Linux or iZip for Mac.
+
+7Zip will add extra options to the context menu in Windows Explorer, making it easier. The process for 7Zip on Windows is:
+
+* Check `settings.playMode` in settings.js is right - "beta" if this is for beta-testing, "play" for release (more below); update the version number in settings.js; save the file 
+* In Windows Explorer, go to the QuestJS folder
+* Select index.html and the relevant folders: lib, lang and assets, as well as your game folder (hold the Ctrl down while clicking to select multiple folders)
+* Right click one of them, and go to _7Zip - Add to archive..._
+* Give a suitable name, check the format is "zip", and click _Okay_
+* If your game folder is not called "game", right click your new .zip file, and go to _7Zip - Open archive_. Right click on the game folder, select _Rename_, and change the name to "game".
 
 ### Upload to TextAdventures.co.uk
 
-You need to create a ZIP file that contains all your game files. How you do that depends on your operating system and software. If you are using Windows, I recommend 7Zip, which is free and open source. There are versions for Mac and Linux, but it looks like they are unofficial, and I cannot comment on. You might also want to look at FreeArc for Linux or iZip for Mac.
-
-See below for what folders you need to include.
-
 On the Text Adventurers web site, log in, then click on Create at the top, then Upload game below that. Then just follow the instructions. You should upload you game as "Unlisted" until you have completed beta-testing.
-
 
 ### Upload to Itch.io
 
 Uploading to Itch.io is free... Indeed, it does offer the opportunity to make money from your game. That said, do not expect to make a fortune from interactive fiction!
 
-As with TextAdventures.co.uk, Itch.io requires a .zip file, and all the notes above apply. In addition, note that you need to rename the .html file (probably "index.html") to "index.html" before zipping. It makes no different to Quest what the file is called, so you can keep it called "index.html" while you develop your game
-
 On the Itch.io web site, log in, then go to the _Creator Dashboard_, then click on _Create new project_. Then just follow the instructions. The default viewpoint is pretty small, you might want to try 900 by 700, and see how that looks. There are a lot of options to think about, but they can all be edited latter.
 
 Itch.io forces you to publish unlisted at first. Once you have it set up right, publish it publicly.
 
+
+# Uploading to another web site
 
 ### Uploading to Your Own Website
 
@@ -42,17 +53,36 @@ If you want to host the game on your own site, you should upload the game files 
 
 You will presumably already have a way to upload web pages (FileZilla and WinSCP are popular tools). The best way to proceed is to create a new folder named after your game (I suggest all lowercase, no spaces or special characters). Then simply upload index.html, together with the folders, to that location.
 
+* index.html
+* lib folder
+* lang folder
+* assets folder
+* your game folder
+
 Some web site platforms are designed such that the author edits the pages directly (this web site is an example). That makes things a little more difficult, but it should nevertheless have a way to upload media and it should be possible to upload your game using that. You may encounter two issues. The first it that it might consider JavaScript files a security risk, and just not allow them. If that is the case, the best you can do is find another platform, unfortunately.
 
 The other issue is that you need to be able to use folders. How that works will depend on the platform. For example, in WordPress, media by default gets put in a folder depending on the month it is uploaded. That is not going to work! It does, however, have a "Media Library Folders" extension that gives the author full control.
 
 Whatever system you are using, you need to upload the index.html page first, then upload the other folders into the same place, making sure that you end up with index.html and all the other folders in the same folder. You should check the contents of each game folder to ensure the platform has not tried to do something "clever" and extract its contents.
 
-If you have no option to put files within folders, you will need to do a "flat" upload, i.e., put everything into a single folder. You will also need to edit index.html so the other files can be found. Open the file u, and replace lines 18 to 26 with these lines:
+### A "Flat" upload...
+
+If you have no option to put files within folders, you will need to do a "flat" upload, i.e., put everything into a single folder. You will need to set the relevant folders to an empty string in settings.js. 
 
 ```
-  <script src="util.js"></script>
-  <script src="settings.js"></script>
+  settings.imagesFolder = '',
+  settings.iconsFolder = '',
+  settings.soundsFolder = '',
+  settings.videosFolder = '',
+  settings.cssFolder = '',
+
+```
+
+You will also need to edit index.html so the other files can be found. Open the file u, and replace lines 18 to 26 with these lines:
+
+```
+  <script src="_util.js"></script>
+  <script src="_settings.js"></script>
   <script>
     document.writeln('<script src="settings.js"></scr' + "ipt>"); 
   </script>
@@ -66,18 +96,7 @@ Obviously that needs to be done before uploading!
 You then need to work out the URL of the index.html file, so players can find it! In WordPress, it will tell you the link. If you are using FTP, it will end in the folder name, followed by "/index.html". 
 
 
-
 ### Files and folders required
-
-You need to include in the ZIP file:
-
-* index.html
-* lib folder
-* lang folder
-* game folder
-* image folder (if you have images)
-
-Obviously, if you are using custom file/folder names adjust accordingly. If you are using a custom library, or separate folders for videos and sounds, add those folders too.
 
 Optionally, you may want to then delete files from the folders you are not using. This will make you game smaller - though not by much, so arguably not worth the bother. Where it may be significant is the images, videos and sounds folder, if there are files in there you are sure are not used.
 
@@ -118,7 +137,7 @@ You can announce your game on:
 
 ### Note on Size Limitations
 
-The TextAdventures web site has a 20 Mb upload limit. This is the size of the ZIP file, and in terms of game, that is a huge amount, and you will be doing well to build a game that is even 1 Mb (the tutorial game is 0.1 Mb). However, images, videos and sounds can seriously inflate the file size.
+The TextAdventures web site has a 20 Mb upload limit; for Itch.io it is 1 Gb. This is the size of the ZIP file, and in terms of game, that is a huge amount, and you will be doing well to build a game that is even 1 Mb (the tutorial game is 0.16 Mb). However, images, videos and sounds can seriously inflate the file size.
 
 If you are uploading to your own web site that limitation does not apply, but it may still be worth reducing file sizes anyway, as it will make downloads faster.
 
