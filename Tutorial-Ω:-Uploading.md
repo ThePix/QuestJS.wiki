@@ -1,7 +1,5 @@
 So you want to publish your game...
 
-_If you have renamed the game folder, you will probably need to rename it to "game" in your upload (more [here](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once))._
-
 # Uploading to textadventures.co.uk
 
 Having you game hosted on textadventures.co.uk is great because you do not need your own website, but it has other advantages. It is one of the biggest repositories of interactive fiction on the internet, which means people go there to find games. Furthermore, it has a comment and review system built-in.
