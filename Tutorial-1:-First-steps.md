@@ -16,7 +16,7 @@ You also need software to unzip and zip files. On Windows I recommend [7Zip](htt
 
 The first step to actually creating a game is getting the files. Go to the Code page, linked towards the top, far left of this page (or click [here](https://github.com/ThePix/QuestJS). You will see a longish list of files and folders, look for the QuestJS zip file. Its exact name will depend on what the most recent version is, but it will be something like QuestJS-0-2.zip. Click on the name, and then click the download button (towards the right, about halfway down).
 
-This is the base game in a ZIP file. I suggest you create a new folder; you can then unzip the files into that folder. You should find you now have a "page.html" file, and some folders.
+This is the base game in a ZIP file. I suggest you create a new folder; you can then unzip the files into that folder. You should find you now have a "index.html" file, and some folders.
 
 The "game" folder is where you create your game, and already has some files. You should see "settings.js", which obviously has settings, "data.js", where we create the rooms and items in your world, and "code.js", where any supporting code can go.
 
@@ -24,7 +24,7 @@ From version 0.4, you will see an assets folder, which itself contains other fol
 
 You should not ever need to touch the other two folders, "lang" and "lib".
 
-The "page.html" file is the web page that runs your game - and again you probably never need to change it. If you double-click on it, you should see the base game, and already be able to do LOOK, WAIT and EXAMINE ME. It is worth doing that now to confirm everything is working so far.
+The "index.html" file is the web page that runs your game - and again you probably never need to change it. If you double-click on it, you should see the base game, and already be able to do LOOK, WAIT and EXAMINE ME. It is worth doing that now to confirm everything is working so far.
 
 
 ### The Player and a room
