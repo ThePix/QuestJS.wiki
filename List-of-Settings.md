@@ -41,6 +41,7 @@ imagesFolder|string|Folder for images
 iconsFolder|string|Folder for icons, set to false to turn icons off
 videosFolder|string|Folder for videos
 soundsFileExt|string|Folder for sounds
+favicon|string|Favicon path, filename and extension
 **I/O main pane**| | 
 textInput|Boolean|If true, player can type in commands
 cursor|string|Prompt for the commands
