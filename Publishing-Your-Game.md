@@ -134,3 +134,12 @@ You can reduce the size of your game by:
 The Text Adventures web site allows you to add an image to your file listing, in Quest 5 you can add that to your game, in Quest 6 you need to upload it separately. Go to your game listing, click "Edit Image", then upload the file.
 
 I think somewhere there is a recommendation that the image is 512 by 512 pixels, however the front page will stretch and squeeze it to fit the page, so it does not matter that much.
+
+
+### Note on IFID
+
+To get listed on IFDB, your game needs an IFID; a unique identifying number. To get one, just go to [this page](http://www.tads.org/ifidgen/ifidgen). I suggest you copy it into your setting.js file, like this (though currently it will not make any difference if you do not):
+
+```
+settings.ifid = 'FFFBBB6B-E49E-4E76-B77C-C0D906C1E543'
+```
