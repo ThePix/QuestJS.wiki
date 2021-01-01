@@ -29,7 +29,7 @@ On the Text Adventurers web site, log in, then click on Create at the top, then 
 
 Uploading to Itch.io is free... Indeed, it does offer the opportunity to make money from your game. That said, do not expect to make a fortune from interactive fiction!
 
-As with TextAdventures.co.uk, Itch.io requires a .zip file, and all the notes above apply. In addition, note that you need to rename the .html file (probably "page.html") to "index.html" before zipping. It makes no different to Quest what the file is called, so you can keep it called "index.html" while you develop your game
+As with TextAdventures.co.uk, Itch.io requires a .zip file, and all the notes above apply. In addition, note that you need to rename the .html file (probably "index.html") to "index.html" before zipping. It makes no different to Quest what the file is called, so you can keep it called "index.html" while you develop your game
 
 On the Itch.io web site, log in, then go to the _Creator Dashboard_, then click on _Create new project_. Then just follow the instructions. The default viewpoint is pretty small, you might want to try 900 by 700, and see how that looks. There are a lot of options to think about, but they can all be edited latter.
 
@@ -40,15 +40,15 @@ Itch.io forces you to publish unlisted at first. Once you have it set up right, 
 
 If you want to host the game on your own site, you should upload the game files directly, rather than in a ZIP file. You need to ensure they end up in the correct folders.
 
-You will presumably already have a way to upload web pages (FileZilla and WinSCP are popular tools). The best way to proceed is to create a new folder named after your game (I suggest all lowercase, no spaces or special characters). Then simply upload page.html, together with the folders, to that location.
+You will presumably already have a way to upload web pages (FileZilla and WinSCP are popular tools). The best way to proceed is to create a new folder named after your game (I suggest all lowercase, no spaces or special characters). Then simply upload index.html, together with the folders, to that location.
 
 Some web site platforms are designed such that the author edits the pages directly (this web site is an example). That makes things a little more difficult, but it should nevertheless have a way to upload media and it should be possible to upload your game using that. You may encounter two issues. The first it that it might consider JavaScript files a security risk, and just not allow them. If that is the case, the best you can do is find another platform, unfortunately.
 
 The other issue is that you need to be able to use folders. How that works will depend on the platform. For example, in WordPress, media by default gets put in a folder depending on the month it is uploaded. That is not going to work! It does, however, have a "Media Library Folders" extension that gives the author full control.
 
-Whatever system you are using, you need to upload the page.html page first, then upload the other folders into the same place, making sure that you end up with page.html and all the other folders in the same folder. You should check the contents of each game folder to ensure the platform has not tried to do something "clever" and extract its contents.
+Whatever system you are using, you need to upload the index.html page first, then upload the other folders into the same place, making sure that you end up with index.html and all the other folders in the same folder. You should check the contents of each game folder to ensure the platform has not tried to do something "clever" and extract its contents.
 
-If you have no option to put files within folders, you will need to do a "flat" upload, i.e., put everything into a single folder. You will also need to edit page.html so the other files can be found. Open the file u, and replace lines 18 to 26 with these lines:
+If you have no option to put files within folders, you will need to do a "flat" upload, i.e., put everything into a single folder. You will also need to edit index.html so the other files can be found. Open the file u, and replace lines 18 to 26 with these lines:
 
 ```
   <script src="util.js"></script>
@@ -63,7 +63,7 @@ If you have no option to put files within folders, you will need to do a "flat" 
 
 Obviously that needs to be done before uploading!
 
-You then need to work out the URL of the page.html file, so players can find it! In WordPress, it will tell you the link. If you are using FTP, it will end in the folder name, followed by "/page.html". 
+You then need to work out the URL of the index.html file, so players can find it! In WordPress, it will tell you the link. If you are using FTP, it will end in the folder name, followed by "/index.html". 
 
 
 
@@ -71,7 +71,7 @@ You then need to work out the URL of the page.html file, so players can find it!
 
 You need to include in the ZIP file:
 
-* page.html
+* index.html
 * lib folder
 * lang folder
 * game folder
