@@ -111,3 +111,5 @@ The SWITCH ON and SWITCH OFF commands call `doSwitchon()` and `doswitchOff()` re
 ### Events
 
 The `onSwitchOn()` and `onSwitchOff()` events will be called when the item is switched on and off.
+
+Set "suppressMsgs" to prevent the default switch on/off messages; you can then add your own to these events.
