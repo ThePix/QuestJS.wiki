@@ -213,7 +213,7 @@ We also have the cloak object, a WEARABLE, set to be already worn.
     })
 
 
-# The data.js file - lobby
+### The data.js file - lobby
 
 The lobby is the first room, and the introductory text is here as the "beforeFirstEnter" attribute (I could have done that in settings.intro, but I prefer to keep story text out of that file). The exit north is notable because you cannot go that way - the "use" attribute prints a message and returns `false`. There is also an "onSmell" attribute that will be used if the player does SMELL.
 
