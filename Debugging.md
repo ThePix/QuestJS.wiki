@@ -31,7 +31,13 @@ This happens when you failed to put in the closing brace, `}`. The browser may n
 
 ### Run-time messages
 
-Once Quest is up and running (which should be just before settings.setup is run), it will react to most errors. A generic error will appear on the web page, but the details will be in the console. It will usually tell you exactly what is wrong where, and then a stack trace, indicating where in the code it happened.
+Once Quest is up and running (which should be just before settings.setup is run), it will react to most errors itself. A generic error will appear on the web page, but the details will be in the console. It will usually tell you exactly what is wrong where, and then a stack trace, indicating where in the code it happened.
+
+It will look something like this:
+
+![q6error](https://user-images.githubusercontent.com/9852110/103455520-bbfbdf80-4ce5-11eb-872b-b332a8ba072d.png)
+
+In this case, the error is "ReferenceError: player is not defined". What this means is I am trying to use "player" as though it is a global variable; I should be using `game.player`. The line below that tells me where: "at Object.checkCanSwitchOn (hideout.js:502)". That tells me it is in a function called "checkCanSwitchOn", in the file hideout.js, at line 502. Note that sometimes the bug can be lower down the list.
 
 You may also see warning here too. For example, when you load the page (and `settings.playMode` is "dev"), Quest will check through every exit and give an error message if one is not a proper Exit object or if it goes to an unknown room.
 
