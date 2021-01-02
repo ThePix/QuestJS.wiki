@@ -215,12 +215,28 @@ If the attribute is a function, it should return a string; the function will be 
 
 ### select
 
-Inside of showing the number, you can use the number to select a value from a list. Both attributes must be on the same number. In this example, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
+Inside of showing the value of the attribute, you can use the number to select a value from a list. Both number and list must be on the same object. In this example, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
 
-```
+```javascript
   w.Kyle.colours = ['red', 'green', 'blue']
   w.Kyle.colour = 1
   msg("Kyle is {select:Kyle:colours:colour}.")
+```
+
+This example shows how you can have an object's description change when its state changes.
+
+```javascript
+createItem("robot" {
+  loc:"lab",
+  state:0,
+  descs:[
+    "A bunch of junk... but perhaps you can make something from it?",
+    "It looks ugly, but it is a working robot.",
+    "The robot's eyes are glowing red - never a good sign.",
+    "A pile of junk that used to be a robot.",
+  ],
+  examine:"{select:robot:descs:state}",
+}
 ```
 
 ### if and ifNot
