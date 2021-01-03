@@ -32,13 +32,18 @@ The three important attributes are:
 - "transitAlreadyHere", pressing the button when the lift is already on this floor will give this message (can be a function too).
 - "transitGoToDest", pressing the button when the lift is going to this floor will give this message (can be a function too).
 
-That is it. You can have as many buttons as you like. You can set a button to be hidden, and have it appear later in the game. You can also set a button to be locked (`locked:true`), and when the player tries to use it the "transitLocked" attribute gets displayed.
-
+That is it. You can have as many buttons as you like. You can set a button to be hidden, and have it appear later in the game.
 The "currentButtonName" is used to track the current situation of the transit location; it will contain the name of the button for the current destination. It is generally a bad idea to set this yourself, due to other things going on in the background, but you can check what it is.
+
+### Conditional buttons
+
+You can set a button to be locked (`locked:true`), and when the player tries to use it the "transitLocked" attribute gets displayed.
+
+Alternatively, give a button a transitCheck function. If the button can be used, it should return `true`. otherwoise it should print a message and return `false`.
 
 ### Buttons in a loop
 
-As the buttons are very similar, you might want to create them in a loop. That is, you set up a `for` loop to iterate through a list, and create a button for each entry.
+As the buttons are very similar, you might want to create them in a loop. That is, you set up a list that you iterate through using a `for` loop, and create a button for each entry.
 
 This example sets up two list, the first is the name of the destinations on each floor. The second is the alias - what the player will see. Then there is the loop, which runs createItem for each entry. It counts down so the buttons appear in the side pane highest at the top.
 
