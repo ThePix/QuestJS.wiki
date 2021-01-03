@@ -140,3 +140,29 @@ If your events produce output (some text appears on screen), you can stop it app
   test.assertEqual("'Bio-probe I has successfully landed on the planet.'", test.testOutput[0])
 ```
 
+### Generating tests
+
+A quick way to create tests is to subvert the transcript system. Paste this code into code.js:
+
+```
+io.scriptShow = function(opts) {
+  let html = '';
+  html += '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>Quest 6 Unit Tests for '
+  html += settings.title
+  html += '</title></head><body><p>"use strict"</p><p>test.tests = function() {</p><p>test.assertCmd("script on", ['
+  for (let el of this.transcriptText) {
+    switch (el.cssClass) {
+      case 'input': html += '])</p><p>&nbsp;&nbsp;test.assertCmd("' + el.text + '", ['; break;
+      default : html += '"' + el.text.replace(/\"/g, '\\"') + '",'; break;
+    }
+  }
+  html += '])</p><p>}</p></body></html>'
+  const tab = window.open('about:blank', '_blank')
+  tab.document.write(html)
+  tab.document.close()
+}
+```
+
+Then play your game. Start by doing SCRIPT ON to turn transcripts on, then go do everything (perhaps from a walk-through). When you are done, do SCRIPT SHOW, and a new tab will appear with the contents of the tests.js file. The first and last can probably be deleted, as that will be the SCRIPT commands. Any menu choices will need attention too.
+
+When you are done, comment out the above code so transcripts work normally again.
