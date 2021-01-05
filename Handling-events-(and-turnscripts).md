@@ -16,7 +16,11 @@ createItem("event0",
 
 The "eventScript" is what we want to happen every turn. We set "eventActive" to `true` to have it running, and "eventPeriod" to 1 to have it happen every turn.
 
-In the second example, "eventPeriod" is not set, so this will only fire once. Also, "eventActive" is not set, so at the start of the game this will be skipped. However, we could set it to `true` (`w.event1.eventActive = true`) when the player does something; it will then wait three turns before firing.
+Quest uses another attrbute, "eventCountdown" to track where it is in the event period. Say we set eventPeriod to 5; after the event fires, "eventCountdown" will get set to 5, and then each turn after that the countdown is reduced, until we get to zero and the event fires again.
+
+In the second example, "eventPeriod" is not set, so this will only fire once. However, we are setting "eventCountdown" to 3, so it will then wait three turns before firing
+
+Also, "eventActive" is not set, so at the start of the game it does nothing. However, we could set it to `true` (`w.event1.eventActive = true`) when the player does something;it wil thenwait three turns before firing the script.
 
 ```javascript
 createItem("event1", 
