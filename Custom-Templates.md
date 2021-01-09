@@ -134,3 +134,44 @@ To give items that use your template an icon, give it an "icon" function. The si
 ```
 
 The icon itself should go into the icons folder. You need two, a light version, prefixed "l_" and a dark version, prefixed "d_". Thus, for the key the files will be "d_key12.png" and "l_key12.png". Icons should be 12 pixels square.
+
+# Alternatives
+
+There (at least) two alternatives to creating your own custom templates, and might be worth considering.
+
+If you are creating a set of similar items or locations, you could do them in a loop.
+
+This example will create five identical locations (you would need to also create "boring_road_0" and "boring_road_6" at each end
+
+```
+for (let i = 1; i < 6; i++) {
+  createItem("boring_road_" + i, {
+    desc:'A log boring road going from east to west.',
+    east:new Exit("boring_road_" + (i+1)),
+    west:new Exit("boring_road_" + (i-1)),
+  })
+}
+```
+
+There is an example with items [here](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON#buttons-in-a-loop).
+
+Another approach is to have your own create function that calls the base function, but then does extra stuff.
+
+```
+const createDungeonRoom = function(name, data) {
+  const room = createRoom(name, data)
+  room.afterEnter = function() {
+    doMonsterStuff()
+  }
+  room.underground = true
+}
+```
+
+If you want to allow templates, it gets more complicated, but can still be done. You could also do this for items in sets, as this simplistic example illustrates.
+
+```
+const createCupAndSaucer = function(desc, loc) {
+  createItem("cup_" + desc, {examine:'A ' + desc + ' cup.', loc:loc})
+  createItem("saucer_" + desc, {examine:'A ' + desc + ' saucer.', loc:loc})
+}
+```
