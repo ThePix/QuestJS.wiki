@@ -1,4 +1,4 @@
-Quest 6 has a number of built-in templates (what in Quest 5 would be called types), but you may well want to add your own. How do you do that?
+Quest 6 has a number of built-in templates (what in Quest 5 would be called types), but you may well want to add your own. How do you do that? And what could you do instead?
 
 A template is actually just either a dictionary or a function that returns a dictionary. Using a function is best if there are options you want to set or if you are extending an existing type. Let us suppose you want a weapon type. You could do it as a dictionary:
 
