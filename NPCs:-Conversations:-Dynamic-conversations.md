@@ -51,6 +51,20 @@ In the example below, the second line has four conditions, the first three are t
 
 You can set a conversation topic to expire after so many turns, by giving it a "countdown" attribute. The countdown starts from when "showTopic" is true. This is useful for responses to earlier conversations; if a character asks the player's opinion on something, it is a bit weird if the player does not answer until the next day. Clearly some care is required to ensure the game does not become unwinnable.
 
+### Shared topics
+
+Sometimes you have a topic that you want two or more NPCs to have, and it does not really matter which one the player talks to. You can accomplish this by using a custom "isAtloc" function. Let us say the player could ask Toby about the whether as well as Mary
+
+```javascript
+createItem("Mary_The_Weather", TOPIC(true), {
+  isAtLoc:function(loc) { return loc === "Mary" || loc === "Toby" },
+  alias:"The weather",
+  script:function(npc) {
+    msg("You talk to " + npc.alias + " about the weather.")
+  },
+})
+```
+
 
 ### Hyperlinks or Dropdowns
 
