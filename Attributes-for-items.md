@@ -302,7 +302,7 @@ createItem("book", TAKEABLE(), {
 }
 ```
 
-The alternative is with the "verbFunction" attribute. This must be a function, that takes a list of verbs. You can then add new verbs as the situation dictates - or remove them, if necessary.
+The alternative is with the "verbFunction" attribute. This must be a function, that takes a list of verbs. You can then add new verbs as the situation dictates - or remove them, if necessary. See [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line#displaying-verbs) for more on that.
 
 # A Note About Name Modifiers
 
