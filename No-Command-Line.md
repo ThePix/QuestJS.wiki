@@ -49,5 +49,53 @@ What do I have to do with this cartridge? Well, if I look at the verbs, one is "
 
 On the plus side, this is a solution to the "guess the verb" problem.
 
+# Coding issues
 
+### Displaying verbs
+
+If the player is interacting only through the side panes it is vitally important that every object has the right set of verbs available at the right time. You can do that with the "heldVerbs", "hereVerbs" and wornVerbs" attributes, as described [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#a-note-about-verbs).
+
+However, for better control, you might want to look at the "verbFunction". This should be a function that takes a list as its only parameter. You can add to this list any extra verbs. The advantage of this technique is that the verbs you add can be determined by the state of the game. It also allows you to remove verbs you do not want.
+
+Let us suppose we have an NPC, and we are tracking his state withthe "state" attribute. At some point, the NPC is injured, and his state become 4. Thereafter it makes no sense to offer a TALK TO verb, so if the state is over three we remove the last entry in the list, using `pop`. however, the player may want to try first aid, so instead we add an ASSIST verb.
+
+```
+  verbFunction:function(list) {
+    if (this.state > 3) list.pop()
+    if (this.state === 4) list.push("Assist")
+  },
+```
+
+This does offer some scope to hide what an item can do, if you are building a puzzle. It does also offer scope for getting the player in an impossible situation. If an item is not showing a vital verb, the player will be stuck, so test carefully!
+
+Remember that you may want the verbs to depend on whether the item is held or not.
+
+### Parsing verbs
+
+It is likely that the commands Quest needs to understand are going to be a bit different. I mentioned SLEEP before; if we do that with the bed item, then the command the parser will see is SLEEP BED. There are likely to be a lot of odd commands like this that you will need to implement. On the plus side, because you know the player will not be able to try SLEEP LAMP or SLEEP DOG, the implementation is easier than normal. In fact, we can put all the new commands in an arrange, and use the array to create almost the same command for every one.
+
+```
+const newCmds = [
+  { name:'Press button' },
+  { name:'Assign crew' },
+  { name:'Contact planet' },
+  { name:'Assist' },
+]
+
+for (let el of newCmds) {
+  commands.unshift(new Cmd(el.name, {
+    regex:new RegExp('^' + el.name.toLowerCase() + ' (.+)$'),
+    attName:el.name.toLowerCase().replace(/ /g, ''),
+    objects:[
+      {scope:el.scopeHeld ? parser.isHeld : parser.isHere},
+    ],
+    default:function(item) {
+      msg("{pv:item:'be:true} not something you can do that with.", {item:item});
+      return false;
+    },
+  }))
+}
+```
+
+For the item, you just add the relevant button. For the strange machine, give it a "pressbutton" attribute (all lowercase, no spaces). For the computer console, "assigncrew" and "contactplanet", and our NPC needs an "assist" attribute.
 
