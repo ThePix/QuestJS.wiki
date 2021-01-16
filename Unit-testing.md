@@ -1,27 +1,52 @@
-For my own peace of mind, I have developed a _unit testing_ regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected.
+For my own peace of mind, I have developed a _unit testing_ regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected. This means that if I discover a better way to do something, after I have implemented it I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions.
 
-This means that if I discover a better way to do something, after I have implemented it I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you should consider too.
+_Unit testing can be frustrating. i find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source. In the long run it is definitely worthwhile for complicated games._
 
-Your tests should go in a file called "game/tests.js". When you come to release your game, set settings.test to false in "game/settings.js", and then you can skip the file from your game package (and "lib/test-lib.js").
-
-All the tests need to go inside a function called "tests" in the "test" object. Here is a simple example:
+To turn testing on, you need to set `settings.tests` to `true` in settings.js. You also need `settings.playMode` to be set to "dev" (it probably is already). When you release your game, ensure `settings.playMode` is set to "play".
 
 ```
-"use strict";
+settings.playMode = "dev"
+settings.tests = true
+```
+
+When you come to release your game, ensure `settings.playMode` is set to "play", and then you can skip the file from your game package and "lib/test-lib.js" (though it makes little difference if you include the files).
+
+Your tests should go in a file called "game/tests.js", inside a function called "tests" in the "test" object. Here is a simple example:
+
+```
+"use strict"
 
 test.tests = function() {
-  test.title("Simple object commands");
-  test.assertCmd("i", "You are carrying a knife.");
-  test.assertCmd("get knife", "You have it.");
-  test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",]);
+  test.title("Simple object commands")
+  test.assertCmd("i", "You are carrying a knife.")
+  test.assertCmd("get knife", "You have it.")
+  test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",])
 }
 ```
 
-The `test.title` function just says what this section of the tests is. If you get an error, it will report which test number in which section was at fault, so the title is just a way to find the offending test faster.
+The `test.title` function just says what this section of the tests is. If you get an error, it will report which test number in which section was at fault, so the title is just a way to find the failing test faster.
 
 The `test.assertCmd` function runs the command, and compares the output with what was expected. The first parameter is the command, just as the player might type it. The second parameter is the expected response, and can be either a string for an exact match or a regular expression. It can also be an array of strings and/or regular expressions for commands that output more than one paragraph, as in the third one above.
 
 _You should test failures too!_ It is important that you test that the player cannot do things she should not be able to, and that the game gives a sensible response. In the second test above, we are testing the player cannot get the knife she is already carrying.
+
+
+### Testing functionality
+
+It is probably more important to test functions and other code. In this case, use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
+
+This example tests a custom text processor directive that returns "sir" if "callmemaam" is `false` and "ma'ma" if `true`.
+
+```
+test.tests = function() {
+  test.title("Text processor");
+  test.assertEqual("Sir! Yes, sir", processText("{Sir}! Yes, {sir}"))
+  game.player.callmemaam = true 
+  test.assertEqual("Ma'am! Yes, ma'am", processText("{Sir}! Yes, {sir}"))
+}
+```
+
+When building a complicated system, unit testing is an excellent way to test each building block.
 
 
 ### Menus
@@ -56,7 +81,7 @@ This will compare each dissimilar string character by character, and tell you th
 
 ### Other than commands
 
-You can also just test the game state or the product of a function. Here is an example that tests locking and hiding exits. The `test.assertEqual` compares an expected value against the actual value, while `test.assertMatch` compares a regular expression against a string. Note that it is often helpful to set up the situation first.
+You can also just test the game state. Here is an example that tests locking and hiding exits. The `test.assertEqual` compares an expected value against the actual value, while `test.assertMatch` compares a regular expression against a string. Note that it is often helpful to set up the situation first.
 ```
   test.title("Lock and hide");
   const room = w.far_away;
@@ -75,7 +100,7 @@ You can also just test the game state or the product of a function. Here is an e
 
 In an idea world, the game would reset after each test. This makes testing easier as you know the game state at that point. I could not work out a suitable way to do that, which means you need to track the state to some degree.
 
-Sometimes it will complains that two strings are different, but they look identical to you. Web browsers collapse multiple spaces to show just one, so the most likely reason is one of the strings has two or more spaces together. It could also be that there is a character that does not get displayed. If you are struggling, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
+Sometimes it will complain that two strings are different, but they look identical to you. Web browsers collapse multiple spaces to show just one, so the most likely reason is one of the strings has two or more spaces together. It could also be that there is a character that does not get displayed. If you are struggling, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
 
 ### Code Coverage
 
