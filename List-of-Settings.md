@@ -52,7 +52,7 @@ roomTemplate|complicated|See [here](https://github.com/ThePix/QuestJS/wiki/The-U
 toolbar|complicated|See [here](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar)
 **I/O Side panes**| | 
 panes|string|Set to 'left', 'right' or 'none' to control placement of the side panes
-compass|Boolean|If true, show the compass rose
+compassPane|Boolean|If true, show the compass rose
 symbolsForCompass|Boolean|If true, use symbols rather than letters in the compass rose
 inventories|complicated|See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)
 panesCollapseAt|number|When screen width is less than this the side panes are not shown
