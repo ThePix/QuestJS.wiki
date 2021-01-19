@@ -45,10 +45,10 @@ settings.roomTemplate = [
 settings.panes = 'left'
 settings.compass = true
 symbolsForCompass = true
-settings.inventories = [
-  {name:'Items Held', alt:'itemsHeld', test:util.isHeldNotWorn, getLoc:function() { return game.player.name; } },
-  {name:'Items Worn', alt:'itemsWorn', test:util.isWorn, getLoc:function() { return game.player.name; } },
-  {name:'Items Here', alt:'itemsHere', test:util.isHere, getLoc:function() { return game.player.loc; } },
+settings.inventoryPane = [
+  {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return game.player.name; } },
+  {name:'Items Worn', alt:'itemsWorn', test:settings.isWorn, getLoc:function() { return game.player.name; } },
+  {name:'Items Here', alt:'itemsHere', test:settings.isHere, getLoc:function() { return game.player.loc; } },
 ]
 settings.panesCollapseAt = 700
 settings.mapAndImageCollapseAt = 1200
