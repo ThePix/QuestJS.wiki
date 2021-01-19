@@ -60,6 +60,19 @@ The `compassPane` value turns the compass on or off. Set `symbolsForCompass` to 
 
 The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories.
 
+The example below sets it up a bit differently. This is for a _Star Trek_ game. The player can hold stuff, but everything else is done through crew members on the bridge. There is also an inventory for talking to someone on the main screen. An "onView" function is created first (and it _must_ be done first).
+
+```
+settings.onView = function(item) { return w.ship.onView === item.name }
+settings.inventoryPane = [
+  {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return game.player.name; } },
+  {name:'People Here', alt:'itemsHere', test:settings.isHere, getLoc:function() { return game.player.loc; } },
+  {name:'On Viewscreen', alt:'itemsView', test:settings.onView },
+]
+```
+
+The "getLoc" function is required in some cases where the location is not static - for example, the room the player is in changes. It is not required in this example.
+
 Note that the default help command will modify its text based on these settings, so it will be automatically customised for your game.
 
 The side pane will disappear when the screen width is less than `settings.panesCollapseAt`; this is for mobile users. However, you will want to set this to zero if you have no text input to ensure the side pane is always there. The map and/or image windows will disappear when the screen width is less than `settings.mapAndImageCollapseAt`.
