@@ -98,6 +98,7 @@ This is not built in, but can be added without too much trouble, and hooks into 
 npc_utilities.talkto = function() {
   if (!game.player.canTalk(this)) return false
   const topics = this.getTopics(this)
+  game.player.conversingWithNpc = this
   if (topics.length === 0) return failedmsg(lang.no_topics, {char:game.player, item:this})
   topics.push(lang.never_mind)
   showSidePaneOptions(this, topics, function(result) {
