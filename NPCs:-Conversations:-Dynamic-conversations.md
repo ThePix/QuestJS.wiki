@@ -53,11 +53,11 @@ You can set a conversation topic to expire after so many turns, by giving it a "
 
 ### Shared topics
 
-Sometimes you have a topic that you want two or more NPCs to have, and it does not really matter which one the player talks to. You can accomplish this by using a custom "isAtloc" function. Let us say the player could ask Toby about the weather as well as Mary
+Sometimes you have a topic that you want two or more NPCs to have, and it does not really matter which one the player talks to. You can accomplish this by using a custom "belongsTo" function. Let us say the player could ask Toby about the weather as well as Mary
 
 ```javascript
 createItem("Mary_The_Weather", TOPIC(true), {
-  isAtLoc:function(loc) { return loc === "Mary" || loc === "Toby" },
+  belongsTo:function(loc) { return loc === "Mary" || loc === "Toby" },
   alias:"The weather",
   script:function(npc) {
     msg("You talk to " + npc.alias + " about the weather.")
@@ -69,7 +69,7 @@ Or perhaps it should be available for the one NPC designated as meteorologist, b
 
 ```javascript
 createItem("Mary_The_Weather", TOPIC(true), {
-  isAtLoc:function(loc) { return loc === game.player.meteorologist },
+  belongsTo:function(loc) { return loc === game.player.meteorologist },
   alias:"The weather",
   script:function(npc) {
     msg("You talk to " + npc.alias + " about the weather.")
