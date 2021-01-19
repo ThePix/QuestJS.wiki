@@ -34,6 +34,7 @@
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-Commands)
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
 * [Complex commands](Creating-Commands)
+* [Modifying existing commands](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands)
 * [Note on command results](Command-results)
 * [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
 * [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language) (including alternatives to "you")
