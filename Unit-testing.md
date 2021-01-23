@@ -49,6 +49,29 @@ test.tests = function() {
 When building a complicated system, unit testing is an excellent way to test each building block.
 
 
+### Testing functionality with output
+
+If you are testing a function that prints to the screen, you ned a different approach, because we need to capture that output, rather than have it go to screen, and compare that to the expected. We can use the `test.assertOut` function - which `test.assertCmd` also uses behind the scenes.
+
+It is a little more complicated as it needs to be given a function. Here is a simple example. The fitrst parameter is an array of strings; the expected output as with a command. The second is a Boolean indiucating if extra output is wanted (see later). The third is the function.
+
+```
+  test.assertOut(["Output from functionToTest"], false, functionToTest)
+```
+
+If you want to pass parameters to your function, you will need to put it inside another function. Similarly, if the function belongs to an object (and uses `this`). These two examples illustrate.
+
+```
+  test.assertOut(["Kyle says hello."], false, function() {
+    functionToTest(w.Kyle)
+  })
+
+  test.assertOut(["Kyle says hello."], false, function() {
+    w.Kyle.functionToTest()
+  })
+```
+
+
 ### Menus
 
 To handle a menu, you must first set `test.menuResponseNumber` to the number of the response.
