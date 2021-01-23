@@ -31,6 +31,12 @@ The `test.assertCmd` function runs the command, and compares the output with wha
 _You should test failures too!_ It is important that you test that the player cannot do things she should not be able to, and that the game gives a sensible response. In the second test above, we are testing the player cannot get the knife she is already carrying.
 
 
+### Ignore HTML codes
+
+If there is some text in italics or bold or some other styling, behind the scenes there will be some HTML codes embedded in the text. If you want to check the text is styled, then you can include the codes in the text to test against, but often this is just a pain in the neck.
+
+However, you can set `test.ignoreHTML` to `true` and all he HTML will be stripped out. In fact, you can turn `test.ignoreHTML` on and of as required through your unit tests.
+
 ### Testing functionality
 
 It is probably more important to test functions and other code. In this case, use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
