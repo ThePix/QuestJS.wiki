@@ -1,6 +1,8 @@
 This lists the attributes you might want to add or modify for items in your game. Several are functions; I am wanting to pass responsibility for decisions to the item, so, for example, the container can decide if it is blocking access to its contents (which by default depends on the "closed" attribute, but can be modified for your container).
 
-Note that attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays and objects will not be saved.
+_Note 1:_ Attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays and objects will not be saved.
+
+_Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as they will not get saved in that state.
 
 # Names
 
