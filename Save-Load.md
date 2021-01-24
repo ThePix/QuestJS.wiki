@@ -22,17 +22,17 @@ Note that a game saved on one device cannot be loaded from another device; this 
 
 The value is the game state, with each segment separated by an exclamation mark. The first four segments are the header, the rest are the body. The header consists of the title, version, comment and timestamp. Each segment of the body is an object in the game.
 
-An object is saved as its name followed by an equals sign followed by either "Object" or by "Clone:" and the name of the clone's prototype, followed by an equals sign, and then the data. Each datum is separated by a semi-colon. Each datum consists of the name, the type and the value, separated by colons.
+An object is saved as its name followed by an equals sign followed either by "Object" or by "Clone:" and the name of the clone's prototype. This is followed by an equals sign, and then the data. Each datum is separated by a semi-colon. Each datum consists of the name, the type and the value, separated by colons.
 
-If a datum is an object, and has a name attribute, the name is saved as type "object".
+If a datum is an object, and has a name attribute, the name is saved as type "qobject".
 
 If the datam is an array and the first element is a string, it is assumed that all the elements are strings, and it is saved as an "array". If the first element is a number, it is assumed that all the elements are numbers, and it is saved as a "numberarray". Other arrays are not saved.
 
-If the datam is a number, a string or true it is saved as such.
+If the datam is a number, a string or boolean it is saved as such.
 
-Any other objects or values will not be saved.
+Any other objects or values (such as `undefined` or `null`) will not be saved.
 
-The body has the save game, and could be encrypted, but currently is not.
+The body has the save game, and could be encrypted, but currently is not.Frankly, any playerwanting to cheat can do so via the console, so encrypting is a waste of time.
 
 
 # Saving data
@@ -48,6 +48,8 @@ When loading data, the system over-writes the values on existing objects. This m
 _Therefore objects should be neither created nor destroyed during play._
 
 You can, however, create and destroy clones, as discussed later.
+
+NOTE: If you delete an attribute during play (or set it to `undefined` or `null`), then the attribute will not be saved. When the game is loaded, the original value will not get overwritten. It is therefore best to set an attribute to `false` rather than deleting it.
 
 
 # Customising for other attributes
