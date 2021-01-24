@@ -1,6 +1,6 @@
 For my own peace of mind, I have developed a _unit testing_ regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected. This means that if I discover a better way to do something, after I have implemented it I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions.
 
-_Unit testing can be frustrating. i find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source. In the long run it is definitely worthwhile for complicated games._
+_Unit testing can be frustrating. I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source. In the long run it is definitely worthwhile for complicated games._
 
 To turn testing on, you need to set `settings.tests` to `true` in settings.js. You also need `settings.playMode` to be set to "dev" (it probably is already). When you release your game, ensure `settings.playMode` is set to "play".
 
@@ -26,6 +26,8 @@ test.tests = function() {
 
 The `test.title` function just says what this section of the tests is. If you get an error, it will report which test number in which section was at fault, so the title is just a way to find the failing test faster.
 
+# Testing Commands
+
 The `test.assertCmd` function runs the command, and compares the output with what was expected. The first parameter is the command, just as the player might type it. The second parameter is the expected response, and can be either a string for an exact match or a regular expression. It can also be an array of strings and/or regular expressions for commands that output more than one paragraph, as in the third one above.
 
 _You should test failures too!_ It is important that you test that the player cannot do things she should not be able to, and that the game gives a sensible response. In the second test above, we are testing the player cannot get the knife she is already carrying.
@@ -35,9 +37,31 @@ _You should test failures too!_ It is important that you test that the player ca
 
 If there is some text in italics or bold or some other styling, behind the scenes there will be some HTML codes embedded in the text. If you want to check the text is styled, then you can include the codes in the text to test against, but often this is just a pain in the neck.
 
-However, you can set `test.ignoreHTML` to `true` and all he HTML will be stripped out. In fact, you can turn `test.ignoreHTML` on and of as required through your unit tests.
+You can set `test.ignoreHTML` to `true` and all he HTML will be stripped out. In fact, you can turn `test.ignoreHTML` on and of as required through your unit tests.
 
-### Testing functionality
+### Extra Output
+
+Web pages do not always display text exactly - for example two spaces together will be displayed as one. This means you can occasionally have a test fail, and yet the two strings look identical. One solution is to add a third parameter to `test.assertCmd`, set to `true`.
+
+```
+  test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",], true);
+```
+
+This will compare each dissimilar string character by character, and tell you the ASCII code and position where they are different (in the console window, to F12 to see). If the first difference is due to character number 32, that is an extraneous space character. Count along the string to that position to find it.
+
+As an alternative, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
+
+### Menus
+
+To handle a menu, you must first set `test.menuResponseNumber` to the number of the response.
+```
+  test.menuResponseNumber = 1;
+  test.assertCmd("speak to lara", /^You tell Lara/);
+```
+
+# Testing functionality
+
+### test.assertEqual
 
 It is probably more important to test functions and other code. In this case, use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
 
@@ -57,9 +81,9 @@ When building a complicated system, unit testing is an excellent way to test eac
 
 ### Testing functionality with output
 
-If you are testing a function that prints to the screen, you ned a different approach, because we need to capture that output, rather than have it go to screen, and compare that to the expected. We can use the `test.assertOut` function - which `test.assertCmd` also uses behind the scenes.
+If you are testing a function that prints to the screen, you need a different approach, because we need to capture that output, rather than have it go to screen, and compare that to the expected. We can use the `test.assertOut` function - which `test.assertCmd` also uses behind the scenes.
 
-It is a little more complicated as it needs to be given a function. Here is a simple example. The fitrst parameter is an array of strings; the expected output as with a command. The second is a Boolean indiucating if extra output is wanted (see later). The third is the function.
+It is a little more complicated as it needs to be given a function. Here is a simple example. The first parameter is an array of strings; the expected output as with a command. The second is a Boolean indicating if extra output is wanted (see later). The third is the function.
 
 ```
   test.assertOut(["Output from functionToTest"], false, functionToTest)
@@ -77,38 +101,7 @@ If you want to pass parameters to your function, you will need to put it inside 
   })
 ```
 
-
-### Menus
-
-To handle a menu, you must first set `test.menuResponseNumber` to the number of the response.
-```
-  test.menuResponseNumber = 1;
-  test.assertCmd("speak to lara", /^You tell Lara/);
-```
-
-
-### Cheating...
-
-Often you will only be interested in the first one or two paragraphs that get output (you do not really want to test the list of objects and the list of exits every time you move to another room), so we have the `padArray` function. This takes an array of strings you do want to test, and adds a set number of generic arrays that match anything.
-
-```
-  test.assertCmd("e", test.padArray(["The kitchen is very messy."], 2));
-```
-You need to think carefully when this is appropriate to use; it is kind of cheating the tests.
-
-
-### Extra Output
-
-Web pages do not always display text exactly - for example two spaces together will be displayed as one. This means you can occasionally have a test fail, and yet the two strings look identical. One solution is to add a third parameter to `test.assertCmd`, set to `true`.
-
-```
-  test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",], true);
-```
-
-This will compare each dissimilar string character by character, and tell you the ASCII code and position where they are different (in the console window, to F12 to see). If the first difference is due to character number 32, that is an extraneous space character. Count along the string to that position to find it.
-
-
-### Other than commands
+### Checking game state
 
 You can also just test the game state. Here is an example that tests locking and hiding exits. The `test.assertEqual` compares an expected value against the actual value, while `test.assertMatch` compares a regular expression against a string. Note that it is often helpful to set up the situation first.
 ```
@@ -125,15 +118,40 @@ You can also just test the game state. Here is an example that tests locking and
   test.assertMatch(/customSaveExitnorth\:\"locked\/\"/, landh);
 ```
 
-### Limitations
+# Notes
 
-In an idea world, the game would reset after each test. This makes testing easier as you know the game state at that point. I could not work out a suitable way to do that, which means you need to track the state to some degree.
+### Cheating...
 
-Sometimes it will complain that two strings are different, but they look identical to you. Web browsers collapse multiple spaces to show just one, so the most likely reason is one of the strings has two or more spaces together. It could also be that there is a character that does not get displayed. If you are struggling, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
+Often you will only be interested in the first one or two paragraphs that get output (you do not really want to test the list of objects and the list of exits every time you move to another room), so we have the `padArray` function. This takes an array of strings you do want to test, and adds a set number of generic arrays that match anything.
+
+```
+  test.assertCmd("e", test.padArray(["The kitchen is very messy."], 2));
+```
+
+You need to think carefully when this is appropriate to use; it is kind of cheating the tests.
+
+
+### Resetting
+
+In an idea world, the game would reset after each test. This makes testing easier as you know the game state at that point. I could not work out a suitable way to do that, which means you need to track the state to some degree. That said, you can have your tests save the game at the start, then load that save game before doing a set of tests.
+
+```
+  test.assertCmd("save unittest", ["Saved",])
+
+  // first set of test
+
+  test.assertCmd("load unittest", ["Loaded",])
+
+  // second set of test
+
+  test.assertCmd("load unittest", ["Loaded",])
+
+  // third set of test
+```
 
 ### Code Coverage
 
-Once you have your testing in place, you might wonder how much of your code you are actually testing. Having two dozen tests for one command and no tests for the other seventeen is not great! Chrome has a built in coverage tool. Open the developer tools with F12, and you should see a coverage tab third along in the lower section. When you run your tests, you should see each file listed, together with a bar indicating how big it is and how much has been used.
+Once you have your testing in place, you might wonder how much of your code you are actually testing. Having two dozen tests for one command and no tests for the other seventeen is not great! This is called _code coverage_ in the unit testing world, and is an important metric; Chrome therefore has a built in coverage tool. Open the developer tools with F12, and you should see a coverage tab third along in the lower section. When you run your tests, you should see each file listed, together with a bar indicating how big it is and how much has been used.
 
 ![image](https://user-images.githubusercontent.com/9852110/88791757-1f5f6f80-d192-11ea-8510-de9c06016359.png)
 
@@ -141,7 +159,7 @@ Files with a lot of red in the bar need more testing!
 
 That said, there will be several files that belong to the Quest 6 libraries and other libraries. In the image above, the file at the top that is nearly all red is JQuery; it is not mine, it is from a well-established library, so I can safely ignore it.
 
-If you double-click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly hat needs to be tested.
+If you double-click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly what needs to be tested.
 
 Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
 
@@ -170,7 +188,7 @@ This also illustrates that `random.int` will return any number given, whether it
 
 ### Testing events
 
-You can readily test events just by calling the `eventScript` function on ab object. If you want five turns to pas, call it five turns. You can then compare values before and after.
+You can readily test events just by calling the `eventScript` function on an object. If you want five turns to pass, call it five turns. You can then compare values before and after.
 
 ```
   test.assertEqual("In flight", probe.status)
