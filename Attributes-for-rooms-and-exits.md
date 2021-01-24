@@ -1,6 +1,10 @@
 Note that attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays and objects will not be saved.
 
-Attributes of Exits are not currently saved, except "locked" and "hidden".
+_Note 1:_ Attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays and objects will not be saved.
+
+_Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as they will not get saved in that state.
+
+_Note 3:_ Attributes of Exits are not currently saved, except "locked" and "hidden". It is generally better to have a function on the exit that checks the state of something else, such as the room.
 
 # Rooms
 
