@@ -15,6 +15,24 @@ if (doOnce(obj, 'myCustomFlag')) obj.singleTimeFunction()
 ```
 
 
+### getObjs(func)
+
+The `getObs` function gets an array of objects (items and rooms) for which the given function returns `true`. This simple example gets a list of items for which the "candidate" attribute is true (or indeed any non-falsy value).
+
+```
+const candidates = getObjs(function(o) {
+ return o.candidate
+})
+```
+
+JavaScript has a shorthand that is useful for simple functions. This example is exactly the same as the above:
+
+```
+const candidates = getObjs(o => o.candidate)
+```
+
+
+
 # Exit functions
 
 ### util.niceDirection(dir)
