@@ -194,7 +194,13 @@ Used by the `useWithDoor` function.
 
 ### `isHidden()`
 
-If it return `true`, the player will be unable to see this exit.
+If it returns `true`, the player will be unable to see or use this exit.
+
+### `locked`, `isLocked()` and `lockedmsg`
+
+If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
+
+By default, `isLocked()` returned the value of `locked`, so you can just set that as required. However, you can have your own `isLocked()` to do something else.
 
 ### `msg`
 
