@@ -40,19 +40,6 @@ If the attribute is a function:
 
 * These parameters will be sent: options.multi, char, options
 
-# Exit functions
-
-### util.niceDirection(dir)
-
-Given a string direction, eg "north", returns a string as it might be said in a sentence, eg "the north" (such as "Lara enters from _the north_").
-
-### util.reverseDirection = function(dir)
-
-Given a string direction, eg "north", returns the opposite direction as a string, eg "south".
-
-### util.reverseDirectionObj
-
-Given a string direction, eg "north", returns the opposite direction as an object (from `lang.exit_list`).
 
 # Scope functions
 
