@@ -16,6 +16,7 @@
 
 # Quest Basics
 
+* [Settings](Settings)
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
 * [The Text processor](The-Text-Processor)
@@ -82,7 +83,6 @@
 * [Output effects (including pausing)](https://github.com/ThePix/QuestJS/wiki/Output-effects-(including-pausing))
 * [Player Input](https://github.com/ThePix/QuestJS/wiki/Player-Input)
 * [The UI](The-UI)
-* [Settings](Settings)
 * [Styling with CSS](Styling)
 * [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
 * [Toolbar](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar) (status bar across the top)
