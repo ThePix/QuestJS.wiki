@@ -142,7 +142,7 @@ This means that all the attributes on an exit can be divided between those you s
 
 ### `name`, `dir` and `origin`
 
-These attributes are set implicitly when you create the exit. The "name" is where the exit goes to, the "origin" i where it comes from, and "dir" is the direction.
+These attributes are set implicitly when you create the exit. The "name" is where the name of the location the exit goes to, the "origin" is the location (not the name) where it comes from, and "dir" is the direction.
 
 Consider:
 
@@ -157,6 +157,7 @@ In this example,  the "name" attribute will get set to "kitchen", the "dir" to "
 
 NOTE: Set the destination of an exit to '_' to have it go nowhere. This acts as a kind of placeholder, and Quest will know it is not a proper exit.
 
+NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do it before they are created.
 
 ### `use`
 
