@@ -49,7 +49,9 @@ If you use COUNTABLEs, the player can type GET FIVE BRICKS. The parser convert t
 
 "maxUndo" is the maximum number of times the player can undo (i.e., by default Quest 6 remembers the last ten turns). Set to zero to disable.
 
-"moneyFormat" is clearly the format for money 
+"moneyFormat" is clearly the format for money. The default is "$!"; a string with a single exclamation mark simply has the value inserted at the exclamation mark. As it is better to work with integers, you might want to store the money as cents rather than dollars. You can then tell Quest to shift the decimal point to places, to display in dollars. To do that, we split the exclamation mark into two, and insert the format instructions in between. Here is a new example: "!3.2! credits". This will replace the two exclamation marks and text between them with the value, however, the the 3.2 says to pad it so there are at least three digits before the decimal point and exactly two after it. Any other characters will get added to the string too.
+
+Displaying a negative value is a further issue - $-4.62 looks odd. One convention is to put negative values in brackets, which you can do like this: "!$1,2!($1,2)!". When there are three exclamation marks Quest uses what is between the first and second for positive numbers (and zero) and uses what is between the second and third for negative numbers. The formatting is the same, but I have put the dollar sign and brackets in there too.
 
 There are also various settings connected to specific features, but these are discussed in the pages on about the relevant feature and better read in that context.
 
