@@ -4,8 +4,6 @@ _Note 1:_ Attributes will only be saved if they are string, number, Boolean, str
 
 _Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as they will not get saved in that state.
 
-_Note 3:_ Attributes of Exits are not currently saved, except "locked" and "hidden". It is generally better to have a function on the exit that checks the state of something else, such as the room.
-
 # Rooms
 
 ### `name`, `alias`, `properName`
@@ -33,8 +31,6 @@ The player will see:
 ... And will be able to LOOK AT COUCH, etc.
 
 If this is a function it needs no parameters, but should return the description as a string (rather than print it itself).
-
-Note that by default the "desc" attribute will not be saved. If you want it to be saved for a specific item, set "mutableDesc" to true on the item (and make sure the "desc" attribute is a string).
 
 
 ### `backgroundNames`
@@ -98,7 +94,7 @@ Functions that run when the player enters or exits a room. Note that the TRANSIT
 
 ### `afterEnterIf()`
 
-A further function that run when the player enters a room. It is often the case, I have found, that you want a one off-event when the player enters the room, but not necessarily the first time. To handle this you could use `afterEnter()`, checking the condition, and adding a flag to test if it has already happened, however, this is perhaps a better alternative.
+A further function that runs when the player enters a room. It is often the case, I have found, that you want a one off-event when the player enters the room, but not necessarily the first time. To handle this you could use `afterEnter()`, checking the condition, and adding a flag to test if it has already happened, however, this is perhaps a better alternative.
 
 The attribute should be a dictionary. Each entry in the dictionary should itself be a dictionary, with a test function and an action function. The "test" function should return `true` when you want the event to trigger. The "action" function should do the work.
 
@@ -120,6 +116,7 @@ This example has two events, but you can have as many or as few as you like.
   }
 ```
 
+Note that each event will only ever fire once. You can check which have been done by looking at the room's "afterEnterIfFlags" attribute, which will be a string of the event names, separated by spaces.
 
 
 ### `description()`
@@ -140,9 +137,16 @@ Note that the destinations of all the exits for this room will be saved. The onl
 
 # Exits
 
+
+_Note 3:_ Attributes of Exits are not currently saved. It is generally better to have a function on the exit that checks the state of something else, such as the room. If you do want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room.
+
+This means that all the attributes on an exit can be divided between those you set when creating them, and a number of utility functions you can use during play.
+
 ### `name`, `dir` and `origin`
 
-The destination and direction of the exit. The attributes are implicit when you create the exit, so do this:
+These attributes are set implicitly when you create the exit. The "name" is where the exit goes to, the "origin" i where it comes from, and "dir" is the direction.
+
+Consider:
 
 ```javascript
   new Room("lounge", {
@@ -151,7 +155,9 @@ The destination and direction of the exit. The attributes are implicit when you 
   }),
 ```
 
-... and the "name" attribute will get set to "kitchen", the "dir" to "east" and the "origin" to "lounge".
+In this example,  the "name" attribute will get set to "kitchen", the "dir" to "east" and the "origin" to "lounge".
+
+NOTE: Set the destination of an exit to '_' to have it go nowhere. This acts as a kind of placeholder, and Quest will know it is not a proper exit.
 
 
 ### `use`
@@ -196,11 +202,9 @@ Used by the `useWithDoor` function.
 
 If it returns `true`, the player will be unable to see or use this exit.
 
-### `locked`, `isLocked()` and `lockedmsg`
+### `isLocked()` and `lockedmsg`
 
 If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
-
-By default, `isLocked()` returned the value of `locked`, so you can just set that as required. However, you can have your own `isLocked()` to do something else.
 
 ### `msg`
 
@@ -224,4 +228,37 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
 ```
 
 The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
+
+
+## Exit utility functions
+
+### `getExitObject()`
+
+Gets the object from `lang.exit_list` for this direction. This can be useful because there is quite a bit of data attached to it.
+
+### `isLocked()`
+
+Returns `true` if the exit is locked. Behind the scenes, locked and hidden use attributes on the room (`'exit_locked_' + dir` and `'exit_hidden_' + dir`) to ensure the state is saved, and this function is a convenient way to access that. You can `isLocked` and `isHidden` if desired, say because they depend on the state of another object. 
+
+### `setLock(locked)`
+
+Locks the exit - see `isLocked`.
+
+
+### `isHidden()`
+
+Returns `true` if hidden - see `isLocked`.
+
+### `setHide(hidden)`
+
+Hides the exit - see `isLocked`.
+
+
+### `nice()`
+
+Returns a string as it might be said in a sentence, eg "the north" (such as "Lara enters from _the north_").
+
+### `reverse()`
+
+Returns the opposite direction as a string, eg "south" if this exit goes north.
 
