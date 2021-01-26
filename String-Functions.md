@@ -1,15 +1,17 @@
 A string in JavaScript can be terminated with single quotes, double quotes or backquotes, but you must use the same at the start and end. Using backquotes allows interpolation, but that is outside the scope of this discussion.
 
+The [Text Processor](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor) offers a lot of options when handling strings.
+
 # Quest 6 String Functions
 
 ### sentenceCase(str)
 
-Returns the string with the first letter capitalised
+Returns the string with the first letter capitalised.
 
 
 ### prefix(item, isMultiple)
 
-If isMultiple is true, returns the item name to be prefixed to the command response. This is useful for commands that allow multiple objects, as you can just put this atthe start of the string.
+If isMultiple is true, returns the item name to be prefixed to the command response. This is useful for commands that allow multiple objects, as you can just put this at the start of the string.
 
 ```
 msg(prefix(item, isMultiple) + "Okay.");
@@ -51,11 +53,11 @@ Converts the given number to Roman numerals.
 
 ### getDateTime()
 
-Gets the current game date/time as a nicely formatted string. Set up the format in settings.js.
+Gets the current game date/time as a nicely formatted string. Set up the format in [settings.js](https://github.com/ThePix/QuestJS/wiki/Date-and-Time#setting-up).
 
 ### displayMoney(n)
 
-Gets the given number as a string formatted as currency. Set up the format in settings.js.
+Gets the given number as a string formatted as currency. Set up the format in [settings.js](https://github.com/ThePix/QuestJS/wiki/Settings#game-play-settings).
 
 ### getDir(s)
 
@@ -88,7 +90,7 @@ Converts the given number to the ordinal word (first, second, etc.).
 
 # JavaScript string functions
 
-These belong to the string itself, so take the form `s.func`.
+These belong to the string itself, so take the form `s.func`. This is just a few of the many available.
 
 ### length
 
@@ -114,7 +116,7 @@ const s3 = s.replace(/s/g, '$')
 
 ### split(sep) and join(sep)
 
-The `split` function will break your string into bits, putting each bit into an array, which is returned. It will be split whereever there is a `sep`, so if `sep` is a space, it will be split wherever there is a space (and the spaces discarded). The separator can also be a regular expression.
+The `split` function will break your string into bits, putting each bit into an array, which is returned. It will be split wherever there is a `sep`, so if `sep` is a space, it will be split wherever there is a space (and the spaces discarded). The separator can also be a regular expression.
 
 The `join` function does the reverse, going from an array to a single string, inserting `sep beween each element.
 
