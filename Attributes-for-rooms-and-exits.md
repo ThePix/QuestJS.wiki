@@ -98,7 +98,7 @@ The attribute should be a dictionary. Each entry in the dictionary should itself
 
 This example has two events, but you can have as many or as few as you like.
 
-```
+```javascript
   afterEnterIf:{
     playerWearingHat:{
       test:function() { return game.player.hasHat },
@@ -126,15 +126,7 @@ This is called when the player enters a room or does LOOK, and gives the room de
 Add these to a room to add a smell or sound, to be displayed if the player does SMELL or LISTEN.
 
 
-### `saveExitDests`
-
-Set this to `true` to have the room's exit directions saved. By default that is not the case, as generally exits always go to the same place. However, if that is not so, perhaps for a lift or bus, you can use this to force the destinations to be saved.
-
-Note that the destinations of all the exits for this room will be saved. The only time this might be an issue is if you release an update for your game, and a player loads a saved game. If you have changed an exit for this room, say to add new content, the save game will restore the old exit setting for this room. That is a pretty unlikely set of circumstances, but worth noting.
-
-
 # Exits
-
 
 _Note 3:_ Attributes of Exits are not currently saved. It is generally better to have a function on the exit that checks the state of something else, such as the room. If you do want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room.
 
@@ -167,13 +159,13 @@ This is the script that runs when the player uses the door. The default is just 
 
 If this is a door (locked or not), you can use the built-in `util.useWithDoor` function.
 
-```
+```javascript
   north:new Exit("garage", {use:util.useWithDoor, door:"garage_door", doorName:"garage door"},),
 ```
 
 If the exit can never be used - it is just decoration or leads off scene - use `util.cannotUse`. The default message will say the door is locked, but you can add your own.
 
-```
+```javascript
   south:new Exit("_", {use:util.cannotUse, msg:'It is generally a bad idea to go into air locks.'}),
 ```
 
@@ -181,7 +173,7 @@ If you write your own `use` function, it should take the character and the direc
 
 Here is an example. It checks a couple of situations where the exit cannot be used, and just prints a message and returns false. If the exit can be, the default function is used to sort it all out.
 
-```
+```javascript
   west:new Exit("ballroom_hall", {use:function(char, dir) {
     if (w.ballroom.state === 1) {
       msg("You wonder if you can slip out unnoticed. Probably not.")
@@ -222,7 +214,7 @@ An exit set to scenery will not appear on the compass rose.
 
 Sometimes you want an exit to be two (or more?) directions, for example, a staircase to the west could be used with UP or WEST. For a simple exit with no attributes, it is not much bother to just create two exits. If more complicated, however, just create one, but add an `alsoDir` attribute. This should be an array listing all the other directions.
 
-```
+```javascript
   west:Exit("cargo_bay", {
     msg:"You walk down the narrow stair way to the middle deck.",
     alsoDir:["up"],
@@ -239,7 +231,7 @@ If an attribute can change during play, it should be on the room, rather than th
 
 Set to true `true` to have the exit in that direction locked.
 
-```
+```javascript
 createRoom("practice_room", {
   desc:'A large room with straw scattered across the floor. The only exit is west',
   west:new Exit('great_hall'),
@@ -250,7 +242,7 @@ createRoom("practice_room", {
 
 You can add a custom locked message like this:
 
-```
+```javascript
 createRoom("practice_room", {
   desc:'A large room with straw scattered across the floor. The only exit is west',
   west:new Exit('great_hall'),
