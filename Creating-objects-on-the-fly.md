@@ -17,7 +17,7 @@ To clone an object, use the `cloneObject` function. This takes three parameters,
 Clones are not exact copies; these attributes will be different:
 
 * name: Each clone will have a unique name
-* clonePrototype: Set to the prototype (if you clone a clone, this will be set to the original clone)
+* clonePrototype: Set to the prototype (if you clone a clone, this will be set to the original, not the cloned clone)
 * loc: Set to the location specified when the clone was created (undefined if none was set)
 * getSaveString: This attribute is used when saving the game, and is different for clones
 
