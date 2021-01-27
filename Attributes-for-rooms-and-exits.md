@@ -138,7 +138,9 @@ Note that the destinations of all the exits for this room will be saved. The onl
 
 _Note 3:_ Attributes of Exits are not currently saved. It is generally better to have a function on the exit that checks the state of something else, such as the room. If you do want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room.
 
-This means that all the attributes on an exit can be divided between those you set when creating them, and a number of utility functions you can use during play.
+This means that all the attributes on an exit can be divided between those you set when creating them, those that are actually on the room, and a number of utility functions you can use during play.
+
+_Note 4:_ For locked exits, consider using the [LOCKED_DOOR](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY#locked_door) template.
 
 ### `name`, `dir` and `origin`
 
