@@ -199,11 +199,12 @@ Used by the `useWithDoor` function.
 
 ### `isHidden()`
 
-If it returns `true`, the player will be unable to see or use this exit.
+
+This is a built-in function, but you may want to override it to do your own thing. If it returns `true`, the player will be unable to see or use this exit.
 
 ### `isLocked()` and `lockedmsg`
 
-If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
+`isLocked()` is a built-in function, but you may want to override it to do your own thing. If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
 
 ### `msg`
 
@@ -227,6 +228,41 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
 ```
 
 The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
+
+## Exit attributes on the room
+
+If an attribute can change during play, it should be on the room, rather than the exit. There are two built-in
+
+### exit_locked_[dir]
+
+Set to true `true` to have the exit in that direction locked.
+
+```
+createRoom("practice_room", {
+  desc:'A large room with straw scattered across the floor. The only exit is west',
+  west:new Exit('great_hall'),
+  south:new Exit('cupboard'),
+  exit_locked_south:true,
+})
+```
+
+You can add a custom locked message like this:
+
+```
+createRoom("practice_room", {
+  desc:'A large room with straw scattered across the floor. The only exit is west',
+  west:new Exit('great_hall'),
+  south:new Exit('cupboard', {
+    lockedmsg:"It seems to be locked."
+  }),
+  exit_locked_south:true,
+})
+```
+
+
+### exit_hidden_[dir]
+
+Use to set an exit to be hidden. Works just like exit_locked_[dir].
 
 
 ## Exit utility functions
