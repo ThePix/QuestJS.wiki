@@ -130,11 +130,13 @@ There is a sizeable {popup:desert:A desert is a large dry area.} to the west.
 
 # Text modifying
 
-These directives change the content of the text
+These directives change the content of the text.
+
+Several are marked *; these take the name of an object as a parameter, but you can also use "player" and "here" to represent the player object and the current location, whatever their actual names.
 
 ### Date and time
 
-Use `dateTime` to display the current in game date and time. The format is set in [settings](https://github.com/ThePix/QuestJS/wiki/Settings).
+Use `dateTime` to display the current in-game date and time. The format is set in [settings](https://github.com/ThePix/QuestJS/wiki/Settings).
 
 ### Random
 
@@ -145,12 +147,12 @@ The `random` directive will show one of the following options, picked at random:
 As with Quest 5, The text processor is invoked when text is printed to screen and this means random text will be randomised every time it is printed. That is good if you want some random event to add interest, but not so good if the ball has a random colour each time the player looks at it. In the latter situation, you should invoke the text processor when the item is created, with the `processText` function. This example shows how you could set the examine attribute of a ball:
 
 ```javascript
-examine:processText("The ball is {random:blue:rted:green}.),
+examine:processText("The ball is {random:blue:red:green}.),
 ```
 
 ### Images
 
-The `img` directive can be used to include an image. This must be in the "images" folder. You can optionally include a title (as in the example below) and "alt" text (not included in the example).
+The `img` directive can be used to include an image. By default, this should be in the images folder (settings/images, unless you have changed it), however, if the filename has a forward slash, Quest will assume you have included the path yourself. You can optionally include a title (as in the example below) and "alt" text (not included in the example).
 
 ```
 {img:box.png:An image of a box}
@@ -178,11 +180,11 @@ There are a number of directives that are designed to be used with the room temp
   ],
 ```
 
-The first line uses `hereName` to get the name of the current room (with "the" added if not flagged as a proper name). The `cap` directive make it start with a capital letter. The # at the start of the line makes it into a heading (and is not actually a feature of the text processor).
+The first line uses `hereName` to get the name of the current room (with "the" added if not flagged as a proper name). The `cap` directive makes it start with a capital letter. The # at the start of the line makes it into a heading (and is not actually a feature of the text processor).
 
 The second line is the room description, using `hereDesc`, together with `terse` so the description is omitted in TERSE mode.
 
-The third line lists the items here. The `objectsHere` directive means that if no objects are here this will not appear. The four line does the same for exits.
+The third line lists the items here. The `objectsHere` directive means that if no objects are here this will not appear. The fourth line does the same for exits.
 
 This offers a lot of flexibility. Here is an alternative version that puts everything in a single paragraph.
 
@@ -196,9 +198,22 @@ This offers a lot of flexibility. Here is an alternative version that puts every
 
 Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notOnce" is used, the text is only seen after the first time.
 
-### show
+Yu need to be a little bit careful with spaces with these and other directives that are shown conditionally (the various `if` directives are similar). You need to consider what spaces will be required in either situation. Usually it is best to have a space inside the text directive, at the start of the text, as indicated below.
 
-To show an attribute, use `show`. You then need the object (or "player" for the currently player object, regardless of its actual name), then the attribute name, all separated by colons.
+```
+The room is a mess.{once: That is a surprise!} Clothing is strewn all around.
+                         ^
+```
+If the text is used, there will be a space before it and after it. If the text is not used, there will still be a single space between the two sentences. This example has the extra text as a fragment within a sentence. The comma needs to be inside the text directive.
+
+```
+The room is a mess{once:, which is a surprise}. Clothing is strewn all around.
+```
+
+
+### show*
+
+To show an attribute, use `show`. You then need the object, then the attribute name, all separated by colons.
 
 ```
 You have {show:player:hitpoints} hit points.
@@ -213,9 +228,17 @@ You have {player.hitpoints} hit points.
 
 If the attribute is a function, it should return a string; the function will be called and the resultant string inserted into the text.
 
-### select
+### number* and ordinal*
 
-Inside of showing the value of the attribute, you can use the number to select a value from a list. Both number and list must be on the same object. In this example, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
+Use these to display a number in words, rather than digits.
+
+```
+You have {number:player:hitpoints} hit point{ifMoreThan:player:hitpoints:0:s}.
+```
+
+### select*
+
+Instead of showing the value of the attribute, you can use the number to select a value from a list. Both number and list must be on the same object. In this example, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
 
 ```javascript
   w.Kyle.colours = ['red', 'green', 'blue']
@@ -239,11 +262,11 @@ createItem("robot" {
 }
 ```
 
-### if and ifNot
+### if* and ifNot*
 
 _So far so good. At this point it deviates from Quest 5._
 
-These will test the value of an attribute. It needs the object name (or "player"), then the attribute name.
+These will test the value of an attribute. It needs the object name, then the attribute name.
 
 If the attribute is a Boolean (and if it does not exist, in which case it will be taken to have the value `false`) it then needs the string to show if true, then, optionally, the string to show it false.
 
@@ -260,7 +283,7 @@ Is the player exactly forty? {if:player:age:40:yes:no}
 The `ifNot` directive is the same, but works in reverse.
 
 
-### ifLessThan and ifMoreThan
+### ifLessThan* and ifMoreThan*
 
 These are similar to "if" and "ifNot", but can only be used with integer values.
 
@@ -268,8 +291,9 @@ These are similar to "if" and "ifNot", but can only be used with integer values.
 Is the player forty or over? {ifMoreThan:player:age:39:yes:no}
 ```
 
+See also the example in "number".
 
-### ifHere and ifNotHere
+### ifHere* and ifNotHere*
 
 These are also similar to "if" and "ifNot", but depend on whether the named object is in the room (i.e., `isAtLoc` returns true.
 
@@ -278,7 +302,7 @@ This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 ```
 
 
-### Money and other numbers
+### money*
 
 Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the objects selling price is used if held by the player, or the selling price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used (if no price is set you will get an error message). If the object is the player, the player's "money" attribute is used.
 
@@ -293,6 +317,8 @@ You see {$:12}
 # Using Parameters
 
 _Now we leave Quest 5 far behind. Using parameters is more complicated, but very powerful. If you can get you head around it, there are all sorts of tricks you can use, in particular to make responses that are neutral with respect to the objects involved._
+
+For more on using these for neutral language, see also [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language).
 
 You can send a set of parameters to the `msg` function, as a dictionary. The text processor directive can then access these to modify your text.
 
@@ -343,7 +369,7 @@ msg("{nm:item:the:true} is {$:carrot}", {item:w.carrot})
 
 ### nm and nms
 
-To print the name of an object, use the `nm` directive. Behind the scenes this uses the `getName` function in lang-en.js (so it is language neutral), and you can specify if "the" or "a" should be prepended as required. You can add `true` as a further parameter to have it capitalised, as in the third and fourth examples.
+To print the name of an object (i.e., what it is called, its alias, rather than the "name" attribute), use the `nm` directive. Behind the scenes this uses the `getName` function in lang-en.js (so it is language neutral), and you can specify if "the" or "a" should be prepended as required. You can add `true` as a further parameter to have it capitalised, as in the third and fourth examples.
 
 ```javascript
   msg("Here is {nv:my_item:the}.", {my_item:"Kyle"});
@@ -450,11 +476,11 @@ tp.addDirective("cloakHere", function(arr, params) {
 });
 ```
 
-You can use this to do anything. It could just insert a standard piece of text, similar to a macro. as such, this is currently the way to do "eval" in the quest 5 text processor (JavaScript can handle `eval` but it is considered insecure, so I am trying to avoid it).
+You can use this to do anything. It could just insert a standard piece of text, similar to a macro. This is currently the way to do "eval" in the quest 5 text processor (JavaScript can handle `eval` but it is considered insecure, so I am trying to avoid it).
 
 ```javascript
   tp.addDirective("title", function(arr, params) {
-    return TITLE; 
+    return setings.title; 
   });
 ```
 
