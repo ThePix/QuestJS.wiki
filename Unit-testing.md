@@ -138,10 +138,18 @@ You need to think carefully when this is appropriate to use; it is kind of cheat
 
 ### Resetting
 
-By default, the game will reset back to its starting point after the tests complete. Often, it is convenient to keep it at that final point, so you can check what the game looks like there. Set `test.resetOnCompletion` to `false` to turn off resetting.
+By default, the game will reset back to its starting point after the tests complete. Often, it is convenient to keep it at that final point, so you can check what the game looks like there. Set `test.resetOnCompletion` to `false` to turn off resetting (I suggest doing this at the top of your tests.js file, after "use strict").
 
 ```
 test.resetOnCompletion = false
+```
+
+### Progress
+
+If you have a vast number of tests, you might want to be reassured they are actually getting done. Put this at the top of your tests.js file, after "use strict", and the section titles will appear in the console as they are started.
+
+```
+test.printTitles = true
 ```
 
 ### Code Coverage
