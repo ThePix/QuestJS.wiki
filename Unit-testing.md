@@ -1,8 +1,8 @@
-For my own peace of mind, I have developed a _unit testing_ regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected. This means that if I discover a better way to do something, after I have implemented it I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions.
+For my own peace of mind, I have developed a _unit testing_ regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected. This means that if I discover a better way to do something or add a new feature, after I have implemented it I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions, templates or commands.
 
-_Unit testing can be frustrating. I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source. In the long run it is definitely worthwhile for complicated games._
+_Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source. In the long run it is definitely worthwhile for complicated games._
 
-To turn testing on, you need to set `settings.tests` to `true` in settings.js. You also need `settings.playMode` to be set to "dev" (it probably is already). When you release your game, ensure `settings.playMode` is set to "play".
+To turn testing on, you need to set `settings.tests` to `true` in settings.js. You also need `settings.playMode` to be set to "dev" (it probably is already).
 
 ```
 settings.playMode = "dev"
@@ -17,14 +17,19 @@ Your tests should go in a file called "game/tests.js", inside a function called 
 "use strict"
 
 test.tests = function() {
-  test.title("Simple object commands")
+  test.start("Simple object commands")
   test.assertCmd("i", "You are carrying a knife.")
   test.assertCmd("get knife", "You have it.")
+  test.title("Going up")
   test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",])
 }
 ```
 
-The `test.title` function just says what this section of the tests is. If you get an error, it will report which test number in which section was at fault, so the title is just a way to find the failing test faster.
+The `test.title` function just says what this section of the tests is. If you get an error, Quest will report which test number in which section was at fault, so the title is just a way to find the failing test faster.
+
+The `test.start` function does that, but it also resets your game back to its initial state. There are a couple of issues to be aware. The tests use the standard Quest save/load system. When the tests start, a save game is created (the name is set in `test.saveFilename` and defaults to "unit-test-save-file"). This means that the `test.start` function only resets to whatever the game state was when the tests were run - so you should always reload the page, and then run the tests immediately.
+
+The reset is only as good as the save/load system. If you change attributes of the "settings" object, attributes of exits, etc. these are not (by default) saved, so will not get reset. If you cannot fathom why something is not working, it may be worthwhile commenting out all the earlier sections and see if the bug is still there. If not, it may be an issue with save/load.
 
 # Testing Commands
 
@@ -133,20 +138,10 @@ You need to think carefully when this is appropriate to use; it is kind of cheat
 
 ### Resetting
 
-In an idea world, the game would reset after each test. This makes testing easier as you know the game state at that point. I could not work out a suitable way to do that, which means you need to track the state to some degree. That said, you can have your tests save the game at the start, then load that save game before doing a set of tests.
+By default, the game will reset back to its starting point after the tests complete. Often, it is convenient to keep it at that final point, so you can check what the game looks like there. Set `test.resetOnCompletion` to `false` to turn off resetting.
 
 ```
-  test.assertCmd("save unittest", ["Saved",])
-
-  // first set of test
-
-  test.assertCmd("load unittest", ["Loaded",])
-
-  // second set of test
-
-  test.assertCmd("load unittest", ["Loaded",])
-
-  // third set of test
+test.resetOnCompletion = false
 ```
 
 ### Code Coverage
@@ -164,7 +159,7 @@ If you double-click on a file, it will appear in the upper pane, and lines that 
 Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
 
 
-### Testing random events
+### Testing random
 
 What do you do if your game has randomness? For an RPG, combat may depend on the roll of virtual dice, which can make testing tricky. How can you check the outcome if it cannot be predicted?
 
