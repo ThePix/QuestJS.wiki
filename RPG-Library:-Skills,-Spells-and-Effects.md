@@ -1,6 +1,6 @@
 "Skill" is a general term to cover skills, spells, powers, effects and things like that. These are not Quest 6 objects, so are handled a little differently. Note that this means they do not get saved, so do not change their attributes during play.
 
-Skills and spells are added to the game using the `skills.add` function, which takes a `Skill` or `Spell` object. To display properly in the GUI, they need an icon attribute and a tooltip (but if there are only for monsters and NPCs that is not necessary). Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
+Skills, spells and effects are added to the game using the `skills.add` function, which takes the appropriate object. To display properly in the GUI, they need an icon attribute and a tooltip (but if there are only for monsters and NPCs or you are not using the special GUI that is not necessary). Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
 
 ```
 skills.add(new Skill("Double attack", {
@@ -78,16 +78,56 @@ skills.add(new Spell("Stoneskin", {
 
 The big practical difference between a skill and a spell is that a skill is related to a weapon (or unarmed) attack and a spell is not. 
 
+Effects covers pretty much anything else. Weapons with limited ammo are handled by giving them an effect:
+
+```
+skills.add(new Effect("Limited ammo", {
+  modifyOutgoingAttack:function(attack, source) {
+    if (!source.equipped) return
+    if (attack.weapon.ammo === 0) {
+      attack.msg("Out of ammo!")
+      attack.abort = true
+    }
+    else {
+      attack.weapon.ammo--
+    }
+  },
+}))
+```
+
+This example adds fire to an attack:
+
+```
+skills.add(new Effect("Flaming weapon", {
+  modifyOutgoingAttack:function(attack, source) {
+    if (!source.equipped) return
+    attack.element = 'fire'
+  },
+}))
+```
+
+This example makes the NPC vulnerable to frost
+
+skills.add(new Effect("Frost vulnerability", {
+  modifyIncomingAttack:function(attack) {
+    if (attack.element === frost) attack.damageMultiplier *= 2
+  },
+}))
+
+
+
 
 ### Attributes
 
+Suppose Lara casts a spell on Kyle. When the spell is cast, the "getPrimaryTargets", "getSecondTargets" and "targetEffect" function will be run. While spell is active, whenever Kyle makes an attack, "modifyOutgoingAttack" will run, and whenever Kyle is attacked "modifyIncomingAttack" will be run. When the spell expires, "terminatingScript" will run.
+
 _icon and tooltip:_ Used in the UI.
 
-_processAttack(attack):_ This function is run when a character performs an attack, before the attack is assigned to a target. For example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`.
+_modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack when this effect is active, before the attack is assigned to a target. For example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`. The source is the item or NPC this effect is attached to.
 
-_modifyAttack(attack):_ This function is run when a character receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
+_modifyIncomingAttack(attack, source):_ This function is run when a character receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`. The source is the item or NPC this effect is attached to.
 
-_targetEffect(attack, isPrimary, count):_ This function is run when a character performs an attack, the attack is assigned to a specific target, has been determined to be successful and any reduction in hits applied (so the target could already be dead at this point!). `isPrimary` note if this is a primary target, while `count` indicates which one it is (the first primary target is 0, the first secondary target is likewise 0).
+_targetEffect(attack, isPrimary, count):_ This function is run when a character performs the attack it belongs to. The attack is assigned to a specific target, has been determined to be successful and any reduction in hits applied (so the target could already be dead at this point!). `isPrimary` note if this is a primary target, while `count` indicates which one it is (the first primary target is 0, the first secondary target is likewise 0).
 
 _getPrimaryTargets(target):_ This function should return an array of all the primary targets. The default just returns the given target. You can use a built in function, `getAll` or `getFoes`, or your own.
 
