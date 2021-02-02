@@ -14,6 +14,8 @@ _isHostile():_ A function that returns whether the NPC is currently hostile. The
 
 _getArmour():_ Returns the value of the "armour" attribute by default (but RPG_PLAYER does it by totally armour worn and dividing by 10).
 
+_acticeEffects_: As with items, you can give the player and NPC special effects that modify incoming and outgoing attacks. This is a list of strings.
+
 
 ### RPG_PLAYER
 
