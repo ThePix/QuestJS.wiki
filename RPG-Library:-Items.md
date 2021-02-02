@@ -27,7 +27,7 @@ _offensiveBonus:_ A bonus (or penalty) to the hit roll (defaults to zero).
 
 _element:_ A weapon can be associated with an element gives increased or decreased damage against some foes (defaults to none).
 
-_modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack though this function.
+_modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack though this function. Unlike the "activeEffects", this will only apply if the weapon is equipped.
 
 For weapons that take ammo, use the LIMITED_USE_WEAPON template instead, which also requires the initial ammo.
 
@@ -41,7 +41,7 @@ createItem("shotgun", LIMITED_USE_WEAPON("4d4", 1), {
 
 ### SHIELD
 
-A template for shields. Like weapons, shields have to be equipped. Has a built-in "modifyIncomingAttack" attribute, but you could modify it for special effects.
+A template for shields. Like weapons, shields have to be equipped. Has a built-in "modifyIncomingAttack" attribute. You could modify it for special effects, but it is probably better to add special effective using "activeEffects" (have the effect check if te shield is equipped).
 
 ```
 createItem("target shield", SHIELD(2), {
@@ -71,6 +71,6 @@ createItem("helmet", WEARABLE(2, ['head']), {
 });
 ```
 
-The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant. I would suggest ensuring the player does not get as much as 50 armour total (i.e., +5 armour bonus) as that will stop so much damage, so it needs to be rationed out. That said, chest and head armour should be proportionally more as these are more vital areas. Armour that covers more of the body should also have a higher armour value.
+The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant undr the default rules. I would suggest ensuring the player does not get as much as 50 armour total (i.e., +5 armour bonus) as that will stop so much damage, so it needs to be rationed out. That said, chest and head armour should be proportionally more as these are more vital areas. Armour that covers more of the body should also have a higher armour value.
 
 You really need to set armour to have a layer and slots to prevent the player wearing, say, fourteen helmets.
