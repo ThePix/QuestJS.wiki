@@ -1,3 +1,9 @@
+### All items
+
+Any item can have an "activeEffects" attribute that is a list of strings. Each entry should be the name of an effect. Thus, an item can have any number of effects at one time, and more can be added or removed as the game progresses.
+
+An active effect will apply as long as an item is held, however you can modify the effect to make it selective. For example, for an effect for a weapon, you might want to have the "modifyOutgoingAttack" function check that the item is equipped; for armour, you might want to have the "modifyIncomingAttack" function check that the item is worn.
+
 
 ### WEAPON
 
@@ -20,8 +26,6 @@ _image:_ The name of a file to use for its image. The file should be 120 by 30 p
 _offensiveBonus:_ A bonus (or penalty) to the hit roll (defaults to zero).
 
 _element:_ A weapon can be associated with an element gives increased or decreased damage against some foes (defaults to none).
-
-_activeEffects:_ A weapon can have spells or enchantments on it by adding the name of the spell to this array.
 
 _modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack though this function.
 
