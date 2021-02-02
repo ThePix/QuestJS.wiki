@@ -6,7 +6,9 @@ _modifyIncomingAttack(attack):_ This function is run when a character receives a
 
 _modifyOutgoingAttack(attack):_ This function is run when a character makes an attack; it could be used to make the character super strong, for example. The default version sets the offensiveBonus in the attack; if you add your own, remember to do that yourself.
 
-_getEquippedWeapon():_ A function that returns the currently equipped weapon. By default it returns the NPC itself, as it is usually more convenient to put the weapon stats on the creature (and if that is done, there is no need to give the NPC the WEAPON template).
+_getEquippedWeapon():_ A function that returns the currently equipped weapon. By default it returns the NPC itself, as it is usually more convenient to put the weapon stats on the creature (and if that is done, there is no need to give the NPC the WEAPON template). If the player is unarmed, it will return the special object `w.weapon_unarmed` for an unarmed attack.
+
+_getEquippedShield():_ A function that returns the currently equipped shield, or `null` if there is none.
 
 _isHostile():_ A function that returns whether the NPC is currently hostile. The default function just returns `true`, so all NPCs are hostile all of the time.
 
