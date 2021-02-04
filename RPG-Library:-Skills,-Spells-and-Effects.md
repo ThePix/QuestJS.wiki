@@ -6,7 +6,7 @@ Skills, spells and effects are added to the game using the `skills.add` function
 skills.add(new Skill("Double attack", {
   icon:"sword2",
   tooltip:"Attack one foe twice, but at -2 to the attack roll",
-  processAttack:function(attack) {
+  targetEffect:function(attack) {
     attack.offensiveBonus -= 2
     attack.attackNumber = 2
   },
@@ -22,7 +22,7 @@ skills.add(new Spell("Ice shard", {
   icon:'lightning',
   tooltip:"A shard of ice pierces your foe!",
   primarySuccess:"A shard of ice jumps from your finger to your target!",
-  processAttack:function(attack) {
+  modifyOutgoingAttack:function(attack) {
     attack.element = "frost";
   },
 }))
@@ -119,7 +119,7 @@ skills.add(new Effect("Frost vulnerability", {
 
 ### Attributes
 
-Suppose Lara casts a spell on Kyle. When the spell is cast, the "getPrimaryTargets", "getSecondTargets" and "targetEffect" function will be run. While spell is active, whenever Kyle makes an attack, "modifyOutgoingAttack" will run, and whenever Kyle is attacked "modifyIncomingAttack" will be run. When the spell expires, "terminatingScript" will run.
+Suppose Lara casts a spell on Kyle or uses a skill to make an attack. When the spell is cast, the "getPrimaryTargets", "getSecondTargets" and "targetEffect" function will be run. While spell is active, whenever Kyle makes an attack, "modifyOutgoingAttack" will run, and whenever Kyle is attacked "modifyIncomingAttack" will be run. When the spell expires, "terminatingScript" will run.
 
 _icon and tooltip:_ Used in the UI.
 
