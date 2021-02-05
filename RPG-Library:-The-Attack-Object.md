@@ -11,37 +11,35 @@ There are two distinct stages to an attack. In the first stage, no target is ass
 
 ### Stage One
 
-When an attack is made (or any spell cast) an Attack object is created, based on the weapon if applicable, or otherwise the skill (using a default if not specified). Lists of primary and secondary targets are made.
+When an attack is made an Attack object is created. For a weapon attack, the attributes of the weapon are combined with the Skill (defaults for each are available if one or the other is not specified). For a Spell, just its the attributes are used. Lists of primary and secondary targets are made.
 
 This is passed to various interested parties giving them the opportunity to respond to and modify the attack:
 
-* the skill
+* the skill or spell
 * the attacker
 * active effects on the weapon
 * active effects on the attacker
-* anything the attacker is carrying (which could choose whether to be active depending on whether equipped or worn)
+* active effects on anything the attacker is carrying
 * the room the target is in
 * any active effects on the room
 
-Any of these with a "modifyOutgoingAttack" function will have that function called, and sent the attack object, giving them the potential to change both themselves and the attack.
+Any of these with a "modifyOutgoingAttack" function will have that function called, and sent the attack object, giving them the potential to change both themselves and the attack. The function may choose to do nothing in some situations; an amulet might only have an effect when worn, for example.
 
 
 ### Stage Two
 
 Prior to stage two, the parent Attack object is cloned, and it is the clone that is then passed to each target (if there are multiple attacks against one target, a clone is created for each one). Stage two therefore applies to the clone of the original attack, and any changes made apply to only the clone.
 
-In stage two, the attack is considered from the target point of view, so is incoming. Therefore spells, items, whatever need a "modifyIncomingAttack" function to modify the attack (this means an amulet could modify both an attack made by the wear, and an attack targeting the wearing, or just one of the other).
+In stage two, the attack is considered from the target point of view, so is incoming. Therefore spells, items, whatever need a "modifyIncomingAttack" function to modify the attack (this means an amulet could modify both an attack made by the wearer, and an attack targeting the wearing, or just one or the other).
 
 * active effects on the target
-* anything the targetis carrying (which could choose whether to be active depending on whether equipped or worn)
+* active effects on anything the target is carrying
 * the target
 
 
 # Attributes
 
-As these functions can modify an attack, you need to know what the attributes of an Attack object are.
-
-Some attributes are noted as not editable. In fact you are able to do so, but bad things may happen (or nothing at all) so you should not.
+As these functions can modify an attack, you need to know what the attributes of an Attack object are, and when it makes sense to change them. Those flagged as "yes" on the "first" column can be modified during the first stage, in a "modifyOutgoingAttack" function. Those flagged as "yes" on the "second" column can be modified during the second stage, in a "modifyIncomingAttack" function. 
 
 name|first|second|comment
 ---|---|---|---
