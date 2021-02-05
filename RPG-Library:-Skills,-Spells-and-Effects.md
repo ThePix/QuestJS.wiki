@@ -1,12 +1,22 @@
-"Skill" is a general term to cover skills, spells, powers, effects and things like that. These are not Quest 6 objects, so are handled a little differently. Note that this means they do not get saved, so do not change their attributes during play.
+Quest maintains a single list of all the skills, spells and effects available in the game. They are added to the game using the `skills.add` function, which takes the appropriate object. To display properly in the GUI, they need an icon attribute and a tooltip (but if there are only for monsters and NPCs or you are not using the special GUI that is not necessary).
 
-Skills, spells and effects are added to the game using the `skills.add` function, which takes the appropriate object. To display properly in the GUI, they need an icon attribute and a tooltip (but if there are only for monsters and NPCs or you are not using the special GUI that is not necessary). Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
+Note that these are not Quest 6 objects, so are handled a little differently, and that this means they do not get saved, so do not change their attributes during play.
+
+The practical difference between the three is:
+
+* **Skill:** Used with a weapon to create an attack
+* **Spell:** Used without a weapon to create an attack
+* **SpellSelf:** A special type of spell that targets the caster, and always works
+* **SpellInanimate:** A special type of spell that targets items, rather than NPCs
+* **Effect:** Something that is on-going, attached to a character or item
+
+Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
 
 ```
 skills.add(new Skill("Double attack", {
   icon:"sword2",
   tooltip:"Attack one foe twice, but at -2 to the attack roll",
-  targetEffect:function(attack) {
+  modifyOutgoingAttack:function(attack) {
     attack.offensiveBonus -= 2
     attack.attackNumber = 2
   },
@@ -19,9 +29,9 @@ Here are some spells:
 // Example of a spell that targets one person
 skills.add(new Spell("Ice shard", {
   damage:'3d6',
-  icon:'lightning',
+  icon:'ice-shard',
   tooltip:"A shard of ice pierces your foe!",
-  primarySuccess:"A shard of ice jumps from your finger to your target!",
+  primarySuccess:"A shard of ice jumps from {nms:attacker:the} finger to {nm:target:the}!",
   modifyOutgoingAttack:function(attack) {
     attack.element = "frost";
   },
@@ -34,10 +44,10 @@ skills.add(new Spell("Fireball", {
   tooltip:"A fireball that fills the room (but does not affect you!)",
   primarySuccess:"{nv:target:reel:true} from the explosion.",
   primaryFailure:"{nv:target:ignore:true} it.",
-  getPrimaryTargets:getAll,
-  processAttack:function(attack) {
+  getPrimaryTargets:rpg.getAll,
+  modifyOutgoingAttack:function(attack) {
     attack.element = "fire";
-    attack.report.push({t:"The room is momentarily filled with fire.", level:1})
+    attack.msg("The room is momentarily filled with fire.", 1)
   },
 }))
 
@@ -47,12 +57,12 @@ skills.add(new Spell("Lightning bolt", {
   secondaryDamage:'2d6',
   icon:'lightning',
   tooltip:"A lightning bolt jumps from your out-reached hand to you foe!",
-  primarySuccess:"A lightning bolt jumps from your out-reached hand to your target!",
-  secondarySuccess:"A smaller bolt jumps your target to {nm:target:the}!",
-  primaryFailure:"A lightning bolt jumps from your out-reached hand to your target, fizzling out before it can actually do anything.",
-  secondaryFailure:"A smaller bolt jumps your target, but entirely misses {nm:target:the}!",
-  getSecondaryTargets:getFoesBut,
-  processAttack:function(attack) {
+  primarySuccess:"A lightning bolt jumps from {nms:attacker:the} out-reached hand to {nm:target:the}!",
+  secondarySuccess:"A smaller bolt jumps {nms:attacker:the} target to {nm:target:the}!",
+  primaryFailure:"A small spark jumps from {nms:attacker:the} out-reached hand to {nm:target:the}.",
+  secondaryFailure:"A smaller bolt jumps {nms:attacker:the} target, but entirely misses {nm:target:the}!",
+  getSecondaryTargets:rpg.getFoesBut,
+  modifyOutgoingAttack:function(attack) {
     attack.element = "storm";
   },
   onPrimaryFailure:function(attack) {
@@ -62,23 +72,17 @@ skills.add(new Spell("Lightning bolt", {
 
 // Example of a spell that affects the target, lasting 3 turns
 // The "incompatible" attribute means that casting it will terminate any other spell with a name that ends "skin"
-skills.add(new Spell("Stoneskin", {
-  castingScript:function() {
-    msg("Your skin becomes as hard as stone - and yet still just as flexible.")
+// The effect is given later
+skills.add(new SpellSelf("Steelskin", {
+  targetEffect:function(attack, target) {
+    attack.msg("Your skin becomes as hard as steel - and yet still just as flexible.", 1)
+    skills.limitDuration(target, "Steelskin effect", 3)
   },
-  ongoing:true,
-  noTarget:true,
-  duration:3,
-  incompatible:[/skin$/],
-  modifyAttack:function(attack) {
-    attack.armourModifier += 2
-  },
+  incompatible:[/skin effect$/],
 }))
 ```
 
-The big practical difference between a skill and a spell is that a skill is related to a weapon (or unarmed) attack and a spell is not. 
-
-Effects covers pretty much anything else. Weapons with limited ammo are handled by giving them an effect:
+Some example effects. Weapons with limited ammo are handled by giving them an effect:
 
 ```
 skills.add(new Effect("Limited ammo", {
@@ -93,63 +97,60 @@ skills.add(new Effect("Limited ammo", {
     }
   },
 }))
-```
 
-This example adds fire to an attack:
-
-```
+// Adds fire to an attack
 skills.add(new Effect("Flaming weapon", {
   modifyOutgoingAttack:function(attack, source) {
     if (!source.equipped) return
     attack.element = 'fire'
   },
 }))
-```
 
-This example makes the NPC vulnerable to frost
-
+// Make the NPC vulnerable to frost
 skills.add(new Effect("Frost vulnerability", {
   modifyIncomingAttack:function(attack) {
     if (attack.element === frost) attack.damageMultiplier *= 2
   },
 }))
 
-
+// Effect for the Stellskin spell
+skills.add(new Effect("Steelskin effect", {
+  modifyIncomingAttack:function(attack) {
+    attack.armourModifier += 4
+  },
+}))
+```
 
 
 ### Attributes
 
-Suppose Lara casts a spell on Kyle or uses a skill to make an attack. When the spell is cast, the "getPrimaryTargets", "getSecondTargets" and "targetEffect" function will be run. While spell is active, whenever Kyle makes an attack, "modifyOutgoingAttack" will run, and whenever Kyle is attacked "modifyIncomingAttack" will be run. When the spell expires, "terminatingScript" will run.
-
 _icon and tooltip:_ Used in the UI.
 
-_modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack when this effect is active, before the attack is assigned to a target. For example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`. The source is the item or NPC this effect is attached to.
+_modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack with this skill or spell, or when this effect is active, before the attack is assigned to a target. For example, a skill might give a bonus to damage dealt, or an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. The source is the item or NPC this effect is attached to.
 
 _modifyIncomingAttack(attack, source):_ This function is run when a character receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`. The source is the item or NPC this effect is attached to.
 
-_targetEffect(attack, isPrimary, count):_ This function is run when a character performs the attack it belongs to. The attack is assigned to a specific target, has been determined to be successful and any reduction in hits applied (so the target could already be dead at this point!). `isPrimary` note if this is a primary target, while `count` indicates which one it is (the first primary target is 0, the first secondary target is likewise 0).
+_targetEffect(attack, target, isPrimary, count):_ This function is run when an attack is resolved on a target. The attack has been determined to be successful and any reduction in hits applied (so the target could already be dead at this point!). `isPrimary` notes if this is a primary target, while `count` indicates which one it is (the first primary target is 0, the first secondary target is likewise 0).
 
-_getPrimaryTargets(target):_ This function should return an array of all the primary targets. The default just returns the given target. You can use a built in function, `getAll` or `getFoes`, or your own.
+This can be used to apply affects to a target besides just loss of hits, such as adding an active effect.
 
-_getSecondTargets(target):_ This function should return an array of all the primary targets. The default returns an empty array. You can use a built-in function, `getAll`, `getFoes`, getAllBut` or `getFoesBut` (latter do exclude the main target), or your own.
+_getPrimaryTargets(target):_ This function should return an array of all the primary targets. The default just returns the given target. You can use a built-in function, `rpg.getAll` or `rpg.getFoes`, or your own.
 
-_onPrimaryFailure(attack):_ This function will be called for every primary target that is missed. It is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
+_getSecondTargets(target):_ This function should return an array of all the primary targets. The default returns an empty array. You can use a built-in function, `rpg.getAll`, `rpg.getFoes`, `rpg.getAllBut` or `rpg.getFoesBut` (the third and fourth exclude the main target), or your own.
 
-_terminatingScript(item):_ This function will be called when an on-going spell terminates. It can return a string if it has anything to report.
+_onPrimaryFailure(attack):_ This function will be called for every primary target that is missed. For example, it is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
+
+_terminatingScript(item):_ This function will be called when an on-going effect terminates. It can return a string if it has anything to report.
 
 _noTarget:_ If `true`, the parser will not object if the player does not specify a target.
 
-_noWeapon:_ If `true`, then the skill does not use a weapon. This is automatically set to true for spells.
+_noWeapon:_ If `true`, then the skill does not use a weapon. This is automatically set to true for spells. The skill/spell must provide the stats for the attack, specifically "damage" and optionally "offensiveBonus" and "element".
 
 _damage:_ The damage the skill does on a successful hit against primary targets, a string in the usual RPG format (eg "2d6+1"). This is only used if "noWeapon" is `true` (otherwise the damage is taken from the weapon). If "noWeapon" is true, and this is absent, no damage is done (though you could have it done in a function).
 
 _secondaryDamage:_ The damage the skill does on a successful hit against secondary targets, a string in the usual RPG format. If present, this is used regardless of "noWeapon". If absent, no damage is done (though you could have it done in a function).
 
 _automaticSuccess:_ A Boolean; if true the effect is automatically applied, otherwise it only applies if the attack roll is successful.
-
-_ongoing:_ This Boolean indicates if the effect is on-going, lasting a number of rounds, rather than instant.
-
-_duration:_ An integer indicating how many rounds an on-going effect will last.
 
 _incompatibile:_ An array of regular expressions. Any activeEffects on the target that match one of these will be terminated if they match (and the effect is successful). In the above examples, casting _Stoneskin_ will cancel _Steelskin_.
 
