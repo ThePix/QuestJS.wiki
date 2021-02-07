@@ -95,10 +95,10 @@ The second defines a region to the southeast the player cannot go. The border is
 
 ## Exits
 
-We need at least one way for the player to escape the desert. Perhaps the player can enter the tower with "in", and let us suppose there is a bridge over the canyon due east of the origin. To do that we need to go back to the "desert" object, and add an "exits" attribute.
+We need at least one way for the player to escape the desert. Perhaps the player can enter the tower with "in", and let us suppose there is a bridge over the canyon due east of the origin. To do that we need to go back to the "desert" object, and add a "zoneExits" attribute.
 
     createRoom("desert", ZONE(), {
-      exits:[
+      zoneExits:[
         {x:-1, y:3, dir:'in', dest:'inside_tower', msg:'You step inside the tower, and climb the step, spiral staircase to the top.'},
         {x:5, y:0, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
       ],
@@ -107,7 +107,7 @@ We need at least one way for the player to escape the desert. Perhaps the player
       },
     });
 
-The "exits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same as the tower - plus a direction, "dir". You also need to set the destination with "dest", the name of the room the player will go to. The "msg" is the text that will be shown.
+The "zoneExits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same as the tower - plus a direction, "dir". You also need to set the destination with "dest", the name of the room the player will go to. The "msg" is the text that will be shown.
 
 Note that the direction must be all lowercase, the full word, no spaces.
 
@@ -142,7 +142,7 @@ If the zone is big, the chances of the player just stumbling across an item is s
 You can use the default "desc" attribute of the zone, and instead add a "descs" attribute to give a bit more variety to the descriptions as the player moves about the zone. The "descs" attribute is an array of descriptions, each with a rule for when to use it (except the last). Quest will use the first description it finds for which the rule fits. This example has four elements in the array:
 
     createRoom("desert", ZONE(), {
-      exits:[
+      zoneExits:[
         {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
         {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
       ],
@@ -177,7 +177,7 @@ How complicated you make it is up to you. It has the potentially to get very big
 Zones have a built-in map facility, so drawing a map of the zone is trivial; just add a "size" attribute.
 
     createRoom("desert", ZONE(), {
-      exits:[
+      zoneExits:[
         {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
         {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
       ],
@@ -196,7 +196,7 @@ If the borders and features change during play, the MAP command will display the
 If the player can access the map, you have various options for customising it. You can modify various defaults in the zone object.
 
     createRoom("desert", ZONE(), {
-      exits:[
+      zoneExits:[
         {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
         {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
       ],
@@ -229,7 +229,7 @@ You can also add your own SVG elements to the map using the three attributes "ma
 This simple example draws a grey rectangle representing the east-west road.
 
     createRoom("desert", ZONE(), {
-      exits:[
+      zoneExits:[
         {x:-1, y:3, dir:'in', dest:'inside_tower', msg:'You step inside the tower, and climb the step, spiral staircase to the top.'},
         {x:5, y:0, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
       ],
