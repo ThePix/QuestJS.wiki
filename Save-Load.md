@@ -68,12 +68,16 @@ As mentioned, by default only strings, integers, Booleans, string arrays and num
 
 However, rooms are set up to save the "locked" and "hidden" attribute of each exit.
 
-Note that other attributes will get deleted when a saved game is loaded, to "wipe the slate clean" as it were. The only attributes that will not be deleted are those that are functions and those listed in `settings.saveLoadExcludedAtts`. You can add your own custom attributes to the list, as the ZONE template does:
+Note that other attributes will get deleted when a saved game is loaded, to "wipe the slate clean" as it were. The only attributes that will not be deleted are those that are functions and those listed in `settings.saveLoadExcludedAtts` and the items own "saveLoadExcludedAtts" attribute.
+
+You can add your own custom attributes to the list in settings, as the ZONE template does. This is necessary if you have complex data structures, as a ZONE location does for both exits and description, both of which are arrays of dictionaries.
 
 ```
 settings.saveLoadExcludedAtts.push("zoneExits")
 settings.saveLoadExcludedAtts.push("zoneDescs")
 ```
+
+You might find it useful to have an exclusion on an object when you update you game to ensure the data is not deleted when an old save game is loaded, though I must admit I have not done this, so you are kind of on your own here!
 
 Type|Comment
 ---|---
