@@ -4,7 +4,7 @@ _Where to save:_ For security reasons JavaScript cannot save a file to the local
 
 _What to save:_ Quest 5 saves _everything_. When the player loads a saved game, she is really loading a modified version of the original game - just as if she was editing the game. If the author has changed or even deleted his game, it does not matter; the player has everything in the save game. That works great most of the time. Where it fails is if the author updates his game, correcting bugs or extending it. When the player loads up her saved game, the bugs are still there, and the new areas inaccessible.
 
-_No scripts:_ To reduce the security risks, Quest 6 does not allow `eval`. This means you cannot convert a string to a script. As all data is ultimately saved as a string, this means scripts cannot be saved.
+_No scripts:_ To reduce the security risks, Quest 6 does not allow `eval`. This means you cannot convert a string to a script. As all data is ultimately saved as a string, this means scripts cannot be saved. This means the Quest 5 strategy is just not an option.
 
 Quest 6 therefore uses a different approach; just saving certain attributes as required, and then loading them on top of the existing game. If an author modifies his game, that modified game will be used as the basis and the attributes of objects in the new game modified. This is, please note, something of a compromise and there are disadvantages, discussed below.
 
@@ -26,13 +26,13 @@ An object is saved as its name followed by an equals sign followed either by "Ob
 
 If a datum is an object, and has a name attribute, the name is saved as type "qobject".
 
-If the datam is an array and the first element is a string, it is assumed that all the elements are strings, and it is saved as an "array". If the first element is a number, it is assumed that all the elements are numbers, and it is saved as a "numberarray". Other arrays are not saved.
+If the datum is an array and the first element is a string, it is assumed that all the elements are strings, and it is saved as an "array". If the first element is a number, it is assumed that all the elements are numbers, and it is saved as a "numberarray". If it is an array with no elements, it is saved as an "emptyarray". Other arrays are not saved.
 
-If the datam is a number, a string or boolean it is saved as such.
+If the datum is a number, a string or Boolean it is saved as such (an empty string is saved specifically as "emptystring").
 
-Any other objects or values (such as `undefined` or `null`) will not be saved.
+Any other objects or values (such as `undefined` or `null`, or functions, or arrays of object) will not be saved.
 
-The body has the save game, and could be encrypted, but currently is not.Frankly, any playerwanting to cheat can do so via the console, so encrypting is a waste of time.
+The body has the save game, and could be encrypted, but currently is not. Frankly, any player wanting to cheat can do so via the console, so encrypting is a waste of time.
 
 
 # Saving data
@@ -49,7 +49,7 @@ _Therefore objects should be neither created nor destroyed during play._
 
 You can, however, create and destroy clones, as discussed later.
 
-NOTE: If you delete an attribute during play (or set it to `undefined` or `null`), then the attribute will not be saved. When the game is loaded, the original value will not get overwritten. It is therefore best to set an attribute to `false` rather than deleting it.
+NOTE: When an object is retrieved, its existing attributes are removed, except those that are functions, Exits or are listed in `settings.saveLoadExcludedAtts`.
 
 
 # Customising for other attributes
@@ -72,5 +72,3 @@ However, rooms are set up to save the "locked" and "hidden" attribute of each ex
 # Possible issues...
 
 How do we ask the player if she wants to save/load if no command bar?
-
-Can custom save attributes hang around from a previous save? For example, if we save an NPC with an agenda, then later the agenda is deleted, if we save again the old agenda will be saved.
