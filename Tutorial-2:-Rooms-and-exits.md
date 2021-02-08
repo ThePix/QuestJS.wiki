@@ -69,7 +69,7 @@ There are five attributes for rooms that can be given scripts that will run as t
   onExit
 ```
 
-You can also have a function fire when the player uses an exit. Let us create a third room:
+Let us create a third room:
 
 ```javascript
 createRoom("garage", {
@@ -78,24 +78,20 @@ createRoom("garage", {
 });
 ```
 
-Edit the kitchen like this, to illustrate how we can develop the `Exit` object.
+We now want an exit from the kitchen to the garage. We will have it locked, to illustrate how that is done. Exits are not saved when the player saves the game, so we do not set the exit itself to be locked, but instead a flag on the room.
 
 ```javascript
 createRoom("kitchen", {
   desc:'A clean room.',
   west:"lounge",
-  north:new Exit("garage", {
-    locked:true,
-    lockedmsg:"It seems to be locked."
-  }),
+  north:new Exit("garage"),
+  exit_locked_north:true,
   afterEnterFirst:function() {
     msg("A fresh smell here!");
   }
 });
 ```
 
-Here we are giving the exit the name of the destination as usual, but also a dictionary of further options. Using a dictionary to hold options is very useful because you can just put in the ones you are interested in. If later, say in Quest 6.1, more options are added, all your existing exits will still work using their original dictionaries. You will find many functions in Quest 6 will take a dictionary of options.
-
-In this case the exit will sometimes be locked and sometimes unlocked. For now, just try changing the "locked" attribute between `true`and `false` to confirm it works - we will look at unlocking it in the game later.
+The exit will sometimes be locked and sometimes unlocked. For now, just try changing the "locked" attribute between `true` and `false` to confirm it works - we will look at unlocking it in the game later.
 
 Continue to [items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)...
