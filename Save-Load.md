@@ -1,10 +1,10 @@
 There are three big issues with saving and loading...
 
-_Where to save:_ For security reasons JavaScript cannot save a file to the local drive, but can to a special area called "LocalStorage". The alternative is to save to the server, but that then ties it to textadventures.co.uk, and would I guess require some effort on the server.
+_Where to save:_ For security reasons browsers will not allow JavaScript to save a file to the local drive, but it can to a special area called "LocalStorage". The alternative is to save to the server, but that then ties it to textadventures.co.uk, and would I guess require some effort on the server.
 
-_What to save:_ Quest 5 saves _everything_. When the player loads a saved game, she is really loading a modified version of the original game - just as if she was editing the game. If the author has changed or even deleted his game, it does not matter; the player has everything in the save game. That works great most of the time. Where it fails is if the author updates his game, correcting bugs or extending it. When the player loads up her saved game, the bugs are still there, and the new areas inaccessible.
+_What to save:_ Quest 5 saves _everything_. When the player loads a saved game, she is really loading a modified version of the original game - just as if she had editing the original game. If the author has changed or even deleted his game, it does not matter; the player has everything in the save game. That works great most of the time. Where it fails is if the author updates his game - perhaps correcting bugs or extending it. When the player loads up her saved game, the bugs are still there, and the new areas inaccessible.
 
-_No scripts:_ To reduce the security risks, Quest 6 does not allow `eval`. This means you cannot convert a string to a script. As all data is ultimately saved as a string, this means scripts cannot be saved. This means the Quest 5 strategy is just not an option.
+_No scripts:_ To reduce the security risks as perceived by the browser, Quest 6 web pages do no not allow `eval`. This means you cannot convert a string to a script. As all game data is ultimately saved as a string, this means scripts cannot be saved (or more accurately cannot be recovered if they are). This means the Quest 5 strategy is just not an option.
 
 Quest 6 therefore uses a different approach; just saving certain attributes as required, and then loading them on top of the existing game. If an author modifies his game, that modified game will be used as the basis and the attributes of objects in the new game modified. This is, please note, something of a compromise and there are disadvantages, discussed below.
 
@@ -68,7 +68,7 @@ As mentioned, by default only strings, integers, Booleans, string arrays and num
 
 However, rooms are set up to save the "locked" and "hidden" attribute of each exit.
 
-Note that other attributes will get deleted when a saved game is loaded, to "wipe the slate clean" as it were. The only attributes that will not be deleted are those that are functions and those listed in `settings.saveLoadExcludedAtts` and the items own "saveLoadExcludedAtts" attribute.
+Note that other attributes will get deleted when a saved game is loaded, to "wipe the slate clean" as it were. The only attributes that will not be deleted are those that are functions and those listed in `settings.saveLoadExcludedAtts` and the items own "saveLoadExcludedAtts" attribute. That said, if you update your game, objects that are only in the new version will not be altered when a saved game is loaded.
 
 You can add your own custom attributes to the list in settings, as the ZONE template does. This is necessary if you have complex data structures, as a ZONE location does for both exits and description, both of which are arrays of dictionaries.
 
