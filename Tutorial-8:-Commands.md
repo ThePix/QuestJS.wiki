@@ -13,10 +13,10 @@ new Cmd('Charge', {
     {scope:parser.isHeld},
   ],
   default:function(item) {
-    msg("pv:item:'be:true} not something you can charge.", {item:item});
-    return false;
+    msg("pv:item:'be:true} not something you can charge.", {item:item})
+    return false
   },
-});
+})
 ```
 
 What the code does is create a new command, giving it a name and a dictionary of data - just as we do when creating objects. The dictionary has three elements; "regex", "objects" and "default". The "regex" is a regular expression; what Quest matches to the text the player typed. The regular expression has two bits in brackets, "(?:charge|recharge)" and "(.+)"; these are called capture groups, and allow Quest to match against different texts. The first will match either "charge" or "recharge". The second will match anything (the dot indicates any character, the plus indicates one or more of them).
@@ -30,19 +30,19 @@ By default, a command will look for an attribute in the object that is the same 
 So that is our command, but we also need it to be added to the list of commands, so the full code is this:
 
 ```javascript
-commands.push(new Cmd('Charge', {
+commands.unshift(new Cmd('Charge', {
   regex:/^(?:charge|recharge) (.+)$/,
   objects:[
     {scope:parser.isHeld},
   ],
   default:function(item) {
-    msg("pv:item:'be:true} not something you can charge.", {item:item});
-    return false;
+    msg("pv:item:'be:true} not something you can charge.", {item:item})
+    return false
   },
-}));
+}))
 ```
 
-This needs to go in the "data.js" file (I suggest keeping commands together, either at the top or bottom of the file; it just makles it easier to find them when your game gets big).
+This needs to go in the "code.js" file (I suggest keeping commands together, either at the top or bottom of the file; it just makes it easier to find them when your game gets big).
 
 So now we should be able to type CHARGE TORCH, but it will say it cannot be charged. We need to go to the torch and give it its own charge response. We can add this after the "power" attribute (and I am only showing the torch from there downwards):
 
@@ -50,17 +50,17 @@ So now we should be able to type CHARGE TORCH, but it will say it cannot be char
     power:3,
     charge:function() {
       if (game.player.loc != "garage") {
-        msg("There is nothing to charge the torch with here.");
-        return false;
+        msg("There is nothing to charge the torch with here.")
+        return false
       }
       else {
-        msg("You charge the torch - it should last for hours now.");
-        this.power = 20;;
-        return true;
+        msg("You charge the torch - it should last for hours now.")
+        this.power = 20
+        return true
       }
     },
   },
-);
+)
 ```
 
 What the code does is check if this is the garage. It not, it fails. If so, it succeeds, and the power on the torch gets set to 20.
