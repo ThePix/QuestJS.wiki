@@ -32,7 +32,7 @@ Regular expressions are a powerful tool in most modern programming languages (an
 
 There are four parts to the input text, where each part is either an object or not. Looking at the first one, it breaks up like this:
 
-```
+```javascript
 PUT    not object
 HAT    object
 IN TO  not object
@@ -41,7 +41,7 @@ BIG BOX    object
 
 Most commands will alternate like that; in fact Quest will struggle to handle commands without a separator between objects. So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has to match the start of the input text, and a $ at the end. Each of the above parts then goes into brackets, so we end up like this:
 
-```
+```javascript
 /^
 (PUT)
 (HAT)
@@ -52,7 +52,7 @@ $/
 
 For two of those (first and third) we have specific text (PUT and IN TO). Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" by itself must be at the end to ensure the others are tried first.
 
-```
+```javascript
 /^
 (put|place|drop)
 (HAT)
@@ -63,7 +63,7 @@ $/
 
 The other two groups can be anything, so we just put in ".+" to say match to anything (which is represented by the dot) that is at least one character (indicated by the plus sign).
 
-```
+```javascript
 /^
 (put|place|drop)
 (.+)
@@ -74,7 +74,7 @@ $/
 
 We then put that into one line (note where spaces have been added - where the player will type them):
 
-```
+```javascript
 /^(put|place|drop) (.+) (in to|into|in) (.+)$/
 ```
 
@@ -88,13 +88,13 @@ If you are at all unsure of your regular expression, it is a good idea to check 
 
 The `+` is "greedy" - that means it will gobble up as many characters as it can. Occasionally you are better using `+?` which is "non-greedy", it will try to use as few characters as possible. Suppose the command is USE CROWBAR TO SMASH WINDOW, and our regular expression is:
 
-```
+```javascript
 ^(use|using) (.+) (to |)(smash|break|destroy) (.+)$
 ```
 
 As the TO is optional, the first greedy `.+` will grab "CROWBAR TO". The regular expression matches, so javaScript is happy. But there is no CROWBAR TO object, so Quest reported just that. Instead we need:
 
-```
+```javascript
 ^(use|using) (.+?) (to |)(smash|break|destroy) (.+)$
 ```
 
@@ -107,7 +107,7 @@ So when do I need the greedy form? To be honest, I am not sure you ever do!
 
 Now we need to do that array. We have four groups, so the array needs four elements. Each element is a dictionary, i.e., a set of name/value pairs, just like the command itself.
 
-```
+```javascript
 [
   {},
   {},
@@ -118,7 +118,7 @@ Now we need to do that array. We have four groups, so the array needs four eleme
 
 The first and third are easy, we just want to ignore them (by the way, if you want to capture text, it is just the same, but "text" rather than "ignore").
 
-```
+```javascript
 [
   {ignore:true},
   {},
@@ -131,7 +131,7 @@ The other two we need to tell Quest where to look and whether multiple objects a
 
 For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `IsHeldNotWorn`, `isWorn`, `isPresent`, `isHere`, `isReachable` and `isVisible`. Note that these are functions of the parser object:
 
-```
+```javascript
 [
   {ignore:true},
   {scope:parser.isHeld, multiple:true},
@@ -142,7 +142,7 @@ For the "scope" attribute, you need to tell Quest where to look first. Built in 
 
 You can add your own scope testing functions very easily. Here is an example that tests if the item is in a location called "spellbook".
 
-```
+```javascript
 parser.isLearntSpell = function(item) {
   return (item.loc == "spellbook");
 };
@@ -154,7 +154,7 @@ We are telling Quest that "isLearntSpell" is a function, which takes a parameter
 
 There are three types of entries for the "objects" array; ignore, text and object. Here is an example for handling ASK MARY ABOUT THE MURDER that uses all three:
 
-```
+```javascript
     objects:[
       {ignore:true},
       {scope:isHere},
@@ -176,13 +176,13 @@ How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", a
 
 Rather than use "ignore" to tell quest to ignore a capture group, you can alternatively use non-capture groups. These look like capture groups, but have a question mark then a colon after the opening parenthesis. Here is the above regex re-written with non-capturing groups.
 
-```
+```javascript
 ^(?:use|using) (.+?) (to |)(?:smash|break|destroy) (.+)$
 ```
 
 This means the objects array only needs two enries.
 
-```
+```javascript
 [
   {scope:parser.isHeld, multiple:true},
   {scope:parser.isPresent, attName:"container"},
@@ -209,7 +209,7 @@ If the attribute is a string, it will be printed. If it is a function, the funct
 
 Here is the "Look at" command. The "attName" attribute is set to "examine", so if the player tries to examine an object, the object's "examine" attribute will be used (we cannot use "look at" as it has a space in it).
 
-```
+```javascript
   new Cmd('Look at', {
     regex:/^(?:x|look at|examine) (.+)$/,
     attName:'examine',
@@ -221,7 +221,7 @@ Here is the "Look at" command. The "attName" attribute is set to "examine", so i
 
 If the command was called "Examine", we could omit the "attName" attribute:
 
-```
+```javascript
   new Cmd('Examine', {
     regex:/^(?:x|look at|examine) (.+)$/,
     objects:[
@@ -232,7 +232,7 @@ If the command was called "Examine", we could omit the "attName" attribute:
 
 What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This can be a string or it can be a function that returns a string. As a function, this should take a "char" parameter (who is doing the action, usually the player, possibly an NPC), and "item" parameter, and should print a suitable message.
 
-```
+```javascript
   new Cmd('Take', {
     regex:/^(?:take|get|pick up) (.+)$/,
     objects:[
@@ -246,7 +246,7 @@ What happens if an item has no attribute? You need to include a default to handl
 
 This does exactly the same:
 
-```
+```javascript
   new Cmd('Take', {
     regex:/^(take|get|pick up) (.+)$/,
     objects:[
@@ -261,7 +261,7 @@ The advantage of a function is that it can take account of who is doing the acti
 
 Your items can then be set up like this:
 
-```
+```javascript
 createItem("boots", 
   WEARABLE(),
   {
@@ -302,7 +302,7 @@ The most flexible method, this attaches a custom function to the command itself.
 **The 'objects' list of lists**
 
 It takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the player has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
-```
+```javascript
 objects = [
   [teapot, hat, cup],
   [chest],
@@ -310,7 +310,7 @@ objects = [
 ```
 
 Suppose the player types KILL GOBLIN... There would still be a list of lists:
-```
+```javascript
 objects = [
   [goblin],
 ];
@@ -320,7 +320,7 @@ objects = [
 
 We will continue looking at the PUT/IN command. It is a good idea to create a function to do the work, as this will make it easy to add further commands instructing an NPC to do the command. With that in mind, the function needs to be sent the character who is doing it, plus the `objects` list discussed earlier.
 
-```
+```javascript
 function handlePutInContainer(char, objects) {
   var success = false;
   var container = objects[1][0];
@@ -370,7 +370,7 @@ Note that to move the object we use its `moveFromTo` function. For most objects,
 
 The command, then, is just this:
 
-```
+```javascript
   new Cmd('Put/in', {
     regex:/^(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
     objects:[
@@ -389,7 +389,7 @@ The command, then, is just this:
 
 Then we can add a further command to handle instructing an NPC. There are two forms, TELL NPC TO... and NPC,..., so we give it two regular expressions:
 
-```  
+```javascript
   new Cmd('NpcPut/in1', {
     regexes:[
       /^(.+), ?(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
@@ -423,7 +423,7 @@ This is done by setting "npcCmd" to `true`, just as with the first method of jus
 
 We also need to modify the script to handle the case where this is a request to an NPC. Here is an example; the first two lines can be copied into your own command.
 
-```
+```javascript
     const char = extractChar(this, objects)
     if (!char) return FAILED;
     return cmdDamage("fire", char, objects[0], "#### will not burn.");
@@ -435,7 +435,7 @@ The last line does the actual work of the command - or as in this case calling a
 
 Here is the whole command:
 
-```
+```javascript
 new Cmd('Burn', {
   npcCmd:true,
   rules:[cmdRules.isHereRule],
@@ -478,13 +478,34 @@ cmdRules.canPosture
 
 Where the rule fails, an appropriate message is given.
 
+You can make up your own rules too. The example below is for using a spray can. The rule is used to check the can is held. If it is, we can use the "spray" attribute of the target. The rule could also check if the can is empty, and if not, reduce the number of charges (the rules are only run once Quest has determined the target has the right attribute).
+
+
+```javascript
+commands.push(new Cmd('Spray', {
+  regex:/^(?:spray) (.+)$/,
+  rules:[
+    function(cmd, char, item, isMultiple) {
+      if (w.spray_can.loc === char.name) return true
+      return falsemsg(prefix(item, isMultiple) + "{nv:char:do:true} not have the spray can.", {char:char})
+    }
+  ],
+  objects:[
+    {scope:parser.isHere},
+  ],
+  defmsg:"You can't spray that!",
+}))
+```
+
+
 
 # Adding to your game
 
 Once you have a command, you need to add it to the game system. Quest 6 looks for commands in an array called "commands", so it is simply a case of adding your command to that. JavaScript has two functions to do that; `push` adds an item to the end, and `unshift` adds it to the beginning. Usually it will not matter which you use, but if you are overriding an exist command, you need to use `unshift`, so Quest finds it first.
 
 Here is an example where the command is created and added in one go. It overrides the built-in Credits command, so has to use `unshift`.
-```
+
+```javascript
 commands.unshift(new Cmd('HelpCredits', {
   regex:/^(?:credits?|about)$/,
   script:function() {
@@ -497,7 +518,7 @@ commands.unshift(new Cmd('HelpCredits', {
 
 A second example, this one uses an item, and calls a function, `cmdDamage`.
 
-```
+```javascript
 commands.unshift(new Cmd('Burn', {
   npcCmd:true,
   rules:[cmdRules.isHere],
