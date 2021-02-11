@@ -51,6 +51,15 @@ In the example below, the second line has four conditions, the first three are t
 
 You can set a conversation topic to expire after so many turns, by giving it a "countdown" attribute. The countdown starts from when "showTopic" is true. This is useful for responses to earlier conversations; if a character asks the player's opinion on something, it is a bit weird if the player does not answer until the next day. Clearly some care is required to ensure the game does not become unwinnable.
 
+### `show()` and `hide()`
+
+To have a topic become available, use `show()`, to hide it, use `hide()`.
+
+```
+w.Lara_ask_about_flowers.show()
+w.Kyle_destoyed_flowers.hide()
+```
+
 ### Shared topics
 
 Sometimes you have a topic that you want two or more NPCs to have, and it does not really matter which one the player talks to. You can accomplish this by using a custom "belongsTo" function. Let us say the player could ask Toby about the weather as well as Mary
