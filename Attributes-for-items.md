@@ -29,7 +29,7 @@ An alternative name, this is what Quest will match against when the player types
 
 You should capitalise proper names and use lower case otherwise so they are displayed properly.
 
-### `listalias`
+### `listAlias`
 
 This is what is displayed in the pane on the left. It is not used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
 
@@ -109,17 +109,17 @@ This was used at one time where `lang.getName` is now. Originally it made sense 
 
 # Location attributes
 
-Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, use `world.setRoom(char, roomName, dir)` for the player or an NPC, or the `moveToFrom` method described below for other items.
+Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, use `world.setRoom(char, roomName, dir)` for the player or an NPC. For items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
 
 ### `loc`
 
-Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it. Use `moveToFrom` to move items and `setRoom` for the player and NPCs. Use `isAtLoc` to check if an item or character is at a location.
+Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it. Use `moveToFrom` to move items generally, and `setRoom` for the player and NPCs. Use `isAtLoc` to check if an item or character is at a location.
 
-_Only use this attribute to determine an item's location when you are certain it will exist; for a specific item, such as the player, or NPCs._
+_Only use this attribute to determine an item's location when you are certain it will exist; for a specific item._
 
 ### `isAtLoc(room_name, situation)`
 
-Is this object at the given location? Returns a Boolean. By default, this returns true if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
+Is this object at the given location? Returns a Boolean. By default, this returns `true` if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
 
 ```javascript
 createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
@@ -142,7 +142,6 @@ createItem("walls", {
 ```
 
 In fact, for walls you will probably want to flag it as scenery, and in that case your "isAtLoc" function needs to also take account of the situation - the walls are there if the player does EXAMINE WALL, but not if the player does LOOK. The best way to do that is to use "complexIsAtLoc", which will handle the complexities of the situation behind the scenes, and is discussed in the next section.
-
 
 Let us look at the situation attribute in more detail.
 
@@ -203,7 +202,7 @@ For a COUNTABLE item, returns the number at the given location. Otherwise return
 
 Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items currently location if not set, so should be supplied for items that do not use "loc").
 
-If fromLoc is the same as toLoc, nothing happens (i.e., the next three functions will not get called).
+If fromLoc is the same as toLoc, nothing happens (i.e., the three event functions below will not get called).
 
 For the player, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things. For NPCs, there is also `moveWithDescription`.
 
@@ -216,7 +215,7 @@ Moves the given character to the given location. Can also be used to move an NPC
 
 If an item has this function, it will be called after the item is moved.
 
-Note that if this function uses `moveToFrom` to subsequently move the item, you could end up in an endless loop!
+Note that if this function uses `moveToFrom` to subsequently move the item, you could end up in an endless loop! You will need to use "loc" and some care in that situation.
 
 ### `itemTaken(item, count)`, `itemDropped(item, count)`
 
@@ -243,7 +242,7 @@ It can be a good idea to check the value of this attribute in a room description
 The shed is disappointingly empty{if:flashlight:scenery:, apart from a torch in the far corner}.
 ```
 
-By default, items flagged as scenery do not appear in the lists in the side panes. However, setting `settings.showSceneryInSidePanes` to `true` will change that; items will still not appear in the list for rooms, but will appear in the side panes.
+By default, items flagged as scenery do not appear in the lists in the side panes. However, setting `settings.showSceneryInSidePanes` to `true` will change that; items will still not appear in the list for rooms, but will appear in the side panes. This is a good idea if you have no command line in your game.
 
 ### `examine`
 
@@ -258,8 +257,6 @@ msg(prefix(item, isMultiple) + "A funny-looking thing.");
 The second parameter is the character doing the examining. By default that will only ever be the player, so generally this can be ignored.
 
 The function should return `true` to indicate the action was successful.
-
-Note that by default the "examine" attribute will not be saved. If you want it to be saved for a specific item, set "mutableExamine" to true on the item (and make sure the "examine" attribute is a string).
 
 Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if it is a string. You can add it to your own function like this:
 
@@ -325,7 +322,7 @@ createItem("dynamite", TAKEABLE(), {
 
 The function could also be used to remove modifiers.
 
-You can modify the format of the modifiers but adding your own `util.getNameModifiers` function (say in code.js). This version puts them in square brackets, separated by a vertical bar - all the action takes place in the penultimate line.
+You can modify the format of the modifiers by adding your own `util.getNameModifiers` function (say in code.js). This version puts them in square brackets, separated by a vertical bar - all the action takes place in the penultimate line.
 
 ```javascript
 util.getNameModifiers = function(item, options) {
