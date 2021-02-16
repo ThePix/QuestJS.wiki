@@ -1,6 +1,6 @@
 This is a collection of general notes to be aware of while creating your game.
 
-### `w`
+### The `w` object
 
 In Quest 6 all items and locations belong to the `w` object. This means you need to prefix the object's name with `w.` when you want to refer to it specifically - but not if you have a reference to it.
 
@@ -34,4 +34,28 @@ The way data is saved has some important implications. Full details are [here](h
 * Attributes on exits are not saved
 * Most attributes that are not saved will get deleted on reload (but not all, for example exits and functions)
 
+### Testing equality
 
+In Quest 5 if you want to cmpare to things to see if they are the same, you just use the equals sign.
+
+```
+if (obj.name = 'Kyle') {
+  msg("Hi, Kyle.")
+}
+```
+
+If JavaScript (and indeed most modern languages) you have to use two.
+
+```
+if (obj.name == 'Kyle') {
+  msg("Hi, Kyle.")
+}
+```
+
+That said, JavaScript will try to coerce the type, so you can get some funny results, it will consider `0` to be equal to `false` and `"123"` to be equal to `123`, and it is generally better to prevent it doing so by using _three_ equals signs.
+
+```javascript
+if (obj.name === 'Kyle') {
+  msg("Hi, Kyle.")
+}
+```
