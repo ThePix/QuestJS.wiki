@@ -16,6 +16,7 @@
 
 # Quest Basics
 
+* [General](https://github.com/ThePix/QuestJS/wiki/General-notes)
 * [Settings](Settings)
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms and exits](Attributes-for-rooms-and-exits)
