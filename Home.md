@@ -8,7 +8,7 @@ The Quest system has been around for twenty years. Quest 6 draws on that experie
 
 What makes Quest 6 different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
 
-**Games run in the browser.** Everyone has a web browser, which means everyone already has all the software they need to run your game.Players can save their game progress on their own PCs to "localStorage". Compared to Quest 5 (and most other systems too):
+**Games run in the browser.** Everyone has a web browser, which means everyone already has all the software they need to run your game. Players can save their game progress on their own PCs to "localStorage". Compared to Quest 5:
 
 * As games run on the player's PC there is no lag and no time-out
 * Games can be easily uploaded to any web site (as well as textadventures.co.uk)
@@ -17,7 +17,7 @@ What makes Quest 6 different to earlier versions of Quest is that it is written 
 
 Quest 6 (like Quest 5) is open source.
 
-If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet!
+If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet! That said, because Quest 6 has already all the hard work, you will only need to a small bit of JavaScript to get going, and to create great games.
 
 
 ### What does Quest 6 code look like?
@@ -53,9 +53,9 @@ createItem("hat", WEARABLE(), {
 })
 ```
 
-If you want to do complicated stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do.
+If you want to do complex stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do.
 
-Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) if you want to look further.
+Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) if you want to see more.
 
 If you want to see what games look like:
 
