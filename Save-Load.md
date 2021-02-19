@@ -68,7 +68,7 @@ As mentioned, by default only strings, integers, Booleans, string arrays and num
 
 However, rooms are set up to save the "locked" and "hidden" attribute of each exit.
 
-Note that other attributes will get deleted when a saved game is loaded, to "wipe the slate clean" as it were. The only attributes that will not be deleted are those that are functions and those listed in `settings.saveLoadExcludedAtts` and the items own "saveLoadExcludedAtts" attribute. That said, if you update your game, objects that are only in the new version will not be altered when a saved game is loaded.
+Note that other attributes will get deleted when a saved game is loaded, to "wipe the slate clean" as it were. The only attributes that will not be deleted are those that are functions or exits, and those listed in `settings.saveLoadExcludedAtts` and the item's own "saveLoadExcludedAtts" attribute. That said, if you update your game, objects that are only in the new version will not be altered when a saved game is loaded.
 
 You can add your own custom attributes to the list in settings, as the ZONE template does. This is necessary if you have complex data structures, as a ZONE location does for both exits and description, both of which are arrays of dictionaries.
 
@@ -79,14 +79,13 @@ settings.saveLoadExcludedAtts.push("zoneDescs")
 
 You might find it useful to have an exclusion on an object when you update you game to ensure the data is not deleted when an old save game is loaded, though I must admit I have not done this, so you are kind of on your own here!
 
+An exclusion can be a regular expression or a string. You can also give an object a custom `saveLoadExclude` function for full control (the base version is in _defaults.js, and you are probably best copying that and then editing as required).
+
 Type|Comment
 ---|---
 Standard|Standard attribute types are saved
 Functions|Function attributes are not changed
-Exclusions|Attributes that are listed in `settings.saveLoadExcludedAtts` are not changed
+Exits|Exit attributes are not changed (this is determined by their type, not their name)
+Exclusions|Attributes that are listed in `settings.saveLoadExcludedAtts` or the item's `saveLoadExcludedAtts` attribute are not changed
 Other|Any other attribute will get deleted
 
-
-# Possible issues...
-
-How do we ask the player if she wants to save/load if no command bar?
