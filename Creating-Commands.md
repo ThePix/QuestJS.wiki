@@ -148,6 +148,8 @@ parser.isLearntSpell = function(item) {
 };
 ```
 
+_This must be before the command in your file (or in an earlier file). If it is not you will see "WARNING: No scope (or scope not found) in command GovernWorld" in the console, as `parser.isLearntSpell` will be `undefined` when the scope is set._
+
 We are telling Quest that "isLearntSpell" is a function, which takes a parameter "item". The function returns true if `item.loc`, the name of the location of the item, is equal to "spellbook". Note that when testing if two things are equal you need to use three equals signs.
 
 ### Further options for the "objects" array
