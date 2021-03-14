@@ -88,6 +88,46 @@ Alternatively, you can download fonts from [Google](https://fonts.google.com/) i
 Paste it into the top of the style.css file, and you are good to go.
 
 
+### Dialogue
+
+To highlight speech, and perhaps differentiate between different speakers, you can put spoken text inside a `dialogue` directive, which will also add quotation marks.
+
+This has three modes. All of these put quote marks around the text for you. By default single quotes are used, but you can modify to your liking in the settings. For French style, for example, it would look like this.
+
+```
+settings.openQuotation:"<<",
+settings.closeQuotation:">>",
+```
+
+#### Dialogue with a class
+
+If the first parameter starts with a dot, this is taken as a CSS class, and this will be applied to the rest of the parameters. In this example the class "my-css-class" is used. If the class does not exist, the text will appear, but no styling will be applied.
+
+```
+"Kyle says; {dialogue:.my-css-class:Hello!}"
+```
+
+#### Dialogue specified
+
+In the second mode, you specify the styling in the directive. For the first parameter, if it includes "i", the text will be in italic, if there is a "b" it will be in bold, if a "u" it will be underlined. The second parameter is the colour, which can be any HTML colour. These two examples both set the text to be cyan; the second also sets it to be italic and bold.
+
+```
+"Kyle says; {dialogue::cyan:Hello!}"
+"Kyle says; {dialogue:ib:#00ffff:Hello!}"
+```
+
+#### Dialogue by object
+
+You can also associate the styling with an object; this allows you to consistently colour-code the NPCs in your game. To do this, specify a parameter, and Quest will use its "dialogueStyle" to get the styling, which must be is the standard CSS format. In this example, Kyle's "dialogueColour" is set to magenta, Lara's to orange and italic. The text is then set to use the object set to "char" in the parameters.
+
+```
+w.Kyle.dialogueStyle= 'color:#ff00ff;'
+w.Lara.dialogueStyle= 'color:orange;font-style:italic;'
+msg("Kyle says; {dialogue:char:Hello!}", {char:w.Kyle})
+msg("{dialogue:char:And hello to you!} replies Lara.", {char:w.Lara})
+```
+
+
 
 ### Exotic alphabets
 
