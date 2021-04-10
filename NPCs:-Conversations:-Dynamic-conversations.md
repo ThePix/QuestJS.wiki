@@ -134,7 +134,7 @@ function showSidePaneOptions(item, options, fn) {
 }
 ```
 
-Finally you need to set up some styles. These have to go in style.css. Once you have the system working, you may want to modify the styles to suit your game.
+Finally you need to set up some styles. These have to go in style.css. Once you have the system working, you may want to modify the styles to suit your game. If the list appears in plain text underneath the inventory, the styles are wrong; check [here](https://github.com/ThePix/QuestJS/wiki/Styling) to ensure you are using a CSS file.
 
 ```javascript
 #sidepane-menu {
