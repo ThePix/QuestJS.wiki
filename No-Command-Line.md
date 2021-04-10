@@ -99,3 +99,15 @@ for (let el of newCmds) {
 
 For the item, you just add the relevant button. For the strange machine, give it a "pressbutton" attribute (all lowercase, no spaces). For the computer console, "assigncrew" and "contactplanet", and our NPC needs an "assist" attribute.
 
+### Scenery items
+
+Sometimes items the player can interact with are mentioned in the room description, and it looks clumsy to then list them. With text input this would be a scenery item, and would not appear in the side pane, but if there is no text input that would prevent the player interacting with it. We need to preven the item appearing in the room description, but still appear in the side pane list.
+
+This can be done through the isAtLoc function, which will return a result taking account of what it is to be used for. If the item is in the room, we want Quest to think it is here for the parser and side pane, but not otherwise. Here is a simple example.
+
+```
+  isAtLoc:function(loc, situation) {
+    if (situation !== world.PARSER && situation !== world.SIDE_PANE) return false
+    return loc === game.player.loc
+  },
+```
