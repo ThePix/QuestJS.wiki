@@ -129,11 +129,12 @@
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
-* [Changing the player character](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
+* [Changing the player point-of-view](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
 * [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
 * [Parser functions and other attributes](https://github.com/ThePix/QuestJS/wiki/Parser-functions-and-other-attributes)
 * [Debugging](Debugging) (trouble-shooting)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
+* [Third of first person](https://github.com/ThePix/QuestJS/wiki/Third-or-first-person)
 
 # Reference
 
