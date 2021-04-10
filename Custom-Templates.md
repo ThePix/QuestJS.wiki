@@ -175,3 +175,12 @@ const createCupAndSaucer = function(desc, loc) {
   createItem("saucer_" + desc, {examine:'A ' + desc + ' saucer.', loc:loc})
 }
 ```
+
+It might also be worth considering if you need multiple objects - could you fake it with just one? If you have the same bed in seventeen hotel rooms, one way to handle it would be to have one bed that has an "isAtLoc" function that returns true if the current room is flagged as a hotel room.
+```
+  isAtLoc:function(loc, situation) {
+    if (typeof loc !== "string") loc = loc.name
+    return w[loc].hotelRoom && situation === world.PARSER; 
+  },
+```
+This does get more complicated if the item can change state. For a wardroibe, which can be open or closed, and have stuff inside it, this is not going to work.
