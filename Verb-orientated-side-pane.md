@@ -145,6 +145,10 @@ settings.verbItemClick = function(verb, item) {
 
 ### Some Issues
 
+#### Verbs
+
+You will need to make sure your items have the right verbs. Quest will set some of these from the templates you give to an item. It will also add "Use" to any item with a "use" attribute. Do not give your items their own "getVerbs" function as it will mess up the existing system. Inside, use the "verbFunction", which is described [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line#displaying-verbs).
+
 #### Talk to
 
 Note that by default TALK TO is disabled; if you want it to work as a verb, add this:
