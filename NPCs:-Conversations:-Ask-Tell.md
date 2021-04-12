@@ -46,7 +46,9 @@ action|either "tell" or "ask"
 
 The last entry has no "test"; this is the default that gets used when all else fails. Note that it has "failed" set to true, so this will count as a failed turn to the player.
 
-It would be possible to add new topics as the game progresses, but currently they would not be saved with the game when the player does SAVE. A better way is to test the game progress in the "test" function. In the example below, another option has been added; this will be used if the text matches _and_ the garden has been fixed. If the garden has not been fixed, it will fall through to the next option.
+While it is technically possible to add new topics as the game progresses, they would not be saved with the game when the player does SAVE, so this should not be done.
+
+A better way is to test the game progress in the "test" function. In the example below, another option has been added; this will be used if the text matches _and_ the garden has been fixed. If the garden has not been fixed, it will fall through to the next option.
 
 A counter has also been added, together with another entry, so there is less repetition (and this also has a "script"). The regular expression in the first option has been expanded so it will match "house" or "home".
 
@@ -140,11 +142,11 @@ You may want responses to vary depending on the state of the game. Just add the 
     },
 ```
 
-Note that the second does not test the condition; Quest will only find it if the condition in the first is false. You could add as many conditions as you like, but it is a good idea to have a default fallback with no conditions.
+Note that the second does not test the condition; Quest will only find it if the condition in the first is false. You could add as many conditions as you like, but it is a good idea to have a default fall-back with no conditions.
 
 ### Topics
 
-The player can use the TOPICS command to see some suggested topics for a character (typing TOPICS on its own gives a message say if needs to target a character).
+The player can use the TOPICS command to see some suggested topics for a character (typing TOPICS on its own gives a message say it needs to target a character).
 
 > TOPICS FOR KYLE
 > TOPIC LARA
