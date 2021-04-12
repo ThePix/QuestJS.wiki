@@ -10,7 +10,7 @@ The next issue is responding to a phrase. The player could type _anything_; how 
 
 Responses are held in an array for each NPC called "sayResponses". Each entry is itself a dictionary, with a "regex" that will be matched against what the player typed, a "response", a function that runs if there is a match, and an optional "id" (this will be remembered when the response is used, and the system will know not to use it again).
 
-Here is an example, with each one response, which will be used if the player types SAY HI or SAY HELLO.
+Here is an example for an NPC, Lara, with just one response, which will be used if the player types SAY HI or SAY HELLO.
 
 ```javascript
     sayResponses:[
