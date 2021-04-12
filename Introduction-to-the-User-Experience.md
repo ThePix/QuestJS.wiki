@@ -12,13 +12,13 @@ Before releasing your game, you should consider if all these are applicable to t
 
 The command bar is the traditional input method for interactive fiction. It offers the most flexibility to the player, creating a great sense (or illusion at least) of freedom. At the same time, this puts extra demands on the creator, as she has to anticipate all reasonable commands. If an object is mentioned in a room description, many players will expect to be able to look at it. You will also need to think of all possible synonyms for objects and verbs.
 
-However, if you decide to turn off the command bar, you need to address the limitations of hyperlinks and the game panes. By default, they can only handle moving the player to another room and simple VERB OBJECT commands. How will the player do stings like LOOK, WAIT, PUT BALL IN SACK and ATTACK ORC WITH FIREBALL?
+However, if you decide to turn off the command bar, you need to address the limitations of hyperlinks and the game panes. By default, they can only handle moving the player to another room and simple VERB OBJECT commands. How will the player do stings like SAVE, PUT BALL IN SACK and ATTACK ORC WITH FIREBALL?
 
 ### Game panes
 
 Quest supports a series of panes in a vertical panel to the right or left of the main text. They give a very different feel to a game. Firstly nothing is hidden. The compass also gives a quick indication of what exits are available, the inventory lists tell the player exactly what objects can be used at any moment.
 
-Secondly, the player is restricted to just a handful of possible actions at any moment. On the plus side, this makes game creation easier.
+Secondly - if there is no text input - the player is restricted to just a handful of possible actions at any moment. On the plus side, this makes game creation easier.
 
 ### Hyperlinks
 
@@ -53,5 +53,5 @@ If you choose to have the command bar in addition to either hyperlinks or the ga
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds) You can add one-off and ambient sounds very easily.
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map) Quest 6 has two map systems, this page introduces them.
 * [Node-based maps](https://github.com/ThePix/QuestJS/wiki/Node-based-Maps) A set of shapes, liked by lines showing exactly where the player can go.
-* [Image-based maps](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps) A single image map, with the player's currect position indicated.
+* [Image-based maps](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps) A single image map, with the player's current position indicated.
 * [Adding a playing board](Showing-a-board) A game board... well, it might be useful.
