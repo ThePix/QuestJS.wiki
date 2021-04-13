@@ -145,6 +145,14 @@ settings.verbItemClick = function(verb, item) {
 
 ### Some Issues
 
+#### No text input
+
+If you want to disable the text prompt, add this to settings.js:
+
+```
+settings.textInput = false
+```
+
 #### Verbs
 
 You will need to make sure your items have the right verbs. Quest will set some of these from the templates you give to an item. It will also add "Use" to any item with a "use" attribute. Do not give your items their own "getVerbs" function as it will mess up the existing system. Inside, use the "verbFunction", which is described [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line#displaying-verbs).
@@ -165,18 +173,57 @@ Quest 6 assumes you look at people, rather than examine them. This means that yo
 settings.verbs = ['Look at', 'Take', 'Drop', 'Push', 'Talk to', 'Open']
 ```
 
-Then change the items to use "Look at" rather than examine. This is easily done by changing the language settings. This needs to be done in a different file, as the language object does not exist when settings.js is run. You can put it in data.js, for example:
+Then change the items to use "Look at" rather than examine. This is easily done by changing the language settings. This needs to be done in a different file, as the language object does not exist when settings.js is run. You can put it in code.js, for example:
 
 ```
 lang.verbs.examine = "Look at"
 ```
 
+#### Multi-verbs!
+
+How about combining open and close? They are mutually exclusive, and t will keep the list of verbs short. The list now looks like this:
+
+```
+settings.verbs = ['Look at', 'Take', 'Drop', 'Push', 'Talk to', 'Open/close']
+```
+
+As with did with examine, we need to change the display verbs so when a container is open or close it gives a verb that matches what we have in the list above. So we should now have this in code.js.
+
+```
+lang.verbs.examine = "Look at"
+lang.verbs.open = "Open/close"
+lang.verbs.close = "Open/close"
+```
+
+We also need a new command that responds to OPEN/CLOSE BOX.
+
+```
+commands.unshift(new Cmd('OpenOrClose', {
+  regex:/^open\/close (.+)$/,
+  objects:[
+    {scope:parser.isPresent, attName:"open"},
+  ],
+  script:function(objects) {
+    const o = objects[0][0]
+    if (o.closed) {
+      return o.open(false, game.player) ? world.SUCCESS : world.FAILURE
+    }
+    return o.close(false, game.player) ? world.SUCCESS : world.FAILURE
+  },
+}))
+```
+
+This is going to match open/close (note the back-slash in the regular expression to escape the slash). The scope tells Quest to consider any item present - held or here - and to prioritise items with an "open" attribute.
+
+The script checks if the item is already opened or closed and calls the appropriate attribute. The attributes are sorted out in the standard OPENABLE and CONTAINER templates.
+
 
 ### Summary
 
-At the end of all that, you should have the following code in settings.js (your list of verbs might be different):
+At the end of all that, you should have the following code in settings.js:
 
 ```
+settings.textInput = false
 settings.noTalkTo = false
 settings.styleFile = 'style'
 settings.inventoryPane = []
@@ -219,10 +266,27 @@ settings.verbItemClick = function(verb, item) {
 }
 ```
 
-You should have this in a different .js file:
+You should have this in a different .js file, I suggest code.js:
 
 ```
 lang.verbs.examine = "Look at"
+lang.verbs.open = "Open/close"
+lang.verbs.close = "Open/close"
+
+
+commands.unshift(new Cmd('OpenOrClose', {
+  regex:/^open\/close (.+)$/,
+  objects:[
+    {scope:parser.isPresent, attName:"open"},
+  ],
+  script:function(objects) {
+    const o = objects[0][0]
+    if (o.closed) {
+      return o.open(false, game.player) ? world.SUCCESS : world.FAILURE
+    }
+    return o.close(false, game.player) ? world.SUCCESS : world.FAILURE
+  },
+}))
 ```
 
 And this in your style.css file:
@@ -237,8 +301,6 @@ And this in your style.css file:
   border-radius: 2px;
   cursor: pointer;
 }
-
-
 
 #sidepane-menu {
   position: fixed;
