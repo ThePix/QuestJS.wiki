@@ -26,7 +26,7 @@ settings.startingDialogAlt = function() {
 
 The first three are simple; they set the title and size of the dialogue box.
 
-The fourth, `settings.startingDialogHtml` is the HTML code for all the widgets and everything else seen in the dialogue. Here is the code for our simple example:
+The fourth, `settings.startingDialogHtml` is the HTML code for all the widgets and everything else seen in the dialogue. Here is the code for our simple example. I find it easier to build up long strings in steps, but you could do this in one very long line.
 
 ```javascript
 settings.startingDialogHtml = '<p>Name: <input id="namefield" type="text" value="Zoxx" /></p>';
@@ -37,7 +37,7 @@ settings.startingDialogHtml += '<p>Job:<select id="job"><option value="fighter">
 
 The last three settings are functions that run at certain times. `settings.startingDialogOnClick` will run when the player clicks the okay button, so needs to get the data from the form, and apply it to your game. `settings.startingDialogInit` is optional; if present is will run when the dialogue is set up.
 
-The `settings.startingDialogAlt` is also optional and is run when `startingDialogEnabled` is `false`. Iy is useful when testing to disable the dialogue, and use this to set some default values.
+The `settings.startingDialogAlt` is also optional and is run when `startingDialogEnabled` is `false`. It is useful to disable the dialogue when you are developing your game; you can use this to set some default values.
 
 Here is an example of `settings.startingDialogOnClick` that will collect the data from the above HTML.
 
@@ -126,9 +126,9 @@ Then we set up the sliders (none for wealth). The values need to be saved somewh
 
 # Delayed Dialogue
 
-By default, the dialogue will display immediately. You might want to delay it until you have set the scene. This is not handled a little differently.
+By default, the dialogue will display immediately. You might want to delay it until you have set the scene. This is handled a little differently.
 
-The first difference is that `settings.startingDialogEnabled` must be false (or not set), as we do not want the dialogue at the start. However, we do need to set it true later, specifically in `settings.startingDialogOnClick`, to prevent the set-up functions running a second time (it has to be in `settings.startingDialogOnClick`, and if you several dialogues, it needs to be done every time, as the code the calls `settings.startingDialogOnClick` sets it to `false` just before hand, and you need to over-ride that).
+The first difference is that `settings.startingDialogEnabled` must be false (or not set), as we do not want the dialogue at the start. However, we do need to set it true later, specifically in `settings.startingDialogOnClick`, to prevent the set-up functions running a second time (it has to be in `settings.startingDialogOnClick`, and if you have several dialogues, it needs to be done every time, as the code the calls `settings.startingDialogOnClick` sets it to `false` just before hand, and you need to over-ride that).
 
 You will need to call `settings.setUpDialog()` when you want the dialogue to appear. This example uses the `trigger` function so the dialogue is shown after the `wait` has ended.
 
