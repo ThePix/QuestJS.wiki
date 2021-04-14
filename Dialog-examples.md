@@ -80,11 +80,11 @@ A slightly different version, this uses an arrays of dictionaries for the rows (
 
 ```javascript
   const designs = [
-  { name:'Short',text:'A far too short dress'},
+  { name:'Short',text:'A rather short dress'},
   { name:'Long',text:'A long flowing glow, with a tight waist and open back.'},
   ]
-  const locations = ['Black', 'White', 'Blue', 'Red', 'Green', 'Yellow', 'Purple', 'Plaid', 'Paisley', 'Tartan']
-  table("Select a Dress", locations, designs, function(col, row) {
+  const colours = ['Black', 'White', 'Blue', 'Red', 'Green', 'Yellow', 'Purple', 'Plaid', 'Paisley', 'Tartan']
+  table("Select a Dress", colours, designs, function(col, row) {
     log('Dress selected: ' + col + ', ' + row)
   })
 ```
