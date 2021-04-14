@@ -4,11 +4,9 @@ _Menus and other input functions work rather differently to `wait`. This is nece
 
 ### Menus
 
-Quest 6 offers three menus (a fourth is discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations#-or-something-else)). Use `showMenu` to display a list of hyperlinks, one per menu option; the player can click on a hyperlink to select it. Or use `showMenuWithNumbers` for hyperlinks but also allow the player to type a response. Alternatively, the `showDropDown` function displays the options in a dropdown list. This may work better for long lists, but perhaps does not look as good.
+Quest 6 offers four options for menus. I would recommend picking just one for your game and sticking with it, but you can use them all in one game.
 
-We will continue to look at `showMenu`, but everything applies also to `showMenuWithNumbers` and `showDropDown`; they are fully interchangeable.
-
-The function takes three parameters, the title as a string, the options as an array and the function to run when a selection is made.
+Use `showMenu` to display a list of hyperlinks, one per menu option; the player can click on a hyperlink to select it. The function takes three parameters, the title as a string, the options as an array and the function to run when a selection is made.
 
 ```javascript
 showMenu('What is your favourite color?', ['Blue', 'Red', 'Yellow', 'Pink'], function(result) {
@@ -16,9 +14,9 @@ showMenu('What is your favourite color?', ['Blue', 'Red', 'Yellow', 'Pink'], fun
 });
 ```
 
-The function has a parameter, result. This is the string the player selected.
+The call-back function has a single parameter, result. This is the string the player selected.
 
-In the example, each option in the array is a string, but objects can also be included. In this example, three objects and a string are available to be chosen. The function checks the type of `result` to decide how to handle it.
+In the example above, each option in the array is a string, but objects can also be included. In the next example, three objects and a string are available to be chosen. The function checks the type of `result` to decide how to handle it.
 
 ```javascript
     showMenu("What object?", [w.book, w.coin, w.Kyle, 'None of them'], function(result) {
@@ -57,13 +55,49 @@ createItem("phone", TAKEABLE(), {
 })
 ```
 
-Note that the player cannot ignore a menu. Quest 5 allowed the player to just do something else, and the menu would disappear. In Quest 6, if a menu is displayed, one option must be selected. You may want to give the player the option to do nothing therefore, as in the example above.
+#### With numbers
 
-Note also that menus may not work properly in the "intro" or "setup" functions, and are best avoided at the start of your game. If you want to do some sort of character creation you are better served by a dialogue box.
+Use `showMenuWithNumbers` for hyperlinks but with numbers. This allows the player to type a response, rather than clicking. This works exactly the same as `showMenu`.
+
+#### Dropdown menu
+
+Alternatively, the `showDropDown` function displays the options in a dropdown list. This may work better for long lists, but perhaps does not look as good. The player cannot type an answer, but can select using arrows on the keyboard, as well as with the mouse. Again, this works exactly the same as `showMenu`.
+
+#### Dialog menu
+
+The fourth option is similar, but does have a couple of differences (see also [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations#-or-something-else)). The `showMenuDiag` function will display your menu in it own panel, next to the side pane, assuming that is on the left. This takes the menu out of the text, and to my mind is best for when the player is interacting through the side pane, rather than the text input.
+
+This example shows the first difference - you have to remove the dialog in your call-back function. Obviously you also need to be using the `showMenuDiag` function.
+
+```javascript
+  showMenuDiag('What is your favourite color?', ['Blue', 'Red', 'Yellow', 'Pink'], function(result) {
+    $('#sidepane-menu').remove()
+    msg("You picked " + result + ".");
+  });
+```
+
+Because we are taking the player away from the text, it can be helpful to give a bit of explanation. The first parameter can, therefore, be a dictionary, rather than just a string, with entries "title" and "text". This example illustrates that
+
+```javascript
+  showMenuDiag({
+    title:'Colour', 
+    text:'What is your favourite color? This has no real effect on the game but is nice background.<br/>Or maybe not...'
+  }, ['Blue', 'Red', 'Yellow', 'Pink'], function(result) {
+    $('#sidepane-menu').remove()
+    msg("You picked " + result + ".");
+  });
+```
+
+#### Notes
+
+Note that the player cannot ignore a menu. Quest 5 allowed the player to just do something else, and the menu would disappear. In Quest 6, if a menu is displayed, one option must be selected. You may want to give the player the option to do nothing therefore, as in the earlier example above.
+
+Note also that menus may not work properly in the "intro" or "setup" functions, and are best avoided at the start of your game. If you want to do some sort of character creation you are better served by a dialogue box, as discussed [here](https://github.com/ThePix/QuestJS/wiki/Character-Creation).
+
 
 ### Yes or No?
 
-There are two functions, `showYesNoMenu` and `showYesNoDropDown` that are really just short-cuts to the above functions using built in arrays.
+There are three functions, `showYesNoMenu`, `showYesNoMenuWithNumbers` and `showYesNoDropDown` that are really just short-cuts to the above functions using built in arrays.
 
 ```javascript
 showYesNoMenu("Are you sure?", function(result) {
@@ -71,11 +105,12 @@ showYesNoMenu("Are you sure?", function(result) {
 })
 ```
 
+
 ### Text input
 
 You may also want to ask an open ended question. Quest 6 has the `askQuestion` function. This simply prints the question, then passes a function to the parser. When the player next types something, the text goes to the function, and the parser ignores it.
 
-This means that text input only works if the game is set up for text input.
+This means that text input only works if the game is set up for text input, though it should be possible to enable text input before hand, and then disable it after.
 
 ```javascript
 askQuestion("What colour?", function(result) {
