@@ -36,6 +36,7 @@
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-Commands)
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
 * [Complex commands](Creating-Commands)
+* [More on commands](https://github.com/ThePix/QuestJS/wiki/More-on-commands)
 * [Modifying existing commands](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands)
 * [Note on command results](Command-results)
 * [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
