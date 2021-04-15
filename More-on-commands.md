@@ -1,5 +1,3 @@
-More on Commands
-
 There are a lot of options available to you when you create a command - so many that it may be over-whelming at first. This page presents some of the more obscure points.
 
 # Regular Expressions
