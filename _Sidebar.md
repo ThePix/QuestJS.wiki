@@ -94,6 +94,7 @@
 * [Hyperlinks](https://github.com/ThePix/QuestJS/wiki/Hyperlinks)
 * [Responsive games](https://github.com/ThePix/QuestJS/wiki/Responsive-Games)
 * [Character Creation](Character-Creation)
+* [Other example dialogs](https://github.com/ThePix/QuestJS/wiki/Dialog-examples)
 * [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
 * [Youtube Video](https://gist.github.com/KVonGit/7934e8a7a6ac26fd7edcd6dda7f0bc04) (Contribution by KV)
