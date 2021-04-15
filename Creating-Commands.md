@@ -84,23 +84,6 @@ We then put that into one line (note where spaces have been added - where the pl
 If you are at all unsure of your regular expression, it is a good idea to check it. You can do that online [here](https://regex101.com/). Put your regular expression in the top (everything except the slashes at either end), and then type the commands that should - and should not - match it. It will tell you exactly what gets put in each capture group too.
 
 
-#### A Note About Non-greedy
-
-The `+` is "greedy" - that means it will gobble up as many characters as it can. Occasionally you are better using `+?` which is "non-greedy", it will try to use as few characters as possible. Suppose the command is USE CROWBAR TO SMASH WINDOW, and our regular expression is:
-
-```javascript
-^(use|using) (.+) (to |)(smash|break|destroy) (.+)$
-```
-
-As the TO is optional, the first greedy `.+` will grab "CROWBAR TO". The regular expression matches, so javaScript is happy. But there is no CROWBAR TO object, so Quest reported just that. Instead we need:
-
-```javascript
-^(use|using) (.+?) (to |)(smash|break|destroy) (.+)$
-```
-
-Now the `.+?` is non-greedy, so only grabs "APPLE". This still gives a regular expression match, but now quest has CROWBAR to match to an object. If your wildcard is before an optional word, always use the non-greedy form.
-
-So when do I need the greedy form? To be honest, I am not sure you ever do!
 
 
 ### The "objects" array
