@@ -1,4 +1,8 @@
-For my own peace of mind, I have developed a _unit testing_ regime. This comprises a game that includes every feature, together with a command, TEST, which sends a series of commands to the parser, and checks what we get back is what is expected. This means that if I discover a better way to do something or add a new feature, after I have implemented it I can run all the tests and make sure everything works as it should. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions, templates or commands.
+For my own peace of mind, I have developed a _unit testing_ regime. Unit testing is testing each unit of your software to ensure it does what you expect it to do. To make this as easy as possible, the testing process is usually automated so you just click a button, and the system runs all your tests, reporting at the end which, if any, failed. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions, templates or commands.
+
+For the development of QuestJS, I created a game specifically for this purpose (it is in this repository as "game-eg"). It has pretty much every feature in the game, so is not very coherent as a game, but does allow he to check everything works. This means that if I discover a better way to do something or add a new feature, after I have implemented it I can run all the tests and make sure everything works as it should, and I have not inadvertently broken some other part of the system. 
+
+For you own game, you would add a single file to your game folder, tests.js, and put all the tests in there.
 
 _Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source. In the long run it is definitely worthwhile for complicated games._
 
@@ -25,7 +29,7 @@ test.tests = function() {
 }
 ```
 
-The `test.title` function just says what this section of the tests is. If you get an error, Quest will report which test number in which section was at fault, so the title is just a way to find the failing test faster.
+The `test.title` function just says what this section of the tests is. If you get an error, Quest will report which test number in which section was at fault, so the title is just a way to find the failing test faster. I suggest no more than ten tests in a section, but it is up to you.
 
 The `test.start` function does that, but it also resets your game back to its initial state. There are a couple of issues to be aware. The tests use the standard Quest save/load system. When the tests start, a save game is created (the name is set in `test.saveFilename` and defaults to "unit-test-save-file"). This means that the `test.start` function only resets to whatever the game state was when the tests were run - so you should always reload the page, and then run the tests immediately.
 
@@ -52,7 +56,7 @@ Web pages do not always display text exactly - for example two spaces together w
   test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",], true);
 ```
 
-This will compare each dissimilar string character by character, and tell you the ASCII code and position where they are different (in the console window, to F12 to see). If the first difference is due to character number 32, that is an extraneous space character. Count along the string to that position to find it.
+This will compare each dissimilar string character by character, and tell you the ASCII code and position where they are different (in the console window, so F12 to see). If the first difference is due to character number 32, that is an extraneous space character. Count along the string to that position to find it.
 
 As an alternative, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
 
@@ -68,7 +72,7 @@ To handle a menu, you must first set `test.menuResponseNumber` to the number of 
 
 ### test.assertEqual
 
-It is probably more important to test functions and other code. In this case, use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
+It is probably more important to test functions and similarcode. In this case, use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
 
 This example tests a custom text processor directive that returns "sir" if "callmemaam" is `false` and "ma'ma" if `true`.
 
@@ -81,7 +85,7 @@ test.tests = function() {
 }
 ```
 
-When building a complicated system, unit testing is an excellent way to test each building block.
+When building a complicated system, unit testing is an excellent way to test each building block and give you the confidence that they are working.
 
 
 ### Testing functionality with output
@@ -105,6 +109,17 @@ If you want to pass parameters to your function, you will need to put it inside 
     w.Kyle.functionToTest()
   })
 ```
+
+Alternatively, you can use `test.function` to test a function. This takes just the function as a parameter, and returns an array of strings - whatever would be printed to screen. This example does exactly the same as the first example above. If your function will produce a dozen lines of output and you only care about the third one, this may be easier.
+
+```
+  const result = test.function(function() {
+    functionToTest(w.Kyle)
+  })
+  test.assertEqual("Kyle says hello.", result[0])
+```
+
+
 
 ### Checking game state
 
