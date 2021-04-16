@@ -212,7 +212,7 @@ function create_floor(name, north) {
 
 It might also be worth considering if you need multiple objects - could you fake it with just one? If you have the same bed in the six hotel rooms we created previously, one way to handle it would be to have one bed that has an "isAtLoc" function that returns true if the current room is flagged as a hotel room.
 
-```
+```javascript
   isAtLoc:function(loc, situation) {
     if (typeof loc !== "string") loc = loc.name
     return w[loc].hotelRoom && situation === world.PARSER; 
@@ -225,4 +225,10 @@ This does get more complicated if the item can change state. For a wardrobe, whi
 
 Be thoughtful how you do this. It is easy to create a hundred rooms, but if they are a hundred identical hotel rooms with a hundred identical beds, you game is going to be pretty dull.
 
-You might be tempted to randomly add descriptions and items. That would require some care, as the room will be different each time the player starts the game, and that will be a problem if the player then loads a saved game - everything will stay in the new configuration. One way around that might be to use the [randome.prime](https://github.com/ThePix/QuestJS/wiki/Random-functions#randomprimenumber-or-array-randomprimeresetnumber-or-array) facility, though that would take some care. A better way might be to pass a dictionary of options to your function, and have that control the room creation process
+You might be tempted to randomly add descriptions and items. That would require some care, as the room will be different each time the player starts the game, and that will be a problem if the player then loads a saved game - everything will stay in the new configuration. One way around that might be to use the [randome.prime](https://github.com/ThePix/QuestJS/wiki/Random-functions#randomprimenumber-or-array-randomprimeresetnumber-or-array) facility, though that would take some care. A better way might be to pass a dictionary of options to your function, and have that control the room creation process, or better still, modify the objects after they are created.
+
+```javascript
+create_floor('floor_4', 'lift')
+w.floor_4.desc = 'The corridor smells of damp.'
+w.floor_4_east.desc = 'This room is a mess!'
+```
