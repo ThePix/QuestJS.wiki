@@ -91,3 +91,19 @@ A slightly different version, this uses an arrays of dictionaries for the rows (
 
 If you try these out you will see one table is wide and short, the other tall and thin - it has sized it for you. This does rely on short names for your columns and rows. Note that the player can click the cross at the top right to dismiss the dialog without making a selection.
 
+
+### Unit testing and walk-throughs
+
+Dialogs are a pain in the neck if you are using unit tests or walk-throughs, as you need a way to by-pass them. Ideally we would have a way to select a certain option, but it is far easier to just say we will pick the same one every time - let us say the second row and second column.
+
+Just add these four lines of code after the function declaration (which is also included).
+
+```
+const table = function(title, cols, rows, fn) {
+  if (test.testing || settings.walkthroughMenuResponses.length > 0) {
+    fn(cols[1], typeof row === 'string' ? rows[1] : rows[1].name)
+    return
+  }
+```
+
+Now your unit-test or walk-through will automatically make a selection, without showing the dialog.
