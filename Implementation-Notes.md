@@ -5,45 +5,56 @@ The initialisation process is kicked off by the jQuery "document ready" event. T
 
 ### Loaded in head
 
-These files are loaded in the HTML HEAD, in this order.
+These files are loaded in the HTML HEAD, in this order, firstly directly in index,html.
 
-- lib/util.js
+- lib/_util.js
+- lib/_settings.js
 - game/settings.js
-- lib/style.css
-- game/style.css
-- lib/test-lib.js<sup>1</sup>
-- game/tests.js<sup>1</sup>
-- lang/lang-en.js<sup>2</sup>
-- game/exits.js<sup>3</sup>
-- lib/saveload.js
-- lib/text.js
-- lib/io.js
-- lib/command.js
-- lib/defaults.js
-- lib/templates.js
-- lib/world.js
-- lib/npc.js
-- lib/parser.js
-- lib/commands.js
-- game/code.js<sup>4</sup>
-- game/data.js<sup>4</sup>
 
-1 - Only if `settings.test` is set to true
+Then with `settings.writeScript`
 
-2 - Language depends on `settings.lang`
+- styles (by default, asses/css/default.css, optionally your theme file, optionally your custom style.css)
+- if `settings.test` is set to true
+  - lib/test-lib.js
+  - game/tests.js
+- lang/lang-en.js*
+- files specified by settings.libraries, by default
+  - lib/_saveload.js
+  - lib/_text.js
+  - lib/_io.js
+  - lib/_command.js
+  - lib/_defaults.js
+  - lib/_templates.js
+  - lib/_world.js
+  - lib/_npc.js
+  - lib/_parser.js
+  - lib/_commands.js
+- files specified by settings.customLibraries, by default none
+- files specified by settings.files, by default
+  - game/code.js<sup>4</sup>
+  - game/data.js<sup>4</sup>
 
-3 - Only if `settings.customExits` is set to true; name is set in `settings.exits`
+ \* Language depends on `settings.lang`
 
-4 - By default, determined by `settings.files`; the author can add further files as required to this.
+Javacript files are run as they are loaded, so at this point we have already run all the code in those file, which will have generated all the locations and items in the world.
+
+At this point, initialisation begins, kicked off by this line in _io.js, which basically says, run the function when the document is ready.
+
+```
+$(document).ready(function() {
+```
+
+The first step of initialisation is to create the interface.
 
 ### UI created
 
 Inside the HTML BODY, the web page is created. This involves calling `settings.writeScript()`.
 
 
-### Document ready
+### Preparing the game world
 
-Once the files are loaded (and their code has run), the function in lib/io.js will run.
+`game.initialise()` is called, which in turn calls `world.init()`.
+
 ```
 world.init()
   finds the player
@@ -60,8 +71,7 @@ world.enterRoom() (if not in wait)
 endTurnUI(true)
 ```
 
-At this point it stops and awaits player input.
-
+There is some final housekeeping, including updating the UI, then `game.begin()` is called, which calls `settings.setup` and prints out `settings.intro` - both user defined settings - and then runs `world.enterRoom`.
 
 # Data Structures
 
