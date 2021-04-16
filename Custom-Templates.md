@@ -137,7 +137,9 @@ The icon itself should go into the icons folder. You need two, a light version, 
 
 # Alternatives
 
-There (at least) two alternatives to creating your own custom templates, and might be worth considering.
+There are a number of alternatives to creating your own custom templates, and might be worth considering.
+
+### In a loop
 
 If you are creating a set of similar items or locations, you could do them in a loop.
 
@@ -154,6 +156,8 @@ for (let i = 1; i < 6; i++) {
 ```
 
 There is an example with items [here](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON#buttons-in-a-loop).
+
+### Custom function
 
 Another approach is to have your own create function that calls the base function, but then does extra stuff.
 
@@ -176,11 +180,49 @@ const createCupAndSaucer = function(desc, loc) {
 }
 ```
 
-It might also be worth considering if you need multiple objects - could you fake it with just one? If you have the same bed in seventeen hotel rooms, one way to handle it would be to have one bed that has an "isAtLoc" function that returns true if the current room is flagged as a hotel room.
+### Custom function and loop
+
+You could combine the two above techniques. Here is a custom function that creates one room with an exit to the north, then goes through a loop to add a further six rooms to it.
+
+```javascript
+function create_floor(name, north) {
+  const dirs = ['northeast', 'east', 'southeast', 'southwest', 'west', 'northwest']  
+
+  // create the hub, with exit to north
+  const corridor = createRoom(name, {
+    north:new Exit(north)
+  })
+
+  // for each create an exit to the room, then the room,
+  // which is flagged as a hotel room, then the exit back
+  for (const dir of dirs) {
+    const roomName = name + '_' + dir
+    corridor[dir] = new Exit(roomName)
+    log(corridor)
+    const room = createRoom(roomName, {
+      hotelRoom:true,
+    })
+    const revDir = lang.exit_list.find(el => el.name === dir).opp
+    room[revDir] = new Exit(name)
+  }
+}
+```
+
+### Faking it
+
+It might also be worth considering if you need multiple objects - could you fake it with just one? If you have the same bed in the six hotel rooms we created previously, one way to handle it would be to have one bed that has an "isAtLoc" function that returns true if the current room is flagged as a hotel room.
+
 ```
   isAtLoc:function(loc, situation) {
     if (typeof loc !== "string") loc = loc.name
     return w[loc].hotelRoom && situation === world.PARSER; 
   },
 ```
-This does get more complicated if the item can change state. For a wardroibe, which can be open or closed, and have stuff inside it, this is not going to work.
+
+This does get more complicated if the item can change state. For a wardrobe, which can be open or closed, and have stuff inside it, this is not going to work.
+
+### Notes
+
+Be thoughtful how you do this. It is easy to create a hundred rooms, but if they are a hundred identical hotel rooms with a hundred identical beds, you game is going to be pretty dull.
+
+You might be tempted to randomly add descriptions and items. That would require some care, as the room will be different each time the player starts the game, and that will be a problem if the player then loads a saved game - everything will stay in the new configuration. One way around that might be to use the [randome.prime](https://github.com/ThePix/QuestJS/wiki/Random-functions#randomprimenumber-or-array-randomprimeresetnumber-or-array) facility, though that would take some care. A better way might be to pass a dictionary of options to your function, and have that control the room creation process
