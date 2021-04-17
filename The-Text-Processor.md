@@ -532,6 +532,18 @@ In addition to any parameters you send, params will also contain:
 * tpFirstTime: Will be true the first time this string has been done.
 
 
+# Circumventing the text processor
+
+The `msg` function automatically uses the text processor, if you want to not use it, use the `rawPrint` function.
+
+If you want to use the text processor, but want the special characters in you text, they are special codes you can put in the text, which the text processor will ignore, but the `msg` command will convert to the character when printing to screen.
+
+Character|Code
+---|---
+{|@@@lcurly@@@
+}|@@@rcurly@@@
+:|@@@colon@@@
+
 # A Note About String Interpolation
 
 JavaScript has its own equivalent of the text processor, and there are times you may find it easier to use that. To use string interpolation, you have to use backticks to surround your string, rather than single or double quotes. You can then put your JavaScript expression inside curly braces with a dollar sign at the start.
