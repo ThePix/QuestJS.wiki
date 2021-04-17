@@ -6,9 +6,9 @@ _Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as 
 
 # Names
 
-There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", however, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
+There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", and that is usually enough. However, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
 
-When you refer to an object in text the player will see, you should be using the `lang.getName` function (or use a text processor directive), as again this will allow Quest to decide exactly how to modify the name. You can include a number of options:
+When you refer to an object in text the player will see, you should be using the `lang.getName` function (or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms)), as again this will allow Quest to decide exactly how to modify the name. You can include a number of options:
 
 * article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (if appropriate)
 * modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
@@ -21,17 +21,17 @@ When you refer to an object in text the player will see, you should be using the
 
 This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, _but you should not anyway_!
 
-A name can only include letters, digits and underscores. I suggest using lower case, except for proper names, which should be properly capitalised, and substituting spaces for underscores (so the alias will be set properly).
+A name can only include letters, digits and underscores. I suggest using lower case, except for proper names, which should be properly capitalised, and substituting spaces for underscores. Thus, for a character called Lara, set the name to "Lara", for the red ball set it to "red_ball". Following this convention will allow Quest to set other values correctly.
 
 ### `alias`
 
-An alternative name, this is what Quest will match against when the player types a command. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces. Setting it yourself allows you to include accents, hyphens, etc. or have a number at the start.
+An alternative name, this is what Quest will match against when the player types a command and what Quest prints to screen. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces. Setting it yourself allows you to include accents, hyphens, etc. or have a number at the start.
 
 You should capitalise proper names and use lower case otherwise so they are displayed properly.
 
 ### `listAlias`
 
-This is what is displayed in the pane on the left. It is not used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
+This is what is displayed in the pane on the left. It is _not_ used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
 
 ### `setAlias`
 
@@ -64,11 +64,11 @@ regex:/^(shoe|boot)s?$/
 
 ### `pluralAlias`
 
-This is only used by COUNTABLE items, and can also be used for others where there might be more than one and they are grouped together. It will be set by default by appending an "s". You only need to use it if your object has an unusual plural form (and might be referred to in the plural).
+This is only used by COUNTABLE items, but could also be used for others where there might be more than one and they are grouped together. It will be set by default by appending an "s". You only need to use it if your object has an unusual plural form (and might be referred to in the plural).
 
 ### `properName`
 
-A Boolean. Set to true for if this item has a proper name, to prevent "a" or "the" getting prepended.
+A Boolean. Set to true for if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you cvan set yourself to override. You might need to set it if the alias changes too.
 
 ### `indefArticle`
 
@@ -84,7 +84,7 @@ How this item is to be referred. Should be a dictionary the keys of which are il
 {subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"}
 ```
 
-The best way to do this is to use the built in dictionaries (and some functions assume this is the case):
+The best way to do this is to use the built-in dictionaries (and some functions assume this is the case):
 
 ```
 lang.pronouns.thirdperson (the default)
@@ -104,7 +104,7 @@ If you use your own dictionary, you should also set "indefArticle" to the string
 
 ### `byname(options)`
 
-This was used at one time where `lang.getName` is now. Originally it made sense to have a function that is an attribute of the object, but that does not work to well with internationalisation - for example, forming the possessive in English is generally done by adding apostrophe s, but in German is done by modifying the ending in a number of ways. This necessarily has to be done in the language file, and so the functionality of "byname" is now in `lang.getName.`
+This was used at one time where `lang.getName` is now. Originally it made sense to have a function that is an attribute of the object, but that does not work too well with internationalisation - for example, forming the possessive in English is generally done by adding apostrophe s, but in German is done by modifying the ending in a number of ways. This necessarily has to be done in the language file, and so the functionality of "byname" is now in `lang.getName.`
 
 
 # Location attributes
