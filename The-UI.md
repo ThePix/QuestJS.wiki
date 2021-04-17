@@ -44,7 +44,7 @@ settings.roomTemplate = [
 ```javascript
 settings.panes = 'left'
 settings.compass = true
-symbolsForCompass = true
+settings.symbolsForCompass = true
 settings.inventoryPane = [
   {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return game.player.name; } },
   {name:'Items Worn', alt:'itemsWorn', test:settings.isWorn, getLoc:function() { return game.player.name; } },
