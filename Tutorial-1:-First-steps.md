@@ -61,7 +61,7 @@ The `createItem` function (and the `createRoom`function`) can take any number of
 
 Perhaps worth pointing out at this point that strings in JavaScript can use either single or double quotes, but you need the same at each end!
 
-You might also be wondering what a dictionary is. A dictionary is a collection of values, where each value is accessed through a key. If you think about a real-world dictionary, the values are all the definitions. The words are the keys. To find a value, the definition of a word, you use the key, i.e., look up the word. So in computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 (and indeed any interactive fiction system, I would guess).
+> You might also be wondering what a dictionary is. A dictionary is a collection of values, where each value is accessed through a key. If you think about a real-world dictionary, the values are all the definitions. The words are the keys. To find a value, the definition of a word, you use the key, i.e., look up the word. So in computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 (and indeed any interactive fiction system, I would guess).
 
 ```javascript
   createItem("me", PLAYER(), {});
@@ -87,8 +87,9 @@ Note that you need a comma between each name-value pair. If each pair is on a li
 
 The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes.
 
-The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. For most objects this is not required, Quest will create a "regex" for you based on the name, but the player might refer to himself as "me" or "myself" or "player", so we need it here. 
-Regular expressions are very powerful tools that are used in most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are _anchors_; they say that this must match the start and the end - otherwise "me" could match "meths-drinking tramp". So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars and then grouped inside parenthesis.
+The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. For most objects this is not required, Quest will create a "regex" for you based on the name, but the player might refer to himself as "me" or "myself" or "player", so we need it here.
+
+> Regular expressions are very powerful tools that are used in most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are _anchors_; they say that this must match the start and the end - otherwise "me" could match "meths-drinking tramp". So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars and then grouped inside parenthesis.
 
 The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script), which we will look at later.
 
