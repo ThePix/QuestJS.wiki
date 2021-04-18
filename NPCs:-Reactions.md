@@ -16,12 +16,12 @@ In this example, two reactions are set. The two test functions determine if the 
 ```javascript
     reactions:{
       bigHat:{
-        test:function() { return w.player.getOuterWearable("hat") === w.bigHat; },
+        test:function() { return game.player.getOuterWearable("hat") === w.bigHat; },
         action:function() { msg("'Wow, what a great hat,' Mary says.") },
         override:"smallHat",
       },
       smallHat:{
-        test:function() { return w.player.getOuterWearable("hat") === w.smallHat; },
+        test:function() { return game.player.getOuterWearable("hat") === w.smallHat; },
         action:function() { msg("'What a lovely hat,' Mary says.") },
       },
     },
