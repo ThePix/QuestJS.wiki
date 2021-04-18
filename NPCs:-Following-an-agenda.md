@@ -152,6 +152,17 @@ The `npc` is obviuously the NPC doing the action, `arr` is an array of arguments
 The value of `arr` will thenb be an array `["Arthur", "Some additional text."]`.
 
 
+### Passing agendas
+
+If you have several NPCs that follow the same agenda, you might want to just create it once and pass it to each. You need to bear in mind that the adenda array will get modified, so if one NPC completes the first item, that will get removed from the list they are all sharing, and all will move on to the next time.
+
+If that is not what you want, you need to make a copy of the agenda.
+
+```
+w.Kyle.agenda = Array.from(agenda)
+```
+
+
 ### Debugging
 
 Set `settings.agendaDebugging` to `true` to have agenda instructions noted on screen.
