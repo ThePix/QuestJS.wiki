@@ -38,6 +38,12 @@ settings.roomTemplate = [
 ]
 ```
 
+If you decide to turn off text input for your game, it can be useful to have it open during development so you can access debugging commands. Rather than leave it to later, you can have it conditionally depend on the play mode. When the play mode is "dev", `settings.textInput` will be true, otherwise it will be false.
+
+```
+settings.textInput = settings.playMode === 'dev'
+```
+
 
 ### Side Pane
 
