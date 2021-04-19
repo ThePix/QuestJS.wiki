@@ -3,7 +3,7 @@ This is a work in progress, and undoubtedly the word _you_ want is missing. Get 
 
 ### Array
 
-An array is an ordered list. Each item in the array has a number, or index, and these run sequentially from 0. JavaScript allows you to easily add and remove elements from either end of an array.
+An array (a list in Quest 5) is an ordered list. Each item in the array has a number, or index, and these run sequentially from 0. JavaScript allows you to easily add and remove elements from either end of an array.
 
 An array can store anything; numbers, strings, functions, arrays, dictionaries. One array can be used for multiple types.
 
