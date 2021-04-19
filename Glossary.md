@@ -1,0 +1,135 @@
+This is a work in progress, and undoubtedly the world _you_ want is missing. Get in contact, if you have suggestions.
+
+
+### Array
+
+An array is an ordered list. Each item in the array has a number, or index, and these run sequentially from 0. JavaScript allows you to easily add and remove elements from either end of an array.
+
+An array can store anything; numbers, strings, functions, arrays, dictionaries. One array can be used for multiple types.
+
+Array attributes of objects will only be saved if they are arrays of strings only or arrays of numbers only. Note that Quest will only check the first item; if it find a string there, it will assume this is a string dictionary and will throw an error if that is not the case.
+
+
+### Attribute
+
+An attribute is some data or function that is associated with an object, and can be accessed via key. For example, all objects need a name, an attribute that is a string, acessed via the key "name".
+
+
+### Dictionary
+
+A dictionary is a collection of values, where each value is accessed through a key. This document is a great example of a real-world dictionary - the values are all the definitions and the words are the keys. To find a value, say you want to know what a dictionary is, you use the key, i.e., the word "dictionary". The key is easy to find as they are listed alphabetically.
+
+In computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 (and indeed any interactive fiction system, I would guess).
+
+A dictionary can store anything; numbers, strings, functions, arrays, dictionaries. One dictionary can be used for multiple types.
+
+Dictionary attributes of objects will not be saved.
+
+Technically, there are no dictionaries in JavaScript, they are actually objects, but you can treat them as dictionaries.
+
+There is a quick guide to using dictionaries [here].
+
+
+### Exit
+
+An exit is an attribute that defines a link from one location to another. It is more convenient to consider the routes out of a location than the routes into the room - there is no corresponding entrance attribute.
+
+Exit attributes are named for the direction, so an exit to the north will have the attribute name "north".
+
+
+### Interactive Fiction
+
+From Wiki: Interactive fiction, often abbreviated IF, is software simulating environments in which players use text commands to control characters and influence the environment. Works in this form can be understood as literary narratives, either in the form of interactive narratives or interactive narrations. These works can also be understood as a form of video game, either in the form of an adventure game or role-playing game. In common usage, the term refers to text adventures, a type of adventure game where the entire interface can be "text-only", however, graphical text adventures still fall under the text adventure category if the main way to interact with the game is by typing text. Some users of the term distinguish between interactive fiction, known as "Puzzle-free", that focuses on narrative, and "text adventures" that focus on puzzles.
+
+
+### Item
+
+An item is a type of object; an entity in the game world. Items are things the player can manipulate; everything except locations and the game object.
+
+
+### Key
+
+In JavaScript, a key is a way to access data belonging to an object; it is the name of the attribute.
+
+I recommend using whole words (i.e., using only letters, numbers and underscore) for keys so you can use the dot operator and omit the quotes, but spaces are allowed. You can also use numbers rather than strings.
+
+
+### List
+
+What Quest 5 calls a list, JavaScript, and hence QuestJS, calls an [array](#array).
+
+
+### Location
+
+A location is a type of object; an entity in the game world. Locations define the geography of the world, where the player is as she navigates around.
+
+
+### NPC
+
+A non-player character, or NPC, is a character in your game world other than the player. Creating good NPCs is quite n art, but there is a starting point [here](https://github.com/ThePix/QuestJS/wiki/NPCs).
+
+
+### Object
+
+An object is an entity in the game world; either a location or an item or the game object. All objects belong to the dictionary "w".
+
+
+### Object(computers)
+
+An object is a set of data, together with functions that operate, modify or access that data. Most modern programming languages are object-orientated, include JavaScript. However, QuestJS does not [use objects](https://github.com/ThePix/QuestJS/wiki/Implementation-notes#templates-not-classes) in that way, so that is all that will be said on the subject!
+
+
+### Parser
+
+The parser is the part of the software that tries to understand what the player typed. If all goes well, it will identify the right command, and, if appropriate, the items to apply it to.
+
+
+### Player
+
+The player can refer to the person playing the game or to the persona in the game world that is being controlled. The latter is a specific item.
+
+Player can also mean the software used for playing a game.
+
+
+### Quest
+
+Quest is a system for writing and playing interactive fiction, originally written by Alex Warren, and first released in 1998. Quest 5 was released in 2011. A timeline for Quest 1 to 5 can be found [here](http://docs.textadventures.co.uk/quest/history.html).
+
+QuestJS is the latest version.
+
+
+### RPG
+
+In a role-playing game, or RPG, the player is generally given the opportunity to customise the protagonist to some degree, and that customisation will then impact how successfully the protagonist can perform tasks in the game, most notably in combat. There will often be opportunities to further upgrade the protagonist as the game continues.
+
+This is not restricted to interactive fiction. Dungeons & Dragons is probably the most well-known example, but computer games like Skyrim and Mass Effect are other examples.
+
+RPGs are complex, but there is a good basis to be found [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction).
+
+
+### Template
+
+A template is a set of default attributes for a certain type of item. Add a template to an item when creating it to quickly give it some pre-defined behavior. Morte [here](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction).
+
+
+### `this`
+
+The variable `this` is special; it refers to the object to which the function is attached.
+
+Note that if you have an object with a dictionary attribute, and a function inside the dictionary, `this` will refer to the dictionary, not the object.
+
+
+### UI
+
+The user interface, or UI, is the bit of your game between the game and the real world - that is to say, what appears on the screen and how the player interacts with it.
+
+As QuestJS runs in a browser, and is entirely written in JavaScript, there is a huge amount you can do. If you have every seen it on a web site, you can do it in QuestJS. It will not necessarily be easy...
+
+It is a huge topic, and there are a lot of pages on your various options. [Here](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience) is the introduction.
+
+
+### The world, `w`
+
+In JavaScript the global world includes every built-in function, elements of the web page, etc. It is therefore necessary to have a sealed off section that is the game world. This is called `w`. To access an object called "table", you have to go via `w`, so must use `w.table` or `w["table"]` to get it.
+
+Only objects in `w` get saved when the player saves a game.
