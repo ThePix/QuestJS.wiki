@@ -1,4 +1,4 @@
-This is a work in progress, and undoubtedly the world _you_ want is missing. Get in contact, if you have suggestions.
+This is a work in progress, and undoubtedly the word _you_ want is missing. Get in contact, if you have suggestions.
 
 
 ### Array
