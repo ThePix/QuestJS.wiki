@@ -1,5 +1,6 @@
 * [Home](https://github.com/ThePix/QuestJS/wiki)
 * [Using the Documentation](https://github.com/ThePix/QuestJS/wiki/Using-the-Documentation)
+* [Glossary](https://github.com/ThePix/QuestJS/wiki/Glossary)
 
 # Tutorial
 
