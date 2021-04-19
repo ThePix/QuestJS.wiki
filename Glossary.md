@@ -7,6 +7,8 @@ An array is an ordered list. Each item in the array has a number, or index, and 
 
 An array can store anything; numbers, strings, functions, arrays, dictionaries. One array can be used for multiple types.
 
+More on how they can be used [here](https://github.com/ThePix/QuestJS/wiki/JavaScript#dictionaries-and-lists).
+
 Array attributes of objects will only be saved if they are arrays of strings only or arrays of numbers only. Note that Quest will only check the first item; if it find a string there, it will assume this is a string dictionary and will throw an error if that is not the case.
 
 
@@ -25,16 +27,16 @@ A dictionary can store anything; numbers, strings, functions, arrays, dictionari
 
 Dictionary attributes of objects will not be saved.
 
-Technically, there are no dictionaries in JavaScript, they are actually objects, but you can treat them as dictionaries.
+Technically, there are no dictionaries in JavaScript, they are actually objects, but you can treat them as dictionaries, and it is useful to distinguish them from objects in the sense of items and locations.
 
-There is a quick guide to using dictionaries [here].
+More on how they can be used [here](https://github.com/ThePix/QuestJS/wiki/JavaScript#dictionaries-and-lists).
 
 
 ### Exit
 
 An exit is an attribute that defines a link from one location to another. It is more convenient to consider the routes out of a location than the routes into the room - there is no corresponding entrance attribute.
 
-Exit attributes are named for the direction, so an exit to the north will have the attribute name "north".
+Exit attributes are named for the direction, so an exit to the north will have the attribute name "north". The [tutorial page](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits) gives a good introduction.
 
 
 ### Interactive Fiction
