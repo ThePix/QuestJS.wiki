@@ -2,13 +2,17 @@ The standard side pane in Quest is item-orientated - the user is presented with 
 
 However, an argument can be made that that is the wrong way round. After all, we say EXAMINE HAT, not HAT EXAMINE. How would one go about modifying Quest 6 to be verb-orientated? We will go through it step by step, but the final code is collected together at the end, and you are free to just paste that into the appropriate files.
 
-# Using a Menu
+Two approaches are presented.
 
 We could implement this so the player selects a verb, and a menu appears with all items that can be used with that verbs. A demo of that can be seen [here](http://textadventures.co.uk/games/view/nzfemyrkuumvahxj4nmmta/questjs-verb-demo-1).
 
-### Implementing
+An alternative is to have the player click on a verb that appears in the command box, and then clicks on an item in the text; the item would then appear next to the verb, and the player can click a button to submit the command. A demo of that can be seen [here](http://textadventures.co.uk/games/view/aqydvby4guw2wttnk4eh0q/questjs-verb-demo-2).
 
-#### Changing Panes
+There is a summary at the end of both sections where the final code is presented if you want to just grab that.
+
+# Using a Menu
+
+### Changing Panes
 
 In simple terms, we need to take out the existing panes, and put in our custom pane. As a starting point, I will just copy the simple example from [here](Additional-Side-Pane), to get it working. This should go into setting.js.
 
@@ -343,11 +347,7 @@ And this in your style.css file:
 
 # Building a Command
 
-An alternative is to have the player click on a verb that appears in the command box, and then clicks on an item, which appears next to the verb, and then click a button to submit the command. A demo of that can be seen [here]().
-
-### Implementing
-
-#### Changing Panes and Adding Verb
+### Changing Panes and Adding Verb
 
 This is almost the same as before; see the first two sections above. There are two additional lines in `settings.setup` where we set the text input to be read only, so the player cannot type anything there; and then add "Submit" and "Clear" buttons.
 
