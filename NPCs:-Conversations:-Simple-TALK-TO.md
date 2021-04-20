@@ -42,3 +42,7 @@ createItem("Mary",  NPC(true), {
 
 _Note that JavaScript `switch` statements need a `break` at the end of every case (otherwise the next one also get done)._
 
+
+### Allowing the player to answer
+
+This technique only really works if the command line is turned off, and the player is interacting through the side pane. We can set it up so that if the NPC asks a question, a set of responses appears as options for one turn only.
