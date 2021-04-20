@@ -14,7 +14,9 @@ Array attributes of objects will only be saved if they are arrays of strings onl
 
 ### Attribute
 
-An attribute is some data or function that is associated with an object, and can be accessed via key. For example, all objects need a name, an attribute that is a string, acessed via the key "name".
+An attribute is some data or function that is associated with an object, and can be accessed via key. For example, all objects need a name, an attribute that is a string, accessed via the key "name".
+
+This entry is an attribute of the glossary. It has data, the text you are reading, which is accessed through a key, the word "Attribute".
 
 
 ### Dictionary
