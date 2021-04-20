@@ -111,3 +111,8 @@ This can be done through the `isAtLoc` function, which will return a result taki
     return loc === game.player.loc
   },
 ```
+
+### Conversations
+
+There are various options for handling chatting to NPCs, some work better with no text input than others. You might want to look [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Simple-TALK-TO#allowing-the-player-to-answer) and [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations#-or-something-else).
+
