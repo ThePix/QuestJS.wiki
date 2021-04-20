@@ -65,6 +65,7 @@ commands.unshift(new Cmd('Response', {
     const response = q.responses.find(el => el.title.toLowerCase() === text)
     for (const el of response.ex) msg(el, {npc:c})
     if (response.fn) response.fn(c)
+    c.hereVerbs = []
     return world.SUCCESS
   },
 }));
@@ -82,7 +83,9 @@ const chat = function(c, responseSet, n) {
       if (this.questionsActive) {
         this.questionsActive = false
       }
-      else {
+      else if (this.hereVerbs.length > 0) {
+        const q = talkTopics[c.responseSet][c.responseNumber]
+        if (q.noResponse) q.noResponse(c)
         this.hereVerbs = []
       }
     }
@@ -113,6 +116,7 @@ talkTopics.basic = [
       {title:"So so", ex:["'Hmm, so-so, I guess'", "'That's not great'"],},
       {title:"Bad", ex:["'Bad.'", "'That's sad'"], fn:function(c) { c.sad = true }},
     ],
+    noResponse:function(c) { c.ignored = true },
   },
   {
     ex:["'I like carrots,' says {nm:npc}."],
@@ -120,8 +124,23 @@ talkTopics.basic = [
 ]
 ```
 
-Each entry in the array is itself a dictionary, with up to three key-value pairs. It must have an "ex" attribute, an array of strings that is the _exchange_ between the player and the NPC. It can optionally have a "responses" attribute, which will cause this system to kick it, or a "fn" attribute; a _function_ that will be run, passed the character as a parameter.
+Each entry in the array is itself a dictionary, with these attributes.
 
-The responses are themselves an array of dictionaries. Those dictionaries should also have an "ex" attribute, exactly as before. They also require a "title" attribute, this is what will appear in the list of verbs. Optionally, you can have a "fn" attribute, as before.
+Attribute|Required|Type|Comment
+---|---|---|---
+ex|yes|array of strings|The exchange between the player and the NPC
+responses|no|array of dictionaries|See below
+fn|no|function|Run after the exchange is printed, passed the character as a parameter
+noResponse|no|function|Run after the next turn if the player does not choose one of the responses
+
+
+The responses are themselves an array of dictionaries, with these attributes.
+
+Attribute|Required|Type|Comment
+---|---|---|---
+title|yes|string|This is what will appear in the list of verbs
+ex|yes|array of strings|The exchange between the player and the NPC
+fn|no|function|Run after the exchange is printed, passed the character as a parameter
+
 
 Note that you can use "npc" with text processor directives - this will refer to the NPC. This allows you to potentially use the same topics for numerous  characters.
