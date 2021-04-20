@@ -142,7 +142,7 @@ There are three types of entries for the "objects" array; ignore, text and objec
 ```javascript
     objects:[
       {ignore:true},
-      {scope:isHere},
+      {scope:parser.isHere},
       {ignore:true},
       {text:true},
     ]
@@ -510,7 +510,7 @@ commands.unshift(new Cmd('Burn', {
   regex:/^(burn) (.+)$/,
   objects:[
     {ignore:true},
-    {scope:isPresent}
+    {scope:parser.isPresent}
   ],
   useThisScriptForNpcs:true,
   script:function(objects) {
