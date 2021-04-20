@@ -46,3 +46,82 @@ _Note that JavaScript `switch` statements need a `break` at the end of every cas
 ### Allowing the player to answer
 
 This technique only really works if the command line is turned off, and the player is interacting through the side pane. We can set it up so that if the NPC asks a question, a set of responses appears as options for one turn only.
+
+![responses](https://user-images.githubusercontent.com/9852110/115373541-e5bd1180-a1c3-11eb-9314-567275c2c107.png)
+
+In code.js, you need to put this command and function. The function will get called by the NPC from the "talkto" function, and selects a topic to display, and - if applicable - sets up the responses. The command handles the player selecting one of those responses, finding the topic, then the response.
+
+```javascript
+commands.unshift(new Cmd('Response', {
+  regex:/^response\: (.+) (\w+)$/,
+  objects:[
+    {text:true},
+    {scope:parser.isPresent}
+  ],
+  script:function(objects) {
+    const c = objects[1][0]
+    const text = objects[0]
+    const q = talkTopics[c.responseSet][c.responseNumber]
+    const response = q.responses.find(el => el.title.toLowerCase() === text)
+    for (const el of response.ex) msg(el, {npc:c})
+    if (response.fn) response.fn(c)
+    return world.SUCCESS
+  },
+}));
+
+const chat = function(c, responseSet, n) {
+  const q = talkTopics[responseSet][n]
+  for (const el of q.ex) msg(el, {npc:c})
+  if (q.fn) q.fn(c)
+  if (q.responses) {
+    c.hereVerbs = q.responses.map(el => "Response: " + el.title)
+    c.questionsActive = true
+    c.responseNumber = n
+    c.responseSet = responseSet
+    c.sayTakeTurn = function() {
+      if (this.questionsActive) {
+        this.questionsActive = false
+      }
+      else {
+        this.hereVerbs = []
+      }
+    }
+  }
+}
+```
+
+We also need to add a "talkto" attribute to every NPC we want to use this system. This needs to call the "chat" function we added above. It needs three parameters, the character (which we access using `this`), the list to pick from, and the topic to pick. You could pick a topic at random or select in some complex way that takes account of how the NPC feels, etc. This simple example just goes though the list in order.
+
+```javascript
+  talkToCount:0,
+  talkto:function() {
+    chat(this, 'basic', this.talkToCount)
+    if (this.talkToCount < talkTopics.basic.length - 1) this.talkToCount++
+  },
+```
+
+Finally, we need the data. This is where it gets complicated, as this will be unique to your game. The data goes into a dictionary called "talkTopics". Inside that you can have any number of arrays. This example just has one called "basic", but you can name them whatever you want. The second parameter in the call to "chat" must match one of these names.
+
+```javascript
+const talkTopics = {}
+
+talkTopics.basic = [
+  {
+    ex:["'How is it going?' you ask {nm:npc}.", "'Good,' {pv:npc:reply}. 'How are you?'"],
+    responses:[
+      {title:"Good", ex:["'Good,'you say", "'That's nice'"],},
+      {title:"So so", ex:["'Hmm, so-so, I guess'", "'That's not great'"],},
+      {title:"Bad", ex:["'Bad.'", "'That's sad'"], fn:function(c) { c.sad = true }},
+    ],
+  },
+  {
+    ex:["'I like carrots,' says {nm:npc}."],
+  },    
+]
+```
+
+Each entry in the array is itself a dictionary, with up to three key-value pairs. It must have an "ex" attribute, an array of strings that is the _exchange_ between the player and the NPC. It can optionally have a "responses" attribute, which will cause this system to kick it, or a "fn" attribute; a _function_ that will be run, passed the character as a parameter.
+
+The responses are themselves an array of dictionaries. Those dictionaries should also have an "ex" attribute, exactly as before. They also require a "title" attribute, this is what will appear in the list of verbs. Optionally, you can have a "fn" attribute, as before.
+
+Note that you can use "npc" with text processor directives - this will refer to the NPC. This allows you to potentially use the same topics for numerous  characters.
