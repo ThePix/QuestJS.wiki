@@ -144,3 +144,54 @@ fn|no|function|Run after the exchange is printed, passed the character as a para
 
 
 Note that you can use "npc" with text processor directives - this will refer to the NPC. This allows you to potentially use the same topics for numerous  characters.
+
+You can tie this into the [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) very easily. This simple example has a single reaction that fires when the player first meets the NPC, and will call the same chat function. Now the NPC takes the initiative, and will ask the player how he is, and will expect the player to reply.
+
+```
+  reactions:[
+    {
+      name:'greeting',
+      test:function() { return true },
+      action:function(c) { 
+        chat(c, 'basic', 0)
+      },
+    },
+  ],
+```
+
+We could add it to [agendas](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) too, by adding this agenda item (in code.js). It will wait until the player is here, then present the topic.
+
+```
+agenda.chat = function(c, arr) {
+  if (!c.isHere()) return false
+  chat(c, arr[0], parseInt(arr[1]))
+  return true;
+}
+```
+
+The agenda for the NPC might look like this:
+
+```
+  agenda:[
+    "text:Lara looks like she want to say something.",
+    "chat:basic:0",
+  ],
+```
+
+You could then assign a new agenda to the NPC, depending on how the player responded.
+
+```
+talkTopics.basic = [
+  {
+    ex:["'How is it going?' you ask {nm:npc}.", "'Good,' {pv:npc:reply}. 'How are you?'"],
+    responses:[
+      {title:"Good", ex:["'Good,'you say", "'That's nice'"], fn:function(c) { c.agenda = happyAgenda}},
+      {title:"So so", ex:["'Hmm, so-so, I guess'", "'That's not great'"], fn:function(c) { c.agenda = cheerUpAgenda}},
+      {title:"Bad", ex:["'Bad.'", "'That's sad'"], fn:function(c) { c.agenda = cheerUpAgenda}},
+    ],
+    noResponse:function(c) { c.agenda = sulkAgenda },
+  },
+]
+```
+
+
