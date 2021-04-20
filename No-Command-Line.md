@@ -19,7 +19,7 @@ If you decide to turn off the command bar, you need to address the limitations o
 
 The simple way to deal with this is to attach the command to an item. The player cannot do SLEEP, instead he will need to find a bed, and select the "Sleep" verb from that.
 
-It is also possible to modify the side panes, say adding your own custom pane, perhaps called location commands. This could be modified each turn to reflect the current situation. SLEEP is only an option if there is a bed at this location. This is a decidely more complex solution!
+It is also possible to modify the side panes, say adding your own custom pane, perhaps called location commands. This could be modified each turn to reflect the current situation. SLEEP is only an option if there is a bed at this location. This is a decidedly more complex solution! See [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane) for more on how to do that.
 
 
 ### Commands with multiple items
@@ -45,7 +45,7 @@ The up side is that you do not have to implement every object mentioned in a roo
 
 The player is restricted to just a handful of possible actions for an object at any moment. On the plus side, this again makes game creation easier, but puzzles can be much easier to solve.
 
-What do I have to do with this cartridge? Well, if I look at the verbs, one is "Put in machine", so I will try that.
+_What do I have to do with this cartridge? Well, if I look at the verbs, one is "Put in machine", so I will try that._
 
 On the plus side, this is a solution to the "guess the verb" problem.
 
@@ -57,7 +57,7 @@ If the player is interacting only through the side panes it is vitally important
 
 However, for better control, you might want to look at the "verbFunction". This should be a function that takes a list as its only parameter. You can add to this list any extra verbs. The advantage of this technique is that the verbs you add can be determined by the state of the game. It also allows you to remove verbs you do not want.
 
-Let us suppose we have an NPC, and we are tracking his state withthe "state" attribute. At some point, the NPC is injured, and his state become 4. Thereafter it makes no sense to offer a TALK TO verb, so if the state is over three we remove the last entry in the list, using `pop`. however, the player may want to try first aid, so instead we add an ASSIST verb.
+Let us suppose we have an NPC, and we are tracking his state with the "state" attribute. At some point, the NPC is injured, and his state become 4. Thereafter it makes no sense to offer a TALK TO verb, so if the state is over 3 we remove the last entry in the list, using `pop`. However, the player may want to try first aid, so instead we add an ASSIST verb.
 
 ```
   verbFunction:function(list) {
@@ -101,9 +101,9 @@ For the item, you just add the relevant button. For the strange machine, give it
 
 ### Scenery items
 
-Sometimes items the player can interact with are mentioned in the room description, and it looks clumsy to then list them. With text input this would be a scenery item, and would not appear in the side pane, but if there is no text input that would prevent the player interacting with it. We need to preven the item appearing in the room description, but still appear in the side pane list.
+Sometimes items the player can interact with are mentioned in the room description, and it looks clumsy to then list them. With text input this would be a scenery item, and would not appear in the side pane, but if there is no text input that would prevent the player interacting with it. We need to prevent the item appearing in the room description, but still appear in the side pane list.
 
-This can be done through the isAtLoc function, which will return a result taking account of what it is to be used for. If the item is in the room, we want Quest to think it is here for the parser and side pane, but not otherwise. Here is a simple example.
+This can be done through the `isAtLoc` function, which will return a result taking account of what the function is to be used for. If the item is in the room, we want Quest to think it is here for the parser and side pane, but not otherwise. Here is a simple example.
 
 ```
   isAtLoc:function(loc, situation) {
