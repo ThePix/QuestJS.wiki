@@ -18,6 +18,8 @@ An attribute is some data or function that is associated with an object, and can
 
 This entry is an attribute of the glossary. It has data, the text you are reading, which is accessed through a key, the word "Attribute".
 
+Attributes for items can be found [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items) and for locations [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms-and-exits).
+
 
 ### Dictionary
 
@@ -115,6 +117,16 @@ RPGs are complex, but there is a good basis to be found [here](https://github.co
 
 A template is a set of default attributes for a certain type of item. Add a template to an item when creating it to quickly give it some pre-defined behavior. Morte [here](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction).
 
+
+### Text processor
+
+The text processor is a part of Quest that converts a string from one thing to another, depending on codes embedded in the original string. Codes are surrounded by curly braces, and consist of a directive followed by parameters, all separated by colons. The example below cause the text "red balloon" to appear in red.
+
+> You can see a {colour:red:red balloon} floating through the sky.
+
+The text processor can be used for all sorts of things; for example, it in used in the responses to most commands to allow Quest to give responses that are natural English, adapting to whether an item is singular or plural, for example.
+
+See more [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor).
 
 ### `this`
 
