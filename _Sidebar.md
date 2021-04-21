@@ -138,7 +138,7 @@
 * [Parser functions and other attributes](https://github.com/ThePix/QuestJS/wiki/Parser-functions-and-other-attributes)
 * [Debugging](Debugging) (trouble-shooting)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
-* [Third of first person](https://github.com/ThePix/QuestJS/wiki/Third-or-first-person)
+* [Third or first person](https://github.com/ThePix/QuestJS/wiki/Third-or-first-person)
 
 # Reference
 
