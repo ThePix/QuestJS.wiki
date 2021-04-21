@@ -25,3 +25,29 @@ map.update = function() {
 }
 ```
 
+# Custom keys
+
+By default the key of the number pad can be used to navigate the world. You can change how this works by capturing the event in `settings.customKeyResponses`. This should return `true` if it has handled the event, or `false` to let the defaults have at it.
+
+This simple example will just print the keycode to the console, but always returns `false`, so keys work as normal.
+
+```
+settings.customKeyResponses = function(keycode) {
+  log(keycode)
+  return false
+}
+```
+
+This example captures the keycode 96, the 0 key on the number pad, and has it perform a specific action.
+
+```
+settings.customKeyResponses = function(keycode) {
+  if (keycode === 96) {
+    parser.parse("get ball")
+    return true
+  }
+  return false
+}
+```
+
+Use wisely. The player will have certain expectations about what the number pad does.
