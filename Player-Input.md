@@ -61,6 +61,8 @@ createItem("phone", TAKEABLE(), {
 
 Use `showMenuNumbersOnly` for hyperlinks but with numbers. The player can again click on a hyperlink, but can also click a number key, and that option will be picked. Other key presses will be ignored.
 
+As the options can only be selected with a single key press you are effectively limited to nine options, though Quest will not check that.
+
 
 #### Using keys and text, with `showMenuWithNumbers`
 
