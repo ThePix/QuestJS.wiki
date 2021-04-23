@@ -8,7 +8,7 @@ A Quest 6 game is essentially just a web page, and like all web pages you can us
 
 CSS information can put in various places, but in most instances it is best done in a file. In fact, Quest uses several files to set up the view, the most important being assets/css/default.css.
 
-You can choose to add a built-in theme. By default "sans-serif.css" is included, which adds a couple of fancy fonts. You will see this already in your settings.js file.
+You can choose to add a built-in theme. Currently there are only two, "sans-serif" is the default, and "serif" is the alternative. Both set the fonts to something fairly plain and hopefully easy to read. You will see this already in your settings.js file.
 
 ```
 settings.themes = ['sans-serif']
