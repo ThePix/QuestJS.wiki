@@ -25,7 +25,7 @@ settings.styleFile = 'mystyles'
 
 The best way to use CSS with Quest 6 is to make a few changes at a time, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected. It will show you the hierarchy of elements at the top or left, and if you click on one, the rules governing is style will appear at the bottom or right, and you can see if you rule is there and what might over-riding it.
 
-This example sets two fonts, one for titles, the other for text. It then sets the background colour for the individual panes in the side-panes.
+This example sets two fonts, one for titles and the side panes, the other for text. It then sets the background colour for the individual side panes.
 
 ```
 @import url('https://fonts.googleapis.com/css2?family=Ranchers&display=swap');
@@ -35,11 +35,12 @@ body {
   font-family: 'Gruppo', sans-serif;
 }
 
-.default-h2, .default-h3, .default-h4 {
+.default-h {
   font-family: 'Ranchers', cursive;
 } 
 
 .pane-div {
+  font-family: 'Ranchers', cursive;
   background-color: aliceblue;
 }  
 ```
@@ -58,11 +59,12 @@ body {
   font-family: 'Gruppo', sans-serif;
 }
 
-.default-h2, .default-h3, .default-h4 {
+.default-h {
   font-family: 'Ranchers', cursive;
 } 
 
 .pane-div {
+  font-family: 'Ranchers', cursive;
   background-color: aliceblue;
 }
 
@@ -71,45 +73,49 @@ body {
 }
 ```
 
-In normal mode the text is black, when the ".dark-body" is added, that overrides the default, and the text is white.
+In normal mode the text is black, when the ".dark-body" is added, that overrides the default, and the text is white. For the side panes, the modified background colour is "aliceblue", but now when dark mode is enabled it becomes "darkblue".
 
 
 ### Quest 6 Elements
 
 For reference:
-```
-body: Everything on the page is inside the body element
-#main: The main page, i.e., everything but the side panel
-.default-h2: Heading, the game title
-.default-h3: Heading, the game sub-title
-.default-h4: Heading, the location name
-.input-text: Text the player has typed will be echoed back to the screen with this
-#textbox: The widget the player types into
 
-.default-p: Standard output from the game
-.meta: Output that is about the game, rather than of the game (used by HELP and ABOUT).
-.parser: Messages from the parser saying it does not understand
-.error: Errors in the code will be reported with this
-.debug: A message for debugging only
+Element|Comment
+---|---
+body|Everything on the page is inside the body element
+#main|The main page, i.e., everything but the side panel
+.default-h|All headings
+.default-h2|Heading, the game title
+.default-h3|Heading, the game sub-title
+.default-h4|Heading, the location name
+.input-text|Text the player has typed will be echoed back to the screen with this
+#textbox|The widget the player types into
+-|-
+.default-p|Standard output from the game
+.meta|Output that is about the game, rather than of the game (used by HELP and ABOUT).
+.parser|Messages from the parser saying it does not understand
+.error|Errors in the code will be reported with this
+.debug|A message for debugging only
+-|-
+.side-panes|The side panel
+.pane-div|Each panel in the side panel
+.pane-div-finished|A single panel in the side panel that appears when the game ends
+.side-pane-heading|The titles for the panes
+#compass-table|The compass (which uses a table to lay out the buttons)
+td.compass-button|The compass button
+span.compass-button|The text on the compass button
+#status-pane|The status pane
+.item|The item entry
+.sub-item|An item in a container
+.item-action|The verb the player can click on.
+-|-
+.cmdlink|Links in the text that run parser command
+.menu-title, .menu-option|For menu text in showMenu()
+.continue|Text telling the player to click to continue
+#dialog|The character creation dialog
 
-.side-panes: The side panel
-.side-panes-left, .side-panes-right, .side-panes-none: One of these will be added to the above to control where the side panel goes
-.pane-div: Each panel in the side panel
-.pane-div-finished: A single panel in the side panel that appears when the game ends
-.side-pane-heading: The titles for the panes
-#compass-table: The compass (which uses a table to lay out the buttons)
-td.compass-button: The compass button
-span.compass-button: The text on the compass button
-#status-pane: The status pane
-.item: The item entry
-.sub-item: An item in a container
-.item-action: The verb the player can click on.
 
-.cmdlink: Links in the text that run parser command
-.menu-title, .menu-option: For menu text in showMenu()
-.continue: Text telling the player to click to continue
-#dialog: The character creation dialog
-```
+
 
 
 ### A Note About Colours
