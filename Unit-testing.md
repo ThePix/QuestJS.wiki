@@ -119,7 +119,19 @@ Alternatively, you can use `test.function` to test a function. This takes just t
   test.assertEqual("Kyle says hello.", result[0])
 ```
 
+If you turn on `test.fullOutputData` both these functions will get arrays of dictionaries, rather than arrays of strings, allowing you to further check output. The advantage of `test.function` becomes more apparent as we can check each bit individually.
 
+```
+  test.fullOutputData = true
+  let res
+  res = test.function(function() { msg("#Kyle is {select:Kyle:colours:colour}.") })
+  test.assertEqual("default-h default-h4", res[0].cssClass)
+  test.assertEqual("h4", res[0].tag)
+  test.assertEqual("Kyle is red.", res[0].text)
+  test.fullOutputData = false
+```
+
+Remember to turn off `test.fullOutputData` when done.
 
 ### Checking game state
 
