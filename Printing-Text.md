@@ -15,20 +15,45 @@ Print out the given text. The params and cssClass are optional (and cssClass is 
 msg("There is a strange tree here.")
 ```
 
+#### Multi-line
+
+You can print multiple lines as once by using a vertical bar as a separator. Tis is useful if you want a description to be more than one paragraph, but prefer top use a string than a function. This example will print out the two sentences in separate paragraphs.
+
+```
+msg("There is a strange tree here.|You also see an odd flower.")
+```
+
+If you want a vertical bar in your output text, use the special escape code `@@@vert@@@`.
+
+#### CSS Class
+
+The CSS class allows you to set the CSS class for this paragraph, allowing you to change all the styling for this paragraph as required. The class should be defined in your CSS file, which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Styling).
+
+#### Headings
+
+If the text starts with a hash and has no CSS class set, it will be printed as a level 4 title, with the hash removed. This is most useful in room templates, as it gives a way to make the room name a heading. Effectively it does this:
+
+```
+msg('#The Lounge')
+msg('A wonderful, cosy room.')
+```
+
+#### Params and the text processor
+
 The "params" is a dictionary that will be passed to the text processor. In this example, the variable "char" is passed to the text processor, with the key "actor". The directive will use that to produce a noun-verb pair, together with the verb "to be", and capitalised.
 
 ```
 msg("{nv:actor:be:true} here.", {actor:char})
 ```
 
-If "char" is set to an object with the alias "crowd", the player will see "The crowd are here."
+If "char" is set to an object with the alias "shoes", the player will see "The shoes are here."
 
 For more on how you can use that, see [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor).
 
 
 ## Different HTML Options
 
-Everything you see on a web page is contained in HTML elements. Different types of elements display in their own way.  These all take an optional "params" parameter, just as `msg` does. During testing, these are neither printed or saved.
+Everything you see on a web page is contained in HTML elements. Different types of elements display in their own way, and Quest has various functions to use them.  These all take an optional "params" parameter, just as `msg` does. During testing, these are neither printed or saved.
 
 
 ### function msgList(arr, ordered, params)
