@@ -1,6 +1,22 @@
 Often in a text adventure one action can have numerous outcomes, depending on the exact nature of the action and the situation at the time. The `respond` function is a general way to handle this situation. It takes three parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "actor" should be amongst them. The second parameter is an array of possible responses. The third is an optional function to run after the response has been handled, and will itself be sent the "params" dictionary, plus the response.
 
-The responses in the array might look like this (which is from the ASK/ABOUT page, as that also uses this functionality).
+The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate how it is used.
+
+In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various thing later, so needs all the relevant details we might want to access later. The list parameter is all the possible responses, and we will look at that in a moment. Finally, there is a function that will be run after.
+
+```javascript
+    const params = {
+      text:text1,
+      text2:text2,
+      actor:this,
+      action:action,      
+    }
+    return respond(params, list, this.askTellDone)
+```
+
+### The responses
+
+The responses in the array might look like this, which is how it might be used by an author for ASK/ABOUT .
 
 ```javascript
   [
