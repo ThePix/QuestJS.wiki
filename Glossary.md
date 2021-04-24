@@ -101,7 +101,9 @@ The parser is the part of the software that tries to understand what the player 
 
 The player can refer to the person playing the game or to the persona in the game world that is being controlled. The latter is a specific item.
 
-Player can also mean the software used for playing a game.
+These help files are moving towards using "user" for the person player the game, in the hope that this will be less confusing, but at this stage with only some pages using that convention, it is possible worse...
+
+Player can also mean the software used for playing a game, though this is not applicable to Quest 6.
 
 
 ### Quest
