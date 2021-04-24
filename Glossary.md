@@ -70,6 +70,13 @@ What Quest 5 calls a list, JavaScript, and hence QuestJS, calls an [array](#arra
 A location is a type of object; an entity in the game world. Locations define the geography of the world, where the player is as she navigates around.
 
 
+### Meta-command
+
+A meta-command is a command about the game rather than the game world. Commands like HELP, ABOUT, SAVE, LOAD, DARK and SCORE are all meta-commands.
+
+When a meta-command is executed, no time passes in the game world; by default the output will be in a different style.
+
+
 ### NPC
 
 A non-player character, or NPC, is a character in your game world other than the player. Creating good NPCs is quite n art, but there is a starting point [here](https://github.com/ThePix/QuestJS/wiki/NPCs).
