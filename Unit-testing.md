@@ -152,6 +152,14 @@ You can also just test the game state. Here is an example that tests locking and
 
 # Notes
 
+### Move the player
+
+It is often useful to move the player object to a different location so test things there. Using the normal `world.setRoom` will cause messages to be printed to the screen and could trigger various scripts. A better way is this:
+
+```
+  test.movePlayer('lounge')
+```
+
 ### Cheating...
 
 Often you will only be interested in the first one or two paragraphs that get output (you do not really want to test the list of objects and the list of exits every time you move to another room), so we have the `padArray` function. This takes an array of strings you do want to test, and adds a set number of generic arrays that match anything.
