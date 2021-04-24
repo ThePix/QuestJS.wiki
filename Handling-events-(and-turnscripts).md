@@ -80,7 +80,40 @@ The default "eventIsActive" attribute is a function that just returns the value 
 
 What if you have things happening to a timetable? You might be writing a detective story, and the murderer is still active; the player has to act to stop more people being murdered. There are, therefore, events scheduled to fire at various points throughout the game. What is the best way to do that?
 
-We can tap into the [agenda system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) for NPCs. We do not need a full NPC, just an AGENDA_FOLLOWER, set up like this:
+### Strict, but simple
+
+If this is a simple timetable with events occurring on specific turns, regardless of what the player has done, we can set up a simple event script that fires the right event.
+
+You could do this with any object, but I am going to use a dedicated object called "timetable". There is an "eventCounter" that tracks the current turn, and a dictionary of events. If the value of "eventCounter" is in the dictionary, that function will run.
+
+```
+createItem("timetable", {
+  eventPeriod:1,
+  eventActive:true,
+  eventCounter:0,
+  eventScript:function() {
+    this.eventCounter++
+    if (this.events[this.eventCounter]) this.events[this.eventCounter]()
+  },
+  events:{
+    3:function() {
+      msg("Three turns have passed!")
+    },
+    7:function() {
+      msg("Seven turns have passed already, and - seriously - what have you achieved?")
+    },
+  },
+})
+```
+
+Note that we are using numbers as the keys for the dictionary. JavaScript is quite flexible about that. Generally it is best to use the same rules as variables (strings with no special characters or spaces), but occasionally it is useful to do otherwise.
+
+Although this is described as a strict timetable, there is some flexibility here. You can pause the count at any time by setting `w.timetable.eventActive` to `false`, and restart it later. Your events can also behave differently depending on the current situation.
+
+
+### Flexible. but complicated
+
+Alternatively, we can tap into the [agenda system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) for NPCs. We do not need a full NPC, just an AGENDA_FOLLOWER, set up like this:
 
 ```javascript
 createItem("timetable", AGENDA_FOLLOWER(), {
