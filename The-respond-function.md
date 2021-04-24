@@ -14,6 +14,11 @@ In this code a set of key-value pairs is assembled in a dictionary. This will be
     return respond(params, list, this.askTellDone)
 ```
 
+If no response is found, the function will report an error, and will return 'false'.
+
+If a response is found, and that response is flagged as "failed" (i.e., the "failed" attribute is set to `true`) if will return `false`, otherwise it will return `true`.
+
+
 ### The responses
 
 The responses in the array might look like this, which is how it might be used by an author for ASK/ABOUT .
