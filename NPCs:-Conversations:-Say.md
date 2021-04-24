@@ -1,4 +1,4 @@
-A superficially simple approach is to allow the player to type SAY and whatever phrase she wants.
+A superficially simple approach is to allow the user to type SAY and whatever phrase she wants.
 
 > SAY HELLO
 
@@ -8,9 +8,9 @@ Next Quest will see who has the highest `sayPriority`. Whoever is highest gets t
 
 The next issue is responding to a phrase. The player could type _anything_; how do we handle that? We cannot. We can only handle a few basics and hope to fake it.
 
-Responses are held in an array for each NPC called "sayResponses". Each entry is itself a dictionary, with a "regex" that will be matched against what the player typed, a "response", a function that runs if there is a match, and an optional "id" (this will be remembered when the response is used, and the system will know not to use it again).
+Responses are held in an array for each NPC called "sayResponses". Each entry is itself a dictionary, with a "regex" that will be matched against what the user typed, a "response", a function that runs if there is a match, and an optional "id" (this will be remembered when the response is used, and the system will know not to use it again).
 
-Here is an example for an NPC, Lara, with just one response, which will be used if the player types SAY HI or SAY HELLO.
+Here is an example for an NPC, Lara, with just one response, which will be used if the user types SAY HI or SAY HELLO.
 
 ```javascript
     sayResponses:[
@@ -78,7 +78,7 @@ createItem("kyle_question", QUESTION(), {
 });  
 ```
 
-If you ask the player for their name, you need to respond to any text at all. That means just the one response, but set up to take a string parameter,
+If you ask the user for the player's name, you need to respond to any text at all. That means just the one response, but set up to take a string parameter,
 
 ```javascript
 createItem("name_question", QUESTION(), {
