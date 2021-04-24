@@ -84,7 +84,7 @@
 * [Printing Text Functions](Printing-Text)
 * [Special Text Effects](Special-Text-Effects)
 * [Output effects (including pausing)](https://github.com/ThePix/QuestJS/wiki/Output-effects-(including-pausing))
-* [Player Input](https://github.com/ThePix/QuestJS/wiki/Player-Input)
+* [user Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
 * [The UI](The-UI)
 * [Verb-orientated](Verb-orientated-side-pane)
 * [Styling with CSS](Styling)
