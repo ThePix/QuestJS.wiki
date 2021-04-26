@@ -97,7 +97,7 @@ As `find`, but returns the index of the element, rather than the element itself.
 
 ### a.map(func)
 
-Returns a new array where each element of the original has been transformed by the given function. Say you want to get the names of several objects, you could do this. The first version gets the identifier name, the second the name the player would see.
+Returns a new array where each element of the original has been transformed by the given function. Say you want to get the names of several objects, you could do this. The first version gets the identifier name, the second the name the user would see.
 
 ```
 const result = a.map(el => el.name)
