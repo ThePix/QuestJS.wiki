@@ -19,9 +19,9 @@ new Cmd('Charge', {
 })
 ```
 
-What the code does is create a new command, giving it a name and a dictionary of data - just as we do when creating objects. The dictionary has three elements; "regex", "objects" and "default". The "regex" is a regular expression; what Quest matches to the text the player typed. The regular expression has two bits in brackets, "(?:charge|recharge)" and "(.+)"; these are called capture groups, and allow Quest to match against different texts. The first will match either "charge" or "recharge". The second will match anything (the dot indicates any character, the plus indicates one or more of them).
+What the code does is create a new command, giving it a name and a dictionary of data - just as we do when creating objects. The dictionary has three elements; "regex", "objects" and "default". The "regex" is a regular expression; what Quest matches to the text the user typed. The regular expression has two bits in brackets, "(?:charge|recharge)" and "(.+)"; these are called capture groups, and allow Quest to match against different texts. The first will match either "charge" or "recharge". The second will match anything (the dot indicates any character, the plus indicates one or more of them).
 
-The question mark and colon at the start of the first capture group tells Quest we are not interested in what it is; it can be discarded. Thus, if the player types CHARGE TORCH, the first capture group will have "charge", and is ignored, the second will have "torch" and will be used.
+The question mark and colon at the start of the first capture group tells Quest we are not interested in what it is; it can be discarded. Thus, if the user types CHARGE TORCH, the first capture group will have "charge", and is ignored, the second will have "torch" and will be used.
 
 The "objects" attribute tells Quest what to do with each capture group it has not discarded. In this case it is an object, and for an object, we need to tell Quest where to look for it. `parser.isHeld` is a built-in function; this will look for objects the player is holding first. Note that if a command fails to match an object in the scope you give, it will default to trying to find a match from all the visible objects, so you cannot assume an item is in a certain place just because you set its scope that way - it is just suggesting where to look first.
 
