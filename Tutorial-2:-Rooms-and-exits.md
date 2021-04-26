@@ -3,7 +3,11 @@
 
 ### Room descriptions
 
-If you look back at the room, you will see it has a "desc" attribute; the description the player sees when entering the room. As with the "examine" attribute of the player, this can be a string or a function (that returns a string). If it is just a string, we can fake objects in the room. Change it to this:
+If you look back at the room, you will see it has a "desc" attribute; the description the user sees when entering the room.
+
+> In Quest 6 terminology, the "user" is the person sat at a computer playing the game, whilst the "player" is the person in the game world that you user controls.
+
+As with the "examine" attribute of the player, this can be a string or a function (that returns a string). If it is just a string, we can fake objects in the room. Change it to this:
 
 ```javascript
 createRoom("lounge", {
@@ -17,7 +21,7 @@ Now go back to your browser, refresh/reload the page, and try to look at the TV.
 It's just scenery.
 ```
 
-That is much better than being told it does not exist when the player can see it right there in the description, but we do not have to go to the effort of actually creating the object (though it would be better if you _did_ create the object).
+That is much better than being told it does not exist when the user can see it right there in the description, but we do not have to go to the effort of actually creating the object (though it would be better if you _did_ create the object).
 
 
 ### A second room
@@ -78,7 +82,7 @@ createRoom("garage", {
 });
 ```
 
-We now want an exit from the kitchen to the garage. We will have it locked, to illustrate how that is done. Exits are not saved when the player saves the game, so we do not set the exit itself to be locked, but instead a flag on the room.
+We now want an exit from the kitchen to the garage. We will have it locked, to illustrate how that is done. Exits are not saved when the user saves the game, so we do not set the exit itself to be locked, but instead a flag on the room.
 
 ```javascript
 createRoom("kitchen", {
