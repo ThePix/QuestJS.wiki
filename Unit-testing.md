@@ -1,14 +1,14 @@
-For my own peace of mind, I have developed a _unit testing_ regime. Unit testing is testing each unit of your software to ensure it does what you expect it to do. To make this as easy as possible, the testing process is usually automated so you just click a button, and the system runs all your tests, reporting at the end which, if any, failed. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions, templates or commands.
+For my own peace of mind, I have developed a _unit testing_ regime. This is testing each unit of your software to ensure it does what you expect it to do. To make this as easy as possible, the testing process is usually automated so you just click a button, and the system runs a whole suite of tests, reporting at the end which, if any, failed. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions, templates or commands.
 
-For the development of QuestJS, I created a game specifically for this purpose (it is in this repository as "game-eg"). It has pretty much every feature in the game, so is not very coherent as a game, but does allow he to check everything works. This means that if I discover a better way to do something or add a new feature, after I have implemented it I can run all the tests and make sure everything works as it should, and I have not inadvertently broken some other part of the system. 
+For the development of QuestJS, I created a game specifically for this purpose (it is in this repository as "game-eg"). It has pretty much every feature in the game, so is not very coherent as a game, but does allow me to check everything works. This means that if I discover a better way to do something or add a new feature, after I have implemented it I can run all the tests and make sure everything works as it should, and I have not inadvertently broken some other part of the system. 
 
 For you own game, you would add a single file to your game folder, tests.js, and put all the tests in there.
 
-_Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source. In the long run it is definitely worthwhile for complicated games._
+_Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source - and it is far better if you find it than the users. In the long run it is definitely worthwhile for complicated games._
 
 To turn testing on, you need to set `settings.tests` to `true` in settings.js. You also need `settings.playMode` to be set to "dev" (it probably is already).
 
-```
+```javascript
 settings.playMode = "dev"
 settings.tests = true
 ```
@@ -17,7 +17,7 @@ When you come to release your game, ensure `settings.playMode` is set to "play",
 
 Your tests should go in a file called "game/tests.js", inside a function called "tests" in the "test" object. Here is a simple example:
 
-```
+```javascript
 "use strict"
 
 test.tests = function() {
@@ -31,7 +31,7 @@ test.tests = function() {
 
 The `test.title` function just says what this section of the tests is. If you get an error, Quest will report which test number in which section was at fault, so the title is just a way to find the failing test faster. I suggest no more than ten tests in a section, but it is up to you.
 
-The `test.start` function does that, but it also resets your game back to its initial state. There are a couple of issues to be aware. The tests use the standard Quest save/load system. When the tests start, a save game is created (the name is set in `test.saveFilename` and defaults to "unit-test-save-file"). This means that the `test.start` function only resets to whatever the game state was when the tests were run - so you should always reload the page, and then run the tests immediately.
+The `test.start` function does that, but it also resets your game back to its initial state. There are a couple of issues to be aware of. The tests use the standard Quest save/load system. When the tests start, a save game is created (the name is set in `test.saveFilename` and defaults to "unit-test-save-file"). This means that the `test.start` function only resets to whatever the game state was when the tests were run - so you should always reload the page, and then run the tests immediately.
 
 The reset is only as good as the save/load system. If you change attributes of the "settings" object, attributes of exits, etc. these are not (by default) saved, so will not get reset. If you cannot fathom why something is not working, it may be worthwhile commenting out all the earlier sections and see if the bug is still there. If not, it may be an issue with save/load.
 
@@ -46,13 +46,13 @@ _You should test failures too!_ It is important that you test that the player ca
 
 If there is some text in italics or bold or some other styling, behind the scenes there will be some HTML codes embedded in the text. If you want to check the text is styled, then you can include the codes in the text to test against, but often this is just a pain in the neck.
 
-You can set `test.ignoreHTML` to `true` and all he HTML will be stripped out. In fact, you can turn `test.ignoreHTML` on and of as required through your unit tests.
+You can set `test.ignoreHTML` to `true` and all the HTML will be stripped out. In fact, you can turn `test.ignoreHTML` on and off as required through your unit tests.
 
 ### Extra Output
 
 Web pages do not always display text exactly - for example two spaces together will be displayed as one. This means you can occasionally have a test fail, and yet the two strings look identical. One solution is to add a third parameter to `test.assertCmd`, set to `true`.
 
-```
+```javascript
   test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",], true);
 ```
 
@@ -63,7 +63,8 @@ As an alternative, it can be helpful to look at the raw HTML. Open up the develo
 ### Menus
 
 To handle a menu, you must first set `test.menuResponseNumber` to the number of the response.
-```
+
+```javascript
   test.menuResponseNumber = 1;
   test.assertCmd("speak to lara", /^You tell Lara/);
 ```
@@ -72,11 +73,11 @@ To handle a menu, you must first set `test.menuResponseNumber` to the number of 
 
 ### test.assertEqual
 
-It is probably more important to test functions and similarcode. In this case, use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
+It is probably more important to test functions and similar code. In this case, use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
 
 This example tests a custom text processor directive that returns "sir" if "callmemaam" is `false` and "ma'ma" if `true`.
 
-```
+```javascript
 test.tests = function() {
   test.title("Text processor");
   test.assertEqual("Sir! Yes, sir", processText("{Sir}! Yes, {sir}"))
@@ -87,20 +88,22 @@ test.tests = function() {
 
 When building a complicated system, unit testing is an excellent way to test each building block and give you the confidence that they are working.
 
+The expected parameter can be regular expression to be matched against, or an array, where every element must be the same and in the same order.
+
 
 ### Testing functionality with output
 
 If you are testing a function that prints to the screen, you need a different approach, because we need to capture that output, rather than have it go to screen, and compare that to the expected. We can use the `test.assertOut` function - which `test.assertCmd` also uses behind the scenes.
 
-It is a little more complicated as it needs to be given a function. Here is a simple example. The first parameter is an array of strings; the expected output as with a command. The second is a Boolean indicating if extra output is wanted (see later). The third is the function.
+It is a little more complicated as it needs to be given a function. Here is a simple example. The first parameter is an array of strings; the expected output as with a command. The second is the function. A third optional parameter can be used as before; a Boolean indicating if extra output is wanted.
 
-```
-  test.assertOut(["Output from functionToTest"], false, functionToTest)
+```javascript
+  test.assertOut(["Output from functionToTest"], functionToTest)
 ```
 
 If you want to pass parameters to your function, you will need to put it inside another function. Similarly, if the function belongs to an object (and uses `this`). These two examples illustrate.
 
-```
+```javascript
   test.assertOut(["Kyle says hello."], false, function() {
     functionToTest(w.Kyle)
   })
@@ -112,7 +115,7 @@ If you want to pass parameters to your function, you will need to put it inside 
 
 Alternatively, you can use `test.function` to test a function. This takes just the function as a parameter, and returns an array of strings - whatever would be printed to screen. This example does exactly the same as the first example above. If your function will produce a dozen lines of output and you only care about the third one, this may be easier.
 
-```
+```javascript
   const result = test.function(function() {
     functionToTest(w.Kyle)
   })
@@ -121,7 +124,7 @@ Alternatively, you can use `test.function` to test a function. This takes just t
 
 If you turn on `test.fullOutputData` both these functions will get arrays of dictionaries, rather than arrays of strings, allowing you to further check output. The advantage of `test.function` becomes more apparent as we can check each bit individually.
 
-```
+```javascript
   test.fullOutputData = true
   let res
   res = test.function(function() { msg("#Kyle is {select:Kyle:colours:colour}.") })
@@ -135,8 +138,9 @@ Remember to turn off `test.fullOutputData` when done.
 
 ### Checking game state
 
-You can also just test the game state. Here is an example that tests locking and hiding exits. The `test.assertEqual` compares an expected value against the actual value, while `test.assertMatch` compares a regular expression against a string. Note that it is often helpful to set up the situation first.
-```
+You can also just test the game state. Here is an example that tests locking and hiding exits. Here we are using `test.assertEqual`. Note that it is often helpful to set up the situation first.
+
+```javascript
   test.title("Lock and hide");
   const room = w.far_away;
   test.assertEqual(true, room.hasExit("north"));
@@ -206,29 +210,34 @@ Some things are easier to test than others. Functions are easy, so should always
 
 What do you do if your game has randomness? For an RPG, combat may depend on the roll of virtual dice, which can make testing tricky. How can you check the outcome if it cannot be predicted?
 
-The way to do this is to "prime" the `random.int` function, so it is predictable. The `random.prime` function takes a number or array of numbers to a buffer. If there is a number in that buffer, `random.int` will return that number instead of a random one.
+The way to do this is to "prime" the `random.int` function, so it is predictable. The `random.prime` function takes a number or array of numbers, and puts it in a buffer (clearing any that might already be there). The `random.int` will check if there is a number in that buffer; if there is, it will return that number instead of a random one.
 
 In the tests, you first load up the array with some values, then check what is produced when they are used:
 
+```javascript
     test.title("Random");
     random.prime([4, 19])
     test.assertEqual(4, random.int())
     test.assertEqual(19, random.int())
+```
 
 Note that all the functions in `random` ultimately use the `random.int` function, so that is the only one you need to re-write. For example:
 
-    random.buffer.push(3)
-    random.buffer.push(8)
+```javascript
+    random.buffer.push([3, 8])
     test.assertEqual(11, random.dice('2d6'))
+```
 
 This also illustrates that `random.int` will return any number given, whether it makes sense or not. In this example you roll a 3 and an 8 on a six-sided dice!
+
+If you use `random.chance`, prime with 0 to get `true` and with `100` to get `false`.
 
 
 ### Testing events
 
 You can readily test events just by calling the `eventScript` function on an object. If you want five turns to pass, call it five turns. You can then compare values before and after.
 
-```
+```javascript
   test.assertEqual("In flight", probe.status)
   test.assertEqual(1, probe.launchCounter)
   for (let i = 0; i < 5; i++) probe.eventScript()
@@ -238,7 +247,7 @@ You can readily test events just by calling the `eventScript` function on an obj
 
 If your events produce output (some text appears on screen), you can stop it appearing by setting `test.testing` to `true` (turn it back to `false` after). You can also capture it in `test.output`, allowing you to test what it is.
 
-```
+```javascript
   test.testing = true;
   test.testOutput = [];
   test.assertEqual("In flight", probe.status)
@@ -254,7 +263,7 @@ If your events produce output (some text appears on screen), you can stop it app
 
 A quick way to create tests is to subvert the transcript system. Paste this code into code.js:
 
-```
+```javascript
 io.scriptShow = function(opts) {
   let html = '';
   html += '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>Quest 6 Unit Tests for '
