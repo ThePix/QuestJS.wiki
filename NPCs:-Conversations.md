@@ -23,3 +23,4 @@ settings.noAskTell = false
 settings.noTalkTo = "Use ASK/TELL <character> ABOUT/TO <subject> to talk to people."
 ```
 
+You might like to look at [this page](http://www.tads.org/t3doc/doc/techman/convbkg.htm); although from the TADS documentation, it is platform neutral, and gives another perspective. Another interesting page [here](https://emshort.blog/how-to-play/writing-if/my-articles/conversation/).
