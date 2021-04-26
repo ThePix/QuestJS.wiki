@@ -13,7 +13,7 @@ Room names work the same as [item names](https://github.com/ThePix/QuestJS/wiki/
 
 This can be a string or a function, and will be used when a room is entered.
 
-If it is a single string, you can put objects in square brackets; if the player looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing `lang.default_description`. You can add alternative names, too, separated by colons. For example:
+If it is a single string, you can put objects in square brackets; if the user looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing `lang.default_description`. You can add alternative names, too, separated by colons. For example:
 
 ```javascript
   new Room("lounge", {
@@ -22,7 +22,7 @@ If it is a single string, you can put objects in square brackets; if the player 
   }),
 ```
 
-The player will see:
+The user will see:
 
 > "A smelly room with an old settee and a tv."
 
@@ -123,7 +123,7 @@ This is called when the player enters a room or does LOOK, and gives the room de
 
 ### `onSmell` and `onListen`
 
-Add these to a room to add a smell or sound, to be displayed if the player does SMELL or LISTEN.
+Add these to a room to add a smell or sound, to be displayed if the user does SMELL or LISTEN.
 
 
 # Exits
@@ -206,7 +206,7 @@ Used when the player uses the exit (if the default `use` script).
 
 ### `scenery`
 
-Set `scenery` to `true` (as with objects) to make an exit scenery. Note that by default this will not get saved when the players saves the game, so do not change the value during play.
+Set `scenery` to `true` (as with objects) to make an exit scenery. Note that by default this will not get saved when the user saves the game, so do not change the value during play.
 
 An exit set to scenery will not appear on the compass rose.
 
@@ -221,7 +221,7 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
   }),
 ```
 
-The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the player might conclude they were two different directions). In the example above, the player can type WEST or UP, but only W will be on the compass rose.
+The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different directions). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
 
 ## Exit attributes on the room
 
