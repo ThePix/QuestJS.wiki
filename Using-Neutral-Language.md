@@ -1,11 +1,11 @@
 Often when creating a text adventure you will find you do not know what you are talking about! This is often the case with a command. Let us suppose we have an ATTACK command. In the command’s script, you have an object the player wants to attack, but what is it? It could be any item in your game!
 
-You need your command to work - and to read properly - whether the player did ATTACK ZOMBIE, ATTACK CROWD or ATTACK MARY (we are assuming the script has already decided this _is_ something you can attack). If the response is “You attack it. It looks angry.” for all three, the player will not be impressed. We need to make our response language neutral.
+You need your command to work - and to read properly - whether the user did ATTACK ZOMBIE, ATTACK CROWD or ATTACK MARY (we are assuming the script has already decided this _is_ something you can attack). If the response is “You attack it. It looks angry.” for all three, the user will not be impressed. We need to make our response language neutral.
 
 
 # A Note About Pronouns
 
-By default, items in Quest 6 are refered to as "it", NPCs as "he" or "she" (depending on whether you use `NPC(false)` or `NPC(true)`) and the player as "you", but you can easily change any of them as it suits you by setting the "pronoun" attribute.
+By default, items in Quest 6 are referred to as "it", NPCs as "he" or "she" (depending on whether you use `NPC(false)` or `NPC(true)`) and the player as "you", but you can easily change any of them as it suits you by setting the "pronoun" attribute.
 
 It needs to be set to a dictionary that contains all the various forms of the pronouns. Here is an example:
 
