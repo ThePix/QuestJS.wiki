@@ -2,7 +2,7 @@
 
 So we have that locked door from the kitchen to the garage. Let us say that there is a charger for the torch there, if the player can find the key. 
 
-You cannot lock or unlock an exit during the game because the exit is not really a thing; it is not a location or item in the game world. The player is going to type UNLOCK DOOR, so it needs to be the door that gets unlocked. Also, exits are not saved, so their state has to be changed in a room or item.
+You cannot lock or unlock an exit during the game because the exit is not really a thing; it is not a location or item in the game world. The user is going to type UNLOCK DOOR, so it needs to be the door that gets unlocked. Also, exits are not saved, so their state has to be changed in a room or item.
 
 Quest 6 has a LOCKED_WITH template we can use with the door, however, locked doors are tricky things, as they can be accessed from either side - they straddle two room and have to control the exits from both. So let us look at locking a container first.
 
