@@ -1,4 +1,4 @@
-There are two parts to a command. First there is the pattern - what Quest matches against to decide if this is what the player meant.
+There are two parts to a command. First there is the pattern - what Quest matches against to decide if this is what the user meant.
 
 Then there is the script; what Quest does if it is a match.
 
@@ -8,11 +8,11 @@ Let us be honest here, command patterns are not as easy as they are in Quest 5. 
 
 However, we can turn that to our advantage, and tell Quest the context at the same time, giving the parser a much better chance at getting ambiguous commands right.
 
-Suppose we have a room with an NPC called Mary and a map. The player can type:
+Suppose we have a room with an NPC called Mary and a map. The user can type:
 
 > M,GET M
 
-... and Quest will understand that Mary is to pick up the map. In Quest 5, it would not know if the player wanted the map to get Mary, or Mary get Mary or whatever!
+... and Quest will understand that Mary is to pick up the map. In Quest 5, it would not know if the user wanted the map to get Mary, or Mary get Mary or whatever!
 
 _So how do we do commands now?_
 
@@ -24,7 +24,7 @@ Let us suppose we want to handle putting an item in a container. We want to be a
 >
 > PLACE TEAPOT IN CHEST
 
-Note that anything the player types is _normalised_ first; that is to say any spaces at the start or end are removed, multiple spaces together are reduced to a single white space and all letters are converted to lower case.
+Note that anything the user types is _normalised_ first; that is to say any spaces at the start or end are removed, multiple spaces together are reduced to a single white space and all letters are converted to lower case.
 
 ### The Regular Expression
 
@@ -72,7 +72,7 @@ The other two groups can be anything, so we just put in ".+" to say match to any
 $/
 ```
 
-We then put that into one line (note where spaces have been added - where the player will type them):
+We then put that into one line (note where spaces have been added - where the user will type them):
 
 ```javascript
 /^(put|place|drop) (.+) (in to|into|in) (.+)$/
@@ -277,7 +277,7 @@ In the first example, "examine" is a simple string. In the second it is a functi
 
 If the command allows multiple items, Quest will first go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier, and add "prefix(item, isMultiple) + " to the output so the object name gets added if there is more than one object.
 
-We can easily allow the player to tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work (behind the scenes two new commands will be created to handle that).
+We can easily allow the user to have the player tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work (behind the scenes two new commands will be created to handle that).
 
 
 ### The `script` function
@@ -286,7 +286,7 @@ The most flexible method, this attaches a custom function to the command itself.
 
 **The 'objects' list of lists**
 
-It takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the player has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
+It takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the user has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
 ```javascript
 objects = [
   [teapot, hat, cup],
@@ -294,7 +294,7 @@ objects = [
 ];
 ```
 
-Suppose the player types KILL GOBLIN... There would still be a list of lists:
+Suppose the user types KILL GOBLIN... There would still be a list of lists:
 ```javascript
 objects = [
   [goblin],
@@ -349,7 +349,7 @@ The first part of the code sets up some variables. Then we handle the container,
 
 Then we go through each item in turn, testing if the character will do it, checking if the container will accept it.
 
-Note that the `msg` commands all start with a prefix. If the player types PUT ALL IN BOX, the prefix will be used, added before each response so the player know what it relates to.
+Note that the `msg` commands all start with a prefix. If the user types PUT ALL IN BOX, the prefix will be used, added before each response so the user know what it relates to.
 
 Note that to move the object we use its `moveFromTo` function. For most objects, this just sets the "loc" attribute to the destination, but some objects may work differently. For example, COUNTABLE objects need to add the count to the destination and deduct it from the source.
 
@@ -445,7 +445,7 @@ new Cmd('Burn', {
 
 # Rules
 
-A common part of a command script is checking if the command is allowed - for example, is the item the player wants to pick up here? To make that easier, there are some built in rules that you can add to your command with the "rules" attribute.
+A common part of a command script is checking if the command is allowed - for example, is the item the user wants to be picked up here? To make that easier, there are some built in rules that you can add to your command with the "rules" attribute.
 
 The first five relate to the location of the item (only the first item if the command involves more than one):
 
