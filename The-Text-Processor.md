@@ -77,7 +77,7 @@ Use the "font" directive to change the font family.
 This text has {font:sans-serif:some of it} in a plain font.
 ```
 
-You need to be a little bit careful to ensure the player has the font on their computer. There is a page [here](https://web.mit.edu/jmorzins/www/fonts.html) which gives some suggested safe fonts. 
+You need to be a little bit careful to ensure the user has the font on their computer. There is a page [here](https://web.mit.edu/jmorzins/www/fonts.html) which gives some suggested safe fonts. 
 
 Alternatively, you can download fonts from [Google](https://fonts.google.com/) in the stylesheet. You should pick out all the fonts you need, then go to the list of families at the bottom, go to "Embed", then "Import" and get some text like this (in this example I am using two font families; Krona One and Trade Winds):
 
@@ -152,7 +152,7 @@ Please use responsibly; these character sets are a part of some people's culture
 
 ### Link
 
-You can link to other web pages (and so to other games) with the `link` directive. The first parameter is the text that will appear on the page, the second is the address. Note that the page will open in a new tab, so the player will not lose their game if she clicks on it!
+You can link to other web pages (and so to other games) with the `link` directive. The first parameter is the text that will appear on the page, the second is the address. Note that the page will open in a new tab, so the user will not lose their game if she clicks on it!
 
 ```
 Learn more about Quest 6 {link:here:https://github.com/ThePix/QuestJS/wiki}.
