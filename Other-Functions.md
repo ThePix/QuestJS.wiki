@@ -22,7 +22,7 @@ Sends the given thing to the console. This is just a shortcut for `console.log`;
 
 ### runCmd(s)
 
-You can use this to run a command as though it was typed by the player. It will get echoed to the screen, and then sent to `parser.parse`.
+You can use this to run a command as though it was typed by the user. It will get echoed to the screen, and then sent to `parser.parse`.
 
 ### printOrRun(char, item, attname, options)
 
@@ -49,7 +49,7 @@ Returns a list of reachable items.
 
 ### function scopeHereListed
 
-Returns a list of items at the current location and not scenery (i.e., listed if the player types LOOK).
+Returns a list of items at the current location and not scenery (i.e., listed if the user types LOOK).
 
 ### function scopeHeldBy(chr, situation)
 
