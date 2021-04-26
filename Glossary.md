@@ -43,6 +43,17 @@ An exit is an attribute that defines a link from one location to another. It is 
 Exit attributes are named for the direction, so an exit to the north will have the attribute name "north". The [tutorial page](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits) gives a good introduction.
 
 
+### Free action
+
+A free action is a command that relates to the game world, but the user can do it without time passing. For example, the LOOK command gives the user information about the game world, but is (presumably) just reminding the user about the text she has already seen; it is not having the player take a minute to survey the location.
+
+LOOK, EXITS, INVENTORY, MAP and TOPICS are all free actions.
+
+Authors can set `settings.lookCountsAsTurn` to true to make all free actions become normal commands.
+
+See also Meta-command.
+
+
 ### Interactive Fiction
 
 From Wiki: Interactive fiction, often abbreviated IF, is software simulating environments in which players use text commands to control characters and influence the environment. Works in this form can be understood as literary narratives, either in the form of interactive narratives or interactive narrations. These works can also be understood as a form of video game, either in the form of an adventure game or role-playing game. In common usage, the term refers to text adventures, a type of adventure game where the entire interface can be "text-only", however, graphical text adventures still fall under the text adventure category if the main way to interact with the game is by typing text. Some users of the term distinguish between interactive fiction, known as "Puzzle-free", that focuses on narrative, and "text adventures" that focus on puzzles.
@@ -74,7 +85,7 @@ A location is a type of object; an entity in the game world. Locations define th
 
 A meta-command is a command about the game rather than the game world. Commands like HELP, ABOUT, SAVE, LOAD, DARK and SCORE are all meta-commands.
 
-When a meta-command is executed, no time passes in the game world; by default the output will be in a different style.
+When a meta-command is executed, no time passes in the game world; by default the output will be in a different style. See also free action.
 
 
 ### NPC
