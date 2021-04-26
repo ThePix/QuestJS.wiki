@@ -24,7 +24,7 @@ w[name].doStuffWithIt()
 
 ### What gets saved
 
-This is about what happens when the player saves her progress though your game.
+This is about what happens when the user saves her progress though your game.
 
 The way data is saved has some important implications. Full details are [here](https://github.com/ThePix/QuestJS/wiki/Save-Load), but the important points to be aware of are:
 
