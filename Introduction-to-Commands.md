@@ -1,6 +1,6 @@
 Quest 6 is designed for parser-based games, and therefore the handling of commands is a fundamental part of the game.
 
-When the player types a command, the text is passed to the parser to deal with. This can be found in lib\_parser.js. The parser will attempt to match the text to one of the commands in the list `commands`, using the first that gives a match, and then will attempt to match objects. If successful, it will then call the "script" function attribute of the command.
+When the user types a command, the text is passed to the parser to deal with. This can be found in lib\_parser.js. The parser will attempt to match the text to one of the commands in the list `commands`, using the first that gives a match, and then will attempt to match objects. If successful, it will then call the "script" function attribute of the command.
 
 [This page](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) takes you through how to create a simple command (if you did the tutorial, you have already seen it). For more complex commands, see [here](Creating-Commands).
 
