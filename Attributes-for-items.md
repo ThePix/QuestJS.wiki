@@ -8,7 +8,7 @@ _Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as 
 
 There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", and that is usually enough. However, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
 
-When you refer to an object in text the player will see, you should be using the `lang.getName` function (or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms)), as again this will allow Quest to decide exactly how to modify the name. You can include a number of options:
+When you refer to an object in text the user will see, you should be using the `lang.getName` function (or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms)), as again this will allow Quest to decide exactly how to modify the name. You can include a number of options:
 
 * article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (if appropriate)
 * modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
@@ -25,7 +25,7 @@ A name can only include letters, digits and underscores. I suggest using lower c
 
 ### `alias`
 
-An alternative name, this is what Quest will match against when the player types a command and what Quest prints to screen. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces. Setting it yourself allows you to include accents, hyphens, etc. or have a number at the start.
+An alternative name, this is what Quest will match against when the user types a command and what Quest prints to screen. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces. Setting it yourself allows you to include accents, hyphens, etc. or have a number at the start.
 
 You should capitalise proper names and use lower case otherwise so they are displayed properly.
 
@@ -141,7 +141,7 @@ createItem("walls", {
 });
 ```
 
-In fact, for walls you will probably want to flag it as scenery, and in that case your "isAtLoc" function needs to also take account of the situation - the walls are there if the player does EXAMINE WALL, but not if the player does LOOK. The best way to do that is to use "complexIsAtLoc", which will handle the complexities of the situation behind the scenes, and is discussed in the next section.
+In fact, for walls you will probably want to flag it as scenery, and in that case your "isAtLoc" function needs to also take account of the situation - the walls are there if the user does EXAMINE WALL, but not if the user does LOOK. The best way to do that is to use "complexIsAtLoc", which will handle the complexities of the situation behind the scenes, and is discussed in the next section.
 
 Let us look at the situation attribute in more detail.
 
@@ -204,7 +204,7 @@ Use this to move an item. This will ensure items that do not use the "loc" attri
 
 If fromLoc is the same as toLoc, nothing happens (i.e., the three event functions below will not get called).
 
-For the player, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the player what the character is doing, among other things. For NPCs, there is also `moveWithDescription`.
+For the player, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the user what the character is doing, among other things. For NPCs, there is also `moveWithDescription`.
 
 ### `world.setRoom(char, roomName, dir, forced)`
 
@@ -232,7 +232,7 @@ This could be useful for a lift system. When the player enters the lift, you wan
 
 ### `scenery`
 
-Just as with Quest 5, setting this to true makes the object scenery, so it will not appear in a room description (say when the player does LOOK), but the player can still interact with it.
+Just as with Quest 5, setting this to true makes the object scenery, so it will not appear in a room description (say when the user does LOOK), but the player can still interact with it.
 
 If the player picks up an item, this attribute will automatically be set to false.
 
@@ -269,11 +269,11 @@ Some templates (such as ROPE) use `examineAddendum()` to automatically append th
 
 ### `parsePriority`
 
-If the parser cannot decide if the player is referring to a number of different items, the disambiguation menu is displayed. Sometimes we can guess in advance, and you can use this attribute to encourage or discourage the parser to pick this item when decided what the player is referring to. Use a positive value to have the parser tend towards this item (perhaps 10) and a negative to indicate it should tend not to (say -10).
+If the parser cannot decide if the user is referring to a number of different items, the disambiguation menu is displayed. Sometimes we can guess in advance, and you can use this attribute to encourage or discourage the parser to pick this item when decided what the user is referring to. Use a positive value to have the parser tend towards this item (perhaps 10) and a negative to indicate it should tend not to (say -10).
 
 ### `excludeFromAll`
 
-If the player does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs.
+If the user does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs.
 
 
 ### `takeable`, `player`, `room`, `wearable`, `countable`, etc.
