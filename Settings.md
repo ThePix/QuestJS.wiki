@@ -2,7 +2,7 @@ The settings.js file gives the author the opportunity to customise the game to h
 
 In fact, there are two files, one in "lib" where the defaults are set, and one in "game" for authors. You just need to include the values you want to change in your own settings.js file.
 
-Settings are all attributes of the `settings` object, and you can add also your own custom attributes - but be aware that none of these attributes are saved when the player saves their game, so they should not be used to track game state (i.e., in general they should never change during play; the only exception might be player customisation of the interface).
+Settings are all attributes of the `settings` object, and you can add also your own custom attributes - but be aware that none of these attributes are saved when the user saves their game, so they should not be used to track game state (i.e., in general they should never change during play; the only exception might be user customisation of the interface).
 
 The values in the code snippets below are the defaults, except where noted.
 
@@ -22,7 +22,7 @@ settings.warnings = 'No warning relevant for this game.'
 
 Basic info about your game. Note that the first two are required (there is no default), and these are the only setting you must have in "settings.js". The "thanks" setting is an empty array by default; it is shown here with two entries to show how it should be formatted.
 
-The "warnings" setting is useful for players who might have issues with certain games (for example, a description of a lavish meal might upset someone with an eating disorder, and graphics depictions of violence or sex should definitely be mentioned). Players can choose to use the WARNING command to see this information. You may also want to include further warnings that show automatically when your game starts in more extreme cases. I appreciate this is somewhat subjective.
+The "warnings" setting is useful for users who might have issues with certain games (for example, a description of a lavish meal might upset someone with an eating disorder, and graphics depictions of violence or sex should definitely be mentioned). Users can choose to use the WARNING command to see this information. You may also want to include further warnings that show automatically when your game starts in more extreme cases. I appreciate this is somewhat subjective.
 
 
 
@@ -39,15 +39,15 @@ settings.maxUndo = 10
 settings.moneyFormat = "$!"
 ```
 
-By default Quest 6 does not count it as a turn if the player types something that the parser cannot understand (which is different to when the parser understands but the character cannot do the action). Also by default, Quest 6 also does not consider LOOK to take a turn. The first two allow you to change that.
+By default Quest 6 does not count it as a turn if the user types something that the parser cannot understand (which is different to when the parser understands but the character cannot do the action). Also by default, Quest 6 also does not consider LOOK to take a turn. The first two allow you to change that.
 
 You also have the option to disable saving.
 
 Quest 5 considers "&lt;br>" in a string to be a line break. Quest 6 does not work quite the same so you can have it use whatever you want.
 
-If you use COUNTABLEs, the player can type GET FIVE BRICKS. The parser convert the word "FIVE" to the digit "5" (and any number from 0 to 20), which the COUNTABLE system can then handle. If "convertNumbersInParser" is set to false, the player will have to type the digits, not the word for the number. However, you may not want that if you have items with numbers in their names (though there are ways around that using the items "regex" attribute). Commands will process faster if this is set to false (say around 20% faster, though on my system they take around 2 ms, so not noticeable anyway).
+If you use COUNTABLEs, the user can type GET FIVE BRICKS. The parser convert the word "FIVE" to the digit "5" (and any number from 0 to 20), which the COUNTABLE system can then handle. If "convertNumbersInParser" is set to false, the user will have to type the digits, not the word for the number. However, you may not want that if you have items with numbers in their names (though there are ways around that using the items "regex" attribute). Commands will process faster if this is set to false (say around 20% faster, though on my system they take around 2 ms, so not noticeable anyway).
 
-"maxUndo" is the maximum number of times the player can undo (i.e., by default Quest 6 remembers the last ten turns). Set to zero to disable.
+"maxUndo" is the maximum number of times the user can undo (i.e., by default Quest 6 remembers the last ten turns). Set to zero to disable.
 
 "moneyFormat" is clearly the format for money. The default is "$!"; a string with a single exclamation mark simply has the value inserted at the exclamation mark. As it is better to work with integers, you might want to store the money as cents rather than dollars. You can then tell Quest to shift the decimal point to places, to display in dollars. To do that, we split the exclamation mark into two, and insert the format instructions in between. Here is a new example: "!3.2! credits". This will replace the two exclamation marks and text between them with the value, however, the the 3.2 says to pad it so there are at least three digits before the decimal point and exactly two after it. Any other characters will get added to the string too.
 
@@ -99,7 +99,7 @@ See [here](https://github.com/ThePix/QuestJS/wiki/Date-and-Time).
 
 ### `setup` and `intro`
 
-These are used when the game starts, if set. "setup" must be a function, and "intro" a string. Note that "intro" is printed first so the player has something to read while "setup" runs.
+These are used when the game starts, if set. "setup" must be a function, and "intro" a string. Note that "intro" is printed first so the user has something to read while "setup" runs (in practice, it will be near instant, but that it the theory).
 
 To see how to create a dialog box at start up for character creation, see [here](Character-Creation).
 
