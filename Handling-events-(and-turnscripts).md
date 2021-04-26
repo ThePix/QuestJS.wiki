@@ -20,7 +20,7 @@ Quest uses another attrbute, "eventCountdown" to track where it is in the event 
 
 In the second example, "eventPeriod" is not set, so this will only fire once. However, we are setting "eventCountdown" to 3, so it will then wait three turns before firing
 
-Also, "eventActive" is not set, so at the start of the game it does nothing. However, we could set it to `true` (`w.event1.eventActive = true`) when the player does something;it wil thenwait three turns before firing the script.
+Also, "eventActive" is not set, so at the start of the game it does nothing. However, we could set it to `true` (`w.event1.eventActive = true`) when the player does something; it will then wait three turns before firing the script.
 
 ```javascript
 createItem("event1", 
