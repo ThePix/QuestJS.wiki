@@ -28,7 +28,7 @@ Bear in mind that it does this for everything, so now the apple can be eaten whi
 
 ### Extending the scope
 
-Let us suppose the player has access to a phone. We have a PHONE command, and once the NPC has picked up, the player can do TALK TO. The problem is that Quest will not find the NPC, because she is not here. We need to modify the scope to include the NPC on the phone.
+Let us suppose the player has access to a phone. We have a PHONE command, and once the NPC has picked up, the user can do TALK TO. The problem is that Quest will not find the NPC, because she is not here. We need to modify the scope to include the NPC on the phone.
 
 This example assumes the name of the NPC on the phone is stored in the "onPhone" on the player.
 
