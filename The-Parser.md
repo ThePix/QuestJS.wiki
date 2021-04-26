@@ -1,4 +1,4 @@
-This documents the parser (and in effect tells the players what is possible). As a game creator you would probably not need to touch the parser at all.
+This documents the parser (and in effect tells the users what is possible). As a game creator you would probably not need to touch the parser at all.
 
 The parser draws on Quest 5 a lot, but does innovate to some degree.
 
@@ -7,8 +7,8 @@ The parser draws on Quest 5 a lot, but does innovate to some degree.
 There is be no facility to concatenate commands, i.e., you will not be able to do GET THE SPADE, THEN GIVE IT TO MARY. Some reasons for that are:
 
 * It is harder to parse multiple commands
-* There is a question of whether turn scripts should run between commands. If so, then the situation could change what the player wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn (though TAKE ALL is just one turn).
-* It is no actual benefit to the player, in the sense that it does not save keystrokes.
+* There is a question of whether turn scripts should run between commands. If so, then the situation could change what the user wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn (though TAKE ALL is just one turn).
+* It is no actual benefit to the user, in the sense that it does not save keystrokes.
 
 See also [here](http://textadventures.co.uk/forum/questkit/topic/5014/removing-multiple-command-support).
 
@@ -23,7 +23,7 @@ You can type:
 >
 > DROP ALL BUT SWORD
 
-The "it" will match to the last subject typed by the player, for a command the parser understood. If the hat turns out to be nailed to the ground, the parser will still understand the first command, so "it" will get set to the hat, even though the command failed.
+The "it" will match to the last subject typed by the user, for a command the parser understood. If the hat turns out to be nailed to the ground, the parser will still understand the first command, so "it" will get set to the hat, even though the command failed.
 
 After the second command, the teapot will be "it". The chest is the subject of he command, so not eligible.
 
@@ -39,13 +39,13 @@ You can use the arrow keys on the number pad (with number lock on) as a short ha
 
 ### Context sensitive
 
-The parser will attempt to guess what object the player referred to in two ways. It first looks for objects in the **command's scope**; for example, the REMOVE command has a scope of "isWorn", so the parser will look first at items that are worn, before falling back on any object visible if that fails. If a command has multiple objects, each can be given its own scope.
+The parser will attempt to guess what object the user referred to in two ways. It first looks for objects in the **command's scope**; for example, the REMOVE command has a scope of "isWorn", so the parser will look first at items that are worn, before falling back on any object visible if that fails. If a command has multiple objects, each can be given its own scope.
 
 Secondly the parser will give priority to certain objects. It gives higher priority if the item has the right **attribute**. If you are in a room with a "garage key" and a "garage door", and type OPEN GARAGE, the parser will assume you mean the door, because that has an "open" attribute.
 
 In the `objects` attribute of a command, you can give an **"items"** attribute, and list the names of items to take priority; this will give the item a score of 14. Otherwise, an item with an exact match (name or regex) gets a score of 8, whilst a partial match with the alias (first few letters) scores 4. Items with the right attribute (as set with "attName" on the `objects`) get a bonus of 6. Items can be given an innate bonus by giving them a **parsePriority** attribute (or set to a negative number if you want the parser to favour every other object).
 
-This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the player can type M,GET M and the parse will understand that Mary should get the map.
+This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the user can type M,GET M and the parse will understand that Mary should get the map.
 
 
 ### Debugging
@@ -55,4 +55,4 @@ If you are wondering about the parser's decisions, type PARSER during play to tu
 
 ### Access the command
 
-You can use `parser.currentCommand` to access information about the current command. The "cmd" attribute is the command that goes matched and "string" is what the player actually typed. The "all" attribute will be true if ALL was used, while the "matches", "objects" and "objectTexts" arrays will list matched items and text.
+You can use `parser.currentCommand` to access information about the current command. The "cmd" attribute is the command that goes matched and "string" is what the user actually typed. The "all" attribute will be true if ALL was used, while the "matches", "objects" and "objectTexts" arrays will list matched items and text.
