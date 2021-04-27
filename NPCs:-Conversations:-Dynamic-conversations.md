@@ -87,6 +87,40 @@ createItem("Mary_The_Weather", TOPIC(true), {
 ```
 
 
+### Topics as an attribute
+
+You might prefer to create topics as an attribute of the character they belong to. This keeps them together, and it a little less typing. Behind the scenes Quest will use the attribute to create the usual topic objects, so the end result is the same, and in fact there is no reason you could not create some topics one way and some the other way.
+
+```javascript
+  convTopics:[
+    {
+      showTopic:true,
+      alias:"What's the deal with the garden?",
+      nowShow:["Seriously, what's the deal with the garden?"],
+      script:function() {
+        msg("You ask Mary about the garden, but she's not talking.")
+      },
+    },
+    {
+      alias:"Seriously, what's the deal with the garden?",
+      script:function() {
+        msg("You ask Mary about the garden, but she's STILL not talking.")
+      },
+    },
+    {
+      showTopic:true,
+      alias:"The weather",
+      script:function() {
+        msg("You talk to Mary about the weather.")
+      },
+    },
+  ],
+```
+
+If you want the topic to be visible from the start, set "showTopic" to `true`. Note hat the "loc" is set automatically.
+
+The object names will be the name of the NPC, followed by "_convTopics_" followed by a number. For "nowShow" and "nowHde", it is more convenient to use the alias, rather the name. Be aware that if more than one topic has the same alias, Quest will go with the first it finds, regardless of the NPC.
+
 ### Hyperlinks or Dropdowns
 
 Note that dynamic conversations can use either hyperlinks or drop-down menus, depending on the setting of `settings.dropdownForConv` in settings.js.
