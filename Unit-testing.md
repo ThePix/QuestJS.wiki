@@ -62,7 +62,7 @@ As an alternative, it can be helpful to look at the raw HTML. Open up the develo
 
 ### Menus
 
-To handle a menu, you must first set `test.menuResponseNumber` to the number of the response.
+To handle a menu, you must first set `test.menuResponseNumber` to the number of the response (they count from zero).
 
 ```javascript
   test.menuResponseNumber = 1;
