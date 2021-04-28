@@ -126,7 +126,7 @@ createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
   examine: "The door to the garage.",
   alias: "garage door",
   isAtLoc:function(room_name) {
-    return (room_name == "kitchen" || room_name == "garage");
+    return (room_name == "kitchen" || room_name == "garage")
   }
 });
 ```
@@ -137,7 +137,7 @@ For an item that is everywhere, check if the "room" is actually a room (so it do
 createItem("walls", {
   examine:"They're walls, what are you expecting?", 
   regex:/^wall$/,
-  isAtLoc:function(room_name) { return w[room_name].room; },
+  isAtLoc:function(room_name) { return w[room_name].room },
 });
 ```
 
@@ -151,10 +151,9 @@ This example is for a component, which should be present for the parser so the p
 
 ```javascript
   isAtLoc:function(loc, situation) {
-    if (situation !== world.PARSER) return false;
-    let cont = w[this.loc];
-    if (cont.isAtLoc(loc)) { return true; }
-    return cont.isAtLoc(loc);
+    if (situation !== world.PARSER) return false
+    const container = w[this.loc]
+    return container.isAtLoc(loc)
   },
 ```
 
