@@ -86,12 +86,12 @@ createItem("Buddy", PLAYER(),{
 
 You should also change the room template. For example.
 
-```
-settings.roomTemplate:[
+```javascript
+settings.roomTemplate = [
   "#{cap:{hereName}}",
   "{terse:{hereDesc}}",
   "{objectsHere:She can see {objects} here.}",
-],
+]
 ```   
 
 # Responses
