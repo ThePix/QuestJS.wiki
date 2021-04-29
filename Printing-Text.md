@@ -17,13 +17,14 @@ msg("There is a strange tree here.")
 
 #### Multi-line
 
-You can print multiple lines as once by using a vertical bar as a separator. Tis is useful if you want a description to be more than one paragraph, but prefer top use a string than a function. This example will print out the two sentences in separate paragraphs.
+You can print multiple lines as once by using a vertical bar as a separator. This is useful if you want a description to be more than one paragraph, but prefer to use a string than a function. This example will print out the two sentences in separate paragraphs.
 
 ```
 msg("There is a strange tree here.|You also see an odd flower.")
 ```
 
 If you want a vertical bar in your output text, use the special escape code `@@@vert@@@`.
+
 
 #### CSS Class
 
@@ -125,6 +126,12 @@ Arguably, you are better off using the built-in `console.log` command, which pri
 
 
 # The messaging subsystem
+
+### Processing
+
+All messages that go via `_msg` (which includes `msg`) first go through the [text processor](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor), then get split into paragraphs and then escape codes are replaced. The results strings are then passed to the queue.
+
+### The Queue
 
 With the exception of `errormsg` and `debugmsg`, all the above functions send their resultant HTML string to `io.addToOutputQueue` via `_msg`, where it is put in a dictionary and added to the queue. Other items can appear in the queue; for example, the `wait` function will add an item.
 
