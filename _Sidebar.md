@@ -121,6 +121,7 @@
 * [SVG](https://github.com/ThePix/QuestJS/wiki/A-Quick-Guide-to-SVG) (scalable vector graphics)
 * [Colours](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour)
 * [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
+* [Regular Expressions](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions)
 
 # Miscellany
 
