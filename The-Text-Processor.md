@@ -187,7 +187,10 @@ The `random` directive will show one of the following options, picked at random:
 As with Quest 5, The text processor is invoked when text is printed to screen and this means random text will be randomised every time it is printed. That is good if you want some random event to add interest, but not so good if the ball has a random colour each time the player looks at it. In the latter situation, you should invoke the text processor when the item is created, with the `processText` function. This example shows how you could set the examine attribute of a ball:
 
 ```javascript
-examine:processText("The ball is {random:blue:red:green}.),
+createItem("ball", TAKEABLE(), {
+  loc:"dining_room",
+  examine:processText("The ball is {random:blue:red:green}.),
+}
 ```
 
 ### Images
@@ -206,6 +209,8 @@ The `command` directive (or just `cmd`) will add a hyperlink; when clicked it wi
 {cmd:get boots}
 {cmd:drop hat:drop the hat}
 ```
+
+You can use `exit` and `page` as synonyms, to ease conversion from Quest 5.
 
 ### exits and objects and rooms
 
@@ -250,6 +255,7 @@ If the text is used, there will be a space before it and after it. If the text i
 The room is a mess{once:, which is a surprise}. Clothing is strewn all around.
 ```
 
+You can use `notfirst` as synonym, to ease conversion from Quest 5.
 
 ### show*
 
@@ -304,7 +310,7 @@ createItem("robot" {
 
 ### if* and ifNot*
 
-_So far so good. At this point it deviates from Quest 5._
+_You can also use the Quest 5 format for all `if` directives, to ease conversion._
 
 These will test the value of an attribute. It needs the object name, then the attribute name.
 
@@ -341,6 +347,7 @@ These are also similar to "if" and "ifNot", but depend on whether the named obje
 This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 ```
 
+The Quest 5 format is also supported.
 
 ### money*
 
@@ -437,19 +444,19 @@ To conjugate a verb, use cj (conjugate; which just gives the correct form of the
 
 ```javascript
   // Using the name
-  msg("{nv:my_item:be} here.", {my_item:"Kyle");
+  msg("{nv:my_item:be:true} here.", {my_item:"Kyle");
   -> Kyle is here.
-  msg("{nv:my_item:be} here.", {my_item:"shoes");
+  msg("{nv:my_item:be:true} here.", {my_item:"shoes");
   -> Shoes are here.
-  msg("{nv:my_item:be} here.", {my_item:game.player);
+  msg("{nv:my_item:be:true} here.", {my_item:game.player);
   -> You are here.
 
   // Using the pronoun
-  msg("{pv:my_item:be} here.", {my_item:"Kyle");
+  msg("{pv:my_item:be:true} here.", {my_item:"Kyle");
   -> He is here.
-  msg("{pv:my_item:be} here.", {my_item:"shoes");
+  msg("{pv:my_item:be:true} here.", {my_item:"shoes");
   -> They are here.
-  msg("{pv:my_item:be} here.", {my_item:game.player);
+  msg("{pv:my_item:be:true} here.", {my_item:game.player);
   -> You are here.
 ```
 
@@ -489,7 +496,7 @@ Are similar directives needed for other pronouns? Let me know!
 
 # Customising
 
-You can add your own text processor directives using the `tp.addDirective` function. This needs a name and a function. The function should take a string array as a parameter (the input text, split on colons), and return a string.
+You can add your own text processor directives using the `tp.addDirective` function. This needs a name and a function. The function should take a string array as a parameter (the input text, split on colons) and the parameters you passed to `msg`, and return a string.
 
 Here is an example:
 
@@ -516,11 +523,11 @@ tp.addDirective("cloakHere", function(arr, params) {
 });
 ```
 
-You can use this to do anything. It could just insert a standard piece of text, similar to a macro. This is currently the way to do "eval" in the quest 5 text processor (JavaScript can handle `eval` but it is considered insecure, so I am trying to avoid it).
+You can use this to do anything. It could just insert a standard piece of text, similar to a macro. This is currently the way to do the equivalent of "eval" in the Quest 5 text processor (JavaScript can handle `eval` but it is considered insecure, so I am trying to avoid it).
 
 ```javascript
   tp.addDirective("title", function(arr, params) {
-    return setings.title; 
+    return settings.title; 
   });
 ```
 
@@ -536,13 +543,17 @@ In addition to any parameters you send, params will also contain:
 
 The `msg` function automatically uses the text processor, if you want to not use it, use the `rawPrint` function.
 
-If you want to use the text processor, but want the special characters in you text, they are special codes you can put in the text, which the text processor will ignore, but the `msg` command will convert to the character when printing to screen.
+If you want to use the text processor, but want the special characters in you text, they are escape codes you can put in the text, which the text processor will ignore, but the `msg` command will convert to the character when printing to screen.
 
 Character|Code
 ---|---
 {|@@@lcurly@@@
 }|@@@rcurly@@@
 :|@@@colon@@@
+]|@@@rsquare@@@
+[|@@@lsquare@@@
+
+
 
 # A Note About String Interpolation
 
