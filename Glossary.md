@@ -124,6 +124,13 @@ Quest is a system for writing and playing interactive fiction, originally writte
 QuestJS is the latest version.
 
 
+### Regular Expression (Regex)
+
+A regular expression, or regex for short, is a pattern that can be matched against a string. It allows for various types of wildcards, quantifiers, groups and anchors, allowing for the construction of very complex patterns. They are an important part of the parser as commands and items are both found by matching against regexes.
+
+More [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
+
+
 ### RPG
 
 In a role-playing game, or RPG, the player is generally given the opportunity to customise the protagonist to some degree, and that customisation will then impact how successfully the protagonist can perform tasks in the game, most notably in combat. There will often be opportunities to further upgrade the protagonist as the game continues.
