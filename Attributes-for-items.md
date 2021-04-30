@@ -21,11 +21,13 @@ Attributes involving in where the item is. Note that "loc" (short for location) 
 
 Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it. Use `moveToFrom` to move items generally, and `setRoom` for the player and NPCs. Use `isAtLoc` to check if an item or character is at a location.
 
-_Only use this attribute to determine an item's location when you are certain it will exist; for a specific item._
+_Only use this attribute to determine an item's location when you are certain it will exist for that specific item._
 
-### `isAtLoc(room_name, situation)`
+### `isAtLoc(location_name, situation)`
 
-Is this object at the given location? Returns a Boolean. By default, this returns `true` if the given location matches the "room" attribute (which must be the name of the room, not the object), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
+This is the definitive source for where an item is.
+
+Is this object at the given location? By default, this returns `true` if the given location matches the "loc" attribute (which must be the name of the location, not the location itself), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
 
 ```javascript
 createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
@@ -37,13 +39,13 @@ createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
 });
 ```
 
-For an item that is everywhere, check if the "room" is actually a room (so it does not appear in the player inventory or containers):
+For an item that is everywhere, check if the location is actually a location (so it does not appear in the player inventory or containers):
 
 ```javascript
 createItem("walls", {
   examine:"They're walls, what are you expecting?", 
   regex:/^wall$/,
-  isAtLoc:function(room_name) { return w[room_name].room },
+  isAtLoc:function(location_name) { return w[room_name].room },
 });
 ```
 
@@ -51,7 +53,7 @@ In fact, for walls you will probably want to flag it as scenery, and in that cas
 
 Let us look at the situation attribute in more detail.
 
-If the parser is asking if the item is there, situation will be `world.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `world.LOOK`. A scenery object would return true for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `world.SIDE_PANE`. If the situation is `world.ALL`, then the item should just be there (this is used to determine in a container holds the item or an NPC has it).
+If the parser is asking if the item is there, situation will be `world.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `world.LOOK`. A scenery object would return `true` for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `world.SIDE_PANE`. If the situation is `world.ALL`, then the item should just be there (this is used to determine if a container holds the item or an NPC has it).
 
 This example is for a component, which should be present for the parser so the player can interact with it, but not otherwise, as it will be listed as the whole item.
 
@@ -65,7 +67,7 @@ This example is for a component, which should be present for the parser so the p
 
 ### `complexIsAtLoc(loc)`
 
-This is like isAtLoc, but for complex items. It is used by `isAtLoc`, if it exists, to determine the items location, while `isAtLoc` can worry about the "situation". In the example below, the item is present in every room, but flagged as scenery.
+If it exists, the default "isAtLoc" will use "complexIsAtLoc" to determine the item's location. The "isAtLoc" function can worry about the "situation", while "complexIsAtLoc" worries about the location side. In the example below, the item is present in every room, but flagged as scenery.
 
 ```javascript
 createItem("walls", {
@@ -97,6 +99,8 @@ createItem("sand", {
 });
 ```
 
+Note that this will only work if the item uses the default "isAtLoc" function. It will not be used for items using COMPONENT, ROPE, TRANSIT_BUTTON, COUNTABLE, CHARACTER, PLAYER or NPC templates.
+
 
 ### `countAtLoc(loc)`
 
@@ -113,7 +117,7 @@ For the player, use the `world.setRoom` function, as that also takes a direction
 
 ### `world.setRoom(char, roomName, dir, forced)`
 
-Moves the given character to the given location. Can also be used to move an NPC, but just gives a message and set "loc", however, this does make it char-neutral 9i.e., you can use this if you do not know if this in the player or an NPC). Also calls onCarry, so rope works! You can suppress output (if, say, that is done elsewhere) by sending `false` for dir. If "force" is `true`, the move will happen even if the character is already in this room.
+Moves the given character to the given location. Can also be used to move an NPC, but just gives a message and set "loc", however, this does make it character-neutral (i.e., you can use this if you do not know if this in the player or an NPC). Also calls onCarry, so rope works! You can suppress output (if, say, that is done elsewhere) by sending `false` for dir. If "force" is `true`, the move will happen even if the character is already in this room.
 
 
 ### `onMove(fromLoc, toLoc)`
@@ -124,11 +128,11 @@ Note that if this function uses `moveToFrom` to subsequently move the item, you 
 
 ### `itemTaken(item, count)`, `itemDropped(item, count)`
 
-As long as `moveToFrom` has been used, these will be called when an item moves. This means you can have a container or room respond when an item is put there or is taken away.
+These are attributes of the location (or container or character), and will be triggered when an item goes from it or arrives at it - as long as `moveToFrom` has been used. This means you can have a container or room respond when an item is put there or is taken away.
 
 ### `previousLoc`
 
-Stores the previous location for the player and NPCs (as long as they are moved using `world.setRoom`). Note that by default this will initially be `undefined` (but you could give it a value in `createItem`), so if you use this, you might need to check that.
+Stores the previous location for the player and NPCs (as long as they are moved using `world.setRoom`). Note that by default this will initially be `undefined`, so if you use this, you need to either check that or set an inital value in the `createItem` call..
 
 This could be useful for a lift system. When the player enters the lift, you want to know what floor she is currently on, which you can get from what the `previousLoc` value. If the game starts in the lift, you might want to set `previousLoc` to "lobby", say, to have the lift start the game on that floor.
 
@@ -147,7 +151,7 @@ It can be a good idea to check the value of this attribute in a room description
 The shed is disappointingly empty{if:flashlight:scenery:, apart from a torch in the far corner}.
 ```
 
-By default, items flagged as scenery do not appear in the lists in the side panes. However, setting `settings.showSceneryInSidePanes` to `true` will change that; items will still not appear in the list for rooms, but will appear in the side panes. This is a good idea if you have no command line in your game.
+By default, items flagged as scenery do not appear in the lists in the side panes. However, setting `settings.showSceneryInSidePanes` to `true` will change that; items will still not appear in the list for rooms, but will appear in the side panes. This is important if you have no command line in your game.
 
 ### `examine`
 
@@ -195,18 +199,3 @@ A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
 Returns the file name of the item's icon. As this is a function, the name returned could depend on the item state, for example, whether a container is open or closed.
 
-# A Note About Verbs
-
-An item's verbs are the options that appear under it in the list in the side pane. All items have "Examine", and if it has a "use" attribute, it will also have "Use". Templates add others. You can add your own too. There are two techniques. The first is as an array. Use the "heldVerbs", "hereVerbs" and wornVerbs" attributes.
-
-This example will add "Read", but only when the item is held.
-
-```javascript
-createItem("book", TAKEABLE(), { 
-  loc:"lounge",
-  examine:"A leather-bound book.",
-  heldVerbs:["Read"], 
-}
-```
-
-The alternative is with the "verbFunction" attribute. This must be a function, that takes a list of verbs. You can then add new verbs as the situation dictates - or remove them, if necessary. See [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line#displaying-verbs) for more on that.
