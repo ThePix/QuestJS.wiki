@@ -6,12 +6,16 @@ _Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as 
 
 ### `name`, `alias`, `properName`
 
-Room names work the same as [item names](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items), and this is discussed more there. The important attributes are `name` (set implicitly from the createRoom function), `alias` and `properName`.
+Room names work the same as [item names](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items), and this is discussed more there. The important attributes are `name` (set from the createRoom function), `alias` and `properName`. For full details go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
 
 
 ### `desc`
 
-This can be a string or a function, and will be used when a room is entered.
+This can be a string or a function that returns a string, and will be used when a room is entered.
+
+Note that you can use a vertical bar, `|`, to signal a new paragraph.
+
+#### As a string
 
 If it is a single string, you can put objects in square brackets; if the user looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing `lang.default_description`. You can add alternative names, too, separated by colons. For example:
 
@@ -30,6 +34,26 @@ The user will see:
 
 If this is a function it needs no parameters, but should return the description as a string (rather than print it itself).
 
+#### As a function
+
+If "desc" is a function, it must return the string to be printed rather than print itself (this is to be compatible with `settings.roomTemplates`). A good general approach is to create a string with `let`, and then to add to it as required, before returning it.
+
+```
+  desc:function() {
+    let s = "The cloakroom is {cloakHere:dimly:brightly} lit, and is little more than a cupboard. "
+    if (w.cloak.isAtLoc('hook')) {
+      s += "Your cloak is hung from the only hook."
+    }
+    else if (w.cloak.isAtLoc(this)) {
+      s += "There is a single hook, which apparently was not good enough for you, to judge from the cloak on the floor."
+    }
+    else {
+      s +="There is a single hook, which strikes you as strange for a cloakroom."
+    }
+    s += " The only way out is back to the east. "
+    return s
+  },
+```
 
 ### `backgroundNames`
 
@@ -43,14 +67,11 @@ If your description is not a simple string, you can still fake objects in it, ju
   }),
 ```
 
-
 ### Direction attributes
 
 An `Exit` object.
 
-Note that the attribute names depend on what you have set in lang.exit_list, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language.
-
-If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port" and "starboard" (you will need to set `settings.custom_exits` to the file name containing the data; see [here](https://github.com/ThePix/QuestJS/wiki/Alternative-directions)).
+Note that the attribute names depend on what you have set in lang.exit_list, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language. If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port", "starboard", etc. (see [here](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) for hoe that can be done).
 
 Create an exit like this:
 
@@ -74,7 +95,9 @@ The default "use" function will look for an attribute called "msg", which can be
 
 You can also use your own (it will be sent the exit itself, the character using it and the direction as parameters).
 
-Note that exits are not saved, so any attributes set on the exit, as opposed to the room, will not get saved. That said, the "locked" and "hidden" attributes WILL get saved, as they get added to the room before the room is saved. However, the best solution may be to link the state of the exit to an item or room.
+Note that exits are not saved, so any attributes set on the exit, as opposed to the room, will not get saved.
+
+Exits are discussed more at the end of this document.
 
 When the game starts, every location (in fact, every object) will be checked to ensure all direction attributes are Exit objects, and other attributes are not. It will also check the exit destination exists - if you want your exit to go nowhere, use the special name "_".
 
@@ -130,9 +153,10 @@ Add these to a room to add a smell or sound, to be displayed if the user does SM
 
 _Note 3:_ Attributes of Exits are not currently saved. It is generally better to have a function on the exit that checks the state of something else, such as the room. If you do want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room.
 
-This means that all the attributes on an exit can be divided between those you set when creating them, those that are actually on the room, and a number of utility functions you can use during play.
+This means that all the attributes on an exit can be divided between: those you set when creating them; those that are actually on the room; and a number of utility functions you can use during play.
 
 _Note 4:_ For locked exits, consider using the [LOCKED_DOOR](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY#locked_door) template.
+
 
 ### `name`, `dir` and `origin`
 
@@ -151,7 +175,7 @@ In this example,  the "name" attribute will get set to "kitchen", the "dir" to "
 
 NOTE: Set the destination of an exit to '_' to have it go nowhere. This acts as a kind of placeholder, and Quest will know it is not a proper exit.
 
-NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do it before they are created.
+NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do it before your fancy exits are created.
 
 ### `use`
 
@@ -193,7 +217,6 @@ Used by the `useWithDoor` function.
 
 ### `isHidden()`
 
-
 This is a built-in function, but you may want to override it to do your own thing. If it returns `true`, the player will be unable to see or use this exit.
 
 ### `isLocked()` and `lockedmsg`
@@ -229,7 +252,7 @@ If an attribute can change during play, it should be on the room, rather than th
 
 ### exit_locked_[dir]
 
-Set to true `true` to have the exit in that direction locked.
+Set to `true` to have the exit in that direction locked.
 
 ```javascript
 createRoom("practice_room", {
@@ -267,12 +290,11 @@ Gets the object from `lang.exit_list` for this direction. This can be useful bec
 
 ### `isLocked()`
 
-Returns `true` if the exit is locked. Behind the scenes, locked and hidden use attributes on the room (`'exit_locked_' + dir` and `'exit_hidden_' + dir`) to ensure the state is saved, and this function is a convenient way to access that. You can `isLocked` and `isHidden` if desired, say because they depend on the state of another object. 
+Returns `true` if the exit is locked. Behind the scenes, locked and hidden use attributes on the room (`'exit_locked_' + dir` and `'exit_hidden_' + dir`) to ensure the state is saved, and this function is a convenient way to access that.
 
 ### `setLock(locked)`
 
 Locks the exit - see `isLocked`.
-
 
 ### `isHidden()`
 
@@ -281,7 +303,6 @@ Returns `true` if hidden - see `isLocked`.
 ### `setHide(hidden)`
 
 Hides the exit - see `isLocked`.
-
 
 ### `nice()`
 
