@@ -125,6 +125,7 @@
 
 # Miscellany
 
+* [Naming Items and Rooms](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms)
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
