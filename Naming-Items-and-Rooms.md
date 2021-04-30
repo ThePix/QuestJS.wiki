@@ -1,0 +1,189 @@
+Due to the peculiarities of the English language, and the necessity of allow for other languages too, naming items can get complicated...
+
+All things in the game world have a "name" attribute that they are identified by. Each should be unique, contain only standard letters, numbers and underscores, and not start with a number.
+
+
+# Simple names
+
+The first parameter for the create function sets the "name" attribute.
+
+```javascript
+createRoom("dining_room", {
+  desc:'An old-fashioned room.',
+})
+
+createItem("chair", FURNITURE({sit:true}), {
+  loc:"dining_room",
+  examine:"A wooden chair.",
+})
+
+createItem("Kyle", NPC(false), { 
+  loc:"lounge",
+  examine:"A grizzly bear.", 
+}
+```
+
+Quest will give the dining room an alias, "dining room" by removing underscores. It will note that "Kyle" starts with a capital, so is a proper noun. It will ensure the item name in the side pane is capitalised.
+
+
+# Setters and Getters
+
+When considering how we use attributes it can be useful to split up how we set them and how we get them. With names there are several attributes that can be _set_ to tell Quest how to handle this object's name. We will later look at how to _get_ its name.
+
+
+# Setters
+
+There are some odd situations that arise with regards to naming, and in these cases it is helpful to know a bit more. The most obvious is names with unusual characters - and even a hyphen counts as unusual here.
+
+```javascript
+createItem("ninty_degree_angle", TAKEABLE(), { 
+  loc:"lounge",
+  alias:"90° angle",
+  examine:"A right angle!", 
+}
+```
+
+In this case the name in the side pane will be derived from the alias, rather than the name, however you can also set the "listAlias" attribute yourself - or have it set dynamically by giving the item its own getListAlias function. The only example of that is for countables, where the number in that location is noted:
+
+```javascript
+  getListAlias:function(loc) {
+    return sentenceCase(this.pluralAlias ? this.pluralAlias : this.listAlias + "s") + " (" + this.countAtLoc(loc) + ")"
+  },
+```
+
+The alias cannot be set dynamically, in part because the parser has it check it frequently. You can change whenever you like, but you should use the "setAlias" function to ensure other attributes relating to the parser are set correctly. 
+
+This example gives the mysterious man a new alias once his name is known. You can add a second parameter, the list alias, if required.
+
+```javascript
+w.mysterious_man.setAlias("Kyle")
+```
+
+### Synonyms
+
+It is important in a parser game that we set up each item to maximise the chances of the parser matching the item to what the user typed. The alias is the starting point, but there are two further attributes we can use.
+
+The "parserAltNames" attribute is a list of alternative names the parser can use to match against. 
+
+```javascript
+parserAltNames:['torch'],
+```
+
+The is equivalent to the "alt" attribute in Quest 5.
+
+The "regex" attribute is a [regular expression](Regular-Expressions) allowing alternative names to be matched. A couple of examples; note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
+
+```javascript
+regex:/^(me|myself|player)$/
+regex:/^(shoe|boot)s?$/
+```
+
+The parser will consider a match with the "regex" or the "alias" or a "parserAltNames" to be good. Otherwise a _partial_ match with the "alias" or "parserAltNames" will be taken as a lesser match (i.e., having a lower score, so less likely to be picked).
+
+
+### Other attributes
+
+The "pluralAlias" attribute is only used by COUNTABLE items, but could potentially also be used for others where there might be more than one and they are grouped together. It will be set by default by appending an "s". You only need to use it if your object has an unusual plural form and might be referred to in the plural.
+
+The "properName" attribute is a Boolean that should be set to true if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you can set yourself to override. You might need to set it if the alias changes too.
+
+The "indefArticle" and "defArticle" attributes can be used this to override how Quest adds "a" or "the" to an item respectively. By default, for the indefinite article, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise. For the definite article, "the" is added unless it is a "properName".
+
+
+### `pronouns`
+
+This determines how this item is to be referred, and should be a dictionary, the keys of which are illustrated here:
+
+```javascript
+{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"}
+```
+
+That said, the best way to do this is to use the built-in dictionaries (and some functions assume this is the case):
+
+```javascript
+lang.pronouns.thirdperson (the default)
+lang.pronouns.firstperson
+lang.pronouns.secondperson (default for `PLAYER()`)
+lang.pronouns.male (default for `NPC(false)`)
+lang.pronouns.female (default for `NPC(true)`)
+lang.pronouns.plural
+lang.pronouns.massnoun
+```
+
+If `item` is set to be female, for instance, `item.pronouns.subjective` will be "she". You can use "massnoun" for underwear, and "plural" for pants, for example.
+
+
+### Name Modifiers
+
+A name modifier is a brief word or phrase that flags the current state of an object. It might flag a hat as "worn" or a torch as "providing light". Templates do this for you in a lot of instances, but you might want to add you own. Just add a "nameModifierFunction" function that accepts a list for the parameter.
+
+```javascript
+createItem("dynamite", TAKEABLE(), {
+  loc:"shed",
+  examine:"A stick of dynamite. Be very careful...",
+  nameModifierFunction:function(list) {
+    if (this.hasBeenLit) list.push('fuse burning')
+  },
+})
+```
+
+The function could also be used to remove modifiers.
+
+You can modify the format of the modifiers by adding your own `util.getNameModifiers` function (say in code.js). This version puts them in square brackets, separated by a vertical bar - all the action takes place in the penultimate line.
+
+```javascript
+util.getNameModifiers = function(item, options) {
+  if (!options.modified) return ''
+  const list = []
+  for (let f of item.nameModifierFunctions) f(item, list)
+  if (item.nameModifierFunction) item.nameModifierFunctions(list)
+  if (list.length === 0) return ''
+  return ' [' + list.join('|') + ']'
+}
+```
+
+
+# Getters
+
+If you are referring to a specific item, you know what it is, so just type the name of the item in the text.
+
+```
+msg("You pick up the boots, and stow them in your pack.")
+```
+
+There are a lot of situations where your code could be used for any number of disparate items. If you create a new command, the user might try to use that command with the pickaxe, the boots or Kyle, and we really want the text to automatically handle that. Therefore, when you refer to a general object in text the user will see, you should either use the `lang.getName` function or a text processor directive, as this will allow Quest to decide exactly how to modify the name, based on all the attributes discussed above 
+
+
+### lang.getName
+
+The simple way is to pass the item to `lang.getName`. This example also illustrates how to access the right pronoun.
+
+```
+msg("You pick up " + lang.getName(item) + ", and stow " + item.pronouns.objective + " in your pack.")
+```
+
+You can include a number of options in a dictionary as a second parameter:
+
+* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (if appropriate)
+* modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
+* [itemname]_count: The count (of a COUNTABLE) to be prepended to the name
+* possessive: Gives the possessive form (appending `'s`, or just ' if ends in s) if `true`
+
+This improved version will have "the" before the item name, but only if appropriate to that item.
+
+```
+msg("You pick up " + lang.getName(item, {article:DEFINITE}) + ", and stow " + item.pronouns.objective + " in your pack.")
+```
+
+
+### Text processor
+
+A better way - in my opinion - is to use the [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms)). Again we add a set of options in a dictionary as a second parameter, but this time to the `msg` function.
+
+```
+msg("You pick up {nm:itm:the}, and stow {ob:itm} in your pack.", {itm:item})
+```
+
+The options here are the items we want to refer to in the text, and there is only one in this instance. The item is referred to as "itm" in the directives, and we need to tell Quest that this relates to the item.
+
+We are using two directives. The first gives the name, and is flagged to include "the" if appropriate. The second gets the objective pronoun for the item. For a full list of directives, see [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms).
