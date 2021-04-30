@@ -10,7 +10,7 @@ Determining what item should be listed when is very complicated once you have a 
 
 My first attempt at this involved iterating through every object, and for each object is turn, iterating through everything to see if it was accessible. For 100 objects, that would be 10,000 tests, which might be done four or five times a command. I have now abandoned that for a system that involves storing a snapshot of the scope at a moment in time. This has a very real risk that it could expire if not updated when the world changes. However, tests are now running at about 2.8 ms each, rather than about 4.2 ms.
 
-Call `game.update()` to ensure scope is up-to-date after moving the player or an item, changing lighting, opening/closing, etc.
+You can call `game.update()` to ensure scope is up-to-date after moving the player or an item, changing lighting, opening/closing, etc. if this is going to be an issue. This is called at the end of each turn anyway to ensure the side pane is right; you would only need to call it yourself if you are modifying the world and then have some further processing to do.
 
 
 ### Methods on items
