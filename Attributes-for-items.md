@@ -8,103 +8,9 @@ _Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as 
 
 There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", and that is usually enough. However, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
 
-When you refer to an object in text the user will see, you should be using the `lang.getName` function (or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms)), as again this will allow Quest to decide exactly how to modify the name. You can include a number of options:
+When you refer to an object in text the user will see, you should be using the `lang.getName` function - or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms) - as again this will allow Quest to decide exactly how to modify the name.
 
-* article: Set to DEFINITE to prepend "the" or INDEFINITE to prepend "a" (if appropriate)
-* modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
-* [itemname]_count: The count (of a COUNTABLE) to be prepended to the name
-* possessive: Gives the possessive form (appending `'s` by default) if `true`
-
-
-
-### `name`
-
-This is how the item will be identified and must be unique. Unlike Quest 5, it can be modified during the game, _but you should not anyway_!
-
-A name can only include letters, digits and underscores. I suggest using lower case, except for proper names, which should be properly capitalised, and substituting spaces for underscores. Thus, for a character called Lara, set the name to "Lara", for the red ball set it to "red_ball". Following this convention will allow Quest to set other values correctly.
-
-### `alias`
-
-An alternative name, this is what Quest will match against when the user types a command and what Quest prints to screen. If you do not set one, Quest will set this to the name, but with underscores replaced with spaces. Setting it yourself allows you to include accents, hyphens, etc. or have a number at the start.
-
-You should capitalise proper names and use lower case otherwise so they are displayed properly.
-
-### `listAlias`
-
-This is what is displayed in the pane on the left. It is _not_ used when trying to match a command. If you do not set one, Quest will set it to the alias, but with a capital letter at the start.
-
-### `setAlias`
-
-Obviously the parser uses the alias to match commands, but does so using its own set of attributes on the object. The only time you need to worry about that is if you change the alias during play. The easiest way is to use `setAlias` (which will delete the attributes the parser uses, a dictionary called "parserOptionsSet", and let the parser re-create them). It will also update the list alias, but you can send a second string if you do not like the default.
-
-Here is an example:
-
-```
-w.mysteryObject.setAlias('Orb of Nightmares')
-```
-
-### `parserAltNames`
-
-A list of alternative names the parser can use to match against. If the parser does not get a full match with the alias or one of these then it will try matching against the start, so if we have a flashlight set up, using the example code below, the parse will match "f" or "t" (if it has no better match).
-
-```
-parserAltNames:['torch'],
-```
-
-### `regex`
-
-A [regular expression](Regular-expressions) allowing alternative names to be matched. The parser will consider a match with this or the alias or a "parserAltNames" to be good. Otherwise a partial match with the alias or "parserAltNames" will be taken as a lesser match.
-
-A couple of examples; note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
-
-```
-regex:/^(me|myself|player)$/
-regex:/^(shoe|boot)s?$/
-```
-
-### `pluralAlias`
-
-This is only used by COUNTABLE items, but could also be used for others where there might be more than one and they are grouped together. It will be set by default by appending an "s". You only need to use it if your object has an unusual plural form (and might be referred to in the plural).
-
-### `properName`
-
-A Boolean. Set to true for if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you cvan set yourself to override. You might need to set it if the alias changes too.
-
-### `indefArticle`
-
-You can use this to override how Quest adds "a" to an item. By default, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise.
-
-
-
-### `pronouns`
-
-How this item is to be referred. Should be a dictionary the keys of which are illustrated here:
-
-```
-{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"}
-```
-
-The best way to do this is to use the built-in dictionaries (and some functions assume this is the case):
-
-```
-lang.pronouns.thirdperson (the default)
-lang.pronouns.firstperson
-lang.pronouns.secondperson (default for the player)
-lang.pronouns.male
-lang.pronouns.female
-lang.pronouns.plural
-lang.pronouns.massnoun
-```
-
-You can modify `lang.pronouns` in the language file (lang-en.js).
-
-If `item` is set to be female, for example, `item.pronouns.subjective` will be "she". You can use "massnoun" for underwear, and "plural" for pants, for example.
-
-If you use your own dictionary, you should also set "indefArticle" to the string to prefix for the indefinite article (probably "a ", "some" or "").
-
-### `byname(options)`
-
-This was used at one time where `lang.getName` is now. Originally it made sense to have a function that is an attribute of the object, but that does not work too well with internationalisation - for example, forming the possessive in English is generally done by adding apostrophe s, but in German is done by modifying the ending in a number of ways. This necessarily has to be done in the language file, and so the functionality of "byname" is now in `lang.getName.`
+For full details go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
 
 
 # Location attributes
@@ -304,32 +210,3 @@ createItem("book", TAKEABLE(), {
 ```
 
 The alternative is with the "verbFunction" attribute. This must be a function, that takes a list of verbs. You can then add new verbs as the situation dictates - or remove them, if necessary. See [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line#displaying-verbs) for more on that.
-
-# A Note About Name Modifiers
-
-A name modifier is a brief word or phrase that flags the current state of an object. It might flag a hat as "worn" or a torch as "providing light". Templates do this for you in a lot of instances, but you might want to add you own. Just add a "nameModifierFunction" function that accepts a list for the parameter.
-
-```javascript
-createItem("dynamite", TAKEABLE(), {
-  loc:"shed",
-  examine:"A stick of dynamite. Be very careful...",
-  nameModifierFunction:function(list) {
-    if (this.hasBeenLit) list.push('fuse burning')
-  },
-})
-```
-
-The function could also be used to remove modifiers.
-
-You can modify the format of the modifiers by adding your own `util.getNameModifiers` function (say in code.js). This version puts them in square brackets, separated by a vertical bar - all the action takes place in the penultimate line.
-
-```javascript
-util.getNameModifiers = function(item, options) {
-  if (!options.modified) return ''
-  const list = []
-  for (let f of item.nameModifierFunctions) f(item, list)
-  if (item.nameModifierFunction) item.nameModifierFunctions(list)
-  if (list.length === 0) return ''
-  return ' [' + list.join('|') + ']'
-}
-```
