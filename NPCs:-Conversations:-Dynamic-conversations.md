@@ -51,6 +51,23 @@ In the example below, the second line has four conditions, the first three are t
 
 You can set a conversation topic to expire after so many turns, by giving it a "countdown" attribute. The countdown starts from when "showTopic" is true. This is useful for responses to earlier conversations; if a character asks the player's opinion on something, it is a bit weird if the player does not answer until the next day. Clearly some care is required to ensure the game does not become unwinnable.
 
+
+### Preamble (greeting)
+
+You can give a character a "greeting" function; this will fire before the user is invited to select a topic - but not if there are no topics or the player cannot speak.
+
+This is probably most useful to give a greeting the first time the player talks to this NPC. This is readily accomplished by checking how many times the player has spoken to the NPC; if "talktoCount" is one, this is the first time.
+
+
+```javascript
+  greeting: function() {
+    if (this.talktoCount === 1) {
+      msg("'Excuse me, can I have a word,' you say to Lara.")
+    }
+  }
+```
+
+
 ### `show()` and `hide()`
 
 To have a topic become available, use `show()`, to hide it, use `hide()`.
