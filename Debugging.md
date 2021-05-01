@@ -10,7 +10,7 @@ The console will appear as a split screen with the web page. It may be at the ri
 
 There will be various tabs; "Elements", "Console", and others. If you do not see the tabs, try dragging the divider between the web page and developer tools to make the latter larger.
 
-The "Elements" tab will show a representation of your web page, laid out so you can see each element. Hover over an element to highlight it on the web page. Clicking on an element to see its styling data in the panel below. This can be very useful if you cannot work out why that window is so small or that text is blue.
+The "Elements" tab will show a representation of your web page, laid out so you can see each element. Hover over an element in the console to highlight it on the web page. Clicking on an element to see its styling data in the panel below. This can be very useful if you cannot work out why that window is so small or that text is blue.
 
 The "Console" tab will show any hidden output from the web page, including any errors in your JavaScript code.
 
@@ -20,7 +20,7 @@ The "Console" tab will show any hidden output from the web page, including any e
 
 When the browser loads a JavaScript file it actually runs all the code on the page. The first type of error it will detect is, therefore, syntax errors; things like missing commas and brackets. These occur before Quest is properly running, and you will see things missing from page or not drawn correctly.
 
-Usually the message is clear, and it tells you the exact file and line number where it hit the problem. One error worth highlight is:
+Usually the message is clear, and it tells you the exact file and line number where it hit the problem. One error worth highlighting is:
 
 ```
 settings.js:60 Uncaught SyntaxError: Unexpected end of input
@@ -31,7 +31,7 @@ This happens when you failed to put in the closing brace, `}`. The browser may n
 
 ### Run-time messages
 
-Once Quest is up and running (which should be just before settings.setup is run), it will react to most errors itself. A generic error will appear on the web page, but the details will be in the console. It will usually tell you exactly what is wrong where, and then a stack trace, indicating where in the code it happened.
+Once Quest is up and running (which should be just before settings.setup is run), it will react to most errors itself. A generic error will appear on the web page, but the details will be in the console. It will usually tell you exactly what is wrong and where, and then a stack trace, indicating where in the code it happened.
 
 It will look something like this:
 
@@ -39,7 +39,7 @@ It will look something like this:
 
 In this case, the error is "ReferenceError: player is not defined". What this means is I am trying to use "player" as though it is a global variable; I should be using `game.player`. The line below that tells me where: "at Object.checkCanSwitchOn (hideout.js:502)". That tells me it is in a function called "checkCanSwitchOn", in the file hideout.js, at line 502. Note that sometimes the bug can be lower down the list.
 
-You may also see warning here too. For example, when you load the page (and `settings.playMode` is "dev"), Quest will check through every exit and give an error message if one is not a proper Exit object or if it goes to an unknown room.
+You may also see warnings here too. For example, when you load the page (and `settings.playMode` is "dev"), Quest will check through every exit and give an error message if one is not a proper Exit object or if it goes to an unknown room.
 
 ### Exceptions
 
@@ -67,17 +67,18 @@ Note that it has an annoying habit of split line numbers; I have stared at line 
 You can also put code in your files that will print messages to the console. This can be very helpful when trying to work out the logic flow through your game, and checking if it is actually using the code you think it is, and for seeing what the value of something is at that point.
 
 ```
-console.log("This is my string")
-console.log(this)
+log("This is my string")
+log(this)
 ```
+> The `log` function is a shortcut to the standard JavaScript `console.log` function; I use it a lot, and it saves typing.
 
-If you send an object or array, the entire object or array will be there and you can check every value if you expand it (note that the values may update in the console when they change in game). It will also report the file and line number (useful when you want to remove it and cannot remember where you put it!).
+If you send an object or array, the entire object or array will be there and you can check every value if you expand it (note that the values may update in the console when they change in game - and it may not!). It will also report the file and line number (useful when you want to remove it and cannot remember where you put it!).
 
 ![console1](https://user-images.githubusercontent.com/9852110/71088607-b4c76980-2196-11ea-9ede-a6170f31772f.png)
 
 ### Checking values
 
-You can also type into the console. Want to know the state of the "torch" object? Just type `w.torch` (and press enter twice) and all the attributes will be listed, and you can check they are what you expect them to be.
+You can also type into the console. Want to know the state of the "torch" object? Just type `w.torch` (and press enter twice) and all the attributes will be listed, and you can check they are what you expect them to be. You can even run functions from here. Type `msg('hello')` and "hello" will appear in your game screen.
 
 # Play Mode
 
@@ -102,7 +103,7 @@ Messages printed with the `debugmsg` function will only be seen in dev and beta 
 
 If in dev mode, at the start of the game Quest will check: that the location exists for every object with a location set; that every direction attribute is an Exit object that is set to an actual location (unless the location is "_"); and that every attribute that is not a direction is not an exit.
 
-When in development mode, a number of extra commands are available, as discussed in the next section.
+When in dev mode, a number of extra commands are available, as discussed in the next section.
 
 # Debugging Commands
 
@@ -124,7 +125,9 @@ More [here](https://github.com/ThePix/QuestJS/wiki/Walk-throughs).
 
 ### Inspect
 
-Type `INSPECT <object>` to see all the details about the given object (in the console window). Use `INSPECT2 <object>` with the object name (useful for rooms!).
+Type `INSPECT <object>` to see all the details about the given object (in the console window). You can use this to test whether the parser will understand synonyms and abbreviations as you want.
+
+Use `INSPECT2 <object>` with the object name, as opposed to the alias. This is useful for rooms and for objects not currently reachable in the game.
 
 ### Cmd
 
