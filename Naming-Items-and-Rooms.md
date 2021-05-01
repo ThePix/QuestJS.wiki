@@ -59,6 +59,8 @@ This example gives the mysterious man a new alias once his name is known. You ca
 w.mysterious_man.setAlias("Kyle")
 ```
 
+I would strongly advise setting up synonyms so the parser will recognise the item regardless of whether the user types the old and new name.
+
 ### Synonyms
 
 It is important in a parser game that we set up each item to maximise the chances of the parser matching the item to what the user typed. The alias is the starting point, but there are two further attributes we can use.
@@ -74,11 +76,22 @@ The is equivalent to the "alt" attribute in Quest 5.
 The "regex" attribute is a [regular expression](Regular-Expressions) allowing alternative names to be matched. A couple of examples; note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
 
 ```javascript
-regex:/^(me|myself|player)$/
-regex:/^(shoe|boot)s?$/
+regex:/^(me|myself|player)$/,
+regex:/^(shoe|boot)s?$/,
 ```
 
 The parser will consider a match with the "regex" or the "alias" or a "parserAltNames" to be good. Otherwise a _partial_ match with the "alias" or "parserAltNames" will be taken as a lesser match (i.e., having a lower score, so less likely to be picked).
+
+You can also use "pattern" attribute instead of "regex". This should be a string, that will get inserted into the regex.
+
+```javascript
+pattern:'me|myself|player',
+pattern:'shoe|boot',
+```
+
+When it first meets a new item, the parser will take the alias and break it into parts, and then assemble it into various combinations. This means that "ham and cheese sandwich" will be matched to "ham and cheese" or "cheese sandwich" or "ham sandwich". Combinations will stay in their original order and can be up to three parts.
+
+It should be able to understand GET HAM AND CHEESE SANDWICH as a request to get the ham and then get the cheese sandwich if there is a ham here and a cheese sandwich, or to mean get the sandwich with ham and cheese in it, if that is present.
 
 
 ### Other attributes
