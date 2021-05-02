@@ -10,7 +10,21 @@ When the player goes to a different location various scripts on the location he 
 
 It may be you want to check what happens when an item is carried to another room. An example of this is the ROPE template, if the rope is tied to something in one room, the player will not be able to move that far away from there. Characters, including the player, have a "onGoCheckList" attribute and a "onGoActionList" attribute. Both are string arrays - a list of objects that are interested in these events. Before a character moves, the "onGoCheck" function of every object listed in "onGoCheckList" will be run and if any return `false` (or fail to return anything!) will stop the move happening.
 
+This example uses the movement to trigger something, illustrating the technique.
+
+```
+createItem("shakespeare_book", {
+  loc:"school_bag",
+  onGoAction:function() {
+    // ...
+  },
+})
+w.player.onGoActionList.push('shakespeare_book')
+```
+
 After the character moves, the "onGoAction" function of every object listed in "onGoActionList" will be run.
+
+Note that items can only be added to the lists after both the item and the character have been created. Also note you cannot use `game.player` to refer to the player, you need to do it by name, as above.
 
 Do not use `world.setRoom` to move the character in either of these functions (moving other characters should be fine as long as that does not then cause the original character to move).
 
