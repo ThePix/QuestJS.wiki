@@ -87,6 +87,9 @@ Alternatively, you can download fonts from [Google](https://fonts.google.com/) i
 
 Paste it into the top of the style.css file, and you are good to go.
 
+### Class
+
+Use the class directive to have the section of text in a given CSS class (which should be defined in a .css file somewhere). The advantage of this for colours is that your CSS can include a definition for dark mode.
 
 ### Dialogue
 
