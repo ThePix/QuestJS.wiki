@@ -138,80 +138,44 @@ If you want the topic to be visible from the start, set "showTopic" to `true`. N
 
 The object names will be the name of the NPC, followed by "_convTopics_" followed by a number. For "nowShow" and "nowHde", it is more convenient to use the alias, rather the name. Be aware that if more than one topic has the same alias, Quest will go with the first it finds, regardless of the NPC.
 
-### Hyperlinks or Dropdowns
+### Hyperlinks or Dropdowns or ...
 
-Note that dynamic conversations can use either hyperlinks or drop-down menus, depending on the setting of `settings.dropdownForConv` in settings.js.
+Quest 6 has various menu options. By default, dynamic conversations use hyperlinks with `showMenu`, but you can use any of them as specified in setting.js.
 
 ```javascript
-settings.dropdownForConv = true
+settings.funcForDynamicConv = 'showMenuNumbersOnly'
 ```
 
-While hyperlinks might look better, a dropdown can be used without a mouse, and may be better for the visually impaired (though that needs to be confirmed). Dropdowns may be more suitable if there are a lot of options, but it really come down to personal taste.
+The various options are discussed [here](https://github.com/ThePix/QuestJS/wiki/user-Input).
+
+Note that the setting needs the name as a string, as the function does not exist when settings.js is loaded.
 
 ### ... Or something else
 
-You might prefer a list of options to appear over the side pane. This might feel more nature if the player is using the sidepanes to play your game, as everything clickable is in the same region of the screen.
+If you want to create your own custom menu system, create a function that takes three parameters, the title, a list of options and a callback function. This example is just the default renamed. I suggest this is done in code.js.
 
-This is not built in, but can be added without too much trouble, and hooks into the existing system. The first thing we need to do is hijack "talkto" for all the NPCs. That can be done by setting it on `npc_utilities`, however, the timing is important. This has to be done _after_ `npc_utilities` has been created (in lib/_npc.js), and _before_ you create any NPCs. Unless you set it up otherwise, code.js will be the first of your files to be loaded (other than settings.js), so it should be safe in there, but if you are doing something odd with regards to file load order, be aware of this restriction.
-
-```javascript
-npc_utilities.talkto = function() {
-  if (!game.player.canTalk(this)) return false
-  const topics = this.getTopics(this)
-  game.player.conversingWithNpc = this
-  if (topics.length === 0) return failedmsg(lang.no_topics, {char:game.player, item:this})
-  topics.push(lang.never_mind)
-  showSidePaneOptions(this, topics, function(result) {
-    $('#sidepane-menu').remove()
-    if (result !== lang.never_mind) {
-      result.runscript()
-    }
-  })
-  return world.SUCCESS_NO_TURNSCRIPTS;
-}
-
-function showSidePaneOptions(item, options, fn) {
-  const opts = {article:DEFINITE, capital:true}
-  io.input('', options, false, fn, function(options) {
-    let s = '<div id="sidepane-menu"><p class="sidepane-menu-title">Talk to ' + lang.getName(item, {article:DEFINITE}) + ':</p>'
+```
+function myCustomMenuFunction(title, options, fn) {
+  const opts = {article:DEFINITE, capital:true, noLinks:true}
+  io.input(title, options, false, fn, function(options) {
     for (let i = 0; i < options.length; i++) {
-      s += '<p value="' + i + '" onclick="io.menuResponse(' + i + ')" class="sidepane-menu-option">';
+      let s = '<a class="menu-option" onclick="io.menuResponse(' + i + ')">';
       s += (typeof options[i] === 'string' ? options[i] : lang.getName(options[i], opts))
-      s += '</p>';
+      s += '</a>';
+      msg(s);
     }
-    s += '</div>'
-    $('body').append(s)
   })
 }
 ```
 
-Finally you need to set up some styles. These have to go in style.css. Once you have the system working, you may want to modify the styles to suit your game. If the list appears in plain text underneath the inventory, the styles are wrong; check [here](https://github.com/ThePix/QuestJS/wiki/Styling) to ensure you are using a CSS file.
+You then need to add the name to the list in `io`. This will need to be done after the function above has been defined; I suggest immediately after the function in code.js.
 
-```javascript
-#sidepane-menu {
-  position: fixed;
-  top: 300px;
-  left: 40px;
-  z-index:50;
-  padding:5px;
-  width:240px;
-  background-color: #f9f9f9;
-  border:solid #ccc 1px;
-}
+```
+io.menuFunctions['myCustomMenuFunction'] = myCustomMenuFunction
+```
 
-.sidepane-menu-title {
-  font-style:italic;
-  padding:5px;
-}
+Now in settings.js you can set your function:
 
-.sidepane-menu-option {
-  background-color: #faf;
-  border:solid black 1px;
-  cursor: pointer;
-  padding:5px;
-  border: black solid 1px;
-  border-radius: 4px;
-  background: #e1ebf2;
-  margin-top: 10px;
-}
+```
+settings.funcForDynamicConv = 'myCustomMenuFunction'
 ```
