@@ -2,7 +2,7 @@ _Note 1:_ Attributes will only be saved if they are string, number, Boolean, str
 
 _Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as they will not get saved in that state.
 
-# Rooms
+For attributes on exits, go [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-exits).
 
 ### `name`, `alias`, `properName`
 
