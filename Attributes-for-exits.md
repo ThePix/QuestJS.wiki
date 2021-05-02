@@ -43,7 +43,7 @@ If the exit can never be used - it is just decoration or leads off scene - use `
 
 If you write your own `use` function, it should take the character and the direction as parameters, and return `true` if the character moves, `false` otherwise. In addition, you can access the exit itself (and so any attributes of it) using `this`.
 
-Here is an example. It checks a couple of situations where the exit cannot be used, and just prints a message and returns false. If the exit can be used, the default function is used to sort it all out.
+Here is are two examples. The first checks a couple of situations where the exit cannot be used, and just prints a message and returns false. If the exit can be used, the default function is used to sort it all out. The second prints a message depending on the current situation, but then - to avoid the default message - moves the player itself.
 
 ```javascript
   west:new Exit("ballroom_hall", {use:function(char, dir) {
@@ -56,6 +56,17 @@ Here is an example. It checks a couple of situations where the exit cannot be us
       return false
     }
     return util.defaultExitUse(char, dir, this)
+  }}),
+
+  east:new Exit("library", {use:function(char, dir) {
+    if (w.ballroom.state === 1) {
+      msg("You slip out the door to the library quietly.")
+    }
+    else {
+      msg("You head east.")
+    }
+    world.setRoom(char, this.name, dir)
+    return true
   }}),
 ```
 
