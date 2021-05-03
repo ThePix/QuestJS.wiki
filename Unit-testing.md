@@ -284,4 +284,17 @@ io.scriptShow = function(opts) {
 
 Then play your game. Start by doing SCRIPT ON to turn transcripts on, then go do everything (perhaps from a walk-through). When you are done, do SCRIPT SHOW, and a new tab will appear with the contents of the tests.js file. The first and last can probably be deleted, as that will be the SCRIPT commands. Any menu choices will need attention too.
 
+Do read responses carefully to make sure they really are right before putting them into test.
+
 When you are done, comment out the above code so transcripts work normally again.
+
+
+### Comments
+
+If something fails, and the test is some way though the file, it is often useful to stop the tests at that point - either before or after the failing test - so you can check the game state at that point. If you put this at the end of the file, just before the last curly brace:
+
+```
+/**/
+```
+
+... To can then put `/*` in the file at any point, and everything from there to the end will be commented out. When you are done, delete the `/*` (and leave the bit at the end), and it will all run.
