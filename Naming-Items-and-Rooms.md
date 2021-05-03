@@ -98,22 +98,26 @@ It should be able to understand GET HAM AND CHEESE SANDWICH as a request to get 
 The "setAlias" function sets "parserOptionsSet" to false, which will trigger the parser to reset its various attributes (all of which start "parser"). You can have your own "parser.itemSetup" function if you want more control. This example, which would be in code.js, strips out non-alphanumeric characters from the name parts, because the game has an item called `copy of "Antony and Cleopatra"`.
 
 ```
-  parser.itemSetup = function(item) {
-    item.parserOptionsSet = true;
-    item.parserItemName = item.alias.toLowerCase();
-    item.parserItemNameParts = array.combos(item.parserItemName.split(' '))
-    if (item.pattern) {
-      if (!item.regex) item.regex = new RegExp("^(" + item.pattern + ")$") 
-      if (!item.parserAltNames) item.parserAltNames = item.pattern.split('|');
-    }
-    if (item.parserAltNames) {
-      item.parserAltNames.forEach(function (el) {
-        if (el.includes(' ')) {
-          item.parserItemNameParts = item.parserItemNameParts.concat(el.split(' '))
-        }
-      })
-    }
+parser.itemSetup = function(item) {
+  item.parserOptionsSet = true
+  item.parserItemName = item.alias.toLowerCase().replace(/[^\w ]/g, '')
+  item.parserItemNameParts = array.combos(item.parserItemName.split(' '))
+  if (item.pattern) {
+    if (!item.regex) item.regex = new RegExp("^(" + item.pattern + ")$") 
+    if (!item.parserAltNames) item.parserAltNames = item.pattern.split('|')
   }
+
+  let list = [item.alias.toLowerCase().replace(/[^\w ]/g, '')]
+  if (item.parserAltNames) {
+    for (const el of item.parserAltNames) {
+      const s = el.toLowerCase().replace(/[^\w ]/g, '')
+      list.push(s)
+      list = list.concat(array.combos(s.split(' ')))
+    }
+    item.parserItemNameParts = [...new Set(list)]
+    array.remove(item.parserItemNameParts, 'and')
+  }
+}
 ```
 
 ### Other attributes
