@@ -89,10 +89,32 @@ pattern:'me|myself|player',
 pattern:'shoe|boot',
 ```
 
+#### The parser
+
 When it first meets a new item, the parser will take the alias and break it into parts, and then assemble it into various combinations. This means that "ham and cheese sandwich" will be matched to "ham and cheese" or "cheese sandwich" or "ham sandwich". Combinations will stay in their original order and can be up to three parts.
 
 It should be able to understand GET HAM AND CHEESE SANDWICH as a request to get the ham and then get the cheese sandwich if there is a ham here and a cheese sandwich, or to mean get the sandwich with ham and cheese in it, if that is present.
 
+The "setAlias" function sets "parserOptionsSet" to false, which will trigger the parser to reset its various attributes (all of which start "parser"). You can have your own "parser.itemSetup" function if you want more control. This example, which would be in code.js, strips out non-alphanumeric characters from the name parts, because the game has an item called `copy of "Antony and Cleopatra"`.
+
+```
+  parser.itemSetup = function(item) {
+    item.parserOptionsSet = true;
+    item.parserItemName = item.alias.toLowerCase();
+    item.parserItemNameParts = array.combos(item.parserItemName.split(' '))
+    if (item.pattern) {
+      if (!item.regex) item.regex = new RegExp("^(" + item.pattern + ")$") 
+      if (!item.parserAltNames) item.parserAltNames = item.pattern.split('|');
+    }
+    if (item.parserAltNames) {
+      item.parserAltNames.forEach(function (el) {
+        if (el.includes(' ')) {
+          item.parserItemNameParts = item.parserItemNameParts.concat(el.split(' '))
+        }
+      })
+    }
+  }
+```
 
 ### Other attributes
 
