@@ -56,3 +56,27 @@ If you are wondering about the parser's decisions, type PARSER during play to tu
 ### Access the command
 
 You can use `parser.currentCommand` to access information about the current command. The "cmd" attribute is the command that goes matched and "string" is what the user actually typed. The "all" attribute will be true if ALL was used, while the "matches", "objects" and "objectTexts" arrays will list matched items and text.
+
+
+### Technical Notes
+
+The parser is important, but is also complex and potentially hard to comprehend. Generally you do not need to worry about how it does what it does, but in case you do, or are just interested, this section goes into the inner workings.
+
+#### The `parse` function
+
+This is the top level of the process. It gets given the input string, and everything that happens starts here. That said, the function iself really only handles three things.
+
+Firstly, if `parser.override` is set to a function, Quest calls the functions, deletes `parser.override` and returns. This is used for when the player is typing something other than a command, for example by `askQuestion`. As the name indicates, it allows the parser to be bypassed.
+
+Secondly, `parser.convertInputTextToCommandCandidate` is called. If the parser fails to understand the input text, this returns a string, which is printed. Otherwise, it returns a dictionary that includes the matched command and any matched objects. This dictionary can be accessed via `parser.currentCommand`, allowing you to see what the parser is working with.
+
+The third thing `parser.parse does is handle disambiguation. Let us suppose the user typed PUT HAT, CUP IN BOX, and the player happens to be carrying three hats, as well as the cup and box..
+
+`parser.currentCommand.objects` is an array of objects (or texts) corresponding to item positions in the string. For PUT HAT, CUP IN BOX, there are two item positions - HAT, CUP in the first, and BOX in the second so the array will have a length of 2. The length is determined by the length of objects array of the command.
+
+`parser.currentCommand.objects[0]` is an array of objects at the first position in the string. For PUT HAT, CUP IN BOX, there are two items in the first position, so the array will have a length of 2 (and a length of 1 for the second position).
+
+'parser.currentCommand.objects[0][0]' is an array of possible matches. If there are three different hats here, then the array will have a length of 3.
+
+With that in mind, we have to go though the array and sub-array to check each element. If it is an object, fine. If it is an array of length one, we change it to be an object, then fine. However, if it is a longer array, as in this case, then we need to disambiguate. We ask the user to select one from the list, and then we call `parser.parse` again. Calling `parser.parse` with no text skips the first two sections, so we reuse the existing `parser.currentCommand` dictionary, now with the disambiguation resolved.
+
