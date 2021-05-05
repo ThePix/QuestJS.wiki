@@ -4,9 +4,9 @@ Quest 6 is designed for parser-based games, and therefore the handling of comman
 
 When the user types a command, the text is passed to the parser to deal with. This can be found in lib/_parser.js. The parser will attempt to match the text to one of the commands in the list `commands`, which is set up in lib\_commands.js, but authors can also add their own custom commands.
 
-For each command that match the text, the parser will try to match items in the game world. It will then decide which command and which items give the best match. For commands it will tend to prefer those earlier in the list, but for items if it cannot decide it will ask the player to clarify.
+The parser will collect all the commands that match the text (using [regular expressions](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions)), and for each one will try to match items in the game world. It will then decide which command and which items give the best match (you can use the [PARSER command](https://github.com/ThePix/QuestJS/wiki/The-Parser#debugging) in development mode to see the scoring). For commands it will tend to prefer those earlier in the list, but for items if it cannot decide it will ask the player to clarify.
 
-Once if has a preferred command and item (or items, as many commands will accept multiple items, or no item), it will run the "script" function attribute of that command, passing the list of items.
+Once it has a preferred command and item (or items, as many commands will accept multiple items, or no item), it will run the "script" function attribute of that command, passing the list of items.
 
 There is more about the parser [here](The-Parser).
 
