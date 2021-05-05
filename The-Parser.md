@@ -62,9 +62,9 @@ You can use `parser.currentCommand` to access information about the current comm
 
 The parser is important, but is also complex and potentially hard to comprehend. Generally you do not need to worry about how it does what it does, but in case you do, or are just interested, this section goes into the inner workings.
 
-#### The `parse` function
+#### `parser.parse`
 
-This is the top level of the process. It gets given the input string, and everything that happens starts here. That said, the function iself really only handles three things.
+This is the top level of the process. It gets given the input string, and everything that happens starts here. That said, the function iself really only handles four things.
 
 Firstly, if `parser.override` is set to a function, Quest calls the functions, deletes `parser.override` and returns. This is used for when the player is typing something other than a command, for example by `askQuestion`. As the name indicates, it allows the parser to be bypassed.
 
@@ -80,3 +80,44 @@ The third thing `parser.parse does is handle disambiguation. Let us suppose the 
 
 With that in mind, we have to go though the array and sub-array to check each element. If it is an object, fine. If it is an array of length one, we change it to be an object, then fine. However, if it is a longer array, as in this case, then we need to disambiguate. We ask the user to select one from the list, and then we call `parser.parse` again. Calling `parser.parse` with no text skips the first two sections, so we reuse the existing `parser.currentCommand` dictionary, now with the disambiguation resolved.
 
+Lastly, `parser.parse` calls `parser.execute`, as long as the disambiguation has been resolved.
+
+#### `parser.execute`
+
+The `parser.execute` function is pretty straightforward. It first saves the items in case the user uses IT or other pronouns in the next commands. Then it calls the "script" function on the command we found earlier.
+
+It does all that inside a `try/catch` block, so any exceptions throw will get caught. This allows Quest to give (hopefully) friendly and useful error messages - at least for errors during play.
+
+#### parser.convertInputTextToCommandCandidate
+
+The `parser.convertInputTextToCommandCandidate` function takes a string, and returns a dictionary with the best matching command - or an error message if it could not find a match.
+
+The function first normalises the input text, so it is all lower case, tabs are converted to spaces, multiple spaces reduced to single spaces and spaces at the start and end removed. It will also convert numbers in words to digits, if desired.
+
+Then it gets a lists of all the commands that match the input text, using the "regexes" attribute of the command, not considering any items at this stage.
+
+Then it goes through each candidate command, and looks at how well it matches items, using `parser.matchItemsToCmd`. This returns a dictionary, with an assigned a score to each candidate - if item matching is successful. The function uses the scores to find the best match, and returns the winning dictionary.
+
+The dictionary has these keys:
+
+key|comment
+---|---
+inputString|the initial string
+cmdString|the sanitised string
+cmd|the matched command object
+objects|a list (of a list of a list), one member per capture group in the command regex, as discussed above
+matches|
+objectTexts|
+score|how this command/item combination scored; -1 if an error happened (an error in the input text, rather than in code)
+error|a string to report why it failed, if it did
+
+
+#### `parser.matchItemsToCmd`
+
+The `parser.matchItemsToCmd` function is passed the normalised input string and a dictionary with the candidate command. A command can have multiple regexes; the dictionary also contains the one that got the match so we can use it later.
+
+We want to see if this command is a good match to the string. This will involve trying to matching objects, according to the values in the command. An array, `arr`, is created with each element being a capture group from the command's regex. There is a chance to manipulate this.
+
+The function goes through each element in `arr`, attempting to match the contains of the capture group to objects in the game world, and as it does so it updates the score attribute of the results dictionary, `res`.
+
+It gets complicated as we can also match against text instead of an item, and then we need to handle ALL and ALL BUT...
