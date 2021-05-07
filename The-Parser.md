@@ -1,17 +1,8 @@
-This documents the parser (and in effect tells the users what is possible). As a game creator you would probably not need to touch the parser at all.
+This documents the parser (and in effect tells the users what is possible). As a game creator you would probably not need to touch the parser at all, but there may be times you wonder what is going on.
 
-The parser draws on Quest 5 a lot, but does innovate to some degree.
+The parser uses the same basic principle as Quest 5, which is comparing a list of commands with the input text, using regular expressions, but has some big differences.
 
-### No concatenated commands
-
-There is be no facility to concatenate commands, i.e., you will not be able to do GET THE SPADE, THEN GIVE IT TO MARY. Some reasons for that are:
-
-* It is harder to parse multiple commands
-* There is a question of whether turn scripts should run between commands. If so, then the situation could change what the user wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn (though TAKE ALL is just one turn).
-* It is no actual benefit to the user, in the sense that it does not save keystrokes.
-
-See also [here](http://textadventures.co.uk/forum/questkit/topic/5014/removing-multiple-command-support).
-
+# Features
 
 ### Supports ALL, ALL BUT, IT
 
@@ -35,40 +26,66 @@ The ALL option excludes scenery items.
 
 ### Shortcuts
 
-You can use the arrow keys on the number pad (with number lock on) as a short hand for the compass direction, `-` and `+` for UP and DOWN (this feels right, as the `-` is above the `+`), `/` and `*` for IN and OUT. You can also `5` for LOOK or the dot for WAIT. In "dev" mode, the `0` can be used for TEST, or with Alt and Ctrl for WT A and WT C respectively.
+You can use the arrow keys on the number pad (with number lock on) as a short hand for the compass direction, `-` and `+` for UP and DOWN (this feels right, as the `-` is above the `+`), `/` and `*` for IN and OUT. You can also `5` for LOOK or the dot for WAIT.
+
+In "dev" mode, the `0` can be used for TEST, or with Alt and Ctrl for WT A and WT C respectively.
 
 ### Context sensitive
 
-The parser will attempt to guess what object the user referred to in two ways. It first looks for objects in the **command's scope**; for example, the REMOVE command has a scope of "isWorn", so the parser will look first at items that are worn, before falling back on any object visible if that fails. If a command has multiple objects, each can be given its own scope.
+The parser will attempt to guess what object the user referred to in various ways. These are mostly set up in the "objects" attribute of a command, which means they can be set for each item (for PUT HAT IN BOX, you can set for both the hat and the box).
 
-Secondly the parser will give priority to certain objects. It gives higher priority if the item has the right **attribute**. If you are in a room with a "garage key" and a "garage door", and type OPEN GARAGE, the parser will assume you mean the door, because that has an "open" attribute.
+_Scope:_ It first looks for objects in the command's scope; for example, the REMOVE command has a scope of `parser.isWorn`, so the parser will look first at items that are worn, before falling back on any object visible if that fails. If a command has multiple objects, each can be given its own scope.
 
-In the `objects` attribute of a command, you can give an **"items"** attribute, and list the names of items to take priority; this will give the item a score of 14. Otherwise, an item with an exact match (name or regex) gets a score of 8, whilst a partial match with the alias (first few letters) scores 4. Items with the right attribute (as set with "attName" on the `objects`) get a bonus of 6. Items can be given an innate bonus by giving them a **parsePriority** attribute (or set to a negative number if you want the parser to favour every other object).
+_Item attribute:_ Secondly the parser will give priority to certain objects. It gives higher priority if the item has the right attribute. If you are in a room with a "garage key" and a "garage door", and type OPEN GARAGE, the parser will assume you mean the door, because that has an "open" attribute.
+
+By default, the attribute will be the name of the command, but all lower case, but can be set with "attName" in the "objects" attribute.
+
+_Specific items:_ You can give an "items" attribute, and list the names of items to take priority
+
+_Item priority:_ Items can be given an innate bonus by giving them a "parsePriority" attribute (or set to a negative number if you want the parser to favour every other object).
 
 This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the user can type M,GET M and the parse will understand that Mary should get the map.
 
 
-### Debugging
+### No concatenated commands
+
+There is be no facility to concatenate commands, i.e., you will not be able to do GET THE SPADE, THEN GIVE IT TO MARY. Some reasons for that are:
+
+* It is harder to parse multiple commands
+* There is a question of whether turn scripts should run between commands. If so, then the situation could change what the user wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn (though TAKE ALL is just one turn).
+* It is no actual benefit to the user, in the sense that it does not save keystrokes.
+
+See also [here](http://textadventures.co.uk/forum/questkit/topic/5014/removing-multiple-command-support).
+
+
+# Debugging
 
 If you are wondering about the parser's decisions, type PARSER during play to turn the debugger on. Now each time you type a command, it will tell you what it is consider as a match for both the command and the candidate objects.
 
 
 ### Access the command
 
-You can use `parser.currentCommand` to access information about the current command. The "cmd" attribute is the command that goes matched and "string" is what the user actually typed. The "all" attribute will be true if ALL was used, while the "matches", "objects" and "objectTexts" arrays will list matched items and text.
+You can use `parser.currentCommand` to access information about the current command, either in your own commands or in the console. The "cmd" attribute is the command that goes matched and "string" is what the user actually typed. The "all" attribute will be true if ALL was used, while the "objects"  array will list matched items.
 
 
-### Technical Notes
+# Technical Notes
 
 The parser is important, but is also complex and potentially hard to comprehend. Generally you do not need to worry about how it does what it does, but in case you do, or are just interested, this section goes into the inner workings.
 
-#### `parser.parse`
+The parser attempts to get a dictionary that has the command and the objects, and it is worth mentioning how the objects are handled, as this is an array or arrays of arrays of objects.
 
-This is the top level of the process. It gets given the input string, and everything that happens starts here. That said, the function iself really only handles four things.
+At the top level, `objects` has one element per _position_ in the command. KYLE, PUT HAT, CUP IN BOX has three positions for items, the first being KYLE, the second being the hat and the cup, and the third being the box (and remember they always count from zero). Each element has a number of elements corresponding to the _words_ in that position. In the case the first and third have a single element, but the second has two, hat and cup.
+
+Each of these starts life as an array of possible items, but these will be converted to the actual items before the command script gets it. If that array has zero items, the passer has failed to find a match, and will report it cannot understand. If there is more than one, the parser will need to ask the user to say which she means. If there is just one, it gets converted directly to the item.
+
+
+### `parser.parse`
+
+This is the top level of the process. It gets given the input string, and everything that happens starts here. That said, the function itself really only handles four things.
 
 Firstly, if `parser.override` is set to a function, Quest calls the functions, deletes `parser.override` and returns. This is used for when the player is typing something other than a command, for example by `askQuestion`. As the name indicates, it allows the parser to be bypassed.
 
-Secondly, `parser.convertInputTextToCommandCandidate` is called. If the parser fails to understand the input text, this returns a string, which is printed. Otherwise, it returns a dictionary that includes the matched command and any matched objects. This dictionary can be accessed via `parser.currentCommand`, allowing you to see what the parser is working with.
+Secondly, `parser.convertInputTextToCommandCandidate` is called. If the parser fails to understand the input text, this returns a string, which is printed. Otherwise, it returns a dictionary that includes the best matched command and any matched objects. This dictionary can be accessed via `parser.currentCommand`, allowing you to see what the parser is working with.
 
 The third thing `parser.parse does is handle disambiguation. Let us suppose the user typed PUT HAT, CUP IN BOX, and the player happens to be carrying three hats, as well as the cup and box..
 
@@ -86,12 +103,10 @@ Lastly, `parser.parse` calls `parser.execute`, as long as the disambiguation has
 
 The `parser.execute` function is pretty straightforward. It first saves the items in case the user uses IT or other pronouns in the next commands. Then it calls the "script" function on the command we found earlier.
 
-It does all that inside a `try/catch` block, so any exceptions throw will get caught. This allows Quest to give (hopefully) friendly and useful error messages - at least for errors during play.
+It does all that inside a `try/catch` block, so any exceptions thrown will get caught. This allows Quest to give (hopefully) friendly and useful error messages - at least for errors during play.
 
 
-
-
-#### `parser.convertInputTextToCommandCandidate`
+### `parser.convertInputTextToCommandCandidate`
 
 The `parser.convertInputTextToCommandCandidate` function takes a string, and returns a dictionary with the best matching command - or an error message if it could not find a match.
 
@@ -99,7 +114,7 @@ The function first normalises the input text, so it is all lower case, tabs are 
 
 Then it gets a lists of all the commands that match the input text, using the "regexes" attribute of the command, not considering any items at this stage.
 
-Then it goes through each candidate command, and looks at how well it matches items, using `parser.matchItemsToCmd`. This returns a dictionary, with an assigned a score to each candidate - if item matching is successful. The function uses the scores to find the best match, and returns the winning dictionary.
+Next it goes through each candidate command, and looks at how well it matches items, using `parser.matchItemsToCmd`. This returns a dictionary, with an assigned a score to each candidate - if item matching is successful. The function uses the scores to find the best match, and returns the winning dictionary.
 
 The dictionary has these keys:
 
@@ -109,17 +124,15 @@ inputString|the initial string
 cmdString|the sanitised string
 cmd|the matched command object
 objects|a list (of a list of a list), one member per capture group in the command regex, as discussed above
-matches|
-objectTexts|
-score|how this command/item combination scored; -1 if an error happened (an error in the input text, rather than in code)
+score|how this command/item combination scored; negative if an error happened (an error in the input text, rather than in code)
 error|a string to report why it failed, if it did
 
 
-#### `parser.matchItemsToCmd`
+### `parser.matchItemsToCmd`
 
 The `parser.matchItemsToCmd` function is passed the normalised input string and a dictionary with the candidate command. A command can have multiple regexes; the dictionary also contains the one that got the match so we can use it later.
 
-We want to see if this command is a good match to the string. This will involve trying to matching objects, according to the values in the command. An array, `arr`, is created with each element being a capture group from the command's regex. There is a chance to manipulate this.
+We want to see if this command is a good match to the string. This will involve trying to match objects, according to the values in the command. An array, `arr`, is created with each element being a capture group from the command's regex. There is a chance to manipulate this.
 
 The function goes through each element in `arr`, attempting to match the contains of the capture group to objects in the game world, and as it does so it updates the score attribute of the results dictionary, `res`.
 
@@ -127,7 +140,7 @@ It gets complicated as we can also match against text instead of an item, and th
 
 
 
-#### `parser.matchToNames`
+### `parser.matchToNames`
 
 Finds a set of items for this position in the command from the string fragment. For PUT HAT, CUP IN BOX, the first position is HAT, CUP, and the second is BOX.
 
@@ -141,7 +154,7 @@ Now we can go though the array of item names we got earlier and try to match the
 
 
 
-#### `parser.matchToName`
+### `parser.matchToName`
 
 Finds a suitable item for the given string fragment, scopes (array of item arrays) and command parameters (the objects attribute for this bit of the command). It is also passed `objs`; this is an array that the found object lists are added to. We do not want to add duplicates, so this is accumulative.
 
@@ -149,7 +162,7 @@ The complicated part is removing duplicates, which can happen if a name has a co
 
 
 
-#### `parser.findInScope`
+### `parser.findInScope`
 
 Finds a suitable item for the given string fragment and array of item arrays, with a set of options, `cmdParams`, too.
 
@@ -160,14 +173,14 @@ It returns a list of found objects, plus a score that is simply which scope the 
 _NOTE:_ I can see an issue here with the user doing GET IT when the item IT refers to is no longer here. Authors might expect the scoping to ensure the item is here, and unless they test really carefully, that might appear to be reliable. It would be possible to check IT is in scope at this point, but I think that has more potential to be confusing, so have chosen not to.
 
 
-#### `parser.findInList`
+### `parser.findInList`
 
 Finds a suitable item for the given string fragment and item array, with a set of options, `cmdParams`, too.
 
 For each item in the list, it gets a score using `parser.scoreObjectMatch`. It returns an array of the highest scoring items, which could be empty if no suitable iems were found.
 
 
-#### `parser.itemSetup`
+### `parser.itemSetup`
 
 The parser needs to derive a few values for every item, and it is best to just do this once, when the item is first encountered (called by `parser.scoreObjectMatch`). It sets "parserOptionsSet" to flag that it has been done.
 
@@ -199,7 +212,7 @@ You could override this. Suppose you have items with double quotes in the names,
 ```
 
 
-#### `parser.scoreObjectMatch`
+### `parser.scoreObjectMatch`
 
 Determines a score for the given string fragment and item, with a set of options, `cmdParams`, too.
 
