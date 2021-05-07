@@ -128,6 +128,22 @@ It gets complicated as we can also match against text instead of an item, and th
 
 
 
+#### `parser.findInScope`
+
+Finds a suitable item for the given string fragment and array of item arrays, with a set of options, `cmdParams`, too.
+
+First it handles IT, etc. Then it looks for suitable objects in the array of item arrays. This is the various scopes; if it finds a suitable object in the first scope, it will go with that, but if it fails, it will try the next.
+
+It returns a list of found objects, plus a score that is simply which scope the items were found in; if the first of three scopes, the score is three. If the last, it will be one.
+
+
+#### `parser.findInList`
+
+Finds a suitable item for the given string fragment and item array, with a set of options, `cmdParams`, too.
+
+For each item in the list, it gets a score using `parser.scoreObjectMatch`. It returns an array of the highest scoring items, which could be empty if no suitable iems were found.
+
+
 #### `parser.itemSetup`
 
 The parser needs to derive a few values for every item, and it is best to just do this once, when the item is first encountered (called by `parser.scoreObjectMatch`). It sets "parserOptionsSet" to flag that it has been done.
@@ -162,7 +178,7 @@ You could override this. Suppose you have items with double quotes in the names,
 
 #### `parser.scoreObjectMatch`
 
-The determines a score for the given string fragment and item, with a set of options, `cmdParams`, too.
+Determines a score for the given string fragment and item, with a set of options, `cmdParams`, too.
 
 The score is:
 
@@ -179,4 +195,6 @@ n|string matches the first n letters of a part of the name
 
 In addition, an item will have a +20 bonus if the item has an attribute `cmdParams.attName`. If the item has a "parsePriority" attribute, this is also added.
 
-The item's "cmdMatch" attribute is set to the string fragment in case we need to later check what it was martched against and the score returned.
+The item's "cmdMatch" attribute is set to the string fragment in case we need to later check what it was matched against and the score returned.
+
+Note that item scores are used only when comparing items for a specific command; they are not considered when comparing commands.
