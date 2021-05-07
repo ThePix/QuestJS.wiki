@@ -127,6 +127,27 @@ It gets complicated as we can also match against text instead of an item, and th
 
 
 
+#### `parser.matchToNames`
+
+Finds a set of items for this position in the command from the string fragment. For PUT HAT, CUP IN BOX, the first position is HAT, CUP, and the second is BOX.
+
+Also takes a set of options from the command that correspond to this position, `cmdParams`, the fallback scope, and a results object, `res`, which will be updated by this function.
+
+Firstly the string fragment is broken up. If there is more than one item name, and the command does not allow that, then `res` is flagged as an error.
+
+Then a list of objects is found for the command's scope, and added to the fallback scope, to give the `scopes`.
+
+Now we can go though the array of item names we got earlier and try to match them to objects, using `parser.matchToName`, which adds the matched items to `objs` and their matches to `matches`.
+
+
+
+#### `parser.matchToName`
+
+Finds a suitable item for the given string fragment, scopes (array of item arrays) and command parameters (the objects attribute for this bit of the command). It is also passed `objs`; this is an array that the found object lists are added to. We do not want to add duplicates, so this is accumulative.
+
+The complicated part is removing duplicates, which can happen if a name has a comma or "and" in it.
+
+
 
 #### `parser.findInScope`
 
@@ -134,7 +155,9 @@ Finds a suitable item for the given string fragment and array of item arrays, wi
 
 First it handles IT, etc. Then it looks for suitable objects in the array of item arrays. This is the various scopes; if it finds a suitable object in the first scope, it will go with that, but if it fails, it will try the next.
 
-It returns a list of found objects, plus a score that is simply which scope the items were found in; if the first of three scopes, the score is three. If the last, it will be one.
+It returns a list of found objects, plus a score that is simply which scope the items were found in; if the first of three scopes, the score is three. If the last, it will be one. Note that the score will be one if a pronoun was used - pronouns ignore scope.
+
+_NOTE:_ I can see an issue here with the user doing GET IT when the item IT refers to is no longer here. Authors might expect the scoping to ensure the item is here, and unless they test really carefully, that might appear to be reliable. It would be possible to check IT is in scope at this point, but I think that has more potential to be confusing, so have chosen not to.
 
 
 #### `parser.findInList`
