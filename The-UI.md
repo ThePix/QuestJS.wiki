@@ -14,6 +14,7 @@ settings.cursor = ">"           // prompt for the commands
 settings.cmdEcho = true         // input commands are repeated on screen
 settings.typewriter = false     // if true there is a delay between each character when text is printed
 settings.typewriterDelay = 25
+settings.funcForDisambigMeny = 'showMenuWithNumbers'  // style for the disambiguation menu (a string)
 ```
 
 This less so:
