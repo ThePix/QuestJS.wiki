@@ -88,7 +88,10 @@ The `parser.execute` function is pretty straightforward. It first saves the item
 
 It does all that inside a `try/catch` block, so any exceptions throw will get caught. This allows Quest to give (hopefully) friendly and useful error messages - at least for errors during play.
 
-#### parser.convertInputTextToCommandCandidate
+
+
+
+#### `parser.convertInputTextToCommandCandidate`
 
 The `parser.convertInputTextToCommandCandidate` function takes a string, and returns a dictionary with the best matching command - or an error message if it could not find a match.
 
@@ -121,3 +124,59 @@ We want to see if this command is a good match to the string. This will involve 
 The function goes through each element in `arr`, attempting to match the contains of the capture group to objects in the game world, and as it does so it updates the score attribute of the results dictionary, `res`.
 
 It gets complicated as we can also match against text instead of an item, and then we need to handle ALL and ALL BUT...
+
+
+
+
+#### `parser.itemSetup`
+
+The parser needs to derive a few values for every item, and it is best to just do this once, when the item is first encountered (called by `parser.scoreObjectMatch`). It sets "parserOptionsSet" to flag that it has been done.
+
+attribute|type|comment
+parserItemName|string|the alias, in all lower case
+parserItemNameParts|string array|each word in the alias and alternative names, plus combinations
+regex|regex|if this does not already exist, it will be set from "pattern"
+parserAltNames|string array|if this does not already exist, it will be set from "pattern"
+
+You could override this. Suppose you have items with double quotes in the names, it would be best to have the parser ignore them. This version, which only differs in the third line, will strip all none alphanumeric characters from the alias the parser uses.
+
+```
+  parser.itemSetup = function(item) {
+    item.parserOptionsSet = true
+    item.parserItemName = item.alias.toLowerCase().replace(/[^\w ]/g, '')
+    item.parserItemNameParts = array.combos(item.parserItemName.split(' '))
+    if (item.pattern) {
+      if (!item.regex) item.regex = new RegExp("^(" + item.pattern + ")$") 
+      if (!item.parserAltNames) item.parserAltNames = item.pattern.split('|')
+    }
+    if (item.parserAltNames) {
+      item.parserAltNames.forEach(function (el) {
+        if (el.includes(' ')) {
+          item.parserItemNameParts = item.parserItemNameParts.concat(el.split(' '))
+        }
+      })
+    }
+  }
+```
+
+
+#### `parser.scoreObjectMatch`
+
+The determines a score for the given string fragment and item, with a set of options, `cmdParams`, too.
+
+The score is:
+
+score|when
+---|---
+100|`cmdParams.items` includes the name of the item
+60|string exactly matches the alias
+55|string exactly matches the regex
+50|string exactly matches a part of the name
+15+n|string matches the first n letters of the alias
+10+n|string matches the first n letters of a part of an alternative alias
+n|string matches the first n letters of a part of the name
+-1|No match (returned directly)
+
+In addition, an item will have a +20 bonus if the item has an attribute `cmdParams.attName`. If the item has a "parsePriority" attribute, this is also added.
+
+The item's "cmdMatch" attribute is set to the string fragment in case we need to later check what it was martched against and the score returned.
