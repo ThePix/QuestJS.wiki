@@ -33,13 +33,13 @@ Regular expressions are a powerful tool in most modern programming languages (an
 There are four parts to the input text, where each part is either an object or not. Looking at the first one, it breaks up like this:
 
 ```javascript
-PUT    not object
-HAT    object
-IN TO  not object
+PUT        not object
+HAT        object
+IN TO      not object
 BIG BOX    object
 ```
 
-Most commands will alternate like that; in fact Quest will struggle to handle commands without a separator between objects. So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has to match the start of the input text, and a $ at the end. Each of the above parts then goes into brackets, so we end up like this:
+Most commands will alternate like that; in fact Quest will struggle to handle commands without a separator between objects. So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has to match the start of the input text, and a $ at the end (Quest will normalise the text first to remove extraneous spaces and convert to lower text). Each of the above parts then goes into brackets, so we end up like this:
 
 ```javascript
 /^
@@ -50,13 +50,15 @@ Most commands will alternate like that; in fact Quest will struggle to handle co
 $/
 ```
 
-For two of those (first and third) we have specific text (PUT and IN TO). Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" by itself must be at the end to ensure the others are tried first.
+For two of those (first and third) we have specific text (PUT and IN TO), but we might want to allow the user to type synonym. Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" by itself must be at the end to ensure the others are tried first.
+
+We also add a question mark and colon, which just says we do not care what is there, as long as it matches - what we care about is the text in the other bits.
 
 ```javascript
 /^
-(put|place|drop)
+(?:put|place|drop)
 (HAT)
-(in to|into|in)
+(?:in to|into|in)
 (BOX)
 $/
 ```
@@ -65,9 +67,9 @@ The other two groups can be anything, so we just put in ".+" to say match to any
 
 ```javascript
 /^
-(put|place|drop)
+(?:put|place|drop)
 (.+)
-(in to|into|in)
+(?:in to|into|in)
 (.+)
 $/
 ```
@@ -75,7 +77,7 @@ $/
 We then put that into one line (note where spaces have been added - where the user will type them):
 
 ```javascript
-/^(put|place|drop) (.+) (in to|into|in) (.+)$/
+/^(?:put|place|drop) (.+) (?:in to|into|in) (.+)$/
 ```
 
 
@@ -84,41 +86,24 @@ We then put that into one line (note where spaces have been added - where the us
 If you are at all unsure of your regular expression, it is a good idea to check it. You can do that online [here](https://regex101.com/). Put your regular expression in the top (everything except the slashes at either end), and then type the commands that should - and should not - match it. It will tell you exactly what gets put in each capture group too.
 
 
-
-
 ### The "objects" array
 
-Now we need to do that array. We have four groups, so the array needs four elements. Each element is a dictionary, i.e., a set of name/value pairs, just like the command itself.
+Now we need to do that array. We have flagged two groups to be discarded with the question mark and colon, and two groups we are interested in, which will contain HAT and BOX respectively. So the array needs two elements. Each element is a dictionary, i.e., a set of name/value pairs, just like the command itself.
 
 ```javascript
 [
-  {},
-  {},
   {},
   {},
 ]
 ```
 
-The first and third are easy, we just want to ignore them (by the way, if you want to capture text, it is just the same, but "text" rather than "ignore").
+We need to tell Quest where to look and whether multiple objects are allowed. This is done with attributes called "scope" and "multiple". The "multiple" just needs to be set to true if multiples are allowed, or false (or omitted) otherwise.
+
+For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `IsHeldNotWorn`, `isWorn`, `isPresent`, `isHere`, `isReachable` and `isVisible`. Note that these are functions of the parser object, so need to be prefixed "parser.":
 
 ```javascript
 [
-  {ignore:true},
-  {},
-  {ignore:true},
-  {},
-]
-```
-
-The other two we need to tell Quest where to look and whether multiple objects are allowed. This is done with attributes called "scope" and "multiple". The "multiple" just needs to be set to true if multiples are allowed, or false (or omitted) otherwise.
-
-For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `IsHeldNotWorn`, `isWorn`, `isPresent`, `isHere`, `isReachable` and `isVisible`. Note that these are functions of the parser object:
-
-```javascript
-[
-  {ignore:true},
   {scope:parser.isHeld, multiple:true},
-  {ignore:true},
   {scope:parser.isPresent, attName:"container"},
 ]
 ```
@@ -137,16 +122,18 @@ We are telling Quest that "isLearntSpell" is a function, which takes a parameter
 
 ### Further options for the "objects" array
 
-There are three types of entries for the "objects" array; ignore, text and object. Here is an example for handling ASK MARY ABOUT THE MURDER that uses all three:
+There are two types of entries for the "objects" array; special and object. Here is an example for handling ASK MARY ABOUT THE MURDER that uses special:
 
 ```javascript
     objects:[
-      {ignore:true},
+      {special:'ignore'},
       {scope:parser.isHere},
-      {ignore:true},
-      {text:true},
+      {special:'ignore'},
+      {special:'text'},
     ]
 ```
+
+The special option tells the parser to handle this bit different. For "ignore", it just ignores it. For "text", it passes the text to the command unaltered. There is also a "fluid" option that checks the text matches a string in the `settings.fluids` array, and if so passes the text. You can add your own too.
 
 There are various options for an object. Some will allow you to prioritise some items for a command. If there is a possible confusion between two items or two commands, this will tell Quest to prefer using this command-item combination.
 
@@ -157,22 +144,7 @@ There are various options for an object. Some will allow you to prioritise some 
 
 How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
 
-### Non-capturing groups
 
-Rather than use "ignore" to tell quest to ignore a capture group, you can alternatively use non-capture groups. These look like capture groups, but have a question mark then a colon after the opening parenthesis. Here is the above regex re-written with non-capturing groups.
-
-```javascript
-^(?:use|using) (.+?) (to |)(?:smash|break|destroy) (.+)$
-```
-
-This means the objects array only needs two enries.
-
-```javascript
-[
-  {scope:parser.isHeld, multiple:true},
-  {scope:parser.isPresent, attName:"container"},
-]
-```
 
 # Command scripts
 
