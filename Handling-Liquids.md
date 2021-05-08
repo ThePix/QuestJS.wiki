@@ -44,6 +44,9 @@ createItem("jug", TAKEABLE(), VESSEL(), {
 })
 ```
 
+If the vessel has an "onFill" function, this will fire when the item is filled. Similarly, if it has an "onEmpty" function that will fire when it is emptied (after the sink function discussed later has fired). In either case it will get sent the fluid name, the character and the source or sink (which could be `undefined`).
+
+
 ### Sinks
 
 A sink is any item or location with a "sink" function attribute. The sink attribute will be given the fluid name, the character doing it, and the vessel object. It can do with it whatever it likes with that - as long as it prints a message.
@@ -62,7 +65,8 @@ createItem("kitchen_sink", {
 })
 ```
 
-
-### Notes
+### Game considerations
 
 There is a lot of potential for a user to use liquids in unexpected ways. What happens if oil or water is poured onto anything on fire? I would advise providing an infinite supply of any liquids to ensure the player cannot get stuck after emptying the liquid into the wrong place - this system will let the player empty a vessel anywhere!
+
+You might want to think about containers... Why can the box not get used to hold a liquid? Or can it?
