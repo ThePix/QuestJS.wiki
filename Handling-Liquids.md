@@ -61,3 +61,8 @@ createItem("kitchen_sink", {
   },
 })
 ```
+
+
+### Notes
+
+There is a lot of potential for a user to use liquids in unexpected ways. What happens if oil or water is poured onto anything on fire? I would advise providing an infinite supply of any liquids to ensure the player cannot get stuck after emptying the liquid into the wrong place - this system will let the player empty a vessel anywhere!
