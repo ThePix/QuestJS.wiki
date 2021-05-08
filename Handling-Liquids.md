@@ -1,4 +1,4 @@
-This is about how to handle liquids, but can also be used for powders like salt or sand, so the term "fluid" is generally used in the code. It is fairly basic system that assumes a vessel is either full of empty and all vessels are the same volume. It would certainly be possible to extend it, if required.
+This is about how to handle liquids, but can also be used for powders like salt or sand, so the term "fluid" is generally used in the code. It is fairly basic system that assumes a vessel is either full of empty and all vessels are the same volume. It does not allow for mixing of liquids either. It would certainly be possible to extend it, if required, but you should think carefully if the complexity is worth it.
 
 A "fluid" comes from a "source", can be placed in a "vessel", potentially transferred to another, and finally disposed of in a "sink". Thus there are four components to consider.
 
