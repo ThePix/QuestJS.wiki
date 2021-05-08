@@ -1,0 +1,63 @@
+This is about how to handle liquids, but can also be used for powders like salt or sand, so the term "fluid" is generally used in the code. It is fairly basic system that assumes a vessel is either full of empty and all vessels are the same volume. It would certainly be possible to extend it, if required.
+
+A "fluid" comes from a "source", can be placed in a "vessel", potentially transferred to another, and finally disposed of in a "sink". Thus there are four components to consider.
+
+### Fluids
+
+Fluids are easy; they are set up in settings.js be assigning an array of names:
+
+```
+settings.fluids = ['water', 'honey', 'lemonade']
+```
+
+### Sources
+
+A source is potentially anything with a "isSourceOf" function attribute. That can be a location or an item. The function should accept a string, and return true if the string matches the liquid is provides.
+
+```
+createItem("kitchen_sink", {
+  loc:"kitchen",
+  scenery:true, 
+  examine:"A dirty sink.",
+  isSourceOf:function(fluid) {
+    return fluid === "water" 
+  },
+})
+```
+
+That is pretty much it. As it is a function, you can have it depend on some other value. This example will only provide water once the old pipe is fixed.
+
+```
+  isSourceOf:function(fluid) {
+    return w.old_pipe.fixed && fluid === "water" 
+  },
+```
+
+### Vessels
+
+To make a vessel, just give the item the VESSEL template. Chances are you want to give is TAKEABLE too.
+
+```
+createItem("jug", VESSEL(), TAKEABLE(), {
+  loc:"big_kitchen_table",
+  examine:"A small jug, stripped blue and white.",
+})
+```
+
+### Sinks
+
+A sink is any item or location with a "sink" function attribute. The sink attribute will be given the fluid name, the character doing it, and the vessel object. It can do with it whatever it likes with that - as long as it prints a message.
+
+```
+createItem("kitchen_sink", {
+  loc:"kitchen",
+  scenery:true, 
+  examine:"A dirty sink.",
+  isSourceOf:function(fluid) {
+    return fluid === "water" 
+  },
+  sink:function(fluid, char, vessel) {
+    msg("{nv:char:empty:true} {nm:item:the} into the dirty sink.", {char:char, item:vessel} )
+  },
+})
+```
