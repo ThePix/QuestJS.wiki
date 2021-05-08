@@ -108,7 +108,7 @@ It does all that inside a `try/catch` block, so any exceptions thrown will get c
 
 ### `parser.convertInputTextToCommandCandidate`
 
-The `parser.convertInputTextToCommandCandidate` function takes a string, and returns a dictionary with the best matching command - or an error message if it could not find a match.
+The `parser.convertInputTextToCommandCandidate` function takes a string, and returns a dictionary with the best matching command - or an error message if it could not find a match. Note that this is just an error for the command; if another command is found, the parser will go with that, and ignore this one. The error message will only be used if no better alternative is found.
 
 The function first normalises the input text, so it is all lower case, tabs are converted to spaces, multiple spaces reduced to single spaces and spaces at the start and end removed. It will also convert numbers in words to digits, if desired.
 
