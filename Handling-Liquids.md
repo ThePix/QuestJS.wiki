@@ -38,7 +38,7 @@ That is pretty much it. As it is a function, you can have it depend on some othe
 To make a vessel, just give the item the VESSEL template. Chances are you want to give is TAKEABLE too.
 
 ```
-createItem("jug", VESSEL(), TAKEABLE(), {
+createItem("jug", TAKEABLE(), VESSEL(), {
   loc:"big_kitchen_table",
   examine:"A small jug, stripped blue and white.",
 })
