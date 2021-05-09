@@ -4,7 +4,7 @@ A "fluid" comes from a "source", can be placed in a "vessel", potentially transf
 
 ### Fluids
 
-Fluids are easy; they are set up in settings.js be assigning an array of names:
+Fluids are easy; they are set up in settings.js by assigning an array of names:
 
 ```
 settings.fluids = ['water', 'honey', 'lemonade']
@@ -12,7 +12,7 @@ settings.fluids = ['water', 'honey', 'lemonade']
 
 ### Sources
 
-A source is potentially anything with a "isSourceOf" function attribute. That can be a location or an item. The function should accept a string, and return true if the string matches the liquid is provides.
+A source is potentially anything with a "isSourceOf" function attribute. That can be a location or an item. The function should accept a string, and return `true` if the string matches the liquid it provides.
 
 ```
 createItem("kitchen_sink", {
@@ -25,7 +25,7 @@ createItem("kitchen_sink", {
 })
 ```
 
-That is pretty much it. As it is a function, you can have it depend on some other value. This example will only provide water once the old pipe is fixed.
+That is pretty much it. As it is a function, you can have the return value depend on some other value. This example will only provide water once the old pipe is fixed.
 
 ```
   isSourceOf:function(fluid) {
@@ -44,7 +44,9 @@ createItem("jug", TAKEABLE(), VESSEL(), {
 })
 ```
 
-If the vessel has an "onFill" function, this will fire when the item is filled. Similarly, if it has an "onEmpty" function that will fire when it is emptied (after the sink function discussed later has fired). In either case it will get sent the fluid name, the character and the source or sink (which could be `undefined`).
+If the vessel has an "onFill" function, this will fire when the item is filled. Similarly, if it has an "onEmpty" function that will fire when it is emptied (after the sink function discussed later has fired). In either case it will get sent the fluid name, the character and the source or sink (which could be `undefined` for sink).
+
+You can also add a "testRestrictions" with the parameters fluid and character object to control when the vessel can be filled (but not emptied). It should return `true` if the character can add that liquid, or give a message saying why and return `false` otherwise. You could use this to stop the player filling it with certain liquids, or only fill it when the hole is seal, for example.
 
 
 ### Sinks
