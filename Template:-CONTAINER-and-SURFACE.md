@@ -39,7 +39,7 @@ Gets the contents of the container as a single string.
 
 Checks if the given character has the key (or keys) required to open this container. The "toLock" parameter should be `true` if the item is to be locked, `false` otherwise.
 
-### `testPutInRestrictions(object, char)`
+### `testPutInRestrictions(char, object)`
 
 Checks if the container will allow the given character to put the given object in it. If not, it should give a message and return `false`.
 
