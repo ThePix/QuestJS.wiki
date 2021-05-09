@@ -133,6 +133,7 @@
 * [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
 * [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/Quests-for-Quest)
+* [Handling regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions)
 * [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 * [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
