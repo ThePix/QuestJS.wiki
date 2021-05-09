@@ -46,7 +46,7 @@ createItem("jug", TAKEABLE(), VESSEL(), {
 
 If the vessel has an "onFill" function, this will fire when the item is filled. Similarly, if it has an "onEmpty" function that will fire when it is emptied (after the sink function discussed later has fired). In either case it will get sent the fluid name, the character and the source or sink (which could be `undefined` for sink).
 
-You can also add a "testRestrictions" with the parameters fluid and character object to control when the vessel can be filled (but not emptied). It should return `true` if the character can add that liquid, or give a message saying why and return `false` otherwise. You could use this to stop the player filling it with certain liquids, or only fill it when the hole is seal, for example.
+You can also add a "testFillRestrictions" with the parameters character object  and fluid to control when the vessel can be filled (but not emptied). It should return `true` if the character can add that liquid, or give a message saying why and return `false` otherwise. You could use this to stop the player filling it with certain liquids, or only fill it when the hole is seal, for example.
 
 
 ### Sinks
