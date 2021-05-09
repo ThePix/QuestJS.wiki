@@ -17,13 +17,13 @@ The button is more complicated as we need to give is a "push" attribute, which w
 createItem("charger_button", COMPONENT("charger"), {
   examine:"A big red button.",
   alias:"button",
-  push:function(isMultiple, participant) {
+  push:function(isMultiple, char) {
     if (!w.charger_compartment.closed || w.flashlight.loc !== "charger_compartment") {
-      msg(pronounVerb(participant, "push", true) + " the button, but nothing happens.");
+      msg(pronounVerb(char, "push", true) + " the button, but nothing happens.");
       return false;
     }
     else {
-      msg(pronounVerb(participant, "push", true) + " the button. There is a brief hum of power, and a flash.");
+      msg(pronounVerb(char, "push", true) + " the button. There is a brief hum of power, and a flash.");
       w.flashlight.power = 20;;
       return true;
     }
@@ -32,6 +32,8 @@ createItem("charger_button", COMPONENT("charger"), {
 ```
 
 That should now work.
+
+> it is worth noting here that the "push" function above has two parameters, "isMultiple" and "char". Parameters are how we pass information to a function so it knows the current situation. In this case we are telling the function whether this item is one of many, and which character is doing the pushing. It is important that these are in the correct order, as it is the order that determines which is which, rather than the name - in fact, the name is arbitrary, as long as it is consistent within the function; there is no reason for it to be the same as the name of the variable passed.
 
 We can add a couple of improvements. Firstly, we will only allow the player to put a single item in the compartment. You can have a container restrict what goes into it by giving it a "testPutInRestrictions" function. This will get sent the object that is to go in the container. You could use it to stop specific items going in. We want to restrict the number, so we get the current contents with the "getContents" attribute, and if the length of that list is more than one, we give a message and return false.
 
