@@ -39,6 +39,26 @@ The attribute "takeable" will be `true`.
 
 The function `takeFromLoc(char)` can be used to change when an item is taken from. This can be useful for weird objects, such as ropes, where you need to consider which end of the rope is picked up.
 
+Use "testDropRestrictions" and "testTakeRestrictions" to control whether the item can be dropped or picked up in the current situation. Each take the character object and a Boolean that will be `true` if this is one of several items the player is trying to drop or take. The example shows how the Boolean should be used. The function should return `true` if the item can be picked up, or give a message saying why and return `false` otherwise.
+
+```
+  testTakeRestrictions:function(char, isMultiple) {
+    if (this.nailed_down) {
+      msg(prefix(this, isMultiple) + "It is nailed down!")
+      return false
+    }
+    return true
+  }
+```
+
+For custom take and drop messages, use "getTakeMsg" and "getDropMsg", which both take the character as a parameter, and should return a string. The string can use text processor directives with the parameters "char" and "item". For example:
+
+```
+  getTakeMsg:function(char) {
+    return "{nv:char:take:true} {nm:item:the}."
+  },
+```
+
 
 ### Extending
 
