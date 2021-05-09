@@ -33,13 +33,13 @@ createItem("charger_button", COMPONENT("charger"), {
 
 That should now work.
 
-We can add a couple of improvements. Firstly, we will only allow the player to put a single item in the compartment. You can have a container restrict what goes into it by giving it a "testRestrictions" function. This will get sent the object that is to go in the container. You could use it to stop specific items going in. We want to restrict the number, so we get the current contents with the "getContents" attribute, and if the length of that list is more than one, we give a message and return false.
+We can add a couple of improvements. Firstly, we will only allow the player to put a single item in the compartment. You can have a container restrict what goes into it by giving it a "testPutInRestrictions" function. This will get sent the object that is to go in the container. You could use it to stop specific items going in. We want to restrict the number, so we get the current contents with the "getContents" attribute, and if the length of that list is more than one, we give a message and return false.
 
 ```javascript
 createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
   alias:"compartment",
   examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.", 
-  testRestrictions:function(item) {
+  testPutInRestrictions:function(char, item) {
     const contents = w.charger_compartment.getContents();
     if (contents.length > 0) {
       msg("The compartment is full.");
