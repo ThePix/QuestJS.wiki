@@ -35,7 +35,7 @@ If this is a door (locked or not), you can use the built-in `util.useWithDoor` f
   north:new Exit("garage", {use:util.useWithDoor, door:"garage_door", doorName:"garage door"},),
 ```
 
-If the exit can never be used - it is just decoration or leads off scene - use `util.cannotUse`. The default message will say the door is locked, but you can add your own.
+If the exit can never be used - it is just decoration or leads off-scene - use `util.cannotUse`. The default message will say the door is locked, but you can add your own.
 
 ```javascript
   south:new Exit("_", {use:util.cannotUse, msg:'It is generally a bad idea to go into air locks.'}),
@@ -43,10 +43,14 @@ If the exit can never be used - it is just decoration or leads off scene - use `
 
 If you write your own `use` function, it should take the character and the direction as parameters, and return `true` if the character moves, `false` otherwise. In addition, you can access the exit itself (and so any attributes of it) using `this`.
 
-Here is are two examples. The first checks a couple of situations where the exit cannot be used, and just prints a message and returns false. If the exit can be used, the default function is used to sort it all out. The second prints a message depending on the current situation, but then - to avoid the default message - moves the player itself.
+Depending on what you have in your game, the function should be able to handle NPCs as well as the player, should check the character is able to move (with "testMobility"), possibly check if the door is locked and check any object restricting go on the "onGoCheckList".
+
+However, you can let the default handle all that, and just jump in at this point with "simpleUse", which just has to handle postures, the messages and the actual move.
+
+Here are two examples. The first checks a couple of situations where the exit cannot be used, and just prints a message and returns false. If the exit can be used, the default function is used to sort it all out. The second prints a message depending on the current situation, but then - to avoid the default message - moves the player itself.
 
 ```javascript
-  west:new Exit("ballroom_hall", {use:function(char, dir) {
+  west:new Exit("ballroom_hall", {simpleUse:function(char, dir) {
     if (w.ballroom.state === 1) {
       msg("You wonder if you can slip out unnoticed. Probably not.")
       return false
@@ -55,17 +59,18 @@ Here is are two examples. The first checks a couple of situations where the exit
       msg("The door is locked.")
       return false
     }
-    return util.defaultExitUse(char, dir, this)
+    return util.defaultSimpleExitUse(char, dir, this)
   }}),
 
-  east:new Exit("library", {use:function(char, dir) {
+  east:new Exit("library", {simpleUse:function(char, dir) {
+    char.msg(lang.stop_posture(char))
     if (w.ballroom.state === 1) {
       msg("You slip out the door to the library quietly.")
     }
     else {
       msg("You head east.")
     }
-    world.setRoom(char, this.name, dir)
+    char.moveChar(exit.name, false)
     return true
   }}),
 ```
