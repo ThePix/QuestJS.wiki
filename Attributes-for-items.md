@@ -67,16 +67,16 @@ This example is for a component, which should be present for the parser so the p
 
 _It is god to glag an item as "scenery" even if you have an "isAtLoc" function, as the parser will check that when the player does ALL. Its flagged as scenery will be excluded from the list in that case._
 
-### `complexIsAtLoc(loc)`
+### `simpleIsAtLoc(loc)`
 
-If it exists, the default "isAtLoc" will use "complexIsAtLoc" to determine the item's location. The "isAtLoc" function can worry about the "situation", while "complexIsAtLoc" worries about the location side. In the example below, the item is present in every room, but flagged as scenery.
+If it exists, the default "isAtLoc" will use "simpleIsAtLoc" to determine the item's location. The "isAtLoc" function can worry about the "situation", while "complexIsAtLoc" worries about the location side. In the example below, the item is present in every room, but flagged as scenery.
 
 ```javascript
 createItem("walls", {
   examine:"They're walls, what are you expecting?", 
   regex:/^wall$/,
   scenery:true,
-  complexIsAtLoc:function(room_name) { return w[room_name].room; },
+  simpleIsAtLoc:function(room_name) { return w[room_name].room; },
 });
 ```
 
@@ -84,7 +84,7 @@ In these two examples, the sky will be in any room flagged at an "exteriorRoom" 
 
 ```javascript
 createItem("sky", { 
-  complexIsAtLoc:function(room_name) {
+  simpleIsAtLoc:function(room_name) {
     return w[room_name].exteriorRoom;
   },
   scenery:true,
@@ -93,7 +93,7 @@ createItem("sky", {
 
 
 createItem("sand", { 
-  complexIsAtLoc:function(room_name) {
+  simpleIsAtLoc:function(room_name) {
     return /^beach/.test(room_name);
   },
   scenery:true,
