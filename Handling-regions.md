@@ -5,8 +5,8 @@ There is no built-in support for regions, as there are so many ways you may want
 I suggest splitting your game up into different files, with one file per region. However, we will start with settings.js. The `settings.roomCreateFunc` function will be run every time a room is created. It is sent the name of the room and an array of dictionaries that will be used to set all the attributes. We can add our own that just sets the "zone" attribute to the current value of the `zone` global variable.
 
 ```javascript
-settings.roomCreateFunc = function(args) {
-  args.push({zone:zone})
+settings.roomCreateFunc = function(o) {
+  o.zone = zone
 }
 ```
 
