@@ -10,24 +10,24 @@ There are a surprising number of attributes just to give an item a name! The onl
 
 When you refer to an object in text the user will see, you should be using the `lang.getName` function - or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms) - as again this will allow Quest to decide exactly how to modify the name.
 
-For full details go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
+For full details on attributes related to names, go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
 
 
 # Location attributes
 
-Attributes involving in where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, use `world.setRoom(char, roomName, dir)` for the player or an NPC. For items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
+These are attributes involving in defining where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, use `world.setRoom(char, roomName, dir)` for the player or an NPC. For items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
 
 ### `loc`
 
-Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work, as some items (for example COUNTABLE items) will ignore it. Use `moveToFrom` to move items generally, and `setRoom` for the player and NPCs. Use `isAtLoc` to check if an item or character is at a location.
+Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work for all items, as some (for example COUNTABLE items) will ignore it.
 
 _Only use this attribute to determine an item's location when you are certain it will exist for that specific item._
 
 ### `isAtLoc(location_name, situation)`
 
-This is the definitive source for where an item is.
+_This is the definitive source for where an item is - this is how Quest ultimately decides where things are._
 
-Is this object at the given location? By default, this returns `true` if the given location matches the "loc" attribute (which must be the name of the location, not the location itself), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and has no "loc" attribute):
+Is this object at the given location? By default, this returns `true` if the given location matches the "loc" attribute (which must be the name of the location, not the location itself), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and note, has no "loc" attribute):
 
 ```javascript
 createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
@@ -64,6 +64,8 @@ This example is for a component, which should be present for the parser so the p
     return container.isAtLoc(loc)
   },
 ```
+
+_It is god to glag an item as "scenery" even if you have an "isAtLoc" function, as the parser will check that when the player does ALL. Its flagged as scenery will be excluded from the list in that case._
 
 ### `complexIsAtLoc(loc)`
 
@@ -115,10 +117,11 @@ If fromLoc is the same as toLoc, nothing happens (i.e., the three event function
 
 For the player, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the user what the character is doing, among other things. For NPCs, there is also `moveWithDescription`.
 
+_If you have an item with a custom "isAtLoc" or "complexIsAtLoc" you will need to give it a custom "moveToFrom" if the item can be moved._
+
 ### `world.setRoom(char, roomName, dir, forced)`
 
-Moves the given character to the given location. Can also be used to move an NPC, but just gives a message and set "loc", however, this does make it character-neutral (i.e., you can use this if you do not know if this in the player or an NPC). Also calls onCarry, so rope works! You can suppress output (if, say, that is done elsewhere) by sending `false` for dir. If "force" is `true`, the move will happen even if the character is already in this room.
-
+Moves the given character to the given location. Can also be used to move an NPC, but just gives a message and set "loc", however, this does make it character-neutral (i.e., you can use this if you do not know if this in the player or an NPC). Also calls "onCarry", so rope works! You can suppress output (if, say, that is done elsewhere) by sending `false` for dir. If "force" is `true`, the move will happen even if the character is already in this room.
 
 ### `onMove(fromLoc, toLoc)`
 
@@ -160,10 +163,14 @@ This can be a string or a function, and will be used when an item is looked at.
 If this is a function, it can be given two parameters. The first is a Boolean that will be true if this is one of several objects being examined. To allow for that, you should prefix the output with `prefix(item, isMultiple)`, for example like this:
 
 ```javascript
-msg(prefix(item, isMultiple) + "A funny-looking thing.");
+  examine:function(isMultiple) {
+    msg(prefix(item, isMultiple) + "A funny-looking thing.")
+  }
 ```
 
-The second parameter is the character doing the examining. By default that will only ever be the player, so generally this can be ignored.
+If it is a long description that makes clear what the object is, you may consider that to be unnecessary.
+
+The second parameter is the character doing the examining. By default that will only ever be the player, so generally this can be ignored, as in the example above.
 
 The function should return `true` to indicate the action was successful.
 
@@ -182,18 +189,16 @@ If the parser cannot decide if the user is referring to a number of different it
 
 ### `excludeFromAll`
 
-If the user does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs.
+If the user does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs and items flagged as scenery
 
 
 ### `takeable`, `player`, `room`, `wearable`, `countable`, etc.
 
 Most templates set a Boolean flag, so items can be identified as that type. Should not be changed!
 
-
 ### `lightSource()`
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
-
 
 ### `icon()`
 
