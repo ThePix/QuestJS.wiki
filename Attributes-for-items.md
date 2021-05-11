@@ -15,7 +15,7 @@ For full details on attributes related to names, go [here](https://github.com/Th
 
 # Location attributes
 
-These are attributes involving in defining where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, use `world.setRoom(char, roomName, dir)` for the player or an NPC. For items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
+These are attributes involving in defining where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, use `moveChar` for the player or an NPC and for items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
 
 ### `loc`
 
@@ -119,13 +119,15 @@ For the player, use the `world.setRoom` function, as that also takes a direction
 
 _If you have an item with a custom "isAtLoc" or "complexIsAtLoc" you will need to give it a custom "moveToFrom" if the item can be moved._
 
-### `world.setRoom(char, roomName, dir, forced)`
+### `moveChar(roomName, dir)`
 
-Moves the given character to the given location. Can also be used to move an NPC, but just gives a message and set "loc", however, this does make it character-neutral (i.e., you can use this if you do not know if this in the player or an NPC). Also calls "onGoAction" and "onGoTest", so rope works! You can suppress output (if, say, that is done elsewhere) by sending `false` for dir. If "force" is `true`, the move will happen even if the character is already in this room.
+Moves the given character (which could be the player) to the given location. Characters are different to items for a number of reasons. If a hat is moving, it is because something else is doing it, and we can rely on that thing to tell the user about it. NPCs move on their own, so we may want to tell the user about, they may have followers, they might be carry an item that does something special when moved, etc.
+
+If the `dir` paramter is omitted, this is done silent - the user will not be given any messages about it.
 
 ### `onMove(fromLoc, toLoc)`
 
-If an item has this function, it will be called after the item is moved.
+If an item has this function (but not a character), it will be called after the item is moved.
 
 Note that if this function uses `moveToFrom` to subsequently move the item, you could end up in an endless loop! You will need to use "loc" and some care in that situation.
 
