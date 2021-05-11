@@ -199,3 +199,14 @@ A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
 Returns the file name of the item's icon. As this is a function, the name returned could depend on the item state, for example, whether a container is open or closed.
 
+# Notes
+
+### When an item is created
+
+You can use `settings.itemCreateFunc` to do something each time an item is created. You could use this to set an attribute on every item, in the example the zone is set to the current value of the global variable 'zone'. You could include a counter too.
+
+```
+settings.roomCreateFunc = function(o) {
+  o.zone = zone
+}
+```
