@@ -206,7 +206,7 @@ Returns the file name of the item's icon. As this is a function, the name return
 You can use `settings.itemCreateFunc` to do something each time an item is created. You could use this to set an attribute on every item, in the example the zone is set to the current value of the global variable 'zone'. You could include a counter too.
 
 ```
-settings.roomCreateFunc = function(o) {
+settings.itemCreateFunc = function(o) {
   o.zone = zone
 }
 ```
