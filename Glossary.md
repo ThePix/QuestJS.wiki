@@ -80,6 +80,8 @@ What Quest 5 calls a list, JavaScript, and hence QuestJS, calls an [array](#arra
 
 A location is a type of object; an entity in the game world. Locations define the geography of the world, where the player is as she navigates around.
 
+The term "room" is used interchangeably with "location". It has the advantage of being faster to type, but is less accurate as a room could be an outsidelocation.
+
 
 ### Meta-command
 
@@ -129,6 +131,11 @@ QuestJS is the latest version.
 A regular expression, or regex for short, is a pattern that can be matched against a string. It allows for various types of wildcards, quantifiers, groups and anchors, allowing for the construction of very complex patterns. They are an important part of the parser as commands and items are both found by matching against regexes.
 
 More [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
+
+
+### Room
+
+See [location](#Location).
 
 
 ### RPG
