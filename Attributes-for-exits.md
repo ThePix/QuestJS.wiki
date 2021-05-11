@@ -140,6 +140,11 @@ createRoom("practice_room", {
 
 Use to set an exit to be hidden. Works just like exit_locked_[dir].
 
+### finndExit(dest)
+
+Will get the exit on this room that goes to the given destination, or `null` otherwise.
+
+
 
 # Exit utility functions
 
