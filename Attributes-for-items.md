@@ -121,7 +121,7 @@ _If you have an item with a custom "isAtLoc" or "complexIsAtLoc" you will need t
 
 ### `world.setRoom(char, roomName, dir, forced)`
 
-Moves the given character to the given location. Can also be used to move an NPC, but just gives a message and set "loc", however, this does make it character-neutral (i.e., you can use this if you do not know if this in the player or an NPC). Also calls "onCarry", so rope works! You can suppress output (if, say, that is done elsewhere) by sending `false` for dir. If "force" is `true`, the move will happen even if the character is already in this room.
+Moves the given character to the given location. Can also be used to move an NPC, but just gives a message and set "loc", however, this does make it character-neutral (i.e., you can use this if you do not know if this in the player or an NPC). Also calls "onGoAction" and "onGoTest", so rope works! You can suppress output (if, say, that is done elsewhere) by sending `false` for dir. If "force" is `true`, the move will happen even if the character is already in this room.
 
 ### `onMove(fromLoc, toLoc)`
 
