@@ -148,4 +148,14 @@ This is called when the player enters a room or does LOOK, and gives the room de
 
 Add these to a room to add a smell or sound, to be displayed if the user does SMELL or LISTEN.
 
+# Notes
 
+### When a location is created
+
+You can use `settings.roomCreateFunc` to do something each time a location is created. You could use this to set an attribute on every location, in the example the zone is set to the current value of the global variable 'zone' (eg see [here](https://github.com/ThePix/QuestJS/wiki/Handling-regions)). You could include a counter too.
+
+```
+settings.roomCreateFunc = function(o) {
+  o.zone = zone
+}
+```
