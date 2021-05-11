@@ -40,6 +40,12 @@ If the attribute is a function:
 
 * These parameters will be sent: options.multi, char, options
 
+### util.getObj(name)
+
+Will get the named object. If the name variable is actually an object itself, just returns the object. f the object is not found, or has no "name" attribute an exception is thrown.
+
+This is useful for functions that could be sent an object or the name of an object.
+
 
 # Scope functions
 
