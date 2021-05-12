@@ -160,7 +160,7 @@ A name modifier is a brief word or phrase that flags the current state of an obj
 createItem("dynamite", TAKEABLE(), {
   loc:"shed",
   examine:"A stick of dynamite. Be very careful...",
-  nameModifierFunction:function(list) {
+  nameModifierFunction:function(list, options) {
     if (this.hasBeenLit) list.push('fuse burning')
   },
 })
