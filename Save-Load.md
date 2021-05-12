@@ -89,3 +89,10 @@ Exits|Exit attributes are not changed (this is determined by their type, not the
 Exclusions|Attributes that are listed in `settings.saveLoadExcludedAtts` or the item's `saveLoadExcludedAtts` attribute are not changed
 Other|Any other attribute will get deleted
 
+### Save errors
+
+As discussed, Quest expects an array that starts with a string to only contain strings, and that starts with a number to only include numbers. If it encounters an unexpected type you will get an error. This example is because the "onGoActionList" has an object in it:
+
+> Error encountered with attribute "onGoActionList": Found type "object" in array - should be only strings.
+
+You need to either ensure the array only has strings, or, if it never changes, you can set it to be ignored by save/load by using "saveLoadExcludedAtts" as described earlier.
