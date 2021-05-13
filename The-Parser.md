@@ -68,22 +68,26 @@ You can use `parser.currentCommand` to access information about the current comm
 
 The parser is important, but is also complex and potentially hard to comprehend. Generally you do not need to worry about how it does what it does, but in case you do, or are just interested, this section goes into the inner workings.
 
-The parser attempts to get a dictionary that has the command and the objects, and it is worth mentioning how the objects are handled, as this is an array or arrays of arrays of objects.
+The parser attempts to get a dictionary, `parser.currentCommand`, that has the command, "cmd", and the objects, "objects" as attributes. It is worth mentioning how the "objects" attribute is arranged, as this is an array of arrays of arrays of objects.
 
-At the top level, `objects` has one element per _position_ in the command. KYLE, PUT HAT, CUP IN BOX has three positions for items, the first being KYLE, the second being the hat and the cup, and the third being the box (and remember they always count from zero). Each element has a number of elements corresponding to the _words_ in that position. In the case the first and third have a single element, but the second has two, hat and cup.
+At the top level, `objects` has one element per _position_ in the command. KYLE, PUT HAT, CUP IN BOX has three positions for items, the first being Kyle, the second being the hat and the cup, and the third being the box (but remember they always count from zero!). Each _position_ element has itself a number of elements corresponding to the _words_ in that position. In the case the first and third, they have a single _word_ element, but the second has two, hat and cup.
 
-Each of these starts life as an array of possible items, but these will be converted to the actual items before the command script gets it. If that array has zero items, the passer has failed to find a match, and will report it cannot understand. If there is more than one, the parser will need to ask the user to say which she means. If there is just one, it gets converted directly to the item.
+Each of these _word_ element starts life as an array of _possible_ items, but these will be converted to the actual items before the command script gets it. If that array has zero items, the passer has failed to find a match, and will report it cannot understand. If there is more than one, the parser will need to ask the user to say which she means. If there is just one, it gets converted directly to the item.
 
 
 ### `parser.parse`
 
-This is the top level of the process. It gets given the input string, and everything that happens starts here. That said, the function itself really only handles four things.
+This is the top level of the process. It gets given the input string, and everything that happens starts here. That said, the function itself really only handles two things.
 
 Firstly, if `parser.override` is set to a function, Quest calls the functions, deletes `parser.override` and returns. This is used for when the player is typing something other than a command, for example by `askQuestion`. As the name indicates, it allows the parser to be bypassed.
 
-Secondly, `parser.convertInputTextToCommandCandidate` is called. If the parser fails to understand the input text, this returns a string, which is printed. Otherwise, it returns a dictionary that includes the best matched command and any matched objects. This dictionary can be accessed via `parser.currentCommand`, allowing you to see what the parser is working with.
+Secondly, it breaks the string into each individual command, which is passed to 
 
-The third thing `parser.parse does is handle disambiguation. Let us suppose the user typed PUT HAT, CUP IN BOX, and the player happens to be carrying three hats, as well as the cup and box..
+### `parser.parseSingle`
+
+Here, `parser.convertInputTextToCommandCandidate` is called. If the parser fails to understand the input text, this returns a string, which is printed. Otherwise, it returns a dictionary that includes the best matched command and any matched objects. This dictionary can be accessed via `parser.currentCommand`, allowing you to see what the parser is working with.
+
+Then we handle disambiguation. Let us suppose the user typed PUT HAT, CUP IN BOX, and the player happens to be carrying three hats, as well as the cup and box..
 
 `parser.currentCommand.objects` is an array of objects (or texts) corresponding to item positions in the string. For PUT HAT, CUP IN BOX, there are two item positions - HAT, CUP in the first, and BOX in the second so the array will have a length of 2. The length is determined by the length of objects array of the command.
 
@@ -100,7 +104,6 @@ Lastly, `parser.parse` calls `parser.execute`, as long as the disambiguation has
 The `parser.execute` function is pretty straightforward. It first saves the items in case the user uses IT or other pronouns in the next commands. Then it calls the "script" function on the command we found earlier.
 
 It does all that inside a `try/catch` block, so any exceptions thrown will get caught. This allows Quest to give (hopefully) friendly and useful error messages - at least for errors during play.
-
 
 ### `parser.convertInputTextToCommandCandidate`
 
@@ -133,8 +136,6 @@ We want to see if this command is a good match to the string. This will involve 
 The function goes through each element in `arr`, attempting to match the contains of the capture group to objects in the game world, and as it does so it updates the score attribute of the results dictionary, `res`.
 
 It gets complicated as we can also match against text instead of an item, and then we need to handle ALL and ALL BUT...
-
-
 
 ### `parser.matchToNames`
 
