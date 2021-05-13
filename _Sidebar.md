@@ -57,7 +57,7 @@
 * [Button and Switch](https://github.com/ThePix/QuestJS/wiki/Template:-BUTTON-and-SWITCHABLE)
 * [Readable](https://github.com/ThePix/QuestJS/wiki/Template:-READABLE)
 * [Edible](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
-* [VESSEL](https://github.com/ThePix/QuestJS/wiki/Template:-VESSEL) (handling liquids)
+* [Vessel](https://github.com/ThePix/QuestJS/wiki/Template:-VESSEL) (handling liquids)
 * [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
 * [Countable](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
 * [Rope](https://github.com/ThePix/QuestJS/wiki/Template:-ROPE)
