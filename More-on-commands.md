@@ -1,52 +1,44 @@
 There are a lot of options available to you when you create a command - so many that it may be over-whelming at first. This page presents some of the more obscure points.
 
-# Regular Expressions
+### Regular Expressions
 
-### Alternative regular expressions
+Quest uses regular expressions to match input to commands, and then fragments of the text to match items. It is a big subject, discussed [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
 
-Generally you will have one regular expression (regex) per command. That is easy and straightforward. If there are variations, just build them into your regex.
+### Custom parser types
 
-Sometimes that does not work. One way around that is multiple commands, each with their own regex, but we can actually have more than one regex per command. You need to use a different attribute - "regexes", rather than "regex", and give it an array. Here is an example (which would have been easy to do with a single regex):
+The parser is built around matching commands, and then matching items within the commands. What if you want your command to match something other than items?
 
-```
-commands.unshift(new Cmd('Slice', {
-  regexes:[
-    /^use (.+) to slice (.+)$/,
-    /^use (.+) slice (.+)$/,
-  ],
-...
-```
+Every command has an "objects" attribute; an array of dictionaries. Usually this tells Quest about what sort of objects to expect - hence the name. However, you can also use it to tell Quest to expect something else altogether, using the "special" attribute.
 
-Your alternatives can be very different. Instead of a regex, use a dictionary with "regex" and "mod" attributes. Now we can tell Quest we want to reverse the order of the nouns.
-
-```
-commands.unshift(new Cmd('SliceCarrot', {
-  rules:[cmdRules.isHeld],
-  regexes:[
-    /^use (.+) to slice (.+)$/, 
-    /^use (.+) slice (.+)$/, 
-    {regex:/slice (.+) with (.+)/, mod:{reverse:true}}
-  ],
-...
-```
-
-You can also put a "func" attribute inside the "mod" dictionary. The list of matched words will be passed to that function, which can then do what it wants to the list, to return a new list.
-
-
-### A Note About Non-greedy
-
-The `+` is "greedy" - that means it will gobble up as many characters as it can. Occasionally you are better using `+?` which is "non-greedy", it will try to use as few characters as possible. Suppose the command is USE CROWBAR TO SMASH WINDOW, and our regular expression is:
+This example is taken from the SAY command. It says the first bit will be text (the very, SAY, SHOUT, etc.), and the second bit is also text, what is being said.
 
 ```javascript
-^(use|using) (.+) (to |)(smash|break|destroy) (.+)$
+    objects:[
+      {special:'text'},
+      {special:'text'},
+    ]
 ```
 
-As the TO is optional, the first greedy `.+` will grab "CROWBAR TO". The regular expression matches, so javaScript is happy. But there is no CROWBAR TO object, so Quest reported just that. Instead we need:
+You can add your own types. Let us say you want to add adverbs. This is not necessarily the best way to do it and it is debatable if it is a good idea at all, but it does illustrate the technique.
+
+First we will add some adverbs using an attribute on settings:
 
 ```javascript
-^(use|using) (.+?) (to |)(smash|break|destroy) (.+)$
+settings.adverbs = ['quickly', 'carefully', 'slowly', 'casually']
 ```
 
-Now the `.+?` is non-greedy, so only grabs "APPLE". This still gives a regular expression match, but now quest has CROWBAR to match to an object. If your wildcard is before an optional word, always use the non-greedy form.
+Then (in code.js, perhaps), add a new attribute to `parser.specialText`. This has to have two function attributes, "error" and "exec", both of which will be sent the text and the dictionary from the "objects" array. The error function either returns `false` if it is not an error - the text is acceptable - or a message otherwise.
 
-So when do I need the greedy form? To be honest, I am not sure you ever do!
+The "exec" function should return whatever is to be added to the list if matched items. In the example, it is the text, but you could look up a value in a dictionary and return that. If this returns `false`, nothing gets added to the list of items.
+
+```javascript
+parser.specialText.adverb = {
+  error:function(text) {
+    if (settings.fluids.includes(text)) return false
+    return processText(lang.not_a_fluid_here, {text:text})
+  },
+  exec:function(text) {
+    return text
+  },
+}
+```
