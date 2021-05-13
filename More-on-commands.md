@@ -4,6 +4,20 @@ There are a lot of options available to you when you create a command - so many 
 
 Quest uses regular expressions to match input to commands, and then fragments of the text to match items. It is a big subject, discussed [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
 
+### Aborting a concatenated command
+
+QuestJS allows th user to put in several commands at once, like this:
+
+> get book, then read it.e.drop book
+
+Sometimes it is a good idea to interrupt that. Suppose reading the book inadvertently summons a demon? It is just possible the user will want to think again. Just add this line:
+
+```
+parser.abort()
+```
+
+The user will see a message saying which commands were skipped (so you might want to consider when you put the above line; I suggest it go after the message about the ravenous demon.
+
 ### Custom parser types
 
 The parser is built around matching commands, and then matching items within the commands. What if you want your command to match something other than items?
