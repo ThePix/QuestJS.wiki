@@ -39,6 +39,20 @@ Note that items can only be added to the lists after both the item and the chara
 Do not use `world.setRoom` to move the character in either of these functions (moving other characters should be fine as long as that does not then cause the original character to move).
 
 
+### Restrictions when an item is moved
+
+There are a number of attributes you can set that will stop the player moving an item, depending on the verb. The table shows what in available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, the thiord column notes any other parameters
+
+Function|On|Other parameters
+---|---|---
+testTakeRestrictions|item|Boolean indicating if multiple
+testDropRestrictions|item|Boolean indicating if multiple
+testWearRestrictions|item|Boolean indicating if multiple
+testRemoveRestrictions|item|Boolean indicating if multiple
+testPutInRestrictions|npc|the item
+testPutInRestrictions|container|the item
+
+
 ### Reactions when an item is moved
 
 The `onMove(toLoc, fromLoc, end)` function on the item will be called (`end` is used for ropes), `itemTaken(this, end)` will be called for the location it went from and `itemDropped(this, end)` for the location it went to (useful for reacting to things going into and out of containers).
@@ -56,7 +70,7 @@ If the move is successful, all the items listed in "onGoActionList" have their "
 
 Here is an example; a reel of wire attached at one end. We want to check there ios enough wire left to allow us to move to the next room, and to give a message about the wire being fed out or wound up.
 
-The "onMove" is triggered when the item is picked up, and is used to add the item to the two lists. This actually takes a simplistic approach, and once the item is picked up the first time, it stays on the lists forever. This means that the first thing the two functions need to do is check if the item is actually being held, and if not, just stop.
+The "onMove" is triggered when the item is picked up, and is used to add the item to the two lists. This example actually takes a simplistic approach, and once the item is picked up the first time, it stays on the lists forever. This means that the first thing the two functions need to do is check if the item is actually being held, and if not, just stop.
 
 ```
 createItem("reel_of_wire", TAKEABLE(), {
