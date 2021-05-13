@@ -24,6 +24,12 @@ Note that this does mean the parser could be letting through objects that are no
 
 The ALL option excludes scenery items.
 
+### Concatenated commands
+
+Users can string commands together using full stops and "then".
+
+> get book, then read it.e.drop book
+
 ### Shortcuts
 
 You can use the arrow keys on the number pad (with number lock on) as a short hand for the compass direction, `-` and `+` for UP and DOWN (this feels right, as the `-` is above the `+`), `/` and `*` for IN and OUT. You can also `5` for LOOK or the dot for WAIT.
@@ -46,16 +52,6 @@ _Item priority:_ Items can be given an innate bonus by giving them a "parsePrior
 
 This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the user can type M,GET M and the parse will understand that Mary should get the map.
 
-
-### No concatenated commands
-
-There is be no facility to concatenate commands, i.e., you will not be able to do GET THE SPADE, THEN GIVE IT TO MARY. Some reasons for that are:
-
-* It is harder to parse multiple commands
-* There is a question of whether turn scripts should run between commands. If so, then the situation could change what the user wants to do - maybe taking the spade makes Mary mutate into a terrible, spade-devouring monster! If not, then it is possible to cheat situations when every turn counts, as you can effectively do a doze actions in one turn (though TAKE ALL is just one turn).
-* It is no actual benefit to the user, in the sense that it does not save keystrokes.
-
-See also [here](http://textadventures.co.uk/forum/questkit/topic/5014/removing-multiple-command-support).
 
 
 # Debugging
