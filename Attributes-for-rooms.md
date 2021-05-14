@@ -98,10 +98,6 @@ When the game starts, every location (in fact, every object) will be checked to 
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
-### `visited`
-
-A count of how many times the player has visited this room.
-
 ### `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`, `onExit()`
 
 Functions that run when the player enters or exits a room. Note that the TRANSIT template uses the "beforeEnter" attribute; if you want to add this to a location that uses that template you will need to copy-and-paste the code from the template to your custom function.
@@ -132,10 +128,15 @@ This example has two events, but you can have as many or as few as you like.
 
 Note that each event will only ever fire once. You can check which have been done by looking at the room's "afterEnterIfFlags" attribute, which will be a string of the event names, separated by spaces.
 
-
 ### `description()`
 
 This is called when the player enters a room or does LOOK, and gives the room description, based on the template set up in `settings.room_template`, and the "desc" attribute. You will probably never need to touch this.
+
+### `visited`
+
+A count of how many times the player has visited this room.
+
+This is updated after the beforeEnter and beforeFirstEnter scripts, and the description has been shown, but _before_ the `afterEnter` and `afterFirstEnter` scripts run. So, for example, in the `afterFirstEnter()` function, this will be one - because the player has now visited the location - but in `beforeFirstEnter()` it will be zero - the player has not got there yet.
 
 ### `onSmell` and `onListen`
 
