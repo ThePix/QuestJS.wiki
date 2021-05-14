@@ -1,12 +1,10 @@
-_Note 1:_ Attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays and objects will not be saved.
-
-_Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as they will not get saved in that state.
+_Note:_ Attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays, dictionaries and objects will not be saved.
 
 For attributes on exits, go [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-exits).
 
 ### `name`, `alias`, `properName`
 
-Room names work the same as [item names](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items), and this is discussed more there. The important attributes are `name` (set from the createRoom function), `alias` and `properName`. For full details go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
+Room names work the same as item names. The important attributes are `name` (set from the createRoom function), `alias` and `properName`. For full details go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
 
 
 ### `desc`
@@ -15,24 +13,6 @@ This can be a string or a function that returns a string, and will be used when 
 
 Note that you can use a vertical bar, `|`, to signal a new paragraph.
 
-#### As a string
-
-If it is a single string, you can put objects in square brackets; if the user looks at them, the parser will acknowledge they are there but give a general "it is not important" message. The message can be customised by changing `lang.default_description`. You can add alternative names, too, separated by colons. For example:
-
-```javascript
-  new Room("lounge", {
-    examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
-    east:new Exit('kitchen'),
-  }),
-```
-
-The user will see:
-
-> "A smelly room with an old settee and a tv."
-
-... And will be able to LOOK AT COUCH, etc.
-
-If this is a function it needs no parameters, but should return the description as a string (rather than print it itself).
 
 #### As a function
 
@@ -55,17 +35,30 @@ If "desc" is a function, it must return the string to be printed rather than pri
   },
 ```
 
-### `backgroundNames`
+### `scenery`
 
-If your description is not a simple string, you can still fake objects in it, just put all the names in an array called "backgroundNames".
+Use the "scenery" attribute to tell Quest to quickly generate some scenery items for this room. The attribute should be an array where each element is an item in the location. Elements can be just a string, which will be used as the alias for the item, together with a description saying it is just scenery. Alternatively, you can provide a dictionary, with "alias" and "desc" attributes, allowing you give an actual description. The "alias" attribute can be an array of alternative names. This example illustrates some options:
 
 ```javascript
-  new Room("lounge", {
-    examine:"A smelly room with an old settee and a tv.",
-    east:new Exit('kitchen'),
-    backgroundNames:["old settee", "couch", "sofa", "tv", "telly"],
-  }),
+createRoom("lounge", {
+  desc:'A smelly room with an old settee and a tv. There is a tatty rug on the floor.',
+  east:new Exit('kitchen'),
+  west:new Exit("dining_room"),
+  scenery:[
+    'tv',
+    {alias:['old settee', 'couch', 'sofa']},
+    {alias:'rug', desc:'It might have been blue at one time. Maybe.'},
+  ],
+});
 ```
+
+The default description is `lang.default_description`; you can change the value of that (say in code.js) if you want to customise it.
+
+```
+lang.default_description = 'Nothing you need worry about.'
+```
+
+Note that the "scenery" array is deleted after it is used, in part to prevent it getting saved - the example above would throw an error as Quest would think it is a string array, so try to save it, then choke on the dictionary.
 
 ### Direction attributes
 
