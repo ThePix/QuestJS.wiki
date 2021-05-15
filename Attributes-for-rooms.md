@@ -94,6 +94,20 @@ Exits are discussed more at the end of this document.
 
 When the game starts, every location (in fact, every object) will be checked to ensure all direction attributes are Exit objects, and other attributes are not. It will also check the exit destination exists - if you want your exit to go nowhere, use the special name "_".
 
+### Custom directions
+
+You can readily add your own custom directions, by adding them to `lang.exit_list`.
+
+```
+lang.exit_list.push({name:'climb', abbrev:'Cl', niceDir:"above", type:'vertical', x:0 ,y:0, z:1, opp:'down'},)
+```
+
+You can then use it as any other exit.
+
+```
+  climb:new Exit("observatory_up"),
+```
+
 ### `lightSource()`
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
