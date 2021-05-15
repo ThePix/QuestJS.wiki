@@ -99,13 +99,26 @@ When the game starts, every location (in fact, every object) will be checked to 
 You can readily add your own custom directions, by adding them to `lang.exit_list`.
 
 ```
-lang.exit_list.push({name:'climb', abbrev:'Cl', niceDir:"above", type:'vertical', x:0 ,y:0, z:1, opp:'down'},)
+lang.exit_list.push({
+  name:'climb', abbrev:'Cl', niceDir:"above",
+  not_that_way:'Nothing to climb here.',
+})
 ```
 
 You can then use it as any other exit.
 
 ```
   climb:new Exit("observatory_up"),
+```
+
+Be aware that the mapping features might struggle to cope. This version includes details that the map needs. That works for CLIMB, where we can be sure you are just going straight up, it might not for LEAP.
+
+```
+lang.exit_list.push({
+  name:'climb', abbrev:'Cl', niceDir:"above",
+  type:'vertical', x:0 ,y:0, z:1, opp:'down',
+  not_that_way:'Nothing to climb here.',
+})
 ```
 
 ### `lightSource()`
