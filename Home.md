@@ -13,7 +13,7 @@ What makes Quest 6 different to earlier versions of Quest is that it is written 
 * As games run on the player's PC there is no lag and no time-out
 * Games can be easily uploaded to any web site (as well as textadventures.co.uk)
 
-**Anything can be customised.** The whole system is written in the same language you create your game in, and the entire framework is part of your game package. Anything you want to change, you can. You can re-write the parser, you can rebuild the interface from scratch or you can just slightly tweak how containers work. It is all there for you.
+**Anything can be customised.** The whole system is written in the same language you create your game in, and the entire framework is part of your game package. Anything you want to change, you can. You can re-write the parser, you can rebuild the interface from scratch or you can just slightly tweak how containers work. It is all there for you. As far as I know, this makes it unique among Interactive Fiction authoring tools.
 
 Quest 6 (like Quest 5) is open source.
 
