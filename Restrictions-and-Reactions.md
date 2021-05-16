@@ -41,16 +41,16 @@ Do not use `world.setRoom` to move the character in either of these functions (m
 
 ### Restrictions when an item is moved
 
-There are a number of attributes you can set that will stop the player moving an item, depending on the verb. The table shows what in available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, the thiord column notes any other parameters
+There are a number of attributes you can set that will stop the player moving an item, depending on the verb. The table shows what in available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, a Boolean indicating if multiple and, if the attribute is not on the item, the item.
 
-Function|On|Other parameters
+Function|On
 ---|---|---
-testTakeRestrictions|item|Boolean indicating if multiple
-testDropRestrictions|item|Boolean indicating if multiple
-testWearRestrictions|item|Boolean indicating if multiple
-testRemoveRestrictions|item|Boolean indicating if multiple
-testPutInRestrictions|npc|the item
-testPutInRestrictions|container|the item
+testTakeRestrictions|item
+testDropRestrictions|item
+testWearRestrictions|item
+testRemoveRestrictions|item
+testGiveRestrictions|npc
+testDropInRestrictions|location or container
 
 
 ### Reactions when an item is moved
