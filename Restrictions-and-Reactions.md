@@ -44,7 +44,7 @@ Do not use `world.setRoom` to move the character in either of these functions (m
 There are a number of attributes you can set that will stop the player moving an item, depending on the verb. The table shows what in available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, a Boolean indicating if multiple and, if the attribute is not on the item, the item.
 
 Function|On
----|---|---
+---|---
 testTakeRestrictions|item
 testDropRestrictions|item
 testWearRestrictions|item
@@ -52,6 +52,13 @@ testRemoveRestrictions|item
 testGiveRestrictions|npc
 testDropInRestrictions|location or container
 
+Here is an example that will stop the player dropping anything in this location.
+
+```
+  testDropInRestrictions:function() {
+    return falsemsg("It occurs to you that anything you drop here will be lost forever.")
+  },
+```
 
 ### Reactions when an item is moved
 
@@ -59,6 +66,11 @@ The `onMove(toLoc, fromLoc, end)` function on the item will be called (`end` is 
 
 For a garment, `afterWear(char)` and `afterRemove(char)` are called when a garment is taken on and off.
 
+This example might be for a tree location. Anything dropped it will end up on the path below.
+
+```
+  itemDropped:function(item) { item.loc = 'woodland path' }
+```
 
 ### Restrictions and Reactions when an Item is Carried
 
@@ -68,7 +80,7 @@ When the character tries to go to another room, all the items listed in "onGoChe
 
 If the move is successful, all the items listed in "onGoActionList" have their "onGoAction" function run (sent the character as a parameter).
 
-Here is an example; a reel of wire attached at one end. We want to check there ios enough wire left to allow us to move to the next room, and to give a message about the wire being fed out or wound up.
+Here is an example; a reel of wire attached at one end. We want to check there is enough wire left to allow us to move to the next room, and to give a message about the wire being fed out or wound up.
 
 The "onMove" is triggered when the item is picked up, and is used to add the item to the two lists. This example actually takes a simplistic approach, and once the item is picked up the first time, it stays on the lists forever. This means that the first thing the two functions need to do is check if the item is actually being held, and if not, just stop.
 
