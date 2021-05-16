@@ -45,6 +45,8 @@ If you write your own `use` function, it should take the character and the direc
 
 Depending on what you have in your game, the function should be able to handle NPCs as well as the player, should check the character is able to move (with "testMobility"), possibly check if the door is locked and check any object restricting go on the "onGoCheckList".
 
+### `simpleUse`
+
 However, you can let the default handle all that, and just jump in at this point with "simpleUse", which just has to handle postures, the messages and the actual move.
 
 Here are two examples. The first checks a couple of situations where the exit cannot be used, and just prints a message and returns false. If the exit can be used, the default function is used to sort it all out. The second prints a message depending on the current situation, but then - to avoid the default message - moves the player itself.
@@ -74,6 +76,29 @@ Here are two examples. The first checks a couple of situations where the exit ca
     return true
   }}),
 ```
+
+### `restrictions`
+
+A further alternative to `use` is `restrictions`, an array of conditions and messages. Consider the west exit above - we are checking a couple of situations; if either apply, w give a message and the move fails. This is pretty common, so you can put the restrictions into an array.
+
+Each element has a "condition" function and a "msg" string.
+
+```
+  west:new Exit("ballroom_hall", {restrictions:[
+    {
+      condition:function() { w.ballroom.state !== 1 },
+      msg:"You wonder if you can slip out unnoticed. Probably not.",
+    },
+    {
+      condition:function() { w.ballroom.state !== 2 },
+      msg:"The door is locked.",
+    },
+  ]}),
+```
+
+Note that the conditions should return `true` if the exit can be used, so the test is inverted here compared to the earlier example.
+
+Note that the exit will already have checked "testMoveRestrictions" on the character and the standard lock situation (the example above uses a custom lock, as there is no key).
 
 ### `door` and `doorName`
 
