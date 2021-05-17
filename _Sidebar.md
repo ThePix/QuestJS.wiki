@@ -25,7 +25,7 @@
 * [The Text processor](The-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Timed events](Timed-events)
-* [Reaction events](https://github.com/ThePix/QuestJS/wiki/Reaction-Events)
+* [Restrictions and Reactions](https://github.com/ThePix/QuestJS/wiki/Restrictions-and-Reactions)
 * [Creating objects on the fly](Creating-objects-on-the-fly)
 * [String Functions](String-Functions)
 * [Random Functions](https://github.com/ThePix/QuestJS/wiki/Random-functions)
