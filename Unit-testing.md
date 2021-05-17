@@ -298,3 +298,29 @@ If something fails, and the test is some way though the file, it is often useful
 ```
 
 ... To can then put `/*` in the file at any point, and everything from there to the end will be commented out. When you are done, delete the `/*` (and leave the bit at the end), and it will all run.
+
+
+### `onFinish`
+
+You can add an "onFinish" attribute to the `test` object; this will run when the test completes, and will be sent `true` if all passes pass, and `false` otherwise.
+
+The start of your test.js file might look like this:
+
+```
+"use strict"
+
+test.resetOnCompletion = false
+test.ignoreHTML = true
+test.onFinish = function(success) {
+  if (success) {
+    parser.parse('look')
+    parser.parse('script on')
+  }
+  else {
+    msg("Oh dear...")
+  }
+}
+
+test.tests = function() {
+  test.title("First test")
+```
