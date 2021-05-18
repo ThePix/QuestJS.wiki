@@ -12,7 +12,7 @@ createItem("Kyle", NPC(false),
   loc:"lounge",
   examine:"A grizzly bear. But cute.", 
   properName:true,
-  askoptions:[
+  askOptions:[
     {
       test:function(p) { return p.text.match(/house/); }, 
       msg:"'I like it,' says Kyle.",
@@ -58,7 +58,7 @@ createItem("Kyle", NPC(false),
   loc:"lounge",
   examine:"A grizzly bear. But cute.", 
   properName:true,
-  askoptions:[
+  askOptions:[
     {
       test:function(p) { return p.text.match(/(house|home)/); }, 
       msg:"'I like it,' says Kyle.",
