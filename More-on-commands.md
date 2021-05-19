@@ -9,7 +9,11 @@ You can give a command multiple regular expressions, using "regexes" rather than
 ```
 commands.unshift(new Cmd('SliceCarrot', {
   rules:[cmdRules.isHeld],
-  regexes:[/^use (.+) to slice (.+)$/, /^use (.+) slice (.+)$/, {regex:/slice (.+) with (.+)/, mod:{reverse:true}}],
+  regexes:[
+    /^use (.+) to slice (.+)$/,
+    /^use (.+) slice (.+)$/,
+    { regex:/slice (.+) with (.+)/, mod:{reverse:true}},
+  ],
   objects:[
     {scope:parser.isPresent},
     {scope:parser.isPresent},
