@@ -4,6 +4,26 @@ There are a lot of options available to you when you create a command - so many 
 
 Quest uses regular expressions to match input to commands, and then fragments of the text to match items. It is a big subject, discussed [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
 
+You can give a command multiple regular expressions, using "regexes" rather than "regex". You can put some of your alternatives in dictionaries and tell Quest to rearrange the ordering. Here is a command that will let the player do USE x TO SLICE y or USE y to SLICE x. in the latter case, the regex is flagged so the objects will be reversed. You can also use a custom function, "func", which will be passed the object list, and you can manipulate it as you see fit.
+
+```
+commands.unshift(new Cmd('SliceCarrot', {
+  rules:[cmdRules.isHeld],
+  regexes:[/^use (.+) to slice (.+)$/, /^use (.+) slice (.+)$/, {regex:/slice (.+) with (.+)/, mod:{reverse:true}}],
+  objects:[
+    {scope:parser.isPresent},
+    {scope:parser.isPresent},
+  ],
+  script:function(objects) {
+    msg("You slice {nm:ob1:the} with {nm:ob2:the}.", {ob1:objects[1][0], ob2:objects[0][0]})
+  },
+  default:function(item, isMultiple, char) {
+    return failedmsg(prefix(this, isMultiple) + "Not going to happen.")
+  },
+}))
+```
+
+
 ### Aborting a concatenated command
 
 QuestJS allows th user to put in several commands at once, like this:
