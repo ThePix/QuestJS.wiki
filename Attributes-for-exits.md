@@ -86,11 +86,11 @@ Each element has a "condition" function and a "msg" string.
 ```
   west:new Exit("ballroom_hall", {restrictions:[
     {
-      condition:function() { w.ballroom.state !== 1 },
+      condition:function() { return w.ballroom.state !== 1 },
       msg:"You wonder if you can slip out unnoticed. Probably not.",
     },
     {
-      condition:function() { w.ballroom.state !== 2 },
+      condition:function() { return w.ballroom.state !== 2 },
       msg:"The door is locked.",
     },
   ]}),
