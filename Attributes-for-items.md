@@ -85,7 +85,7 @@ In these two examples, the sky will be in any room flagged at an "exteriorRoom" 
 ```javascript
 createItem("sky", { 
   simpleIsAtLoc:function(room_name) {
-    return w[room_name].exteriorRoom;
+    return w[room_name].exteriorRoom
   },
   scenery:true,
   examine:"The sky is blue; no clouds in sight.",
@@ -94,11 +94,23 @@ createItem("sky", {
 
 createItem("sand", { 
   simpleIsAtLoc:function(room_name) {
-    return /^beach/.test(room_name);
+    return /^beach/.test(room_name)
   },
   scenery:true,
   examine:"The sand is almost white.",
 });
+```
+
+
+This example checks if the item is in any room in a list.
+
+```
+createItem("tamarind_pod", {
+  locList:['greenhouse_catwalk_west', 'greenhouse_west'],
+  simpleIsAtLoc:function(room_name) { return this.locList.includes(room_name) },
+  scenery:true,
+  examine:'The pods are pale brown, knobbly and about as long as your hand. And out of reach.',
+})
 ```
 
 Note that this will only work if the item uses the default "isAtLoc" function. It will not be used for items using COMPONENT, ROPE, TRANSIT_BUTTON, COUNTABLE, CHARACTER, PLAYER or NPC templates.
