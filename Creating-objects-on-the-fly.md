@@ -12,7 +12,20 @@ While you cannot create a completely new item, you can create a clone of an exis
 
 What is the difference? Well, behind the scenes a clone gets its scripts by copying them from the prototype, so there is no security risk. For authors, the difference is that you need to have a prototype set up in advance.
 
-To clone an object, use the `cloneObject` function. This takes three parameters, the prototype, the name of the location to put the clone in and a name for the prototype. In fact the location and name are optional; if no name is given a new one is generated based on the name of the prototype (but will be unique). The function returns the clone.
+To clone an object, use the `cloneObject` function. This takes three parameters, the prototype, the name of the location to put the clone in and a name for the prototype. In fact the location and name are optional; if no name is given a new one is generated based on the name of the prototype (but will be unique).
+
+```javascript
+cloneObject(w.tamarind_pod_prototype, 'greenhouse_west')
+```
+
+The function returns the clone. This allows you to modify it after creation.
+
+```javascript
+const clone = cloneObject(w.tamarind_pod_prototype, 'greenhouse_west')
+clone.examine = processText('The pod is {random:pale brown:brown:tan:beige}, knobbly and about {random:an inch:an inch and a half:two inches} long.')
+```
+
+Note that the text directives are handled at creation, so they are set in stone for this clone. If it was done when the text is displayed, it would change each time.
 
 Clones are not exact copies; these attributes will be different:
 
@@ -20,5 +33,3 @@ Clones are not exact copies; these attributes will be different:
 * clonePrototype: Set to the prototype (if you clone a clone, this will be set to the original, not the cloned clone)
 * loc: Set to the location specified when the clone was created (undefined if none was set)
 * getSaveString: This attribute is used when saving the game, and is different for clones
-
-You can, of course, modify the clone once it has been created (but do not change any scripts).
