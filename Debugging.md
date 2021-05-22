@@ -18,7 +18,7 @@ The "Console" tab will show any hidden output from the web page, including any e
 
 ### File load error
 
-When the browser loads a JavaScript file it actually runs all the code on the page. The first type of error it will detect is, therefore, syntax errors; things like missing commas and brackets. These occur before Quest is properly running, and you will see things missing from page or not drawn correctly.
+When the browser loads a JavaScript file it actually runs all the code on the page (function code is loaded, rather than run, but that does involve some checking). The first type of error it will detect is, therefore, syntax errors; things like missing commas and brackets. These occur before Quest is properly running, and you will see things missing from the page or not drawn correctly.
 
 Usually the message is clear, and it tells you the exact file and line number where it hit the problem. One error worth highlighting is:
 
@@ -72,7 +72,7 @@ log(this)
 ```
 > The `log` function is a shortcut to the standard JavaScript `console.log` function; I use it a lot, and it saves typing.
 
-If you send an object or array, the entire object or array will be there and you can check every value if you expand it (note that the values may update in the console when they change in game - and it may not!). It will also report the file and line number (useful when you want to remove it and cannot remember where you put it!).
+If you send an object or array, the entire object or array will be there and you can check every value if you expand it (note that in Chrome the values will be what they are when you expand it, not at the time the `log` command was executed; other browsers may vary). It will also report the file and line number (useful when you want to remove it and cannot remember where you put it!).
 
 ![console1](https://user-images.githubusercontent.com/9852110/71088607-b4c76980-2196-11ea-9ede-a6170f31772f.png)
 
