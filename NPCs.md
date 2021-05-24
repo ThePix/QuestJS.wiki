@@ -16,7 +16,7 @@ For an NPC that is not male or female, just set the "pronouns" attribute. For ex
 createItem("robot", NPC(false), {
   loc:"lounge",
   examine:"A big, shiny robot.",
-  pronouns:PRONOUNS.thirdperson,
+  pronouns:lang.pronouns.thirdperson,
 })
 ```
 
