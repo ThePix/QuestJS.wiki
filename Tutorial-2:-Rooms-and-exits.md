@@ -7,21 +7,7 @@ If you look back at the room, you will see it has a "desc" attribute; the descri
 
 > In Quest 6 terminology, the "user" is the person sat at a computer playing the game, whilst the "player" is the person in the game world that you user controls.
 
-As with the "examine" attribute of the player, this can be a string or a function (that returns a string). If it is just a string, we can fake objects in the room. Change it to this:
-
-```javascript
-createRoom("lounge", {
-  desc:'A smelly room with an [old settee:couch:sofa] and a [tv:telly].',
-});
-```
-
-Now go back to your browser, refresh/reload the page, and try to look at the TV. You will get a message:
-
-```
-It's just scenery.
-```
-
-That is much better than being told it does not exist when the user can see it right there in the description, but we do not have to go to the effort of actually creating the object (though it would be better if you _did_ create the object).
+As with the "examine" attribute of the player, this can be a string or a function (that returns a string).
 
 
 ### A second room
@@ -45,7 +31,7 @@ We have an exit, heading to the lounge (which is a `new` object of the type `Exi
 ```javascript
 createRoom("lounge", {
   east:new Exit("kitchen"),
-  desc:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
+  desc:"A smelly room with an old settee and a tv.",
 });
 ```
 
