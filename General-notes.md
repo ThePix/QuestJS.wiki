@@ -22,13 +22,23 @@ w[name].doStuffWithIt()
 ```
 
 
+### `game`
+
+The game object is where global settings for the game world should be set. It has a turn counter and it also tracks real time.
+
+
+### `player` and `currentLocation`
+
+These are global variables that refer to the current player object and the current location of the player object.
+
+
 ### What gets saved
 
-This is about what happens when the user saves her progress though your game.
+This is about what happens when the user saves her progress though your game, rather than what the author saves.
 
 The way data is saved has some important implications. Full details are [here](https://github.com/ThePix/QuestJS/wiki/Save-Load), but the important points to be aware of are:
 
-* Only objects in `w` are saved, no other data will be saved
+* Only `game` and objects in `w` are saved, no other data will be saved (but the player and current location are part of `w`, so will be saved)
 * Objects in `w` can only be _created_ at set up, not during play - if you want to generate objects during play, use clone (see [here](https://github.com/ThePix/QuestJS/wiki/Creating-objects-on-the-fly))
 * Only "simple" attributes are saved, that is numbers, string, Booleans, arrays of numbers, arrays of strings
 * Attributes on exits are not saved
