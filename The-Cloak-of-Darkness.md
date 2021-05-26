@@ -111,7 +111,7 @@ tp.addDirective("cloakHere", function(arr, params) {
 
 ```
 
-There are seven sections to this, the first being the line to say we are using the safer version of JavaScript as before.
+There are five sections to this, the first being the line to say we are using the safer version of JavaScript as before.
 
 The second creates a new function that we can use later. Because the game revolves around the eponymous cloak, it is useful to have a function that can tell us if it is here, this is called "cloakHere". There are three situations when the cloak is present: the player has it; it is in the same location as the player; it is on the hook while the player is in the cloakroom. In each event, the function returns true. Otherwise it returns false.
 
@@ -183,7 +183,7 @@ commands.push(new Cmd('HangUp', {
 
 The first two replace the default scripts for the ABOUT and HELP commands. In each case, the existing command is retrieved, using "findCmd", and a new script attribute given.
 
-The new commands are a bit more involved. There are three attributes to note here. The first is "regex"; this is a_regular expression_ that Quest needs to match against the player's input for the command to be used. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case treat the second as an object, looking first for something the player is holding. It is worth noting that this allows Quest 6 to make educated guesses about what the player is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, Quest 6 will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
+The new commands are a bit more involved. There are three attributes to note here. The first is "regex"; this is a _regular expression_ that Quest needs to match against the user's input for the command to be used. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case treat the second as an object, looking first for something the player is holding. It is worth noting that this allows Quest 6 to make educated guesses about what the player is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, Quest 6 will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
 
 The script checks for various situations where it would fail. If it gets to the end, the object is put on the hook.
 
@@ -240,7 +240,7 @@ The lobby is the first room, and the introductory text is here as the "beforeFir
       loc:'lobby'
     })
 
-The posters object is scenery and otherwise very simple.
+The "posters" object is scenery and otherwise very simple.
 
 
 ### The data.js file - cloakroom
