@@ -79,6 +79,7 @@
 * [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations)
 * [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda)
 * [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions)
+* [Giving](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give)
 
 # The User Experience
 
