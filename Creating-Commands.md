@@ -342,7 +342,7 @@ The command, then, is just this:
   }),
 ```
 
-**Instructing NPCs**
+### Instructing NPCs
 
 Then we can add a further command to handle instructing an NPC. There are two forms, TELL NPC TO... and NPC,..., so we give it two regular expressions:
 
@@ -372,7 +372,7 @@ Then we can add a further command to handle instructing an NPC. There are two fo
   }),
 ```
 
-**Instructing NPCs (alternative)**
+**Alternative aproach**
 
 An alternative approach for letting the player tell the NPC to do it, is to flag the command to tell Quest to create the two versions for the NPC. _You can only do this for commands in the form verb-object._ We could not use this for PUT OBJECT IN CONTAINER, but we can for BURN OBJECT.
 
