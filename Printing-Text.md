@@ -1,4 +1,4 @@
-The printing of text is surprisingly complex as we need to be able to wait, handle fancy text effects and allow for player input (outside the normal command prompt).
+The printing of text is surprisingly complex as we need to be able to wait, handle fancy text effects and allow for player input (outside the normal command prompt). Details can be found [here](https://github.com/ThePix/QuestJS/wiki/The-Output-Queue), though generally you will not have to worry about that!
 
 
 # The `msg` functions
