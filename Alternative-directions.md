@@ -1,6 +1,6 @@
 If you are setting your game on a ship or spaceship, you may want to use ship style directions, i.e., port and starboard.
 
-There are two ways of doing this. You can either use the built-in library or do it yourself. This will describing how to do yourself simply to illustrate the technique.
+There are two ways of doing this. You can either use the built-in library or do it yourself.
 
 ### Use the built-in library
 
@@ -12,7 +12,9 @@ settings.libraries.push('shipwise')
 
 ### Doing it yourself
 
-We need to set `lang.exit_list`, which is an array setting the data for each compass direction. This array is used for a few things, such as the buttons on the compass rose, so has quite a lot of stuff in there, including for the LOOK, WAIT and HELP buttons. There are also the symbols for each direction and the vector data too. Most of it must not be changed.
+This will describing how to add shipwise directions simply to illustrate the technique.
+
+We need to set `lang.exit_list`, which is an array setting the data for each compass direction. This array is used for a few things, such as the buttons on the compass rose and mapping, so has quite a lot of stuff in there, including for the LOOK, WAIT and HELP buttons. There are also the symbols for each direction and the vector data too. Most of it must not be changed.
 
 It needs to go in a file that will be run before you create any locations, but not settings.js; I suggest code.js.
 
