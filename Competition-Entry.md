@@ -18,7 +18,9 @@ Try to create a game that stands out from the crowd, something with a novel hook
 
 ### Easy Puzzles
 
-Do not make the puzzles too tricky. With only two hours playing time, if a player gets stuck on one puzzle, she might not find half your game. Of course, you need some challenges, the trick is to get the balance right.
+Do not make the puzzles too tricky. With only two hours playing time, if a user gets stuck on one puzzle, she might not find half your game. Of course, you need some challenges, the trick is to get the balance right.
+
+Adding hints may be a solution.
 
 ### Compare to Other Entries
 
@@ -29,9 +31,9 @@ Take a look at some other entries from previous years, and see what works and wh
 
 ### Help, Hints and Walk-though
 
-Include some in-game system to help players get to the end. They only have two hours and if they are stuck on a puzzle with no way to cheat, they just will not see the end of your game. Make sure the clues are both good (easy to follow) and comprehensive (cover all possible problems).
+Include some in-game system to help users get to the end. They only have two hours and if they are stuck on a puzzle with no way to cheat, they just will not see the end of your game. Make sure the clues are both good (easy to follow) and comprehensive (cover all possible problems).
 
-IFComp requires a walk-through to prove the game is winnable, but a long list of commands is actually pretty useless to the player. Providing a walk-through that tells the player what to _do_, rather than what to _type_, will ensure they can get to the end and hopefully still enjoy the trip.
+IFComp requires a walk-through to prove the game is winnable, but a long list of commands is actually pretty useless to the user. Providing a walk-through that tells the user what to _do_, rather than what to _type_, will ensure they can get to the end and hopefully still enjoy the trip.
 
 ### About
 
@@ -49,15 +51,15 @@ Every object mentioned in the text should be implemented as an object that can b
 
 Some games include feelies. Back in the day, commercial adventure games included posters, comic books, scratch-and-sniff cards, etc. to limit piracy as much as anything. Nowadays, these feelies are virtual… so you cannot actually feel them. Nevertheless, they seem to be popular, and can help to give a game a profession touch.
 
-Unfortunately, it is easy for players to miss feelies; if they play on-line, they just will not know they exist, so make it obvious. The Text Adventures website has support for cover art built-in.
+Unfortunately, it is easy for users to miss feelies; if they play on-line, they just will not know they exist, so make it obvious. The Text Adventures website has support for cover art built-in.
 
 ### The User Interface
 
 Think carefully what elements of the user interface (UI) you want to include. By default, Quest includes a command line and the panes on the side, and you can also add hyperlinks too. Are they all appropriate to your game?
 
-Turning off the command bar will make it much easier to build your game, as you very much limit what the player can do, but at the cost of destroying the illusion of freedom for the player. On the other hand, for a traditional game, you might prefer to have only the command line.
+Turning off the command bar will make it much easier to build your game, as you very much limit what the player can do, but at the cost of destroying the illusion of freedom for the user. On the other hand, for a traditional game, you might prefer to have only the command line.
 
-Also think about the colours and the font. Be sure to pick a font that reflects the style of your game, and is easy to read. If using dark writing on a light background, consider implementing dark mode.
+Also think about the colours and the font. Be sure to pick a font that reflects the style of your game, and is easy to read. Some users prefer white on black; check how your game looks in DARK mode.
 
 The important message here is to think about the UI, and make a choice for what is right for your game, and not just use the Quest defaults.
 
@@ -75,15 +77,15 @@ It is tempting to get the game to beta-testers fast, but you are really just was
 
 Some things you might want to check, depending on your game:
 
-* Every room and object has an alias and a description
+* Every room and object has a description
 * Everything mentioned in a description is actually implemented
 * The appropriate display and inventory verbs are there, and inappropriate ones are absent (if using the side pane)
 
-All that said, if the competition deadline is approaching, you might want to start beta-testing earlier, whilist still working on certain sections of the game. Let the testers know what is a work-in-progress.
+All that said, if the competition deadline is approaching, you might want to start beta-testing earlier, whilst still working on certain sections of the game. Let the testers know what is a work-in-progress.
 
 ### Beta-Testing
 
-When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is “Unlisted”. This is important as the rules of IfComp mean your game will be disqualified if it is released opening before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
+When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is "Unlisted" (if using textadventures.co.uk). This is important as the rules of IfComp mean your game will be disqualified if it is released openly before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
 
 More on beta-testing [here](https://github.com/ThePix/QuestJS/wiki/Debugging#beta-testing).
 
@@ -100,7 +102,7 @@ Remember to credit your testers; they worked hard too. If this is for a competit
 
 ### Blurb and cover
 
-IFComp had over 100 entries in 2020, and just getting people to play your game may be an issue. Therefore you need to craft your blurb and cover too. Note that it is important to accurately reflect your game; you want to attract players who enjoy this type of game. A more in-depth discussion [here](https://heterogenoustasks.wordpress.com/2019/09/03/how-to-write-a-good-if-comp-blurb/).
+IFComp had over 100 entries in 2020, and just getting people to play your game may be an issue. Therefore you need to craft your blurb and cover too. Note that it is important to accurately reflect your game; you want to attract users who enjoy this type of game. A more in-depth discussion [here](https://heterogenoustasks.wordpress.com/2019/09/03/how-to-write-a-good-if-comp-blurb/).
 
 
 # Further Reading
