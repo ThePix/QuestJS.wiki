@@ -20,12 +20,12 @@ createItem("robot", NPC(false), {
 })
 ```
 
-There is a list of attributes for NPCs [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes).
+There is a lot you can do with NPCs...
 
-By default, an NPC will do any command the player asks (if you have your own custom commands, you will need to set them up to allow that to happen). How you can control that is discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands).
-
-You will probably want your NPC to talk. There are various approaches; you can read about them [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations).
-
-You might also want your NPC to do something, to act independent. To learn how to have an NPC follow an agenda, go [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda).
-
-It would be great if your NPCs react to the world around them. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) for how to do that.
+- There is a list of attributes for NPCs [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes).
+- By default, an NPC will do any command the player asks (if you have your own custom commands, you will need to [set them up](https://github.com/ThePix/QuestJS/wiki/Creating-Commands#instructing-npcs) to allow that to happen). How you can control that is discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands).
+- You will probably want your NPC to talk. There are various approaches; you can read about them [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations).
+- You might also want your NPC to do something, to act independent. To learn how to have an NPC follow an agenda, go [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda).
+- It would be great if your NPCs react to events in the world around them. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) for how to do that.
+- You might want to have the player give an item to an NPC, or to tell an NPC to give an item to the player See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give).
+- You might want the user to be able to change from one character to another, as descried [here](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View).
