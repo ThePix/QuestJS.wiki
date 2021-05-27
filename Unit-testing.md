@@ -193,7 +193,7 @@ test.printTitles = true
 
 ### Code Coverage
 
-Once you have your testing in place, you might wonder how much of your code you are actually testing. Having two dozen tests for one command and no tests for the other seventeen is not great! This is called _code coverage_ in the unit testing world, and is an important metric; Chrome therefore has a built in coverage tool. Open the developer tools with F12, and you should see a coverage tab third along in the lower section. When you run your tests, you should see each file listed, together with a bar indicating how big it is and how much has been used.
+Once you have your testing in place, you might wonder how much of your code you are actually testing. Having two dozen tests for one command and no tests for the other seventeen is not great! This is called _code coverage_ in the unit testing world, and is an important metric; Chrome therefore has a built in coverage tool. Open the developer tools with F12, and click on the three dots at the left of the menubar in the lower section; select Coverage. Click the "Reload" button in the section, then run your tests. You should see each file listed, together with a bar indicating how big it is and how much has been used.
 
 ![image](https://user-images.githubusercontent.com/9852110/88791757-1f5f6f80-d192-11ea-8510-de9c06016359.png)
 
@@ -201,9 +201,7 @@ Files with a lot of red in the bar need more testing!
 
 That said, there will be several files that belong to the Quest 6 libraries and other libraries. In the image above, the file at the top that is nearly all red is JQuery; it is not mine, it is from a well-established library, so I can safely ignore it.
 
-If you double-click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly what needs to be tested.
-
-Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
+If you click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly what needs to be tested - or decide whether it is appropriate. Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
 
 
 ### Testing random
@@ -217,11 +215,11 @@ In the tests, you first load up the array with some values, then check what is p
 ```javascript
     test.title("Random");
     random.prime([4, 19])
-    test.assertEqual(4, random.int())
-    test.assertEqual(19, random.int())
+    test.assertEqual(4, random.int(6))
+    test.assertEqual(19, random.int(6))
 ```
 
-Note that all the functions in `random` ultimately use the `random.int` function, so that is the only one you need to re-write. For example:
+Note that all the functions in `random` ultimately use the `random.int` function, so this technique will work for all of them. For example:
 
 ```javascript
     random.buffer.push([3, 8])
