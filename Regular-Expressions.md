@@ -53,6 +53,7 @@ The first here matches "th" and optionally one more letter. The second matches "
 
 The last three show how you can specify the number more precisely. Within these three, the first requires between 3 and 6 letters, the second at least 3 and the third exactly 3.
 
+
 ### Anchors
 
 Anchors do not match characters, instead they match boundaries.
@@ -94,6 +95,25 @@ We do not really need that second onem, so we can flag it as not to be captured:
 ```
 put (.+) (?:in the|on the|on|in) (.+)
 ```
+
+### More on Greedy and Non-Greedy
+
+Generally this is not important, but occasionally it is. Consider these two example; the first capture group is greedy in the first, and non-greedy in the second.
+
+```
+/^ask (.+) (about|what|who|how|why|where|when) (.+)$/
+/^ask (.+?) (about|what|who|how|why|where|when) (.+)$/
+```
+
+Suppose the user types:
+
+> ASK DOCTOR KYLE ABOUT HOW TO ESCAPE
+
+The first example is greedy, so will grab all it can, whilst still getting a match, so we end up with "DOCTOR KYLE ABOUT" in the first capture group, "HOW" in the second and "TO ESCAPE" in the third.
+
+The second regex, being non-greedy, takes the minimum it can, so now the first capture group is "DOCTOR KYLE", the second is "ABOUT" and the third is "HOW TO ESCAPE", which is probably what we want.
+
+Which you need is a bit of a judgement call. For ASK/ABOUT and TELL/ABOUT it is more likely the joining words will appear in the topic than a character's name, so the second example is probably best (and is how Quest does it), but that will not always be the case.
 
 ### Flags
 
