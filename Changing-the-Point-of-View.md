@@ -2,7 +2,7 @@ In most games, the user controls a single character throughout the game, but occ
 
 There is nothing special about an NPC the user can control - indeed, the only real issue here is that you must not use the PLAYER template because when the user swaps to another character, the old one will need the infrastructure of a proper NPC.
 
-So now the user just looks like any other NPC, perhaps like this:
+So now the player just looks like any other NPC, perhaps like this:
 
 ```
 createItem("Buddy", NPC(false), { 
@@ -19,7 +19,7 @@ Before the game starts, however, we need to set who the player is. This needs to
 util.changePOV(w.Buddy)
 ```
 
-This is the same function used to change the player character. Suppose we want to change to the character, Lara. You can use the name as a string instead of the object if you prefer.
+This is the same function used to change the player character; suppose we want to change to the character Lara. You can use the name as a string instead of the object if you prefer.
 
 ```
 util.changePOV("Lara")
