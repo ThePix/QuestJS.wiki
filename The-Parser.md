@@ -64,6 +64,38 @@ If you are wondering about the parser's decisions, type PARSER during play to tu
 You can use `parser.currentCommand` to access information about the current command, either in your own commands or in the console. The "cmd" attribute is the command that goes matched and "string" is what the user actually typed. The "all" attribute will be true if ALL was used, while the "objects"  array will list matched items.
 
 
+# Parser Functions
+
+There are a lot of functions in the parser that are probably left there unless you know what you are doing, but are discussed later. However, a few may be usefully called from elsewhere.
+
+### parser.parse(string)
+
+This is the main function. Hand it a string containing a command, and it will try to parse it and execute the command. This is used by both text input and commands from clicking the side pane.
+
+### parser.overrideWith(function)
+
+You can use this to temporarily subvert the parser. The command string sent to `parser.parse` will get passed to the given function, and no other action will be taken. This is used when asking the player a question, as you want to capture the response to handle it, rather than have the parser deal with it.
+
+Once it has been used the function is automatically discarded and normal service resumes. You can force that to happen by calling `parser.overrideWith()` (i.e., with no parameters). This may be useful if the player does a mouse click instead of text input, and you need to clear it ready for the next command.
+
+### parser.currentCommand
+
+A dictionary with the data for the current command, including `objects`, `matches`, `cmd` and `cmdString`.
+
+Name|Type|Comment
+---|---|---
+cmd|object|The command object that was matched
+string|string|The input text, as typed
+cmdString|string|The input text as the parser saw it
+objects|array|The matched items; this is what gets passed to the command's "script" attribute
+objectTexts|array|The text the items were matched against
+score|number|The score evaluated by the parser when deciding hood good the match was
+
+### parser.pronouns
+
+What object does "it" "her" etc. currently point to?
+
+
 # Technical Notes
 
 The parser is important, but is also complex and potentially hard to comprehend. Generally you do not need to worry about how it does what it does, but in case you do, or are just interested, this section goes into the inner workings.
