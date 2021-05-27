@@ -13,7 +13,7 @@ Version|Date|Comments
 0.5|01/Jan/21|Mostly bugs fixes and some re-organising files; the main file is now index.html
 0.6|04/Mar/21|More bug fixes, especially relating to save/load
 0.7|14/Apr/21|Now includes index.html (forgotten in 0.6!)
-0.8|31/May/21|More bug fixes; several functions have been rename and/or had parameters rearranged for consistency (see [here](http://textadventures.co.uk/forum/questkit/topic/agsnxs3fwkkvtyugvi62bw/game-changing-updates-in-0-8); etc.
+0.8|31/May/21|More bug fixes; several functions have been rename and/or had parameters rearranged for consistency (see [here](http://textadventures.co.uk/forum/questkit/topic/agsnxs3fwkkvtyugvi62bw/game-changing-updates-in-0-8)); etc.
 
 As of 0.2, `settings.questVersion` records the version and the ABOUT command reports it.
 
