@@ -52,6 +52,15 @@ _Item priority:_ Items can be given an innate bonus by giving them a "parsePrior
 
 This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the user can type M,GET M and the parse will understand that Mary should get the map.
 
+### Disambiguation
+
+This is when the parser cannot tell which item the user is referring to. Let us suppose there is a book, a pair of boots and seven bricks here, and the user types TAKE B. The parser cannot choose between the three, so offers a disambiguation menu.
+
+If the player types BRICK, clearly the bricks will be taken.
+
+If the player types BOO, the parser will select the first in the list that matches; the book in this case.
+
+If the player types something that does not match any of the items, this will get treated as a new command, and the TAKE command will be abandoned.
 
 
 # Debugging
