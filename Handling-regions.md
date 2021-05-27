@@ -2,7 +2,7 @@ A region in this context is a collection of locations that have some basic simil
 
 There is no built-in support for regions, as there are so many ways you may want to handle it. This documents one possible way.
 
-I suggest splitting your game up into different files, with one file per region. However, we will start with settings.js. The `settings.roomCreateFunc` function will be run every time a room is created. It is sent the name of the room and an array of dictionaries that will be used to set all the attributes. We can add our own that just sets the "zone" attribute to the current value of the `zone` global variable.
+I suggest splitting your game up into different files, with one file per region. However, we will start with settings.js. The `settings.roomCreateFunc` function will be run every time a room is created. It is sent the room object, allowing us to change it as we like (there is also a `settings.itemCreateFunc` for items).
 
 ```javascript
 settings.roomCreateFunc = function(o) {
