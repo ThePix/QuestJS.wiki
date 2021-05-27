@@ -6,29 +6,22 @@ The top level has the index.html file which is what the player actually sees. Yo
 
 # Folders
 
-* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder name, but need to then change it inside index.html too on line 21. This means you can have several games under development at once.
-* images: Image files*
-* icons: Icon image files*
-* audio: Sound files*
-* video: Video files* (to be implemented!)
+* game: The files that define a particular game, i.e., settings.js and data.js. Most authors would only edit the files in this folder. You can change the folder name, but need to then change it inside index.html too on line 21. This means you can have several games under development at once (see [here](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once)).
+* assets: Contains subfolders for icons and default CSS files, and potentially images, audio and videos
 * lang: Language files (authors can select the language in settings.js)
 * lib: Other JavaScript files. Those that start with an underscore are required, others are optional.
 
-*These folders are optional. You can change their names, but must also set the new name in setting.js; `settings.imagesFolder`, `settings.iconsFolder`, `settings.soundsFolder` or `settings.videosFolder`.
-
 # Architecture
 
-The player types a command or clicks something in the interface, which passes a command string to the parser. The commands feed into the parser, and one is selected and passed to the game world. Changes in the game world are reported back to the player via the interface.
+The player types a command or clicks something in the interface, which passes a command string to the parser. The commands feed into the parser, and one is selected and passed to the game world. Changes in the game world are reported back to the user via the interface.
 
 ![](https://user-images.githubusercontent.com/9852110/103443772-4bf44780-4c5a-11eb-9488-4eb2563c105e.png)
 
 # User Interface
 
-This is where I started, and is pretty much done. It originally used AngularJS, but I ran into problems and was using it for so little, and I decided it was easier to remove it. It does use JQuery.
+This is where I started. It originally used AngularJS, but I ran into problems and was using it for so little, and I decided it was easier to remove it. It does use JQuery.
 
 The panes can be removed, the inventories modified, the compass turned off and the command line turned off in the settings file (see below). You can scroll back though your previous commands. Shift-arrow will move you in the compass direction.
-
-Should be entirely language neutral.
 
 ### `index.html`
 
@@ -48,9 +41,7 @@ Having had a quick read around, I can find no better way to parse player input t
 
 ### `lib\_parser.js`
 
-Unlike Quest 5, the parser is context sensitive, and will try to guess what you mean based on the objects present. The parser will get all the commands with a matching Regex, then try and match objects, and score each from that, and will go with the highest scoring. You can add a score to a command to make it higher (or lower) priority.
-
-This is pretty much done. It is (I think) language neutral, using constants defined in "settings.js".
+Unlike Quest 5, the parser is context sensitive, and will try to guess what you mean based on the objects present. The parser will get all the commands with a matching Regex, then try and match objects, and score each from that, and will go with the highest scoring. You can add a score to a command to make it higher (or lower) priority. More details [here](https://github.com/ThePix/QuestJS/wiki/The-Parser).
 
 ### `lib\_commands.js`
 
@@ -98,11 +89,11 @@ Functions to support saving and loading.
 
 # Settings
 
-The user can make changes here to modify how the game looks ad plays. Currently allows the panes to be on the right, left or off; the inventories to be set up, the compass rose to be turned off and labels given. Also a setup function where the title and introduction can be defined, as well as other stuff.
+The user can make changes here to modify how the game looks ad plays. See [here](https://github.com/ThePix/QuestJS/wiki/List-of-Settings).
 
 ### `lib\_settings.js`
 
-Al the default settings.
+All the default settings.
 
 ### `lang\lang-en.js`
 
