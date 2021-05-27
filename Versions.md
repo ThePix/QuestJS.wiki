@@ -11,6 +11,9 @@ Version|Date|Comments
 0.3|29/Nov/20|Date and time improved. Icons improved. READABLE added.
 0.4|12/Dec/20|The big changes in 0.4 were done by other people. KV added support for object links, and DakinQuelia very much improved the look-and-feel. In addition: All assets are now in an assets folder. Several bugs, mostly involving `lang` sorted. AGAIN and OOPS added. 
 0.5|01/Jan/21|Mostly bugs fixes and some re-organising files; the main file is now index.html
+0.6|04/Mar/21|More bug fixes, especially relating to save/load
+0.7|14/Apr/21|Now includes index.html (forgotten in 0.6!)
+0.8|31/May/21|More bug fixes; several functions have been rename and/or had parameters rearranged for consistency (see [here](http://textadventures.co.uk/forum/questkit/topic/agsnxs3fwkkvtyugvi62bw/game-changing-updates-in-0-8); etc.
 
 As of 0.2, `settings.questVersion` records the version and the ABOUT command reports it.
 
