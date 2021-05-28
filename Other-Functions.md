@@ -15,6 +15,21 @@ If transcript recording is turned on, a message will be given, with a link that 
 If this is a death situation, this function may not be ideal. It might be better to give the user the option to UNDO the last - presumably fatal - command or to load a saved game.
 
 
+### lang.npc_moving_msg(npc, exit)
+
+Prints a message saying the NPC is moving via the given exit. If the player is in the room the exit starts from, it will say the NPC is leaving that room, if the player is in the room it goes to, the message will say the NPC is entering the room.
+
+If the player is in a room with a "canViewLocs" attribute, and this list of strings includes the name of the room the NPC is going either to or from, the message will be given, with the original room's "canViewPrefix" prepended. This means the movements of an NPC can be observed from different locations. This example has a window; when the player is in the dining room, she will see NPCs going into and leaving the garden.
+
+```javascript
+createRoom("dining_room", {
+  desc:'An old-fashioned room.',
+  east:new Exit('lounge'),
+  canViewLocs:["garden"],
+  canViewPrefix:"Through the window you can see ",
+});
+```
+
 ### doOnce(object, flag)
 
 If you want something to just happen once, you can use this function together with `if`:
