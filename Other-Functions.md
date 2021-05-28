@@ -1,3 +1,20 @@
+### io.finish()
+
+Run this function to end the game. The side pane will be be removed (if used), and replaced by vertical text saying "Game over". The text input will also be disabled. You will probably want to add your own text to make clear the game is over. For example (`&nbsp;` is an HTML code for a hard space):
+
+
+```
+    msg("You stand on the giant spider's corpse and raise your fist into the air, triumphant!")
+    blankLine()
+    msg("T H E &nbsp;&nbsp;&nbsp;&nbsp;  E N D", {}, 'centred')
+    io.finish()
+```
+
+If transcript recording is turned on, a message will be given, with a link that can be clicked to show the transcript.
+
+If this is a death situation, this function may not be ideal. It might be better to give the user the option to UNDO the last - presumably fatal - command.
+
+
 ### doOnce(object, flag)
 
 If you want something to just happen once, you can use this function together with `if`:
