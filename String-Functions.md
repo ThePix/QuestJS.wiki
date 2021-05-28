@@ -44,7 +44,7 @@ formatList(list, {joiner:" or", nothing:"nowhere");
 
 Note that you can add further options for your own game, and then write your own byname function that uses it.
 
-If you set `settings.oxfordComma` to `true`, extra commas will be (erroneously) added before the last joiner when there are three or more items.
+If you set `settings.oxfordComma` to `true`, extra commas will be (erroneously, in my view!) added before the last joiner when there are three or more items.
 
 
 ### toRoman(number)
