@@ -19,15 +19,15 @@ If this is a death situation, this function may not be ideal. It might be better
 
 Prints a message saying the NPC is moving via the given exit. If the player is in the room the exit starts from, it will say the NPC is leaving that room, if the player is in the room it goes to, the message will say the NPC is entering the room.
 
-If the player is in a room with a "canViewLocs" attribute, and this list of strings includes the name of the room the NPC is going either to or from, the message will be given, with the original room's "canViewPrefix" prepended. This means the movements of an NPC can be observed from different locations. This example has a window; when the player is in the dining room, she will see NPCs going into and leaving the garden.
+If the NPC is going either to or from with a "visibleFrom" attribute, and this list of strings includes the name of the room the player is in, the message will be given, with the original room's "visibleFromPrefix" prepended. This means the movements of an NPC can be observed from different locations. This example has a window; when the player is in the dining room, she will see NPCs going into and leaving the garden.
 
 ```javascript
-createRoom("dining_room", {
-  desc:'An old-fashioned room.',
-  east:new Exit('lounge'),
-  canViewLocs:["garden"],
-  canViewPrefix:"Through the window you can see ",
-});
+createRoom("garden", {
+  desc:"Very overgrown. The garden opens onto a road to the west, whilst the conservatory is east. There is a hook on the wall.",
+  east:new Exit("conservatory"),
+  visibleFrom:["dining_room"],
+  visibleFromPrefix:"Through the window you can see",
+})
 ```
 
 ### doOnce(object, flag)
