@@ -114,7 +114,27 @@ This is a built-in function, but you may want to override it to do your own thin
 
 ### `msg`
 
-Used when the player uses the exit (if the default `use` script).
+Used when the player uses the exit (if the default `use` script is used, or your custom script uses `util.defaultSimpleExitUse`). Can be a string or a function.
+
+### `npcLeaveMsg` and `npcEnterMsg`
+
+These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is iused. When the NPC enters the current room, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a paramter. Quest will only call the functions once it has determined they are applicable, so no need to test.
+
+```
+createRoom("kitchen", {
+  desc:'A clean room{if:clock:scenery:, a clock hanging on the wall}. There is a sink in the corner.',
+  west:new Exit("lounge"),
+  down:new Exit('basement', {
+    msg:"You go through the trapdoor, and down the ladder.",
+    npcLeaveMsg:function(char) {
+      msg("You watch {nv:char:disappear} through the trapdoor.", {char:char});
+    },
+    npcEnterMsg:function(char) {
+      msg("{nv:char:come:true} through the trapdoor, and {cj:char:climb} down the ladder to join you in the basement.", {char:char});
+    },
+  }),
+})
+```
 
 ### `scenery`
 
