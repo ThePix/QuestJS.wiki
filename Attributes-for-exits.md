@@ -136,6 +136,19 @@ createRoom("kitchen", {
 })
 ```
 
+If you are coding your own exit, you can use the "movingMsg" function to handle when these are used. If will sort out whether this is the player or not, and whether the user needs to be told. You can see it is action here:
+
+```
+util.defaultSimpleExitUse = function(char, dir, exit) {
+  if (exit.name === '_') return errormsg("Not good...")
+
+  char.msg(lang.stop_posture(char))
+  char.movingMsg(exit) 
+  char.moveChar(exit.name, dir)
+  return true  
+}
+```
+
 ### `scenery`
 
 Set `scenery` to `true` (as with objects) to make an exit scenery. Note that by default this will not get saved when the user saves the game, so do not change the value during play.
