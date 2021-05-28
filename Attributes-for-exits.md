@@ -6,6 +6,8 @@ _Note:_ For locked exits, consider using the [LOCKED_DOOR](https://github.com/Th
 
 For room attributes, see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms).
 
+# Basic Attributes
+
 ### `name`, `dir` and `origin`
 
 These attributes are set implicitly when you create the exit. The "name" is where the name of the location the exit goes to, the "origin" is the location (not the name) where it comes from, and "dir" is the direction.
@@ -24,6 +26,11 @@ In this example,  the "name" attribute will get set to "kitchen", the "dir" to "
 NOTE: Set the destination of an exit to '_' to have it go nowhere. This acts as a kind of placeholder, and Quest will know it is not a proper exit.
 
 NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do it before your fancy exits are created.
+
+
+# Using Exits
+
+This is about what happens when the player or an NPC use an exit.
 
 ### `use`
 
@@ -77,40 +84,19 @@ Here are two examples. The first checks a couple of situations where the exit ca
   }}),
 ```
 
-### `restrictions`
-
-A further alternative to `use` is `restrictions`, an array of conditions and messages. Consider the west exit above - we are checking a couple of situations; if either apply, w give a message and the move fails. This is pretty common, so you can put the restrictions into an array.
-
-Each element has a "condition" function and a "msg" string.
+The `util.defaultSimpleExitUse` function expects the exit as trhe third parameter, but you can fool into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of something else. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it passes a dictionary masquerading as an exit. This needs three entries; two strings, "dest" and "dir", and an object "origin".
 
 ```
-  west:new Exit("ballroom_hall", {restrictions:[
-    {
-      condition:function() { return w.ballroom.state !== 1 },
-      msg:"You wonder if you can slip out unnoticed. Probably not.",
-    },
-    {
-      condition:function() { return w.ballroom.state !== 2 },
-      msg:"The door is locked.",
-    },
-  ]}),
+  east:new Exit("_", {simpleUse:function(char, dir) {
+    if (!w.room_big.accessedFrom) w.room_big.accessedFrom = 'gallery_south'
+    const dest = w.room_big.accessedFrom === 'gallery' ? w.room_big : w.room_small
+    return util.defaultSimpleExitUse(char, dir, {name:dest, origin:this.origin, dir:this.dir})
+  }}),
 ```
 
-Note that the conditions should return `true` if the exit can be used, so the test is inverted here compared to the earlier example.
 
-Note that the exit will already have checked "testMoveRestrictions" on the character and the standard lock situation (the example above uses a custom lock, as there is no key).
 
-### `door` and `doorName`
-
-Used by the `useWithDoor` function.
-
-### `isHidden()`
-
-This is a built-in function, but you may want to override it to do your own thing. If it returns `true`, the player will be unable to see or use this exit.
-
-### `isLocked()` and `lockedmsg`
-
-`isLocked()` is a built-in function, but you may want to override it to do your own thing. If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
+# Messages When Exits Are Used
 
 ### `msg`
 
@@ -149,6 +135,45 @@ util.defaultSimpleExitUse = function(char, dir, exit) {
 }
 ```
 
+
+# Other attributes on the Exit
+
+### `restrictions`
+
+A further alternative to `use` is `restrictions`, an array of conditions and messages. Consider the west exit above - we are checking a couple of situations; if either apply, w give a message and the move fails. This is pretty common, so you can put the restrictions into an array.
+
+Each element has a "condition" function and a "msg" string.
+
+```
+  west:new Exit("ballroom_hall", {restrictions:[
+    {
+      condition:function() { return w.ballroom.state !== 1 },
+      msg:"You wonder if you can slip out unnoticed. Probably not.",
+    },
+    {
+      condition:function() { return w.ballroom.state !== 2 },
+      msg:"The door is locked.",
+    },
+  ]}),
+```
+
+Note that the conditions should return `true` if the exit can be used, so the test is inverted here compared to the earlier example.
+
+Note that the exit will already have checked "testMoveRestrictions" on the character and the standard lock situation (the example above uses a custom lock, as there is no key).
+
+### `door` and `doorName`
+
+Used by the `useWithDoor` function.
+
+### `isHidden()`
+
+This is a built-in function, but you may want to override it to do your own thing. If it returns `true`, the player will be unable to see or use this exit.
+
+### `isLocked()` and `lockedmsg`
+
+`isLocked()` is a built-in function, but you may want to override it to do your own thing. If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
+
+
 ### `scenery`
 
 Set `scenery` to `true` (as with objects) to make an exit scenery. Note that by default this will not get saved when the user saves the game, so do not change the value during play.
@@ -167,6 +192,7 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
 ```
 
 The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different directions). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
+
 
 # Exit attributes on the room
 
@@ -239,3 +265,6 @@ Returns a string as it might be said in a sentence, eg "the north" (such as "Lar
 
 Returns the opposite direction as a string, eg "south" if this exit goes north.
 
+### `reverseNice()`
+
+Returns the opposite direction as a "nice" string for NPCs.
