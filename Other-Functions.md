@@ -12,7 +12,7 @@ Run this function to end the game. The side pane will be be removed (if used), a
 
 If transcript recording is turned on, a message will be given, with a link that can be clicked to show the transcript.
 
-If this is a death situation, this function may not be ideal. It might be better to give the user the option to UNDO the last - presumably fatal - command.
+If this is a death situation, this function may not be ideal. It might be better to give the user the option to UNDO the last - presumably fatal - command or to load a saved game.
 
 
 ### doOnce(object, flag)
