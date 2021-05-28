@@ -81,11 +81,24 @@ This example is from the SWITCH OFF command. It uses "getAgreement", sending the
 
 You can use your own command types or the existing ones.
 
+### Note on following
 
-### Note on Long range communication
+If an NPC is following the player (or another NPC), before entering each room the character's "testFollowToRestrictions(room)" function will be run. This can be used to stop the NPC going in certain rooms.
 
+Using this example, you can flag a room with `noFollow:true,` to stop this NPC following the player into that room. The user will need to tell the NPC to start following again.
 
-Where telling an NPC to do stuff becomes useful is if the player cannot. For example, the NPC could be half way round the world, talking on the phone. To allow the player to give commands (and to speak) to an NPC in another room, just have the "canTalkToPlayer" function return `true`.
+```
+  testFollowToRestrictions:function(room) {
+    if (!room.noFollow) return true
+    msg("You realise {nv:char:be} no longer following you.", {char:this})
+    this.unsetLeader()
+    return false
+  },
+```
+
+### Note on long range communication
+
+Where telling an NPC to do stuff could be especially useful is if the player cannot do herself. For example, the NPC could be half way round the world, talking on the phone. To allow the player to give commands (and to speak) to an NPC in another room, just have the "canTalkToPlayer" function return `true`.
 
 ```
     canTalkToPlayer:function() { return true; },
