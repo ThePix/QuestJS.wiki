@@ -23,7 +23,9 @@ createItem("secret_door", OPENABLE(false), {
 
 The "openable" attribute will be `true`.
 
-If the item has "onOpen" or "onClose" attributes, these functions will be run when the item is opened or closed (after the message is printed).
+If the item has "testOpenRestrictions" or "testCloseRestrictions" attributes, these functions will be run before the item is opened or closed. If it returns `false` the action is cancelled. The function should give a message saying why.
+
+If the item has "afterOpen" or "afterClose" attributes, these functions will be run when the item is opened or closed (after the message is printed).
 
 ### Locking
 
