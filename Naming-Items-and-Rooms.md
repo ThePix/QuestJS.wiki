@@ -89,7 +89,7 @@ pattern:'me|myself|player',
 pattern:'shoe|boot',
 ```
 
-#### The parser
+### The parser
 
 When it first meets a new item, the parser will take the alias and break it into parts, and then assemble it into various combinations. This means that "ham and cheese sandwich" will be matched to "ham and cheese" or "cheese sandwich" or "ham sandwich". Combinations will stay in their original order and can be up to three parts.
 
@@ -128,6 +128,14 @@ The "properName" attribute is a Boolean that should be set to true if this item 
 
 The "indefArticle" and "defArticle" attributes can be used this to override how Quest adds "a" or "the" to an item respectively. By default, for the indefinite article, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise. For the definite article, "the" is added unless it is a "properName".
 
+This example will have Quest use "an hourglass" rather than "a hourglass".
+
+```
+createItem("hourglass", TAKEABLE(), {
+  loc:'table',
+  indefArticle:'an',
+}
+```
 
 ### `pronouns`
 
