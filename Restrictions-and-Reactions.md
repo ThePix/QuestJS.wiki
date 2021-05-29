@@ -62,48 +62,48 @@ Here is an example that will stop the player dropping anything in this location.
 
 ### Reactions when an item is moved
 
-The `onMove(toLoc, fromLoc, end)` function on the item will be called (`end` is used for ropes), `itemTaken(this, end)` will be called for the location it went from and `itemDropped(this, end)` for the location it went to (useful for reacting to things going into and out of containers).
+The `afterMove(toLoc, fromLoc, end)` function on the item will be called (`end` is used for ropes), `afterItemTakenFrom(this, end)` will be called for the location it went from and `afterItemDroppedHere(this, end)` for the location it went to (useful for reacting to things going into and out of containers).
 
 For a garment, `afterWear(char)` and `afterRemove(char)` are called when a garment is taken on and off.
 
 This example might be for a tree location. Anything dropped it will end up on the path below.
 
 ```
-  itemDropped:function(item) { item.loc = 'woodland path' }
+  afterItemDroppedHere:function(item) { item.loc = 'woodland path' }
 ```
 
 ### Restrictions and Reactions when an Item is Carried
 
-This is specifically when an item is held, and the character holding the item moves. It is a bit more complicated, because one character could be holding several item, so we have to register the item with the character. In fact there are two lists, "onGoCheckList" and "onGoActionList". The first is for restricting and the second for reacting. Note that both are arrays of strings; they need the name of the object, not the object to ensure they are saved properly.
+This is specifically when an item is held, and the character holding the item moves. It is a bit more complicated, because one character could be holding several item, so we have to register the item with the character. In fact there are two lists, "testCarryRestrictionsList" and "afterCarryList". The first is for restricting and the second for reacting. Note that both are arrays of strings; they need the name of the object, not the object to ensure they are saved properly.
 
-When the character tries to go to another room, all the items listed in "onGoCheckList" have their "onGoCheck" function run (sent the character as a parameter). If any return false, the character will be stopped from moving.
+When the character tries to go to another room, all the items listed in "testCarryRestrictionsList" have their "testCarryRestrictions" function run (sent the character as a parameter). If any return false, the character will be stopped from moving.
 
-If the move is successful, all the items listed in "onGoActionList" have their "onGoAction" function run (sent the character as a parameter).
+If the move is successful, all the items listed in "afterCarryList" have their "afterCarry" function run (sent the character as a parameter).
 
 Here is an example; a reel of wire attached at one end. We want to check there is enough wire left to allow us to move to the next room, and to give a message about the wire being fed out or wound up.
 
-The "onMove" is triggered when the item is picked up, and is used to add the item to the two lists. This example actually takes a simplistic approach, and once the item is picked up the first time, it stays on the lists forever. This means that the first thing the two functions need to do is check if the item is actually being held, and if not, just stop.
+The "afterMove" is triggered when the item is picked up, and is used to add the item to the two lists. This example actually takes a simplistic approach, and once the item is picked up the first time, it stays on the lists forever. This means that the first thing the two functions need to do is check if the item is actually being held, and if not, just stop.
 
 ```
 createItem("reel_of_wire", TAKEABLE(), {
   loc:"alchemy_lab",
   length:5,
   locs:[],
-  onMove:function() {
+  afterMove:function() {
     if (!this.moved) {
       this.moved = true
-      game.player.onGoCheckList.push(this.name)
-      game.player.onGoActionList.push(this.name)
+      game.player.testCarryRestrictionsList.push(this.name)
+      game.player.afterCarryList.push(this.name)
     }
   },
-  onGoCheck:function(char, dest) {
+  testCarryRestrictions:function(char, dest) {
     if (this.loc !== game.player.name && this.loc !== 'school_bag') return true
     if (this.locs.length < this.length) return true // just in one room
     if (this.locs[0] === dest) return true // heading back where we came from
     msg("The reel of wire is not long enough, you cannot go any further while carrying it.")
     return false
   },
-  onGoAction:function(char) {
+  afterCarry:function(char) {
     if (this.loc !== game.player.name && this.loc !== 'school_bag') return true
     if (this.locs[0] === game.player.loc) {
       msg("You wind the wire back onto the spindle.")
