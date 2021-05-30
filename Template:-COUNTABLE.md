@@ -3,12 +3,14 @@ Often in a text adventure there are several instances of the same thing. Perhaps
 Behind the scenes, Quest uses some trickery to make one object appear to be any number in several places, so when you create your countable, you just create a single item, but you have to state where it is and in what quantity.
 
 Here is a simple example:
+
+```javascript
+createItem("brick", COUNTABLE({lounge:7, dining_room:1}), {
+  examine:"A brick is a brick.",
+  regex:/^(\d+ )?bricks?$/,
+})
 ```
-createItem("brick",
-  COUNTABLE({lounge:7, dining_room:1}),
-    { examine:"A brick is a brick.", regex:/^(\d+ )?bricks?$/}
-);
-```
+
 Note that the COUNTABLE template needs to be given a list (actually a dictionary) of locations and numbers. This means there is no need to give it a "loc" attribute.
 
 The other complicated bit is the "regex" attribute. Quest uses this attribute to match against alternative names. In this case we want to match "1 BRICK" or "23 BRICKS" or whatever. If you want, you can just replace "bricks" with the plural of your countable item name, and skip the next section.
@@ -21,13 +23,21 @@ Here is the regex, so we can look in detail:
 /^(\d+ )?bricks?$/
 ```
 The slashes at the start and end just signify that this is a regular expression, just like quote marks fir a string. The `^` and `$` match the start and end of a string. This leaves two parts:
+
 ```
 (\d+ )?
 bricks?
 ```
-The first part matches numbers - `\d` indicates a digit, and \d+ indicates one or more digits. We wrap that in bracks and append a `?` to indicate that it is optional.
 
-The `bricks` just matches thyat word, but the `?` on the end indicates the `s` is optional.
+The first part matches numbers - `\d` indicates a digit, and \d+ indicates one or more digits. We wrap that in brackets and append a `?` to indicate that it is optional.
+
+The `bricks` just matches that word, but the `?` on the end indicates the `s` is optional.
+
+
+### Infinity
+
+You can use the string "infinity" to indicate there is an inexhaustible supply at a location. 
+
 
 ### Functions
 
@@ -37,46 +47,36 @@ There are three functions that facilitate using countables.
 
 `takeFrom(loc, count)` - Removes the given number from the location.
 
+`giveTo(loc, count)` - Adds the given number to the location.
+
+There are extra options for `lang.getName` too. Use the item name, followed by "_count" to tell `lang.getName` how many it should say. You can use the string "infinity" to indicate an indefinite, but large number. Use "loc" to indicate a room to use the count from.
+
+```javascript
+lang.getName(w.brick, {brick_count:5, capital:true, article:INDEFINITE})
+lang.getName(w.brick, {brick_count:'infinity', article:INDEFINITE})
+lang.getName(w.brick, {loc:'lounge', article:INDEFINITE})
+```
+
+
 ### An example
 
-Here is a full example for leaves, which is made more complicated because of the plural. If an NPC, Mary, is present the player cannot pick them up (compare to the take function in templates.js).
+Here is a full example for leaves, which is made more complicated because of the plural. Note that there are an infinite number of leaves in the woods. If an NPC, Mary, is present the player cannot pick them up.
 
-```
-createItem("leaf",
-  COUNTABLE({woods:INFINITY}),
-  {
-    regex:/^(\d+ )?(leaf|leaves)?$/,
-    display:DSPY_SCENERY,
-    pluralAlias:"leaves",
-    infinity:"lots of",
-    take:function(isMultiple, char) {
-      var sourceLoc = findSource(this, char.loc);
-      if (!sourceLoc) {
-        msg(prefix(this, isMultiple) + CMD_NONE_THERE(char, this));
-        return false;
-      }
-      var n = this.extractNumber();
-      var m = this.countAtLoc(sourceLoc);
-
-      if (!n) { n = (m === INFINITY ? 1 : m); }  // no number specified
-      if (n > m)  { n = m; }  // too big number specified
-      if (w.Mary.isAtLoc("woods")) {
-        msg("You pick up " + this.byname({article:DEFINITE, count:n}) + ". 'Why do you want a bunch of leaves?' asks Mary.");
-        msg("'No!' You quickly drop " + (n === 1 ? "it" : "them") + ".");
-        return false;
-      }
-      else {
-        msg(prefix(this, isMultiple) + CMD_TAKE_SUCCESSFUL(char, this, n));
-        this.takeFrom(sourceLoc, n);
-        this.giveTo(char.name, n);
-        if (this.display === DSPY_SCENERY) {
-          this.display = DSPY_DISPLAY;
-        }
-        return true;
-      }
-    },
-  }
-);
+```javascript
+createItem("leaf", COUNTABLE({woods:'infinity'}), {
+  regex:/^(\d+ )?(leaf|leaves)?$/,
+  scenery:true,
+  pluralAlias:"leaves",
+  infinity:"lots of",
+  examine:"There are leaves everywhere. You are in some woods in Autumn, so no surprise.",
+  testTakeRestrictions:function(char, isMultiple, n) {
+    if (w.Mary.isAtLoc("woods")) {
+      msg("You pick up " + this.byname({article:DEFINITE, count:n}) + ". 'Why do you want a bunch of leaves?' asks Mary.");
+      msg("'No!' You quickly drop " + (n === 1 ? "it" : "them") + ".");
+      return false;
+    }
+    return true;
+  },
+})
 ```
 
-`giveTo(loc, count)` - Adds the given number to the location.
