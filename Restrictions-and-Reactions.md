@@ -7,32 +7,34 @@ Reactions occur when the player does something. The alarm goes off as the player
 
 ### Restrictions when a Character Moves
 
-To restrict how a specific character moves, give it a "testMoveRestrictions" function; this is checked as long as the exit does not have a custom "use" function (if it does, you should include a check for this, to ensure it works the same).
+To restrict how a specific character moves, give it a "testMoveRestrictions" function (with the exit as a parameter); this is checked as long as the exit does not have a custom "use" function (if it does, you should include a check for this, to ensure it works the same).
 
 To restrict a specific exit, give it a custom "simpleUse" function.
 
 
 ### Reactions when a Character Moves
 
-When the player goes to a different location various scripts on the location he enters can fire: `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`. In addition, the `onExit()` script on the room he just left can trigger too.
+When the _player_ goes to a different location various scripts on the location he enters can fire: `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`. In addition, the `onExit()` script on the room he just left can trigger too.
 
 You could also use a custom "simpleUse" function to trigger when a specific exit is used.
 
-It may be you want to check what happens when an item is carried to another room. An example of this is the ROPE template, if the rope is tied to something in one room, the player will not be able to move that far away from there. Characters, including the player, have a "onGoCheckList" attribute and a "onGoActionList" attribute. Both are string arrays - a list of objects that are interested in these events. Before a character moves, the "onGoCheck" function of every object listed in "onGoCheckList" will be run and if any return `false` (or fail to return anything!) will stop the move happening.
+It may be you want to check what happens when an item is carried to another room. An example of this is the ROPE template, if the rope is tied to something in one room, the player will not be able to move that far away from there. Characters, including the player, have a "testCarryRestrictionsList" attribute and a "afterCarryList" attribute. Both are string arrays - a list of objects that are interested in these events. Before a character moves, the "testCarryRestrictions" function of every object listed in "testCarryRestrictionsList" will be run and if any return `false` (or fail to return anything!) will stop the move happening.
 
 This example uses the movement to trigger something, illustrating the technique.
 
 ```
 createItem("shakespeare_book", {
   loc:"school_bag",
-  onGoAction:function() {
+  afterCarry:function() {
     // ...
   },
 })
-w.player.onGoActionList.push('shakespeare_book')
+w.player.afterCarryList.push('shakespeare_book')
 ```
 
-After the character moves, the "onGoAction" function of every object listed in "onGoActionList" will be run.
+After the character moves, the "afterCarry" function of every object listed in "afterCarryList" will be run.
+
+The parameters are character, destination name, direction for both "testCarryRestrictions" and "afterCarry".
 
 Note that items can only be added to the lists after both the item and the character have been created. Also note you cannot use `game.player` to refer to the player, you need to do it by name, as above.
 
@@ -43,14 +45,14 @@ Do not use `world.setRoom` to move the character in either of these functions (m
 
 There are a number of attributes you can set that will stop the player moving an item, depending on the verb. The table shows what in available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, a Boolean indicating if multiple and, if the attribute is not on the item, the item.
 
-Function|On
+Function|On|Extra parameters
 ---|---
-testTakeRestrictions|item
-testDropRestrictions|item
-testWearRestrictions|item
-testRemoveRestrictions|item
-testGiveRestrictions|npc
-testDropInRestrictions|location or container
+testTakeRestrictions|item|count
+testDropRestrictions|item|container, count
+testWearRestrictions|item|
+testRemoveRestrictions|item|
+testGiveRestrictions|npc|object
+testDropInRestrictions|location or container|object
 
 Here is an example that will stop the player dropping anything in this location.
 
