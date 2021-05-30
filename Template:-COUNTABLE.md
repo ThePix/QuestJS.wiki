@@ -49,12 +49,25 @@ There are three functions that facilitate using countables.
 
 `giveTo(loc, count)` - Adds the given number to the location.
 
-There are extra options for `lang.getName` too. Use the item name, followed by "_count" to tell `lang.getName` how many it should say. You can use the string "infinity" to indicate an indefinite, but large number. Use "loc" to indicate a room to use the count from.
+
+### Naming
+
+There are extra options for `lang.getName` too. Use the item name, followed by "_count" to tell `lang.getName` how many it should say. You can use the string "infinity" to indicate an indefinite, but large number. Use "loc" to indicate a room to use the count from. Set "article" to count to have "one" used, rather than the/an.
 
 ```javascript
 lang.getName(w.brick, {brick_count:5, capital:true, article:INDEFINITE})
 lang.getName(w.brick, {brick_count:'infinity', article:INDEFINITE})
 lang.getName(w.brick, {loc:'lounge', article:INDEFINITE})
+lang.getName(w.brick, {brick_count:1, capital:true, article:COUNT})
+```
+
+These can also be done with the text processor.
+
+```
+"{nm:item:a:true}", {item:w.brick, brick_count:5}
+"{nm:item:a}", {item:w.brick, item_count:5}
+"{nm:item:a}", {item:w.brick, brick_count:1}
+"{nm:item:count}", {item:w.brick, brick_count:1}
 ```
 
 
