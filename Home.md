@@ -63,3 +63,4 @@ If you want to see what games look like:
 * There is a "Cloak of Darkness" sample game, more about that [here](https://github.com/ThePix/QuestJS/wiki/The-Cloak-of-Darkness).
 * You can see a demo showing what is possible with the user interface (though not without a fair bit of effort) [here](http://textadventures.co.uk/games/view/ux9htpt4wucxfe2qcrxtmw/quest-6-interface-demo).
 * There is an example game where I test most of the features [here](http://textadventures.co.uk/games/view/48pkf40on0soigganjtatq/first-steps) - but be warned, it is not that coherent for playing.
+* There is a game by a guy/girl called XelX using QuestJS [here](http://textadventures.co.uk/games/view/idlwftkafewxlyaxmvsspw/internal-audit); the first proper QuestJS game!
