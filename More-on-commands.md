@@ -20,9 +20,7 @@ commands.unshift(new Cmd('SliceCarrot', {
   ],
   script:function(objects) {
     msg("You slice {nm:ob1:the} with {nm:ob2:the}.", {ob1:objects[1][0], ob2:objects[0][0]})
-  },
-  default:function(item, isMultiple, char) {
-    return failedmsg(prefix(this, isMultiple) + "Not going to happen.")
+    // ...
   },
 }))
 ```
