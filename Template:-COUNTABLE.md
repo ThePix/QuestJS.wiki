@@ -2,6 +2,8 @@ Often in a text adventure there are several instances of the same thing. Perhaps
 
 _NOTE: If the user does not specify a number, Quest assumes she wants to TAKE_ all _that are there unless there is an infinite number there, in which case only one is taken. However, for DROP just one will be assumed._
 
+_NOTE: Do not add the TAKEABLE template to a countable item; that is done automatically._
+
 Behind the scenes, Quest uses some trickery to make one object appear to be any number in several places, so when you create your countable, you just create a single item, but you have to state where it is and in what quantity.
 
 Here is a simple example:
