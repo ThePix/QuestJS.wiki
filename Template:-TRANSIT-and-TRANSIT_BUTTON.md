@@ -28,8 +28,8 @@ createItem("button_g", TRANSIT_BUTTON("lift"), {
 ```
 
 The three important attributes are:
-- "transitDest", pressing the button will set the exit to go to the named location.
-- "transitAlreadyHere", pressing the button when the lift is already on this floor will give this message (can be a function too).
+- "transitDest", the name of the destination to go to when the button is pressed.
+- "transitAlreadyHere", pressing the button when the lift is already on this floor will give this message.
 - "transitGoToDest", pressing the button when the lift is going to this floor will give this message (can be a function too).
 
 That is it. You can have as many buttons as you like. You can set a button to be hidden, and have it appear later in the game.
@@ -39,7 +39,7 @@ The "currentButtonName" is used to track the current situation of the transit lo
 
 You can set a button to be locked (`locked:true`), and when the player tries to use it the "transitLocked" attribute gets displayed.
 
-Alternatively, give a button a transitCheck function. If the button can be used, it should return `true`. otherwoise it should print a message and return `false`.
+Alternatively, give a button a testTransitButtonRestrictions function. If the button can be used, it should return `true`. otherwise it should print a message and return `false`.
 
 ### Buttons in a loop
 
