@@ -46,13 +46,14 @@ Do not use `world.setRoom` to move the character in either of these functions (m
 There are a number of attributes you can set that will stop the player moving an item, depending on the verb. The table shows what in available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, a Boolean indicating if multiple and, if the attribute is not on the item, the item.
 
 Function|On|Extra parameters
----|---
+---|---|--
 testTakeRestrictions|item|count
 testDropRestrictions|item|container, count
 testWearRestrictions|item|
 testRemoveRestrictions|item|
 testGiveRestrictions|npc|object
 testDropInRestrictions|location or container|object
+testTakeOutRestrictions|location or container|object
 
 Here is an example that will stop the player dropping anything in this location.
 
