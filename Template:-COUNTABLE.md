@@ -1,5 +1,7 @@
 Often in a text adventure there are several instances of the same thing. Perhaps there are arrows the player can shoot or sticks the player can build with or healing potions the player can use. To track all the instances of one type, Quest 6 uses the COUNTABLE template.
 
+_NOTE: If the user does not specify a number, Quest assumes she wants to TAKE_ all _that are there unless there is an infinite number there, in which case only one is taken. However, for DROP just one will be assumed._
+
 Behind the scenes, Quest uses some trickery to make one object appear to be any number in several places, so when you create your countable, you just create a single item, but you have to state where it is and in what quantity.
 
 Here is a simple example:
@@ -50,7 +52,7 @@ There are three functions that facilitate using countables.
 `giveTo(loc, count)` - Adds the given number to the location.
 
 
-### Naming
+### Names
 
 There are extra options for `lang.getName` too. Use the item name, followed by "_count" to tell `lang.getName` how many it should say. You can use the string "infinity" to indicate an indefinite, but large number. Use "loc" to indicate a room to use the count from. Set "article" to count to have "one" used, rather than the/an.
 
@@ -92,4 +94,3 @@ createItem("leaf", COUNTABLE({woods:'infinity'}), {
   },
 })
 ```
-
