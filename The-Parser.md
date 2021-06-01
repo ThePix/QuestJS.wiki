@@ -104,6 +104,19 @@ score|number|The score evaluated by the parser when deciding hood good the match
 
 What object does "it" "her" etc. currently point to?
 
+### parser.keepTogether
+
+The parser uses this to decide if a line of text input shoulkd be treated as a single command or should be broken up by full stops. The only use-case I can think of is for comments - if the text starts with an asterisk, the parser should treat it as one command, regardless of any full stops in it.
+
+This then is the default:
+
+```
+parser.keepTogether = function(s) {
+  return lang.regex.MetaUserComment.test(s)
+}
+```
+
+It is just possible an author might want different types of comments, so could start each type with a different character.
 
 # Technical Notes
 
