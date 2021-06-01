@@ -287,6 +287,17 @@ Do read responses carefully to make sure they really are right before putting th
 When you are done, comment out the above code so transcripts work normally again.
 
 
+### Logging commands
+
+You can use `test.logCommand` to log each command (that goes to `assertCmd`). This example logs to the console.
+
+```
+test.logCommand = function(s) { log('"' + s + '",') }
+```
+
+This can then be put into a walk-through after a bit of manipulation with "replace all" in a text editor.
+
+
 ### Comments
 
 If something fails, and the test is some way though the file, it is often useful to stop the tests at that point - either before or after the failing test - so you can check the game state at that point. If you put this at the end of the file, just before the last curly brace:
