@@ -1,8 +1,11 @@
-Using parameters is more complicated, but very powerful. If you can get you head around it, there are all sorts of tricks you can use, in particular to make responses that are neutral with respect to the objects involved._
-
-For more on using these for neutral language, see also [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language).
+Using parameters is more complicated, but very powerful. If you can get you head around it, there are all sorts of tricks you can use, in particular to make responses that are neutral with respect to the objects involved.
 
 You can send a set of parameters to the `msg` function, as a dictionary. The text processor directive can then access these to modify your text.
+
+_For the basics of using the text processor, see [here](The-Text-Processor)._
+
+_For more on using these for neutral language, see also [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language)._
+
 
 ### param
 
@@ -166,7 +169,7 @@ You can use this to do anything. It could just insert a standard piece of text, 
   });
 ```
 
-### params
+### The parameters
 
 In addition to any parameters you send, params will also contain:
 
