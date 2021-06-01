@@ -34,7 +34,7 @@ player.afterCarryList.push('shakespeare_book')
 
 After the character moves, the "afterCarry" function of every object listed in "afterCarryList" will be run.
 
-The parameters are character, destination name, direction for both "testCarryRestrictions" and "afterCarry".
+The parameters are the character and the exit for both "testCarryRestrictions" and "afterCarry".
 
 Note that items can only be added to the lists after both the item and the character have been created. Also note you cannot use `game.player` to refer to the player, you need to do it by name, as above.
 
