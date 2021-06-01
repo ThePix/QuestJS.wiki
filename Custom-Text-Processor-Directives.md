@@ -33,6 +33,22 @@ You can use this to do anything. It could just insert a standard piece of text, 
   });
 ```
 
+Custom directives offer a way to keep location and item descriptions as strings, but still dynamic. The "examine" attribute could then be as simple as:
+
+```
+  examine:"The hourglass has two connected glass bulbs.{hourglass}"
+```
+
+All the complicated stuff, in this case how much time has passed in effect, is done in the text processor directive.
+
+```
+tp.addDirective("hourglass", function(arr, params) {
+  return "The upper bulb is about " + Math.round(this.state) + "% full."
+}
+```
+
+Whether this is actually easier is debatable...
+
 ### The parameters
 
 In addition to any parameters you send, params will also contain:
