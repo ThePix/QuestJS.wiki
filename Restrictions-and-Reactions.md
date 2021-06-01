@@ -29,7 +29,7 @@ createItem("shakespeare_book", {
     // ...
   },
 })
-w.player.afterCarryList.push('shakespeare_book')
+player.afterCarryList.push('shakespeare_book')
 ```
 
 After the character moves, the "afterCarry" function of every object listed in "afterCarryList" will be run.
