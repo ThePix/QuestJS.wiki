@@ -287,13 +287,24 @@ You have {number:player:hitpoints} hit point{ifMoreThan:player:hitpoints:0:s}.
 
 ### select*
 
-Instead of showing the value of the attribute, you can use the number to select a value from a list. Both number and list must be on the same object. In this example, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
+You can use "select" to pick from a list in the directive itself - kind of like "random", but using an attribute to select a specific value. In this example, the "colour" attribute of the item is used to pick a value. In this case green will get displayed.
+
+```javascript
+  w.Kyle.colour = 1
+  msg("Kyle is {select:Kyle:colour:red:green:blue}.")
+```
+
+Note that it counts from zero!
+
+Alternatively, you can select from a list. In this example, which is effectively the same as above, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
 
 ```javascript
   w.Kyle.colours = ['red', 'green', 'blue']
   w.Kyle.colour = 1
   msg("Kyle is {select:Kyle:colours:colour}.")
 ```
+
+This version is probably better for longer descriptions, and for where the same list is used in different places.
 
 This example shows how you can have an object's description change when its state changes.
 
@@ -310,6 +321,7 @@ createItem("robot" {
   examine:"{select:robot:descs:state}",
 }
 ```
+
 
 ### if* and ifNot*
 
