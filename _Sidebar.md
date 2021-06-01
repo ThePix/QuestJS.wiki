@@ -23,6 +23,7 @@
 * [Attributes for rooms](Attributes-for-rooms)
 * [Attributes for exits](Attributes-for-exits)
 * [The Text processor](The-Text-Processor)
+* [Using Parameters with the Text Processor](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Timed events](Timed-events)
 * [Restrictions and Reactions](https://github.com/ThePix/QuestJS/wiki/Restrictions-and-Reactions)
