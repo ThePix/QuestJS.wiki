@@ -24,7 +24,7 @@ Here is a simple example that will let anyone lock the door, but it can only be 
 
 ### Events
 
-When an item is unlocked, if it has an "onUnlock" attribute, this function will be run, sent the character as a parameter.
+When an item is unlocked, if it has an "afterUnlock" attribute, this function will be run, sent the character as a parameter. Similarly, "afterLock" will run when locked.
 
 # KEY
 
