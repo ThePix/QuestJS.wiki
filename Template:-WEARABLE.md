@@ -58,9 +58,11 @@ You can control whether an item can be worn or removed by modifying its "canWear
   },
 ```
 
-### Events
+### Restrictions and reactions
 
-You can add "onWear" and "onRemove" functions to an object; these trigger after the object is put on or taken off, and take the character involved as an attribute.
+You can add "testWear" and "testRemove" functions to an object; these will run before a garment is worn or removed; if they return `false` the action is aborted.
+
+You can add "afterWear" and "afterRemove" functions to an object; these trigger after the object is put on or taken off, and take the character involved as an attribute.
 
 ### Other Attributes
 
