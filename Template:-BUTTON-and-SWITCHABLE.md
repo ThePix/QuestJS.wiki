@@ -108,8 +108,6 @@ createItem("light_switch", SWITCHABLE(false), {
 
 The SWITCH ON and SWITCH OFF commands call `doSwitchon()` and `doswitchOff()` respectively to do the work (but not print anything to screen). As well as setting `switchedon` they ensure the game world lighting is updated. If your switch changes state other than via a player command, you should do it with `doSwitchon()` and `doswitchOff()` too.
 
-### Events
-
-The `onSwitchOn()` and `onSwitchOff()` events will be called when the item is switched on and off.
+You can use testSwitchOn and testSwitchOff to restrict using the button, and afterSwitchOn and afterSwitchOff to react to it happening. Details [here](https://github.com/ThePix/QuestJS/wiki/Restrictions-and-Reactions).
 
 Set "suppressMsgs" to prevent the default switch on/off messages; you can then add your own to these events.
