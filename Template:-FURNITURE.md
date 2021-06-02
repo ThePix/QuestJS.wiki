@@ -25,9 +25,10 @@ createItem("settee", FURNITURE({sit:true, recline:true, useCmd:"SitOn"}), {
 
 Furniture does not record who is on it; it is done with the characters. The character's "posture" attribute notes his posture, while "postureFurniture" has the furniture he is on. Note that the latter may be `undefined` if, say, the player is sitting on the floor. If the player is standing on the floor (i.e., the default state) posture will be `undefined`.
 
-### Events
 
-When it is used, a function can be triggered, "onSit", "onStand" or "onRecline" as appropriate, as seen above.
+### Restrictions and reactions
+
+Before furniture is used, its "testPostureOn" will be called; if successful "afterPostureOn" is called. More [here](https://github.com/ThePix/QuestJS/wiki/Restrictions-and-Reactions).
 
 
 ### Other postures
