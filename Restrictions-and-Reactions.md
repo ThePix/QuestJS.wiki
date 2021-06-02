@@ -7,7 +7,7 @@ Reactions occur when the player does something - and the usder has been told it 
 
 ### Restrictions when a Character Moves
 
-To restrict how a specific character moves, give it a "testMove" function (with the exit as a parameter); this is checked as long as the exit does not have a custom "use" function - and if it does, you should include a check for this, to ensure it works the same!
+To restrict how a specific character, including the player, moves, give her a "testMove" function (with the exit as a parameter); this is checked as long as the exit does not have a custom "use" function - and if it does, you should include a check for this, to ensure it works the same!
 
 To restrict a specific exit, give it a custom "simpleUse" function.
 
