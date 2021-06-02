@@ -71,6 +71,10 @@ afterUnlock|Item|
 afterPress|Item|
 afterSwitchOn|Item|
 afterSwitchOff|Item|
+afterIngest|Item|
+afterAttach|Item|item
+afterDetach|Item|item
+
 
 Note that while TAKE and DROP are tested separately, there is a single "afterMove" that handles both, and possibly other scenarios too. There is to "afterGive" as it is assumed this will be handled on an individual basis anyway.
 
