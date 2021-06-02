@@ -62,6 +62,8 @@ afterRemove|Item|
 afterCarry|Item|exit
 afterFill|Item|fluid, source
 afterEmpty|Item|fluid, sink
+afterLock|Item|
+afterUnlock|Item|
 
 Note that while TAKE and DROP are tested separately, there is a single "afterMove" that handles both, and possibly other scenarios too. There is to "afterGive" as it is assumed this will be handled on an individual basis anyway.
 
