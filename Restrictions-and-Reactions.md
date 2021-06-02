@@ -36,6 +36,7 @@ testRemove|Item|
 testCarry|Item|exit
 testFill|Item|fluid
 testEmpty|Item|fluid
+testPostureOn|Furniture|posture
 testGive|NPC|item
 
 Here is an example that will stop the player dropping anything in this location.
@@ -62,6 +63,7 @@ afterRemove|Item|
 afterCarry|Item|exit
 afterFill|Item|fluid, source
 afterEmpty|Item|fluid, sink
+afterPostureOn|Furniture|posture
 afterLock|Item|
 afterUnlock|Item|
 
