@@ -74,15 +74,6 @@ By recursion, I mean putting one container inside another, when the second conta
 Containers and surfaces have a "testRecurision" function that will check for this. Note that it relies on a container having a "loc" property set for any container or surface. This means that a container that straddles two rooms may have issues, and you may need to modify its "testRecurision" function to take account of that.
 
 
-# Reacting to items going in and out
+### Takeable containers
 
-Use `afterItemDroppedHere(item, count)` and `afterItemTakenFrom(item, count)` to have a container or surface react to an item being put in/on or take out/off.
-
-```
-  afterItemDroppedHere:function(item) {
-    if (w.control_rod.loc === this.name) {
-      msg("The reactor starts to glow with a blue light, and you can hear it is now buzzing.")
-      w.reactor_room.reactorRunning = true
-    }
-  },
-```
+Note that _takeable_ containers must have a "loc" attribute so Quest can determine exactly what a character is carrying. If the container canot be picked up, this is not required, and you can use a custom "isAtLoc" function.
