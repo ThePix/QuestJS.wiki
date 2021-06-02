@@ -4,10 +4,10 @@ The EDIBLE template takes a flag indicating if the object is a liquid (so should
 createItem("sandwich",  EDIBLE(false), {
   loc:"lounge",
   examine:"A tasty looking thing.",
-  onIngesting:function() { msg("That was Great!"); },
+  afterIngest:function() { msg("That was Great!"); },
 });
 ```
 
 ### Events
 
-You can optionally give the object an "onIngesting" function as in the example.
+You can optionally give the object an "afterIngest" function as in the example.
