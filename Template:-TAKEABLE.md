@@ -23,15 +23,27 @@ _NOTE: Several other templates (such as WEARABLE and EDIBLE) include this one, s
 
 ### Handling Location
 
-The standard TAKE and DROP commands use the "moveToFrom" function attribute, which uses the "loc" attribute. If your item handles its location another way, then you will need a custom "moveToFrom" function attribute (as the ROPE and COUNTABLE templates do).
+The standard TAKE and DROP commands use the "moveToFrom" function attribute, which uses the "loc" attribute. Similarly, when working out what a character is carrying, Quest uses an item's "isUltimatelyHeldBy" function attribute. If your item handles its location another way, then you will need a custom "moveToFrom" and "isUltimatelyHeldBy" attributes. This is typically because an item can be in more than one location at a time, as is the case for the ROPE and COUNTABLE templates.
+
+For "isUltimatelyHeldBy", there is a `util.multiIsUltimatelyHeldBy` which handles multiple locations. The COUNTABLE template assembles an array of location names, and passes this to `util.multiIsUltimatelyHeldBy` to do the work.
+
+```
+  res.isUltimatelyHeldBy = function(obj) {
+    const locs = []
+    for (const key in this.countableLocs) {
+      if (this.countableLocs[key]) locs.push(key)
+    }
+    return util.multiIsUltimatelyHeldBy(obj, locs) 
+  },
+```
 
 ### Events
 
 When an object is moved from a source location to a destination location (in fact any time "moveToFrom" is used):
 
-* the source location's `itemTaken(item)` function is run
-* the destination location's `itemDropped(item)` function is run
-* the item's `onMove(toLoc, fromLoc)` function is run
+* the source location's `afterTakeFrom(item)` function is run
+* the destination location's `afterDropIn(item)` function is run
+* the item's `afterMove(toLoc, fromLoc)` function is run
 
 ### Other attributes
 
@@ -39,10 +51,10 @@ The attribute "takeable" will be `true`.
 
 The function `takeFromLoc(char)` can be used to change when an item is taken from. This can be useful for weird objects, such as ropes, where you need to consider which end of the rope is picked up.
 
-Use "testDropRestrictions" and "testTakeRestrictions" to control whether the item can be dropped or picked up in the current situation. Each take the character object and a Boolean that will be `true` if this is one of several items the player is trying to drop or take. The example shows how the Boolean should be used. The function should return `true` if the item can be picked up, or give a message saying why and return `false` otherwise.
+Use "testDrop" and "testTake" to control whether the item can be dropped or picked up in the current situation. Each take the character object and a Boolean that will be `true` if this is one of several items the player is trying to drop or take. The example shows how the Boolean should be used. The function should return `true` if the item can be picked up, or give a message saying why and return `false` otherwise.
 
 ```
-  testTakeRestrictions:function(char, isMultiple) {
+  testTake:function(char, isMultiple) {
     if (this.nailed_down) {
       msg(prefix(this, isMultiple) + "It is nailed down!")
       return false
