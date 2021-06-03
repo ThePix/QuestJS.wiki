@@ -50,12 +50,12 @@ Do not reset the list attribute. This example will fail because behind the scene
 
 If you are creating a custom template, you have an extra problem, in that the author may want to add his own custom "verbFunction" attribute, which would override yours, and meanwhile other templates on an item might have their own ideas too.
 
-We therefore need to add our function to "verbFunctions" which is an array of functions. And the problem there is that the array only exists when the object is created, which is _after_ the copy of the template is created. So we have to use a special attribute of the template, "onCreation", that, instead of getting added to the object, will get run after the object is created. This then can be used to add our custom function to the "verbFunctions" array.
+We therefore need to add our function to "verbFunctions" which is an array of functions. And the problem there is that the array only exists when the object is created, which is _after_ the copy of the template is created. So we have to use a special attribute of the template, "afterCreation", that, instead of getting added to the object, will get run after the object is created. This then can be used to add our custom function to the "verbFunctions" array.
 
 This example is from TAKEABLE. Note that you cannot use `this`, so the function is passed the object too.
 
 ```javascript
-  onCreation:function(o) {
+  afterCreation:function(o) {
     o.verbFunctions.push(function(o, list) {
       list.push(o.isAtLoc(game.player.name) ? "Drop" : "Take")
     })
