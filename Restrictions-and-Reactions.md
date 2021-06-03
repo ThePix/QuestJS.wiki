@@ -14,7 +14,7 @@ To restrict a specific exit, give it a custom "simpleUse" function.
 
 ### Reactions when the player moves
 
-When the _player_ goes to a different location various scripts on the location he enters can fire: `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`. In addition, the `onExit()` script on the room he just left can trigger too.
+When the _player_ goes to a different location various scripts on the location he enters can fire: `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`. In addition, the `afterExit()` script on the room he just left can trigger too.
 
 You could also use a custom "simpleUse" function to trigger when a specific exit is used.
 
