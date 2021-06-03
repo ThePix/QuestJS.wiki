@@ -2,7 +2,7 @@ A rope is an object that can be attached at one or both end. It can be "tethered
 
 Ropes are tricky things, and it is worth mentioning how they are implemented, if only to ensure it is documented somewhere. A rope has two ends, designated 1 and 2 - but they are assumed to be identical and interchangeable. If a rope is tied to something, then either "tiedTo1" or "tiedTo2" will be set to its name. If both ends are tied to objects, then both "tiedTo1" and "tiedTo2" will be set. In addition, the "locs" is an array of locations the rope passes through, starting at the 1 end and terminating at the 2 end.
 
-_Be aware that if you try doing anything weird with a rope, you find you need to do a lot of coding. In particular, ROPE objects has no "moveFromTo", so if you start moving the rope - or an end of it - in your custom code, you have some extra work to do._
+_Be aware that if you try doing anything weird with a rope, you find you need to do a lot of coding. In particular, ROPE objects have no "moveFromTo", so if you start moving the rope - or an end of it - in your custom code, you have some extra work to do._
 
 This example gives a rope that will stretch between 7 rooms.
 
