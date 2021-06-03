@@ -85,6 +85,7 @@
 * [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda)
 * [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions)
 * [Giving](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give)
+* [Followers](https://github.com/ThePix/QuestJS/wiki/NPCs:-Followers)
 * [Changing the player point-of-view](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
 
 # The User Experience
