@@ -22,17 +22,23 @@
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms](Attributes-for-rooms)
 * [Attributes for exits](Attributes-for-exits)
-* [The Text processor](The-Text-Processor)
-* [Using Parameters with the Text Processor](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Timed events](Timed-events)
-* [Restrictions and Reactions](https://github.com/ThePix/QuestJS/wiki/Restrictions-and-Reactions)
+* [Restrictions, Messages and Reactions](https://github.com/ThePix/QuestJS/wiki/Restrictions,-Messages-and-Reactions)
 * [Creating objects on the fly](Creating-objects-on-the-fly)
 * [String Functions](String-Functions)
 * [Random Functions](https://github.com/ThePix/QuestJS/wiki/Random-functions)
 * [Array/List Functions](https://github.com/ThePix/QuestJS/wiki/Array-functions)
 * [The `respond` function](The-respond-function)
 * [Other Functions](Other-Functions)
+
+# The Text Processor
+
+* [Introduction](The-Text-Processor)
+* [Styling](https://github.com/ThePix/QuestJS/wiki/Styling-with-the-text-processor)
+* [Controlling text](https://github.com/ThePix/QuestJS/wiki/Controlling-text-with-the-text-processor)
+* [Using Parameters](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor)
+* [Custom directives](https://github.com/ThePix/QuestJS/wiki/Custom-Text-Processor-Directives)
 
 # Commands
 
