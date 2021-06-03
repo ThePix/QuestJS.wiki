@@ -1,0 +1,197 @@
+
+These directives change the content of the text depending on the state of the game world.
+
+Most of them will take the name of an object as a parameter, but you can also use "player" and "here" to represent the player object and the current location, whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
+
+
+### Date and time
+
+Use `dateTime` to display the current in-game date and time. The format is set in [settings](https://github.com/ThePix/QuestJS/wiki/Settings).
+
+
+### Random
+
+The `random` directive will show one of the following options, picked at random:
+```
+{random:one:two:three}
+```
+As with Quest 5, The text processor is invoked when text is printed to screen and this means random text will be randomised every time it is printed. That is good if you want some random event to add interest, but not so good if the ball has a random colour each time the player looks at it. In the latter situation, you should invoke the text processor when the item is created, with the `processText` function. This example shows how you could set the examine attribute of a ball:
+
+```javascript
+createItem("ball", TAKEABLE(), {
+  loc:"dining_room",
+  examine:processText("The ball is {random:blue:red:green}.),
+}
+```
+
+
+### exits and objects and rooms
+
+There are a number of directives that are designed to be used with the room template. This is how Quest decides the format for a room description. This is the default, an array of four strings, giving four paragraphs in the description.
+
+```javascript
+  roomTemplate:[
+    "#{cap:{hereName}}",
+    "{terse:{hereDesc}}",
+    "{objectsHere:You can see {objects} here.}",
+    "{exitsHere:You can go {exits}.}",
+  ],
+```
+
+The first line uses `hereName` to get the name of the current room (with "the" added if not flagged as a proper name). The `cap` directive makes it start with a capital letter. The # at the start of the line makes it into a heading (and is not actually a feature of the text processor).
+
+The second line is the room description, using `hereDesc`, together with `terse` so the description is omitted in TERSE mode.
+
+The third line lists the items here. The `objectsHere` directive means that if no objects are here this will not appear. The fourth line does the same for exits.
+
+This offers a lot of flexibility. Here is an alternative version that puts everything in a single paragraph.
+
+```javascript
+  roomTemplate:[
+    "You are in {hereName}. {terse:{hereDesc}} {objectsHere:You can see {objects} here.} {exitsHere:You can go {exits}.}",
+  ],
+```
+
+
+### once and notOnce
+
+Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notOnce" is used, the text is only seen after the first time.
+
+Yu need to be a little bit careful with spaces with these and other directives that are shown conditionally (the various `if` directives are similar). You need to consider what spaces will be required in either situation. Usually it is best to have a space inside the text directive, at the start of the text, as indicated below.
+
+```
+The room is a mess.{once: That is a surprise!} Clothing is strewn all around.
+                         ^
+```
+If the text is used, there will be a space before it and after it. If the text is not used, there will still be a single space between the two sentences. This example has the extra text as a fragment within a sentence. The comma needs to be inside the text directive.
+
+```
+The room is a mess{once:, which is a surprise}. Clothing is strewn all around.
+```
+
+You can use `notfirst` as synonym, to ease conversion from Quest 5.
+
+
+### show
+
+To show an attribute, use `show`. You then need the object, then the attribute name, all separated by colons.
+
+```
+You have {show:player:hitpoints} hit points.
+```
+
+You can actually omit the "show", and for compatibility with Quest 5, if "show" is omitted, you can use a dot to separate the object name and attribute name, so these will give the same result as the above:
+
+```
+You have {player:hitpoints} hit points.
+You have {player.hitpoints} hit points.
+```
+
+If the attribute is a function, it should return a string; the function will be called and the resultant string inserted into the text.
+
+
+### number and ordinal
+
+Use these to display a number in words, rather than digits.
+
+```
+You have {number:player:hitpoints} hit point{ifMoreThan:player:hitpoints:0:s}.
+```
+
+
+### select
+
+You can use "select" to pick from a list in the directive itself - kind of like "random", but using an attribute to select a specific value. In this example, the "colour" attribute of the item is used to pick a value. In this case green will get displayed.
+
+```javascript
+  w.Kyle.colour = 1
+  msg("Kyle is {select:Kyle:colour:red:green:blue}.")
+```
+
+Note that it counts from zero! To ait conversion from Quest 5, you can also do `"Kyle is {select:Kyle.colour:red:green:blue}."`.
+
+Alternatively, you can select from a list. In this example, which is effectively the same as above, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
+
+```javascript
+  w.Kyle.colours = ['red', 'green', 'blue']
+  w.Kyle.colour = 1
+  msg("Kyle is {select:Kyle:colours:colour}.")
+```
+
+This version is probably better for longer descriptions, and for where the same list is used in different places.
+
+This example shows how you can have an object's description change when its state changes.
+
+```javascript
+createItem("robot" {
+  loc:"lab",
+  state:0,
+  descs:[
+    "A bunch of junk... but perhaps you can make something from it?",
+    "It looks ugly, but it is a working robot.",
+    "The robot's eyes are glowing red - never a good sign.",
+    "A pile of junk that used to be a robot.",
+  ],
+  examine:"{select:robot:descs:state}",
+}
+```
+
+
+### if and ifNot
+
+_You can also use the Quest 5 format for all `if` directives, to ease conversion._
+
+These will test the value of an attribute. It needs the object name, then the attribute name.
+
+If the attribute is a Boolean (and if it does not exist, in which case it will be taken to have the value `false`) it then needs the string to show if true, then, optionally, the string to show it false.
+
+```
+Player has that odd thing: {if:player:someOddAtt:yes:no}
+```
+
+If the attribute is an integer or string, it needs the value to test against, before the values to show.
+
+```
+Is the player exactly forty? {if:player:age:40:yes:no}
+```
+
+The `ifNot` directive is the same, but works in reverse.
+
+_NOTE: When using with numbers and strings, you need to be certain these attributes exist. If you are thinking the attribute should be a number or string, but in fact it does not exist, Quest will assume if is a Boolean, and take the `false` value, which will almost certainly be wrong. In the above example, if there is no `player.age` attribute, Quest will output "Is the player exactly forty? yes"._
+
+
+### ifLessThan and ifMoreThan
+
+These are similar to "if" and "ifNot", but can only be used with integer values.
+
+```
+Is the player forty or over? {ifMoreThan:player:age:39:yes:no}
+```
+
+See also the example in "number".
+
+
+### ifHere and ifNotHere
+
+These are also similar to "if" and "ifNot", but depend on whether the named object is in the room (i.e., `isAtLoc` returns true.
+
+```
+This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
+```
+
+The Quest 5 format is also supported.
+
+
+### money
+
+Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the objects selling price is used if held by the player, or the selling price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used (if no price is set you will get an error message). If the object is the player, the player's "money" attribute is used.
+
+You can use a dollar sign as a short cut for this directive.
+
+```
+The carrot is {money:carrot}
+The carrot is {$:carrot}
+You see {$:12}
+```
+
+
