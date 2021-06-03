@@ -34,16 +34,16 @@ Note that both define a `weapon` attribute so we can later check if an item is o
 
 
 
-# `onCreation()`
+# `afterCreation()`
 
-The `onCreation` function will be run when an item is created. It has two special uses that are required to allow templates to work properly; verbs and name modifiers. The problem is that one template may want to add one set of verbs whilst another wants to add its own, and we need a way to let them both do so. Suppose we have a helmet with a light on it. The WEARABLE template will want to add "wear" or "remove" to the verbs, and "worn" to the name, while SWITCHABLE will want to add "switch on" or "switch off" to the verbs, and perhaps "providing light" to the name.
+The `afterCreation` function will be run when an item is created. It has two special uses that are required to allow templates to work properly; verbs and name modifiers. The problem is that one template may want to add one set of verbs whilst another wants to add its own, and we need a way to let them both do so. Suppose we have a helmet with a light on it. The WEARABLE template will want to add "wear" or "remove" to the verbs, and "worn" to the name, while SWITCHABLE will want to add "switch on" or "switch off" to the verbs, and perhaps "providing light" to the name.
 
-The solution is to give each item a list of functions, one for each template, and pass the list to each, giving each the opportunity to add to the list if it sees fit. And the way to add a function to the list is though the `onCreation()` function.
+The solution is to give each item a list of functions, one for each template, and pass the list to each, giving each the opportunity to add to the list if it sees fit. And the way to add a function to the list is though the `afterCreation()` function.
 
 This example is from TAKEABLE, and only handles the verbs; there is no name modifier. Note that you cannot use `this`.
 
 ```javascript
-  onCreation:function(o) {
+  afterCreation:function(o) {
     o.verbFunctions.push(function(o, list) {
       list.push(o.isAtLoc(game.player.name) ? "Drop" : "Take")
     })
@@ -55,7 +55,7 @@ It is complicated because we are defining a function that is adding another func
 Here is a more involved example, from the WEARABLE template. Note, however, that the first two and last two lines are identical.
 
 ```javascript
-  res.onCreation = function(o) {
+  res.afterCreation = function(o) {
     o.verbFunctions.push(function(o, list) {
       if (!o.isAtLoc(game.player.name)) {
         list.push("Take")
@@ -74,7 +74,7 @@ Here is a more involved example, from the WEARABLE template. Note, however, that
 For WEARABLE, we also need a name modifier, so let us add that. It looks very similar, as again we are adding a function to a list, asnd again that function takes an object and a list as parameters.
 
 ```javascript
-  res.onCreation = function(o) {
+  res.afterCreation = function(o) {
     o.verbFunctions.push(function(o, list) {
       if (!o.isAtLoc(game.player.name)) {
         list.push("Take")
@@ -94,7 +94,7 @@ For WEARABLE, we also need a name modifier, so let us add that. It looks very si
   }
 ```
 
-If you are "inheriting" from another template, note that only one `onCreation` will get run. If the original has one and you add one to your own template, only the later will be run. The way around that is to add the original `onCreation` to the dictionary with another name, and have your `onCreation` call that.
+If you are "inheriting" from another template, note that only one `afterCreation` will get run. If the original has one and you add one to your own template, only the later will be run. The way around that is to add the original `afterCreation` to the dictionary with another name, and have your `afterCreation` call that.
 
 Here is an example from the RPG library, which inherits fromthe standard NPC.
 
@@ -104,8 +104,8 @@ const RPG_NPC = function(female) {
 
   // ...
   
-  res.oldRpgOnCreation = res.onCreation
-  res.onCreation = function(o) {
+  res.oldRpgOnCreation = res.afterCreation
+  res.afterCreation = function(o) {
     o.oldRpgOnCreation(o)
     o.verbFunctions.push(function(o, verbList) {
       verbList.push(lang.verbs.attack)
@@ -118,7 +118,7 @@ const RPG_NPC = function(female) {
 }
 ```
 
-Note that in the WEARABLE example above, this deliberately replaced the original `onCreation` in TAKEABLE.
+Note that in the WEARABLE example above, this deliberately replaced the original `afterCreation` in TAKEABLE.
 
 
 ### Icons
