@@ -125,7 +125,7 @@ lang.exit_list.push({
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
-### `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`, `onExit()`
+### `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`, `afterExit()`
 
 Functions that run when the player enters or exits a room. Note that the TRANSIT template uses the "beforeEnter" attribute; if you want to add this to a location that uses that template you will need to copy-and-paste the code from the template to your custom function.
 
@@ -165,7 +165,7 @@ A count of how many times the player has visited this room.
 
 This is updated after the beforeEnter and beforeFirstEnter scripts, and the description has been shown, but _before_ the `afterEnter` and `afterFirstEnter` scripts run. So, for example, in the `afterFirstEnter()` function, this will be one - because the player has now visited the location - but in `beforeFirstEnter()` it will be zero - the player has not got there yet.
 
-### `onSmell` and `onListen`
+### `smell` and `listen`
 
 Add these to a room to add a smell or sound, to be displayed if the user does SMELL or LISTEN.
 
