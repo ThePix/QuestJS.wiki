@@ -22,8 +22,6 @@
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms](Attributes-for-rooms)
 * [Attributes for exits](Attributes-for-exits)
-* [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
-* [Timed events](Timed-events)
 * [Restrictions, Messages and Reactions](https://github.com/ThePix/QuestJS/wiki/Restrictions,-Messages-and-Reactions)
 * [Creating objects on the fly](Creating-objects-on-the-fly)
 * [String Functions](String-Functions)
@@ -137,6 +135,8 @@
 # Miscellany
 
 * [Naming Items and Rooms](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms)
+* [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
+* [Timed events](Timed-events)
 * [Display verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Walk-throughs](Walk-throughs)
