@@ -343,6 +343,7 @@ Is the player exactly forty? {if:player:age:40:yes:no}
 
 The `ifNot` directive is the same, but works in reverse.
 
+_NOTE: When using with numbers and strings, you need to be certain these attributes exist. If you are thinking the attribute should be a number or string, but in fact it does not exist, Quest will assume if is a Boolean, and take the `false` value, which will almost certainly be wrong. In the above example, if there is no `player.age` attribute, Quest will output "Is the player exactly forty? yes"._
 
 ### ifLessThan* and ifMoreThan*
 
