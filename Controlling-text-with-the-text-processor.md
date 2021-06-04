@@ -20,7 +20,7 @@ As with Quest 5, The text processor is invoked when text is printed to screen an
 ```javascript
 createItem("ball", TAKEABLE(), {
   loc:"dining_room",
-  examine:processText("The ball is {random:blue:red:green}.),
+  examine:processText("The ball is {random:blue:red:green}."),
 }
 ```
 
