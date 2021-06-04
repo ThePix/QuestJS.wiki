@@ -1,35 +1,42 @@
 Quest 6 gives authors all the common features of a text adventure built-in, but inevitably authors will want to tweak these to do somethng different, to make their game different. A broad approach to doing that is with restrictions, messages and reactions.
 
-Restrictions prevent the player doing something. A hat cannot be picked up because it is nailed to the floor, or a belt cannot be removed because it is cursed. Restriction _function_ attributes are of the form `test[Verb]`, such as `testOpen` or `testDropIn`; they should return a Boolean - `true` if the action is permitted, `false` if not. In addition, they should say why the action is not permitted. This is only for your custom restrictions; you can assume Ques has done all the usual checks.
+When the user types a command, and the parser has successfully identified what the user wants to do, and the command itself as established that in general this is possible, Quest will go through this process:
+
+* test and specific restrictions (and abort if necessary)
+* perform the action
+* print a message to let the player know
+* determine any following reactions
+
+So restrictions prevent the player doing something. A hat cannot be picked up because it is nailed to the floor, or a belt cannot be removed because it is cursed. These are _function_ attributes, wiith a name in the form `test[Verb]`, such as `testOpen` or `testDropIn`; they should return a Boolean - `true` if the action is permitted, `false` if not. In addition, they should say why the action is not permitted if that is the case. This is only for your custom restrictions; you can assume Quest has done all the usual checks for this type of object.
 
 Messages let the user know the command was successful. They are _string_ attributes, and take the form `msg[Verb]`, for example `msgSwitchOn` or `msgWear`.
 
-Reactions occur when the player does something - and the user has been told it was successful. The alarm goes off as the player enters the room, the crowd gasp in astonishment when the sword is picked up or the item dropped whilst flying is lost forever. Reaction _function_ attributes are of the form `after[Verb]`, such as `afterClose` or `afterRemove`.
+Reactions occur when the player does something - and the user has already been told it was successful. The alarm goes off as the player enters the room, the crowd gasp in astonishment when the sword is picked up or the item dropped whilst flying is lost forever. These are _function_ attributes, and are named in the form `after[Verb]`, such as `afterClose` or `afterRemove`.
 
 
 # When the Character Moves
 
 ### Restrictions when a Character Moves
 
-To restrict how a specific character, including the player, moves, give her a "testMove" function (with the exit as a parameter); this is checked as long as the exit does not have a custom "use" function - and if it does, you should include a check for this, to ensure it works the same!
+To restrict how a specific character, including the player, moves, give her a "testMove" function with the exit as a parameter; this is checked as long as the exit does not have a custom "use" function - and if it does, you should include a check for this, to ensure it works the same!
 
 To restrict a specific exit, give it a custom "simpleUse" function.
 
 
 ### Reactions when the player moves
 
-When the _player_ goes to a different location various scripts on the location he enters can fire: `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`. In addition, the `afterExit()` script on the room he just left can trigger too.
+When the _player_ leaves a location, the `afterExit()` script on the location will trigger. Then, on entering a new location, various scripts on this location he enters can fire: `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`. None of these take parameters.
 
 You could also use a custom "simpleUse" function to trigger when a specific exit is used.
 
 
 # When an Item is Manipulated
 
-Most actions allow for a restriction attribute, a message attribute and a reactions attribute, though there are exceptions. Restriction attributes and reaction attributes both take two parameters; the character doing it and a dictionary of options. The message attribute, being a string, takes no parameters, but instead uses the text processor, and will have access to "char" and "item" parameters, and possibly others too.
+Most actions allow for a restriction attribute, a message attribute and a reactions attribute, though there are exceptions. For items, restriction attributes and reaction attributes both take two parameters; the character doing it and a dictionary of options. The message attribute, being a string, takes no parameters, but instead uses the text processor, and will have access to "char" and "item" parameters, and possibly others too.
 
 ### Restrictions when an item is manipulated
 
-There are a number of attributes you can set that will stop a character - usually the player - doing something with an item, depending on the verb. The table shows what is available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, plus a dictionary of further options including a Boolean indicating if this ins one of _multiple_ items the command is handling. Other options are noted.
+There are a number of attributes you can set that will stop a character - usually the player - doing something with an item, depending on the verb. The table shows what is available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, plus a dictionary of further options including a Boolean indicating if this is one of _multiple_ items the command is handling. Other options are noted.
 
 Function|On|Extra options
 ---|---|--
@@ -79,6 +86,12 @@ msgSwitchOn|
 msgIngest|
 msgPress|
 
+Here are two examples, the second uses the text processor directive to make it character-neutral.
+
+```
+msgClose:"You close the lid."
+msgClose:"{nv:char:close:true} the lid."
+```
 
 ### Reactions when an item is manipulated
 
@@ -106,8 +119,7 @@ afterIngest|Item|
 afterAttach|Item|item
 afterDetach|Item|item
 
-
-Note that while TAKE and DROP are tested separately, there is a single "afterMove" that handles both, and possibly other scenarios too. There is to "afterGive" as it is assumed this will be handled on an individual basis anyway.
+Note that while TAKE and DROP are tested separately, there is a single "afterMove" that handles both, and possibly other scenarios too. There is no "afterGive" as it is assumed this will be handled on an individual basis anyway.
 
 This example might be for a tree location. Anything dropped it will end up on the path below.
 
