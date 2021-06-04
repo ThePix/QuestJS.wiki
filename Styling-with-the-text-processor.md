@@ -136,12 +136,32 @@ Some text in Nko {encode:7C1:7C1:The quick brown fox jumped over the lazy dog}.
 Please use responsibly; these character sets are a part of some people's culture.
 
 
+### Command
+
+The `command` directive (or just `cmd`) will add a hyperlink; when clicked it will pass the command to the parser.
+
+```
+{cmd:get boots}
+{cmd:drop hat:drop the hat}
+```
+
+You can use `exit` and `page` as synonyms, to ease conversion from Quest 5.
+
 ### Link
 
 You can link to other web pages (and so to other games) with the `link` directive. The first parameter is the text that will appear on the page, the second is the address. Note that the page will open in a new tab, so the user will not lose their game if she clicks on it!
 
 ```
 Learn more about Quest 6 {link:here:https://github.com/ThePix/QuestJS/wiki}.
+```
+
+
+### Images
+
+The `img` directive can be used to include an image. By default, this should be in the images folder (settings/images, unless you have changed it), however, if the filename has a forward slash, Quest will assume you have included the path yourself. You can optionally include a title (as in the example below) and "alt" text (not included in the example).
+
+```
+{img:box.png:An image of a box}
 ```
 
 
