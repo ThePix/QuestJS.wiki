@@ -143,6 +143,25 @@ Type `TEST` to run unit tests (or press the `0` on the number pad with Num Lock 
 
 The PARSER command toggles debugging information for the parser. When turned on, you will see what commands the parser found as potential matches and what objects, and how it scores them when decided which to use.
 
+### Statistics
+
+Use the STATS command to get statistics for your game - number of items, number of NPCs.
+
+You can customise the data provided with `settings.statsData` which should be an array of dictionaries. Each diction needs a _name_ string and a _test_ function that, given an object, returns `true` if the object should be included in the count, or a number to increase the count by that amount. The default looks like this:
+
+```javascript
+  settings.statsData = [
+    {name:'Objects', test:function(o) { return true }},
+    {name:'Locations', test:function(o) { return o.room }},
+    {name:'Items', test:function(o) { return !o.room }},
+    {name:'Takeables', test:function(o) { return o.takeable }},
+    {name:'Scenery', test:function(o) { return o.scenery }},
+    {name:'NPCs', test:function(o) { return o.npc && !o.player }},
+  ]
+```
+
+Note that numbers could change as the game progresses; for example an item might stop being scenery.
+
 # Beta-testing
 
 Beta-testing is getting other people to play your game with the purpose of finding bugs and other issues. It is vital that your game gets beta-tested, as there will be things you miss. Other people play in different ways, so will try different things.
