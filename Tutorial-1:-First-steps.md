@@ -38,14 +38,13 @@ Open up "data.js", and you should find the two objects there. It will look like 
 
 createItem("me", PLAYER(), {
   loc:"lounge",
-  regex:/^me|myself|player$/,
+  regex:/^(me|myself|player)$/,
   examine: "Just a regular guy.",
   hitpoints:100,
 })
 
 createRoom("lounge", {
-  desc:"The lounge is boring, you really need to put stuff in it.",
-  locs:["one", "two", "three"]
+  desc:"The lounge is boring, the author really needs to put stuff in it.",
 })
 ```
 
@@ -61,18 +60,18 @@ The `createItem` function (and the `createRoom`function`) can take any number of
 
 Perhaps worth pointing out at this point that strings in JavaScript can use either single or double quotes, but you need the same at each end!
 
-> You might also be wondering what a dictionary is. A dictionary is a collection of values, where each value is accessed through a key. If you think about a real-world dictionary, the values are all the definitions. The words are the keys. To find a value, the definition of a word, you use the key, i.e., look up the word. So in computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 (and indeed any interactive fiction system, I would guess).
+> You might also be wondering what a dictionary is. A dictionary is a collection of values, where each value is accessed through a key. If you think about a real-world dictionary, the values are all the definitions. The words are the keys. To find a value, the definition of a word, you use the key, i.e., look up the word. So in computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 - and indeed any interactive fiction system, I would guess.
 
 ```javascript
   createItem("me", PLAYER(), {});
 ```
 
 The `createItem` function adds a set of default values to our object - you can learn about the built-in ones [here](Properties-for-items).
-The player template then adds a whole bunch of defaults to the object. There are a number of templates defined in "lib/templates.js"; we will see more later.
+The PLAYER template then adds a whole bunch of defaults to the object. There are a number of templates defined in "lib/templates.js"; we will see more later.
 
 Now we can add values to our dictionary to customise the object. A dictionary is a set of name-value pairs, and will become attributes in the object. 
 
-The name part of a name-value pair should be a string, composed of letters, digits and underscores - and as it has to be a string, it does not need quote marks. The value, however, can be anything! In this case we have four name-value pairs, arranged one on each line, with the names; "loc", "regex", "examine" and "hitpoints".
+The name part of a name-value pair should be a string, composed of letters, digits and underscores - and as it _has_ to be a string, it does not need quote marks here. The value, however, can be anything! In this case we have four name-value pairs, arranged one on each line, with the names; "loc", "regex", "examine" and "hitpoints".
 
 ```javascript
 createItem("me", PLAYER(), {
@@ -115,7 +114,7 @@ Let's take a quick look at the "settings.js" file.
 settings.title = "Your new game"
 settings.author = "Your name here"
 settings.version = "0.1"
-settings.thanks = [];
+settings.thanks = []
 settings.warnings = "No warnings have been set for this game."
 settings.playMode = "play"
 ```
@@ -124,6 +123,6 @@ Change the title to whatever you want, and set the author to you. Just be carefu
 
 Also change `settings.playMode` to "dev" (short for "development"). You may have noticed you get a warning when reloading the page. In "dev" mode, that is disabled, and there are other slight changes too (details [here](https://github.com/ThePix/QuestJS/wiki/Debugging#play-mode)).
 
-You should check you game frequently. Reload the page in your browser, and see if the title has been changed.
+You should check your game frequently. Reload the page in your browser, and see if the title has been changed.
 
 Now you have made the game yours, continue to [Rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)...
