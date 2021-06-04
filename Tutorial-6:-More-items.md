@@ -25,7 +25,7 @@ You should now be able to grab the torch, open the trapdoor, go down to the base
 
 ### A torch that runs down
 
-Let us suppose the torch has limited power, and will die after so many turns. We need a turnscript! A turnscript is something that can exist on its own, but they can also be attached to other things. We will attach ours to the torch. In fact, we add four new attributes: three functions and two numbers.
+Let us suppose the torch has limited power, and will die after so many turns. We need a turnscript! A turnscript is something that can exist on its own, but they can also be attached to other things. We will attach ours to the torch. In fact, we add five new attributes: three functions and two numbers.
 
 ```javascript
 createItem("torch", TAKEABLE(), SWITCHABLE(false, 'providing light'), {
@@ -49,7 +49,7 @@ createItem("torch", TAKEABLE(), SWITCHABLE(false, 'providing light'), {
       this.doSwitchoff()
     }
   },
-  checkCanSwitchOn () {
+  testSwitchOn () {
     if (this.power < 0) {
       msg("The torch is dead.")
       return false
@@ -70,7 +70,7 @@ The "eventScript" function is the actual turnscript. The first line reduces the 
 
 The "power" number records how much power is left. I have set that to 3 just so we can test the torch easily.
 
-The "checkCanSwitchOn" function is used by the SWITCHABLE template before turning on an item. If it returns `false`, the item cannot be turned on (broken, out of power, whatever).
+The "testSwitchOn" function is used by the SWITCHABLE template before turning on an item. If it returns `false`, the item cannot be turned on (broken, out of power, whatever).
 
 It is worth emphasising that the torch has only two attribute that change, "switchedon" and "power". However, it has various functions that return values depending on those attributes.
 
