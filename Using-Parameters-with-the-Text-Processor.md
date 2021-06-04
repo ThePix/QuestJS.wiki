@@ -7,6 +7,20 @@ _For the basics of using the text processor, see [here](The-Text-Processor)._
 _For more on using these for neutral language, see also [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language)._
 
 
+### Conventions
+
+A lot of features of Quest 6 use text processor parameters, and it is convenient to pass the same dictionary to other functions too. It is therefore necessary to be consistent with regards to what is in that dictionary.
+
+Name|Comment
+---|---
+char|The character doing the action, usually the player
+item|The item that is being manipulated
+npc|Other character (could be the player), if required
+obj|Other object, if required
+multiple|True if this is one of multiple items to be handled in a command
+count|The count for the object, item
+[name]_count|The count for the named object
+
 ### param
 
 The simplest way to use parameters is just to access them via the `param` directive. You can either provide a string, which is used as is; or an object or object name together with an attribute name, to have the attribute inserted.
