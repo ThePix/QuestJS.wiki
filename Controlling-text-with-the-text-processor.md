@@ -4,12 +4,12 @@ These directives change the content of the text depending on the state of the ga
 Most of them will take the name of an object as a parameter, but you can also use "player" and "here" to represent the player object and the current location, whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
 
-### Date and time
+### dateTime
 
 Use `dateTime` to display the current in-game date and time. The format is set in [settings](https://github.com/ThePix/QuestJS/wiki/Settings).
 
 
-### Random
+### random
 
 The `random` directive will show one of the following options, picked at random:
 ```
@@ -108,7 +108,7 @@ You can use "select" to pick from a list in the directive itself - kind of like 
   msg("Kyle is {select:Kyle:colour:red:green:blue}.")
 ```
 
-Note that it counts from zero! To ait conversion from Quest 5, you can also do `"Kyle is {select:Kyle.colour:red:green:blue}."`.
+Note that it counts from zero! To aid conversion from Quest 5, you can also do `"Kyle is {select:Kyle.colour:red:green:blue}."`.
 
 Alternatively, you can select from a list. In this example, which is effectively the same as above, the object "Kyle" is given two attributes, one for the list and one for the value. Changing the value of `Kyle.colour` will cause the message to change when next printed.
 
@@ -118,9 +118,9 @@ Alternatively, you can select from a list. In this example, which is effectively
   msg("Kyle is {select:Kyle:colours:colour}.")
 ```
 
-This version is probably better for longer descriptions, and for where the same list is used in different places.
+Note that both attributes must be on the same object.
 
-This example shows how you can have an object's description change when its state changes.
+This version is probably better for longer descriptions, and for where the same list is used in different places. This example shows how you can have an object's description change when its state changes.
 
 ```javascript
 createItem("robot" {
@@ -184,7 +184,7 @@ The Quest 5 format is also supported.
 
 ### money
 
-Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the objects selling price is used if held by the player, or the selling price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used (if no price is set you will get an error message). If the object is the player, the player's "money" attribute is used.
+Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the object's selling price is used if held by the player, or the buying price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used (if no price is set you will get an error message). If the object is the player, the player's "money" attribute is used.
 
 You can use a dollar sign as a short cut for this directive.
 
