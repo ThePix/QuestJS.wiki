@@ -17,9 +17,12 @@ char|The character doing the action, usually the player
 item|The item that is being manipulated
 npc|Other character (could be the player), if required
 obj|Other object, if required
+whole|The object that item is a component of
 multiple|True if this is one of multiple items to be handled in a command
 count|The count for the object, item
 [name]_count|The count for the named object
+
+Most of these will not be applicable most of the time. Only "char" will be present always, "item" nearly always.
 
 ### param
 
