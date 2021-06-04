@@ -15,7 +15,7 @@ We will start with a locked container; a glass cabinet. The cabinet is openable,
 createItem("glass_cabinet", CONTAINER(true), LOCKED_WITH("cabinet_key"), {
   examine:"A cabinet with a glass front.",
   transparent:true,
-)
+})
 ```
 
 You can use the KEY template for the key, though behind the scenes it does nothing more than the TAKEABLE template except give the item a key icon.
@@ -24,7 +24,7 @@ You can use the KEY template for the key, though behind the scenes it does nothi
 createItem("cabinet_key", KEY(), { 
   loc:"garage",
   examine: "A small brass key."
-});
+})
 ```
 
 
