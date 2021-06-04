@@ -83,12 +83,12 @@ You can use your own command types or the existing ones.
 
 ### Note on following
 
-If an NPC is following the player (or another NPC), before entering each room the character's "testFollowToRestrictions(room)" function will be run. This can be used to stop the NPC going in certain rooms.
+If an NPC is following the player (or another NPC), before entering each room the character's "testFollowTo(room)" function will be run. This can be used to stop the NPC going in certain rooms.
 
 Using this example, you can flag a room with `noFollow:true,` to stop this NPC following the player into that room. The user will need to tell the NPC to start following again.
 
 ```
-  testFollowToRestrictions:function(room) {
+  testFollowTo:function(room) {
     if (!room.noFollow) return true
     msg("You realise {nv:char:be} no longer following you.", {char:this})
     this.unsetLeader()
