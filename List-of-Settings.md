@@ -1,79 +1,88 @@
-There are a lot of settings for Quest 6. This page collects them together.
+There are a lot of settings for Quest 6. This page collects most of them together.
 
-Name|Type|Default|Description
----|---|---|---
-**Meta-data**| | 
-title|string|'My New Game Needs A Title'|The title
-author|string|'Anonymous'|The author
-subtitle|string|-|The sub-title - not used if absent
-version|string|1.0|The version
-questVersion|string|Current version|The version of Quest
-thanks|array of strings|-|Credits
-additionalAbout|array of strings|-|Further paragraphs for ABOUT
-additionalHelp|array of strings|-|Further paragraphs for HELP
-warnings|string|-|Any applicable warnings
-**Game play**| | | 
-failCountsAsTurn|Boolean|false|If true, a turn passes even if the player types nonsense
-lookCountsAsTurn|Boolean|false|If true, a turn passes even if the player does LOOK
-saveDisabled|Boolean|false|If true, player cannot save
-convertNumbersInParser|Boolean|true|If true, the player can type "two" and the parser will understand it as 2
-maxUndo|number|10|Maximum number of times play can do consecutive undo
-moneyFormat|string|'$!'|Determines how money is displayed
-dateTime|dictionary|*|See [here](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
-setup|function|-|Run just before the game starts
-intro|string|-|Printed just before the game starts
-afterLoad|function|-|Run after a saved game is loaded
-oxfordComma|Boolean|false|Include an extra comma in list
-**NPC related**| | | 
-noAskTell|Boolean or string|"TALK TO is not a feature in this game."|String saying ASK/TELL is disabled, or false otherwise
-noTalkTo|Boolean or string|"ASK/TELL ABOUT is not a feature in this game."|String saying TALK TO is disabled, or false otherwise
-givePlayerSayMsg|Boolean|true|If true, a standard message is provided with SAY.
-givePlayerAskTellMsg|Boolean|true|If true, a standard message is provided before the response for ASK/TELL ABOUT.
-npcReactionsAlways|Boolean|false|If true, NPC reactions are checked even when the NPC is not present
-dropdownForConv|Boolean|true|If true, dynamic conversations use a dropdown rather than links
-turnsQuestionsLast|number|5|If an NPC asks a question, the player has this many turns to SAY an answer
-**Files**| | | 
-lang|string|lang-en|Set to the language file of your choice
-customExits|Boolean or string|false|Set to the filename to use otherwise false
-libraries|array of strings|["_saveload", "_text", "_io", "_command", "_defaults", "_templates", "_world", "_npc", "_parser", "_commands"]|Use push to include extra library files in case this list is out-of-date
-customLibraries|array of strings|-|Custom libraries
-themes|array of strings|-|CSS files to include from assets/css
-styleFile|string|-|CSS file to include from game folder
-files|array of strings|["code", "data"]|Game files to load
-imagesFolder|string|'assets/images/'|Folder for images
-iconsFolder|string|'assets/icons/'|Folder for icons, set to false to turn icons off
-videosFolder|string|'assets/video/'|Folder for videos
-soundsFileExt|string|'assets/audio/'|Folder for sounds
-favicon|string|settings.iconsFolder + 'favicon.png'|Favicon path, filename and extension
-**I/O main pane**| | | 
-textInput|Boolean|true|If true, player can type in commands
-cursor|string|'>'|Prompt for the commands
-cmdEcho|Boolean|true|Input commands are repeated on screen
-textEffectDelay|number|25|Delay in milliseconds between each character
-roomTemplate|*|*|See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)
-toolbar|*|*|See [here](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar)
-**I/O Side panes**| | | 
-panes|string|'left'|Set to 'left', 'right' or 'none' to control placement of the side panes
-compassPane|Boolean|true|If true, show the compass rose
-symbolsForCompass|Boolean|false|If true, use symbols rather than letters in the compass rose
-inventories|*|*|See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)
-panesCollapseAt|number|700|When screen width is less than this the side panes are not shown
-mapAndImageCollapseAt|number|1200|When screen width is less than this the map or image window is not shown
-statusPane|Boolean or string|'Status'|Title for the status pane, or false to disable
-statusWidthLeft|number|120|Width of the left column for the status table
-statusWidthRight|number|40|Width of the right column for the status table
-status|complicated|*|See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)
-**I/O other**| | | 
-customUI|*|*|See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)
-updateCustomUI|*|*|See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)
-darkModeActive|Boolean|false|If true, this is dark mode (unlike most settings this can change during play)
-onDarkToggle|function|-|Runs were dark mode is toggled
-startingDialogXXX|various|*|See [here](https://github.com/ThePix/QuestJS/wiki/Character-Creation)
-mapXXX|various|*|See [here](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
-silent|Boolean|false|If true, sounds are disabled
-**Development**| | | 
-reportAllSvg|Boolean|false|If true, when an SVG image is displayed, the raw text will go to the console
-test|Boolean|false|If true, the unit testing library will be added
-playMode|string|'play'|Set to 'play', 'dev' or 'beta'
+<table>
+<tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr>
+<tr style="background:black;color:white"><td colspan="4">Set in game/settings.js</td></tr>
+<tr><td>title</td><td>string</td><td>'Your new game'</td><td>The title</td></tr>
+<tr><td>author</td><td>string</td><td>'Your name here'</td><td>The author</td></tr>
+<tr><td>version</td><td>string</td><td>0.1</td><td>The version</td></tr>
+<tr><td>thanks</td><td>array of strings</td><td>[]</td><td>Credits</td></tr>
+<tr><td>warnings</td><td>string</td><td>"No warnings have been set for this game."</td><td>Any applicable warnings</td></tr>
+<tr><td>playMode</td><td>string</td><td>'play'</td><td>Set to 'play', 'dev' or 'beta'</td></tr>
+<tr style="background:black;color:white"><td colspan="4">Other meta-data</td></tr>
+<tr><td>subtitle</td><td>string</td><td>-</td><td>The sub-title - not used if absent</td></tr>
+<tr><td>questVersion</td><td>string</td><td>Current version</td><td>The version of Quest</td></tr>
+<tr><td>additionalAbout</td><td>array of strings</td><td>-</td><td>Further paragraphs for ABOUT</td></tr>
+<tr><td>additionalHelp</td><td>array of strings</td><td>-</td><td>Further paragraphs for HELP</td></tr>
+<tr><td>saveLoadExcludedAtts</td><td>array of strings</td><td>*</td><td>These attributes will not get saved. By default it already includes several important values, so only modify this list using "push".</td></tr>
+<tr><td>statsData</td><td>array of dictionaries</td><td>*</td><td>Used by the STATS command, see [here](https://github.com/ThePix/QuestJS/wiki/Debugging#statistics).</td></tr>
+<tr style="background:black;color:white"><td colspan="4">Files</td><td> </td></tr>
+<tr><td>lang</td><td>string</td><td>lang-en</td><td>Set to the language file of your choice</td></tr>
+<tr><td>customExits</td><td>Boolean or string</td><td>false</td><td>Set to the filename to use otherwise false</td></tr>
+<tr><td>files</td><td>array of strings</td><td>["code", "data"]</td><td>Game files to load</td></tr>
+<tr><td>libraries</td><td>array of strings</td><td>["_saveload", "_text", "_io", "_command", "_defaults", "_templates", "_world", "_npc", "_parser", "_commands"]</td><td>Use push to include extra library files in case this list is out-of-date</td></tr>
+<tr><td>customLibraries</td><td>array of strings</td><td>-</td><td>Custom libraries</td></tr>
+<tr><td>imagesFolder</td><td>string</td><td>'assets/images/'</td><td>Folder for images</td></tr>
+<tr><td>iconsFolder</td><td>string</td><td>'assets/icons/'</td><td>Folder for icons, set to false to turn icons off</td></tr>
+<tr><td>soundsFolder</td><td>string</td><td>'assets/audio/'</td><td>Folder for sounds</td></tr>
+<tr><td>videosFolder</td><td>string</td><td>'assets/video/'</td><td>Folder for videos</td></tr>
+<tr><td>styleFile</td><td>string</td><td>-</td><td>CSS file to include from game folder</td></tr>
+<tr><td>themes</td><td>array of strings</td><td>['sans-serif']</td><td>CSS files to include from assets/css (default set in gamesettings)</td></tr>
+<tr><td>favicon</td><td>string</td><td>settings.iconsFolder + 'favicon.png'</td><td>Favicon path, filename and extension</td></tr>
+<tr><td>test</td><td>Boolean</td><td>false</td><td>If true, the unit testing library will be added</td></tr>
+<tr><td>soundsFileExt</td><td>string</td><td>'.mp3'</td><td>The filename extension (and hence type) for sound files</td></tr>
+<tr style="background:black;color:white"><td colspan="4">Game play</td><td> </td></tr>
+<tr><td>failCountsAsTurn</td><td>Boolean</td><td>false</td><td>If true, a turn passes even if the player types nonsense</td></tr>
+<tr><td>lookCountsAsTurn</td><td>Boolean</td><td>false</td><td>If true, a turn passes even if the player does LOOK</td></tr>
+<tr><td>saveDisabled</td><td>Boolean</td><td>false</td><td>If true, player cannot save</td></tr>
+<tr><td>convertNumbersInParser</td><td>Boolean</td><td>true</td><td>If true, the player can type "two" and the parser will understand it as 2</td></tr>
+<tr><td>maxUndo</td><td>number</td><td>10</td><td>Maximum number of times play can do consecutive undo</td></tr>
+<tr><td>moneyFormat</td><td>string</td><td>'$!'</td><td>Determines how money is displayed</td></tr>
+<tr><td>dateTime</td><td>dictionary</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)</td></tr>
+<tr><td>setup</td><td>function</td><td>-</td><td>Run just before the game starts</td></tr>
+<tr><td>intro</td><td>string</td><td>-</td><td>Printed just before the game starts</td></tr>
+<tr><td>afterLoad</td><td>function</td><td>-</td><td>Run after a saved game is loaded</td></tr>
+<tr><td>oxfordComma</td><td>Boolean</td><td>false</td><td>Include an extra comma in list</td></tr>
+<tr><td>fluids</td><td>arrays of strings</td><td>[]</td><td>A list of the liquids and other fluids in the game.</td></tr>
+<tr><td>openQuotation</td><td>string</td><td>"'"</td><td>Used by "dialogue" text processor</td></tr>
+<tr><td>closeQuotation</td><td>string</td><td>"'"</td><td>Used by "dialogue" text processor</td></tr>
+<tr style="background:black;color:white"><td colspan="4">NPC related</td><td> </td></tr>
+<tr><td>noAskTell</td><td>Boolean or string</td><td>"TALK TO is not a feature in this game."</td><td>String saying ASK/TELL is disabled, or false otherwise</td></tr>
+<tr><td>noTalkTo</td><td>Boolean or string</td><td>"ASK/TELL ABOUT is not a feature in this game."</td><td>String saying TALK TO is disabled, or false otherwise</td></tr>
+<tr><td>givePlayerSayMsg</td><td>Boolean</td><td>true</td><td>If true, a standard message is provided with SAY.</td></tr>
+<tr><td>givePlayerAskTellMsg</td><td>Boolean</td><td>true</td><td>If true, a standard message is provided before the response for ASK/TELL ABOUT.</td></tr>
+<tr><td>npcReactionsAlways</td><td>Boolean</td><td>false</td><td>If true, NPC reactions are checked even when the NPC is not present</td></tr>
+<tr><td>dropdownForConv</td><td>Boolean</td><td>true</td><td>If true, dynamic conversations use a dropdown rather than links</td></tr>
+<tr><td>turnsQuestionsLast</td><td>number</td><td>5</td><td>If an NPC asks a question, the player has this many turns to SAY an answer</td></tr>
+<tr style="background:black;color:white"><td colspan="4">I/O main pane</td><td> </td></tr>
+<tr><td>textInput</td><td>Boolean</td><td>true</td><td>If true, player can type in commands</td></tr>
+<tr><td>cursor</td><td>string</td><td>'>'</td><td>Prompt for the commands</td></tr>
+<tr><td>cmdEcho</td><td>Boolean</td><td>true</td><td>Input commands are repeated on screen</td></tr>
+<tr><td>textEffectDelay</td><td>number</td><td>25</td><td>Delay in milliseconds between each character</td></tr>
+<tr><td>roomTemplate</td><td>*</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)</td></tr>
+<tr><td>toolbar</td><td>*</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar)</td></tr>
+<tr style="background:black;color:white"><td colspan="4">I/O Side panes</td><td> </td></tr>
+<tr><td>panes</td><td>string</td><td>'left'</td><td>Set to 'left', 'right' or 'none' to control placement of the side panes</td></tr>
+<tr><td>compassPane</td><td>Boolean</td><td>true</td><td>If true, show the compass rose</td></tr>
+<tr><td>symbolsForCompass</td><td>Boolean</td><td>true</td><td>If true, use symbols rather than letters in the compass rose</td></tr>
+<tr><td>inventories</td><td>*</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)</td></tr>
+<tr><td>panesCollapseAt</td><td>number</td><td>700</td><td>When screen width is less than this the side panes are not shown</td></tr>
+<tr><td>mapAndImageCollapseAt</td><td>number</td><td>1200</td><td>When screen width is less than this the map or image window is not shown</td></tr>
+<tr><td>statusPane</td><td>Boolean or string</td><td>'Status'</td><td>Title for the status pane, or false to disable</td></tr>
+<tr><td>statusWidthLeft</td><td>number</td><td>120</td><td>Width of the left column for the status table</td></tr>
+<tr><td>statusWidthRight</td><td>number</td><td>40</td><td>Width of the right column for the status table</td></tr>
+<tr><td>status</td><td>complicated</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)</td></tr>
+<tr style="background:black;color:white"><td colspan="4">I/O other</td><td> </td></tr>
+<tr><td>customUI</td><td>*</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)</td></tr>
+<tr><td>updateCustomUI</td><td>*</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)</td></tr>
+<tr><td>darkModeActive</td><td>Boolean</td><td>false</td><td>If true, this is dark mode (unlike most settings this can change during play)</td></tr>
+<tr><td>onDarkToggle</td><td>function</td><td>-</td><td>Runs were dark mode is toggled</td></tr>
+<tr><td>startingDialogXXX</td><td>various</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/Character-Creation)</td></tr>
+<tr><td>mapXXX</td><td>various</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)</td></tr>
+<tr><td>silent</td><td>Boolean</td><td>false</td><td>If true, sounds are disabled</td></tr>
+<tr style="background:black;color:white"><td colspan="4">Development</td><td> </td></tr>
+<tr><td>reportAllSvg</td><td>Boolean</td><td>false</td><td>If true, when an SVG image is displayed, the raw text will go to the console</td></tr>
+</table>
+
 
 * Indicates the value is too complicated to fit in the table, go see the linked page
