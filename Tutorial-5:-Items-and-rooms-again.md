@@ -20,20 +20,20 @@ createItem("light_switch", SWITCHABLE(true), {
   loc:"basement",
   alias:"light switch",
   examine:"A switch, presumably for the light.",
-},);
+})
 ```
 
 > JavaScript has a conditional operator denoted by a question mark and a colon. If the condition before the question mark is `true`, the value left on the colon is returned, otherwise the value on the right is. In the above code, if `w.light_switch.switchedon` is true, then `world.LIGHT_FULL` is the result, otherwise `world.LIGHT_NONE` is the result.
 
 The light switch gets the SWITCHABLE template, and is sent `true` so the switch will be on at the start, so we can see if it works. It is otherwise pretty simple.
 
-The basement has a "lightSource" function. By default a room's "lightSource" function just returns `world.LIGHT_FULL` - the room is lit. For the basement, it returns `world.LIGHT_FULL` if the switch is on, and `world.LIGHT_NONE` otherwise (these are integer constants, which allows for a range of lighting levels, but may be a Boolean one day!).
+The basement has a "lightSource" function. By default a room's "lightSource" function just returns `world.LIGHT_FULL` - the room is lit. For the basement, it returns `world.LIGHT_FULL` if the switch is on, and `world.LIGHT_NONE` otherwise (these are integer constants, which allows for a range of lighting levels, but currently only two states are available).
 
 There is also a "darkDesc", a description that will get used when the room is dark.
 
 You should be able to go into the basement, take a look around, and then turn off the light, and it will be dark... At which point you are stuck, because you cannot see the exit.
 
-We need to update the basement, giving the exit a dictionary so we can then override the "isHidden" function to always return `false` (by default, it will return true if the room is dark).
+We need to update the basement, giving the exit a dictionary so we can then override the "isHidden" function to always return `false` (by default, it will return `true` if the room is dark).
 
 ```javascript
 createRoom("basement", {
@@ -71,6 +71,6 @@ createItem("trapdoor", OPENABLE(false), {
 
 The trapdoor is very simple, it just uses the OPENABLE template. We want it to start closed, so send if `false`.
 
-The new bit for the kitchen is the exit. As before, we want to do something special with the exit, so we need to use an `Exit` object. In this case, we will link it to the trapdoor, so it is hidden when the trapdoor is closed.
+The new bit for the kitchen is the exit. As before, we want to do something special with the exit, so we give the `Exit` object its own dictionary. In this case, we will link it to the trapdoor, so it is hidden when the trapdoor is closed.
 
 Continues with [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)...
