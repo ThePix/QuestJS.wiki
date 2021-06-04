@@ -19,20 +19,20 @@ createRoom("kitchen", {
   desc:'A clean room.',
   west:new Exit("lounge"),
   afterFirstEnter:function() {
-    msg("A fresh smell here!");
+    msg("A fresh smell here!")
   },
-});
+})
 ```
 
 > Quest 6 has a `msg` function for printing, just like Quest 5. The "function" keyword introduces the next bit as code, like a script in Quest 5.
 
-We have an exit, heading to the lounge (which is a `new` object of the type `Exit`). We also need to create an exit going the other way:
+We have an exit, heading to the lounge, which is a `new` object of the type `Exit`. We also need to create an exit going the other way:
 
 ```javascript
 createRoom("lounge", {
   east:new Exit("kitchen"),
   desc:"A smelly room with an old settee and a tv.",
-});
+})
 ```
 
 Now if you reload the page, you can move from one room to the other.
@@ -43,20 +43,20 @@ You may have noticed that the kitchen has a script (or a function in the usual J
 
 ```javascript
   afterFirstEnter:function() {
-    msg("A fresh smell here!");
+    msg("A fresh smell here!")
   },
 ```
 
-Again, this is a name-value pair in the dictionary, with the name "afterFirstEnter", followed by a colon, as usual. Then we have the "function" keyword, followed by the parameters in curved brackets. There are no parameters in this case, but we still need the brackets. The code itself goes inside the curly braces, and has a single line in this case, the `msg` function is used to print some text.
+Again, this is a name-value pair in the dictionary, with the name "afterFirstEnter", followed by a colon, as usual. Then we have the "function" keyword, followed by the parameters in curved brackets. There are no parameters in this case, but we still need the brackets. The code itself goes inside the curly braces, and has a single line - the `msg` function is used to print some text.
 
 There are five attributes for rooms that can be given scripts that will run as the player moves about:
 
 ```
+  afterExit
   beforeEnter
   beforeFirstEnter
   afterEnter
   afterFirstEnter
-  onExit
 ```
 
 Let us create a third room:
@@ -65,7 +65,7 @@ Let us create a third room:
 createRoom("garage", {
   desc:'An empty garage.',
   south:new Exit('kitchen'),
-});
+})
 ```
 
 We now want an exit from the kitchen to the garage. We will have it locked, to illustrate how that is done. Exits are not saved when the user saves the game, so we do not set the exit itself to be locked, but instead a flag on the room.
@@ -77,9 +77,9 @@ createRoom("kitchen", {
   north:new Exit("garage"),
   exit_locked_north:true,
   afterEnterFirst:function() {
-    msg("A fresh smell here!");
+    msg("A fresh smell here!")
   }
-});
+})
 ```
 
 The exit will sometimes be locked and sometimes unlocked. For now, just try changing the "locked" attribute between `true` and `false` to confirm it works - we will look at unlocking it in the game later.
