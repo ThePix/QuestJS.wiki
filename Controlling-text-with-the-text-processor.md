@@ -164,7 +164,7 @@ Is the player exactly forty? {if:player:age:40:yes:no}
 
 The `ifNot` directive is the same, but works in reverse.
 
-If the attribute is a function, the function will be called, with the text processor parameters, and the resultant value used for comparison. This contrived example is from the unit tests.
+If the attribute is a function, the function will be called, with the text processor parameters, and the resultant value used for comparison (if the result is an object, its name will be used). This contrived example is from the unit tests.
 
 ```
   player.tpTest2 = function(params) { return 2 * params.val }
