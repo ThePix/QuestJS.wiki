@@ -1,6 +1,6 @@
 These directives change the content of the text depending on the state of the game world. Probably the most important use is to make descriptions dynamic. The dog might be yapping one time, or chasing his tail another time or sniffing the strange object. The warning light might be yellow or red or off. There might be a hole in the wall after the explosion.
 
-Most of them will take the name of an object as a parameter, but you can also use "player" and "here" to represent the player object and the current location, whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
+Most of them will take the name of an object as a parameter, but you can also use "player", "here" or "settings" to represent the player object, the current location or the settings object, whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
 Be careful of punctuation and spaces. You want you text to look right in every eventuality.
 
@@ -62,7 +62,7 @@ To show an attribute, use `show`. You then need the object, then the attribute n
 You have {show:player:hitpoints} hit points.
 ```
 
-You can actually omit the "show", and for compatibility with Quest 5, if "show" is omitted, you can use a dot to separate the object name and attribute name, so these will give the same result as the above:
+You can actually omit the "show", and for compatibility with Quest 5, if "show" is omitted, you can use a dot to separate the object name and attribute name, however, some new features may not work so if you are creating a string from scratch use "show". Nevertheless, these will give the same result as the above:
 
 ```
 You have {player:hitpoints} hit points.
