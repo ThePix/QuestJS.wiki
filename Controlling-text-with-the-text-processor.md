@@ -87,7 +87,14 @@ You have {player:hitpoints} hit points.
 You have {player.hitpoints} hit points.
 ```
 
-If the attribute is a function, it should return a string; the function will be called and the resultant string inserted into the text.
+If the attribute is a function, it should return a string; the function will be called, with the text processor parameters, and the resultant string inserted into the text. This contrived example is from the unit tests.
+
+```
+  player.tpTest1 = function(params) { return lang.toWords(2 * params.val) }
+  processText("Simple text: {show:player:tpTest1}", {val:8})
+
+-> "Simple text: sixteen"
+```
 
 
 ### number and ordinal
@@ -156,6 +163,16 @@ Is the player exactly forty? {if:player:age:40:yes:no}
 ```
 
 The `ifNot` directive is the same, but works in reverse.
+
+If the attribute is a function, the function will be called, with the text processor parameters, and the resultant value used for comparison. This contrived example is from the unit tests.
+
+```
+  player.tpTest2 = function(params) { return 2 * params.val }
+  "Simple text: {if:player:tpTest2:16:yes:no}", {val:8})
+
+-> "Simple text: yes"
+```
+
 
 _NOTE: When using with numbers and strings, you need to be certain these attributes exist. If you are thinking the attribute should be a number or string, but in fact it does not exist, Quest will assume if is a Boolean, and take the `false` value, which will almost certainly be wrong. In the above example, if there is no `player.age` attribute, Quest will output "Is the player exactly forty? yes"._
 
