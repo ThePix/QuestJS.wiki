@@ -1,7 +1,8 @@
-
-These directives change the content of the text depending on the state of the game world.
+These directives change the content of the text depending on the state of the game world. Probably the most important use is to make descriptions dynamic. The dog might be yapping one time, or chasing his tail another time or sniffing the strange object. The warning light might be yellow or red or off. There might be a hole in the wall after the explosion.
 
 Most of them will take the name of an object as a parameter, but you can also use "player" and "here" to represent the player object and the current location, whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
+
+Be careful of punctuation and spaces. You want you text to look right in every eventuality.
 
 
 ### dateTime
@@ -12,9 +13,11 @@ Use `dateTime` to display the current in-game date and time. The format is set i
 ### random
 
 The `random` directive will show one of the following options, picked at random:
+
 ```
-{random:one:two:three}
+There is a small dog here. {random:It is chasing its tail:It is yapping at nothing:It is looking at you strangely}.
 ```
+
 As with Quest 5, The text processor is invoked when text is printed to screen and this means random text will be randomised every time it is printed. That is good if you want some random event to add interest, but not so good if the ball has a random colour each time the player looks at it. In the latter situation, you should invoke the text processor when the item is created, with the `processText` function. This example shows how you could set the examine attribute of a ball:
 
 ```javascript
@@ -25,39 +28,12 @@ createItem("ball", TAKEABLE(), {
 ```
 
 
-### exits and objects and rooms
-
-There are a number of directives that are designed to be used with the room template. This is how Quest decides the format for a room description. This is the default, an array of four strings, giving four paragraphs in the description.
-
-```javascript
-  roomTemplate:[
-    "#{cap:{hereName}}",
-    "{terse:{hereDesc}}",
-    "{objectsHere:You can see {objects} here.}",
-    "{exitsHere:You can go {exits}.}",
-  ],
-```
-
-The first line uses `hereName` to get the name of the current room (with "the" added if not flagged as a proper name). The `cap` directive makes it start with a capital letter. The # at the start of the line makes it into a heading (and is not actually a feature of the text processor).
-
-The second line is the room description, using `hereDesc`, together with `terse` so the description is omitted in TERSE mode.
-
-The third line lists the items here. The `objectsHere` directive means that if no objects are here this will not appear. The fourth line does the same for exits.
-
-This offers a lot of flexibility. Here is an alternative version that puts everything in a single paragraph.
-
-```javascript
-  roomTemplate:[
-    "You are in {hereName}. {terse:{hereDesc}} {objectsHere:You can see {objects} here.} {exitsHere:You can go {exits}.}",
-  ],
-```
-
 
 ### once and notOnce
 
 Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notOnce" is used, the text is only seen after the first time.
 
-Yu need to be a little bit careful with spaces with these and other directives that are shown conditionally (the various `if` directives are similar). You need to consider what spaces will be required in either situation. Usually it is best to have a space inside the text directive, at the start of the text, as indicated below.
+You need to be a little bit careful with spaces with these and other directives that are shown conditionally (the various `if` directives are similar). You need to consider what spaces will be required in either situation. Usually it is best to have a space inside the text directive, at the start of the text, as indicated below.
 
 ```
 The room is a mess.{once: That is a surprise!} Clothing is strewn all around.
@@ -67,6 +43,12 @@ If the text is used, there will be a space before it and after it. If the text i
 
 ```
 The room is a mess{once:, which is a surprise}. Clothing is strewn all around.
+```
+
+You can add a further option will be used if the first string is not.
+
+```
+The room looks incredible! {once:It blows your mind:Been there, done that}.
 ```
 
 You can use `notfirst` as synonym, to ease conversion from Quest 5.
@@ -212,3 +194,30 @@ You see {$:12}
 ```
 
 
+
+### exits and objects and rooms
+
+There are a number of directives that are designed to be used with the room template. This is how Quest decides the format for a room description. This is the default, an array of four strings, giving four paragraphs in the description.
+
+```javascript
+  roomTemplate:[
+    "#{cap:{hereName}}",
+    "{terse:{hereDesc}}",
+    "{objectsHere:You can see {objects} here.}",
+    "{exitsHere:You can go {exits}.}",
+  ],
+```
+
+The first line uses `hereName` to get the name of the current room (with "the" added if not flagged as a proper name). The `cap` directive makes it start with a capital letter. The # at the start of the line makes it into a heading (and is not actually a feature of the text processor).
+
+The second line is the room description, using `hereDesc`, together with `terse` so the description is omitted in TERSE mode.
+
+The third line lists the items here. The `objectsHere` directive means that if no objects are here this will not appear. The fourth line does the same for exits.
+
+This offers a lot of flexibility. Here is an alternative version that puts everything in a single paragraph.
+
+```javascript
+  roomTemplate:[
+    "You are in {hereName}. {terse:{hereDesc}} {objectsHere:You can see {objects} here.} {exitsHere:You can go {exits}.}",
+  ],
+```
