@@ -48,9 +48,9 @@ If the exit can never be used - it is just decoration or leads off-scene - use `
   south:new Exit("_", {use:util.cannotUse, msg:'It is generally a bad idea to go into air locks.'}),
 ```
 
-If you write your own `use` function, it should take the character and the direction as parameters, and return `true` if the character moves, `false` otherwise. In addition, you can access the exit itself (and so any attributes of it) using `this`.
+If you write your own `use` function, it should take the character as a parameter, and return `true` if the character moves, `false` otherwise. In addition, you can access the exit itself (and so any attributes of it) using `this`.
 
-Depending on what you have in your game, the function should be able to handle NPCs as well as the player, should check the character is able to move (with "testMobility"), possibly check if the door is locked and check any object restricting go on the "onGoCheckList".
+Depending on what you have in your game, the function should be able to handle NPCs as well as the player, should check the character is able to move (with "testMobility"), possibly check if the door is locked and check any carried object that has a "testCarry" function.
 
 ### `simpleUse`
 
@@ -60,14 +60,8 @@ Here are two examples. The first checks a couple of situations where the exit ca
 
 ```javascript
   west:new Exit("ballroom_hall", {simpleUse:function(char) {
-    if (w.ballroom.state === 1) {
-      msg("You wonder if you can slip out unnoticed. Probably not.")
-      return false
-    }
-    if (w.ballroom.state === 2) {
-      msg("The door is locked.")
-      return false
-    }
+    if (w.ballroom.state === 1) return falsemsg("You wonder if you can slip out unnoticed. Probably not.")
+    if (w.ballroom.state === 2) return falsemsg("The door is locked.")
     return util.defaultSimpleExitUse(char, this)
   }}),
 
@@ -152,29 +146,6 @@ util.defaultSimpleExitUse = function(char, dir, exit) {
 
 # Other attributes on the Exit
 
-### `restrictions`
-
-A further alternative to `use` is `restrictions`, an array of conditions and messages. Consider the west exit above - we are checking a couple of situations; if either apply, w give a message and the move fails. This is pretty common, so you can put the restrictions into an array.
-
-Each element has a "condition" function and a "msg" string.
-
-```
-  west:new Exit("ballroom_hall", {restrictions:[
-    {
-      condition:function() { return w.ballroom.state !== 1 },
-      msg:"You wonder if you can slip out unnoticed. Probably not.",
-    },
-    {
-      condition:function() { return w.ballroom.state !== 2 },
-      msg:"The door is locked.",
-    },
-  ]}),
-```
-
-Note that the conditions should return `true` if the exit can be used, so the test is inverted here compared to the earlier example.
-
-Note that the exit will already have checked "testMoveRestrictions" on the character and the standard lock situation (the example above uses a custom lock, as there is no key).
-
 ### `door` and `doorName`
 
 Used by the `useWithDoor` function.
@@ -243,7 +214,7 @@ createRoom("practice_room", {
 
 Use to set an exit to be hidden. Works just like exit_locked_[dir].
 
-### finndExit(dest)
+### findExit(dest)
 
 Will get the exit on this room that goes to the given destination, or `null` otherwise.
 
