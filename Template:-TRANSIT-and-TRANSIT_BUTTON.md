@@ -146,7 +146,7 @@ If you need to set the transit yourself (i.e., other than the player pressing th
 w.lift.setTransitDest('first_floor_lobby')
 ```
 
-To get the current destination, use "getTransitDestLocation"; for the associated button, use "getTransitDestButton"; to determine if it is currently here, use "isTransitHere".
+To get the current destination, use "getTransitDestLocation"; for the associated button, use "getTransitDestButton"; to determine if it is currently here, use "isTransitHere", with the character as a parameter.
 
 ### Rooms inside the transit
 
