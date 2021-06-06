@@ -162,3 +162,7 @@ The "onTransitMove(toLoc, fromLoc)" event will be called on the location when it
 The transit system lends itself well to building a modular adventure, in which new regions are added at a later date and/or created by other authors.
 
 Each region would be defined in its own file (or set of files), and would include the button for the transit. Adding the file to the list of files in settings.js will add it to the game world. Because of the way games are saved during play, your players will be able to access the new region with characters that have already explored the earlier regions. Just head to the transit system; the new button will be there and useable.
+
+### Other Attributes
+
+Be aware that the transit location has its own "beforeEnter" and "templatePostLoad" functions, while the buttons have "push" functions, but otherwise you can set your own custom functions as with any ordinary location, item or exit.
