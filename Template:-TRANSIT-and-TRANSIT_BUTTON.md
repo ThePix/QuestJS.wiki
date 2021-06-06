@@ -39,7 +39,7 @@ The "currentButtonName" is used to track the current situation of the transit lo
 
 You can set a button to be locked (`locked:true`), and when the player tries to use it the "transitLocked" attribute gets displayed.
 
-Alternatively, give a button a testTransitButtonRestrictions function. If the button can be used, it should return `true`. otherwise it should print a message and return `false`.
+Alternatively, give a button a "testTransitButton" function. If the button can be used, it should return `true`. otherwise it should print a message and return `false`.
 
 ### Buttons in a loop
 
@@ -138,14 +138,15 @@ createRoom("bus", TRANSIT("east"), {
 ```
 An alternative way to restrict access to the bus would be to have a script on the exit leading to it do the job. You would need to do that on every exit that goes to the bus.
 
-### Setting the destination in code
+### Setting and getting the destination in code
 
-If you need to set the transit yourself (i.e., other than the player pressing the button, use `setdest`, with the name of the location to go to. Events will not be run and no messages will appear. It will not check if this is a legitimate destination or not.
+If you need to set the transit yourself (i.e., other than the player pressing the button, use `setTransitdest`, with the name of the location to go to. Events will not be run and no messages will appear. It will not check if this is a legitimate destination or not.
 
 ```
-w.lift.setDest('first_floor_lobby')
+w.lift.setTransitDest('first_floor_lobby')
 ```
 
+To get the current destination, use "getTransitDestLocation"; for the associated button, use "getTransitDestButton"; to determine if it is currently here, use "isTransitHere".
 
 ### Rooms inside the transit
 
@@ -155,7 +156,7 @@ That said, by default this is not possible if you are using the built-in map sys
 
 ### Events
 
-The "onTransitMove(toLoc, fromLoc)" event will be called on the location when it moves.
+The "afterTransitMove(toLoc, fromLoc)" event will be called on the location when it moves.
 
 ### A Modular Game
 
@@ -165,4 +166,4 @@ Each region would be defined in its own file (or set of files), and would includ
 
 ### Other Attributes
 
-Be aware that the transit location has its own "beforeEnter" and "templatePostLoad" functions, while the buttons have "push" functions, but otherwise you can set your own custom functions as with any ordinary location, item or exit.
+Be aware that the transit location has its own "beforeEnter" and "templatePostLoad" functions, while the buttons have "push" functions. The location also has a number of custom functions, but all have "transit" in the name. You are otherwise free to add your own custom functions as with any ordinary location, item or exit.
