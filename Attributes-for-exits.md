@@ -59,7 +59,7 @@ However, you can let the default handle all that, and just jump in at this point
 Here are two examples. The first checks a couple of situations where the exit cannot be used, and just prints a message and returns false. If the exit can be used, the default function is used to sort it all out. The second prints a message depending on the current situation, but then - to avoid the default message - moves the player itself.
 
 ```javascript
-  west:new Exit("ballroom_hall", {simpleUse:function(char, dir) {
+  west:new Exit("ballroom_hall", {simpleUse:function(char) {
     if (w.ballroom.state === 1) {
       msg("You wonder if you can slip out unnoticed. Probably not.")
       return false
@@ -71,7 +71,7 @@ Here are two examples. The first checks a couple of situations where the exit ca
     return util.defaultSimpleExitUse(char, this)
   }}),
 
-  east:new Exit("library", {simpleUse:function(char, dir) {
+  east:new Exit("library", {simpleUse:function(char) {
     char.msg(lang.stop_posture(char))
     if (w.ballroom.state === 1) {
       msg("You slip out the door to the library quietly.")
@@ -87,7 +87,7 @@ Here are two examples. The first checks a couple of situations where the exit ca
 The `util.defaultSimpleExitUse` function expects the exit as the second parameter, but you can fool into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of something else. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it passes a dictionary masquerading as an exit. This needs three entries; two strings, "dest" and "dir", and an object "origin".
 
 ```
-  east:new Exit("_", {simpleUse:function(char, dir) {
+  east:new Exit("_", {simpleUse:function(char) {
     if (!w.room_big.accessedFrom) w.room_big.accessedFrom = 'gallery_south'
     const dest = w.room_big.accessedFrom === 'gallery' ? w.room_big : w.room_small
     return util.defaultSimpleExitUse(char, {name:dest, origin:this.origin, dir:this.dir})
