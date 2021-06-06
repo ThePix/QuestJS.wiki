@@ -51,7 +51,9 @@ You can add a further option will be used if the first string is not.
 The room looks incredible! {once:It blows your mind:Been there, done that}.
 ```
 
-You can use `notfirst` as synonym, to ease conversion from Quest 5.
+You can use `notfirst` as synonym, to ease conversion from Quest 5. You might also want to look at the various functions that fire when a room is entered, described [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms#beforeenter-beforefirstenter-afterenter-afterfirstenter-afterexit). For text that is just seen once, but could be in any of several descriptions, consider a custom directive, as shown [here](https://github.com/ThePix/QuestJS/wiki/Custom-Text-Processor-Directives).
+
+_It is bad practice to put anything important in text that will only be seen once, as users can miss it, and then have no opportunity to find it again._
 
 
 ### show
