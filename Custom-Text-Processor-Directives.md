@@ -49,6 +49,28 @@ tp.addDirective("hourglass", function(arr, params) {
 
 Whether this is actually easier is debatable...
 
+### Extended "once"
+
+The standard text processor has a "once" command that ensures a section of text is only seen one time, but is limited to be used in just one string. What if you want the text to be only seen once, but it could be embedded in several strings? Let us suppose a section of your game has some introductory text, but the player might first arrive in any of four different locations. One way to handle this is with a custom directive.
+
+Here is an example. We need to save a flag on one of the rooms, it does not matter which. If the flag is already `true`, just return an empty string. Otherwise, set the flag, and return the introductory text.
+
+```javascript
+tp.addDirective("greenhouseIntro", function(arr, params) {
+  if (w.greenhouse_west.seenFlag) return ''
+  w.greenhouse_west.seenFlag = true
+  return 'Just for a moment, you think you are outside - all you can see is trees, bushes and plants. But no, above there is a roof, and walls can be seen all around you; this is a greenhouse. '
+})
+```
+
+Each description then needs the directive at the start:
+
+```javascript
+  desc:"{greenhouseIntro}You are stood on a catwalk that skirts the north side of the great greenhouse. Even from here, the huge oak tree towers over you.",
+```
+
+_It is bad practice to put anything important in text that will only be seen once, as users can miss it, and then have no opportunity to see it again._
+
 ### The parameters
 
 In addition to any parameters you send, params will also contain:
