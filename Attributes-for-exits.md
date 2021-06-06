@@ -86,7 +86,7 @@ Here are two examples. The first checks a couple of situations where the exit ca
 
 The `util.defaultSimpleExitUse` function expects the exit as the second parameter, but you can fool into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of something else. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it passes a dictionary masquerading as an exit. This needs three entries; two strings, "dest" and "dir", and an object "origin".
 
-```
+```javascript
   east:new Exit("_", {simpleUse:function(char) {
     if (!w.room_big.accessedFrom) w.room_big.accessedFrom = 'gallery_south'
     const dest = w.room_big.accessedFrom === 'gallery' ? w.room_big : w.room_small
@@ -94,6 +94,20 @@ The `util.defaultSimpleExitUse` function expects the exit as the second paramete
   }}),
 ```
 
+This example tests a condition. If false, it subverts the system to send the player to a different location.
+
+```javascript
+  in:new Exit('lift', {
+    alsoDir:['southeast'],
+    msg:'She steps into the lift.',
+    simpleUse:function(char) {
+      if (w.lift.getTransitDestLocation() !== this.origin) {
+        return util.defaultSimpleExitUse(char, {name:'lift_shaft', origin:this.origin, dir:this.dir, msg:"She heads through the doorway."})
+      }
+      return util.defaultSimpleExitUse(char, this)
+    },
+  }),
+```
 
 
 # Messages When Exits Are Used
