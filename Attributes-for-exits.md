@@ -68,7 +68,7 @@ Here are two examples. The first checks a couple of situations where the exit ca
       msg("The door is locked.")
       return false
     }
-    return util.defaultSimpleExitUse(char, dir, this)
+    return util.defaultSimpleExitUse(char, this)
   }}),
 
   east:new Exit("library", {simpleUse:function(char, dir) {
@@ -84,13 +84,13 @@ Here are two examples. The first checks a couple of situations where the exit ca
   }}),
 ```
 
-The `util.defaultSimpleExitUse` function expects the exit as trhe third parameter, but you can fool into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of something else. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it passes a dictionary masquerading as an exit. This needs three entries; two strings, "dest" and "dir", and an object "origin".
+The `util.defaultSimpleExitUse` function expects the exit as the second parameter, but you can fool into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of something else. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it passes a dictionary masquerading as an exit. This needs three entries; two strings, "dest" and "dir", and an object "origin".
 
 ```
   east:new Exit("_", {simpleUse:function(char, dir) {
     if (!w.room_big.accessedFrom) w.room_big.accessedFrom = 'gallery_south'
     const dest = w.room_big.accessedFrom === 'gallery' ? w.room_big : w.room_small
-    return util.defaultSimpleExitUse(char, dir, {name:dest, origin:this.origin, dir:this.dir})
+    return util.defaultSimpleExitUse(char, {name:dest, origin:this.origin, dir:this.dir})
   }}),
 ```
 
