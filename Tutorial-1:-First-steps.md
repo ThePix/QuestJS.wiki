@@ -58,7 +58,7 @@ There is a lot of punctuation in JavaScript and we need to get it right. We will
 
 The `createItem` function (and the `createRoom`function`) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built-in dictionary using "PLAYER()", and then our own dictionary, which starts and ends with curly braces:
 
-Perhaps worth pointing out at this point that strings in JavaScript can use either single or double quotes, but you need the same at each end!
+> It is worth pointing out at this point that strings in JavaScript can use either single or double quotes, but you need the same at each end! This means you can use single quotes in a string delineated by double quotes, and vice versa. You can also use backticks to delimit strings; they work slightly differently, but you will probably not notice!
 
 > You might also be wondering what a dictionary is. A dictionary is a collection of values, where each value is accessed through a key. If you think about a real-world dictionary, the values are all the definitions. The words are the keys. To find a value, the definition of a word, you use the key, i.e., look up the word. So in computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 - and indeed any interactive fiction system, I would guess.
 
