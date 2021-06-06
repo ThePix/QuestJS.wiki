@@ -41,27 +41,7 @@ You can set a button to be locked (`locked:true`), and when the player tries to 
 
 Alternatively, give a button a "testTransitButton" function. If the button can be used, it should return `true`. otherwise it should print a message and return `false`.
 
-### Buttons in a loop
 
-As the buttons are very similar, you might want to create them in a loop. That is, you set up a list that you iterate through using a `for` loop, and create a button for each entry.
-
-This example sets up two list, the first is the name of the destinations on each floor. The second is the alias - what the player will see. Then there is the loop, which runs createItem for each entry. It counts down so the buttons appear in the side pane highest at the top.
-
-```
-const liftDests = ['lobby', 'shops', 'entertainment', 'sun deck']
-const liftDestNames = ['Lobby', 'Shopping', 'Entertainment', 'Sun Deck']
-
-for (let i = liftDests.length-1; i >= 0; i--) {
-  createItem("button_" + (i+1), TRANSIT_BUTTON("elevator"), {
-    alias:"Button: " + (i+1) + ' (' + liftDestNames[i] + ')',
-    examine:"A button with the number " + (i+1) + " on it.",
-    transitDest:liftDests[i],
-    title:'Deck ' + (i+1) + ': ' + liftDestNames[i],
-    transitAlreadyHere:"You press the button; nothing happens.",
-    transitGoToDest:"You press the button; the door closes ...",
-  })
-}
-```
 
 
 ### `transitDest` text processor directive
@@ -167,3 +147,65 @@ Each region would be defined in its own file (or set of files), and would includ
 ### Other Attributes
 
 Be aware that the transit location has its own "beforeEnter" and "templatePostLoad" functions, while the buttons have "push" functions. The location also has a number of custom functions, but all have "transit" in the name. You are otherwise free to add your own custom functions as with any ordinary location, item or exit.
+
+
+### Advanced Coding...
+
+If you are feeling adventurous...
+
+An advantage of these techniques is that if decide you want to set up the lift differently, you should just have to make a single change, rather than changing each and every button or exit. Of course, if you only have two, it may not be worth it.
+
+#### Buttons in a loop
+
+As the buttons are very similar, you might want to create them in a loop. That is, you set up a list that you iterate through using a `for` loop, and create a button for each entry.
+
+This example sets up two list, the first is the name of the destinations on each floor. The second is the alias - what the player will see. Then there is the loop, which runs createItem for each entry. It counts down so the buttons appear in the side pane highest at the top.
+
+```javascript
+const liftDests = ['lobby', 'shops', 'entertainment', 'sun deck']
+const liftDestNames = ['Lobby', 'Shopping', 'Entertainment', 'Sun Deck']
+
+for (let i = liftDests.length-1; i >= 0; i--) {
+  createItem("button_" + (i+1), TRANSIT_BUTTON("elevator"), {
+    alias:"Button: " + (i+1) + ' (' + liftDestNames[i] + ')',
+    examine:"A button with the number " + (i+1) + " on it.",
+    transitDest:liftDests[i],
+    title:'Deck ' + (i+1) + ': ' + liftDestNames[i],
+    transitAlreadyHere:"You press the button; nothing happens.",
+    transitGoToDest:"You press the button; the door closes ...",
+  })
+}
+```
+
+#### Exits with a sub-class
+
+If the exits going into the lift all do something odd, but the same thing, you could create a new class that extends the existing `Exit` class. A good example would be if you only want the lift useable if on the right floor.
+
+The `extends` keyword tells JavaScript this is a new class, but it gets all the built-in stuff from `Exit`. The "constructor" function is a special one because it is called when the thing is created, specicially when `new` is used. And th first thing it does is call `super`, another special function, which indicates the constructor in the original class. In this case, we are sending the destination of the exit, which is the same for all these exits. We then set some other attributes.
+
+```javascript
+class LiftExit extends Exit {
+  constructor() {
+    super("lift")
+    this.alsoDir = ['southeast']
+    this.msg = 'She steps into the lift.'
+  }
+
+  simpleUse(char) {
+    log('here')
+    if (w.lift.getTransitDestLocation() !== this.origin) {
+      msg("The door is locked.")
+      return false
+    }
+    return util.defaultSimpleExitUse(char, this)
+  }
+}
+```
+
+The other function here is simpleUse. Note that function definitions are slightly different inside a class definition - they do not use the function keyword; it is implicit.
+
+To create an exit to the lift for a location, we just do this:
+
+```
+  in:new LiftExit(),
+```
