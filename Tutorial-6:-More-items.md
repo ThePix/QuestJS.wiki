@@ -64,7 +64,7 @@ createItem("torch", TAKEABLE(), SWITCHABLE(false, 'providing light'), {
 
 > The `+=` operator adds the value on the right to that on the left. `x += 4` is actually the same as `x = x + 4`, but less typing. You can use `++` to increase a number by 1 and `--` to decrease it by 1,
 
-The "eventIsActive" function is how Quest decides if the turnscript should run. We want it to run if the torch is on, so we just return the value of the "switchedon" attribute. The "eventPeriod" attribute makes the script run every turn (if it was 3, it would run every three turns).
+The "eventIsActive" function is how Quest decides if the turnscript should run. We want it to run if the torch is on, so we just return the value of the "switchedon" attribute. The "eventPeriod" attribute makes the script run every turn (if it was 3, it would run every three turns). Set it to `false` - or just leave it out - and the event becomes a one-off; it will fire once only.
 
 The "eventScript" function is the actual turnscript. The first line reduces the power by 1. Then we check the value and react accordingly. If the power is getting low, we give a warning. If it gets to zero, a message and turn off the torch.
 
