@@ -59,7 +59,10 @@ There are five attributes for rooms that can be given scripts that will run as t
   afterFirstEnter
 ```
 
-Let us create a third room:
+
+### A Third Room
+
+Let us create a garage:
 
 ```javascript
 createRoom("garage", {
