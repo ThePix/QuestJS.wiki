@@ -4,6 +4,9 @@ So we want a battery charger in the garage, and we want the player to CHARGE BAT
 
 There are two parts to this. First the command, and then the response for the torch.
 
+
+### The Command
+
 The code for the command looks like this:
 
 ```javascript
@@ -37,6 +40,8 @@ commands.unshift(new Cmd('EgCharge', {
 ```
 
 This needs to go in the "code.js" file (I suggest keeping commands together, either at the top or bottom of the file; it just makes it easier to find them when your game gets big).
+
+### The Response
 
 So now we should be able to type CHARGE TORCH, but it will say it cannot be charged. We need to go to the torch and give it its own charge response. We can add this after the "power" attribute (and I am only showing the torch from there downwards):
 
@@ -74,12 +79,12 @@ commands.unshift(new Cmd('EgCharge', {
 }))
 ```
 
-And here. Now we need to use the "options" parameter that Quest will send. This is a dictionary with various attributes we can access, though all we do here is pass it to the `msg` function for the text processor.
+And also in the response. Now we need to use the "options" parameter that Quest will send. This is a dictionary with various attributes we can access, the important ones being "char", the character doing it, and "item" the object being manipulated.
 
 ```javascript
     power:3,
     charge:function(options) {
-      if (player.loc != "garage") {
+      if (options.char.loc != "garage") {
         msg("There is nothing to charge the torch with here.");
         return false;
       }
