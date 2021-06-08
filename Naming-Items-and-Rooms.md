@@ -168,6 +168,8 @@ lang.pronouns.massnoun
 
 If `item` is set to be female, for instance, `item.pronouns.subjective` will be "she". You can use "massnoun" for underwear, and "plural" for pants, for example.
 
+The "pronouns" attribute does not get saved when the user saves her game. If this attribute changes during play for an object, you will need to ensure it gets saved in some way and then reset when the game is loaded. An example can be seen [here](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes).
+
 
 ### Name Modifiers
 
