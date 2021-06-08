@@ -54,7 +54,23 @@ NOTE: When an object is retrieved, its existing attributes are removed, except t
 
 # Customising for other attributes
 
-If an object has a "preSave" function, this will be called before hand, and you could use that to create a new string attribute encoding another data type. The "postLoad" function, called after loading, can be used to go the other way. For templates, use "templatePreSave" and "templatePostLoad". This should call preSave and postLoad respectively. This means that a template can be customised but still allow authors to add their own customisation. Note that we need to be careful that templates with "templatePreSave" are not combined in one item - if they are, only one "templatePreSave" will apply. Currently ROOM, COUNTABLE and NPC are the only templates that do this.
+If an object has a "beforeSave" function, this will be called before hand, and you could use that to create a new string attribute encoding another data type. The "afterLoad" function, called after loading, can be used to go the other way.
+
+Here is an example that shows when this might be useful. The scenario here is the player has planted one or more seeds, and waiting for something to grow. The alias and pronouns can therefore changing, depending on the number and progress in the plant's lifecycle - how that is done is, we will assume, handled elsewhere. The pronouns will not get saved and the alias has some special considerations, so after the item is loaded, the custom "afterLoad" function sets them up correctly, based on attributes that _are_ saved.
+
+```
+createItem("growing_plant", {
+  simpleIsAtLoc:function(loc) { return loc === 'greenhouse' && this.seedsPlanted > 0 && this.growthTime > 0 },
+  seedsPlanted:0,
+  growthTime:0,
+  afterLoad:function() {
+    this.pronouns = this.seedsPlanted === 1 ? lang.pronouns.thirdperson  : lang.pronouns.plural
+    this.setAlias(this.growthTime < 4 ? 'shoot' : (this.growthTime < 9 ? 'seedling' : 'plant'))
+  },
+})
+```
+
+For templates, use "beforeSaveForTemplate" and "afterLoadForTemplate". This should call "beforeSave" and "afterLoad" respectively. This means that a template can be customised but still allow authors to add their own customisation. Note that we need to be careful that two templates with "beforeSaveForTemplate" or with "afterLoadForTemplate" are not combined in one item - if they are, only one will apply (the solution is to create a new function that combines both). Currently ROOM, COUNTABLE and NPC are the only templates that do this.
 
 
 # New items
