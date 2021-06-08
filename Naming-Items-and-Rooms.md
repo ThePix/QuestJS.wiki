@@ -131,11 +131,11 @@ parser.itemSetup = function(item) {
 
 ### Other attributes
 
-The "pluralAlias" attribute is only used by COUNTABLE items, but could potentially also be used for others where there might be more than one and they are grouped together. It will be set by default, and Quest will take a guess at what it should be, but you might want to check (for example, it will guess the plural of platypus is platypi, when obviously it is platypodes). You only need to use it if your object has an unusual plural form and might be referred to in the plural. One way to check is to type directly into the developer console (press F12 to see). If your item is called "platypus, type: `w.platypus.pluralAlias`.
+The **"pluralAlias"** attribute is only used by COUNTABLE items, but could potentially also be used for others where there might be more than one and they are grouped together. It will be set by default, and Quest will take a guess at what it should be, but you might want to check (for example, it will guess the plural of platypus is platypi, when obviously it is platypodes). You only need to use it if your object has an unusual plural form and might be referred to in the plural. One way to check is to type directly into the developer console (press F12 to see). If your item is called "platypus, type: `w.platypus.pluralAlias`.
 
-The "properName" attribute is a Boolean that should be set to true if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you can set yourself to override. You might need to set it if the alias changes too.
+The **"properName"** attribute is a Boolean that should be set to true if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you can set yourself to override. You might need to set it if the alias changes too.
 
-The "indefArticle" and "defArticle" attributes can be used this to override how Quest adds "a" or "the" to an item respectively. By default, for the indefinite article, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise. For the definite article, "the" is added unless it is a "properName".
+The **"indefArticle"** and **"defArticle"** attributes can be used this to override how Quest adds "a" or "the" to an item respectively. By default, for the indefinite article, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise. For the definite article, "the" is added unless it is a "properName".
 
 This example will have Quest use "an hourglass" rather than "a hourglass".
 
