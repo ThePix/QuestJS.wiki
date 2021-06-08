@@ -33,7 +33,7 @@ When considering how we use attributes it can be useful to split up how we set t
 
 # Setters
 
-There are some odd situations that arise with regards to naming, and in these cases it is helpful to know a bit more. The most obvious is names with unusual characters - and even a hyphen counts as unusual here.
+There are some odd situations that arise with regards to naming, and in these cases it is helpful to know a bit more about the attributes involved. The most obvious is names with unusual characters - and even a hyphen counts as unusual here.
 
 ```javascript
 createItem("ninty_degree_angle", TAKEABLE(), { 
@@ -51,36 +51,26 @@ In this case the name in the side pane will be derived from the alias, rather th
   },
 ```
 
-The alias cannot be set dynamically, in part because the parser has it check it frequently. You can change whenever you like, but you should use the "setAlias" function to ensure other attributes relating to the parser are set correctly. 
-
-This example gives the mysterious man a new alias once his name is known. You can add a second parameter, the list alias, if required.
-
-```javascript
-w.mysterious_man.setAlias("Kyle")
-```
-
-I would strongly advise setting up synonyms so the parser will recognise the item regardless of whether the user types the old and new name.
-
 ### Synonyms
 
 It is important in a parser game that we set up each item to maximise the chances of the parser matching the item to what the user typed. The alias is the starting point, but there are two further attributes we can use.
 
-The "parserAltNames" attribute is a list of alternative names the parser can use to match against. 
+The "synonyms" attribute is a list of alternative names the parser can use to match against. 
 
 ```javascript
-parserAltNames:['torch'],
+synonyms:['torch'],
 ```
 
 The is equivalent to the "alt" attribute in Quest 5.
 
-The "regex" attribute is a [regular expression](Regular-Expressions) allowing alternative names to be matched. A couple of examples; note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
+The "regex" attribute is a [regular expression](Regular-Expressions) allowing alternative names to be matched. A couple of examples are given. Note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
 
 ```javascript
 regex:/^(me|myself|player)$/,
 regex:/^(shoe|boot)s?$/,
 ```
 
-The parser will consider a match with the "regex" or the "alias" or a "parserAltNames" to be good. Otherwise a _partial_ match with the "alias" or "parserAltNames" will be taken as a lesser match (i.e., having a lower score, so less likely to be picked).
+The parser will consider a match with the "regex" or the "alias" or a string in "synonyms" to be good. Otherwise a _partial_ match with the "alias" or "synonyms" will be taken as a lesser match (i.e., having a lower score, so less likely to be picked).
 
 You can also use "pattern" attribute instead of "regex". This should be a string, that will get inserted into the regex.
 
@@ -88,6 +78,25 @@ You can also use "pattern" attribute instead of "regex". This should be a string
 pattern:'me|myself|player',
 pattern:'shoe|boot',
 ```
+
+### Changing the Alias
+
+_You should never change an object's "name" attribute._
+
+The alias cannot be directly set dynamically, in part because the parser has to check it frequently. You can change whenever you like, but you should use the "setAlias" function to ensure other attributes relating to the parser are set correctly. 
+
+This example gives the mysterious man a new alias once his name is known. You can add a second parameter, a dictionary, where you can also set "listAlias", "pluralAlias" and "properNoun", as required (Quest will guess values for these based on the new alias if you choose not to).
+
+```javascript
+w.mysterious_man.setAlias("Kyle")
+```
+
+I would strongly advise setting up synonyms so the parser will recognise the item regardless of whether the user types the old and new name in `createItem`.
+
+```javascript
+synonyms:['mysterious man', 'kyle'],
+```
+
 
 ### The parser
 
@@ -122,7 +131,7 @@ parser.itemSetup = function(item) {
 
 ### Other attributes
 
-The "pluralAlias" attribute is only used by COUNTABLE items, but could potentially also be used for others where there might be more than one and they are grouped together. It will be set by default by appending an "s". You only need to use it if your object has an unusual plural form and might be referred to in the plural.
+The "pluralAlias" attribute is only used by COUNTABLE items, but could potentially also be used for others where there might be more than one and they are grouped together. It will be set by default, and Quest will take a guess at what it should be, but you might want to check (for example, it will guess the plural of platypus is platypi, when obviously it is platypodes). You only need to use it if your object has an unusual plural form and might be referred to in the plural. One way to check is to type directly into the developer console (press F12 to see). If your item is called "platypus, type: `w.platypus.pluralAlias`.
 
 The "properName" attribute is a Boolean that should be set to true if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you can set yourself to override. You might need to set it if the alias changes too.
 
