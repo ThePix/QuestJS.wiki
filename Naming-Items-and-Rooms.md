@@ -1,6 +1,6 @@
 Due to the peculiarities of the English language, and the necessity of allow for other languages too, naming items can get complicated...
 
-All things in the game world have a "name" attribute that they are identified by. Each should be unique, contain only standard letters, numbers and underscores, and not start with a number.
+All things in the game world have a "name" attribute that they are identified by. Each should be unique, contain only standard letters, numbers and underscores, and not start with a number. That might be all you need...
 
 
 # Simple names
@@ -28,12 +28,14 @@ Quest will give the dining room an alias, "dining room" by removing underscores.
 
 # Setters and Getters
 
-When considering how we use attributes it can be useful to split up how we set them and how we get them. With names there are several attributes that can be _set_ to tell Quest how to handle this object's name. We will later look at how to _get_ its name.
+When considering how we use attributes it can be useful to split up how we _set_ them and how we _get_ them. With names there are several attributes that can be _set_ to tell Quest how to handle this object's name. We will later look at how to _get_ its name.
 
 
 # Setters
 
-There are some odd situations that arise with regards to naming, and in these cases it is helpful to know a bit more about the attributes involved. The most obvious is names with unusual characters - and even a hyphen counts as unusual here.
+There are some odd situations that arise with regards to naming, and in these cases it is helpful to know a bit more about the attributes involved. These are all set to default values, so are optional, but sometimes you need the finer control.
+
+The most obvious is names with unusual characters - and even a hyphen counts as unusual here.
 
 ```javascript
 createItem("ninty_degree_angle", TAKEABLE(), { 
@@ -63,6 +65,8 @@ synonyms:['torch'],
 
 The is equivalent to the "alt" attribute in Quest 5.
 
+_Synonyms should all be lower case, even for proper nouns._
+
 The "regex" attribute is a [regular expression](Regular-Expressions) allowing alternative names to be matched. A couple of examples are given. Note `^` and `$` are used to mark the start and end. Use a vertical bar to separate options. The `?` indicates the preceding character is optional, so in the second example, the "s" at the end is optional.
 
 ```javascript
@@ -83,7 +87,7 @@ pattern:'shoe|boot',
 
 _You should never change an object's "name" attribute._
 
-The alias cannot be directly set dynamically, in part because the parser has to check it frequently. You can change whenever you like, but you should use the "setAlias" function to ensure other attributes relating to the parser are set correctly. 
+The alias should not be changed during play, as there are things set from it in the background that the parser uses. You can change whenever you like, but you should use the "setAlias" function to ensure other attributes relating to the parser are set correctly. 
 
 This example gives the mysterious man a new alias once his name is known. You can add a second parameter, a dictionary, where you can also set "listAlias", "pluralAlias" and "properNoun", as required (Quest will guess values for these based on the new alias if you choose not to).
 
@@ -133,7 +137,7 @@ parser.itemSetup = function(item) {
 
 The **"pluralAlias"** attribute is only used by COUNTABLE items, but could potentially also be used for others where there might be more than one and they are grouped together. It will be set by default, and Quest will take a guess at what it should be, but you might want to check (for example, it will guess the plural of platypus is platypi, when obviously it is platypodes). You only need to use it if your object has an unusual plural form and might be referred to in the plural. One way to check is to type directly into the developer console (press F12 to see). If your item is called "platypus, type: `w.platypus.pluralAlias`.
 
-The **"properName"** attribute is a Boolean that should be set to true if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you can set yourself to override. You might need to set it if the alias changes too.
+The **"properName"** attribute is a Boolean that should be set to true if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you can set yourself to override. You might need to set it if the alias changes too (but again, Quest will take a guess about that).
 
 The **"indefArticle"** and **"defArticle"** attributes can be used this to override how Quest adds "a" or "the" to an item respectively. By default, for the indefinite article, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise. For the definite article, "the" is added unless it is a "properName".
 
@@ -154,7 +158,7 @@ This determines how this item is to be referred, and should be a dictionary, the
 {subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"}
 ```
 
-That said, the best way to do this is to use the built-in dictionaries (and some functions assume this is the case):
+That said, the best way to do this is to use the built-in dictionaries - and some functions assume this is the case:
 
 ```javascript
 lang.pronouns.thirdperson (the default)
@@ -209,7 +213,7 @@ If you are referring to a specific item, you know what it is, so just type the n
 msg("You pick up the boots, and stow them in your pack.")
 ```
 
-There are a lot of situations where your code could be used for any number of disparate items. If you create a new command, the user might try to use that command with the pickaxe, the boots or Kyle, and we really want the text to automatically handle that. Therefore, when you refer to a general object in text the user will see, you should either use the `lang.getName` function or a text processor directive, as this will allow Quest to decide exactly how to modify the name, based on all the attributes discussed above 
+There are a lot of situations where your code could be used for any number of disparate items. If you create a new command, the user might try to use that command with the pickaxe, the boots or Kyle, and we really want the text to automatically handle that. Therefore, when you refer to a general object in text the user will see, you should either use the `lang.getName` function or a text processor directive, as this will allow Quest to decide exactly how to modify the name, based on all the attributes discussed above.
 
 
 ### lang.getName
@@ -239,9 +243,17 @@ msg("You pick up " + lang.getName(item, {article:DEFINITE}) + ", and stow " + it
 A better way - in my opinion - is to use the [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms)). Again we add a set of options in a dictionary as a second parameter, but this time to the `msg` function.
 
 ```
-msg("You pick up {nm:itm:the}, and stow {ob:itm} in your pack.", {itm:item})
+msg("You pick up {nm:item:the}, and stow {ob:item} in your pack.", {item:item})
 ```
 
-The options here are the items we want to refer to in the text, and there is only one in this instance. The item is referred to as "itm" in the directives, and we need to tell Quest that this relates to the item.
+The options here are the items we want to refer to in the text, and there is only one in this instance. The item is referred to as "item" in the directives, and we need to tell Quest that this relates to the item.
 
 We are using two directives. The first gives the name, and is flagged to include "the" if appropriate. The second gets the objective pronoun for the item. For a full list of directives, see [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms).
+
+What if another character could be picking up the item? Let us suppose the character, either an NPC or the player, is stored in a variable called "actor"...
+
+```
+msg("{nv:char:pick:true} up {nm:item:the}, and stow {ob:item} in your pack.", {item:item, char:actor})
+```
+
+If you look in lang-en.js, you will see nearly all the responses are done like this.
