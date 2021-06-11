@@ -40,6 +40,17 @@ parser.abort()
 
 The user will see a message saying which commands were skipped (so you might want to consider when you put the above line; I suggest it go after the message about the ravenous demon.
 
+### Allowing for multiple items in a command
+
+If the player does GET ALL, the response for each individual pick up needs to make clear what item is being processed. There are broadly two approaches; either given a long phrase that must it clear, such as "You pick up the book." or prefix a short phrase, such as "Book: Taken." Quest 6 tends to do the former, while Quest 5 generally the latter.
+
+If you want to use the latter, then the `multi` text processor directive should be used. This will automatically insert the alias of the item when needed. Here is an example:
+
+```
+lang.take_successful = "{multi}Taken."
+```
+
+
 ### Custom parser types
 
 The parser is built around matching commands, and then matching items within the commands. What if you want your command to match something other than items?
