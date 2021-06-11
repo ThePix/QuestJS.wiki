@@ -94,7 +94,7 @@
 * [Printing Text Functions](Printing-Text)
 * [Special Text Effects](Special-Text-Effects)
 * [Output effects (including pausing)](https://github.com/ThePix/QuestJS/wiki/Output-effects-(including-pausing))
-* [Uuser Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
+* [User Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
 * [The UI](The-UI)
 * [Verb-orientated](Verb-orientated-side-pane)
 * [Styling with CSS](Styling)
@@ -120,7 +120,7 @@
 * [Getting started](https://github.com/ThePix/QuestJS/wiki/RPG:-Getting-started)
 * [Items](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items)
 * [NPCs and Monsters](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters)
-* [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells)
+* [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills,-Spells-and-Effects)
 * [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object)
 * [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface)
 
