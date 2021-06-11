@@ -38,9 +38,8 @@ Open up "data.js", and you should find the two objects there. It will look like 
 
 createItem("me", PLAYER(), {
   loc:"lounge",
-  regex:/^(me|myself|player)$/,
+  synonyms:['me', 'myself'],
   examine: "Just a regular guy.",
-  hitpoints:100,
 })
 
 createRoom("lounge", {
@@ -48,7 +47,9 @@ createRoom("lounge", {
 })
 ```
 
-As you can see, we use the `createItem` function to create an item (anything that is not a room, so that includes the player), and `createRoom` to create a location. In fact, behind the scenes these are both objects in the same list, just as in Quest 5, but `createItem` and `createRoom` give them some useful defaults (the first line, `"use strict"` is an instruction to the browser and should be the first line in every JavaScript file).
+> The `"use strict"` bit at the top tells Javascript we will be using a stricter version of JavaScript. It is optional, but I advise having it as the first line in all your JavaScript files.
+
+As you can see, we use the `createItem` function to create an item (anything that is not a room, so that includes the player), and `createRoom` to create a location. In fact, behind the scenes these are both objects in the same list, just as in Quest 5, but `createItem` and `createRoom` give them some useful defaults.
 
 There is a lot of punctuation in JavaScript and we need to get it right. We will go through it, building it up to see why it is there. The `createItem` function has a parameter list that starts and ends with parentheses. 
 
@@ -56,9 +57,9 @@ There is a lot of punctuation in JavaScript and we need to get it right. We will
   createItem()
 ```
 
-The `createItem` function (and the `createRoom`function`) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built-in dictionary using "PLAYER()", and then our own dictionary, which starts and ends with curly braces:
+The `createItem` function (and the `createRoom`function`) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built-in dictionary using "PLAYER()" (which is a function that returns a dictionary, so has its own empty parameter list in brackets) and then our own dictionary, which starts and ends with curly braces.
 
-> It is worth pointing out at this point that strings in JavaScript can use either single or double quotes, but you need the same at each end! This means you can use single quotes in a string delineated by double quotes, and vice versa. You can also use backticks to delimit strings; they work slightly differently, but you will probably not notice!
+> It is worth pointing out at this point that strings in JavaScript can use either single or double quotes, but you need the same at each end! This means you can use single quotes in a string delineated by double quotes, and vice versa. You can also use backticks to delimit strings; they work slightly differently, but you will probably not notice.
 
 > You might also be wondering what a dictionary is. A dictionary is a collection of values, where each value is accessed through a key. If you think about a real-world dictionary, the values are all the definitions. The words are the keys. To find a value, the definition of a word, you use the key, i.e., look up the word. So in computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 - and indeed any interactive fiction system, I would guess.
 
@@ -66,19 +67,15 @@ The `createItem` function (and the `createRoom`function`) can take any number of
   createItem("me", PLAYER(), {});
 ```
 
-The `createItem` function adds a set of default values to our object - you can learn about the built-in ones [here](Properties-for-items).
-The PLAYER template then adds a whole bunch of defaults to the object. There are a number of templates defined in "lib/templates.js"; we will see more later.
+The `createItem` function adds a set of default values to our object. The PLAYER template then adds a whole bunch more. Now we can add our own custom values to the object.
 
-Now we can add values to our dictionary to customise the object. A dictionary is a set of name-value pairs, and will become attributes in the object. 
-
-The name part of a name-value pair should be a string, composed of letters, digits and underscores - and as it _has_ to be a string, it does not need quote marks here. The value, however, can be anything! In this case we have four name-value pairs, arranged one on each line, with the names; "loc", "regex", "examine" and "hitpoints".
+The name part of a name-value pair should be a string, composed of letters, digits and underscores - and as it _has_ to be a string, it does not need quote marks here. The value, however, can be anything! In this case we have three name-value pairs, arranged one on each line, with the names; "loc", "synonyms" and "examine".
 
 ```javascript
 createItem("me", PLAYER(), {
   loc:"lounge",
-  regex:/^(me|myself|player)$/,
+  synonyms:['me', 'myself'],
   examine: "Just a regular guy.",
-  hitpoints:100,
 })
 ```
 
@@ -86,13 +83,9 @@ Note that you need a comma between each name-value pair. If each pair is on a li
 
 The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes.
 
-The "regex" attribute is a list of alternative names, but in the form of a _regular expression_. For most objects this is not required, Quest will create a "regex" for you based on the name, but the player might refer to himself as "me" or "myself" or "player", so we need it here.
+The "synonyms" attribute is a list of alternative names - the square brackets indicate this is a list or array. For most objects this is not required, but the user might refer to the player as "me" or "myself" or "player", so we need it here.
 
-> Regular expressions are very powerful tools that are used in most programming languages, and can be very complex, but we only need something very simple here (and unless you start creating complicated commands it will not get any more advanced than this). Just as a string starts and ends with `"` or `'`, a regular expression starts and ends with `/`. The `^` and `$` are _anchors_; they say that this must match the start and the end - otherwise "me" could match "meths-drinking tramp". So our regular expression starts `/^` and ends `$/`. Each alternative is listed, separated by vertical bars and then grouped inside parenthesis.
-
-The "examine" attribute is what the players sees when she examines the object. In this case it is a string, but it can be a function (i.e., script), which we will look at later.
-
-We will not be using "hitpoints" during the tutorial; it is just to show how to add a numeric attribute.
+The "examine" attribute is what the user sees when she examines the object. In this case it is a string, but it can be a function (i.e., script), which we will look at later.
 
 ### Trouble-shooting
 
@@ -116,12 +109,12 @@ settings.author = "Your name here"
 settings.version = "0.1"
 settings.thanks = []
 settings.warnings = "No warnings have been set for this game."
-settings.playMode = "play"
+settings.playMode = "dev"
 ```
 
 Change the title to whatever you want, and set the author to you. Just be careful the quotes are preserved.
 
-Also change `settings.playMode` to "dev" (short for "development"). You may have noticed you get a warning when reloading the page. In "dev" mode, that is disabled, and there are other slight changes too (details [here](https://github.com/ThePix/QuestJS/wiki/Debugging#play-mode)).
+`settings.playMode` is set to "dev" (short for "development"). When you release your game you should set this to "play". Some debugging features will be disabled, and if the user tries to navigate to another page, a warning will appear asking if she is sure (details [here](https://github.com/ThePix/QuestJS/wiki/Debugging#play-mode)).
 
 You should check your game frequently. Reload the page in your browser, and see if the title has been changed.
 
