@@ -36,31 +36,13 @@ Note that menu options start at zero.
 
 ### Recording
 
-To record a set of commands, use the transcript system. Start recording with SCRIPT ON. Stop with SCRIPT OFF. Once you have a transcript recorded, you can extract just the commands to the clipboard with TRANSCRIPT WALKTHROUGH or just SCRIPT W. Paste that into your file, inside the `walkthroughs` object.
+To record a set of commands, use the transcript system, but set it to "walk".
 
-This is a very short example of what will be in the clipboard.
-
-```javascript
-  recorded:[
-    "west",
-    {"cmd":"TalkTo Lara","menu":[1]},
-    "east",
-  ],
+```
+settings.transcript = 'walk'
 ```
 
-Here is what is should look like in code, between the curly braces.
-
-```javascript
-const walkthroughs = {
-  recorded:[
-    "west",
-    {"cmd":"TalkTo Lara","menu":[1]},
-    "east",
-  ],
-}
-```
-
-Obviously you can then change the name "recorded" to whatever.
+Start recording with SCRIPT ON, and stop with SCRIPT OFF. To see the transcript, do SCRIPT SHOW, or just press [Ctrl]-[Enter]. Copy-and-paste into your code, and modify as required (it defaults to "recorded" as a name).
 
 
 ### Shortcuts
