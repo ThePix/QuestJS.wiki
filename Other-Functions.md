@@ -52,8 +52,6 @@ if (doOnce(obj, 'myCustomFlag')) obj.singleTimeFunction()
 
 Sends the given thing to the console. This is just a shortcut for `console.log`; it can be sent a string, a number, an array, an object, whatever.
 
-Does nothing if `settings.playMode` is "play".
-
 ### runCmd(s)
 
 You can use this to run a command as though it was typed by the user. It will get echoed to the screen, and then sent to `parser.parse`.
