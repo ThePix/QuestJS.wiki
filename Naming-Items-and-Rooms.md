@@ -95,6 +95,16 @@ This example gives the mysterious man a new alias once his name is known. You ca
 w.mysterious_man.setAlias("Kyle")
 ```
 
+This table shows the attributes that can be set from the start or changed with "setAlias".
+
+Attribute|Default|Comment
+---|---|---
+alias|name|Set separately to options
+listAlias|sentenceCase(alias)|Used in the side pane
+headingAlias|sentenceCase(lang.addDefiniteArticle(this) + alias)|Used for location headings
+pluralAlias|lang.getPlural(alias)|Mostly used by COUNTABLE items
+properNoun|/^[A-Z]/.test(this.alias)|Determines if the/a should be pre-pended
+
 I would strongly advise setting up synonyms so the parser will recognise the item regardless of whether the user types the old and new name in `createItem`.
 
 ```javascript
