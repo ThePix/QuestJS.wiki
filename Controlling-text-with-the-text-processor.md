@@ -1,6 +1,6 @@
 These directives change the content of the text depending on the state of the game world. Probably the most important use is to make descriptions dynamic. The dog might be yapping one time, or chasing his tail another time or sniffing the strange object. The warning light might be yellow or red or off. There might be a hole in the wall after the explosion.
 
-Most of them will take the name of an object as a parameter, but you can also use "player", "here" or "settings" to represent the player object, the current location or the settings object, whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
+Most of them will take the name of an object as a parameter, but you can also use "player", "currentLocation" or "settings" to represent the player object, the current location or the settings object 9as you might have guessed), whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
 Be careful of punctuation and spaces. You want you text to look right in every eventuality.
 
@@ -159,6 +159,11 @@ If the attribute is a function, the function will be called, with the text proce
 
 
 _NOTE: When using with numbers and strings, you need to be certain these attributes exist. If you are thinking the attribute should be a number or string, but in fact it does not exist, Quest will assume if is a Boolean, and take the `false` value, which will almost certainly be wrong. In the above example, if there is no `player.age` attribute, Quest will output "Is the player exactly forty? yes"._
+
+
+### ifExists and ifNotExists
+
+Like "if" and "ifNot", but they test if the attribute exists on the given object, rather than testing what it is.
 
 
 ### ifLessThan and ifMoreThan
