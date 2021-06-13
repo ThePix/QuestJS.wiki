@@ -39,6 +39,17 @@ settings.roomTemplate = [
 ]
 ```
 
+You can do a lot with this. How about displaying the "todo" attribute of the location, to flag it still nereds work, using the "todo" class, but not when in "play" mode:
+
+```javascript
+settings.roomTemplate = [
+  "#{cap:{hereName}}",
+  "{terse:{hereDesc}}",
+  "{objectsHere:She can see {objects} here.}",
+  "{ifNot:settings:playMode:play:{ifExists:currentLocation:todo:{class:todo:{show:currentLocation:todo}}}}",
+]
+```
+
 If you decide to turn off text input for your game, it can be useful to have it open during development so you can access debugging commands. Rather than leave it to later, you can have it conditionally depend on the play mode. When the play mode is "dev", `settings.textInput` will be true, otherwise it will be false.
 
 ```
