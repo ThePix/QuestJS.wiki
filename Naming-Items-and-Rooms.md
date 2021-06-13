@@ -35,6 +35,8 @@ When considering how we use attributes it can be useful to split up how we _set_
 
 There are some odd situations that arise with regards to naming, and in these cases it is helpful to know a bit more about the attributes involved. These are all set to default values, so are optional, but sometimes you need the finer control.
 
+### alias
+
 The most obvious is names with unusual characters - and even a hyphen counts as unusual here.
 
 ```javascript
@@ -53,9 +55,9 @@ In this case the name in the side pane will be derived from the alias, rather th
   },
 ```
 
-### Synonyms
+### synonyms, regex and pattern
 
-It is important in a parser game that we set up each item to maximise the chances of the parser matching the item to what the user typed. The alias is the starting point, but there are two further attributes we can use.
+It is important in a parser game that we set up each item to maximise the chances of the parser matching the item to what the user typed. The alias is the starting point, but there are three further attributes we can use.
 
 The "synonyms" attribute is a list of alternative names the parser can use to match against. 
 
@@ -83,7 +85,38 @@ pattern:'me|myself|player',
 pattern:'shoe|boot',
 ```
 
-### Changing the Alias
+
+### Other attributes
+
+The **"pluralAlias"** attribute is, by default, only used by COUNTABLE items, but could potentially also be used for others where there might be more than one and they are grouped together. It will be set by default, and Quest will take a guess at what it should be, but you might want to check (for example, it will guess the plural of platypus is platypi, when obviously it is platypodes). You only need to use it if your object has an unusual plural form and might be referred to in the plural. One way to check is to type directly into the developer console (press F12 to see). If your item is called "platypus, type: `w.platypus.pluralAlias`.
+
+The **"properName"** attribute is a Boolean that should be set to true if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you can set yourself to override. You might need to set it if the alias changes too (but again, Quest will take a guess about that).
+
+The **"indefArticle"** and **"defArticle"** attributes can be used to override how Quest adds "a" or "the" to an item respectively. By default, for the indefinite article, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise. For the definite article, "the" is added unless it is a "properName".
+
+This example will have Quest use "an hourglass" rather than "a hourglass".
+
+```javascript
+createItem("hourglass", TAKEABLE(), {
+  loc:'table',
+  indefArticle:'an',
+}
+```
+
+The **"listAlias"** is what Quest uses for the side pane, while **"headingAlias"** is used as the heading when the player enters a location.
+
+It is worth noting how alias and headingAlias are used for locations. In generated text it will be the alias that is used, for example to describe the butler entering the room. This could be quite different the the title, as this example shows:
+
+```javascript
+createRoom("greenhouse_catwalk_west", {
+  alias:'west end of the greenhouse catwalk',
+  properNoun:true,
+  headingAlias:'The Greenhouse (West, On Catwalk)',
+```
+
+
+
+### Changing the Alias and Related
 
 _You should never change an object's "name" attribute._
 
@@ -140,23 +173,6 @@ parser.itemSetup = function(item) {
     item.parserItemNameParts = [...new Set(list)]
     array.remove(item.parserItemNameParts, 'and')
   }
-}
-```
-
-### Other attributes
-
-The **"pluralAlias"** attribute is only used by COUNTABLE items, but could potentially also be used for others where there might be more than one and they are grouped together. It will be set by default, and Quest will take a guess at what it should be, but you might want to check (for example, it will guess the plural of platypus is platypi, when obviously it is platypodes). You only need to use it if your object has an unusual plural form and might be referred to in the plural. One way to check is to type directly into the developer console (press F12 to see). If your item is called "platypus, type: `w.platypus.pluralAlias`.
-
-The **"properName"** attribute is a Boolean that should be set to true if this item has a proper name, to prevent "a" or "the" getting prepended. Quest will set this automatically depending on whether the alias (or name if not set) starts with a capital or not, but you can set yourself to override. You might need to set it if the alias changes too (but again, Quest will take a guess about that).
-
-The **"indefArticle"** and **"defArticle"** attributes can be used this to override how Quest adds "a" or "the" to an item respectively. By default, for the indefinite article, nothing is added if it is a "properName" or mass noun, "some" is added if it is a plural, "an" is added if it starts with a vowel and "a" otherwise. For the definite article, "the" is added unless it is a "properName".
-
-This example will have Quest use "an hourglass" rather than "a hourglass".
-
-```
-createItem("hourglass", TAKEABLE(), {
-  loc:'table',
-  indefArticle:'an',
 }
 ```
 
