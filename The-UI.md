@@ -144,6 +144,7 @@ This is getting more complicated, and it might be better to move the work to the
     s += '>' + game.player.hitpoints + "/" + game.player.maxhitpoints + "</td>"
     return s
   }
+```
 
 Call that in the status array:
 
