@@ -8,6 +8,10 @@ The [Text Processor](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor) 
 
 Returns the string with the first letter capitalised.
 
+### titleCase(str)
+
+Returns the string with the first letter or each word capitalised.
+
 
 ### prefix(item, isMultiple)
 
