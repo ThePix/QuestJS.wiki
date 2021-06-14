@@ -253,3 +253,52 @@ Returns the opposite direction as a string, eg "south" if this exit goes north.
 ### `reverseNice()`
 
 Returns the opposite direction as a "nice" string for NPCs.
+
+
+# Novel directions
+
+Occasionally you might want to add a new direction. A typical example might be "climb" - a command that has no item, and takes the player to another location. How can we do that? Simply add it as an exit type (say in code.js). Here we will add both CLIMB UP and CLIMB DOWN.
+
+```javascript
+lang.exit_list.push({
+  name:'climb', alt:'climb up', abbrev:'Cl', niceDir:"above",
+  type:'vertical', x:0 ,y:0, z:1, opp:'down',
+  not_that_way:'Nothing to climb here.'
+},)
+lang.exit_list.push({
+  name:'climb_down', alt:'climb down', abbrev:'CD', niceDir:"below",
+  type:'vertical', x:0 ,y:0, z:-1, opp:'climb',
+  not_that_way:'Nothing to climb down here.'
+},)
+```
+
+You can then use it as a regular exit. In fact, it is probably best combined with "up", so for example:
+
+```javascript
+createRoom("forest", {
+  up:new Exit("tree_top", {alsoDir:['climb'], msg:'You climb the biggest tree.'}),
+}
+```
+
+You should also implement the tree, and allow CLIMB TREE. First, here is the command (it will use the "climbverb" attribute, as "climb" is now an exit attribute).
+
+```javascript
+commands.unshift(new Cmd('ClimbVerb', {
+  regex:/^(?:climb up|climb|go up|ascend) (.+)$/,
+  objects:[
+    {scope:parser.isHere},
+  ],
+  defmsg:"{pv:item:'be:true} not something you can climb.",
+}))
+```
+
+In your item, just call "use" for the exit.
+
+```javascript
+createItem('big_tree', {
+  scenery:true,
+  climbverb:function(options) {
+    w.forest.up.use(options.char)
+  },
+})
+```
