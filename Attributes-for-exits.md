@@ -298,7 +298,7 @@ In your item, just call "use" for the exit.
 createItem('big_tree', {
   scenery:true,
   climbverb:function(options) {
-    w.forest.up.use(options.char)
+    return w.forest.up.use(options.char)
   },
 })
 ```
