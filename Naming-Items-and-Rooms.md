@@ -1,4 +1,4 @@
-Due to the peculiarities of the English language, and the necessity of allow for other languages too, naming items can get complicated...
+Due to the peculiarities of the English language, and the necessity of allow for other languages too, naming items can get complicated... Consider a COUNTABLE item, brick. We might want to refer to a brick, some bricks, five bricks...
 
 All things in the game world have a "name" attribute that they are identified by. Each should be unique, contain only standard letters, numbers and underscores, and not start with a number. That might be all you need...
 
@@ -23,7 +23,7 @@ createItem("Kyle", NPC(false), {
 }
 ```
 
-Quest will give the dining room an alias, "dining room" by removing underscores. It will note that "Kyle" starts with a capital, so is a proper noun. It will ensure the item name in the side pane is capitalised.
+Quest will give the dining room an alias, "dining room" by removing underscores. It will note that "Kyle" starts with a capital, so is a proper noun. It will ensure the item name in the side pane is capitalised for both Kyle and the chair.
 
 
 # Setters and Getters
@@ -105,7 +105,7 @@ createItem("hourglass", TAKEABLE(), {
 
 The **"listAlias"** is what Quest uses for the side pane, while **"headingAlias"** is used as the heading when the player enters a location.
 
-It is worth noting how alias and headingAlias are used for locations. In generated text it will be the alias that is used, for example to describe the butler entering the room. This could be quite different the the title, as this example shows:
+It is worth noting how alias and headingAlias are used for locations. In generated text it will be the alias that is used, for example to describe the butler entering the room. This could be quite different to the title, as this example shows:
 
 ```javascript
 createRoom("greenhouse_catwalk_west", {
@@ -114,6 +114,13 @@ createRoom("greenhouse_catwalk_west", {
   headingAlias:'The Greenhouse (West, On Catwalk)',
 ```
 
+You can change how Quest generates the default room heading by setting `settings.getDefaultRoomHeading`. This example prepends "the", unless it is flagged as a proper noun, then converts to title case.
+
+```
+settings.getDefaultRoomHeading = function(item) { return titleCase(lang.addDefiniteArticle(item) + item.alias) }
+```
+
+I would strongly advise deciding on a format earlier in the game creation process and ensuring all your room names conform to it.
 
 
 ### Changing the Alias and Related
@@ -199,6 +206,17 @@ lang.pronouns.massnoun
 If `item` is set to be female, for instance, `item.pronouns.subjective` will be "she". You can use "massnoun" for underwear, and "plural" for pants, for example.
 
 The "pronouns" attribute does not get saved when the user saves her game. If this attribute changes during play for an object, you will need to ensure it gets saved in some way and then reset when the game is loaded. An example can be seen [here](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes).
+
+
+### getDisplayName
+
+You can give an item a "getDisplayName" function attribute, and then it can sort out what should be displayed for a given situation. The function will receive a dictionary with various options that you need to take account of, the most important being:
+
+Name|Possible values|Comment
+---|---|---
+article|DEFINITE, INDEFINITE or `undefined`|Should this have "the", "a" or nothing prepended?
+possessive|`true` or `false`/`undefined`|Should this have 's appended
+count|an integer or `undefined`|How many are there?
 
 
 ### Name Modifiers
