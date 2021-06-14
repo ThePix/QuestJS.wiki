@@ -16,18 +16,20 @@ Reactions occur when the player does something - and the user has already been t
 
 # When the Character Moves
 
-### Restrictions when a Character Moves
-
 To restrict how a specific character, including the player, moves, give her a "testMove" function with the exit as a parameter; this is checked as long as the exit does not have a custom "use" function - and if it does, you should include a check for this, to ensure it works the same!
 
 To restrict a specific exit, give it a custom "simpleUse" function.
 
+To react to moving, give the character an "afterMove" script, which again has the exit as a parameter.
 
-### Reactions when the player moves
+
+### Further reactions when the player moves
 
 When the _player_ leaves a location, the `afterExit()` script on the location will trigger. Then, on entering a new location, various scripts on this location he enters can fire: `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`. None of these take parameters.
 
 You could also use a custom "simpleUse" function to trigger when a specific exit is used.
+
+The player's "afterMove" script will fire after all these.
 
 
 # When an Item is Manipulated
