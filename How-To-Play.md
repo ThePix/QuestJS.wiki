@@ -1,33 +1,94 @@
-Most of this Wiki is about how to play interactive fiction.
+Most of this Wiki is about how to play interactive fiction, but this is about how to _play_. It is a general document to cover most Quest 6 games. We will assume the game allows text commands to be typed. Some games have a side pane, allowing some commands to be entered with mouse clicks, but that is fairly intuitive, and will not get addressed here.
 
-This is a general document to cover all Quest 6 games; there will be some variation, the most important being whether it accepts text input and whether it as a side pane.
 
-### Text input
+### Typing Commands
 
-Type commands in the command bar to interact with the world. Using the arrow keys you can scroll up and down though your previous commands.
+The basic concept here is that the user - the person playing the game - types commands, and the parser attempts to understand them, and apply them to the  the character in the game world.
 
-**Movement** To move, use the eight compass directions (or just `N`, `NE`, etc.). When "Num-Lock" is on, you can use the number pad for all eight compass directions. Also try `-` and `+` for `UP` and `DOWN`, / and * for `IN` and `OUT`.;
+Quest 6 tries to make it clear if it has understood the words. In the image below, user has first used a word the game does not understand, and gets a response from the parser saying so. Then the user has tried again, and this time the parser understands the text. If the text is red, that means Quest hit am internal error; hopefully you will not see that!
 
-**Other commands** You can also `LOOK` (or just `L` or 5 on the number pad), `HELP` (or `?`) or `WAIT` (or `Z` or the dot on the number pad). Other commands are generally of the form `GET HAT` or `PUT THE BLUE TEAPOT IN THE ANCIENT CHEST`. Experiment and see what you can do!;
+![play01](https://user-images.githubusercontent.com/9852110/121898759-a1f60c80-cd1b-11eb-85d0-fdcc2d5c32ae.png)
 
-**Using items: `You can use `ALL` and `ALL BUT` with some commands, for example `TAKE ALL`, and `PUT ALL BUT SWORD IN SACK`. You can also use pronouns, so `LOOK AT MARY`, then `TALK TO HER`. The pronoun will refer to the last subject in the last successful command, so after `PUT HAT AND FUNNY STICK IN THE DRAWER`, '`IT`' will refer to the funny stick (the hat and the stick are subjects of the sentence, the drawer was the object).;
+Even if a command has been understood, it may not be possible right now. If we try to pick up the latter a second time, Quest will know what we mean, but will tell us it is not possible, because we already have it.
 
-**Characters*** If you come across another character, you can ask him or her to do something. Try things like `MARY,PUT THE HAT IN THE BOX`, or `TELL MARY TO GET ALL BUT THE KNIFE`. Depending on the game you may be able to `TALK TO` a character, to `ASK` or `TELL` a character `ABOUT` a topic, or just `SAY` something and they will respond..;
+Generally, a turn will pass only if the command was understood and was also successful.
 
-**Meta-commands** Type `ABOUT` to find out about the author, `SCRIPT` to learn about transcripts or `SAVE` to learn about saving games. Use `WARNINGS` to see any applicable sex, violence or trigger warnings.
+_As you will se in the next section, I like to use full capitals for commands in the documentation to make clear what they are; however, commands in Quest are actually case insensitive, and it is usual to just type in lower case._
 
-You can also use `BRIEF/TERSE/VERBOSE` to control room descriptions. Use `SILENT` to toggle sounds and music (if implemented). Use `MAP` to toggle/show the map, if the author has implemented one. Use `IMAGES` to toggle/show the image pane, if available.
 
-**Accessibility**  Type `DARK` to toggle dark mode or `SPOKEN` to toggle the text being read out. Use `FONT` to toggle all the fonts the author carefully chose to a standard sans-serif font.
+### Navigating the World
 
-**Shortcuts** You can often just type the first few characters of an item's name and Quest will guess what you mean.  If fact, if you are in a room with Brian, who is holding a ball, and a box, Quest should be able to work out that `B,PUT B IN B` mean you want Brian to put the ball in the box.
+The standard convention in interactive fiction is to use the compass directions to move from one location to another. This includes the diagonals, so we have `NORTH`, `NORTHEAST`, etc. You can use abbreviations too, so `N`, `NE`, etc. You can also potentially do `UP` and `DOWN`, `IN` and `OUT` (note that `I` is short for `INVENTORY`, not `IN`).
+
+If you are using a full keybroard, when "Num-Lock" is on, you can use the number pad for all eight compass directions. Also try `-` and `+` for `UP` and `DOWN`, / and * for `IN` and `OUT`.
+
+
+### Other One-Word Commands
+
+You can also use `LOOK` (or just `L` or 5 on the number pad), `HELP` (or `?`) or `WAIT` (or `Z` or the dot on the number pad). Type INVENTORY (or `I` or `INV`) to display your inventory, that is, a list of items you are carrying. The EXITS command will tell you any obvious exits.
+
+You can go back a turn with `UNDO`.
+
+
+### Interacting With Items
+
+Most commands are generally of the form `GET HAT` or `PUT THE BLUE TEAPOT IN THE ANCIENT CHEST`. Experiment and see what you can do!
+
+You can use `ALL` and `ALL BUT` with some commands, for example `TAKE ALL`, and `PUT ALL BUT SWORD IN SACK`. You can also use pronouns, so `LOOK AT MARY`, then `TALK TO HER`. The pronoun will refer to the last subject in the last successful command, so after `PUT HAT AND FUNNY STICK IN THE DRAWER`, '`IT`' will refer to the funny stick (the hat and the stick are subjects of the sentence, the drawer was the object).
+
+Some fairly standard commands to consider are `USE x`, `GET x`, `DROP x`, `PUT x IN y`, `PUSH x`, `PULL x`, `PRESS x`, `TURN x`, `SWITCH ON/OFF x`, `CLOSE/OPEN x`, `LOCK/UNLOCK x`, `EAT/DRINK x`, `BREAK x`, `WEAR/REMOVE x`.
+
+You might also like to `LOOK AT` items (or `EXAMINE` or just `X`); for some you could `LOOK UNDER`, `LOOK OUT` or `LOOK BEHIND` them.
+
+
+### Characters
+
+If you come across another character, you may be able to TALK TO her, to ASK her ABOUT something or TELL her ABOUT something - try TOPICS for suggests on what to ask about. Or just SAY something. Different authors have different approaches to characters so any or none may work.
+
+You may be able to ask a character to do something. Try things like `MARY,PUT THE HAT IN THE BOX`, or `TELL MARY TO GET ALL BUT THE KNIFE`. It might depend on how much the character likes you...
+
+
+### Meta-commands
+
+Meta-commands are commands about the game, rather than the game world. No turn will be taken for a meta-command.
+
+Type `ABOUT` to find out about the author, or `WARNINGS` to see any applicable sex, violence or trigger warnings.
+
+You can also use `BRIEF/TERSE/VERBOSE` to control room descriptions.
+
+Use `SILENT` to toggle sounds and music. Use `MAP` to toggle/show the map. Use `IMAGES` to toggle/show the image pane. All of these depend on whether the author chose to implement the feature.
+
+#### Save/Load
+
+To save your progress, type SAVE [filename]. By default, if you have already saved the game, you will not be permitted to save with the same filename, to prevent you accidentally saving when you meant to load. However, you can overwrite a file with the same name by using SAVE [filename] OVERWRITE or just SAVE [filename] OV.
+
+To load your game, refresh/reload the page in your browser, then type LOAD [filename]. To see a list of all your QuestJS save games, type DIR or LS. You can delete a saved file with DELETE [filename] or DEL [filename].
+
+Games are saved on your computer in a special area for the browser called "localStorage". They may not be available on another computer.
+
+#### Transcript
+
+The TRANSCRIPT or SCRIPT command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW to display it (it will appear in a new tab; you will not lose your place in the game). To empty the file, use SCRIPT CLEAR.
+
+You can add a comment to the transcript by starting your text with an asterisk (*) - Quest will record it, but otherwise just ignore it.
+
+Everything gets saved to memory, and will be lost if you go to another web page or close your browser. The transcript is not saved when you save your game (but will not be lost when you load a game). If you complete the game the text input will disappear, however if you have a transcript recording, a link will be available to access it.
+
+
+### Accessibility
+
+Type `DARK` to toggle dark mode or `SPOKEN` to toggle the text being read out. Use `FONT` to toggle all the fonts the author carefully chose to a standard sans-serif font.
+
+
+### Shortcuts
+
+You can often just type the first few characters of an item's name and Quest will guess what you mean.  If fact, if you are in a room with Brian, who is holding a ball, and a box, Quest should be able to work out that `B,PUT B IN B` mean you want Brian to put the ball in the box.
 
 You can use the up and down arrows to scroll back though your previous typed commands - especially useful if you realise you spelled something wrong. If you do not have arrow keys, use `OOPS` to retrieve the last typed command so you can edit it. Use `AGAIN` or just `G` to repeat the last typed command.
-    `
-### The Side Pane
 
-This may not be available, and the author may have chosen to add or remove features.
 
-**Items** To interact with an object, click on its name in the side pane, and a set of possible actions will appear under it. Click on the appropriate action.
+### General Advice
 
-You can also use the compass rose at the top to move around. Click the eye symbol, &#128065;, to look at you current location, the clock symbol to wait or &#128712; for help.
+Note that it is common for items to be mentioned in location description, rather than explicitly listed, so it is worth reading descriptions carefully, and seeing if there is anything there you can examine, or even pick up.
+
+If you are stuck, use the INVENTORY command to see what you are carrying anything useful you have forgotten about (or even started with). EXAMINE everything. Try HINT.
