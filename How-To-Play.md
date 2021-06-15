@@ -1,40 +1,42 @@
-Most of this Wiki is about how to play interactive fiction, but this is about how to _play_. It is a general document to cover most Quest 6 games. We will assume the game allows text commands to be typed. Some games have a side pane, allowing some commands to be entered with mouse clicks, but that is fairly intuitive, and will not get addressed here.
+Most of this Wiki is about how to play interactive fiction, but this is about how to _play_. It is a general document to cover most Quest 6 games - and indeed most parser-based interactive fiction.
+
+We will assume the game allows text commands to be typed. Some games have a side pane, allowing some commands to be entered with mouse clicks, but that is fairly intuitive, and will not get addressed here.
 
 
 ### Typing Commands
 
 The basic concept here is that the user - the person playing the game - types commands, and the parser attempts to understand them, and apply them to the  the character in the game world.
 
-Quest 6 tries to make it clear if it has understood the words. In the image below, user has first used a word the game does not understand, and gets a response from the parser saying so. Then the user has tried again, and this time the parser understands the text. If the text is red, that means Quest hit am internal error; hopefully you will not see that!
+Quest 6 tries to make it clear if it has understood the words. In the image below, user has first used a word the game does not understand, and gets a response from the parser saying so. Then the user has tried again, and this time the parser understands the text. If the text is red, that means Quest 6 hit an internal error; hopefully you will not see that!
 
-![play01](https://user-images.githubusercontent.com/9852110/121898759-a1f60c80-cd1b-11eb-85d0-fdcc2d5c32ae.png)
+![play02](https://user-images.githubusercontent.com/9852110/122008228-b20bfb80-cdb0-11eb-97d8-9607d2bacdd4.png)
 
-Even if a command has been understood, it may not be possible right now. If we try to pick up the latter a second time, Quest will know what we mean, but will tell us it is not possible, because we already have it.
+Even if a command has been understood, it may not be applicable right now. In the third try in the image above, we try to pick up the latter a second time. The game knows what we mean, but tells us it is not possible, because we already have it.
 
 Generally, a turn will pass only if the command was understood and was also successful.
 
-_As you will se in the next section, I like to use full capitals for commands in the documentation to make clear what they are; however, commands in Quest are actually case insensitive, and it is usual to just type in lower case._
+_As you will see in the next section, I like to use full capitals for commands the user types in the documentation to make clear what they are; however, commands are actually case insensitive, and it is usual to just type in lower case._
 
 
 ### Navigating the World
 
-The standard convention in interactive fiction is to use the compass directions to move from one location to another. This includes the diagonals, so we have `NORTH`, `NORTHEAST`, etc. You can use abbreviations too, so `N`, `NE`, etc. You can also potentially do `UP` and `DOWN`, `IN` and `OUT` (note that `I` is short for `INVENTORY`, not `IN`).
+The standard convention in interactive fiction is to use the compass directions to move from one location to another. This includes the diagonals, so we have `NORTH`, `NORTHEAST`, etc. You can use abbreviations too, so `N`, `NE`, etc. You can also try `UP` and `DOWN`, `IN` and `OUT` (but note that `I` is short for `INVENTORY`, not `IN`).
 
-If you are using a full keybroard, when "Num-Lock" is on, you can use the number pad for all eight compass directions. Also try `-` and `+` for `UP` and `DOWN`, / and * for `IN` and `OUT`.
+_If you are using a full keyboard for a Quest 6 game, when "Num-Lock" is on you can use the number pad for all eight compass directions. Also try `-` and `+` for `UP` and `DOWN`, / and * for `IN` and `OUT`._
 
 
 ### Other One-Word Commands
 
-You can also use `LOOK` (or just `L` or 5 on the number pad), `HELP` (or `?`) or `WAIT` (or `Z` or the dot on the number pad). Type INVENTORY (or `I` or `INV`) to display your inventory, that is, a list of items you are carrying. The EXITS command will tell you any obvious exits.
+You can also use `LOOK` (or just `L` or 5 on the number pad) to see the room description again, or `WAIT` (or `Z` or the dot on the number pad) to allow time to pass without the player doing anything. Type INVENTORY (or `I` or `INV`) to display your inventory, that is, a list of items you are carrying. The EXITS command will tell you any obvious exits.
 
-You can go back a turn with `UNDO`.
+You can also go back a turn with `UNDO`.
 
 
 ### Interacting With Items
 
 Most commands are generally of the form `GET HAT` or `PUT THE BLUE TEAPOT IN THE ANCIENT CHEST`. Experiment and see what you can do!
 
-You can use `ALL` and `ALL BUT` with some commands, for example `TAKE ALL`, and `PUT ALL BUT SWORD IN SACK`. You can also use pronouns, so `LOOK AT MARY`, then `TALK TO HER`. The pronoun will refer to the last subject in the last successful command, so after `PUT HAT AND FUNNY STICK IN THE DRAWER`, '`IT`' will refer to the funny stick (the hat and the stick are subjects of the sentence, the drawer was the object).
+You can use `ALL` and `ALL BUT` with some commands, for example `TAKE ALL`, and `PUT ALL BUT SWORD IN SACK`. You can also use pronouns, so `LOOK AT MARY`, then `TALK TO HER`. In Quest 6, the pronoun will refer to the last subject in the last successful command, so after `PUT HAT AND FUNNY STICK IN THE DRAWER`, '`IT`' will refer to the funny stick (the hat and the stick are subjects of the sentence, the drawer was the object).
 
 Some fairly standard commands to consider are `USE x`, `GET x`, `DROP x`, `PUT x IN y`, `PUSH x`, `PULL x`, `PRESS x`, `TURN x`, `SWITCH ON/OFF x`, `CLOSE/OPEN x`, `LOCK/UNLOCK x`, `EAT/DRINK x`, `BREAK x`, `WEAR/REMOVE x`.
 
@@ -50,9 +52,9 @@ You may be able to ask a character to do something. Try things like `MARY,PUT TH
 
 ### Meta-commands
 
-Meta-commands are commands about the game, rather than the game world. No turn will be taken for a meta-command.
+Meta-commands are commands about the game, rather than the game world, and the detils can vary between game systems. This is for Quest 6, but most systems are similar in the commands they recognise. Generally, no turn will be taken for a meta-command.
 
-Type `ABOUT` to find out about the author, or `WARNINGS` to see any applicable sex, violence or trigger warnings.
+Use `HELP` (or `?`) to see the help for the game. That may be a general guide, like this, or may be game-specific. Type `ABOUT` to find out about the author, or `WARNINGS` to see any applicable sex, violence or trigger warnings.
 
 You can also use `BRIEF/TERSE/VERBOSE` to control room descriptions.
 
@@ -60,11 +62,13 @@ Use `SILENT` to toggle sounds and music. Use `MAP` to toggle/show the map. Use `
 
 #### Save/Load
 
-To save your progress, type SAVE [filename]. By default, if you have already saved the game, you will not be permitted to save with the same filename, to prevent you accidentally saving when you meant to load. However, you can overwrite a file with the same name by using SAVE [filename] OVERWRITE or just SAVE [filename] OV.
+To save your progress, you can use SAVE...
+
+In Quest 6, you also need a file name, so type SAVE [filename]. By default, if you have already saved the game, you will not be permitted to save with the same filename, to prevent you accidentally saving when you meant to load. However, you can overwrite a file with the same name by using SAVE [filename] OVERWRITE or just SAVE [filename] OV.
 
 To load your game, refresh/reload the page in your browser, then type LOAD [filename]. To see a list of all your QuestJS save games, type DIR or LS. You can delete a saved file with DELETE [filename] or DEL [filename].
 
-Games are saved on your computer in a special area for the browser called "localStorage". They may not be available on another computer.
+Quest 6 Games are saved on your computer in a special area for the browser called "localStorage". They may not be available on another computer.
 
 #### Transcript
 
@@ -72,7 +76,7 @@ The TRANSCRIPT or SCRIPT command can be used to handle recording the input and o
 
 You can add a comment to the transcript by starting your text with an asterisk (*) - Quest will record it, but otherwise just ignore it.
 
-Everything gets saved to memory, and will be lost if you go to another web page or close your browser. The transcript is not saved when you save your game (but will not be lost when you load a game). If you complete the game the text input will disappear, however if you have a transcript recording, a link will be available to access it.
+Everything gets saved to memory in Quest 6, and will be lost if you go to another web page or close your browser. The transcript is not saved when you save your game (but will not be lost when you load a game). If you complete the game the text input will disappear, however if you have a transcript recording, a link will be available to access it.
 
 
 ### Accessibility
