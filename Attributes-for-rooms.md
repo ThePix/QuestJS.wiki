@@ -169,6 +169,12 @@ This is updated after the beforeEnter and beforeFirstEnter scripts, and the desc
 
 Add these to a room to add a smell or sound, to be displayed if the user does SMELL or LISTEN.
 
+### todo
+
+You can add a "todo" string attribute to a location to note that you still have work to do here. It will be displayed in game unless the playmode is set to "play".
+
+_How it is displayed is controlled by [settings.roomTemplate](https://github.com/ThePix/QuestJS/wiki/The-UI#main-pane)._
+
 # Notes
 
 ### When a location is created
