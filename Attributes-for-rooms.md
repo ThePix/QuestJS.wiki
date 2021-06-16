@@ -37,7 +37,7 @@ If "desc" is a function, it must return the string to be printed rather than pri
 
 ### `scenery`
 
-Use the "scenery" attribute to tell Quest to quickly generate some scenery items for this room. The attribute should be an array where each element is an item in the location. Elements can be just a string, which will be used as the alias for the item, together with a description saying it is just scenery. Alternatively, you can provide a dictionary, with "alias" and "desc" attributes, allowing you give an actual description. The "alias" attribute can be an array of alternative names. This example illustrates some options:
+Use the "scenery" attribute to tell Quest to quickly generate some scenery items for this room. The attribute should be an array where each element is an item in the location. Elements can be just a string, which will be used as the alias for the item, and Quest will give it a description saying it is just scenery. Alternatively, you can provide a dictionary, with "alias" and "examine" attributes, allowing you give an actual description. The "alias" attribute can be an array of alternative names. This example illustrates some options:
 
 ```javascript
 createRoom("lounge", {
@@ -47,7 +47,7 @@ createRoom("lounge", {
   scenery:[
     'tv',
     {alias:['old settee', 'couch', 'sofa']},
-    {alias:'rug', desc:'It might have been blue at one time. Maybe.'},
+    {alias:'rug', examine:'It might have been blue at one time. Maybe.'},
   ],
 });
 ```
@@ -58,7 +58,7 @@ The default description is `lang.default_description`; you can change the value 
 lang.default_description = 'Nothing you need worry about.'
 ```
 
-Note that the "scenery" array is deleted after it is used, in part to prevent it getting saved - the example above would throw an error as Quest would think it is a string array, so try to save it, then choke on the dictionary.
+Note that the "scenery" array is deleted after it is used, in part to prevent it getting saved - the example above would throw an error as Quest would think it is a string array, so will try to save it, then choke on the dictionary.
 
 ### Direction attributes
 
