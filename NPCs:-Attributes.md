@@ -41,6 +41,14 @@ This is generally best called the move, so reactions to the move are reported af
 
 Generally not used for the player character - you can just use a standard `msg` command.
 
+
+### Setting `loc`
+
+Sometimes it is better to just set "loc". Generally I advise again for moving items, as you cannot be sure it is using the "loc" attribute, but NPCs do, so we are safe wth regards to that.
+
+Be aware that none of the reactions will trigger if you do it this way. It is good for when you are introducing the character to he game for the first time, or removing her entirely, but not so good when she is walking around, and should be using the standard exits.
+
+
 # Attributes to Customise an NPC
 
 You can replace these with your own values to make each NPC unique.
