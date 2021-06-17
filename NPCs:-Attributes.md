@@ -2,6 +2,45 @@
 
 Most of the standard attributes also apply to NPCs. See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items) for more.
 
+# Moving a character
+
+For items you should generally use their "moveToFrom" function attribute, but for characters, including the player, "moveChar" is used.
+
+### `moveChar(exit)`
+
+Moves the given character (which could be the player) to the given location. Characters are different to items for a number of reasons. If a hat is moving, it is because something else is doing it, and we can rely on that thing to tell the user about it. NPCs move on their own, so we may want to tell the user about, they may have followers, they might be carry an item that does something special when moved, etc.
+
+Note that this moves the player silently - though it may trigger reactions that are not silent. To keep the player informed, you should also call "movingMsg".
+
+Occasionally you will want to move the player to a location with no convenient exit. The solution is to create a disposable exit on the fly.
+
+```javascript
+  west:new Exit('lounge', {
+    simpleUse:function(char) {
+      if (w.lounge.rift_open) {
+        char.moveChar(new Exit('interdimensional_rift', this)
+        return true
+      }
+      return util.defaultSimpleExitUse(char, this)
+    }
+  },
+```
+
+Note that I am using `this`, which refers to the original exit. The new exit will get all the attributes of the original exit except the name, so this sorts out all the attributes set in the background. Otherwise, you need to set "dir" to a string, and "origin" to a location.
+
+```javascript
+char.moveChar(new Exit('interdimensional_rift', {dir:'west', origin:w[char.loc]})
+```
+
+
+### `movingMsg(exit)`
+
+Call this together with "moveChar" to tell the user the character is moving. Quest will work out if the player should be able to see it, and report accordingly.
+
+This is generally best called the move, so reactions to the move are reported after it happened.
+
+Generally not used for the player character - you can just use a standard `msg` command.
+
 # Attributes to Customise an NPC
 
 You can replace these with your own values to make each NPC unique.
