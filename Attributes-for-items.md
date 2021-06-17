@@ -191,7 +191,7 @@ Some templates (such as ROPE) use `examineAddendum()` to automatically append th
   },
 ```
 
-### `parsePriority`
+### `parserPriority`
 
 If the parser cannot decide if the user is referring to a number of different items, the disambiguation menu is displayed. Sometimes we can guess in advance, and you can use this attribute to encourage or discourage the parser to pick this item when decided what the user is referring to. Use a positive value to have the parser tend towards this item (perhaps 10) and a negative to indicate it should tend not to (say -10).
 
