@@ -231,6 +231,16 @@ This also illustrates that `random.int` will return any number given, whether it
 If you use `random.chance`, prime with 0 to get `true` and with `100` to get `false`.
 
 
+### Testing display verbs
+
+Use `test.verbs` to check the display verbs on an item at any time,
+
+```javascript
+  test.verbs(w.lounge_chair, ['Examine', 'Sit on'])
+  test.assertCmd("sit on chair", ["You sit on the chair.",])
+  test.verbs(w.lounge_chair, ['Examine', 'Get off'])
+```
+
 ### Testing events
 
 You can readily test events just by calling the `eventScript` function on an object. If you want five turns to pass, call it five turns. You can then compare values before and after.
