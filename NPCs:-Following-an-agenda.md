@@ -98,7 +98,11 @@ _disband:_ All followers of this NPC stop being followers. All the values are pa
 
 _moveItem:_ Moves the given item to the location. The first value is the item name, the second the location name. The rest are passed to _text_.  If the location is "player", it will be the player is in whatever the name of the player object. Use "_" to have the item go nowhere (`loc = false`).
 
-_moveTo:_ Moves this NPC directly to the location (i.e., it will take one turn to get there no matter the distance or even whether there are connecting rooms). A message will be printed in the player is at the origin of destination. The other values are passed to _text_. If the location is "player", it wiull be to the room the player is in whatever the name of the player object. Use "_" to have the NPC go nowhere (`loc = false`).
+_moveTo:_ Moves this NPC to the location, as long as there is an exit (you will get an error if not). A message will be printed in the player is at the origin of destination. The other values are passed to _text_.
+
+_jumpTo:_ Moves this NPC directly to the location (i.e., it will take one turn to get there no matter the distance or even whether there are connecting rooms). No messages will be printed, and no reactions will trigger - all it does is set the "loc" attribute. The other values are passed to _text_.
+
+If the location is "player", it will be to the room the player is in whatever the name of the player object. Use "_" to have the NPC go nowhere (`loc = false`).
 
 _patrol:_ Moves this NPC on a patrol route. Each value should be a room on that route, and the NPC will jump from one to the next in a single turn using the _moveTo_ action (so the same rules apply). The NPC will continue to patrol indefinitely. To temporarily stop the NPC patrolling you can send his "suspended" attribute to true. To permanently stop it, and allow the next item in the agenda to be used, remove this from the agenda array: `npc.agenda.shift();`.
 
