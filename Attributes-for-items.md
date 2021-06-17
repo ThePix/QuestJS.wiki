@@ -131,19 +131,13 @@ For the player, use the `world.setRoom` function, as that also takes a direction
 
 _If you have an item with a custom "isAtLoc" or "complexIsAtLoc" you will need to give it a custom "moveToFrom" if the item can be moved._
 
-### `moveChar(roomName, dir)`
+### `afterMove(options)`
 
-Moves the given character (which could be the player) to the given location. Characters are different to items for a number of reasons. If a hat is moving, it is because something else is doing it, and we can rely on that thing to tell the user about it. NPCs move on their own, so we may want to tell the user about, they may have followers, they might be carry an item that does something special when moved, etc.
-
-If the `dir` paramter is omitted, this is done silent - the user will not be given any messages about it.
-
-### `onMove(fromLoc, toLoc)`
-
-If an item has this function (but not a character), it will be called after the item is moved.
+If an item has this function, it will be called after the item is moved.
 
 Note that if this function uses `moveToFrom` to subsequently move the item, you could end up in an endless loop! You will need to use "loc" and some care in that situation.
 
-### `itemTaken(item, count)`, `itemDropped(item, count)`
+### `afterTakeOut(options)`, `afterDropIn(options)`
 
 These are attributes of the location (or container or character), and will be triggered when an item goes from it or arrives at it - as long as `moveToFrom` has been used. This means you can have a container or room respond when an item is put there or is taken away.
 
