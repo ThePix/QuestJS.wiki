@@ -75,4 +75,12 @@ The trapdoor is very simple, it just uses the OPENABLE template. We want it to s
 
 The new bit for the kitchen is the exit. As before, we want to do something special with the exit, so we give the `Exit` object its own dictionary. In this case, we will link it to the trapdoor, so it is hidden when the trapdoor is closed.
 
+Lastly, we need to set the basement to be dark from the start, which is done by setting the parameter for the SWITCHABLE temple to false:
+
+```
+createItem("light_switch", SWITCHABLE(false), { 
+```
+
+In the next section we will implement a torch.
+
 Continues with [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)...
