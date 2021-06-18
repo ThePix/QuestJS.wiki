@@ -85,7 +85,7 @@ And also in the response. Now we need to use the "options" parameter that Quest 
   charge:function(options) {
     if (options.char.loc != "garage") return falsemsg("There is nothing to charge the torch with here.")
 
-    msg("pv:char:charge:true} the torch - it should last for hours now.", options)
+    msg("{pv:char:charge:true} the torch - it should last for hours now.", options)
     this.power = 20
     return true
   },
