@@ -31,7 +31,7 @@ Let us suppose the torch has limited power, and will die after so many turns. We
 createItem("torch", TAKEABLE(), SWITCHABLE(false, 'providing light'), {
   loc:"lounge",
   examine:"A small red torch.",
-  alt:["flashlight"],
+  synonyms:["flashlight"],
   lightSource:function() {
     return this.switchedon ? world.LIGHT_FULL : world.LIGHT_NONE
   },
