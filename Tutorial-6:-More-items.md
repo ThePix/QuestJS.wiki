@@ -16,7 +16,7 @@ createItem("torch", TAKEABLE(), SWITCHABLE(false, 'providing light'), {
 })
 ```
 
-The SWITCHABLE template takes two parameters. The first determines if the item starts turned on. The second a string to add to the name when it is turned on.
+The SWITCHABLE template takes two parameters. The first determines if the item starts turned on, as we used fore the light switch. The second a string to add to the name when it is turned on.
 
 The "lightSource" function we saw in the basement. Items by default return `world.LIGHT_NONE`; we want the torch to return `world.LIGHT_FULL` when it is turned on.
 
