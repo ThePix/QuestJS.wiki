@@ -13,7 +13,7 @@ createItem("torch", TAKEABLE(), SWITCHABLE(false, 'providing light'), {
   lightSource:function() {
     return this.switchedon ? world.LIGHT_FULL : world.LIGHT_NONE
   }
-},)
+})
 ```
 
 The SWITCHABLE template takes two parameters. The first determines if the item starts turned on. The second a string to add to the name when it is turned on.
