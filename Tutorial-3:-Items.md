@@ -14,7 +14,7 @@ We have given it a name, "coin", then given it some default values from TAKEABLE
 Here are another two items:
 
 ```javascript
-createItem("glass_cabinet", CONTAINER(), {
+createItem("glass_cabinet", CONTAINER(true), {
   loc:"lounge",
   transparent:true,
    examine:"A cabinet with a glass front",
