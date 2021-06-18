@@ -25,6 +25,8 @@ createItem("light_switch", SWITCHABLE(true), {
 
 > JavaScript has a conditional operator denoted by a question mark and a colon. If the condition before the question mark is `true`, the value left on the colon is returned, otherwise the value on the right is. In the above code, if `w.light_switch.switchedon` is true, then `world.LIGHT_FULL` is the result, otherwise `world.LIGHT_NONE` is the result.
 
+You also need an exit to the kitchen: `down:new Exit('basement'),` (if you are not sure how, wait, and we will make it clear).
+
 The light switch gets the SWITCHABLE template, and is sent `true` so the switch will be on at the start, so we can see if it works. It is otherwise pretty simple.
 
 The basement has a "lightSource" function. By default a room's "lightSource" function just returns `world.LIGHT_FULL` - the room is lit. For the basement, it returns `world.LIGHT_FULL` if the switch is on, and `world.LIGHT_NONE` otherwise (these are integer constants, which allows for a range of lighting levels, but currently only two states are available).
