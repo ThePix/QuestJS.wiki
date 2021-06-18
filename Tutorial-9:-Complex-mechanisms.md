@@ -32,19 +32,21 @@ createItem("charger_button", COMPONENT("charger"), {
     msg("{pv:char:push:true} the button. There is a brief hum of power, and a flash.", options)
     w.flashlight.power = 20
     return true
-  }
+  },
 })
 ```
 
-That should now work.
+That should now work. You may want to remove the CHARGE command, as that shortcuts the whole system we are building here.
 
-We can add a couple of improvements. Firstly, we will only allow the player to put a single item in the compartment. You can have a container restrict what goes into it by giving it a "testPutIn" function. This will get sent the object that is to go in the container. You could use it to stop specific items going in. We want to restrict the number, so we get the current contents with the "getContents" attribute, and if the length of that list is more than one, we give a message and return false.
+### Improving It
+
+We can add a couple of improvements. Firstly, we will only allow the player to put a single item in the compartment. You can have a container restrict what goes into it by giving it a "testDropIn" function. This will get sent a set of options, including `options.item`, the object that is to go in the container. You could use it to stop specific items going in. We want to restrict the number, so we get the current contents with the "getContents" attribute, and if the length of that list is more than zero, we give a message and return false.
 
 ```javascript
 createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
   alias:"compartment",
   examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.", 
-  testPutIn:function(options) {
+  testDropIn:function(options) {
     const contents = w.charger_compartment.getContents();
     if (contents.length > 0) return falsemsg("The compartment is full.")
 
@@ -76,7 +78,7 @@ What is does is call a function `tp.addDirective`, sending it two things; the na
 createItem("charger", {
   loc:"garage",
   examine: "A device bigger than a washing machine to charge a torch? It has a compartment and a button. {charger_state}.", 
-});
+})
 ```
 
 ... Concludes in [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
