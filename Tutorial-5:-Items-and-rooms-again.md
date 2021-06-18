@@ -54,7 +54,7 @@ We also need an exit down from the kitchen to the basement, with a trapdoor obje
 
 ```javascript
 createRoom("kitchen", {
-  desc:'A clean room{if:clock:scenery:, a clock hanging on the wall}. There is a sink in the corner.',
+  desc:'A clean room, a clock hanging on the wall. There is a sink in the corner.',
   west:new Exit("lounge"),
   down:new Exit('basement', {
     isHidden:function() { return w.trapdoor.closed; },
