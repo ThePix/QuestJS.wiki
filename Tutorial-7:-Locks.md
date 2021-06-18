@@ -9,7 +9,7 @@ Quest 6 has a LOCKED_WITH template we can use with the door, however, locked doo
 
 ### Locked Cabinet
 
-We will start with a locked container; a glass cabinet. The cabinet is openable, so is sent `true`. We also give it the LOCKED_WITH template. This requires the name of the key (or an array of names if more than one). I have also flagged it as transparent, so the player can see what is inside even when it is closed.
+We will start with a locked container; the glass cabinet we put n the lounge earlier. The cabinet is openable, so CONTAINER is sent `true`. We also give it the LOCKED_WITH template. This requires the name of the key (or an array of names if more than one). I have also flagged it as transparent, so the player can see what is inside even when it is closed.
 
 ```javascript
 createItem("glass_cabinet", CONTAINER(true), LOCKED_WITH("cabinet_key"), {
