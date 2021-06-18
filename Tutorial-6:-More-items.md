@@ -9,10 +9,10 @@ The player has a problem that if the basement is dark, she cannot see the light 
 createItem("torch", TAKEABLE(), SWITCHABLE(false, 'providing light'), {
   loc:"lounge",
   examine:"A small black torch.",
-  alt:["flashlight"],
+  synonyms:["flashlight"],
   lightSource:function() {
     return this.switchedon ? world.LIGHT_FULL : world.LIGHT_NONE
-  }
+  },
 })
 ```
 
