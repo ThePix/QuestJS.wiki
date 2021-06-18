@@ -7,7 +7,7 @@ There are two parts to this. First the command, and then the response for the to
 
 ### The Command
 
-The code for the command looks like this:
+The code for the command looks like this (but do not put it in your game yet!).
 
 ```javascript
 new Cmd('Charge', {
@@ -30,7 +30,7 @@ By default, a command will look for an attribute in the object that is the same 
 So that is our command, but we also need it to be added to the list of commands, so the full code is this:
 
 ```javascript
-commands.unshift(new Cmd('EgCharge', {
+commands.unshift(new Cmd('Charge', {
   regex:/^(?:charge|power) (.+)$/,
   objects:[
     {scope:parser.isHeld}
@@ -46,16 +46,15 @@ This needs to go in the "code.js" file (I suggest keeping commands together, eit
 So now we should be able to type CHARGE TORCH, but it will say it cannot be charged. We need to go to the torch and give it its own charge response. We can add this after the "power" attribute (and I am only showing the torch from there downwards):
 
 ```javascript
-    power:3,
-    charge:function() {
-      if (player.loc != "garage") return falsemsg("There is nothing to charge the torch with here.")
+  power:3,
+  charge:function() {
+    if (player.loc != "garage") return falsemsg("There is nothing to charge the torch with here.")
 
-      msg("You charge the torch - it should last for hours now.")
-      this.power = 20
-      return true
-    },
+    msg("You charge the torch - it should last for hours now.")
+    this.power = 20
+    return true
   },
-)
+})
 ```
 
 A good general approach to writing functions for commands is to think of all the ways that would stop the player being able to do it. We know the user has specified the torch at this point, but she might be in the kitchen, and therefore unable to charge the torch. The first thing the code does, therefore, is check where the player is. If she is not in the garage, we print a message and exit the function, returning a value of `false`. Quest 6 allows us to do all that in one line.
@@ -69,7 +68,7 @@ In the next section we will look at how to implement talking to NPCs, but before
 To get it to work properly - that is, have appropriate responses -  you need your scripts to handle a "char" parameter, which could be the player or the NPC. In the "default" function below, we use the "sb" text processor directive to insert the subjective pronoun of the character into the string.
 
 ```javascript
-commands.unshift(new Cmd('EgCharge', {
+commands.unshift(new Cmd('Charge', {
   npcCmd:true,
   regex:/^(?:charge|power) (.+)$/,
   objects:[
@@ -82,20 +81,15 @@ commands.unshift(new Cmd('EgCharge', {
 And also in the response. Now we need to use the "options" parameter that Quest will send. This is a dictionary with various attributes we can access, the important ones being "char", the character doing it, and "item" the object being manipulated.
 
 ```javascript
-    power:3,
-    charge:function(options) {
-      if (options.char.loc != "garage") {
-        msg("There is nothing to charge the torch with here.");
-        return false;
-      }
-      else {
-        msg("pv:char:charge:true} the torch - it should last for hours now.", options);
-        this.power = 20;;
-        return true;
-      }
-    },
+  power:3,
+  charge:function(options) {
+    if (options.char.loc != "garage") return falsemsg("There is nothing to charge the torch with here.")
+
+    msg("pv:char:charge:true} the torch - it should last for hours now.", options)
+    this.power = 20
+    return true
   },
-);
+})
 ```
 
 Finally, it is worth mentioning that you can modify the "getAgreement" function on the NPC to determine whether the NPC agrees to do it or not, though we will not bother in this tutorial.
