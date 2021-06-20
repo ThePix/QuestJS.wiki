@@ -24,9 +24,9 @@ count|The count for the object, item
 
 Most of these will not be applicable most of the time. Only "char" will be present always, "item" nearly always.
 
-### param
+### show
 
-The simplest way to use parameters is just to access them via the `param` directive. You can either provide a string, which is used as is; or an object or object name together with an attribute name, to have the attribute inserted.
+The simplest way to use parameters is just to access them via the `show` directive. You can either provide a string, which is used as is; or an object or object name together with an attribute name, to have the attribute inserted.
 
 ```javascript
   msg("Here is some {param:my_text}.", {my_text:"interesting text"});
@@ -38,7 +38,7 @@ The simplest way to use parameters is just to access them via the `param` direct
 
 ```
 
-If the attribute is a function, it will be run, and the value returned will be inserted. Any additional values will be passed (as strings) to the function. Any that match a parameter will first be converted to its value.
+If the attribute is a function, it will be run, with the parameters sent as a dictionary, and the value returned will be inserted.
 
 This rather contrived example is taken from the unit tests:
 
@@ -58,7 +58,7 @@ Simple text: p2=It is Kyle reading the book.
 
 Use `number` or `ordinal` to convert a number to words.
 
-
+_Note that `show` can also be used to display object values, as discussed [here](https://github.com/ThePix/QuestJS/wiki/Controlling-text-with-the-text-processor#show). It will try to match an object in the parameters first, before looking for one in the game world._
 
 ### Other directives
 
