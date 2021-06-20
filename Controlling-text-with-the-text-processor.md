@@ -28,7 +28,6 @@ createItem("ball", TAKEABLE(), {
 ```
 
 
-
 ### once and notOnce
 
 Text with the "once" directive will only be seen once, the first time the text is displayed. Conversely, if "notOnce" is used, the text is only seen after the first time.
@@ -80,6 +79,7 @@ If the attribute is a function, it should return a string; the function will be 
 -> "Simple text: sixteen"
 ```
 
+If the attribute does not exist or is set to `null`, `undefined` or `false` nothing will be shown.
 
 ### number and ordinal
 
@@ -164,6 +164,15 @@ _NOTE: When using with numbers and strings, you need to be certain these attribu
 ### ifExists and ifNotExists
 
 Like "if" and "ifNot", but they test if the attribute exists on the given object, rather than testing what it is.
+
+
+### ifPlayer and ifNotPlayer
+
+Like "if" and "ifNot", but they test if the given object is the player.
+
+```
+... {ifPlayer:char:That strikes you as odd. }...
+```
 
 
 ### ifLessThan and ifMoreThan
