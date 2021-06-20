@@ -26,33 +26,32 @@ Most of these will not be applicable most of the time. Only "char" will be prese
 
 ### show
 
-The simplest way to use parameters is just to access them via the `show` directive. You can either provide a string, which is used as is; or an object or object name together with an attribute name, to have the attribute inserted.
+The simplest way to use parameters is just to access them via the `show` directive. You can either provide a string, which is used as is; or an object together with an attribute name, to have the attribute inserted.
 
 ```javascript
   msg("Here is some {param:my_text}.", {my_text:"interesting text"});
   -> Here is some interesting text.
-  msg("Here is a {param:my_item:alias}.", {my_item:"coin"});
+  msg("Here is a {param:item:alias}.", {item:w.coin});
   -> Here is a gold coin.
-  msg("Here is a {param:my_item:alias}.", {my_item:w.coin});
+  // can also be used without parameters!
+  msg("Here is a {param:coin:alias}.");
   -> Here is a gold coin.
-
 ```
 
-If the attribute is a function, it will be run, with the parameters sent as a dictionary, and the value returned will be inserted.
+If the attribute is a function, it will be run, with the parameters sent as a dictionary, and the value returned, which must be a string, will be inserted.
+
+If the attribute is a Boolean, the string used is determined by `lang.tp_true` and `lang.tp_false` - "true" and "false" by default.
 
 This rather contrived example is taken from the unit tests:
 
 ```javascript
   w.book.func1 = function() { return "test1" }
-  w.book.func2 = function(a, b) { return "test2(" + a + ", " + b + ")" }
-  w.book.func3 = function(a) { return "It is " + w[a].alias + " reading the book." }
-  msg("Simple text: p2={param:item:func1}", {item:"book"})
-  msg("Simple text: p2={param:item:func2:one:two}", {item:"book"})
-  msg("Simple text: p2={param:item:func3:char}", {item:"book", char:"Kyle"})
+  w.book.func2 = function(options) { return "It is " + options.char.alias + " reading the book." }
+  msg("Simple text: p2={param:item:func1}", {item:w.book})
+  msg("Simple text: p2={param:item:func2}", {item:w.book, char:w.Kyle})
 
 ->
 Simple text: p2=test1
-Simple text: p2=test2(one, two)
 Simple text: p2=It is Kyle reading the book.
 ```
 
