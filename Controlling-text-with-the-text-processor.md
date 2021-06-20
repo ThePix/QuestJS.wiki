@@ -89,6 +89,8 @@ Use these to display a number in words, rather than digits.
 You have {number:player:hitpoints} hit point{ifMoreThan:player:hitpoints:0:s}.
 ```
 
+_Note that `show` can also be used to display parameter values, as discussed [here](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor#show). It will try to match an object in the parameters first, before looking for one in the game world._
+
 
 ### select
 
