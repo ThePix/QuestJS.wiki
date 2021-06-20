@@ -37,7 +37,9 @@ It will look something like this:
 
 ![q6error](https://user-images.githubusercontent.com/9852110/103455520-bbfbdf80-4ce5-11eb-872b-b332a8ba072d.png)
 
-In this case, the error is "ReferenceError: player is not defined". What this means is I am trying to use "player" as though it is a global variable; I should be using `game.player`. The line below that tells me where: "at Object.checkCanSwitchOn (hideout.js:502)". That tells me it is in a function called "checkCanSwitchOn", in the file hideout.js, at line 502. Note that sometimes the bug can be lower down the list.
+In this case, the error is "ReferenceError: player is not defined". What this means is I am trying to use "player" as though it is a global variable; I should have been using `game.player` (since writing this page, Quest has been modified so not "player" _is_ a global variable). The line below that tells me where: "at Object.checkCanSwitchOn (hideout.js:502)". That tells me it is in a function called "checkCanSwitchOn", in the file hideout.js, at line 502.
+
+Note that sometimes the bug can be lower down the list - this is especially true of errors with the text processor.
 
 You may also see warnings here too. For example, when you load the page (and `settings.playMode` is "dev"), Quest will check through every exit and give an error message if one is not a proper Exit object or if it goes to an unknown room.
 
