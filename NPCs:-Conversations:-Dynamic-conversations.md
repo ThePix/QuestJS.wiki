@@ -103,6 +103,10 @@ createItem("Mary_The_Weather", TOPIC(true), {
 })
 ```
 
+### Count
+
+Every topic has a "count" attribute that can be used to determine how many times the user has seen it.
+
 
 ### Topics as an attribute
 
