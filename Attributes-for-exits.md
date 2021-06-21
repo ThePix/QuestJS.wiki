@@ -73,7 +73,7 @@ Here are two examples. The first checks a couple of situations where the exit ca
     else {
       msg("You head east.")
     }
-    char.moveChar(exit.name, false)
+    char.moveChar(exit)
     return true
   }}),
 ```
