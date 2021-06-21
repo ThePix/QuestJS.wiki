@@ -1,6 +1,6 @@
 One way to give life to an NPC is to have him react to the world around him. If the player appears wearing a fancy hat, have the NPC react to it.
 
-We can do that through a function or an array attribute called `reactions`. By default this will be checked each round the NPC is in the same room as the player. If you want it to happen even when not in the same location:
+We can do that through an array attribute called `reactions`. By default this will be checked each round the NPC is in the same room as the player. If you want it to happen even when not in the same location:
 
 ```javascript
 settings.npcReactionsAlways = true
@@ -9,9 +9,11 @@ settings.npcReactionsAlways = true
 
 ### The `reactions` array
 
-Alternatively, you can set this up as an array of dictionaries, with each entry in the array being a different reaction.
+This is an array of dictionaries, with each entry in the array being a different reaction.
 
-Each reaction has a "name", a "test", an "action" and (optionally) an "override". The "test" and "action" attributes should be functions taking a parameter, the NPC; "override" attribute, if present, should be an array of strings. The "name" attribute is just a string used by the reaction system to identify each reaction. If an NPC has several reactions with the same name, only one will ever get used - this can be useful!
+Each reaction has a "name", a "test", an "action" and (optionally) an "override". The "test" and "action" attributes should be functions taking a parameter, the NPC (you cannot use `this` inside the functions as it will refer to the dictionary in the array, not the NPC).
+
+The "override" attribute, if present, should be an array of strings. The "name" attribute is just a string used by the reaction system to identify each reaction. If an NPC has several reactions with the same name, only one will ever get used - this can be useful!
 
 If the NPC is present, Quest will go through each reaction in the dictionary. If the reaction has already been used, it will be skipped. Otherwise, the test is run, and if it returns `true`, the action will be run and any reactions listed in override will be flagged as completed as well as this one. Only one action will be used per turn per character - the first in the list that returns true from its "test" function.
 
@@ -29,7 +31,7 @@ Note that the "bigHat" reaction takes priority, it overrides "smallHat". If the 
         action:function() { 
           msg("'Wow, what a great hat,' Mary says.") 
         },
-        override:"smallHat",
+        override:["smallHat"],
       },
 
       {
@@ -44,10 +46,4 @@ Note that the "bigHat" reaction takes priority, it overrides "smallHat". If the 
     ],
 ```
 
-If there is a reaction, you may want to call pause() on the NPC to stop him doing anything else this turn.
-
-
-### The `reactions` function
-
-​For ultimarcontrol, Yy
-u can use it to test the state of the player or world, and have the NPC react. For example, if the player puts on a hat, this function could check if the player is wearing it; if she is, a comment is made and a flag set (so it only happens once).
+If there is a reaction, Quest will call pause() on the NPC to stop him doing anything else this turn. If you do not want that to happen, add `noPause:true,` to the dictionary.
