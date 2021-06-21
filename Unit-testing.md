@@ -279,16 +279,17 @@ Then play your game. Start by doing SCRIPT ON to turn transcripts on, then go do
 
 Do read responses carefully to make sure they really are right before putting them into test.
 
+They are both pros and cons to doing it this way. A major downside is that you end up with some very brittle tests. If you later change the description in a few rooms, you can find that suddenly a dozen tests are failing. It is not that big a deal to update the tests, but it does slow you down.
 
-### Logging commands
+Good tests are not merely a walk-through. Ideally you should be testing each system in your game by teleporting the player there, set up the game state, then running the relevant commands and test the output and resultant game state.
 
-You can use `test.logCommand` to log each command (that goes to `assertCmd`). This example logs to the console.
+However, if your tests are essentially a walk-though, you can use `test.logCommand` to log each command (that goes to `assertCmd`). This example logs to the console.
 
 ```
 test.logCommand = function(s) { log('"' + s + '",') }
 ```
 
-This can then be put into a walk-through after a bit of manipulation with "replace all" in a text editor.
+This can then be put into an actual walk-through after a bit of manipulation with "replace all" in a text editor.
 
 
 ### Comments
