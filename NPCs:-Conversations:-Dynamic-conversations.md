@@ -142,7 +142,9 @@ If you want the topic to be visible from the start, set "showTopic" to `true`. N
 
 The object names will be the name of the NPC, followed by "_convTopics_" followed by a number. For "nowShow" and "nowHde", it is therefore more convenient to use the alias, rather the name. Be aware that if more than one topic has the same alias, Quest will go with the first it finds, regardless of the NPC.
 
-To show or hide a topic in code, you can use the "showTopic" and "hideTopic" attributes of the character, which take the alias, rather than the name. You can add a second attribute, a number indicating which topic with that alias to show or hide.
+### Accessing topic by alias
+
+To show or hide a topic in code, you can use the "findTopic", "showTopic" and "hideTopic" attributes of the _character_, which take the alias, rather than the name. You can add a second attribute, a number indicating which topic with that alias to show or hide.
 
 This example will show the third topics called "Carrots" for Lara.
 
