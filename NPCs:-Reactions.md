@@ -1,10 +1,10 @@
 One way to give life to an NPC is to have him react to the world around him. If the player appears wearing a fancy hat, have the NPC react to it.
 
-We can do that through a function or an array.
+We can do that through a function or an array attribute called `reactions`. By default this will be checked each round the NPC is in the same room as the player. If you want it to happen even when not in the same location:
 
-### The `reactions` function
-
-This system revolves around a function attribute called `reactions`. This will be called each round the NPC is in the same room as the player. You can use it to test the state of the player or world, and have the NPC react. For example, if the player puts on a hat, this function could check if the player is wearing it; if she is, a comment is made and a flag set (so it only happens once).
+```javascript
+settings.npcReactionsAlways = true
+```
 
 
 ### The `reactions` array
@@ -45,3 +45,9 @@ Note that the "bigHat" reaction takes priority, it overrides "smallHat". If the 
 ```
 
 If there is a reaction, you may want to call pause() on the NPC to stop him doing anything else this turn.
+
+
+### The `reactions` function
+
+​For ultimarcontrol, Yy
+u can use it to test the state of the player or world, and have the NPC react. For example, if the player puts on a hat, this function could check if the player is wearing it; if she is, a comment is made and a flag set (so it only happens once).
