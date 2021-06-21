@@ -28,4 +28,5 @@ There is a lot you can do with NPCs...
 - You might also want your NPC to do something, to act independent. To learn how to have an NPC follow an agenda, go [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda).
 - It would be great if your NPCs react to events in the world around them. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) for how to do that.
 - You might want to have the player give an item to an NPC, or to tell an NPC to give an item to the player See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give).
+- You might want an NPC to follow the player - or another NPC. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Followers).
 - You might want the user to be able to change from one character to another, as described [here](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View).
