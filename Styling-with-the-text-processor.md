@@ -17,15 +17,19 @@ s|strike-through|~~example~~
 code|mono-spaced font|`example`
 sup|superscript|<sup>example</sup>
 sub|subscript|<sub>example</sub>
-huge|200% the size
-big|150% the size
-small|80% the size
-tiny|60% the size
-smallcaps|small capitals
+huge|200% the size|*
+big|150% the size|*
+small|80% the size|*
+tiny|60% the size|*
+smallcaps|small capitals|*
+
+* The Github wiki software does not allow some styles to be displayed.
 
 ### Capitalise
 
-Use `cap` to capitalise the first letter of the text.
+Use `cap` to capitalise the first letter of the text, or `title` to capitalise the first letter of every word - all other letters will be unchanged.
+
+User `upper` or `lower` to change every latter to upper case or lower case respectively.
 
 ### Colours
 
@@ -43,6 +47,8 @@ Some text {rainbow:red:blue:with some not so varied colour}.
 ```
 
 Colours must be either standard web colour names or hexadecimal triples; for more on both see [here](https://en.wikipedia.org/wiki/Web_colors). Bear in mind about 5% of the population has some degree of colour-blindness, so choose your colours thoughtfully.
+
+_For all colour option, test what it looks like in dark mode. It may become unreadable! An alternative - if not straightforward - is to use `class` and to set up the class in the CSS to change with dark mode._
 
 ### Blur
 
@@ -114,7 +120,6 @@ msg("{dialogue:char:And hello to you!} replies Lara.", {char:w.Lara})
 ```
 
 
-
 ### Exotic alphabets
 
 Use the `encode` directive to translate text into another character set for messages in exotic languages. The directive requires two hexadecimal numbers, the first unicode character for upper case and lower case letters. You need a continuous block of 26 unicode characters for each set (or use the same for both upper and lower case).
@@ -133,7 +138,7 @@ Some text in Javan {encode:A985:A985:The quick brown fox jumped over the lazy do
 Some text in Nko {encode:7C1:7C1:The quick brown fox jumped over the lazy dog}.
 ```
 
-Please use responsibly; these character sets are a part of some people's culture.
+_Please use responsibly; these character sets are a part of some people's culture._
 
 
 ### Command
@@ -147,9 +152,10 @@ The `command` directive (or just `cmd`) will add a hyperlink; when clicked it wi
 
 You can use `exit` and `page` as synonyms, to ease conversion from Quest 5.
 
+
 ### Link
 
-You can link to other web pages (and so to other games) with the `link` directive. The first parameter is the text that will appear on the page, the second is the address. Note that the page will open in a new tab, so the user will not lose their game if she clicks on it!
+You can link to other web pages with the `link` directive. The first parameter is the text that will appear on the page, the second is the address. Note that the page will open in a new tab, so the user will not lose their game if she clicks on it!
 
 ```
 Learn more about Quest 6 {link:here:https://github.com/ThePix/QuestJS/wiki}.
