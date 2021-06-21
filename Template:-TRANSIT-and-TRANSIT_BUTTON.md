@@ -1,8 +1,9 @@
 This is applicable to any transport systems that has a specific set of destinations, such as a bus or a ferry. You could even apply it to a magic portal. In this first example, we will build a lift that can go from ground floor to the second floor (in the US, you would have an elevator going from first to third, but please bear with us...). This will use buttons, but we will look at alternatives later.
 
+
 ### Destination from buttons
 
-This is a simple system. It is assumed the lift is always on the same floor as the player. It could be extended to force the player to press the "call lift" button, and then wait for the lift to arrive, but, while that would be more realist, it is unlikely to make the game more fun, so we will not bother here.
+This is a simple system. It is assumed the lift is always on the same floor as the player - that is, if the lift is north, and the user types NORTH, the player steps directly into the lift, without pressing the call button and waiting for the lift to arrive. It could be extended to force the player to press the "call lift" button, and then wait for the lift to arrive, but, while that would be more realist, it is unlikely to make the game more fun, so we will not bother here.
 
 A limitation of this system is that the lift can have only one way out. You cannot have a lift where you can enter it from the west, go to another floor, then exit to the east. This is how most lifts are, but does not work so well for a bus or train, and you might want to use in/out.
 
@@ -15,33 +16,55 @@ createRoom("lift", TRANSIT("east"), {
 })
 ```
 
-Now we need some buttons to move the lift. These use the TRANSIT_BUTTON template, with the name of the lift object.
+Now we need some buttons to move the lift. These use the TRANSIT_BUTTON template, with the name of the lift object and the name of the destination.
 
 ```javascript
-createItem("button_g", TRANSIT_BUTTON("lift"), {
+createItem("button_g", TRANSIT_BUTTON("lift", "dining_room"), {
   alias:"Button: G",
   examine:"A button with the letter G on it.",
-  transitDest:"dining_room",
-  transitAlreadyHere:"You press the button; nothing happens.",
-  transitGoToDest:"You press the button; the door closes ...",
 })
 ```
 
 The three important attributes are:
-- "transitDest", the name of the destination to go to when the button is pressed.
+- "transitDest", the name of the destination to go to when the button is pressed - set by the templates.
 - "transitAlreadyHere", pressing the button when the lift is already on this floor will give this message.
 - "transitGoToDest", pressing the button when the lift is going to this floor will give this message (can be a function too).
 
-That is it. You can have as many buttons as you like. You can set a button to be hidden, and have it appear later in the game.
-The "currentButtonName" is used to track the current situation of the transit location; it will contain the name of the button for the current destination. It is generally a bad idea to set this yourself, due to other things going on in the background, but you can check what it is.
+The second and third will use defaults set in lang-en.js, but I would recommend setting them, as in this example (which sets it to the defaults).
+
+```javascript
+createItem("button_g", TRANSIT_BUTTON("lift", "dining_room"), {
+  alias:"Button: G",
+  examine:"A button with the letter G on it.",
+  transitAlreadyHere:"You press the button; nothing happens.",
+  transitGoToDest:"You press the button; the door closes...",
+})
+```
+
+You can have as many buttons as you like.
+
+That is it, you now have a working lift. Of course, they are plenty of options you could use...
+
+
+### Checking and changing state
+
+Use the `getTransitDestLocation()` function of the transit location to get the name of the location the transit is current at, or use `getTransitDestButton()` to get the button object.
+
+Use `isTransitHere(char)` to determine if the transit is at the location the given character is at (defaults to the player if not given). Probably only useful if you are implementing a call button.
+
+Use `setTransitDest(button)` to set the transit current location; note that this needs the button object. You can use `findTransitButton(loc)` to find the button, for example like this:
+
+```javascript
+w.lift.setTransitDest(w.lift.findTransitButton("dining_room"))
+```
 
 ### Conditional buttons
 
-You can set a button to be locked (`locked:true`), and when the player tries to use it the "transitLocked" attribute gets displayed.
+You can set a button to be locked (`locked:true`), and when the player tries to use it the "transitLocked" attribute gets displayed. You can set a button to be hidden, and have it appear later in the game.
 
 Alternatively, give a button a "testTransitButton" function. If the button can be used, it should return `true`. otherwise it should print a message and return `false`.
 
-
+You can also give the transit itself a "testTransit" function that works like "testTransitButton", but applies to the entire system; useful if the player has to first get power to the lift or what.
 
 
 ### `transitDest` text processor directive
@@ -63,6 +86,7 @@ The lift is at "{transitDest:lift}".
 ```
 
 By default the alias of the room the lift currently exits to will be displayed, but you can use the "title" attribute of a transit button to specify other text.
+
 
 ### Destination from options
 
@@ -91,11 +115,12 @@ createItem("button_g", TRANSIT_BUTTON("lift"), {
 })
 ```
 
+
 ### Tickets, please!
 
 Let us suppose this is a bus. In this variation we have "transitAutoMove" set to true, which will move the player straight out of the bus again.
 
-We also have the `transitOnMove` attribute set to a function. This fires when the player moves, after the "transitGoToDest" attribute has been displayed (and not at all if the "transitAlreadyHere" attribute has been displayed!). All it does is reduces the player's cash by 25, the cost of the ticket. Parameters are given so you could potentially set the cost depending on the distance, but whether that is worth doing is questionable.
+We also have the `afterTransitMove` attribute set to a function. This fires when the player moves, after the "transitGoToDest" attribute has been displayed (and not at all if the "transitAlreadyHere" attribute has been displayed!). All it does is reduces the player's cash by 25, the cost of the ticket. Parameters are given so you could potentially set the cost depending on the distance, but whether that is worth doing is questionable.
 
 That means we have to stop the player getting on the bus if she does not have enough cash. For that we have the `transitCheck` function, which fires before the menu is offered (note that it is not used if the player presses a button). If all is well, it should return `true`. If not, it should give a message and then return `false`.
 
@@ -106,8 +131,8 @@ createRoom("bus", TRANSIT("east"), {
   transitMenuPrompt:'Where do you want to go?',
   afterEnter:transitOfferMenu,
   transitAutoMove:true,
-  transitOnMove:function(toLoc, fromLoc) { player.cash -= 25; },
-  transitCheck:function() {
+  afterTransitMove:function(toLoc, fromLoc) { player.cash -= 25; },
+  testTransit:function() {
     if (player.cash < 25) {
       msg("You do not have enough money")
       return false
@@ -118,15 +143,6 @@ createRoom("bus", TRANSIT("east"), {
 ```
 An alternative way to restrict access to the bus would be to have a script on the exit leading to it do the job. You would need to do that on every exit that goes to the bus.
 
-### Setting and getting the destination in code
-
-If you need to set the transit yourself (i.e., other than the player pressing the button, use `setTransitdest`, with the name of the location to go to. Events will not be run and no messages will appear. It will not check if this is a legitimate destination or not.
-
-```
-w.lift.setTransitDest('first_floor_lobby')
-```
-
-To get the current destination, use "getTransitDestLocation"; for the associated button, use "getTransitDestButton"; to determine if it is currently here, use "isTransitHere", with the character as a parameter.
 
 ### Rooms inside the transit
 
@@ -134,15 +150,18 @@ You can add rooms to the transit location, allowing the player to, for example, 
 
 That said, by default this is not possible if you are using the built-in map system (you could add it yourself, but it will not be simple).
 
+
 ### Events
 
-The "afterTransitMove(toLoc, fromLoc)" event will be called on the location when it moves.
+The "afterTransitMove(toLoc, fromLoc)" event will be called on the transit location when it moves.
+
 
 ### A Modular Game
 
 The transit system lends itself well to building a modular adventure, in which new regions are added at a later date and/or created by other authors.
 
 Each region would be defined in its own file (or set of files), and would include the button for the transit. Adding the file to the list of files in settings.js will add it to the game world. Because of the way games are saved during play, your players will be able to access the new region with characters that have already explored the earlier regions. Just head to the transit system; the new button will be there and useable.
+
 
 ### Other Attributes
 
@@ -181,7 +200,7 @@ for (let i = liftDests.length-1; i >= 0; i--) {
 
 If the exits going into the lift all do something odd, but the same thing, you could create a new class that extends the existing `Exit` class. A good example would be if you only want the lift useable if on the right floor.
 
-The `extends` keyword tells JavaScript this is a new class, but it gets all the built-in stuff from `Exit`. The "constructor" function is a special one because it is called when the thing is created, specicially when `new` is used. And th first thing it does is call `super`, another special function, which indicates the constructor in the original class. In this case, we are sending the destination of the exit, which is the same for all these exits. We then set some other attributes.
+The `extends` keyword tells JavaScript this is a new class, but it gets all the built-in stuff from `Exit`. The "constructor" function is a special one because it is called when the thing is created, specifically when `new` is used. And the first thing it does is call `super`, another special function, which indicates the constructor in the original class. In this case, we are sending the destination of the exit, which is the same for all these exits. We then set some other attributes.
 
 ```javascript
 class LiftExit extends Exit {
