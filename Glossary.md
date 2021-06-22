@@ -110,6 +110,13 @@ An object is a set of data, together with functions that operate, modify or acce
 The parser is the part of the software that tries to understand what the player typed. If all goes well, it will identify the right command, and, if appropriate, the items to apply it to.
 
 
+### Parser-based Game
+
+Interactive fiction can be broadly divided between parser-based and choice-based. In a choice-based game, at each turn the user is presented with a limited set of options to choose from. In a parser-based game, the user is presented with a text field where a command can be typed and a parser will attempt to understand it.
+
+There are variants, cross-overs and alternatives to these two approaches, but as far as I know, all interactive fiction systems target one or the other. 
+
+
 ### Player
 
 The player can refer to the person playing the game or to the persona in the game world that is being controlled. The latter is a specific item.
