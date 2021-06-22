@@ -33,7 +33,7 @@ createItem("me", PLAYER(), {
 
 
 createRoom("lounge", {
-  desc:'A small room with an [old settee:couch:sofa] and a [tv:telly].',
+  desc:'A small room with an old settee and a telly.',
   east:new Exit('kitchen'),
 })
 
