@@ -23,13 +23,11 @@ Attributes for items can be found [here](https://github.com/ThePix/QuestJS/wiki/
 
 ### Dictionary
 
-A dictionary is a collection of values, where each value is accessed through a key. This document is a great example of a real-world dictionary - the values are all the definitions and the words are the keys. To find a value, say you want to know what a dictionary is, you use the key, i.e., the word "dictionary". The key is easy to find as they are listed alphabetically.
+A dictionary is a collection of values, where each value is accessed through a key; together they are an attribute. This document is a great example of a real-world dictionary - the values are all the definitions and the words are the keys. To find a value, say you want to know what a dictionary is, you use the key, i.e., the word "dictionary". The key is easy to find as they are listed alphabetically.
 
 In computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 (and indeed any interactive fiction system, I would guess).
 
-A dictionary can store anything; numbers, strings, functions, arrays, dictionaries. One dictionary can be used for multiple types.
-
-Dictionary attributes of objects will not be saved.
+In Quest 6, a dictionary can store anything; numbers, strings, functions, arrays, dictionaries. One dictionary can be used for multiple types, but note that dictionary attributes of objects will not be saved.
 
 Technically, there are no dictionaries in JavaScript, they are actually objects, but you can treat them as dictionaries, and it is useful to distinguish them from objects in the sense of items and locations.
 
@@ -49,26 +47,26 @@ A free action is a command that relates to the game world, but the user can do i
 
 LOOK, EXITS, INVENTORY, MAP and TOPICS are all free actions.
 
-Authors can set `settings.lookCountsAsTurn` to true to make all free actions become normal commands.
+In Quest 6, authors can set `settings.lookCountsAsTurn` to true to make all free actions become normal commands.
 
 See also Meta-command.
 
 
 ### Interactive Fiction
 
-From Wiki: Interactive fiction, often abbreviated IF, is software simulating environments in which players use text commands to control characters and influence the environment. Works in this form can be understood as literary narratives, either in the form of interactive narratives or interactive narrations. These works can also be understood as a form of video game, either in the form of an adventure game or role-playing game. In common usage, the term refers to text adventures, a type of adventure game where the entire interface can be "text-only", however, graphical text adventures still fall under the text adventure category if the main way to interact with the game is by typing text. Some users of the term distinguish between interactive fiction, known as "Puzzle-free", that focuses on narrative, and "text adventures" that focus on puzzles.
+From Wiki: _Interactive fiction, often abbreviated IF, is software simulating environments in which players use text commands to control characters and influence the environment. Works in this form can be understood as literary narratives, either in the form of interactive narratives or interactive narrations. These works can also be understood as a form of video game, either in the form of an adventure game or role-playing game. In common usage, the term refers to text adventures, a type of adventure game where the entire interface can be "text-only", however, graphical text adventures still fall under the text adventure category if the main way to interact with the game is by typing text. Some users of the term distinguish between interactive fiction, known as "Puzzle-free", that focuses on narrative, and "text adventures" that focus on puzzles._
 
 
 ### Item
 
-An item is a type of object; an entity in the game world. Items are things the player can manipulate; everything except locations and the game object.
+An item is a type of object; an entity in the game world. Items are things the player can manipulate; everything except locations is considered an item in Quest 6.
 
 
 ### Key
 
 In JavaScript, a key is a way to access data belonging to an object; it is the name of the attribute.
 
-I recommend using whole words (i.e., using only letters, numbers and underscore) for keys so you can use the dot operator and omit the quotes, but spaces are allowed. You can also use numbers rather than strings.
+I recommend using whole words (i.e., using only letters, numbers and underscore) for keys so you can use the dot operator and omit the quotes, but spaces are allowed (you can also use numbers rather than strings).
 
 
 ### List
@@ -80,12 +78,12 @@ What Quest 5 calls a list, JavaScript, and hence QuestJS, calls an [array](#arra
 
 A location is a type of object; an entity in the game world. Locations define the geography of the world, where the player is as she navigates around.
 
-The term "room" is used interchangeably with "location". It has the advantage of being faster to type, but is less accurate as a room could be an outsidelocation.
+The term "room" is used interchangeably with "location". It has the advantage of being faster to type, but is less accurate as a room could be an outside location.
 
 
 ### Meta-command
 
-A meta-command is a command about the game rather than the game world. Commands like HELP, ABOUT, SAVE, LOAD, DARK and SCORE are all meta-commands.
+A meta-command is a command about the game system rather than the game world. Commands like HELP, ABOUT, SAVE, LOAD, DARK and SCORE are all meta-commands.
 
 When a meta-command is executed, no time passes in the game world; by default the output will be in a different style. See also free action.
 
@@ -100,7 +98,7 @@ A non-player character, or NPC, is a character in your game world other than the
 An object is an entity in the game world; either a location or an item or the game object. All objects belong to the dictionary "w".
 
 
-### Object(computers)
+### Object (computering)
 
 An object is a set of data, together with functions that operate, modify or access that data. Most modern programming languages are object-orientated, include JavaScript. However, QuestJS does not [use objects](https://github.com/ThePix/QuestJS/wiki/Implementation-notes#templates-not-classes) in that way, so that is all that will be said on the subject!
 
@@ -130,12 +128,12 @@ Player can also mean the software used for playing a game, though this is not ap
 
 Quest is a system for writing and playing interactive fiction, originally written by Alex Warren, and first released in 1998. Quest 5 was released in 2011. A timeline for Quest 1 to 5 can be found [here](http://docs.textadventures.co.uk/quest/history.html).
 
-QuestJS is the latest version.
+QuestJS or Quest 6 is the latest version.
 
 
 ### Regular Expression (Regex)
 
-A regular expression, or regex for short, is a pattern that can be matched against a string. It allows for various types of wildcards, quantifiers, groups and anchors, allowing for the construction of very complex patterns. They are an important part of the parser as commands and items are both found by matching against regexes.
+A regular expression, or regex for short, is a pattern that can be matched against a string. It allows for various types of wildcards, quantifiers, groups and anchors, allowing for the construction of very complex patterns. They are an important part of the parser as commands are both found by matching against regexes, but a superficial knowledge of them will suffice for Quest 6.
 
 More [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
 
@@ -156,7 +154,7 @@ RPGs are complex, but there is a good basis to be found [here](https://github.co
 
 ### Template
 
-A template is a set of default attributes for a certain type of item. Add a template to an item when creating it to quickly give it some pre-defined behavior. Morte [here](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction).
+A template is a set of default attributes for a certain type of item. Add a template to an item when creating it to quickly give it some pre-defined behavior. More [here](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction).
 
 
 ### Text processor
@@ -180,7 +178,7 @@ Note that if you have an object with a dictionary attribute, and a function insi
 
 The user interface, or UI, is the bit of your game between the game and the real world - that is to say, what appears on the screen and how the player interacts with it.
 
-As QuestJS runs in a browser, and is entirely written in JavaScript, there is a huge amount you can do. If you have every seen it on a web site, you can do it in QuestJS. It will not necessarily be easy...
+As QuestJS runs in a browser, and is entirely written in JavaScript, there is a huge amount you can do. If you have every seen it on a web site, you can do it in QuestJS - but not necessarily be easily...
 
 It is a huge topic, and there are a lot of pages on your various options. [Here](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience) is the introduction.
 
