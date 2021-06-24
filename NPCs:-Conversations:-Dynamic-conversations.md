@@ -35,50 +35,19 @@ createItem("Mary_The_Weather", TOPIC(true), {
 })
 ```
 
+### Controlling when a topic is available - basic
+
 Each topic is an item with the TOPIC template. The template should be sent `true` if it is visible from the start. Its "loc" attribution has to be set to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The script function will be run if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
 
 The "nowShow" attribute is an array of topic names that should become available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (these are not limited to the NPC; topics for other NPCs can also be shown and hidden). By default a topic is hidden after use, set "hideAfter" to `false` to stop that.
 
-A topic will only be offered to the player if its location is the NPC, and the "isTopicVisible" function is used to determine that. By default this is whether the `loc` attribute is equal to the NPC name, "showTopic" is `true` and "hideTopic" is `false`, but you can add further conditions to determine exactly when a topic is available by giving it a custom "isTopicVisible" function.
+### Controlling when a topic is available - advanced
 
-In the example below, the second line has four conditions, the first three are the defaults just described; the fourth further checks if the NPC is at s specific locations; the topic will only be displayed if she is.
+Whether a topic is offered to the player for a certain NPC is governed by three considerations, all of which need to be true for a topic to be available.
 
-```javascript
-    isTopicVisible:function(char) {
-      return this.showTopic && !this.hideTopic && char === this.loc && char.isAtLoc("kitchen");
-    },
-```
+#### Who it belongs to
 
-You can set a conversation topic to expire after so many turns, by giving it a "countdown" attribute. The countdown starts from when "showTopic" is true. This is useful for responses to earlier conversations; if a character asks the player's opinion on something, it is a bit weird if the player does not answer until the next day. Clearly some care is required to ensure the game does not become unwinnable.
-
-
-### Preamble (greeting)
-
-You can give a character a "greeting" function; this will fire before the user is invited to select a topic - but not if there are no topics or the player cannot speak.
-
-This is probably most useful to give a greeting the first time the player talks to this NPC. This is readily accomplished by checking how many times the player has spoken to the NPC; if "talktoCount" is one, this is the first time.
-
-
-```javascript
-  greeting: function() {
-    if (this.talktoCount === 1) {
-      msg("'Excuse me, can I have a word,' you say to Lara.")
-    }
-  }
-```
-
-An alternative approach to greetings is to give an NPC a single starting topic that is the greeting, and have that then show a set of additional topics.
-
-### `show()` and `hide()`
-
-To have a topic become available, use `show()`, to hide it, use `hide()`.
-
-```
-w.Lara_ask_about_flowers.show()
-w.Kyle_destoyed_flowers.hide()
-```
-
-### Shared topics
+If the topic's "belongsTo" function returns `true` when sent this NPC's name the topic will be available. By default, this will be if the topic's "loc" attribute is set to the NPC's name.
 
 Sometimes you have a topic that you want two or more NPCs to have, and it does not really matter which one the player talks to. You can accomplish this by using a custom "belongsTo" function. Let us say the player could ask Toby about the weather as well as Mary
 
@@ -103,6 +72,64 @@ createItem("Mary_The_Weather", TOPIC(true), {
   },
 })
 ```
+
+#### Life cycle
+
+Generally a topic not available at the start, the player does something - perhaps using another topic - and it becomes available. Later the player uses the topic, and it is no longer available. This is the topic's life cycle, and behind the scenes is controlled by two attributes. The topic is available when "showTopic" is `true` and "hideTopic" is `false`.
+
+Why two? Because it is useful to differentiate between hidden before showing, and hidden after showing.
+
+Stage|showTopic|HideTopic
+---|---|---
+Before|false|false
+Available|true|false
+After|true|true
+
+The initiation value of "showTopic" is determined by the Boolean used with TOPIC. After a topic is used, "hideTopic" gets set to `true` (unless "hideAfter is `false`).
+
+A topic's "nowShow" is used to set "showTopic" to `true` for the named topics, while "nowHide" is used to set "hideTopic" to `true`. 
+
+You can also set them yourself with "show()" and "hide()".
+
+```
+w.Lara_ask_about_flowers.show()
+w.Kyle_destoyed_flowers.hide()
+```
+
+An implication here is that a topic that has been used will not re-appear, hide takes priority over show, and once a topic is hidden, none of the standard functions will make it reappear.
+
+#### Specific situation
+
+Finally, you can have a topic only visible is a certain situation. A topic will only be available if its "isVisible" function returns `true` when sent this NPC. By default this is always the case, but you can add your custom "isVisible" function. This example has the topic only available when the NPC is in the kitchen.
+
+```javascript
+isVisible:function(char) {
+  return char.isAtLoc("kitchen");
+},
+```
+
+### Expiring
+
+You can set a conversation topic to expire after so many turns, by giving it a "countdown" attribute. The countdown starts from when "showTopic" is true. This is useful for responses to earlier conversations; if a character asks the player's opinion on something, it is a bit weird if the player does not answer until the next day. Clearly some care is required to ensure the game does not become unwinnable.
+
+
+### Preamble (greeting)
+
+You can give a character a "greeting" function; this will fire before the user is invited to select a topic - but not if there are no topics or the player cannot speak.
+
+This is probably most useful to give a greeting the first time the player talks to this NPC. This is readily accomplished by checking how many times the player has spoken to the NPC; if "talktoCount" is one, this is the first time.
+
+
+```javascript
+  greeting: function() {
+    if (this.talktoCount === 1) {
+      msg("'Excuse me, can I have a word,' you say to Lara.")
+    }
+  }
+```
+
+An alternative approach to greetings is to give an NPC a single starting topic that is the greeting, and have that then show a set of additional topics.
+
 
 ### Count
 
@@ -159,6 +186,7 @@ w.Lara.showTopic('Carrots', 3)
 Using the alias is a little more brittle than using the name; if you later realise you missed an apostrophe, say, you will need to make sure you update not just the topic, but every reference to it.
 
 Note that if Quest fails to find a topic it will assume this is a bug, and will show an error.
+
 
 ### Hyperlinks or Dropdowns or ...
 
