@@ -67,6 +67,7 @@ This is probably most useful to give a greeting the first time the player talks 
   }
 ```
 
+An alternative approach to greetings is to give an NPC a single starting topic that is the greeting, and have that then show a set of additional topics.
 
 ### `show()` and `hide()`
 
@@ -140,17 +141,21 @@ You might prefer to create topics as an attribute of the character they belong t
 
 If you want the topic to be visible from the start, set "showTopic" to `true`. Note hat the "loc" is set automatically.
 
-The object names will be the name of the NPC, followed by "_convTopics_" followed by a number. For "nowShow" and "nowHde", it is therefore more convenient to use the alias, rather the name. Be aware that if more than one topic has the same alias, Quest will go with the first it finds, regardless of the NPC.
+The object names will be the name of the NPC, followed by "_convTopics_" followed by a number.
+
+For "nowShow" and "nowHide", it is therefore more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_.
+
 
 ### Accessing topic by alias
 
 To show or hide a topic in code, you can use the "findTopic", "showTopic" and "hideTopic" attributes of the _character_, which take the alias, rather than the name. You can add a second attribute, a number indicating which topic with that alias to show or hide.
 
-This example will show the third topics called "Carrots" for Lara.
+This example will show the third topic called "Carrots" for Lara.
 
 ```
 w.Lara.showTopic('Carrots', 3)
 ```
+
 
 ### Hyperlinks or Dropdowns or ...
 
