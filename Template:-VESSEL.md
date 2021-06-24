@@ -44,6 +44,8 @@ createItem("jug", TAKEABLE(), VESSEL(), {
 })
 ```
 
+The "containedFluidName" attribute will contain the name of the liquid when the vessel is full.
+
 If the vessel has an "onFill" function, this will fire when the item is filled. Similarly, if it has an "onEmpty" function that will fire when it is emptied (after the sink function discussed later has fired). In either case it will get sent the fluid name, the character and the source or sink (which could be `undefined` for sink).
 
 You can also add a "testFillRestrictions" with the parameters character object  and fluid to control when the vessel can be filled (but not emptied). It should return `true` if the character can add that liquid, or give a message saying why and return `false` otherwise. You could use this to stop the player filling it with certain liquids, or only fill it when the hole is seal, for example.
