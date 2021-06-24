@@ -290,7 +290,7 @@ Then play your game. Start by doing SCRIPT ON to turn transcripts on, then go do
 
 Do read responses carefully to make sure they really are right before putting them into test.
 
-They are both pros and cons to doing it this way. A major downside is that you end up with some very brittle tests. If you later change the description in a few rooms, you can find that suddenly a dozen tests are failing. It is not that big a deal to update the tests, but it does slow you down.
+_They are both pros and cons to doing it this way._ A major downside is that you end up with some very brittle tests. If you later change the description in a few rooms, you can find that suddenly a dozen tests are failing. It is not that big a deal to update the tests, but it does slow you down.
 
 Good tests are not merely a walk-through. Ideally you should be testing each system in your game by teleporting the player there, set up the game state, then running the relevant commands and test the output and resultant game state.
 
