@@ -156,6 +156,9 @@ This example will show the third topic called "Carrots" for Lara.
 w.Lara.showTopic('Carrots', 3)
 ```
 
+Using the alias is a little more brittle than using the name; if you later realise you missed an apostrophe, say, you will need to make sure you update not just the topic, but every reference to it.
+
+Note that if Quest fails to find a topic it will assume this is a bug, and will show an error.
 
 ### Hyperlinks or Dropdowns or ...
 
