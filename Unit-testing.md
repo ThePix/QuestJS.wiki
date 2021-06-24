@@ -267,6 +267,17 @@ If your events produce output (some text appears on screen), you can stop it app
   test.assertEqual("'Bio-probe I has successfully landed on the planet.'", test.testOutput[0])
 ```
 
+### Testing errors
+
+You might want to test that your code gives an error in a specific situation. Errors should be handled using the `errormsg`, and if they are, then we can test them with `test.assertError`. This should be passed a string or regular expression (not an array) that is what we expect to appear in the console, followed by a function that calls the offending code.
+
+In this example, we expect an error because there is no such topic for Lara.
+
+```
+  test.assertError(/Trying to find topic/, function() {w.Lara.findTopic("What's the deal with the garden?")})
+```
+
+
 ### Generating tests
 
 A quick way to create tests is to use the transcript system.
