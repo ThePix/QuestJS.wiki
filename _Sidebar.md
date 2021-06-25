@@ -143,6 +143,7 @@
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
+* [Change listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
 * [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/Quests-for-Quest)
 * [Handling regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions)
 * [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
