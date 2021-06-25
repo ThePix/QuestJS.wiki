@@ -2,7 +2,7 @@ This lists the attributes you might want to add or modify for items in your game
 
 _Note 1:_ Attributes will only be saved if they are string, number, Boolean, string array or number array. Functions, other arrays and objects will not be saved.
 
-_Note 2:_ Attributes should not be  deleted or set to `undefined` or `null`, as they will not get saved in that state.
+_Note 2:_ For how to display and track the value of attributes in the user interface, see [here](https://github.com/ThePix/QuestJS/wiki/The-UI#status-attributes).
 
 # Names
 
