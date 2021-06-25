@@ -95,7 +95,7 @@ The expected parameter can be regular expression to be matched against, or an ar
 
 If you are testing a function that prints to the screen, you need a different approach, because we need to capture that output, rather than have it go to screen, and compare that to the expected. We can use the `test.assertOut` function - which `test.assertCmd` also uses behind the scenes.
 
-It is a little more complicated as it needs to be given a function. Here is a simple example. The first parameter is an array of strings; the expected output as with a command. The second is the function. A third optional parameter can be used as before; a Boolean indicating if extra output is wanted.
+It is a little more complicated as it needs to be given a function. Here is a simple example. The first parameter is an array of strings; the expected output as with a command. The second is the function.
 
 ```javascript
   test.assertOut(["Output from functionToTest"], functionToTest)
@@ -104,11 +104,11 @@ It is a little more complicated as it needs to be given a function. Here is a si
 If you want to pass parameters to your function, you will need to put it inside another function. Similarly, if the function belongs to an object (and uses `this`). These two examples illustrate.
 
 ```javascript
-  test.assertOut(["Kyle says hello."], false, function() {
+  test.assertOut(["Kyle says hello."], function() {
     functionToTest(w.Kyle)
   })
 
-  test.assertOut(["Kyle says hello."], false, function() {
+  test.assertOut(["Kyle says hello."], function() {
     w.Kyle.functionToTest()
   })
 ```
