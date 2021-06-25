@@ -16,13 +16,13 @@ There is a search facility, at the far left-top of every page. It defaults to se
 
 So how are pages split between the different sections?
 
-_Quest Basics:_ These pages are about the nuts and bolts of Quest 6, the infrastructure that is used by everything else. This is where the important attributes are listed, the basic functions, the text processor.
+_Quest Basics:_ These pages are about the nuts and bolts of Quest 6, the infrastructure that is used by everything else. This is where the important attributes are listed, the basic functions.
 
-_Text Processor:_ The text processor takes a string with special codes embedded in it and converts it to output. This can be as simple as styling it a certain way, to changing the content, which could in turn depend on the character and item involved. You can create games without bothering with the text processor, but once you know how to use to it, it makes life much easier. For a lot of tasks, it avoids having to use JavaScript.
+_Text Processor:_ The text processor takes a string with special codes embedded in it and converts it to output. This can be as simple as styling it a certain way, to changing the content, which could in turn depend on the character and item involved. You can create games without bothering with the text processor, but once you know how to use to it, it makes life much easier. For a lot of tasks, it avoids having to use anything but the most basic JavaScript.
 
 _Commands:_ Pages about how to create new commands are in this section.
 
-_Templates:_ Templates are how we give an item all the attributes it needs to be a built-in type. If you want your item to be a container, give it the CONTAINER type. These are mostly listed in this section, the exceptions being those relating to NPCs and RPG games, which get their own section.
+_Templates:_ Templates are how we give an item all the attributes it needs to be a certain type of thing. If you want your item to be a container, give it the CONTAINER template, if it can be switched on and off, give it the SWITCHABLE template. These are mostly listed in this section, the exceptions being those relating to NPCs and RPG games, which get their own section.
 
 _Handling NPCs:_ Anything relating to NPCs - characters other than the player - will be in this section.
 
