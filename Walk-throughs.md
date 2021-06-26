@@ -19,7 +19,7 @@ To use the walk-through, go into the game, and type WT <name>. In the above exam
 
 ### Handling menu choices
 
-Use a dictionary rather than a string to handle menu options. The "cmd" attruibute should be the command. the "menu" attribute can be a number or array of numbers - the menu choice.
+Use a dictionary rather than a string to handle menu options. The "cmd" attribute should be the command. the "menu" attribute can be a number or array of numbers - the menu choice.
 
 ```javascript
 const walkthroughs = {
@@ -88,7 +88,7 @@ const walkthroughs = {
 }
 ```
 
-The comment at the end does nothing, but if we insert a break part way though, it becomes the end of the comment. Say I have an issue inside the shed, I can comment out everything after getting to that point by adding `/*`, when I am done, remove those two characters.
+The comment at the end does nothing, but if we insert a break part way though, it becomes the end of the comment. Say I have an issue inside the shed, I can comment out everything after getting to that point by adding `/*`, when I am done, remove those two characters. 
 
 ```javascript
 const walkthroughs = {
@@ -112,7 +112,10 @@ const walkthroughs = {
     "turn on torch",
     "down",
     "turn on light",
-   /*  */
+    /*  */
+    "script on",
   ]
 }
 ```
+
+The "script on" after that means that we are automatically recording a transcript afterwards. If you have also set `settings.transcript = 'walk'`, when you complete a section, you can quickly do [ctrl][enter] to bring up the trascipt, paste the new lines into your existing walk-through, and move on to the next bit of the game.
