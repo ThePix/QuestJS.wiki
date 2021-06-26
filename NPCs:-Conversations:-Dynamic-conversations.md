@@ -138,7 +138,7 @@ Every topic has a "count" attribute that can be used to determine how many times
 
 ### Topics as an attribute
 
-You might prefer to create topics as an attribute of the character they belong to. This keeps them together, and it a little less typing. Behind the scenes Quest will use the attribute to create the usual topic objects, so the end result is the same, and in fact there is no reason you could not create some topics one way and some the other way.
+You might prefer to create topics as an attribute of the character they belong to. This keeps them together, and is a little less typing. Behind the scenes Quest will use the attribute to create the usual topic objects (and then delete the attribute), so the end result is the same, and in fact there is no reason you could not create some topics one way and some the other way.
 
 ```javascript
   convTopics:[
@@ -168,16 +168,16 @@ You might prefer to create topics as an attribute of the character they belong t
 
 If you want the topic to be visible from the start, set "showTopic" to `true`. Note hat the "loc" is set automatically.
 
-The object names will be the name of the NPC, followed by "_convTopics_" followed by a number.
+The object names will be the name of the NPC, followed by "_convTopics_" followed by a number, unless you give it a specific name.
 
-For "nowShow" and "nowHide", it is therefore more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_.
+For "nowShow" and "nowHide", it maybe therefore more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_. See also...
 
 
-### Accessing topic by alias
+### Accessing topics by alias
 
-To show or hide a topic in code, you can use the "findTopic", "showTopic" and "hideTopic" attributes of the _character_, which take the alias, rather than the name. You can add a second attribute, a number indicating which topic with that alias to show or hide.
+To show or hide a topic in code, you can use the "findTopic", "showTopic" and "hideTopic" attributes of the _character_, which can take the alias, rather than the name - it will try to matych the name first, as that will be unique; if that fails it will try to make to an alias. You can add a second attribute, a number indicating which topic with that alias to show or hide.
 
-This example will show the third topic called "Carrots" for Lara.
+This example will show the third topic with the alias "Carrots" for Lara.
 
 ```
 w.Lara.showTopic('Carrots', 3)
