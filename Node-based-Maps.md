@@ -130,6 +130,7 @@ mapIgnore
 mapWidth
 mapHeight
 mapColour
+mapLabel
 ```
 
 An example in use:
