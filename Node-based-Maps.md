@@ -119,6 +119,7 @@ You can have labels displayed for each location by setting "settings.mapDrawLabe
 The style of the text can be set in the settings.js file, for example, this gives rather small text, rotated slightly to allow for longer names.
 
 ```javascript
+settings.mapDrawLabels = true
 settings.mapLabelStyle = {'font-size':'8pt', 'font-weight':'bold'}
 settings.mapLabelColour = 'blue'
 settings.mapLabelOffset = -5
@@ -126,6 +127,23 @@ settings.mapLabelRotate = -20
 ```
 
 You can set the "mapLabel" attribute of a location to a string, to have that text shown instead of its alias.
+
+
+
+### Custom marker
+
+By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `settings.mapMarker` function to have it display anything you want. This example uses the `map.polygon` helper function to draw an arrow, which is partly transparent.
+
+```javascript
+settings.mapMarker = function(loc) {
+  return map.polygon(loc, [
+    [0,0], [-5,-25], [-7, -20], [-18, -45], [-20, -40], [-25, -42], [-10, -18], [-15, -20]
+  ], 'stroke:none;fill:black;pointer-events:none;opacity:0.3')
+}
+```
+
+
+# Customising Specific Locations
 
 ### Other Shapes
 
@@ -146,37 +164,7 @@ You can give a location it own "mapDrawBase" function to make it any shape. The 
   },
 ```
 
-### Custom marker
 
-By default, Quest will use a blue circle to indicate the player's current position, but you can add your own `settings.mapMarker` function to have it display anything you want. This example uses the `map.polygon` helper function to draw an arrow, which is partly transparent.
-
-```javascript
-settings.mapMarker = function(loc) {
-  return map.polygon(loc, [
-    [0,0], [-5,-25], [-7, -20], [-18, -45], [-20, -40], [-25, -42], [-10, -18], [-15, -20]
-  ], 'stroke:none;fill:black;pointer-events:none;opacity:0.3')
-}
-```
-
-
-### Going Off-Grid
-
-Quest assumes each room is sat neatly on a grid. If you go south from one location, the next location is directly below it and exactly one unit length (specifically `settings.mapScale`) down on the map. However, you are not restricted to that. You can tell Quest that a room is not in the expected location using "mapOffset" values for the exit. This example has the conservatory shifted half a unit length to the left, relative to the hall. For the reverse direction, the negative offset is required so the hall is shifted half a unit to the right (and you will get a warning in the console if that is not the case).
-
-```javascript
-createRoom("hall", {
-  desc:"The hall is boring, the author really needs to put stuff in it.",
-  west:new Exit('kitchen'),
-  south:new Exit('conservatory', {mapOffsetX:-0.5}),
-})
-
-createRoom("conservatory", {
-  desc:"The conservatory is boring, the author really needs to put stuff in it.",
-  north:new Exit('hall', {mapOffsetX:0.5}),
-})
-```
-
-Note that all exits are relative, so for exits from the conservatory, it is effectively on a new grid. A location south of there will be assumed to be directly south of the conservatory, rather than the hall.
 
 ### Multi-locations
 
@@ -281,6 +269,28 @@ createRoom("street_north", {
 })
 ```
 
+
+# Customising Specific Exits
+
+### Going Off-Grid
+
+Quest assumes each room is sat neatly on a grid. If you go south from one location, the next location is directly below it and exactly one unit length (specifically `settings.mapScale`) down on the map. However, you are not restricted to that. You can tell Quest that a room is not in the expected location using "mapOffset" values for the exit. This example has the conservatory shifted half a unit length to the left, relative to the hall. For the reverse direction, the negative offset is required so the hall is shifted half a unit to the right (and you will get a warning in the console if that is not the case).
+
+```javascript
+createRoom("hall", {
+  desc:"The hall is boring, the author really needs to put stuff in it.",
+  west:new Exit('kitchen'),
+  south:new Exit('conservatory', {mapOffsetX:-0.5}),
+})
+
+createRoom("conservatory", {
+  desc:"The conservatory is boring, the author really needs to put stuff in it.",
+  north:new Exit('hall', {mapOffsetX:0.5}),
+})
+```
+
+Note that all exits are relative, so for exits from the conservatory, it is effectively on a new grid. A location south of there will be assumed to be directly south of the conservatory, rather than the hall.
+
 ### More complicated Exits
 
 Sometimes exits are not so simple, and may take the player somewhere the auto-mapper would not expect. Let us suppose you can go west from the dining room, and that takes you to the garden, which is one grid-square south as well as one west. There are two things we need to do in the exit itself. We also need to look at the reverse exit too, and that is easy - just tell the auto-mapper to ignore it. Let us do that one first:
@@ -365,6 +375,8 @@ This version of the previous example adds an arrow head to it to indicate it is 
 ```
 
 
+# Advanced
+
 ### Moveable locations
 
 Some locations can move; examples include a lift or bus. If you use the TRANSIT template, this is all handled for you. The location will appear on the map in each position it can be accessed from (assuming is is access via compass directions, rather than in/out).
@@ -448,6 +460,7 @@ createItem("Robot", NPC(false), {
 
 All three of these functions should return SVG code in a string. By default, the SVG string for the base room and label (but not the features) is calculated once, then stored with the location. You might want the location to be draw differently as the game progresses. In that case set the location's "mapRedrawEveryTurn" to `true`.
 
+# Notes
 
 ### Trouble-shooting
 
