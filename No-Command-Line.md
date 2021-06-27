@@ -3,6 +3,8 @@ A big decision when creating a text adventure is whether the player will type co
 This page is not in anyway saying whether you should or should not disable text input. It very much depends on you and your game. What it is saying is that there are some significant differences between the two.
 
 
+# Game play considerations
+
 ### Text Input
 
 Inputting text via the command bar is the traditional input method for interactive fiction. It offers the most flexibility to the player, creating a great sense (or illusion at least) of freedom. At the same time, this puts extra demands on the creator, as she has to anticipate all reasonable commands. If an object is mentioned in a room description, many players will expect to be able to look at it. You will also need to think of all possible synonyms for objects and verbs, because who knows what the player will try?
@@ -51,6 +53,15 @@ On the plus side, this is a solution to the "guess the verb" problem.
 
 # Coding issues
 
+###
+
+Turning off the text input. Thois is readily done by setting `settings.textInput` to `false`. However, there are some debugging commands you might still want to use, so you might actually want to keep the text input during the development. I therefore recommend setting it to be true when "playMode" is "dev" and not otherwise.
+
+```
+settings.textInput = settings.playMode === 'dev'
+```
+
+
 ### Displaying verbs
 
 If the player is interacting only through the side panes it is vitally important that every object has the right set of verbs available at the right time. You can do that with the "heldVerbs", "hereVerbs" and wornVerbs" attributes, as described [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#a-note-about-verbs).
@@ -97,7 +108,7 @@ for (let el of newCmds) {
 }
 ```
 
-For the item, you just add the relevant button. For the strange machine, give it a "pressbutton" attribute (all lowercase, no spaces). For the computer console, "assigncrew" and "contactplanet", and our NPC needs an "assist" attribute.
+For the item, you just add the relevant attribute. For the strange machine, give it a "pressbutton" attribute (all lowercase, no spaces). For the computer console, "assigncrew" and "contactplanet", and our NPC needs an "assist" attribute.
 
 ### Scenery items
 
