@@ -124,3 +124,8 @@ settings.sceneryInSidePane = true
 
 There are various options for handling chatting to NPCs, some work better with no text input than others. You might want to look [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Simple-TALK-TO#allowing-the-player-to-answer) and [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations#-or-something-else).
 
+I like to do this for dynamic conversations, as it puts the options by the side pane, where all other interactions are.
+
+```
+settings.funcForDynamicConv = 'showMenuDiag'
+```
