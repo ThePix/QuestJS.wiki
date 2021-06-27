@@ -58,31 +58,7 @@ settings.mapStyle = {
 
 Note that "background-color" and "background-image" must be in quotes as they include a hyphen (and CSS requires the US spelling of colour). Also note how the URL for the background is done.
 
-You can also set values for a specific  location to modify just that one place.
 
-```javascript
-mapIgnore
-mapWidth
-mapHeight
-mapColour
-```
-
-An example in use:
-
-```javascript
-createRoom("lounge", {
-  desc:"The lounge is boring, the author really needs to put stuff in it.",
-  west:new Exit('dining_room'),
-  south:new Exit('hall'),
-  mapColour:'red',
-  mapWidth:45,
-  mapHeight:45,
-})
-```
-
-If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore rooms any linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). All exits to this room will also get ignored.
-
-The others are pretty obvious.
 
 ### More than one isolated region
 
@@ -144,6 +120,35 @@ settings.mapMarker = function(loc) {
 
 
 # Customising Specific Locations
+
+### Basic
+
+You can also set values for a specific location to modify just that one place.
+
+```javascript
+mapIgnore
+mapWidth
+mapHeight
+mapColour
+```
+
+An example in use:
+
+```javascript
+createRoom("lounge", {
+  desc:"The lounge is boring, the author really needs to put stuff in it.",
+  west:new Exit('dining_room'),
+  south:new Exit('hall'),
+  mapColour:'red',
+  mapWidth:45,
+  mapHeight:45,
+})
+```
+
+If "mapIgnore" is set to `true`, this room will not get included when Quest maps all the rooms (and therefore any rooms linked via it, which may cause issues if they do not have "mapIgnore" set to `true` as well). All exits to this room will also get ignored.
+
+The others are pretty obvious.
+
 
 ### Other Shapes
 
