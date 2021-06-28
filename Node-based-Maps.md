@@ -118,6 +118,29 @@ settings.mapMarker = function(loc) {
 }
 ```
 
+### Extras
+
+You can add anything you like on top of the map by adding a custom `settings.mapExtras` function, which should return an array of SVG elements. This example adds the compass that can be seen in the image at the top:
+
+```
+settings.mapExtras = function() {
+  const result = []
+  const room = w[player.loc]
+  result.push(map.polygon(room, [
+    [150, 100],
+    [147, 117],
+    [130, 120],
+    [147, 123],
+    [150, 160],
+    [153, 123],
+    [170, 120],
+    [153, 117],
+  ], 'stroke:black;fill:yellow;'))
+  result.push(map.text(room, 'N', [150, 100], 'fill:black;font-size:14pt'))
+  return result
+}
+```
+
 
 # Customising Specific Locations
 
