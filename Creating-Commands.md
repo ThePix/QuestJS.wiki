@@ -1,8 +1,10 @@
-There are two parts to a command. First there is the pattern - what Quest matches against to decide if this is what the user meant.
+There are two parts to the command pricess.
 
-Then there is the script; what Quest does if it is a match.
+First there is finding the specific command that best matches what the player typed. Most of the attributes of a command revolve around this.
 
-# Command Patterns
+Then there is performing the action for the command, which uses primarily the "script" attribute.
+
+# Command Selection
 
 Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). That means we need to tell Quest what to do with each bit.
 
@@ -16,7 +18,7 @@ Suppose we have a room with an NPC called Mary and a map. The user can type:
 
 _So how do we do commands now?_
 
-There are two attributes we are concerned with here, "regex" and "objects". The "regex" attribute is a regular expression, whilst "objects" is an array telling Quest what to expect there.
+There are two attributes we are concerned with here, "regex" and "objects". The "regex" attribute is a _regular expression_, whilst "objects" is an array telling Quest what to expect there.
 
 Let us suppose we want to handle putting an item in a container. We want to be able to handle:
 
@@ -187,7 +189,18 @@ If the command was called "Examine", we could omit the "attName" attribute:
   }),
 ```
 
-What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This can be a string or it can be a function that returns a string. As a function, this should take a "char" parameter (who is doing the action, usually the player, possibly an NPC), and "item" parameter, and should print a suitable message.
+Although not show in these examples, the function will get sent a dictionary containing "char", the character doing the command, and "item", the object involved. This example uses the "char" entry to see who is reading the book.
+
+```javascript
+  read:function(options) {
+    if (options.char === w.Lara) {
+      return falsemsg ("It is not in a language {pv:char:understand}.", options)
+    }
+    msg ("'Okay.' Lara spends a few minutes reading the book.")
+  },
+```
+
+What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This should be a string but you can assume it will get sent to the text process wil the usual parameters, so "char" for whoever is doing it, "item" for the item.
 
 ```javascript
   new Cmd('Take', {
@@ -195,66 +208,51 @@ What happens if an item has no attribute? You need to include a default to handl
     objects:[
       {scope:parser.isHere, multiple:true},
     ],
-    defmsg:function(char, item) {
-      return "You can't take that!";
+    defmsg:"{nv:chat:can't:true} take {nm:item:the}!";
     },
   }),
 ```
-
-This does exactly the same:
-
-```javascript
-  new Cmd('Take', {
-    regex:/^(take|get|pick up) (.+)$/,
-    objects:[
-      {ignore:true},
-      {scope:parser.isHere, multiple:true},
-    ],
-    defmsg:"You can't take that!",
-  }),
-```
-
-The advantage of a function is that it can take account of who is doing the action and what the item is. For full control, you can add a "default" attribute, a function that returns a Boolean (probably false, as the command failed), and takes three parameters; the item, a flag indicating if this is one of several items, the char (player or NPC).
 
 Your items can then be set up like this:
 
 ```javascript
-createItem("boots", 
-  WEARABLE(),
-  {
-    loc:"lounge",
-    pronouns:PRONOUNS.plural, 
-    examine:"Some old boots.",
-  }
-);
+createItem("boots", WEARABLE(), {
+  loc:"lounge",
+  pronouns:PRONOUNS.plural, 
+  examine:"Some old boots.",
+})
   
-createItem("knife",
-  TAKEABLE(),
-  { 
-    loc:"me", 
-    sharp:false,
-    examine:function() {
-      if (this.sharp) {
-        msg("A really sharp knife.");
-      }
-      else {
-        msg("A blunt knife.");
-      }
-    },
-  }
-);
+createItem("knife", TAKEABLE(), { 
+  loc:"me", 
+  sharp:false,
+  examine:function() {
+    if (this.sharp) {
+      msg("A really sharp knife.");
+    }
+    else {
+      msg("A blunt knife.");
+    }
+  },
+})
 ```
 
 In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter. The "take" attribute is done in the TAKEABLE template.
 
-If the command allows multiple items, Quest will first go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier, and add "prefix(item, isMultiple) + " to the output so the object name gets added if there is more than one object.
+If the command allows multiple items, Quest will first go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes. If this is part of a set of several items, Quest will pre-pend the item's name, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
+
+The two approaches are illustrated here:
+
+```javascript
+msg("{multi}Taken!", options)
+msg("{nv:char:take:true} the {nm:item:the}.", options)
+```
 
 We can easily allow the user to have the player tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work (behind the scenes two new commands will be created to handle that).
 
 
 ### The `script` function
 
-The most flexible method, this attaches a custom function to the command itself. If your command requires two or more objects, you will need to use this method.
+Ifyou are doing something a bit odd - anythng other than verb-item commands, you need to handle it in the "script" attribute of the command itself.
 
 **The 'objects' list of lists**
 
