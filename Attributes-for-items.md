@@ -102,8 +102,9 @@ This simple example just returns `false` for the room description if this item i
   },
 ```
 
-It is good to flag an item as "scenery" even if you have a custom "isApparentTo" function that serves that purpose, as the parser will check that when the player does ALL; if flagged as scenery it will be excluded from the list. In fact, in generally it is probably not that good an idea to have customs
+It is good to flag an item as "scenery" even if you have a custom "isApparentTo" function that serves that purpose, as the parser will check that when the player does ALL; if flagged as scenery it will be excluded from the list.
 
+In fact, in generally it is probably not that good an idea to have custom "isApparentTo" function. If you have strange situations, either handle it in the "isLocatedAt" function if it is specific to an item, or use a custom function that gets used for everything, as this will ensure consistency.
 
 If you want to change how things are done across the whole game, you can have a `settings.defaultIsApparentTo` function in settings.js.
 
@@ -129,9 +130,7 @@ Use this to move an item. This will ensure items that do not use the "loc" attri
 
 If fromLoc is the same as toLoc, nothing happens (i.e., the three event functions below will not get called).
 
-For the player, use the `world.setRoom` function, as that also takes a direction, allowing the system to inform the user what the character is doing, among other things. For NPCs, there is also `moveWithDescription`.
-
-_If you have an item with a custom "isAtLoc" or "complexIsAtLoc" you will need to give it a custom "moveToFrom" if the item can be moved._
+_If you have an item with a custom "isAtLoc" or "isLocatedAt" you will need to give it a custom "moveToFrom" if the item can be moved._
 
 ### `afterMove(options)`
 
