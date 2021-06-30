@@ -46,8 +46,18 @@ Generally not used for the player character - you can just use a standard `msg` 
 
 Sometimes it is better to just set "loc". Generally I advise again for moving items, as you cannot be sure it is using the "loc" attribute, but NPCs do, so we are safe wth regards to that.
 
-Be aware that none of the reactions will trigger if you do it this way. It is good for when you are introducing the character to he game for the first time, or removing her entirely, but not so good when she is walking around, and should be using the standard exits.
+Be aware that none of the reactions will trigger if you do it this way. It is good for when you are introducing the character to the game for the first time, or removing her entirely, but not so good when she is walking around, and should be using the standard exits.
 
+For the player, there is some housekeeping you will need to do. Once the "loc" is set, you need to call `world.update` to tell quest to update various things, and then `world.enterRoom` to trigger the room enterng scripts and print a description of the new room.
+
+```javascript
+  msg("You head down the road to...")
+  player.loc = 'battlefield'
+  world.update()
+  world.enterRoom(exit)
+```
+
+Note that `world.enterRoom` expected to be given an exit. If the player cannot possibly have any followers when this happens, this can be omitted.
 
 # Attributes to Customise an NPC
 
