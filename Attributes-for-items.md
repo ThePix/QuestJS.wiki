@@ -8,14 +8,14 @@ _Note 2:_ For how to display and track the value of attributes in the user inter
 
 There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", and that is usually enough. However, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
 
-When you refer to an object in text the user will see, you should be using the `lang.getName` function - or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms) - as again this will allow Quest to decide exactly how to modify the name.
+When you refer to a general object in text the user will see - that is, when the same text string can be used by different items - you should be using the `lang.getName` function - or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms) - as again this will allow Quest to decide exactly how to modify the name.
 
 For full details on attributes related to names, go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
 
 
 # Location attributes
 
-These are attributes involving in defining where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, use `moveChar` for the player or an NPC (discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes#moving-a-character)) and for items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
+These are attributes involving in defining where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, it is often best to use `moveChar` for the player or an NPC (discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes#moving-a-character)) and for items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
 
 ### `loc`
 
@@ -27,16 +27,36 @@ _Only use this attribute to determine an item's location when you are certain it
 
 _This is the definitive source for where an item is - this is how Quest ultimately decides where things are._
 
-Is this object at the given location? By default, this returns `true` if the given location matches the "loc" attribute (which must be the name of the location, not the location itself), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the door is in two rooms (and note, has no "loc" attribute):
+Behind the scenes, this uses two functions to decide, the first, "isLocatedAt", using the location and the second, "isApparentTo" using the situation, as discussed later.
+
+If you want to know if something is here, use "isAtLoc". However, if you want to modify the behavior of an item, it is generally easier to give is a custom "isLocatedAt" or "isApparentTo".
+
+The "isAtLoc" should be able to accept either the name of the object or the object itself, and ideally will also check the item exists; "isLocatedAt" expects the name of the object.
+
+This example of a custom "isAtLoc" is from the COMPONENT template.
 
 ```javascript
-createItem("garage_door", OPENABLE(false), LOCKED_WITH("garage_key"), {
-  examine: "The door to the garage.",
-  alias: "garage door",
-  isAtLoc:function(room_name) {
-    return (room_name == "kitchen" || room_name == "garage")
+    isAtLoc:function(loc, situation) {
+      if (typeof loc !== "string") loc = loc.name
+      if (!w[loc]) errormsg("The location name `" + loc + "`, does not match anything in the game.")
+      if (situation !== world.PARSER && situation !== world.ALL) return false;
+      let cont = w[this.loc];
+      return cont.isAtLoc(loc);
+    },
+```
+
+### `isLocatedAt(location_name, situation)`
+
+Is this object at the given location? By default, this returns `true` if the given location matches the "loc" attribute (which must be the name of the location, not the location itself), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the cabinet is in two rooms (and note, has no "loc" attribute):
+
+```javascript
+createItem("glass_cabinet", CONTAINER(true), {
+  examine:"A cabinet with a glass front.",
+  transparent:true,
+  isLocatedAt:function(loc) {
+    return (loc == "lounge" || loc == "dining_room") 
   }
-});
+})
 ```
 
 For an item that is everywhere, check if the location is actually a location (so it does not appear in the player inventory or containers):
@@ -45,75 +65,57 @@ For an item that is everywhere, check if the location is actually a location (so
 createItem("walls", {
   examine:"They're walls, what are you expecting?", 
   regex:/^wall$/,
-  isAtLoc:function(location_name) { return w[room_name].room },
+  isLocatedAt:function(location_name) { return w[room_name].room },
 });
 ```
 
-In fact, for walls you will probably want to flag it as scenery, and in that case your "isAtLoc" function needs to also take account of the situation - the walls are there if the user does EXAMINE WALL, but not if the user does LOOK. The best way to do that is to use "complexIsAtLoc", which will handle the complexities of the situation behind the scenes, and is discussed in the next section.
+### `isApparentTo(situation)`
 
-Let us look at the situation attribute in more detail.
+This is used by "isAtLoc" to decide if we want to hide the item for this situation. Why would we want to do that?
 
-If the parser is asking if the item is there, situation will be `world.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `world.LOOK`. A scenery object would return `true` for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `world.SIDE_PANE`. If the situation is `world.ALL`, then the item should just be there (this is used to determine if a container holds the item or an NPC has it).
+A common reason is because an item is flagged as scenery. We want the parser to be able to find the object here, but the list of items in the room.
 
-This example is for a component, which should be present for the parser so the player can interact with it, but not otherwise, as it will be listed as the whole item.
+```
+world.ALL
+world.PARSER
+world.SIDE_PANE
+world.LOOK
+world.INVENTORY
+world.SIDE_PANE
+world.PURCHASE
+```
+
+If the parser is asking if the item is there, situation will be `world.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `world.LOOK`. A scenery object would return `true` for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `world.SIDE_PANE`. If the situation is `world.ALL`, then the item should just be there (this is used to determine if a container holds the item or an NPC has it); world.INVENTORY is for when the player uses the INVENTORY command, and world.PURCHASE for when making a purchase.
+
+You could add your own situations. They are actually integers behind the scenes, and to avoid any conflicts, just assign your custom situation to a high value in code.js.
+
+```
+world.CAST_SPELL = 101
+```
+
+This simple example just returns `false` for the room description if this item is flagged as scenery, and `true` otherwise.
 
 ```javascript
-  isAtLoc:function(loc, situation) {
-    if (situation !== world.PARSER) return false
-    const container = w[this.loc]
-    return container.isAtLoc(loc)
+  isApparentTo:function(situation) {
+    if (situation === world.LOOK && this.scenery) return false;
+    return true;
   },
 ```
 
-_It is god to glag an item as "scenery" even if you have an "isAtLoc" function, as the parser will check that when the player does ALL. Its flagged as scenery will be excluded from the list in that case._
+It is good to flag an item as "scenery" even if you have a custom "isApparentTo" function that serves that purpose, as the parser will check that when the player does ALL; if flagged as scenery it will be excluded from the list. In fact, in generally it is probably not that good an idea to have customs
 
-### `simpleIsAtLoc(loc)`
 
-If it exists, the default "isAtLoc" will use "simpleIsAtLoc" to determine the item's location. The "isAtLoc" function can worry about the "situation", while "complexIsAtLoc" worries about the location side. In the example below, the item is present in every room, but flagged as scenery.
-
-```javascript
-createItem("walls", {
-  examine:"They're walls, what are you expecting?", 
-  regex:/^wall$/,
-  scenery:true,
-  simpleIsAtLoc:function(room_name) { return w[room_name].room; },
-});
-```
-
-In these two examples, the sky will be in any room flagged at an "exteriorRoom" and sand in any room that starts "beach"; again both are scenery.
+If you want to change how things are done across the whole game, you can have a `settings.defaultIsApparentTo` function in settings.js.
 
 ```javascript
-createItem("sky", { 
-  simpleIsAtLoc:function(room_name) {
-    return w[room_name].exteriorRoom
-  },
-  scenery:true,
-  examine:"The sky is blue; no clouds in sight.",
-});
-
-
-createItem("sand", { 
-  simpleIsAtLoc:function(room_name) {
-    return /^beach/.test(room_name)
-  },
-  scenery:true,
-  examine:"The sand is almost white.",
-});
+settings.defaultIsApparentTo = function(situation) {
+  if (situation === world.LOOK && this.scenery) return false
+  if (situation === world.SIDE_PANE && this.scenery) return false
+  return true
+}
 ```
 
-
-This example checks if the item is in any room in a list.
-
-```
-createItem("tamarind_pod", {
-  locList:['greenhouse_catwalk_west', 'greenhouse_west'],
-  simpleIsAtLoc:function(room_name) { return this.locList.includes(room_name) },
-  scenery:true,
-  examine:'The pods are pale brown, knobbly and about as long as your hand. And out of reach.',
-})
-```
-
-Note that this will only work if the item uses the default "isAtLoc" function. It will not be used for items using COMPONENT, ROPE, TRANSIT_BUTTON, COUNTABLE, CHARACTER, PLAYER or NPC templates.
+Note, however, that you can control whether scenery items are seen in the side pane with `settings.showSceneryInSidePanes`.
 
 
 ### `countAtLoc(loc)`
