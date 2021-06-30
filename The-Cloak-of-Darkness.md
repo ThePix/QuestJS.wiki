@@ -342,7 +342,7 @@ The bar is a bit more complicated. Note that the message has a turnscript attach
 
 ### The data.js file - ubiquitous item
 
-Some players will try to examine the walls. We do not want Quest to say there are no walls, so we will implement them. Each has a special "isAtLoc" function that will return `true` if the location is a room and it is the parser wanting to know (i.e., `situation === world.PARSER`; this means there is no need to set them all to be scenery). Add any synonyms you can think of - “carpet” for example. 
+Some players will try to examine the walls. We do not want Quest to say there are no walls, so we will implement them. Each has a special "isLocatedAt" function that will return `true` if the location is a room. Add any synonyms you can think of - “carpet” for example. 
 
     createItem('walls', {
       examine:function() {
@@ -353,10 +353,8 @@ Some players will try to examine the walls. We do not want Quest to say there ar
           msg("The walls are covered in a faded red and gold wallpaper, that is showing signs of damp.")
         }    
       },
-      isAtLoc:function(loc, situation) {
-        if (typeof loc !== "string") loc = loc.name
-        return w[loc].room && situation === world.PARSER; 
-      },
+      scenery:true,
+      isLocatedAt:function(loc) { return w[loc].room },
     })
 
     createItem('ceiling', {
@@ -368,10 +366,8 @@ Some players will try to examine the walls. We do not want Quest to say there ar
           msg("The ceiling is - or was - white. Now it is a dirty grey.")
         }    
       },
-      isAtLoc:function(loc, situation) {
-        if (typeof loc !== "string") loc = loc.name
-        return w[loc].room && situation === world.PARSER; 
-      },
+      scenery:true,
+      isLocatedAt:function(loc) { return w[loc].room },
     })
 
     createItem('floor', {
@@ -384,10 +380,8 @@ Some players will try to examine the walls. We do not want Quest to say there ar
           msg("A red carpet covers the floor, worn almost though in places.")
         }    
       },
-      isAtLoc:function(loc, situation) {
-        if (typeof loc !== "string") loc = loc.name
-        return w[loc].room && situation === world.PARSER; 
-      },
+      scenery:true,
+      isLocatedAt:function(loc) { return w[loc].room },
     })
 
 
