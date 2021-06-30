@@ -53,6 +53,8 @@ testClose|Item|
 testSwitchOn|Item|
 testSwitchOff|Item|
 testCarry|Item|exit
+testPurchase|item|
+testSell|item|
 testFill|Item|fluid
 testEmpty|Item|fluid
 testPostureOn|Furniture|posture
@@ -85,6 +87,8 @@ msgCloseAndLock|
 msgUnlock|
 msgSwitchOff|
 msgSwitchOn|
+msgPurchase|
+msgSell|
 msgIngest|
 msgPress|
 
@@ -113,6 +117,8 @@ afterUnlock|Item|
 afterSwitchOn|Item|
 afterSwitchOff|Item|
 afterCarry|Item|exit
+testPurchase|item|
+testSell|item|
 afterFill|Item|fluid, source
 afterEmpty|Item|fluid, sink
 afterPostureOn|Furniture|posture
