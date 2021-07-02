@@ -163,6 +163,24 @@ If the attribute is a function, the function will be called, with the text proce
 _NOTE: When using with numbers and strings, you need to be certain these attributes exist. If you are thinking the attribute should be a number or string, but in fact it does not exist, Quest will assume if is a Boolean, and take the `false` value, which will almost certainly be wrong. In the above example, if there is no `player.age` attribute, Quest will output "Is the player exactly forty? yes"._
 
 
+### ifIs and ifNotIs
+
+Like "if" and "ifNot", but Quest will try to guess the type based on the content of the text directive, rather than the attribute on the object. This can be helpful if it might not exist. Looking at the player age example again:
+
+```
+Is the player exactly forty? {ifIs:player:age:40:yes:no}
+```
+
+In this case, Quest will see the parameter is 40, and will assume we are interested in a number. It will then look at `player.age`, if that is 40, we get "yes", otherwise we get "no", even if `player.age` does not exist. 
+
+For Boolean attributes, you need to specify its value, unlike with "if" and "ifNot":
+
+```
+Player has that odd thing: {if:player:someOddAtt:true:yes:no}
+```
+
+If you check if a Boolean attribute is `true`, then if the attribute has any other value, or does not exist, this will say "no", as you would expect. If you are checking for `false`, then any other value will say "no", so in this case no attribute will behave the same as the attribute being `true`.
+
 ### ifExists and ifNotExists
 
 Like "if" and "ifNot", but they test if the attribute exists on the given object, rather than testing what it is.
