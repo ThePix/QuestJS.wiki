@@ -124,9 +124,9 @@ Note, however, that you can control whether scenery items are seen in the side p
 For a COUNTABLE item, returns the number at the given location. Otherwise returns 1 if the item is there, 0 otherwise.
 
 
-### `moveToFrom(fromLoc, toLoc, count)`
+### `moveToFrom(options, to, from)`
 
-Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "toLoc" and "count" parameters are optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items currently location if not set, so should be supplied for items that do not use "loc").
+Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "from" parameter is optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items currently location if not set, so should be supplied for items that do not use "loc").
 
 If fromLoc is the same as toLoc, nothing happens (i.e., the three event functions below will not get called).
 
