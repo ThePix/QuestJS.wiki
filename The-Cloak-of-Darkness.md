@@ -32,7 +32,7 @@ So how would one go about creating that in Quest 6?
 
 We will start in the settings file. Here it is:
 
-```
+```javascript
 "use strict"
 
 // About your game
@@ -68,7 +68,7 @@ This is where the style of the page is set - what font to use, the colours, etc.
 
 This uses a language called Cascading Style Sheets (CSS), rather than JavaScript - that is just how web pages do it.
 
-```
+```css
 @import url('https://fonts.googleapis.com/css2?family=Rozha+One&display=swap');
 
 body {
@@ -87,11 +87,11 @@ More on this can be found [here](The-UI).
 
 By default, QuestJS assumes everything else will be in data.js and code.js, and by convention locations and items are defined in the former and everything else in the latter; this is how this game is arranged. However, you can split your game into as many files and how you like. You might want to put NPCs in their own file, or split the game up by region.
 
-In code.js we will set up a few things we will use later (in fact it does not matter what order things appear in this file; this is just how I have chosen to arrange them).
+In code.js we will set up a few things we will use later.
 
 This is the first half of the file:
 
-```
+```javascript
 "use strict"
 
 const cloakHere = function() {
@@ -108,7 +108,6 @@ lang.no_listen = "It is quiet as the grave..."
 tp.addDirective("cloakHere", function(arr, params) {
   return cloakHere() ? arr[0] : arr[1]
 });
-
 ```
 
 There are five sections to this, the first being the line to say we are using the safer version of JavaScript as before.
@@ -117,15 +116,14 @@ The second creates a new function that we can use later. Because the game revolv
 
 The third and fourth replace default responses in the `lang` object, and are just strings.
 
-The fifth adds a custom directive to the text processor. It uses the function we defined earlier to decide whether to print the first or second string. We will see in action later, and will hopefully make more sense then. 
-
+The fifth adds a custom directive to the text processor. It uses the function we defined earlier to decide whether to print the first or second string. We will see it in action later, and will hopefully make more sense then. 
 
 
 ### The code.js file - commands
 
-There is one new command - HANG UP - but it has two forms, so we need two command objects. I have also modified ABOUT and HELP. Here is the code.
+I have also modified ABOUT and HELP. Here is the code; in each case, it finds the existing command, and gives it a new "script" attribute.
 
-```
+```javascript
 findCmd('MetaCredits').script = function() {
   metamsg('This game was created by The Pixie, following the Cloak of Darkness specification by Roger Firth.')
 }
@@ -133,47 +131,28 @@ findCmd('MetaCredits').script = function() {
 findCmd('MetaHelp').script = function() {
   metamsg('Just type stuff at the prompt!')
 }
+```
 
+There is one new command - HANG UP. This is more complicated as we create a new _Cmd_ object, and add that to the list of commands with `push`.
+
+```javascript
 commands.push(new Cmd('HangUp', {
-  regex:/^(?:hang up|hang) (.+)$/,
+  regex:/^(?:hang up|hang) (.+?)(?: on the hook| on hook|)$/,
   objects:[
     {scope:parser.isHeld},
   ],
   script:function(objects) {
-    if (!objects[0][0].isAtLoc(game.player)) {
+    if (!objects[0][0].isAtLoc(player)) {
       return failedmsg ("You're not carrying {sb:obj}.", {obj:objects[0][0]})
     }
     else if (objects[0][0].worn) {
       return failedmsg ("Not while you're wearing {sb:obj}!", {obj:objects[0][0]})
     }
-    else if (!game.player.isAtLoc('cloakroom')) {
+    else if (!player.isAtLoc('cloakroom')) {
       return failedmsg ("Hang {sb:obj} where, exactly?", {obj:objects[0][0]})
     }
     else {
-      objects[0][0].moveToFrom('hook')
-      msg ("You hang {nm:obj:the} on the hook.", {obj:objects[0][0]})
-      return world.SUCCESS
-    }
-  }  
-}))
-
-commands.push(new Cmd('HangUp', {
-  regex:/^(?:hang up|hang) (.+) on (?:|the )hook$/,
-  objects:[
-    {scope:parser.isHeld},
-  ],
-  script:function(objects) {
-    if (!objects[0][0].isAtLoc(game.player)) {
-      return failedmsg ("You're not carrying {sb:obj}.", {obj:objects[0][0]})
-    }
-    else if (objects[0][0].worn) {
-      return failedmsg ("Not while you're wearing {sb:obj}!", {obj:objects[0][0]})
-    }
-    else if (!game.player.isAtLoc('cloakroom')) {
-      return failedmsg ("Hang {sb:obj} where, exactly?", {obj:objects[0][0]})
-    }
-    else {
-      objects[0][0].moveToFrom('hook')
+      objects[0][0].moveToFrom(player, w.hook)
       msg ("You hang {nm:obj:the} on the hook.", {obj:objects[0][0]})
       return world.SUCCESS
     }
@@ -181,9 +160,7 @@ commands.push(new Cmd('HangUp', {
 }))
 ```
 
-The first two replace the default scripts for the ABOUT and HELP commands. In each case, the existing command is retrieved, using "findCmd", and a new script attribute given.
-
-The new commands are a bit more involved. There are three attributes to note here. The first is "regex"; this is a _regular expression_ that Quest needs to match against the user's input for the command to be used. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case treat the second as an object, looking first for something the player is holding. It is worth noting that this allows Quest 6 to make educated guesses about what the player is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, Quest 6 will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
+There are three attributes to note here. The first is "regex"; this is a _regular expression_ that Quest needs to match against the user's input for the command to be used; this is a relatively complicated one as the player could try HANK CLOAK or HANG UP CLOAK ON THE HOOK, and we neede to cover as much as possible. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case treat it as an object, looking first for something the player is holding. It is worth noting that this allows Quest 6 to make educated guesses about what the player is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, Quest 6 will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
 
 The script checks for various situations where it would fail. If it gets to the end, the object is put on the hook.
 
@@ -198,47 +175,56 @@ Now we have everything set up, we can create locations and objects. This is done
 
 The player object is pretty much the default, except the location has been changed.
 
-    createItem("me", PLAYER(), {
-      loc:"lobby",
-      regex:/^(me|myself|player)$/,
-      examine: "Just a regular guy.",
-    })
+```javascript
+createItem("me", PLAYER(), {
+  loc:"lobby",
+  synonyms:["me", "myself", "player"],
+  examine: "Just a regular guy.",
+})
+```
 
 We also have the cloak object, a WEARABLE, set to be already worn.
 
-    createItem('cloak', WEARABLE(), {
-      examine:'The cloak is black... Very black... So black it seems to absorb light.',
-      worn:true,
-      loc:'me'
-    })
-
+```javascript
+createItem('cloak', WEARABLE(), {
+  examine:'The cloak is black... Very black... So black it seems to absorb light.',
+  worn:true,
+  loc:'me'
+})
+```
 
 ### The data.js file - lobby
 
 The lobby is the first room, and the introductory text is here as the "beforeFirstEnter" attribute (I could have done that in settings.intro, but I prefer to keep story text out of that file). The exit north is notable because you cannot go that way - the "use" attribute prints a message and returns `false`. There is also an "onSmell" attribute that will be used if the player does SMELL.
 
-    createRoom("lobby", {
-      desc:"There is something oppressive about the {cloakHere:dark:dingy} {once:room}{notOnce:foyer}; a presence in the air that almost suffocates you. It's former glory has all but faded, the walls still sport old posters from productions that ended over twenty years ago. Paint is peeling, dust is everywhere and it smells decidedly musty. You can see doors to the north, west and south.",
-      beforeFirstEnter:function() {
-        msg ("You hurry through the night, keen to get out of the rain. Ahead, you can see the old opera house, a brightly lit beacon of safety.")
-        msg ("Moments later you are pushing though the doors into a foyer. Now that you are here it does not seem so bright. The door closes behind you with an ominous finality...")
-        msg ("")
-      },
-      north:new Exit('lobby', { use:function() {
-        msg('You try the doors out of the opera house, but they are locked. {once:{i:How did that happen?} you wonder.}')
-        return false
-      }}),
-      west:new Exit('cloakroom'),
-      south:new Exit('bar'),
-      onSmell:'It smells of damp and neglect in here.',
-    })
+The "desc" attribute is a string that is used when the player looks at the room. We can see the text processor directive we defined earlier, "cloakHere". If the cloak is present, the room is described as dark, otherwise it is merely dingy.
 
-    createItem('posters', {
-      examine:'The posters are ripped and peeling off the wall.',
-      scenery:true,
-      plural:true,
-      loc:'lobby'
-    })
+```javascript
+createRoom("lobby", {
+  desc:"There is something oppressive about the {cloakHere:dark:dingy} {once:room:foyer}; a presence in the air that almost suffocates you. It's former glory has all but faded; the walls still sport old posters from productions that ended over twenty years ago. Paint is peeling, dust is everywhere and it smells decidedly musty. You can see doors to the north, west and south.",
+  beforeFirstEnter:function() {
+    msg ("You hurry through the night, keen to get out of the rain. Ahead, you can see the old opera house, a brightly-lit beacon of safety.")
+    msg ("Moments later you are pushing though the doors into the foyer. Now that you are here it does not seem so bright. The doors close behind you with an ominous finality...")
+    msg ("")
+  },
+  north:new Exit('lobby', { use:function() {
+    msg('You try the doors out of the opera house, but they are locked. {once:{i:How did that happen?} you wonder.}')
+    return false
+  }}),
+  west:new Exit('cloakroom'),
+  south:new Exit('bar'),
+  smell:'It smells of damp and neglect in here.',
+})
+
+
+createItem('posters', {
+  examine:'The posters are ripped and peeling off the wall.',
+  read:'You spend a few minutes reading about the shows they put on twenty-odd years ago.... {i:Die Zauberflöte}... {i:Guillaume Tell}... {i:A Streetcar Named Desire}. Wasn\'t that a play?',
+  scenery:true,
+  plural:true,
+  loc:'lobby'
+})
+```
 
 The "posters" object is scenery and otherwise very simple.
 
@@ -247,143 +233,167 @@ The "posters" object is scenery and otherwise very simple.
 
 The cloakroom is only complicated in its "desc" attribute which returns a string that depends on the state of the room. The hook is also pretty simple other than the "examine" attribute.
 
-    createRoom("cloakroom", {
-      desc:function() {
-        let s = "The cloakroom is {cloakHere:dimly:brightly} lit, and is little more than a cupboard. "
-        if (w.cloak.isAtLoc('hook')) {
-          s = s + "Your cloak is hung from the only hook."
-        }
-        else if (w.cloak.isAtLoc(this)) {
-          s = s + "There is a single hook, which apparently was not good enough for you, to judge from the cloak on the floor."
-        }
-        else {
-          s = s + "There is a single hook, which strikes you as strange for a cloakroom."
-        }
-        return s + " The only way out is back to the east. "
-      },
-      east:new Exit('lobby'),
-    })
+```javascript
+createRoom("cloakroom", {
+  desc:function() {
+    let s = "The cloakroom is {cloakHere:dimly:brightly} lit, and is little more than a cupboard. "
+    if (w.cloak.isAtLoc('hook')) {
+      s = s + "Your cloak is hung from the only hook."
+    }
+    else if (w.cloak.isAtLoc(this)) {
+      s = s + "There is a single hook, which apparently was not good enough for you, to judge from the cloak on the floor."
+    }
+    else {
+      s = s + "There is a single hook, which strikes you as strange for a cloakroom."
+    }
+    return s + " The only way out is back to the east. "
+  },
+  east:new Exit('lobby'),
+})
 
-    createItem('hook', SURFACE(), {
-      regex:/^peg$/,
-      hookable:true,
-      examine:function() {
-        if (w.cloak.isAtLoc('hook')) {
-          msg("An ornate brass hook, with a cloak hanging from it.")
-        }
-        else {
-          msg("An ornate brass hook, ideal for hanging cloaks on.")
-        }
-      },
-      loc:'cloakroom'
-    })
 
+createItem('hook', SURFACE(), {
+  synonyms:["peg"],
+  hookable:true,
+  scenery:true,
+  examine:function() {
+    if (w.cloak.isAtLoc('hook')) {
+      msg("An ornate brass hook, with a cloak hanging from it.")
+    }
+    else {
+      msg("An ornate brass hook, ideal for hanging cloaks on.")
+    }
+  },
+  loc:'cloakroom'
+})
+```
 
 ### The data.js file - bar
 
-The bar is a bit more complicated. Note that the message has a turnscript attached and is used to track the win or lose status.
+The bar itself is quite simple.
 
-    createRoom("bar", {
-      desc:function() {
-        if (cloakHere()) {
-          return "It is too dark to see anything except the door to the north."
-        }
-        else {
-          return "The bar is dark, and somehow brooding. It is also thick with dust. So much so that someone has scrawled a message in the dust on the floor. The only exit is north."
-        }
-      },
-      beforeEnter:function() {
-        w.message.visible = !cloakHere()
-      },
-      onExit:function() {
-        w.message.count = 0
-      },
-      north:new Exit('lobby'),
-      onSmell:'There is a musty smell, but behind that, something else, something that reminds you of the zoo, perhaps?',
-      onListen:'Is there something moving?',
-    })
+```javascript
+createRoom("bar", {
+  desc:function() {
+    if (cloakHere()) {
+      return "It is too dark to see anything except the door to the north."
+    }
+    else {
+      return "The bar is dark, and somehow brooding. It is also thick with dust. So much so that someone has scrawled a message in the dust on the floor. The only exit is north."
+    }
+  },
+  beforeEnter:function() {
+    w.message.visible = !cloakHere()
+  },
+  afterExit:function() {
+    w.message.count = 0
+  },
+  north:new Exit('lobby'),
+  smell:'There is a musty smell, but behind that, something else, something that reminds you of the zoo, perhaps?',
+  listen:'Is there something moving?',
+})
+```
 
-    createItem('message', {
-      regex:/writing|note/,
-      count:0,
-      disturbed:0,
-      scenery:true,
-      loc:'bar',
-      examine:function() {
-        if (this.disturbed < 3) {
-          msg ("The message in the dust says 'You have won!'")
-        }
-        else {
-          msg ("The message in the dust says 'You have lost!'")
-        }
-        this.finished = true
-        $('#input').hide()
-      },
-      read:function() { this.examine() },
-      eventPeriod:1,
-      eventIsActive:function() { return game.player.isAtLoc('bar') && !this.finished },
-      eventScript:function() { 
-        this.count++
-        if (this.count > 1) {
-          if (this.disturbed === 0) {
-            msg ("You think it might be a bad idea to disturb things in the dark.")
-          }
-          else {
-            if (!game.player.suppress_background_sounds) {
-              msg ("You can hear {random:scratching:something moving in the dark:rasping breathing}.")
-            }
-          }
-          this.disturbed++
-        }
-      },
-    })
+The message, however, is a bit more complicated. It has a turnscript attached and is used to track the win or lose status. More about them [here](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turnscripts)).
 
+
+```javascript
+createItem('message', {
+  synonyms:["writing", "note"],
+  count:0,
+  disturbed:0,
+  scenery:true,
+  loc:'bar',
+  examine:function() {
+    if (cloakHere()) {
+      msg ("You cannot see any message, it is too dark.")
+    }
+    if (this.disturbed < 3) {
+      msg ("The message in the dust says 'You have won!'")
+    }
+    else {
+      msg ("The message in the dust says 'You have lost!'")
+    }
+    io.finish()
+  },
+  read:function() { this.examine() },
+  eventPeriod:1,
+  eventIsActive:function() { return player.isAtLoc('bar') && !this.finished },
+  eventScript:function() { 
+    this.count++
+    if (this.count > 1) {
+      if (this.disturbed === 0) {
+        msg ("You think it might be a bad idea to disturb things in the dark.")
+      }
+      else {
+        if (!player.suppress_background_sounds) {
+          msg ("You can hear {random:scratching:something moving in the dark:rasping breathing}.")
+        }
+      }
+      this.disturbed++
+    }
+  },
+})
+```
 
 
 ### The data.js file - ubiquitous item
 
 Some players will try to examine the walls. We do not want Quest to say there are no walls, so we will implement them. Each has a special "isLocatedAt" function that will return `true` if the location is a room. Add any synonyms you can think of - “carpet” for example. 
 
-    createItem('walls', {
-      examine:function() {
-        if (cloakHere() && game.player.isAtLoc('bar')) {
-          msg("It is too dark to see the walls.")
-        }
-        else {
-          msg("The walls are covered in a faded red and gold wallpaper, that is showing signs of damp.")
-        }    
-      },
-      scenery:true,
-      isLocatedAt:function(loc) { return w[loc].room },
-    })
+```javascript
+createItem('walls', {
+  examine:function() {
+    if (cloakHere() && player.isAtLoc('bar')) {
+      msg("It is too dark to see the walls.")
+    }
+    else {
+      msg("The walls are covered in a faded red and gold wallpaper, that is showing signs of damp.")
+    }    
+  },
+  scenery:true,
+  isLocatedAt:function(loc) { return w[loc].room },
+})
 
-    createItem('ceiling', {
-      examine:function() {
-        if (cloakHere() && game.player.isAtLoc('bar')) {
-          msg("It is too dark to see the ceiling.")
-        }
-        else {
-          msg("The ceiling is - or was - white. Now it is a dirty grey.")
-        }    
-      },
-      scenery:true,
-      isLocatedAt:function(loc) { return w[loc].room },
-    })
+createItem('ceiling', {
+  examine:function() {
+    if (cloakHere() && player.isAtLoc('bar')) {
+      msg("It is too dark to see the ceiling.")
+    }
+    else {
+      msg("The ceiling is - or was - white. Now it is a dirty grey.")
+    }    
+  },
+  scenery:true,
+  isLocatedAt:function(loc) { return w[loc].room },
+})
 
-    createItem('floor', {
-      regex:/^carpet$/,
-      examine:function() {
-        if (cloakHere() && game.player.isAtLoc('bar')) {
-          msg("It is too dark to see the floor.")
-        }
-        else {
-          msg("A red carpet covers the floor, worn almost though in places.")
-        }    
-      },
-      scenery:true,
-      isLocatedAt:function(loc) { return w[loc].room },
-    })
+createItem('floor', {
+  synonyms:["carpet"],
+  examine:function() {
+    if (cloakHere() && player.isAtLoc('bar')) {
+      msg("It is too dark to see the floor.")
+    }
+    else {
+      msg("A red carpet covers the floor, worn almost though in places.")
+    }    
+  },
+  scenery:true,
+  isLocatedAt:function(loc) { return w[loc].room },
+})
 
-
+createItem('doors', {
+  examine:function() {
+    if (cloakHere() && player.isAtLoc('bar')) {
+      msg("It is too dark to see the door properly.")
+    }
+    else {
+      msg("All the doors are wooden, and painted white.")
+    }    
+  },
+  scenery:true,
+  isLocatedAt:function(loc) { return w[loc].room },
+})
+```
 
 
