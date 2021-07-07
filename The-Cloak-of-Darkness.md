@@ -307,6 +307,7 @@ createItem('message', {
   examine:function() {
     if (cloakHere()) {
       msg ("You cannot see any message, it is too dark.")
+      return
     }
     if (this.disturbed < 3) {
       msg ("The message in the dust says 'You have won!'")
@@ -318,7 +319,7 @@ createItem('message', {
   },
   read:function() { this.examine() },
   eventPeriod:1,
-  eventIsActive:function() { return player.isAtLoc('bar') && !this.finished },
+  eventIsActive:function() { return player.isAtLoc('bar') && !io.finished },
   eventScript:function() { 
     this.count++
     if (this.count > 1) {
