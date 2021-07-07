@@ -27,7 +27,7 @@ Quest 6 has been designed to make it as easy - and as quick - as possible for an
 ```javascript
 createItem("me", PLAYER(), { 
   loc:"lounge",
-  regex:/^(me|myself|player)$/,
+  synonyms:['me', 'myself', 'player'],
   examine:'Just a regular guy',
 })
 
