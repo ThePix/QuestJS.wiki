@@ -1,10 +1,11 @@
 Uploading was briefly covered in the tutorial, but is worth expanding on.
 
-_If you have renamed the game folder, you will probably need to rename it to "game" in your upload (more [here](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once))._
+There are two sides to this:
 
-### Pre-releasing Testing
+* the technical issue of how to get your game on a web site
+* the recommended procedure to give a quality game
 
-Before you even think about releasing your game, you need to thoroughly check to make sure it works properly, and that it has sensible responses for things that a player might reasonably type while playing it. To create a good game is a lot of hard work, and while it might be tempting to release your first efforts after a minimal amount of testing, your players won’t thank you for it. It will get poor reviews, and less people will want to try it out.
+With regards to the second, before you even think about releasing your game, you need to thoroughly check to make sure it works properly, and that it has sensible responses for things that a player might reasonably type while playing it. To create a good game is a lot of hard work, and while it might be tempting to release your first efforts after a minimal amount of testing, your players won’t thank you for it. It will get poor reviews, and less people will want to try it out.
 
 Here are some things to think about before unleashing your game on an unsuspecting public:
 
@@ -15,11 +16,13 @@ Here are some things to think about before unleashing your game on an unsuspecti
 * Make sure you test your game thoroughly.
 * Spell check!
 
-# Uploading to TextAdventures.co.uk or Itch.io
+# Uploading 
+
+_If you have renamed the game folder, you will probably need to rename it to "game" in your upload (more [here](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once))._
+
+### Prepare a ZIP file for TextAdventures.co.uk or Itch.io
 
 These both require a ZIP file, and the same file can be used for both. You will also need an account on the site.
-
-### Creating a ZIP file
 
 How you create a ZIP file depends on your operating system and software. If you are using Windows, I recommend 7Zip, which is free and open source. There are versions for Mac and Linux, but it looks like they are unofficial, and I cannot comment on them, having never used them. You might also want to look at FreeArc for Linux or iZip for Mac.
 
@@ -44,9 +47,6 @@ On the Itch.io web site, log in, then go to the _Creator Dashboard_, then click 
 
 Itch.io forces you to publish unlisted at first. Once you have it set up right, publish it publicly.
 
-
-# Uploading to another web site
-
 ### Uploading to Your Own Website
 
 If you want to host the game on your own site, you should upload the game files directly, rather than in a ZIP file. You need to ensure they end up in the correct folders.
@@ -63,7 +63,7 @@ Some web site platforms are designed such that the author edits the pages direct
 
 The other issue is that you need to be able to use folders. How that works will depend on the platform. For example, in WordPress, media by default gets put in a folder depending on the month it is uploaded. That is not going to work! It does, however, have a "Media Library Folders" extension that gives the author full control.
 
-Whatever system you are using, you need to upload the index.html page first, then upload the other folders into the same place, making sure that you end up with index.html and all the other folders in the same folder. You should check the contents of each game folder to ensure the platform has not tried to do something "clever" and extract its contents.
+Whatever system you are using, you need to upload the index.html page first, then upload the other folders into the same place, making sure that you end up with index.html and all the other uploaded folders in the same folder on the server. You should check the contents of each game folder to ensure the platform has not tried to do something "clever" and extract its contents.
 
 ### A "Flat" upload...
 
@@ -91,16 +91,19 @@ You will also need to edit index.html so the other files can be found. Open the 
   </script>
 ```
 
-Obviously that needs to be done before uploading!
+Obviously that needs to be done before uploading! Check it still works and images, etc. are still in your game.
 
-You then need to work out the URL of the index.html file, so players can find it! In WordPress, it will tell you the link. If you are using FTP, it will end in the folder name, followed by "/index.html". 
+### You game's address
 
+You then need to work out the URL (web address) of the index.html file, so players can find it! In WordPress, it will tell you the link. If you are using FTP, it will end in the folder name, followed by "/index.html". 
 
 ### Files and folders required
 
 Optionally, you may want to then delete files from the folders you are not using. This will make you game smaller - though not by much, so arguably not worth the bother. Where it may be significant is the images, videos and sounds folder, if there are files in there you are sure are not used.
 
 You can delete any language files you are not using from the "lang" folder, and any library file not used from "lib" (any starting with an underscore are required, as are any you have included with `settings.libraries.push` in your settings.js file).
+
+# Publishing
 
 ### Beta testing
 
@@ -116,7 +119,9 @@ This will add a line to the start of your game saying it is a beta version, and 
 
 When you release, this should be set to "play" (or deleted or commented out).
 
-One way to approach beta-testing is to record a transcript (and the above setting will turn that on automatically). The tester can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search though for errors and comments.
+One way to approach beta-testing is to record a transcript (and the above setting will turn that on automatically). The tester can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search though for errors and comments - and can see how the player got in that situation.
+
+Transcripts can also be pasted into a word processor to check for spelling mistakes.
 
 
 ### Public upload
@@ -134,6 +139,7 @@ You can announce your game on:
 * the [intfiction.org forums](https://intfiction.org/c/playing/project-announcements/50)
 * [IFDB](https://ifdb.tads.org/)
 
+# Notes
 
 ### Note on Size Limitations
 
