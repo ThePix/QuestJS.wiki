@@ -43,7 +43,7 @@ Here is a more complicated example, with four capture groups, two of which are d
   PutIn:/^(?:put|place|drop) (.+) (?:in to|into|in|on to|onto|on) (.+)$/,
 ```
 
-The PUT/ON command expects exactly two capture groups, and furthermore it expects them in that order. Your translated text must do the same; the order must be the same. Is that going to be a problem in some languages where the word order is different? I do not know. If it is, get in contact. The solution will be additional commands with alternative word orders, but I will only do that when the need arises.
+The PUT/ON command expects exactly two capture groups, and furthermore it expects them in that order. However, there is an option to reverse or otherwise modify the order, and is discussed [here](https://github.com/ThePix/QuestJS/wiki/More-on-commands#regular-expressions).
 
 # Standard Responses
 
@@ -193,8 +193,6 @@ Then there are a number of convenience functions that use `conjugate` to form a 
 The full list is `pronounVerb`, `pronounVerbForGroup`, `verbPronoun`, `nounVerb`, `verbNoun`. In English it is usual to have the noun before the verb, but occasionally it is reversed, so there are functions for that. You may not need that. These functions should only be used in the language file (possibly via the text processor) so if you omit some - or add your own - it should be fine.
 
 # Notes
-
-I am concerned changes in word order between languages could mess things up badly, as the objects list assumes a specific order. Presumably that would depend on the language and command. The solution would be to add additional commands with the new order.
 
 Because I am building this from the ground up, the values have been designed from the start to accept the player or an NPC as a second parameter, making it much easier to tell NPCs what to do. This will make translation more complicated, however.
 
