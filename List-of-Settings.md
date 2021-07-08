@@ -1,5 +1,8 @@
 There are a lot of settings for Quest 6. This page collects most of them together. Note that you can add you own attributes too, just bear in mind that they will not get saved when the user saves her game.
 
+There is an explanation of many of these [here](https://github.com/ThePix/QuestJS/wiki/Settings), but it is not as comprehensive.
+
+
 <table>
 <tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr>
 <tr><th colspan="4">Set in game/settings.js</th></tr>
