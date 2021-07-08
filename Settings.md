@@ -6,6 +6,7 @@ Settings are all attributes of the `settings` object, and you can add also your 
 
 The values in the code snippets below are the defaults, except where noted.
 
+There is a more comprehensive list [here](https://github.com/ThePix/QuestJS/wiki/List-of-Settings), but with less explanation.
 
 ### Meta-Data
 
