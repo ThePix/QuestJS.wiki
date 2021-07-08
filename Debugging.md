@@ -14,6 +14,8 @@ The "Elements" tab will show a representation of your web page, laid out so you 
 
 The "Console" tab will show any hidden output from the web page, including any errors in your JavaScript code.
 
+_The console is kind of partially disabled in "play" mode to discourage users from taking a peek at source code, variables, etc. However, it is not that difficult to bypass that, so do not assume users will never be able to access it._
+
 # Errors
 
 ### File load error
