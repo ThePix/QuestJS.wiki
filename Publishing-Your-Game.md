@@ -182,3 +182,11 @@ settings.ifid = 'FFFBBB6B-E49E-4E76-B77C-C0D906C1E543'
 ### Updates
 
 The textaventures.co.uk web site can be slow to update your game. Wen you first upload it, it is there immediately, but when you upload an updated game, it can take several hours before it takes effective. You just have to be patient!
+
+### Capitals in file names
+
+Some operating systems are case sensitive (Linux?) and some are not (such as Windows). If you develop your game on Windows, and then upload it to a server with a case sensitive file system, you may find files are not getting loaded because there is a capital in the name but not in the settings where you specify it or vice versa.
+
+I would recommend keeping everything in lower case.
+
+Be away that windows might give a file a capitalised extension, but hide the fact from you. Do check the extension as well.
