@@ -149,17 +149,20 @@ The PARSER command toggles debugging information for the parser. When turned on,
 
 Use the STATS command to get statistics for your game - number of items, number of NPCs.
 
-You can customise the data provided with `settings.statsData` which should be an array of dictionaries. Each diction needs a _name_ string and a _test_ function that, given an object, returns `true` if the object should be included in the count, or a number to increase the count by that amount. The default looks like this:
+You can customise the data provided with `settings.statsData` which should be an array of dictionaries. Each dictionary needs a _name_ string and a _test_ function that, given an object, returns `true` (the actual Boolean) if the object should be included in the count, or a number to increase the count by that amount. 
+
+This example adds a count of locations flagged with "todo".
 
 ```javascript
-  settings.statsData = [
-    {name:'Objects', test:function(o) { return true }},
-    {name:'Locations', test:function(o) { return o.room }},
-    {name:'Items', test:function(o) { return !o.room }},
-    {name:'Takeables', test:function(o) { return o.takeable }},
-    {name:'Scenery', test:function(o) { return o.scenery }},
-    {name:'NPCs', test:function(o) { return o.npc && !o.player }},
-  ]
+settings.statsData = [
+  {name:'Objects', test:function(o) { return true }},
+  {name:'Locations', test:function(o) { return o.room }},
+  {name:'Locations requiring work', test:function(o) { return o.room && o.todo !== undefined }},
+  {name:'Items', test:function(o) { return !o.room }},
+  {name:'Takeables', test:function(o) { return o.takeable }},
+  {name:'Scenery', test:function(o) { return o.scenery }},
+  {name:'NPCs', test:function(o) { return o.npc && !o.player }},
+]
 ```
 
 Note that numbers could change as the game progresses; for example an item might stop being scenery.
