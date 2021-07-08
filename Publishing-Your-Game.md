@@ -111,6 +111,8 @@ Optionally, you may want to then delete files from the folders you are not using
 
 You can delete any language files you are not using from the "lang" folder, and any library file not used from "lib" (any starting with an underscore are required, as are any you have included with `settings.libraries.push` in your settings.js file).
 
+Do not delete assets/icons/favicon.png; this is used by the browser - but feel free to use your own icon.
+
 # Publishing
 
 ### Beta testing
