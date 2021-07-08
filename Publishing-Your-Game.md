@@ -151,9 +151,9 @@ You can announce your game on:
 
 # Notes
 
-### Note on Size Limitations
+### Size Limitations
 
-The TextAdventures web site has a 20 Mb upload limit; for Itch.io it is 1 Gb. This is the size of the ZIP file, and in terms of game, that is a huge amount, and you will be doing well to build a game that is even 1 Mb (the tutorial game is 0.16 Mb). However, images, videos and sounds can seriously inflate the file size.
+The TextAdventures web site has a 20 Mb upload limit; for Itch.io it is 1 Gb. This is the size of the ZIP file, and in terms of game, that is a huge amount, and you will be doing well to build a game that is even 1 Mb (the tutorial game is 0.16 Mb and my entry for IFComp 2021 is 0.22 Mb). However, images, videos and sounds can seriously inflate the file size.
 
 If you are uploading to your own web site that limitation does not apply, but it may still be worth reducing file sizes anyway, as it will make downloads faster.
 
@@ -164,14 +164,14 @@ You can reduce the size of your game by:
 * Host larger video/image/sound files on another web site
 
 
-### Note on Cover Image
+### Cover Image
 
 The Text Adventures web site allows you to add an image to your file listing, in Quest 5 you can add that to your game, in Quest 6 you need to upload it separately. Go to your game listing, click "Edit Image", then upload the file.
 
 I think somewhere there is a recommendation that the image is 512 by 512 pixels, however the front page will stretch and squeeze it to fit the page, so it does not matter that much.
 
 
-### Note on IFID
+### IFID
 
 To get listed on IFDB, your game needs an IFID; a unique identifying number. To get one, just go to [this page](http://www.tads.org/ifidgen/ifidgen). I suggest you copy it into your setting.js file, like this (though currently it will not make any difference if you do not):
 
