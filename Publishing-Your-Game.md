@@ -67,7 +67,11 @@ Whatever system you are using, you need to upload the index.html page first, the
 
 ### A "Flat" upload...
 
-If you have no option to put files within folders, you will need to do a "flat" upload, i.e., put everything into a single folder. You will need to set the relevant folders to an empty string in settings.js. 
+If you have no option to put files within folders, you will need to do a "flat" upload, i.e., put everything into a single folder.
+
+I suggest creating a new folder on your computer, and assembling everything there. Copy across the files from the relevant folders, "lib", "lang", "assets/css" and your game folder, as well any other files, such as icons, images, etc.
+
+You will need to set the relevant folders to an empty string in settings.js. 
 
 ```
   settings.imagesFolder = '',
@@ -91,13 +95,17 @@ You will also need to edit index.html so the other files can be found. Open the 
   </script>
 ```
 
-Obviously that needs to be done before uploading! Check it still works and images, etc. are still in your game.
+Open up the index.html file in your new folder in a browser, and check it still works and images, etc. are still in your game.
 
-### You game's address
+It might also be worth checking there are no files with the same names already on your web site. The problem one is likely to be index.html, as this is the standard default file for a web site. You can, however, rename the Quest 6 file to anything you like (as long as it ends .html). Just remember to use that file name for the web address.
+
+If all is well, you can upload the files.
+
+### Your game's address
 
 You then need to work out the URL (web address) of the index.html file, so players can find it! In WordPress, it will tell you the link. If you are using FTP, it will end in the folder name, followed by "/index.html". 
 
-### Files and folders required
+### Files and folders not required
 
 Optionally, you may want to then delete files from the folders you are not using. This will make you game smaller - though not by much, so arguably not worth the bother. Where it may be significant is the images, videos and sounds folder, if there are files in there you are sure are not used.
 
