@@ -178,3 +178,7 @@ To get listed on IFDB, your game needs an IFID; a unique identifying number. To 
 ```
 settings.ifid = 'FFFBBB6B-E49E-4E76-B77C-C0D906C1E543'
 ```
+
+### Updates
+
+The textaventures.co.uk web site can be slow to update your game. Wen you first upload it, it is there immediately, but when you upload an updated game, it can take several hours before it takes effective. You just have to be patient!
