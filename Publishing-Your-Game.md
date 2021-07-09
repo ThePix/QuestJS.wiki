@@ -183,7 +183,9 @@ settings.ifid = 'FFFBBB6B-E49E-4E76-B77C-C0D906C1E543'
 
 Remember to update the version. Apart from anything else, this allows you to test the upload worked, just be going into the game and typing ABOUT.
 
-The textaventures.co.uk web site can be slow to update your game. When you first upload it, it is there immediately, but when you upload an updated game, it can take several hours before it takes effective. You just have to be patient! It also seems to forget your cover image when you update, so remember to add that each time.
+Also remember to set the play mode as appropriate.
+
+The textaventures.co.uk web site can be slow to update your game. When you first upload it, it is there immediately, but when you upload an update it can take an hour or so before it takes effective (I would guess games are cached somewhere). You just have to be patient! It also seems to forget your cover image when you update, so remember to add that each time.
 
 ### Capitals in file names
 
