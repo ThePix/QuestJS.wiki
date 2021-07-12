@@ -13,6 +13,7 @@ Here are some things to think about before unleashing your game on an unsuspecti
 * Think about all the different things a player might reasonably try to do with an object – set up commands, even if they just tell the player that they can’t do that.
 * Think about all the different ways a player might type a command, and make sure you have enough alternatives set up.
 * Think about the different ways a player might refer to an object, and set up alternative names.
+* For NPCs, what happens if you try to talk to them or tell them to do something, such as move to another room?
 * Make sure you test your game thoroughly.
 * Spell check!
 
