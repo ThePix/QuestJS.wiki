@@ -1,4 +1,4 @@
-There are two parts to the command pricess.
+There are two parts to the command process.
 
 First there is finding the specific command that best matches what the player typed. Most of the attributes of a command revolve around this.
 
