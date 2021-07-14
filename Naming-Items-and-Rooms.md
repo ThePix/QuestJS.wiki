@@ -301,3 +301,51 @@ msg("{nv:char:pick:true} up {nm:item:the}, and stow {ob:item} in your pack.", {i
 ```
 
 If you look in lang-en.js, you will see nearly all the responses are done like this.
+
+When it comes to countables, this can get complicated, but that is because there are a lot of ways to use it, and language is complex..
+
+You can use a parameter, [itemname]_count, to specify the number. If the article specifier is "count" in the directive then "one" is issued if there is only one, rather than "a".
+
+```javascript
+msg("{nm:item:count:true}", {item:w.brick, brick_count:5})
+  ->Five bricks
+msg("{nm:item:a:true}", {item:w.brick, brick_count:5})
+  ->Five bricks
+msg("{nm:item:a}", {item:w.brick, item_count:5})
+  ->five bricks
+msg("{nm:item:a}", {item:w.brick, brick_count:1})
+  ->a brick
+msg("{nm:item:count}", {item:w.brick, brick_count:1})
+  ->one brick
+```
+
+If the item is called "item" in the directive, then you can just use "count".
+
+```javascript
+msg("{nm:item:a}", {item:w.brick, count:5})
+  ->five bricks
+```
+
+You can also use a different attribute of the item. In this example, the directive is given "count_this", so it will look for that in the parameters.
+
+```javascript
+w.book.specialCount = 4
+msg("{nm:item:a} and {nm:item2:count:false:count_this}", {item:w.brick, count:5, item2:w.book, count_this:'specialCount'})
+  ->five bricks and four books
+
+msg("Lara looks at the {nm:item:false:false:count_this} thoughtfully.", {item:w.book, count_this:'specialCount'})
+  ->Lara looks at the four books thoughtfully.
+
+w.book.specialCount = 1
+msg("Lara looks at the {nm:item:false:false:count_this} thoughtfully.", {item:w.book, count_this:'specialCount'})
+  ->Lara looks at the book thoughtfully.
+```
+
+You can also give an item is own "getDisplayName" for ultimate control. It will be passes a dictionary of options, including "possessive (`true` or `false`), perhaps "article" (INDEFINITE, DEFINITE or COUNT) and any other options you set yourself (but not that you may need to pad out the directive; position is important).
+
+```javascript
+w.book.getDisplayName = function(options) { return 'a ' + options.adj + ' tomb' }
+msg("You see {nm:item:a:false:adj}", {item:w.book, adj:'mighty'})
+  ->You see a mighty tomb
+```
+
