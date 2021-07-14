@@ -6,6 +6,17 @@ Most of the standard attributes also apply to NPCs. See [here](https://github.co
 
 For items you should generally use their "moveToFrom" function attribute, but for characters, including the player, "moveChar" is used.
 
+If you do need to just set "loc" for the player - and there are times - you should call a couple of functions after to make sure things are updated.
+
+```javascript
+player.loc = 'ballroom'
+world.update()
+world.enterRoom(exit)
+```
+
+The `world.enterRoom` function runs the various on entry functions and gives the room description. The `exit` parameter is required if there is any possibility of the player having followers.
+
+
 ### `moveChar(exit)`
 
 Moves the given character (which could be the player) to the given location. Characters are different to items for a number of reasons. If a hat is moving, it is because something else is doing it, and we can rely on that thing to tell the user about it. NPCs move on their own, so we may want to tell the user about, they may have followers, they might be carry an item that does something special when moved, etc.
