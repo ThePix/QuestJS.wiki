@@ -15,7 +15,7 @@ For full details on attributes related to names, go [here](https://github.com/Th
 
 # Location attributes
 
-These are attributes involving in defining where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, it is often best to use `moveChar` for the player or an NPC (discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes#moving-a-character)) and for items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
+These are attributes involving in defining where the item is. Note that "loc" (short for location) is always a string, the _name_ of the location, not the object that is the location. To change a location, it is often best to use `moveChar` for the player or an NPC, but either way this is discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes#moving-a-character)). For items it is usually best to use the `moveToFrom` method described below, though if you know for certain what the item is and that it has a "loc" attribute, and you do not want events getting triggered, it should be safe to set "loc".
 
 ### `loc`
 
