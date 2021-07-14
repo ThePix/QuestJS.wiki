@@ -92,12 +92,15 @@ msgSell|
 msgIngest|
 msgPress|
 
-Here are two examples, the second uses the text processor directive to make it character-neutral.
+Here are three examples, the second uses the text processor directive to make it character-neutral. The third goes rather further. If this is not a special container called "bare_earth", the standard message is given, `lang.drop_successful`. It is the "bare_earth", we get a custom message the uses the "count" of the item, and the "excess" (this is `true` if the player tried to plant more seeds than she was holding).
 
 ```
-msgClose:"You close the lid."
-msgClose:"{nv:char:close:true} the lid."
+msgClose:"You close the lid.",
+msgClose:"{nv:char:close:true} the lid.",
+msgDropIn:"{ifNot:container:name:bare_earth:" + lang.drop_successful + ":Mandy carefully plants {nm:item:count} in the bare earth{ifIs:params:excess:true:, wishing she had a few more}.}",
 ```
+
+
 
 ### Reactions when an item is manipulated
 
