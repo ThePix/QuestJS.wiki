@@ -52,16 +52,15 @@ Note the back slashes before the quotes in the function call. The function calls
 
 It might be cool if the buttons change to reflect the current situation. That first button only really makes sense if the player is carrying the parcel and Jim is here.
 
-Quest 6 has a function `settings.updateCustomUI` that is called (if it exists) after each turn just right for this purpose. We need the function to re-create the HTML each turn with the buttons we want. First, let us change the original code. As well as now using `runCmd` this gives the DIV an id that we can use later.
+Quest 6 has a function `settings.updateCustomUI` that is called (if it exists) after each turn just right for this purpose. We need the function to re-create the HTML each turn with the buttons we want. First, let us change the original code. As well as now using `runCmd` this gives the DIV an id that we can use later - this is the fourth paramter to `createPaneBox`, which we have not bothered with before.
 
 ```javascript
 settings.setup = function() {
-  let html = '<div style="text-align: center" id="cmdPane">'
+  let html = ''
   html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
   html += '<br/>'
   html += '<input type="button" value="Hint" onclick="runCmd(\'hint\')" />'
-  html += '</div>'
-  createPaneBox(2, "Extra options", html)
+  createPaneBox(2, "Extra options", html, "cmdPane")
 }
 ```
 
