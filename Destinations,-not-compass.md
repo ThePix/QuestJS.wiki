@@ -1,0 +1,62 @@
+The compass has been a part of parser-based games since the very first game, and there is a very good reason for that - it works. Pretty much everyone knows how north and south work, it is much less complicated to implement that a system that depends on which way the player is facing. However, it does not feel that nature. It is rare that a novel will mention a compass direction.
+
+One possible alternative is to offer the user a list of destinations. Instead of clicking on the compass rose, the user selects a destination from a list.
+
+This is pretty easy to do. 
+
+### The Sidepane
+
+All of this needs to go in settings.js; if you are not using the side pane, you can skip it.
+
+```javascript
+settings.compassPane = false
+
+settings.setup = function() {
+  createPaneBox(2, "Go to", '', 'directions')
+  settings.updateCustomUI()
+}
+
+settings.updateCustomUI = function() {
+  let html = ''
+  for (const ex of currentLocation.getExits({excludeLocked:true})) {
+    const dest = w[ex.name]
+    html += '<div style="margin-bottom: 10px;"><p class="item" onclick="runCmd(\'' + ex.dir + '\')">' + dest.headingAlias + '</p></div>'
+  }
+  $('#directions').html(html)
+}
+```
+
+The first line just turns off the existing compass. The next bit adds a new pane, with the `createPaneBox` function, which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane), and then calls `settings.updateCustomUI`. This is a special function that authors can add and will be called each turn to update any custom UI elements (hence the name). The rest is then defining that function.
+
+The `settings.updateCustomUI` creates a string called "html". The function goes though the exits for the current location, and for each adds the HTML code.
+
+
+### The command
+
+All of this needs to go in code.js; if you are not using the text input, you can skip it.
+
+```javascript
+parser.isRoom =function(o) { return o.room }
+
+commands.unshift(new Cmd('GoTo', {
+  npcCmd:true,
+  regex:/^(?:go to|go) (.+)$/,
+  objects:[
+    {scope:parser.isRoom}
+  ],
+  script:function(objects) {
+    const room = objects[0][0]
+    log(room)
+    if (room === currentLocation) return failedmsg("As if by magic, you are suddenly... where you already were.")
+    if (!room.room) return failedmsg("{pv:item:be:true} not a destination.", {item:room})
+    for (const ex of currentLocation.getExits({excludeLocked:true})) {
+      log(ex.name)
+      if (room.name === ex.name) {
+        log(ex.dir)
+        return currentLocation[ex.dir].use(player, ex) ? world.SUCCESS : world.FAILED
+      }
+    }
+    return failedmsg("{pv:item:be:true} not a destination you can get to from here.", {item:room})
+  },
+}))
+```
