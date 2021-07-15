@@ -17,7 +17,15 @@ Note that the parameter `arr` is joined with colons, as this is how it was broke
   });
 ```
 
-This example calls a function; if the function returns true, the second section is shown, otherwise the third is.
+This example looks at an attribute on the player; if `true`, the second section is shown, otherwise the third is.
+
+```javascript
+tp.addDirective("lore", function(arr, params) {
+  return player.status === 'Lore' ? arr[0] : arr[1]
+});
+```
+
+This example is similar, but calls a function.
 
 ```javascript
 tp.addDirective("cloakHere", function(arr, params) {
