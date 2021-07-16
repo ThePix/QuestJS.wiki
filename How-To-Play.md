@@ -1,4 +1,4 @@
-Most of this Wiki is about how to play interactive fiction, but this is about how to _play_. It is a general document to cover most Quest 6 games - and indeed most parser-based interactive fiction.
+Most of this Wiki is about how to create interactive fiction, but this is about how to _play_. It is a general document to cover most Quest 6 games - and indeed most parser-based interactive fiction.
 
 We will assume the game allows text commands to be typed. Some games have a side pane, allowing some commands to be entered with mouse clicks, but that is fairly intuitive, and will not get addressed here.
 
@@ -34,7 +34,7 @@ You can also go back a turn with `UNDO`.
 
 ### Interacting With Items
 
-Most commands are generally of the form `GET HAT` or `PUT THE BLUE TEAPOT IN THE ANCIENT CHEST`. Experiment and see what you can do!
+Most commands are generally of the form verb-noun, such as `GET HAT`, but more complex commands may well be possible, such as `PUT THE BLUE TEAPOT IN THE ANCIENT CHEST`. Experiment and see what you can do!
 
 You can use `ALL` and `ALL BUT` with some commands, for example `TAKE ALL`, and `PUT ALL BUT SWORD IN SACK`. You can also use pronouns, so `LOOK AT MARY`, then `TALK TO HER`. In Quest 6, the pronoun will refer to the last subject in the last successful command, so after `PUT HAT AND FUNNY STICK IN THE DRAWER`, '`IT`' will refer to the funny stick (the hat and the stick are subjects of the sentence, the drawer was the object).
 
@@ -52,7 +52,7 @@ You may be able to ask a character to do something. Try things like `MARY,PUT TH
 
 ### Meta-commands
 
-Meta-commands are commands about the game, rather than the game world, and the detils can vary between game systems. This is for Quest 6, but most systems are similar in the commands they recognise. Generally, no turn will be taken for a meta-command.
+Meta-commands are commands about the game itself, rather than the game world, and the details more often vary between game systems. This is for Quest 6, but most systems are not too different in the commands they recognise. Generally, no turn will be taken for a meta-command.
 
 Use `HELP` (or `?`) to see the help for the game. That may be a general guide, like this, or may be game-specific. Type `ABOUT` to find out about the author, or `WARNINGS` to see any applicable sex, violence or trigger warnings.
 
@@ -72,7 +72,7 @@ Quest 6 Games are saved on your computer in a special area for the browser calle
 
 #### Transcript
 
-The TRANSCRIPT or SCRIPT command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW to display it (it will appear in a new tab; you will not lose your place in the game). To empty the file, use SCRIPT CLEAR.
+The TRANSCRIPT or SCRIPT command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW of just [Ctrl]-[Enter] to display it (it will appear in a new tab; you will not lose your place in the game). To empty the file, use SCRIPT CLEAR.
 
 You can add a comment to the transcript by starting your text with an asterisk (*) - Quest will record it, but otherwise just ignore it.
 
