@@ -6,6 +6,8 @@ For you own game, you would add a single file to your game folder, tests.js, and
 
 _Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source - and it is far better if you find it than the users. In the long run it is definitely worthwhile for complicated games._
 
+# Basics
+
 To turn testing on, you need to set `settings.tests` to `true` in settings.js. You also need `settings.playMode` to be set to "dev" (it probably is already).
 
 ```javascript
@@ -153,6 +155,14 @@ You can also just test the game state. Here is an example that tests locking and
   const landh = room.getSaveString();
   test.assertMatch(/customSaveExitnorth\:\"locked\/\"/, landh);
 ```
+
+# What Not To Test
+
+It can be tempting to set you tests up as a walk-through, and to use them to check the game can play through to the end one command at a time.
+
+While that is feasible, it can lead to very brittle tests. By that, I mean that small changes in your game, can lead to lots of tests failing. Suppose you decide one room description could do with a comma; you may find that half a dozen tests now fail because the player has to pass through the room six times to complete the game.
+
+If is far better to use the walk-through facility to prove the player can get to the end of the game. Use unit-testing to test specific mechanisms, by teleporting the player to the location you want to test.
 
 # Notes
 
