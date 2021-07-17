@@ -1,12 +1,12 @@
-_Welcome to the Quest 6 wiki!_
+_Welcome to the QuestJS wiki!_
 
-Quest 6 is a framework for creating parser-based text adventures. As yet there is no GUI editor (though it is under development), but there is a tutorial to walk you through creating a simple game by coding in a text editor, and the system is sufficiently complete that you can use that to create games of any complexity. This is still in development, and the files do get updated occasionally, though it is fairly stable now.
+QuestJS is a framework for creating parser-based text adventures. As yet there is no GUI editor (though it is under development), but there is a tutorial to walk you through creating a simple game by coding in a text editor, and the system is sufficiently complete that you can use that to create games of any complexity. This is still in development, and the files do get updated occasionally, though it is fairly stable now.
 
-### Why Use Quest 6?
+### Why Use QuestJS?
 
-The Quest system has been around for twenty years. Quest 6 draws on that experience to offer a mature, full-featured system, capable of handling the most complex game mechanics, including containers and countables and support for NPCs.
+The Quest system has been around for twenty years. QuestJS, or Quest 6, draws on that experience to offer a mature, full-featured system, capable of handling the most complex game mechanics, including containers and countables and support for NPCs.
 
-What makes Quest 6 different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
+What makes QuestJS different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
 
 **Games run in the browser.** Everyone has a web browser, which means everyone already has all the software they need to run your game. Players can save their game progress on their own PCs to "localStorage". Compared to Quest 5:
 
@@ -15,14 +15,14 @@ What makes Quest 6 different to earlier versions of Quest is that it is written 
 
 **Anything can be customised.** The whole system is written in the same language you create your game in, and the entire framework is part of your game package. Anything you want to change, you can. You can re-write the parser, you can rebuild the interface from scratch or you can just slightly tweak how containers work. It is all there for you. As far as I know, this makes it unique among Interactive Fiction authoring tools.
 
-Quest 6 (like Quest 5) is open source.
+QuestJS (like Quest 5) is open source.
 
-If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet! That said, because Quest 6 has already all the hard work, you will only need to a small bit of JavaScript to get going, and to create great games.
+If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet! That said, because QuestJS has already all the hard work, you will only need to a small bit of JavaScript to get going, and to create great games.
 
 
-### What does Quest 6 code look like?
+### What does QuestJS code look like?
 
-Quest 6 has been designed to make it as easy - and as quick - as possible for anyone to write in code. It is in JavaScript, and that determines much of how it is written, but nevertheless, simple items and locations can be created without much effort at all. This example creates two rooms, plus a single item and the player. You do have to be careful with your brackets and commas, but you can probably work out what most lines do just by looking at them.
+QuestJS has been designed to make it as easy - and as quick - as possible for anyone to write in code. It is in JavaScript, and that determines much of how it is written, but nevertheless, simple items and locations can be created without much effort at all. This example creates two rooms, plus a single item and the player. You do have to be careful with your brackets and commas, but you can probably work out what most lines do just by looking at them.
 
 ```javascript
 createItem("me", PLAYER(), { 
@@ -53,7 +53,7 @@ createItem("hat", WEARABLE(), {
 })
 ```
 
-If you want to do complex stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do.
+If you want to do complex stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do. Plus, there is a huge number of web sites already dedicated to JavaScript on the internet, so even if the answer is not here, you may well find it elsewhere.
 
 Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) if you want to see more.
 
