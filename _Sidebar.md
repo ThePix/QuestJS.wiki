@@ -16,7 +16,7 @@
 * [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)
 * [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Uploading)
 
-# Quest Basics
+# QuestJS Basics
 
 * [General](https://github.com/ThePix/QuestJS/wiki/General-notes)
 * [Settings](Settings)
