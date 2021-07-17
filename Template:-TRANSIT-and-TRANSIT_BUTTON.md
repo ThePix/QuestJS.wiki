@@ -79,7 +79,13 @@ createRoom("lift", TRANSIT("east"), {
   },
 ```
 
-Otherwise, you can add the name of the location as an option.
+You can also use it for the "transitGoToDest" of a button, to tell the user where the lift is heading:
+
+```
+  transitGoToDest:"You press the button; the door closes and the lift moves to the {transitDest} floor.",
+```
+
+For situations where the player will not be in the lift (perhaps she is stood waiting for it), you can add the name of the location as an option.
 
 ```
 The lift is at "{transitDest:lift}".
