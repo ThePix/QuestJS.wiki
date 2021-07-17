@@ -76,7 +76,7 @@ Function|Extra options
 ---|--
 msgDrop|
 msgTake|
-msgDropIn|container
+msgDropIn|container*
 msgTakeOut|container
 msgWear|
 msgRemove|
@@ -100,7 +100,7 @@ msgClose:"{nv:char:close:true} the lid.",
 msgDropIn:"{ifNot:container:name:bare_earth:" + lang.drop_successful + ":Mandy carefully plants {nm:item:count} in the bare earth{ifIs:params:excess:true:, wishing she had a few more}.}",
 ```
 
-
+note that the "msgDropIn" attribute can be a function that prints the message, taking the dictionary as a parameter. The reason for this is that the message can be dramatically different if you are putting the item on a shelf to inside a box - or even burying it in the ground. 
 
 ### Reactions when an item is manipulated
 
