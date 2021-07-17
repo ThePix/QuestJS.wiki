@@ -1,8 +1,17 @@
-For my own peace of mind, I have developed a _unit testing_ regime. This is testing each unit of your software to ensure it does what you expect it to do. To make this as easy as possible, the testing process is usually automated so you just click a button, and the system runs a whole suite of tests, reporting at the end which, if any, failed. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions, templates or commands.
+_For my own peace of mind, I have developed a unit testing regime. This is testing each unit of your software to ensure it does what you expect it to do. To make this as easy as possible, the testing process is usually automated so you just click a button, and the system runs a whole suite of tests, reporting at the end which, if any, failed. This is very common is software development (in fact, I would hope it is compulsory!), so is something you might want to consider too, especially if you have a lot of custom functions, templates or commands._
 
-For the development of QuestJS, I created a game specifically for this purpose (it is in this repository as "game-eg"). It has pretty much every feature in the game, so is not very coherent as a game, but does allow me to check everything works. This means that if I discover a better way to do something or add a new feature, after I have implemented it I can run all the tests and make sure everything works as it should, and I have not inadvertently broken some other part of the system. 
+We can divide testing a text adventure into two parts - code and text. Issues with text would be spelling and grammar mistakes, but would also include text that is not clear enough or that does not keep the user's attention. However, this article is about testing the code.
 
-For you own game, you would add a single file to your game folder, tests.js, and put all the tests in there.
+We can further divide testing code in to function testing, system testing and game testing.
+
+Game testing is ensuring the whole thing works. At its simplest, making sure the player can get from the start to the end. Unit testing is not the best tool for this - you should be using [walk-throughs](https://github.com/ThePix/QuestJS/wiki/Walk-throughs) and [beta-testing](https://github.com/ThePix/QuestJS/wiki/Debugging#beta-testing) - so will will not consider it any further here.
+
+A simple checklist before releasing an update to your game (including for beta-testing) is to:
+
+run your unit-tests and confirm they all pass
+run your walk-though and confirm it reaches the end
+update settings.version number
+set settings.playMode to either "beta" or "play"
 
 _Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source - and it is far better if you find it than the users. In the long run it is definitely worthwhile for complicated games._
 
@@ -14,8 +23,6 @@ To turn testing on, you need to set `settings.tests` to `true` in settings.js. Y
 settings.playMode = "dev"
 settings.tests = true
 ```
-
-When you come to release your game, ensure `settings.playMode` is set to "play", and then you can skip the file from your game package and "lib/test-lib.js" (though it makes little difference if you include the files).
 
 Your tests should go in a file called "game/tests.js", inside a function called "tests" in the "test" object. Here is a simple example:
 
@@ -37,65 +44,61 @@ The `test.start` function does that, but it also resets your game back to its in
 
 The reset is only as good as the save/load system. If you change attributes of the "settings" object, attributes of exits, etc. these are not (by default) saved, so will not get reset. If you cannot fathom why something is not working, it may be worthwhile commenting out all the earlier sections and see if the bug is still there. If not, it may be an issue with save/load.
 
-# Testing Commands
+When you come to release your game, ensure `settings.playMode` is set to "play", and then you can skip the file from your game package and "lib/test-lib.js" (though it makes little difference if you include the files).
 
-The `test.assertCmd` function runs the command, and compares the output with what was expected. The first parameter is the command, just as the player might type it. The second parameter is the expected response, and can be either a string for an exact match or a regular expression. It can also be an array of strings and/or regular expressions for commands that output more than one paragraph, as in the third one above.
+# Function testing
 
-_You should test failures too!_ It is important that you test that the player cannot do things she should not be able to, and that the game gives a sensible response. In the second test above, we are testing the player cannot get the knife she is already carrying.
+Function testing focuses on a single function (or text processor directive). Whenever you create a function that is not trivial, you should consider testing it to make sure it returns what you expect.
 
 
-### Ignore HTML codes
+# Function Testing
 
-If there is some text in italics or bold or some other styling, behind the scenes there will be some HTML codes embedded in the text. If you want to check the text is styled, then you can include the codes in the text to test against, but often this is just a pain in the neck.
+It is probably more important to test functions and similar code. When building a complicated system, unit testing is an excellent way to test each building block and give you the confidence that they are working.
 
-You can set `test.ignoreHTML` to `true` and all the HTML will be stripped out. In fact, you can turn `test.ignoreHTML` on and off as required through your unit tests.
-
-### Extra Output
-
-Web pages do not always display text exactly - for example two spaces together will be displayed as one. This means you can occasionally have a test fail, and yet the two strings look identical. One solution is to add a third parameter to `test.assertCmd`, set to `true`.
-
-```javascript
-  test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",], true);
-```
-
-This will compare each dissimilar string character by character, and tell you the ASCII code and position where they are different (in the console window, so F12 to see). If the first difference is due to character number 32, that is an extraneous space character. Count along the string to that position to find it.
-
-As an alternative, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
-
-### Menus
-
-To handle a menu, you must first set `test.menuResponseNumber` to the number of the response (they count from zero).
-
-```javascript
-  test.menuResponseNumber = 1;
-  test.assertCmd("speak to lara", /^You tell Lara/);
-```
-
-# Testing functionality
-
-### test.assertEqual
-
-It is probably more important to test functions and similar code. In this case, use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
+You usually use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
 
 This example tests a custom text processor directive that returns "sir" if "callmemaam" is `false` and "ma'ma" if `true`.
 
 ```javascript
-test.tests = function() {
   test.title("Text processor");
   test.assertEqual("Sir! Yes, sir", processText("{Sir}! Yes, {sir}"))
   game.player.callmemaam = true 
   test.assertEqual("Ma'am! Yes, ma'am", processText("{Sir}! Yes, {sir}"))
-}
 ```
-
-When building a complicated system, unit testing is an excellent way to test each building block and give you the confidence that they are working.
 
 The expected parameter can be regular expression to be matched against, or an array, where every element must be the same and in the same order.
 
 
+### Checking game state
+
+If your function does not return a value, call it first, and then check any attributes it has set. It is best to also set the attribute before hand.
+
+```javascript
+  test.title("player.modEyeColour");
+  player.eyeColour = blue
+  player.modEyeColour()
+  test.assertEqual("silver", player.eyeColour)
+```
+
+You can also just test the game state. Here is an example that tests locking and hiding exits. Note that it is often helpful to set up the situation first.
+
+```javascript
+  test.title("Lock and hide");
+  const room = w.far_away;
+  test.assertEqual(true, room.hasExit("north"));
+  test.assertEqual(true, room.hasExit("north", true));
+  test.assertEqual(false, room.setExitLock("northeast", true));
+  test.assertEqual(true, room.setExitLock("north", true));
+  test.assertEqual(false, room.hasExit("north", true));
+  test.assertEqual(true, room.hasExit("north"));
+  room.templatePreSave();
+  const landh = room.getSaveString();
+  test.assertMatch(/customSaveExitnorth\:\"locked\/\"/, landh);
+```
+
 ### Testing functionality with output
 
-If you are testing a function that prints to the screen, you need a different approach, because we need to capture that output, rather than have it go to screen, and compare that to the expected. We can use the `test.assertOut` function - which `test.assertCmd` also uses behind the scenes.
+If you are testing a function that prints to the screen, you need a different approach, because we need to capture that output, rather than have it go to screen, and compare that to the expected. We can use the `test.assertOut` function.
 
 It is a little more complicated as it needs to be given a function. Here is a simple example. The first parameter is an array of strings; the expected output as with a command. The second is the function.
 
@@ -136,35 +139,84 @@ If you turn on `test.fullOutputData` both these functions will get arrays of dic
   test.fullOutputData = false
 ```
 
-Remember to turn off `test.fullOutputData` when done.
+Remember to turn off `test.fullOutputData` when done, as seen here.
 
-### Checking game state
 
-You can also just test the game state. Here is an example that tests locking and hiding exits. Here we are using `test.assertEqual`. Note that it is often helpful to set up the situation first.
 
-```javascript
-  test.title("Lock and hide");
-  const room = w.far_away;
-  test.assertEqual(true, room.hasExit("north"));
-  test.assertEqual(true, room.hasExit("north", true));
-  test.assertEqual(false, room.setExitLock("northeast", true));
-  test.assertEqual(true, room.setExitLock("north", true));
-  test.assertEqual(false, room.hasExit("north", true));
-  test.assertEqual(true, room.hasExit("north"));
-  room.templatePreSave();
-  const landh = room.getSaveString();
-  test.assertMatch(/customSaveExitnorth\:\"locked\/\"/, landh);
+# System Testing
+
+At an intermediate level between game testing and function testing we have system testing. This is taking a part of your game and testing it thoroughly in isolation from the rest of the game. We are probably looking only at one location and only a handful of items at most.
+
+There are likely to be a number of "use-cases". The player arrives at the location in one of a limited number of states - we only need to consider attributes, items carried, etc. that are relevant to this situation. There are then a series of steps that might be done. Ideally we need to test them all, though that may not be practical.
+
+The general strategy is to move the player object directly to the relevant location. Then, for each use-case, set the situation, the inital state. Then test each command. Finally we will often want to check some attributes are now in the correct state.
+
+This example shows just that.
+
+```
+  test.title("Hourglass")
+  test.movePlayer('greenhouse_west')
+
+  test.title("Plant seeds")
+  test.assertEqual(0, w.grown_tamarind_tree.seedsPlanted)
+  w.tamarind_seed.countableLocs[player.name] = 5
+  test.assertCmd("plant 2 seeds in ground", ["Mandy carefully plants two tamarind seeds in the bare earth.",])
+  test.assertCmd("put three seeds in earth", ["Mandy carefully plants three tamarind seeds in the bare earth.",])
+  test.assertCmd("put phone in earth", ["Mandy wonders if burying the mobile phone is going to achieve anything. Probably not.",])
+  test.assertCmd("get 5 seeds", ["She takes five tamarind seeds.",])
+  test.assertCmd("plant 2 seed", ["Mandy carefully plants two tamarind seeds in the bare earth.",])
+  
+  test.title("Cannot plant/get seed while hourglass active")
+  w.hourglass.active = true
+  test.assertCmd("plant 3 seeds", ["Mandy starts to put another three tamarind seeds in the ground, but as her hands get near, they start to blur, and feel numb. Perhaps not such a good idea when the hourglass is running.",])
+  test.assertCmd("get seed", ["Mandy starts to dig the tamarind seed from the ground, but as her hands get near, they start to blur, and feel numb. Perhaps not such a good idea when the hourglass is running.",])
+  w.hourglass.active = false
+  test.assertCmd("plant seed", ["Mandy carefully plants one tamarind seed in the bare earth.",])
+  test.assertEqual(3, w.tamarind_seed.countAtLoc('bare_earth'))
 ```
 
-# What Not To Test
+System testing usually revolves around the `test.assertCmd` function, which runs the given command, and compares the output with what was expected. The first parameter is the command, just as the player might type it. The second parameter is the expected response, and can be either a string for an exact match or a regular expression. It can also be an array of strings and/or regular expressions for commands that output more than one paragraph, as in the third one above.
+
+_You should test failures too!_ It is important that you test that the player cannot do things she should not be able to, and that the game gives a sensible response. In the use-case above, we are testing the player cannot plant seeds when the magic stuff is happening.
+
+### Ignore HTML codes
+
+If there is some text in italics or bold or some other styling, behind the scenes there will be some HTML codes embedded in the text. If you want to check the text is styled, then you can include the codes in the text to test against, but often this is just a pain in the neck.
+
+You can set `test.ignoreHTML` to `true` and all the HTML will be stripped out. In fact, you can turn `test.ignoreHTML` on and off as required through your unit tests.
+
+### Extra Output
+
+Web pages do not always display text exactly - for example two spaces together will be displayed as one. This means you can occasionally have a test fail, and yet the two strings look identical. One solution is to add a third parameter to `test.assertCmd`, set to `true`.
+
+```javascript
+  test.assertCmd("u", ["You head up.", "A large room, with a big bed and a wardrobe.", /^You can see/, "You can go in or down.",], true);
+```
+
+This will compare each dissimilar string character by character, and tell you the ASCII code and position where they are different (in the console window, so F12 to see). If the first difference is due to character number 32, that is an extraneous space character. Count along the string to that position to find it.
+
+As an alternative, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
+
+### Menus
+
+To handle a menu, you must first set `test.menuResponseNumber` to the number of the response (they count from zero).
+
+```javascript
+  test.menuResponseNumber = 1;
+  test.assertCmd("speak to lara", /^You tell Lara/);
+```
+
+
+# Notes
+
+
+### What Not To Test
 
 It can be tempting to set you tests up as a walk-through, and to use them to check the game can play through to the end one command at a time.
 
-While that is feasible, it can lead to very brittle tests. By that, I mean that small changes in your game, can lead to lots of tests failing. Suppose you decide one room description could do with a comma; you may find that half a dozen tests now fail because the player has to pass through the room six times to complete the game.
+While that is feasible, it can lead to very brittle tests (I know, it happened to me!). By that, I mean that small changes in your game, can lead to lots of tests failing. Suppose you decide one room description could do with a comma; you may find that half a dozen tests now fail because the player has to pass through the room six times to complete the game.
 
 If is far better to use the walk-through facility to prove the player can get to the end of the game. Use unit-testing to test specific mechanisms, by teleporting the player to the location you want to test.
-
-# Notes
 
 ### Move the player
 
@@ -300,18 +352,6 @@ Then play your game. Start by doing SCRIPT ON to turn transcripts on, then go do
 
 Do read responses carefully to make sure they really are right before putting them into test.
 
-_They are both pros and cons to doing it this way._ A major downside is that you end up with some very brittle tests. If you later change the description in a few rooms, you can find that suddenly a dozen tests are failing. It is not that big a deal to update the tests, but it does slow you down.
-
-Good tests are not merely a walk-through. Ideally you should be testing each system in your game by teleporting the player there, set up the game state, then running the relevant commands and test the output and resultant game state.
-
-However, if your tests are essentially a walk-though, you can use `test.logCommand` to log each command (that goes to `assertCmd`). This example logs to the console.
-
-```
-test.logCommand = function(s) { log('"' + s + '",') }
-```
-
-This can then be put into an actual walk-through after a bit of manipulation with "replace all" in a text editor.
-
 
 ### Comments
 
@@ -321,30 +361,5 @@ If something fails, and the test is some way though the file, it is often useful
 /**/
 ```
 
-... To can then put `/*` in the file at any point, and everything from there to the end will be commented out. When you are done, delete the `/*` (and leave the bit at the end), and it will all run.
+... You can then put `/*` in the file at any point, and everything from there to the end will be commented out. When you are done, delete the `/*` (and leave the bit at the end), and it will all run.
 
-
-### `afterFinish`
-
-You can add an "afterFinish" attribute to the `test` object; this will run when the test completes, and will be sent `true` if all passes pass, and `false` otherwise.
-
-The start of your test.js file might look like this:
-
-```
-"use strict"
-
-test.resetOnCompletion = false
-test.ignoreHTML = true
-test.afterFinish = function(success) {
-  if (success) {
-    parser.parse('look')
-    parser.parse('script on')
-  }
-  else {
-    msg("Oh dear...")
-  }
-}
-
-test.tests = function() {
-  test.title("First test")
-```
