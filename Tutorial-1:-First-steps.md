@@ -1,4 +1,4 @@
-So you want to create a simple game in Quest 6? Here is how if you want to write JavaScript code directly. There is an editor that is under development.
+So you want to create a simple game in QuestJS? Here is how if you want to write JavaScript code directly. There is an editor that is under development.
 
 
 ### Programs
