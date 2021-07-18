@@ -189,7 +189,7 @@ Patch will not wear the boots because there is something inside one of them. The
 
  
 
-### The Key
+### The Theatre Mannequin
  
 
 <details>
@@ -226,7 +226,7 @@ Get some advice from the mannequin in the theatre. You will need to wind him up 
 
 <summary>Clue four</summary>
 
-Get some advice from the mannequin in the theatre. You will need to wind him up using a key, like the one in the dining room, but bigger. Drop the key in the giant drawing room, then pick it up from normal-sized drawing room. Now you can wind up the mannequin, and he will ask a riddle. Perhaps there i something in her bag?
+Get some advice from the mannequin in the theatre. You will need to wind him up using a key, like the one in the dining room, but bigger. Drop the key in the giant drawing room, then pick it up from normal-sized drawing room. Now you can wind up the mannequin, and he will ask a riddle. Perhaps there in something in her bag?
 
 </details>
 
@@ -236,7 +236,7 @@ Get some advice from the mannequin in the theatre. You will need to wind him up 
 
 <summary>Clue five</summary>
 
-Get some advice from the mannequin in the theatre. You will need to wind him up using a key, like the one in the dining room, but bigger. Drop the key in the giant drawing room, then pick it up from normal-sized drawing room. Now you can wind up the mannequin, and he will ask a riddle. The book she starts with changes as she go to different areas.
+Get some advice from the mannequin in the theatre. You will need to wind him up using a key, like the one in the dining room, but bigger. Drop the key in the giant drawing room, then pick it up from normal-sized drawing room. Now you can wind up the mannequin, and he will ask a riddle. The book she has at the start with changes as she go to different areas.
 
 </details>
 
@@ -263,7 +263,7 @@ Get some advice from the mannequin in the theatre. You will need to wind him up 
 
 <summary>Clue one</summary>
 
-After resolving "The Key", you can turn the knight on the chess board in the gallery to reach the battlefield.
+After resolving "The Theatre Mannequin", you can turn the knight on the chess board in the gallery to reach the battlefield.
 
 </details>
 
@@ -273,7 +273,7 @@ After resolving "The Key", you can turn the knight on the chess board in the gal
 
 <summary>Clue two</summary>
 
-After resolving "The Key", you can turn the knight on the chess board in the gallery to reach the battlefield. Heading south will get you to the beach, where you can get sand. Do you have a vessel?
+After resolving "The Theatre Mannequin", you can turn the knight on the chess board in the gallery to reach the battlefield. Heading south will get you to the beach, where you can get sand. Do you have a vessel?
 
 </details>
 
@@ -283,7 +283,7 @@ After resolving "The Key", you can turn the knight on the chess board in the gal
 
 <summary>Clue three</summary>
 
-After resolving "The Key", you can turn the knight on the chess board in the gallery to reach the battlefield, but male sure you picked up the chamber pot from the solar first. Heading south will get you to the beach, where you can get sand. What else is here?
+After resolving "The Theatre Mannequin", you can turn the knight on the chess board in the gallery to reach the battlefield, but make sure you picked up the chamber pot from the solar first. Heading south will get you to the beach, where you can get sand. What else is here?
 
 </details>
 
@@ -293,7 +293,7 @@ After resolving "The Key", you can turn the knight on the chess board in the gal
 
 <summary>Clue four</summary>
 
-After resolving "The Key", you can turn the knight on the chess board in the gallery to reach the battlefield, but male sure you picked up the chamber pot from the solar first. Heading south will get you to the beach, where you can get sand. Go southwest to find a oar.
+After resolving "The Theatre Mannequin", you can turn the knight on the chess board in the gallery to reach the battlefield, but make sure you picked up the chamber pot from the solar first. Heading south will get you to the beach, where you can get sand. Go southwest to find a oar.
 
 </details>
 
@@ -303,7 +303,7 @@ After resolving "The Key", you can turn the knight on the chess board in the gal
 
 <summary>Clue five</summary>
 
-After resolving "The Key", you can turn the knight on the chess board in the gallery to reach the battlefield, but male sure you picked up the chamber pot from the solar first. Heading south will get you to the beach, where you can get sand. Go southwest to find a oar. Turning the horse on the chess board got you here, so use the oar to turn the horse on the battlefield to get back.
+After resolving "The Theatre Mannequin", you can turn the knight on the chess board in the gallery to reach the battlefield, but make sure you picked up the chamber pot from the solar first. Heading south will get you to the beach, where you can get sand. Go southwest to find a oar. Turning the horse on the chess board got you here, so use the oar to turn the horse on the battlefield to get back.
 
 </details>
 
@@ -330,7 +330,7 @@ The seed pods are out of reach, but perhaps you could knock them down?
 
 <summary>Clue two</summary>
 
-The seed pods are out of reach, but you could knock them down. If you had someone to catch it, the silvers would not be able to steal them.
+The seed pods are out of reach, but you could knock them down if you shake the tree from the catwalk above. If you had someone to catch it, the silvers would not be able to steal them.
 
 </details>
 
@@ -340,7 +340,7 @@ The seed pods are out of reach, but you could knock them down. If you had someon
 
 <summary>Clue three</summary>
 
-The seed pods are out of reach, but you could knock them down. Tell Patch to wait below to catch it - the silvers will not be able to steal it.
+The seed pods are out of reach, but you could knock them down if you shake the tree from the catwalk above. Tell Patch to wait below to catch it - the silvers will not be able to steal it.
 
 </details>
 
@@ -350,7 +350,7 @@ The seed pods are out of reach, but you could knock them down. Tell Patch to wai
 
 <summary>Clue four</summary>
 
-The seed pods are out of reach, but you could knock them down. Tell Patch to wait below to catch it - the silvers will not be able to steal it. Now you just need something sharp to open the pod.
+The seed pods are out of reach, but you could knock them down if you shake the tree from the catwalk above. Tell Patch to wait below to catch it - the silvers will not be able to steal it. Now you just need something sharp to open the pod.
 
 </details>
 
@@ -360,7 +360,7 @@ The seed pods are out of reach, but you could knock them down. Tell Patch to wai
 
 <summary>Clue five</summary>
 
-The seed pods are out of reach, but you could knock them down. Tell Patch to wait below to catch it - the silvers will not be able to steal it. Now you just need something sharp to open the pod; like broken glass?
+The seed pods are out of reach, but you could knock them down if you shake the tree from the catwalk above. Tell Patch to wait below to catch it - the silvers will not be able to steal it. Now you just need something sharp to open the pod; like broken glass?
 
 </details>
 
@@ -370,7 +370,7 @@ The seed pods are out of reach, but you could knock them down. Tell Patch to wai
 
 <summary>Clue six</summary>
 
-The seed pods are out of reach, but you could knock them down. Tell Patch to wait below to catch it - the silvers will not be able to steal it. Now you just need something sharp to open the pod; like broken glass! You cannot break the windows in the greenhouse, but most other rooms have windows.
+The seed pods are out of reach, but you could knock them down if you shake the tree from the catwalk above. Tell Patch to wait below to catch it - the silvers will not be able to steal it. Now you just need something sharp to open the pod; like broken glass! You cannot break the windows in the greenhouse, but most other rooms have windows.
 
 </details>
 
@@ -437,7 +437,7 @@ Plant a seed in the bare earth, put the hourglass on the pedestal and then turn 
 
 <summary>Clue six</summary>
 
-Plant a seed in the bare earth, put the hourglass on the pedestal and then turn it. The seed grows! Into a tiny plant. How can you prolong the growing time? Repeated use of the hourglass will not work, you need the hourglass to take longer, by both making it bigger and putting more sand in it. The can use the chamber pot from the solar to carry sand (and see the clues for "The Horse" for the sand).
+Plant a seed in the bare earth, put the hourglass on the pedestal and then turn it. The seed grows! Into a tiny plant. How can you prolong the growing time? Repeated use of the hourglass will not work, you need the hourglass to take longer, by both making it bigger and putting more sand in it. You can use the chamber pot from the solar to carry sand (and see the clues for "The Horse" for the sand).
 
 </details>
 
@@ -447,7 +447,7 @@ Plant a seed in the bare earth, put the hourglass on the pedestal and then turn 
 
 <summary>Clue seven</summary>
 
-Plant a seed in the bare earth, put the hourglass on the pedestal and then turn it. The seed grows! Into a tiny plant. How can you prolong the growing time? Repeated use of the hourglass will not work, you need the hourglass to take longer, by both making it bigger and putting more sand in it. The can use the chamber pot from the solar to carry sand (and see the clues for "The Horse" for the sand). You need to make the hourglass huge to successfully pour sand into it the small opening.
+Plant a seed in the bare earth, put the hourglass on the pedestal and then turn it. The seed grows! Into a tiny plant. How can you prolong the growing time? Repeated use of the hourglass will not work, you need the hourglass to take longer, by both making it bigger and putting more sand in it. You can use the chamber pot from the solar to carry sand (and see the clues for "The Horse" for the sand). You need to make the hourglass huge to successfully pour sand into it the small opening.
 
 </details>
 
@@ -464,7 +464,7 @@ Plant a seed in the bare earth, put the hourglass on the pedestal and then turn 
 
 <summary>Clue one</summary>
 
-It the tree is big enough to be useful, you cannot climb straight up it. There are two ways around that...
+If the tree is big enough to be useful, you cannot climb straight up it. There are two ways around that...
 
 </details>
 
@@ -474,7 +474,7 @@ It the tree is big enough to be useful, you cannot climb straight up it. There a
 
 <summary>Clue two</summary>
 
-It the tree is big enough to be useful, you cannot climb straight up it. You can walk up to the catwalk, and get to it that way, or get Patch to help you.
+If the tree is big enough to be useful, you cannot climb straight up it. You can walk up to the catwalk, and get to it that way. Or get Patch to help you. Or plant several seeds so they make tangled mess you can climb.
 
 </details>
 
@@ -491,7 +491,7 @@ It the tree is big enough to be useful, you cannot climb straight up it. You can
 
 <summary>Clue one</summary>
 
-Talking to Malewicz will give clues; there are if a different colour to make it even easier!
+Talking to Malewicz will give clues; they are in a different colour to make it even easier!
 
 </details>
 
@@ -501,7 +501,7 @@ Talking to Malewicz will give clues; there are if a different colour to make it 
 
 <summary>Clue two</summary>
 
-Talking to Malewicz will give clues; there are if a different colour to make it even easier! Google a few.
+Talking to Malewicz will give clues; they are in a different colour to make it even easier! Google a few.
 
 </details>
 
@@ -511,7 +511,7 @@ Talking to Malewicz will give clues; there are if a different colour to make it 
 
 <summary>Clue three</summary>
 
-Talking to Malewicz will give clues; there are if a different colour to make it even easier! Google a few. Or look at her bag.
+Talking to Malewicz will give clues; they are in a different colour to make it even easier! Google a few. Or look at her bag.
 
 </details>
 
@@ -521,6 +521,6 @@ Talking to Malewicz will give clues; there are if a different colour to make it 
 
 <summary>Clue four</summary>
 
-Talking to Malewicz will give clues; there are if a different colour to make it even easier! Google a few. Or look at her bag. Come on, I cannot make this any easier, there is only ONE thing it can be!
+Talking to Malewicz will give clues; they are in a different colour to make it even easier! Google a few. Or look at her bag. Come on, I cannot make this any easier, there is only ONE thing it can be!
 
 </details>
