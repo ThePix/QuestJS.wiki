@@ -140,6 +140,7 @@
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Supporting USE](https://github.com/ThePix/QuestJS/wiki/Supporting-USE)
 * [Timed events](Timed-events)
+* [A HINT Command](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command)
 * [Display verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Walk-throughs](Walk-throughs)
