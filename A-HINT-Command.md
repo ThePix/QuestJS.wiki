@@ -24,6 +24,8 @@ This just prints a message, with a link to the file, hints.html. You can name it
 
 Clearly you need a file with the same name as you just used; in this case hints.html. It must be in the same folder as the index.html file.
 
+This is the basic file contents, just paste the lot into your file.
+
 ```
 <!DOCTYPE html>
 <html lang="en">
@@ -68,3 +70,65 @@ Each section has a number of clues, getting more explicit down the list. Hopeful
 </body>
 </html>
 ```
+
+#### Name
+
+A couple of places say "My Game"; I suggest you change that to the name of your game.
+
+#### Styles
+
+There are three lines that start `<link rel="stylesheet"`. The second you might want to change to whatever theme you are using. Currently that means either "serif" or "sans-serif" (if you have not set that in setting.js, it will be the default, "sans-serif"). The third line should be set to your style file, including the path. If you do not use one, just delete this line.
+
+
+### The Hints
+
+There is an HTML code, `details` that does what we want, so this is not complicated at all. In fact, the hardest part is working out what clues to give. It all needs to go into the file where it says `<!-- DATA HERE -->`.
+
+Break the game in to sections, perhaps corresponding to each puzzle. For each section, give it a name that will mean something to users wanting to solve this puzzle, but not to anyone else (easier said than done sometimes!). 
+
+I am going to do an example where the player needs to pick up a letter before the house will let her enter, so will call it "Into the house". The section title goes in the file like this:
+
+```
+<h4 class="default-h default-h4">Into the house</h2>
+```
+
+Then we have a series of clues, each getting more obvious than the last. These go inside `details` tags, with the clue number as a `summary` - what the user will see before clicking.
+
+```
+<details>
+<summary>Clue one</summary>
+Is that a letter of the ground?.
+</details>
+
+<details>
+<summary>Clue two</summary>
+Pick up the letter, and the house will let you inside.
+</details>
+```
+
+Finally I suggest a line to indicate the end of this section.
+
+```
+<hr/>
+```
+
+You can see what this looks like at the very bottom of this page.
+
+You can add as many clues to a section as you like, and as many sections too.
+
+
+
+
+
+***
+
+<h4 class="default-h default-h4">Into the house</h2>
+<details>
+<summary>Clue one</summary>
+Is that a letter of the ground?.
+</details>
+<details>
+<summary>Clue two</summary>
+Pick up the letter, and the house will let you inside.
+</details>
+<hr/>
