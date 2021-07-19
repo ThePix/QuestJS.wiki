@@ -1,0 +1,51 @@
+How might you implement phoning an NPC in QuestJS?
+
+A big issue here is how you envisage this playing out for the user. Let us suppose an NPC called Lara... Perhaps you want the user to be able to type PHONE LARA, and then get a greeting. What now? Can the user do ASK LARA ABOUT LITIGATION? How does the user terminate the call? Just as there are numerous ways of [handling face-to-face conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations), there are just as many when the conversation is on the phone.
+
+We will start easy. The user types PHONE LARA, and is just given a set conversation (equivalent to "simple TALK TO").
+
+The trick with all these is to have a scope function that will pick up NPCs in the phone's contact list, so the first thing is to create that. By convention, it belongs to the parser.
+
+```
+parser.isContact = function(o) { return o.contact}
+```
+
+Then we need a function. The scope for the object uses the function we just defined, so Quest will look for any object with "contact" set to true - and then any item present, so we cannot reply on this being set.
+
+```
+commands.unshift(new Cmd('Phone', {
+  npcCmd:true,
+  regex:/^(?:telephone|phone|call|contact) (.+)$/,
+  objects:[
+    {scope:parser.isContact}
+  ],
+  script:function(objects) {
+    const npc = objects[0][0]
+    log(npc)
+    if (!npc.npc) return failedmsg("Why would you want to phone {nm:item:the}?", {item:npc})
+    if (!npc.contact) return failedmsg("You wish you had {nms:item:the} number in your phone.", {item:npc})
+    if (npc.isHere()) return failedmsg("You think about phoning {nm:item:the}, but as {pv:item:be} is standing right here, that might look a bit odd.", {item:npc})
+
+    return npc.phone() ? world.SUCCESS : world.FAILED
+  },
+}))
+```
+
+The script itself follows the usual format. We check through a set of conditions that would disallow the action - trying to phone an inanimate object, trying to phone someone we do not have he number for, trying to phone someone stood in the room with you.
+
+If all goes well, we call the "phone" attribute on the NPC, and return a value depending on whether that returns `true` or `false`.
+
+Here is our NPC. She is already flagged as a contact, but you could omit that here and set it in game, once Lara gives you her number.
+
+```
+createItem("Lara", NPC(true), {
+  loc:'kitchen',
+  contact:true,
+  phone:function() { 
+    msg("You phone Lara.")
+    return true
+  },
+})
+```
+
+The "phone" function here does not do much, but has a lot of potential; if could check or set a number of attributes to make the phone change depending on game state.
