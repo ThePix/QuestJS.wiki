@@ -31,9 +31,49 @@ The first line just turns off the existing compass. The next bit adds a new pane
 The `settings.updateCustomUI` creates a string called "html". The function goes though the exits for the current location, and for each adds the HTML code.
 
 
+### The locations
+
+Locations need to be set up differently because we now have a list of destinations, rather than attributes taking their name from compass points. Thus, we have a "dests" attribute - an array of Exit objects.
+
+This example has three possible destinations one of which has extra attributes - just like a normal exit.
+
+```
+createRoom("kitchen", {
+  desc:'A clean room, a clock hanging on the wall. There is a sink in the corner.',
+  dirAlias:'the kitchen',
+  dests:[
+    new Exit("garage"),
+    new Exit("lounge"),
+    new Exit('basement', {
+      isHidden:function() { return w.trapdoor.closed; },
+    }),    
+  ],
+  afterFirstEnter:function() {
+    msg("A fresh smell here!");
+  },
+})
+```
+
+There is also a "dirAlias" attribute. This will be used when the game says the player is going somewhere. We want it to say the player is going to "the kitchen".
+
+Quest sets the "dir" and "origin" attributes of exits automatically, but because our exits are in an unexpected place, we will need to do that. However, we can still get Quest to do most of the work, by adding this to settings.js.
+
+This will be run after a location is created, and will now automatically set the attributes for all our exits.
+
+```
+settings.roomCreateFunc = function(o) {
+  if (o.dests) {
+    for (const ex of o.dests) {
+      ex.origin = o
+      ex.dir = 'to ' + (o.dirAlias ? o.dirAlias : o.alias)
+    }
+  }
+}
+```
+
 ### The command
 
-All of this needs to go in code.js; if you are not using the text input, you can skip it.
+All of this needs to go in code.js. Even if you are not using the text input, you still need it, as the side pane uses it.
 
 ```javascript
 parser.isRoom =function(o) { return o.room }
@@ -49,11 +89,11 @@ commands.unshift(new Cmd('GoTo', {
     log(room)
     if (room === currentLocation) return failedmsg("As if by magic, you are suddenly... where you already were.")
     if (!room.room) return failedmsg("{pv:item:be:true} not a destination.", {item:room})
-    for (const ex of currentLocation.getExits({excludeLocked:true})) {
+    for (const ex of currentLocation.dests) {
       log(ex.name)
       if (room.name === ex.name) {
         log(ex.dir)
-        return currentLocation[ex.dir].use(player, ex) ? world.SUCCESS : world.FAILED
+        return ex.use(player, ex) ? world.SUCCESS : world.FAILED
       }
     }
     return failedmsg("{pv:item:be:true} not a destination you can get to from here.", {item:room})
