@@ -62,7 +62,7 @@ The new bit is at the start of the second like, and just says we want the item t
 
 ```
 parser.isNpcAndHere = function(item) {
-  return (player.onPhoneTo === item.name || (item.isAtLoc(player.loc, world.PARSER) && (item.npc || item.player))
+  return player.onPhoneTo === item.name || (item.isAtLoc(player.loc, world.PARSER) && (item.npc || item.player))
 }
 ```
 
@@ -103,15 +103,37 @@ commands.unshift(new Cmd('HangUp', {
   ],
   script:function() {
     if (!player.onPhoneTo) return failedmsg("You are not on a call.")
-
+    const npc = w[player.onPhoneTo]
     if (npc.phoneEnd) {
       npc.phoneEnd()
     }
     else {
-      msg("You say your goodbyes to {nm:npc:the} and hang up.", npc:w[player.onPhoneTo])
+      msg("You say your goodbyes to {nm:npc:the} and hang up.", {npc:npc})
     }
     delete player.onPhoneTo
     return world.SUCCESS
   },
 }))
 ```
+
+We also need to update the various commands to ensure they use our new function. This involves finding each, and setting a new objects array
+
+```
+findCmd('TalkTo').objects = [
+  {scope:parser.isNpcAndHere},
+]
+
+findCmd('AskAbout').objects = [
+  {scope:parser.isNpcAndHere},
+  {special:'text'},
+  {special:'text'},
+]
+
+findCmd('TellAbout').objects = [
+  {scope:parser.isNpcAndHere},
+  {special:'text'},
+  {special:'text'},
+]
+```
+
+And we are done. Give your NPCs the attributes for conversations as normal, and it should work fine. You can optionally give an NPC a "phoneEnd" function for when the call is terminated, and you might want to have different responses when on the phone - just check the value of `player.onPhoneTo`.
