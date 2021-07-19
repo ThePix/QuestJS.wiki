@@ -86,13 +86,11 @@ commands.unshift(new Cmd('GoTo', {
   ],
   script:function(objects) {
     const room = objects[0][0]
-    log(room)
     if (room === currentLocation) return failedmsg("As if by magic, you are suddenly... where you already were.")
     if (!room.room) return failedmsg("{pv:item:be:true} not a destination.", {item:room})
     for (const ex of currentLocation.dests) {
       log(ex.name)
       if (room.name === ex.name) {
-        log(ex.dir)
         return ex.use(player, ex) ? world.SUCCESS : world.FAILED
       }
     }
