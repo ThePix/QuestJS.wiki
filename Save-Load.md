@@ -15,7 +15,9 @@ Data is stored in LocalStorage in the form of name-value pairs. That could be a 
 
 The player can use the DIR command to see a list of save games, and DEL command to delete.
 
-Note that a game saved on one device cannot be loaded from another device; this is different to Quest 5 (actually if you synchronise your browser between devices - which you can certainly do with Chrome - it may be that you can load from any device).
+A game saved on one device cannot be loaded from another device; this is different to Quest 5 (actually if you synchronise your browser between devices - which you can certainly do with Chrome - it may be that you can load from any device).
+
+_Note that some users may set their browser to delete LocalStorage when they close the browser, in which case they will lose their save game. I do not think there is much we can do except warn them of this possibility._
 
 
 # Save File Format
