@@ -16,12 +16,12 @@ Consider:
 
 ```javascript
   new Room("lounge", {
-    examine:"A smelly room with an [old settee:couch:sofa] and a [tv:telly].",
+    examine:"A smelly room with an old settee and a tv.",
     east:new Exit('kitchen'),
   }),
 ```
 
-In this example,  the "name" attribute will get set to "kitchen", the "dir" to "east" and the "origin" to "lounge".
+In this example,  the "name" attribute will get set to "kitchen", the "dir" to "east" and the "origin" to `w.lounge`.
 
 NOTE: Set the destination of an exit to '_' to have it go nowhere. This acts as a kind of placeholder, and Quest will know it is not a proper exit.
 
