@@ -2,6 +2,10 @@ How might you implement phoning an NPC in QuestJS?
 
 A big issue here is how you envisage this playing out for the user. Let us suppose an NPC called Lara... Perhaps you want the user to be able to type PHONE LARA, and then get a greeting. What now? Can the user do ASK LARA ABOUT LITIGATION? How does the user terminate the call? Just as there are numerous ways of [handling face-to-face conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations), there are just as many when the conversation is on the phone.
 
+Alternatively, the user might click the phone item in her inventory, the select contacts, then select a name from there. This is a radically different approach that is probably not even compatible with the above, so we will look at them separately. If you want a phone that is accessed via the side pane, you can [skip straight there](#Side-Pane).
+
+# Command Line
+
 ### Simple
 
 We will start easy. The user types PHONE LARA, and is just given a set conversation (equivalent to "simple TALK TO").
@@ -186,3 +190,11 @@ createItem("phone", TAKEABLE(), {
   },
 })
 ```
+
+
+# Side-Pane
+
+This is a completely different approach, and we are starting from scratch, and though I will be referring back, you do not need to have read the above.
+
+We will start from the phone object, and this time, it will not be possible to drop it.
+
