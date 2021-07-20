@@ -56,17 +56,9 @@ The "phone" function here does not do much, but has a lot of potential; if could
 
 An advanced system is any where we maintain the line, allowing the player to continue to communicate.
 
-What we need to do is fake the NPC being in the room while the conversation is on going - but to stop being thre when the call ends. Conveniently, all the relvant commands use the same scoping function, `parser.isNpcAndHere`, and we can create our own version to do what we want.
+What we need to do is fake the NPC being in the room while the conversation is on going - but to stop being thre when the call ends. All the relevant commands use the same scoping function, `parser.isNpcAndHere`, and already is set up to include any NPC that is named in the player's "onPhoneTo" attribute.
 
-The new bit is at the start of the second like, and just says we want the item that is named in `player.onPhoneTo`.
-
-```
-parser.isNpcAndHere = function(item) {
-  return player.onPhoneTo === item.name || (item.isAtLoc(player.loc, world.PARSER) && (item.npc || item.player))
-}
-```
-
-Next we need to update the command, to make sure `player.onPhoneTo` gets set. We will only set it if the "phone" function returns `true`.
+We just need to update the command, to make sure `player.onPhoneTo` gets set. We will only set it if the "phone" function returns `true`.
 
 ```
 commands.unshift(new Cmd('Phone', {
@@ -114,26 +106,6 @@ commands.unshift(new Cmd('HangUp', {
     return world.SUCCESS
   },
 }))
-```
-
-We also need to update the various commands to ensure they use our new function. This involves finding each, and setting a new objects array
-
-```
-findCmd('TalkTo').objects = [
-  {scope:parser.isNpcAndHere},
-]
-
-findCmd('AskAbout').objects = [
-  {scope:parser.isNpcAndHere},
-  {special:'text'},
-  {special:'text'},
-]
-
-findCmd('TellAbout').objects = [
-  {scope:parser.isNpcAndHere},
-  {special:'text'},
-  {special:'text'},
-]
 ```
 
 And we are done. Give your NPCs the attributes for conversations as normal, and it should work fine. You can optionally give an NPC a "phoneEnd" function for when the call is terminated, and you might want to have different responses when on the phone - just check the value of `player.onPhoneTo`.
