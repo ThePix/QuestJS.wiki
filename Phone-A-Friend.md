@@ -8,13 +8,13 @@ We will start easy. The user types PHONE LARA, and is just given a set conversat
 
 The trick with all these is to have a scope function that will pick up NPCs in the phone's contact list, so the first thing is to create that. By convention, it belongs to the parser.
 
-```
+```javascript
 parser.isContact = function(o) { return o.contact}
 ```
 
 Then we need a function. The scope for the object uses the function we just defined, so Quest will look for any object with "contact" set to true - and then any item present, so we cannot reply on this being set.
 
-```
+```javascript
 commands.unshift(new Cmd('Phone', {
   npcCmd:true,
   regex:/^(?:telephone|phone|call|contact) (.+)$/,
@@ -39,7 +39,7 @@ If all goes well, we call the "phone" attribute on the NPC, and return a value d
 
 Here is our NPC. She is already flagged as a contact, but you could omit that here and set it in game, once Lara gives you her number.
 
-```
+```javascript
 createItem("Lara", NPC(true), {
   loc:'kitchen',
   contact:true,
@@ -60,7 +60,7 @@ What we need to do is fake the NPC being in the room while the conversation is o
 
 We just need to update the command, to make sure `player.onPhoneTo` gets set. We will only set it if the "phone" function returns `true`.
 
-```
+```javascript
 commands.unshift(new Cmd('Phone', {
   npcCmd:true,
   regex:/^(?:telephone|phone|call|contact) (.+)$/,
@@ -87,7 +87,7 @@ commands.unshift(new Cmd('Phone', {
 
 We also need a HANG UP command.
 
-```
+```javascript
 commands.unshift(new Cmd('HangUp', {
   npcCmd:true,
   regex:/^(?:hang up|end call)$/,
@@ -109,3 +109,80 @@ commands.unshift(new Cmd('HangUp', {
 ```
 
 And we are done. Give your NPCs the attributes for conversations as normal, and it should work fine. You can optionally give an NPC a "phoneEnd" function for when the call is terminated, and you might want to have different responses when on the phone - just check the value of `player.onPhoneTo`.
+
+### A Phone Item
+
+So far there is no actual phone item in the game. Do you need one?
+
+If you feel you do, then the simplest approach is to give it to the player at the start, and stop her doing anything with it.
+
+```javascript
+createItem("phone", {
+  loc:"me",
+  examine: "Your phone.",
+})
+```
+
+Actually, that will just say the phone cannot be dropped, leaving the user wondering why. Perhaps we should give a message.
+
+```javascript
+createItem("phone", {
+  loc:"me",
+  examine: "Your phone.",
+  testDropIn:function(options) { return falsemsg("The think about putting your phone in {nm:container:the}, but figure it is best to keep it to hand.", options) },
+  drop:"The think about putting down your phone, but figure it is best to keep it to hand.",
+  testDrop:function(options) { return falsemsg("The think about putting down your phone, but figure it is best to keep it to hand.") },
+})
+```
+
+I have to say that this would be how I would handle it. If the phone is important, do not let the player put it down (she will just lose it; I know what she is like). However, if you insist of having a phone the player can put down, we need a few changes, because we need to check if the player has the phone and we need to handle putting the phone down whilst on a call.
+
+We will assume there is only one phone in the game, so we only ever have to check where that is.
+
+In our "Phone" command, we currently have three checks with `failedmsg`s. We need to add a fourth. It is not vital where it goes, but I suggest above the rest.
+
+```javascript
+    if (w.phone.loc !== player.name) return failedmsg("You cannot phone anyone without a phone.")
+```
+
+The "HangUp" command would work as it is, but we want to hang up it other situations, so we will extract the core of the code into its own function.
+
+```javascript
+commands.unshift(new Cmd('HangUp', {
+  npcCmd:true,
+  regex:/^(?:hang up|end call)$/,
+  objects:[
+  ],
+  script:function() {
+    if (!player.onPhoneTo) return failedmsg("You are not on a call.")
+    hangUp()
+    return world.SUCCESS
+  },
+}))
+
+
+const hangUp = function() {
+  const npc = w[player.onPhoneTo]
+  if (npc.phoneEnd) {
+    npc.phoneEnd()
+  }
+  else {
+    msg("You say your goodbyes to {nm:npc:the} and hang up.", {npc:npc})
+  }
+  delete player.onPhoneTo
+}
+```
+
+Finally, we need to change the phone item so we hang up before the phone is dropped. We are going to cheat a bit and use the test function as that is run before the action is done. We just have to remember to return `true`.
+
+```javascript
+createItem("phone", TAKEABLE(), {
+  loc:"me",
+  examine: "Your phone.",
+  testDrop:function(options) {
+    log('here')
+    if (player.onPhoneTo) hangUp()
+    return true
+  },
+})
+```
