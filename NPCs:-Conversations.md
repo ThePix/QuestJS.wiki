@@ -24,3 +24,5 @@ settings.noTalkTo = "Use ASK/TELL <character> ABOUT/TO <subject> to talk to peop
 ```
 
 You might like to look at [this page](http://www.tads.org/t3doc/doc/techman/convbkg.htm); although from the TADS documentation, it is platform neutral, and gives another perspective. Another interesting page [here](https://emshort.blog/how-to-play/writing-if/my-articles/conversation/).
+
+You can allow the player to talk to one NPC who is not present by setting her "onPhoneTo" attribute to the name of the NPC. This is useful for phone conversations, etc.
