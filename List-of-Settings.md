@@ -36,6 +36,8 @@ There is an explanation of many of these [here](https://github.com/ThePix/QuestJ
 <tr><th colspan="4">Game play</th></tr>
 <tr><td>failCountsAsTurn</td><td>Boolean</td><td>false</td><td>If true, a turn passes even if the player types nonsense</td></tr>
 <tr><td>lookCountsAsTurn</td><td>Boolean</td><td>false</td><td>If true, a turn passes even if the player does LOOK</td></tr>
+<tr><td>beforeEnter</td><td>function</td><td>{}</td><td>Run before player enters a location, after the location's beforeEnter has run.</td></tr>
+<tr><td>afterEnter</td><td>function</td><td>{}</td><td>Run after player enters a location, after the location's afterEnter has run.</td></tr>
 <tr><td>saveDisabled</td><td>Boolean</td><td>false</td><td>If true, player cannot save</td></tr>
 <tr><td>convertNumbersInParser</td><td>Boolean</td><td>true</td><td>If true, the player can type "two" and the parser will understand it as 2</td></tr>
 <tr><td>maxUndo</td><td>number</td><td>10</td><td>Maximum number of times play can do consecutive undo</td></tr>
