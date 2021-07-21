@@ -4,7 +4,7 @@ _Menus and other input functions work rather differently to `wait`. This is nece
 
 ### Menus
 
-Quest 6 offers fiver options for menus. I would recommend picking just one for your game and sticking with it, but you can use them all in one game. Their usage is very similar; we will look at the basic option, `showMenui`, in detail, then just note the differences for the others.
+Quest 6 offers five options for menus. I would recommend picking just one for your game and sticking with it, but you can use them all in one game. Their usage is very similar; we will look at the basic option, `showMenui`, in detail, then just note the differences for the others.
 
 #### Hyperlinks with `showMenu`
 
