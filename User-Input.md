@@ -92,13 +92,10 @@ Alternatively, the `showDropDown` function displays the options in a dropdown li
 
 #### Dialog menu with `showMenuDiag`
 
-The fifth option is similar, but does have a couple of differences (see also [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations#-or-something-else)). The `showMenuDiag` function will display your menu in it own panel, next to the side pane, assuming that is on the left. This takes the menu out of the text, and to my mind is best for when the user is interacting through the side pane, rather than the text input.
-
-This example shows the first difference - you have to remove the dialog in your call-back function. Obviously you also need to be using the `showMenuDiag` function.
+The `showMenuDiag` function will display your menu in it own panel, next to the side pane, assuming that is on the left. This takes the menu out of the text, and to my mind is best for when the user is interacting through the side pane, rather than the text input (see also [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations#-or-something-else)).
 
 ```javascript
   showMenuDiag('What is your favourite color?', ['Blue', 'Red', 'Yellow', 'Pink'], function(result) {
-    $('#sidepane-menu').remove()
     msg("You picked " + result + ".");
   });
 ```
@@ -110,7 +107,6 @@ Because we are taking the user away from the text, it can be helpful to give a b
     title:'Colour', 
     text:'What is your favourite color? This has no real effect on the game but is nice background.<br/>Or maybe not...'
   }, ['Blue', 'Red', 'Yellow', 'Pink'], function(result) {
-    $('#sidepane-menu').remove()
     msg("You picked " + result + ".");
   });
 ```
@@ -120,6 +116,28 @@ Because we are taking the user away from the text, it can be helpful to give a b
 Note that the user cannot ignore a menu. Quest 5 allowed the user to just do something else, and the menu would disappear. In Quest 6, if a menu is displayed, one option _must_ be selected. You may want to give the user the option to do nothing therefore, as in an earlier example.
 
 Note also that menus may not work properly in the "intro" or "setup" functions, and are best avoided at the start of your game. If you want to do some sort of character creation you are better served by a dialogue box, as discussed [here](https://github.com/ThePix/QuestJS/wiki/Character-Creation).
+
+If you want to see what each one looks like, put this command in your game. You can then do "dialog showMenuWithNumbers" etc., to see each menu. Note that is is case sensitive.
+
+```
+commands.unshift(new Cmd('DialogTest', {
+  npcCmd:true,
+  regex:/^(?:dialog) (.*)$/,
+  objects:[
+  {special:'text'},
+  ],
+  script:function(objects) {
+    const funcName = parser.currentCommand.string.replace(/dialog /i, '')
+    log(funcName)
+    const choices = ['red', 'yellow', 'blue']
+    io.menuFunctions[funcName]('Pick a colour?', choices, function(result) {
+      msg("You picked " + result)
+    })
+    return world.SUCCESS_NO_TURNSCRIPTS
+  },
+}))
+```
+
 
 
 ### Yes or No?
