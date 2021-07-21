@@ -2,7 +2,7 @@ How might you implement phoning an NPC in QuestJS?
 
 A big issue here is how you envisage this playing out for the user. Let us suppose an NPC called Lara... Perhaps you want the user to be able to type PHONE LARA, and then get a greeting. What now? Can the user do ASK LARA ABOUT LITIGATION? How does the user terminate the call? Just as there are numerous ways of [handling face-to-face conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations), there are just as many when the conversation is on the phone.
 
-Alternatively, the user might click the phone item in her inventory, the select contacts, then select a name from there. This is a radically different approach that is probably not even compatible with the above, so we will look at them separately. If you want a phone that is accessed via the side pane, you can [skip straight there](#Side-Pane).
+Alternatively, the user might click the phone item in her inventory, the select contacts, then select a name from there. This is a radically different approach that is probably not even compatible with the above, so we will look at them separately. If you want a phone that is accessed via the side pane, and not by the text input, you can [skip straight there](#Side-Pane).
 
 # Command Line
 
@@ -191,6 +191,66 @@ createItem("phone", TAKEABLE(), {
 })
 ```
 
+### USE
+
+If we have an item, a player may want to use it. We can add a "use" attribute, and that should work.
+
+```javascript
+createItem("phone", TAKEABLE(), {
+  loc:"me",
+  examine: "Your phone.",
+  testDrop:function(options) {
+    if (player.onPhoneTo) hangUp()
+    return true
+  },
+  use:function() {
+    const contacts = scopeBy(parser.isContact)
+    contacts.push('Never mind.')
+    log(contacts)
+    showMenuDiag('Who do you want to call?', contacts, function(result) {
+      if (result === 'Never mind.') return
+      if (result.isHere()) return failedmsg("You think about phoning {nm:item:the}, but as {pv:item:be} is standing right here, that might look a bit odd.", {item:npc})
+
+      player.onPhoneTo = result.name
+      result.phone()
+    });    
+  },
+})
+```
+
+The function gets all the NPCs flagged as contacts, and uses them to produce a menu. I have chosen `showMenuDiag` but others can be found [here](https://github.com/ThePix/QuestJS/wiki/user-Input#menus). The callback function does a couple of checks,then sets `player.onPhoneTo` and calls the "phone" function of the NPC.
+
+### Supporting the side pane
+
+Later on we will look at how to implement a phone for the side pane only; what about side pane together with text input
+
+First we need a new inventory to show the NPC is on the phone to. Yo might want to create your own array of inventories; I am just tagging this onto the existing one:
+
+```javascript
+settings.inventoryPane.push(
+  {name:'On Phone To', alt:'onPhoneTo', test:function(item) { return item.name === player.onPhoneTo  } }
+)
+```
+
+For each NPC, add this function:
+
+```javascript
+  verbFunction:function(list) {
+    if (!this.isHere()) list.shift()
+  },
+```
+
+This will remove "Look at" from the list of verbs if the NPC is not here.
+
+Be aware of one limitation. If the player enters the same room as the NPC whilst on the phone, the call will continue. The NPC will appear in both the "On phone to" list and the "In the room" list - which I think is okay. However, if the user clicks one, the verbs will appear for both, which is not so good. One way around that is to stop the player getting to that room. Another is to terminate the call when the player enters the same room.
+
+```javascript
+settings.afterEnter = function() {
+  if (player.onPhoneTo && w[player.onPhoneTo].loc === player.loc) {
+    hangUp()
+  }
+}
+```
 
 # Side-Pane
 
