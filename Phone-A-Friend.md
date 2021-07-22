@@ -408,5 +408,5 @@ There is an "internet" attribute for the data. This is a dictionary - in party b
 We want to flag some attributes to tell Quest not to save them - and more importantly not to delete them when loading.
 
 ```javascript
-  saveLoadExcludedAtts = ['internet', 'news'],
+  saveLoadExcludedAtts:['internet', 'news'],
 ```
