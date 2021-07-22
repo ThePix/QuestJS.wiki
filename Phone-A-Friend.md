@@ -264,7 +264,7 @@ createItem("phone", {
     list.push(player.onPhoneTo ? 'Hang up' : 'Contacts')
     list.push("Take photo",)
     list.push("Photo gallery")
-    list.push("Search internet")
+    list.push("News feed")
   },
   contacts:function() {
     const contacts = scopeBy(parser.isContact)
@@ -282,7 +282,7 @@ createItem("phone", {
 We need some new commands. As there is no text input, the user is very limited in her options, and we can just create some quick commands to handle these new actions
 
 ```javascript
-const smartPhoneFunctions = ["Contacts", "Take photo", "Photo gallery", "Search internet", "Hang up"]
+const smartPhoneFunctions = ["Contacts", "Take photo", "Photo gallery", "News feed", "Hang up"]
 
 for (let el of smartPhoneFunctions) {
   commands.unshift(new Cmd(el, {
@@ -340,5 +340,36 @@ For items with more interesting photo opportunities, give them a "photo" attribu
   photo:function() {
     msg("You take a photo of Lara.")
     w.phone.gallery.push(processText("A {random:nice:blurry:good:poor} photo of {nm:item:the} {random:smiling:looking cross:eating a carrot} in {nm:loc:the}.", {item:this, loc:currentLocation}))
+  },
+```
+
+### News feed
+
+For a news feeds, we give the phone an array of news pieces. As the game progresses, increment `w.phone.newsState` to move onto the next bit piece of news. Here I have split each news piece into a headline, the content and some weather.
+
+```javascript
+  newsState:0,
+  news:[
+    {
+      name:'Asteroid Heading to Earth',
+      content:'Scientists in Lowther Junction are saying have detected an asteroid on a collision course with earth, due to arrive in three days.',
+      weather:'The outlook for the next two days is generally fine with scattered showers, but on Tuesday expect high winds, dust storms and the end of the human race.',
+    },  
+    {
+      name:'Asteroid Panic',
+      content:'News of the impending end of the human race has led to wide-spread panic across the globe.',
+      weather:'The outlook for the next two days is generally fine but with heavy showers, but on Tuesday expect high winds, dust storms and the end of the human race.',
+    },  
+    {
+      name:'All a Big Joke!',
+      content:'Scientists in Lowther Junction have now admitted that their reports about an asteroid heading for earth were just a joke.',
+      weather:'The outlook for the week is generally fine with scattered showers, getting steadily heavier towards the end of the week.',
+    },  
+  ],
+  newsfeed:function() {
+    msg("You check the news on your phone...")
+    const news = this.news[this.newsState]
+    msg("{b:" + news.name + ":} " + news.content)
+    msg("{b:Weather:} " + news.weather)
   },
 ```
