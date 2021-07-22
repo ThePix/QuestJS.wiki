@@ -90,7 +90,7 @@ const newCmds = [
   { name:'Press button' },
   { name:'Assign crew' },
   { name:'Contact planet' },
-  { name:'Assist' },
+  { name:'Countersign', scopeHeld:true },
 ]
 
 for (let el of newCmds) {
@@ -100,15 +100,14 @@ for (let el of newCmds) {
     objects:[
       {scope:el.scopeHeld ? parser.isHeld : parser.isHere},
     ],
-    default:function(item) {
-      msg("{pv:item:'be:true} not something you can do that with.", {item:item});
-      return false;
-    },
+    defmsg:"{pv:item:'be:true} not something you can do that with.",
   }))
 }
 ```
 
-For the item, you just add the relevant attribute. For the strange machine, give it a "pressbutton" attribute (all lowercase, no spaces). For the computer console, "assigncrew" and "contactplanet", and our NPC needs an "assist" attribute.
+For the item, you just add the relevant attribute. For the strange machine, give it a "pressbutton" attribute (all lowercase, no spaces). For the computer console, "assigncrew" and "contactplanet", and the crew manifest a "countersign" attribute. Note the last one is set up for items the player is holding.
+
+Clearly for your game you will have your own list, but the rest of the code will work fine in any game.
 
 ### Scenery items
 
