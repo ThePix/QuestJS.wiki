@@ -336,7 +336,7 @@ The "takephoto" function is not unlike the "contacts"/"use" function. We get a l
 
 For items with more interesting photo opportunities, give them a "photo" attribute.
 
-```javasctipt
+```javascript
   photo:function() {
     msg("You take a photo of Lara.")
     w.phone.gallery.push(processText("A {random:nice:blurry:good:poor} photo of {nm:item:the} {random:smiling:looking cross:eating a carrot} in {nm:loc:the}.", {item:this, loc:currentLocation}))
