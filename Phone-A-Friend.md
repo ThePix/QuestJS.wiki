@@ -296,4 +296,49 @@ for (let el of smartPhoneFunctions) {
 }
 ```
 
-Now all you have to do is implement those other functions...
+### Photos
+
+How about letting the player take some photos...
+
+We will save the photos on the phone, in an array attribute called "gallery". I am going to add some entries that were taken previously to give some atmosphere.
+
+The "photogallery" function just prints out that array.
+
+The "takephoto" function is not unlike the "contacts"/"use" function. We get a list of potential targets, give the user a menu to select from, then deal with the selection. In this case, if the target has a "photo" function attribute, we let it deal with it. Otherwise, we add a new entry to the gallery, using the text processor to add some variety.
+
+```javascript
+  gallery:[
+    "A photo of you in a fetching bonnet sat on a garden seat, taken on Easter Sunday two years ago.",
+    "A kitten playing with a ball of wool. You remember the stupid cat gave you quite a scratch just after you took the photo.",
+    "You and Penny, outside the Royal Whistler, queuing to get inside on New Years Eve.",
+  ],
+  takephoto:function() {
+    const subjects = scopeHereListed()
+    subjects.push('Never mind.')
+    log(subjects)
+    showMenuDiag('What do you want a photo of?', subjects, function(result) {
+      if (result === 'Never mind.') return
+      if (result.photo) {
+        result.photo()
+      }
+      else {
+        msg("You take a photo of {nm:item:the} on your phone.", {item:result})
+        w.phone.gallery.push(processText("A {random:out-of-focus:crooked:cool:artistic:indifference:poor:good:frankly awful} photo of {nm:item:the}.", {item:result}))
+      }
+    });    
+  },
+  photogallery:function() {
+    msg("You idly flick through the photos on your phone...")
+    for (const s of this.gallery) msg(s)
+    return true
+  },
+```
+
+For items with more interesting photo opportunities, give them a "photo" attribute.
+
+```javasctipt
+  photo:function() {
+    msg("You take a photo of Lara.")
+    w.phone.gallery.push(processText("A {random:nice:blurry:good:poor} photo of {nm:item:the} {random:smiling:looking cross:eating a carrot} in {nm:loc:the}.", {item:this, loc:currentLocation}))
+  },
+```
