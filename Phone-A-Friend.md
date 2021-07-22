@@ -2,9 +2,7 @@ How might you implement phoning an NPC in QuestJS?
 
 A big issue here is how you envisage this playing out for the user. Let us suppose an NPC called Lara... Perhaps you want the user to be able to type PHONE LARA, and then get a greeting. What now? Can the user do ASK LARA ABOUT LITIGATION? How does the user terminate the call? Just as there are numerous ways of [handling face-to-face conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations), there are just as many when the conversation is on the phone.
 
-Alternatively, the user might click the phone item in her inventory, the select contacts, then select a name from there. This is a radically different approach that is probably not even compatible with the above, so we will look at them separately. If you want a phone that is accessed via the side pane, and not by the text input, you can [skip straight there](#Side-Pane).
-
-# Command Line
+I am going to assume there is only one phone in the game and its name is "phone".
 
 ### Simple
 
@@ -27,7 +25,6 @@ commands.unshift(new Cmd('Phone', {
   ],
   script:function(objects) {
     const npc = objects[0][0]
-    log(npc)
     if (!npc.npc) return failedmsg("Why would you want to phone {nm:item:the}?", {item:npc})
     if (!npc.contact) return failedmsg("You wish you had {nms:item:the} number in your phone.", {item:npc})
     if (npc.isHere()) return failedmsg("You think about phoning {nm:item:the}, but as {pv:item:be} is standing right here, that might look a bit odd.", {item:npc})
@@ -60,9 +57,9 @@ The "phone" function here does not do much, but has a lot of potential; if could
 
 An advanced system is any where we maintain the line, allowing the player to continue to communicate.
 
-What we need to do is fake the NPC being in the room while the conversation is on going - but to stop being thre when the call ends. All the relevant commands use the same scoping function, `parser.isNpcAndHere`, and already is set up to include any NPC that is named in the player's "onPhoneTo" attribute.
+What we need to do is fake the NPC being in the room while the conversation is on going - but to stop being there when the call ends. All the relevant commands use the same scoping function, `parser.isNpcAndHere`, and already is set up to include any NPC that is named in the player's "onPhoneTo" attribute.
 
-We just need to update the command, to make sure `player.onPhoneTo` gets set. We will only set it if the "phone" function returns `true`.
+We just need to update the command, to make sure `player.onPhoneTo` gets set. We will only set it if the "phone" function returns `true`. We will also abort the command if `player.onPhoneTo` is already set.
 
 ```javascript
 commands.unshift(new Cmd('Phone', {
@@ -73,10 +70,11 @@ commands.unshift(new Cmd('Phone', {
   ],
   script:function(objects) {
     const npc = objects[0][0]
-    log(npc)
     if (!npc.npc) return failedmsg("Why would you want to phone {nm:item:the}?", {item:npc})
     if (!npc.phone) return failedmsg("You wish you had {nms:item:the} number in your phone.", {item:npc})
     if (npc.isHere()) return failedmsg("You think about phoning {nm:item:the}, but as {pv:item:be} is standing right here, that might look a bit odd.", {item:npc})
+    if (player.onPhoneTo === npc.name) return failedmsg("You think about phoning {nm:item:the} - then remember you already are!", {item:npc})
+    if (player.onPhoneTo) return failedmsg("You think about phoning {nm:item:the} - then remember you are already on the phone to {nm:other:the}!", {item:npc, other:w[player.onPhoneTo]})
 
     if (npc.phone()) {
       player.onPhoneTo = npc.name
@@ -116,9 +114,9 @@ And we are done. Give your NPCs the attributes for conversations as normal, and 
 
 ### A Phone Item
 
-So far there is no actual phone item in the game. Do you need one?
+So far there is no actual phone item in the game. Do you need one? Well, not necessarily.
 
-If you feel you do, then the simplest approach is to give it to the player at the start, and stop her doing anything with it.
+If you feel you do - and if you want it to be useable though the side pane that is a good reason to - then the simplest approach is to give it to the player at the start, and stop her doing anything with it.
 
 ```javascript
 createItem("phone", {
@@ -139,19 +137,24 @@ createItem("phone", {
 })
 ```
 
-I have to say that this would be how I would handle it. If the phone is important, do not let the player put it down (she will just lose it; I know what she is like). However, if you insist of having a phone the player can put down, we need a few changes, because we need to check if the player has the phone and we need to handle putting the phone down whilst on a call.
+I have to say that this would be how I would handle it. If the phone is important, do not let the player put it down (she will just lose it; I know what she is like). However, if you insist on having a phone the player can put down, we need a few changes, because we need to check if the player has the phone and we need to handle putting the phone down whilst on a call.
 
-We will assume there is only one phone in the game, so we only ever have to check where that is.
+We also need to handle USE, which will be a function attribute, "use", of the phone. So now we have two ways to make a call, and possibly more to hang up. At this point, we should be thinking about re-factoring, to collect identical code into one place. We will have "makeCall" and "hangUp" function attributes on the phone that do the work.
 
-In our "Phone" command, we currently have three checks with `failedmsg`s. We need to add a fourth. It is not vital where it goes, but I suggest above the rest.
-
-```javascript
-    if (w.phone.loc !== player.name) return failedmsg("You cannot phone anyone without a phone.")
-```
-
-The "HangUp" command would work as it is, but we want to hang up it other situations, so we will extract the core of the code into its own function.
+Our PHONE and HANG UP commands are now very simple:
 
 ```javascript
+commands.unshift(new Cmd('Phone', {
+  npcCmd:true,
+  regex:/^(?:telephone|phone|call|contact) (.+)$/,
+  objects:[
+    {scope:parser.isContact}
+  ],
+  script:function(objects) {
+    return w.phone.makeCall(objects[0][0]) ? world.SUCCESS : world.FAILED
+  },
+}))
+
 commands.unshift(new Cmd('HangUp', {
   npcCmd:true,
   regex:/^(?:hang up|end call)$/,
@@ -159,72 +162,66 @@ commands.unshift(new Cmd('HangUp', {
   ],
   script:function() {
     if (!player.onPhoneTo) return failedmsg("You are not on a call.")
-    hangUp()
+    w.phone.hangUp()
     return world.SUCCESS
   },
 }))
-
-
-const hangUp = function() {
-  const npc = w[player.onPhoneTo]
-  if (npc.phoneEnd) {
-    npc.phoneEnd()
-  }
-  else {
-    msg("You say your goodbyes to {nm:npc:the} and hang up.", {npc:npc})
-  }
-  delete player.onPhoneTo
-}
 ```
 
-Finally, we need to change the phone item so we hang up before the phone is dropped. We are going to cheat a bit and use the test function as that is run before the action is done. We just have to remember to return `true`.
+All the work is done by the item:
 
 ```javascript
 createItem("phone", TAKEABLE(), {
   loc:"me",
   examine: "Your phone.",
   testDrop:function(options) {
-    log('here')
-    if (player.onPhoneTo) hangUp()
-    return true
-  },
-})
-```
-
-### USE
-
-If we have an item, a player may want to use it. We can add a "use" attribute, and that should work.
-
-```javascript
-createItem("phone", TAKEABLE(), {
-  loc:"me",
-  examine: "Your phone.",
-  testDrop:function(options) {
-    if (player.onPhoneTo) hangUp()
+    if (player.onPhoneTo) w.phone.hangUp()
     return true
   },
   use:function() {
     const contacts = scopeBy(parser.isContact)
     contacts.push('Never mind.')
-    log(contacts)
     showMenuDiag('Who do you want to call?', contacts, function(result) {
       if (result === 'Never mind.') return
-      if (result.isHere()) return failedmsg("You think about phoning {nm:item:the}, but as {pv:item:be} is standing right here, that might look a bit odd.", {item:npc})
-
-      player.onPhoneTo = result.name
-      result.phone()
+      w.phone.makeCall(result)
     });    
   },
+  makeCall:function(npc) { 
+    if (w.phone.loc !== player.name) return failedmsg("You cannot phone anyone without a phone.")
+    if (!npc.npc) return failedmsg("Why would you want to phone {nm:item:the}?", {item:npc})
+    if (!npc.phone) return failedmsg("You wish you had {nms:item:the} number in your phone.", {item:npc})
+    if (npc.isHere()) return failedmsg("You think about phoning {nm:item:the}, but as {pv:item:be} is standing right here, that might look a bit odd.", {item:npc})
+    if (player.onPhoneTo === npc.name) return failedmsg("You think about phoning {nm:item:the} - then remember you already are!", {item:npc})
+    if (player.onPhoneTo) return failedmsg("You think about phoning {nm:item:the} - then remember you are already on the phone to {nm:other:the}!", {item:npc, other:w[player.onPhoneTo]})
+
+    if (npc.phone()) {
+      player.onPhoneTo = npc.name
+      return true
+    }
+    return false
+  },
+  hangUp:function() { 
+    const npc = w[player.onPhoneTo]
+    if (npc.phoneEnd) {
+      npc.phoneEnd()
+    }
+    else {
+      msg("You say your goodbyes to {nm:npc:the} and hang up.", {npc:npc})
+    }
+    delete player.onPhoneTo
+  }
 })
 ```
 
-The function gets all the NPCs flagged as contacts, and uses them to produce a menu. I have chosen `showMenuDiag` but others can be found [here](https://github.com/ThePix/QuestJS/wiki/user-Input#menus). The callback function does a couple of checks,then sets `player.onPhoneTo` and calls the "phone" function of the NPC.
+A point to note in the above that a call is terminated before the phone is dropped. We are cheating a bit and use the test function as that is run before the action is done. We just have to remember to return `true`. 
+
+The "use" function gets all the NPCs flagged as contacts, and uses them to produce a menu. I have chosen `showMenuDiag` but others can be found [here](https://github.com/ThePix/QuestJS/wiki/user-Input#menus). The callback function does a couple of checks, uses "makeCall".
+
+
 
 ### Supporting the side pane
 
-Later on we will look at how to implement a phone for the side pane only; what about side pane together with text input
-
-First we need a new inventory to show the NPC is on the phone to. Yo might want to create your own array of inventories; I am just tagging this onto the existing one:
+First we need a new inventory to show the NPC we are on the phone to. You might want to create your own array of inventories; I am just tagging this onto the existing one:
 
 ```javascript
 settings.inventoryPane.push(
@@ -252,9 +249,51 @@ settings.afterEnter = function() {
 }
 ```
 
-# Side-Pane
+### No text input
 
-This is a completely different approach, and we are starting from scratch, and though I will be referring back, you do not need to have read the above.
+If you disable text input, there are some short cuts you can make, so while what follows can be done either way, I am going to assume no text input. We are going to turn your old brick into a smart phone! This is a lot more expensive, so you will not be allowed to drop it. This is because we will be setting the display verbs which will be much easier if the phone is always in the player inventory.
 
-We will start from the phone object, and this time, it will not be possible to drop it.
+Here is out new phone - the top part of the code anyway. The "use" attribute has been renamed to "contacts", the "testDrop" function has gone, as has the TAKEABLE template, and there is a "verbFunction" function that handles the display verbs.
 
+```javascript
+createItem("phone", {
+  loc:"me",
+  examine: "Your phone.",
+  verbFunction:function(list) {
+    list.pop()
+    list.push(player.onPhoneTo ? 'Hang up' : 'Contacts')
+    list.push("Take photo",)
+    list.push("Photo gallery")
+    list.push("Search internet")
+  },
+  contacts:function() {
+    const contacts = scopeBy(parser.isContact)
+    contacts.push('Never mind.')
+    log(contacts)
+    showMenuDiag('Who do you want to call?', contacts, function(result) {
+      if (result === 'Never mind.') return
+      w.phone.makeCall(result)
+    });    
+  },
+  makeCall:function(npc) {
+  // ...  etc.
+```
+
+We need some new commands. As there is no text input, the user is very limited in her options, and we can just create some quick commands to handle these new actions
+
+```javascript
+const smartPhoneFunctions = ["Contacts", "Take photo", "Photo gallery", "Search internet", "Hang up"]
+
+for (let el of smartPhoneFunctions) {
+  commands.unshift(new Cmd(el, {
+    regex:new RegExp('^' + el.toLowerCase() + ' (.+)$'),
+    attName:el.toLowerCase().replace(/ /g, ''),
+    objects:[
+      {scope:parser.isHeld},
+    ],
+    defmsg:"{pv:item:'be:true} not something you can do that with.",
+  }))
+}
+```
+
+Now all you have to do is implement those other functions...
