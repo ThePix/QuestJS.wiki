@@ -4,25 +4,23 @@ There are all sorts of ways to do this. The command might note where the player 
 
 I am going to describe an alternative approach, which we could call "InvisiClues" - a page with all the clues on it, but hidden unless the player wants to see them.
 
-The hints will go on another web page, which you must remember to include with your game when you package it in a ZIP file.
-
 ### HINT command
 
 The command is very easy. There is already a HINT command (it just says none are available by default), so we need to find it and give it our custom "script" attribute.
 
 ```
 findCmd('MetaHint').script = function() {
-  metamsg("Hints can be found on {link:this page:hints.html}, in the form of InvisiClues, so you can avoid seeing spoilers you do want to see. The page will open in a new tab, so will not affect your playing of the game.")
+  metamsg("Hints can be found on {link:this page:game/hints.html}, in the form of InvisiClues, so you can avoid seeing spoilers you do want to see. The page will open in a new tab, so will not affect your playing of the game.")
   return world.SUCCESS_NO_TURNSCRIPTS
 },
 ```
 
-This just prints a message, with a link to the file, hints.html. You can name it whatever you like, but it must end .html.
+This just prints a message, with a link to the file, game/hints.html.
 
 
 ### The file
 
-Clearly you need a file with the same name as you just used; in this case hints.html. It must be in the same folder as the index.html file.
+The hints will go in another web page, which should be in the "game" folder. Call it "hints.html". Obviously in needs to be part of your ZIP file when you upload, but you will probably just include the whole folder.
 
 This is the basic file contents, just paste the lot into your file.
 
@@ -117,8 +115,20 @@ You can see what this looks like at the very bottom of this page.
 You can add as many clues to a section as you like, and as many sections too.
 
 
+### If you are creating multiple games
 
+If you are like me you will be [authoring several games at once](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once), and your game files will be in a different folder. However, when they are uploaded, you need to rename that folder to "game". This means the HINT command needs to find the file in different folders depending on whether is uploaded on not.
 
+This example will have Quest look in the "game-house" if `settings.playMode` is set to "dev" and to the "game" folder otherwise.
+
+```javascript
+findCmd('MetaHint').script = function() {
+  metamsg("Hints can be found on {link:this page:" + (settings.playMode === "dev" ? "game-house" : "game") + "/hints.html}, in the form of InvisiClues, so you can avoid seeing spoilers you do want to see. The page will open in a new tab, so will not affect your playing of the game.")
+  return world.SUCCESS_NO_TURNSCRIPTS
+},
+```
+
+When you get to beta-testing, do check yourself that this works!
 
 ***
 
