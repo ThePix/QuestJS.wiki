@@ -10,7 +10,7 @@ The command is very easy. There is already a HINT command (it just says none are
 
 ```
 findCmd('MetaHint').script = function() {
-  metamsg("Hints can be found on {link:this page:game/hints.html}, in the form of InvisiClues, so you can avoid seeing spoilers you do want to see. The page will open in a new tab, so will not affect your playing of the game.")
+  metamsg("Hints can be found on {link:this page:" + folder + "/hints.html}, in the form of InvisiClues, so you can avoid seeing spoilers you do want to see. The page will open in a new tab, so will not affect your playing of the game.")
   return world.SUCCESS_NO_TURNSCRIPTS
 },
 ```
@@ -44,9 +44,9 @@ This is the basic file contents, just paste the lot into your file.
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous">
   <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
   
-<link rel="stylesheet" href="assets/css/default.css">
-<link rel="stylesheet" href="assets/css/serif.css">
-<link rel="stylesheet" href="game-yhouse/style.css">
+<link rel="stylesheet" href="../assets/css/default.css">
+<link rel="stylesheet" href="../assets/css/serif.css">
+<link rel="stylesheet" href="../game-yhouse/style.css">
 </head>
 
 <body>
@@ -117,18 +117,9 @@ You can add as many clues to a section as you like, and as many sections too.
 
 ### If you are creating multiple games
 
-If you are like me you will be [authoring several games at once](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once), and your game files will be in a different folder. However, when they are uploaded, you need to rename that folder to "game". This means the HINT command needs to find the file in different folders depending on whether is uploaded on not.
+If you are like me you will be [authoring several games at once](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once), and your game files will be in a different folder. However, when they are uploaded, you need to rename that folder to "game". The HINT command uses the `folder` variable so will find the file anyway.
 
-This example will have Quest look in the "game-house" if `settings.playMode` is set to "dev" and to the "game" folder otherwise.
-
-```javascript
-findCmd('MetaHint').script = function() {
-  metamsg("Hints can be found on {link:this page:" + (settings.playMode === "dev" ? "game-house" : "game") + "/hints.html}, in the form of InvisiClues, so you can avoid seeing spoilers you do want to see. The page will open in a new tab, so will not affect your playing of the game.")
-  return world.SUCCESS_NO_TURNSCRIPTS
-},
-```
-
-When you get to beta-testing, do check yourself that this works!
+The only issue is that if you have a custom CSS file, Quest will not find it when running from your PC - but it should work fine when uploaded. When you get to beta-testing, do check yourself that this works!
 
 ***
 
