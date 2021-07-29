@@ -213,6 +213,33 @@ A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
 Returns the file name of the item's icon. As this is a function, the name returned could depend on the item state, for example, whether a container is open or closed.
 
+### goInDirection, goOutDirection, goUpDirection, goDownInDirection, goThroughDirection
+
+Occasionally a user will want to refer to an item to go somewhere. Examples include CLIMB TREE, GO IN HOUSE, GO THROUGH PORTAL.
+
+To facilitate this, you can give the object a go-direction attribute. This should be the name of a direction. For the examples above that might be:
+
+```javascript
+  goUpDirection = 'up',
+  goInDirection = 'east',
+  goThroughDirection = 'north',
+```
+
+Taking the tree example, if the user types CLIMB TREE, Quest will check the "goUpDirection", find it is set to "up" and so will use the "up" exit for the current location (and throw an error if there is none). The exit will be handled exactly as if the player typed UP.
+
+Generally, this should not be used with an item the player can carry around, as the current location could b e anywhere. However, the attribute is saved, so you could have a ladder, and set "goUpDirection" as appropriate (in the example below, when the "up" exit for a room has "ladder" set to `true`) when it is put down, and delete the attribute otherwise. The exit should also check if the ladder is in place, as the player could just type UP.
+
+```javascript
+  afterMove:function() {
+    if (w[this.loc].up && w[this.loc].up.ladder) {
+      this.goUpDirection = 'up'
+    }
+    else {
+      delete this.goUpDirectionp'
+    }
+  },
+```
+
 # Notes
 
 ### When an item is created
