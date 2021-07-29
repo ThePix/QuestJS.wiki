@@ -6,6 +6,8 @@ _Note:_ For locked exits, consider using the [LOCKED_DOOR](https://github.com/Th
 
 For room attributes, see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms).
 
+You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL); see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection).
+
 # Basic Attributes
 
 ### `name`, `dir` and `origin`
