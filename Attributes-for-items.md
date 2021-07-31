@@ -213,7 +213,7 @@ A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
 Returns the file name of the item's icon. As this is a function, the name returned could depend on the item state, for example, whether a container is open or closed.
 
-### goInDirection, goOutDirection, goUpDirection, goDownInDirection, goThroughDirection
+### goInDirection, goOutDirection, goUpDirection, goDownDirection, goThroughDirection
 
 Occasionally a user will want to refer to an item to go somewhere. Examples include CLIMB TREE, GO IN HOUSE, GO THROUGH PORTAL.
 
