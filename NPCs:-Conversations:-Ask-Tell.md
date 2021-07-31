@@ -229,6 +229,18 @@ test:function(p) { return p.text.match(/mess/) && p.text2 === 'why'; },
 
 ```
 
+### As well as ASK and TELL
+
+Users can also do TALK TO/ABOUT. By default, they will get everything in ASK/ABOUT and TELL/ABOUT combined, but you can set a dedicated "talkOptions" attribute on a character to have it done differently.
+
+You can also modify the character's "askabout" attrribute to change the options. If you only want to access "askoptions", not "telloptions", you could do this:
+
+```javascript
+  talkabout:function(text1, text2) {
+    return this.askabout(text1, text2)
+  },
+```
+
 ### Notes
 
 The ASK/ABOUT command uses the `respond` function, allowing you to nest responses with each other. For more, see [here](https://github.com/ThePix/QuestJS/wiki/The-respond-function).
@@ -238,3 +250,5 @@ By default, Quest will report that the player is asking the question, and then r
 You can also do TELL/ABOUT in just the same way.
 
 If you choose to do this you should give the player some big hints about what an NPC should be asked about to complete the game _and_ try to cover all reasonable options. This makes this approach to conversations perhaps the most work, but it is properly open-ended, in the spirit of a parser game (unlike dynamic conversations, which are more in the spirit of a game book).
+
+If "dev" mode, you will see warnings in the console for characters with no "askoptions" or no "telloptions", as it is generally best to have at least a default response if you have ASK/TELL turned on. The warnings will not appear in "beta" or "play" modes.
