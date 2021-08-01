@@ -206,15 +206,15 @@ Is the player forty or over? {ifMoreThan:player:age:39:yes:no}
 See also the example in "number".
 
 
-### ifHere and ifNotHere
+### ifHere, ifNotHere, ifHeld, ifNotHeld
 
-These are also similar to "if" and "ifNot", but depend on whether the named object is in the room (i.e., `isAtLoc` returns true.
+These are also similar to "if" and "ifNot", but depend on whether the named object is here (in the room) or held, i.e., `isAtLoc` returns `true` for the player "loc" or "name" respecively.
 
 ```
 This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 ```
 
-The Quest 5 format is also supported.
+The Quest 5 format is also supported for "here".
 
 
 ### money
