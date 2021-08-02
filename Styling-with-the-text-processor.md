@@ -161,6 +161,10 @@ You can link to other web pages with the `link` directive. The first parameter i
 Learn more about Quest 6 {link:here:https://github.com/ThePix/QuestJS/wiki}.
 ```
 
+If you link to a file in your game, I suggest putting the file in either the game folder or another, dedicated folder. The Text Adentures web site can occasionally get confused about which is the primary HTML file; if index.html is the only one in the top directory it should know that is the one.
+
+An example of this is described for the HINT command [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command#hint-command).
+
 
 ### Images
 
