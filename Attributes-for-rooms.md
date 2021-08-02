@@ -111,6 +111,12 @@ You can then use it as any other exit.
   climb:new Exit("observatory_up"),
 ```
 
+That said, it is generally better to add it as an "alsoDir", so if the user does EXITS, she will see "up" listed, rather than "climb".
+
+```
+  up:new Exit("observatory_up", {alsoDir:['climb']}),
+```
+
 Be aware that the mapping features might struggle to cope. This version includes details that the map needs. That works for CLIMB, where we can be sure you are just going straight up, it might not for LEAP.
 
 ```
