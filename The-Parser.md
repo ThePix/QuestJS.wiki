@@ -77,13 +77,23 @@ You can use `parser.currentCommand` to access information about the current comm
 
 So how does it actually work?
 
-The basic principle is pretty straightforward. When the user types a command, the text is processed in a series of steps.
+The basic principle is pretty straightforward. When the user types a command, the text is processed in a series of steps - preparation, selection, disambiguation and execution.
+
+### Preparation
 
 Quest will pass the user's text to `parser.parse`, when it will be broken into individual commands, and each is passed to `parser.parseSingle`, which in turn passes the single command to `parser.findCommand`, which normalises the text by stripping out extraneous white space and converting to lower case.
 
+### Selection
+
 All the commands are held in an array, and `parser.findCommand` goes through the array, calling the "matchItems" attribute on each one. This decides how good a match the command is, and if necessary checks the item matches too. The command giving the highest score is returned to `parser.parseSingle`.
 
-Assuming a good match, the `parser.parseSingle` function then handles disambiguation, and once that is done, it calls `parser.execute`. That in turn saves any items for use as pronouns next time, then calls the "script" function of the command.
+### Disambiguation
+
+Assuming a good match, the `parser.parseSingle` function then handles disambiguation.
+
+### Execution
+
+Once that is done, it calls `parser.execute`. That in turn saves any items for use as pronouns next time, then calls the "script" function of the command.
 
 The parser itself, then, is not that complicated, the trick part happens in the "matchItems" function of the command.
 
@@ -94,22 +104,20 @@ This function is automatically added to all your commands, but it is just possib
 
 The function is passed the normalised string as a parameter, but is also passed the text the user types as a second parameter in case you ever want to use that.
 
-It creates a dictionary attribute of he command called "tmp" that will exist only for the duration of the command. This will hold the results of the matching process.
+It creates a dictionary attribute for the command called "tmp" that will exist only for the duration of the command. This will hold the results of the matching process.
 
 * objectTexts - the matched object names from the player input
-* objects - the matched objects (lists of lists ready to be disabiguated)
+* objects - the matched objects (lists of lists ready to be disambiguated)
 * score - a rating of how good the match is
 * error - a string to report why it failed, if it did!
 
-The objects will be an array for each object role (so PUT HAT IN BOX is two), of arrays for each object listed (so GET HAT, TEAPOT AND GUN is three), of possible object matches (so GET HAT is four if there are four hats in the room). After disambiguation, the lowest level will be resolved into a single object.
+The objects will be an array for each object role (so PUT HAT IN BOX is two), of arrays for each object listed (so GET HAT, TEAPOT AND GUN is three), of possible object matches (so GET HAT is four if there are four hats in the room). After disambiguation, the lowest level will be resolved into a single object, but  the "matchItems" function can rely on that happening elsewhere.
 
 The score is a rating for how well this command matches, based on the score attribute of the command itself (defaults to 10); if zero or less, this is an error.
 
 If this does give an error, it is only reported if no command is a success
 
-In the first place, this uses the _test function to decide if the regular expressions match. If not, 
-
-
+In the first place, this uses the _test function to decide if the regular expressions match. If not, it sets the score to -100 and gives up.
 
 
 # Other Parser Functions
