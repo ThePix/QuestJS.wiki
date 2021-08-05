@@ -52,6 +52,14 @@ Returns the next element after el from the array, `a`, for which the attribute, 
 
 Returns a copy of the given array. Members of the array are not themselves cloned. If in the options you set "compress" to true, repeated elements will be omitted in the copy. If you set "reverse" to true, the order will be reversed. If "value" is set, the value of that attribute is used, and if "function" then the named attribute will be run and the result added to the array. If "attribute" is set, it will be run if a function, otherwise the value will be used.
 
+### array.fromTokens(ary, scope, cmdParams)
+
+Given an array of strings, "ary", this will try to match the strings to he items listed in "scope". It will try to do this _greedily_, i.e., it will try to match as many of the strings to a single item that is can.
+
+The "cmdParams" parameter is optional. If used it should be a dictionary that can have an "attName" attribute to have the function favour items with this attribute, or an "items" attribute, an array of specific items to favour.
+
+Uses `parser.findInList`.
+
 
 # JavaScript `Array` functions
 
