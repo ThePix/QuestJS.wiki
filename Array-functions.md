@@ -61,6 +61,20 @@ The "cmdParams" parameter is optional. If used it should be a dictionary that ca
 Uses `parser.findInList`.
 
 
+### array.value(ary, index, opt)
+
+Gets the value from an array. Generally this is just the same as `ary[index]`, but the difference is what happens if `index` is out of range. The parameter "opt" should be a string, with one of these values
+
+Value|Returns
+---|---
+none|Empty string
+end|Last element
+start|First element
+wrap|Wraps
+
+Wraps means that that the index cycles back to the beginning, and the returned element is the one at `index % ary.length`
+
+
 # JavaScript `Array` functions
 
 ### Array.isArray(o)
