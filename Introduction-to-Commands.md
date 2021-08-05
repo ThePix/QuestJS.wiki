@@ -1,12 +1,16 @@
-Quest 6 is designed for parser-based games, and therefore the handling of commands is a fundamental part of the game. Even if you turn text input off, in the background the side pane or hyperlinks are still sending commands through the same system.
+QuestJS is designed for parser-based games, and therefore the handling of commands is a fundamental part of the game. Even if you turn text input off, in the background the side pane or hyperlinks are still sending commands through the same system.
 
 ### The Parser
 
-When the user types a command, the text is passed to the parser to deal with. This can be found in lib/_parser.js. The parser will attempt to match the text to one of the commands in the list `commands`, which is set up in lib\_commands.js, but authors can also add their own custom commands.
+When the user types a command, the text is passed to the parser to deal with. This can be found in lib/_parser.js.
 
-The parser will collect all the commands that match the text (using [regular expressions](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions)), and for each one will try to match items in the game world. It will then decide which command and which items give the best match (you can use the [PARSER command](https://github.com/ThePix/QuestJS/wiki/The-Parser#debugging) in development mode to see the scoring). For commands it will tend to prefer those earlier in the list, but for items if it cannot decide it will ask the player to clarify.
+The parser does some normalisation of the input text, and will then select the best command for the test by asking each command to look at the string and assign itself a score, and at the same time try to match items to the words. The command with the highest score gets selected.
 
-Once it has a preferred command and item (or items, as many commands will accept multiple items, or no item), it will run the "script" function attribute of that command, passing the list of items.
+Once it has a preferred command, it will "disambiguate" (ask the user to pick between items when the input text was ambiguous), and then run the "script" function attribute of that command, passing the list of items the command found earlier.
+
+Commands are held in a list `commands`, which is set up in lib\_commands.js, but authors can also add their own custom commands.
+
+The real work is therefore done in the commands when they assign a score and match items. This is done in a function called "matchItems", which is added automatically to every command without you doing anything. However, it does uses other attributes, "regex" and "objects", that you do need to set yourself.
 
 There is more about the parser [here](The-Parser).
 
