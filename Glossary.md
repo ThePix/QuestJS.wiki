@@ -34,6 +34,15 @@ Technically, there are no dictionaries in JavaScript, they are actually objects,
 More on how they can be used [here](https://github.com/ThePix/QuestJS/wiki/JavaScript#dictionaries-and-lists).
 
 
+### Disambiguation
+
+Sometimes the user will type something that is ambiguous. Suppose she types GET BOO, is she trying to get the book or the boots? Disambiguation is the process of picking one or the other.
+
+QuestJS will first look at which item is at the right location and has the appropriate attribute to make an educated guess, but if all else fails, it will ask the user to clarify, selecting from a list of options.
+
+Disambiguation is the second biggest pain in the neck in parser software (after scoping).
+
+
 ### Exit
 
 An exit is an attribute that defines a link from one location to another. It is more convenient to consider the routes out of a location than the routes into the room - there is no corresponding entrance attribute.
@@ -86,6 +95,13 @@ The term "room" is used interchangeably with "location". It has the advantage of
 A meta-command is a command about the game system rather than the game world. Commands like HELP, ABOUT, SAVE, LOAD, DARK and SCORE are all meta-commands.
 
 When a meta-command is executed, no time passes in the game world; by default the output will be in a different style. See also free action.
+
+
+### Normalisation
+
+Normalisation is the process of taking something and converting into something else that fits what you expect. In statistics, a set of data is normalised if it is adjusted to give a mean of 100, for example.
+
+QuestJS normalises the users input by breaking it up into individual commands, reducing it to lower case, replacing tabs with spaces and removing any extraneous spaces.
 
 
 ### NPC
