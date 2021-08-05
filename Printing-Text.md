@@ -26,6 +26,10 @@ msg("There is a strange tree here.|You also see an odd flower.")
 If you want a vertical bar in your output text, use the special escape code `@@@vert@@@`.
 
 
+#### Long dash
+
+If you set `settings.convertDoubleDash` to `true`, Quest will convert any pairs of dashes to a single long dash (with the HTML code 'mdash'; looks like this &mdash;), as long as they have a space on either side.
+
 #### CSS Class
 
 The CSS class allows you to set the CSS class for this paragraph, allowing you to change all the styling for this paragraph as required. The class should be defined in your CSS file, which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Styling).
