@@ -129,6 +129,15 @@ createItem("robot" {
 }
 ```
 
+There are actually four variations that you can use to determine how Quest deals with values out of range.
+
+Name|Effect
+---|---
+selectNone|Nothing (same as the default)
+selectWrap|Repeated cycles through the list
+selectStart|Returns the first string
+selectEnd|Returns the last string
+
 
 ### if and ifNot
 
