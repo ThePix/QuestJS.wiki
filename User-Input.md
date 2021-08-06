@@ -127,7 +127,7 @@ commands.unshift(new Cmd('DialogTest', {
   {special:'text'},
   ],
   script:function(objects) {
-    const funcName = parser.currentCommand.string.replace(/dialog /i, '')
+    const funcName = parser.currentCommand.tmp.string.replace(/dialog /i, '')
     log(funcName)
     const choices = ['red', 'yellow', 'blue']
     io.menuFunctions[funcName]('Pick a colour?', choices, function(result) {
