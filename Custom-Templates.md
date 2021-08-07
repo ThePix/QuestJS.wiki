@@ -18,7 +18,7 @@ Or as a function, extending the built-in TAKEABLE_DICTIONARY, and requiring the 
 
 ```javascript
 const WEAPON = function(damage) {
-  const res = $.extend({}, TAKEABLE_DICTIONARY);
+  const res = Object.assign({}, TAKEABLE_DICTIONARY);
   res.weapon = true;
   res.damage = damage;
   res.bonus = 0;
