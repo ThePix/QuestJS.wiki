@@ -157,13 +157,18 @@ showYesNoMenu("Are you sure?", function(result) {
 
 ### Text input
 
-You may also want to ask an open ended question. Quest 6 has the `askQuestion` function. This simply prints the question, then passes a function to the parser. When the user next types something, the text goes to the function, and the parser ignores it.
+You may also want to ask an open-ended question. Quest 6 has the `askText` and `askDiag` functions. 
+
+The `askText` function simply prints the question, then passes a function to the parser. When the user next types something, the text goes to the function, and the parser ignores it.
 
 This means that text input only works if the game is set up for text input, though it should be possible to enable text input before hand, and then disable it after.
 
 ```javascript
-askQuestion("What colour?", function(result) {
+askText("What colour?", function(result) {
   msg("You picked " + result + ".");
 })
 ```
 
+The `askDiag` function will show a dialog panel, with a text input, so is probably a better option if text input is disabled. It works example the same, except that there is a further option, which is the label for the "Submit" button. If no string is provided, there will be no button, but whetrher the button is there or not, the user can press Enter to submit their text.
+
+NOTE: Remember the user may submit an empty string. It is up to you to handle it.
