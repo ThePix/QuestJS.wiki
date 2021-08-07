@@ -55,9 +55,9 @@ This is a chain of lines of code. The top one is where the stack trace was calle
 
 So which line is the error in?
 
-For a start, you can ignore any lines in JQuery files. JQuery is a well established library, and it is very unlikely you will find an error there.  Thereafter, start at the top, and work down. Chances are it is in one of your files rather than a library file (but not necessarily). Also bear in mind it is probably in a file you have recently changed.
+Start at the top, and work down. Chances are it is in one of your files rather than a library file (but not necessarily). Also bear in mind it is probably in a file you have recently changed.
 
-If the top line is "errormsg", you can ignore that; that is just the function printing the message. Chances are the next line is in a library where some checking is being done. It might be worth looking there to see what is being checked, but the error is more likely in the next line. But also read the error message carefully; it might suggest something else entirely.
+If the top line is "errormsg" or a line in _io.js below line 20, you can ignore that; that is just the function printing the message. Chances are the next line is in a library where some checking is being done. It might be worth looking there to see what is being checked, but the error is more likely in the next line. But also read the error message carefully; it might suggest something else entirely.
 
 ![error1](https://user-images.githubusercontent.com/9852110/71088240-e3911000-2195-11ea-8b11-d26bc95a089a.png)
 ![error2](https://user-images.githubusercontent.com/9852110/71088241-e3911000-2195-11ea-935d-03b0b3b4f361.png)
