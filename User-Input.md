@@ -66,10 +66,14 @@ As the options can only be selected with a single key press you are effectively 
 
 #### Using keys and text, with `showMenuWithNumbers`
 
+Use `showMenuWithNumbers` for hyperlinks but with numbers. This version also allows the user to type the answer or a part of it, so may feel more nature for a parser based game. If the usder's response cannot be matched to one of the options, the text is assumed to be a standard command, and is passed tp the parser.
 
-Use `showMenuWithNumbers` for hyperlinks but with numbers. This allows the user to type a response, rather than clicking. If the user types a number, the corresponding option will be used, but it will also accept text, and try to match that against the options.
+Unlike the other options here, `showMenuWithNumbers`:
 
-Unlike the other options here, `showMenuWithNumbers` has to be able to handle bad input. If the user types a number out of range or text that is not recognised, the value of result will be `undefined` and your callback function must be coded to handle that.
+* has to be able to handle bad input, if the user types a number out of range
+* can be ignored by the user
+
+This example shows how you might deal with the former; the latter needs to special code.
 
 ```javascript
     showMenuWithNumbers("What object?", ['book', 'coin', w.balloon, 'None of them'], function(result) {
