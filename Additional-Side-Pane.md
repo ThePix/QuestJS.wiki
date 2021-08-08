@@ -80,6 +80,8 @@ settings.updateCustomUI = function() {
 
 ### Sliders
 
+_NOTE: This currently will not work, needs a non-jQuery solution._
+
 Let's do something entirely different... How about a mood controller? We can let the player adjust her mood throughout the game. How she speaks to other characters and and how they respond to her can be modified depending on the mood settings. In this case I am going to set up two sliders, one determining how sympathetic or aggressive the player is, the other how cool or eager.
 
 Again this goes into `settings.setup`; I am leaving the previous example to show how you can have as much as you want there. The empty line marks the break between the two.
