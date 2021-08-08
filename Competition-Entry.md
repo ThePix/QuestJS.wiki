@@ -87,13 +87,7 @@ All that said, if the competition deadline is approaching, you might want to sta
 
 When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is "Unlisted" (if using textadventures.co.uk). This is important as the rules of IfComp mean your game will be disqualified if it is released openly before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
 
-More on beta-testing [here](https://github.com/ThePix/QuestJS/wiki/Debugging#beta-testing).
-
-### Several Rounds, Many Testers
-
-You should assume you will be releasing around three beta-versions, each improving on the previous. It may be a good idea to get new testers at each round of testing.
-
-Ask on the Quest forum, you might also want to ask people outside the Quest community too (especially for a competition entry), start [here](https://intfiction.org/c/playing/beta-testing/24).
+More on beta-testing [here](https://github.com/ThePix/QuestJS/wiki/Beta-testing).
 
 ### Credit Your Testers
 
