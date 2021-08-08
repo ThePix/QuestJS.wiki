@@ -1,7 +1,7 @@
 # Initialisation
 
 
-The initialisation process is kicked off by the jQuery "document ready" event. This will happen once the files are all loaded, and so after a lot of stuff has already happened.
+The initialisation process is kicked off by the "load event, which has a listened set up in _io.js. This will happen once the files are all loaded, and so after a lot of stuff has already happened.
 
 ### Loaded in head
 
