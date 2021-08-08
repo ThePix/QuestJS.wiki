@@ -2,6 +2,8 @@ We all make errors - yes, even me. This page will give some suggests as to how t
 
 Most errors manifest with an error message, either on the page or in the console (or both), therefore it is important to have the console open whilst you test your game.
 
+For suggestions on beta-testing, see [here](https://github.com/ThePix/QuestJS/wiki/Beta-testing).
+
 # The Console
 
 Press F12 (or Crtl-Shft-I or Crtl-Shft-J or via a menu) whilst in your browser to open the "Developer Tools" - as far as I can tell, this is the same for all browsers; they look a little different, but the same things are there. I recommend having this open whenever you are working on your game.
@@ -168,27 +170,3 @@ settings.statsData = [
 ```
 
 Note that numbers could change as the game progresses; for example an item might stop being scenery.
-
-# Beta-testing
-
-Beta-testing is getting other people to play your game with the purpose of finding bugs and other issues. It is vital that your game gets beta-tested, as there will be things you miss. Other people play in different ways, so will try different things.
-
-That said, before beta-testing, be sure the game is as good as possible. Sending a game for beta-testing when you know there are errors wastes your time and your testers.
-
-When you are ready for beta-testing, set `settings.playMode` to "beta" and also set `settings.version` in settings.js (it is important to track what version of your game is being tested).
-
-In "beta" mode, a transcript is started automatically when the game starts, and a message will be displayed saying this is a beta-version, with the version number. You can change the default message by adding a function to code.js, for example:
-
-```
-  lang.betaTestIntro = function() {
-    metamsg("This beta version " + settings.version + )
-    io.scriptStart()
-  }
-```
-
-When you upload a new version, make sure you have changed the text to say it is the new version. Hopefully your testers will tell you which version they were looking at.
-
-If your tester chooses to use the transcript facility, she can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW or Crtl-Enter will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search through for errors and comments.
-
-Obviously when you release your game, you should set `settings.playMode` to "play".
-
