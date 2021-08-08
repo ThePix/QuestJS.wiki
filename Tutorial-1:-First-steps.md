@@ -93,7 +93,7 @@ We better look quickly at what to do if it does not work. You need to open the d
 
 Hopefully you now have a split window, with the game in one part and the developer tools in the other. You can usually control how they are arranged; I prefer to have the developer tools on the right, and will be describing it on that assumption.
 
-So in the developer tools sections, make sure you have "Console" selected at the top (you may need to pull the divider to the left to see the list of tabs across the top). Any errors will show up here. Hopefully none so far, but when one or more appear look at the top one and it will give you a file name and a line number (if it says JQuery, skip the top one and look at the next down). This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors.
+So in the developer tools sections, make sure you have "Console" selected at the top (you may need to pull the divider to the left to see the list of tabs across the top). Any errors will show up here. Hopefully none so far, but when one or more appear look at the top one and it will give you a file name and a line number. This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors.
 
 Note that one small error can generate lots of messages. Only the first one is important - try to fix that, then reload your game. You may need to scrolled to the top to find it.
 
