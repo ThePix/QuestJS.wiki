@@ -23,6 +23,10 @@ Not all testers will want to use a transcript, and ultimately it is up to them, 
 
 Obviously when you release your game, you should set `settings.playMode` to "play".
 
+### Finding testers
+
+My personal approach is to get a couple of people on the TextAdventures forum to help, as they tend to be more forgiving, then family members to get an outsider's perspective, then ask for testers on [IntFinction](https://intfiction.org/c/playing/beta-testing/24).
+
 ### Several Rounds
 
 I suggest breaking beta-testing up into rounds, and introducing new testers at each round. This avoids having six testers finds the same bugs, which is a waste of their time, but also of your, as you have to go though lists of bugs trying to decide if that one has been resolved or not.
