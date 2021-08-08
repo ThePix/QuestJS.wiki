@@ -240,6 +240,21 @@ Generally, this should not be used with an item the player can carry around, as 
   },
 ```
 
+### transform
+
+Generally when the state of an item changes, it is best to change an attribute of the item, and have everything refer to that item.
+
+If it is a big change, however, it may be easier to transform the item into a different one. For example, when you animate a body, it might be just an ordinary item before hand, but afterwards in has the NPC template.
+
+To handle this, use "transform"
+
+```
+  this.transform(w.animated_body)
+```
+
+The new item will be given the location of the old, whilst the location of the old is deleted. Any item with the first as the location will be moved to the second (which would include components, clothing, anything carried). The parser will also understand "it" to refer to the new item, as appropriate.
+
+
 # Notes
 
 ### When an item is created
