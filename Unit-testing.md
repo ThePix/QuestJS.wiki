@@ -261,7 +261,7 @@ Once you have your testing in place, you might wonder how much of your code you 
 
 Files with a lot of red in the bar need more testing!
 
-That said, there will be several files that belong to the Quest 6 libraries and other libraries. In the image above, the file at the top that is nearly all red is JQuery; it is not mine, it is from a well-established library, so I can safely ignore it.
+That said, there will be several files that belong to the Quest 6 libraries and other libraries. In the image above, the file at the top that is nearly all red is jQuery; it is not mine, it is from a well-established library, so I can safely ignore it (you will not see that, as jQuery id no longer used).
 
 If you click on a file, it will appear in the upper pane, and lines that have not been used with be flagged in red at the left of the line, so you can tell exactly what needs to be tested - or decide whether it is appropriate. Some things are easier to test than others. Functions are easy, so should always be tested. Novel effects on the screen are pretty much impossible to unit test.
 
