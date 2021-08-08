@@ -119,3 +119,14 @@ const walkthroughs = {
 ```
 
 The "script on" after that means that we are automatically recording a transcript afterwards. If you have also set `settings.transcript = 'walk'`, when you complete a section, you can quickly do [ctrl][enter] to bring up the trascipt, paste the new lines into your existing walk-through, and move on to the next bit of the game.
+
+
+### Highlighting
+
+If your walk-thought is a few hundred lines long, it might not be so easy finding the error and parser messages. You can use the HIGHLIGHT command in game after running the walkthrough when in "dev" mode to highlight these messages - a yellow background is added. This only applies to messages already shown; not new messages.
+
+If there is no command line, you can run the command from the developer console; just paste this in:
+
+```
+runCmd('highlight')
+```
