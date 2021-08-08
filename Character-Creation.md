@@ -12,6 +12,7 @@ Everything is done via a bunch of settings, the basics of which are here:
 settings.startingDialogTitle = "Who are you?"
 settings.startingDialogWidth = 500
 settings.startingDialogHeight = 480
+settings.startingDialogButton = 'OK'
 settings.startingDialogHtml = '<p>Empty</p>'
 settings.startingDialogOnClick = function() {
   // do stuff
@@ -24,15 +25,15 @@ settings.startingDialogAlt = function() {
 }
 ```
 
-The first three are simple; they set the title and size of the dialogue box.
+The first four are simple; they set the title and size of the dialogue box, plus the text on the button.
 
 The fourth, `settings.startingDialogHtml` is the HTML code for all the widgets and everything else seen in the dialogue. Here is the code for our simple example. I find it easier to build up long strings in steps, but you could do this in one very long line.
 
 ```javascript
-settings.startingDialogHtml = '<p>Name: <input id="namefield" type="text" value="Zoxx" /></p>';
-settings.startingDialogHtml += '<p>Male: <input type="radio" id="male" name="sex" value="male">&nbsp;&nbsp;&nbsp;&nbsp;';
-settings.startingDialogHtml += 'Female<input type="radio" id="female" name="sex" value="female" checked></p>';
-settings.startingDialogHtml += '<p>Job:<select id="job"><option value="fighter">Fighter</option><option value="wizard">Wizard</option></select></p>';
+settings.startingDialogHtml = '<p>Name: <input id="namefield" type="text" value="Zoxx" /></p>'
+settings.startingDialogHtml += '<p>Male: <input type="radio" id="male" name="sex" value="male">&nbsp;&nbsp;&nbsp;&nbsp;'
+settings.startingDialogHtml += 'Female<input type="radio" id="female" name="sex" value="female" checked></p>'
+settings.startingDialogHtml += '<p>Job:<select id="job"><option value="fighter">Fighter</option><option value="wizard">Wizard</option></select></p>'
 ```
 
 The last three settings are functions that run at certain times. `settings.startingDialogOnClick` will run when the player clicks the okay button, so needs to get the data from the form, and apply it to your game. `settings.startingDialogInit` is optional; if present is will run when the dialogue is set up.
@@ -43,10 +44,10 @@ Here is an example of `settings.startingDialogOnClick` that will collect the dat
 
 ```javascript
 settings.startingDialogOnClick = function() {
-  const p = game.player;
-  p.class = $("#job").val();
-  p.isFemale = $("#female").is(':checked');
-  p.alias = $("#namefield").val();
+  const p = game.player
+  p.class = document.querySelector("#job").value
+  p.isFemale = document.querySelector("#female").checked
+  p.alias = document.querySelector("#namefield").value
 }        
 ```
 
@@ -54,11 +55,13 @@ One useful thing to do in `settings.startingDialogInit` is to move the focus to 
 
 ```javascript
 settings.startingDialogInit = function() {
-  $('#namefield').focus();
+  document.querySelector('#namefield').focus();
 }
 ```
 
 ### Add a slider
+
+_NOTE: This does not work. Looking for a non-jQuery solution_
 
 There is no built-in slider in HTML, but there is in JQuery, and Quest 6 has a function to sort out most of it for you. You need to put in a DIV element in the HTML where the slider is to be, with an id. This example two are added, "magic" and "job".
 
