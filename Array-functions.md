@@ -75,12 +75,21 @@ wrap|Wraps
 Wraps means that that the index cycles back to the beginning, and the returned element is the one at `index % ary.length`
 
 
-# JavaScript `Array` functions
+# JavaScript Array Functions
 
 ### Array.isArray(o)
 
 Returns `true` if the given thing is an array.
 
+### Removing duplicates
+
+If you have an array, `a`, and want to remove duplicate entries, so each entry is unique, you can do this:
+
+```
+const uniq = [...new Set(a)]
+```
+
+This uses some pretty esoteric JavaScript compared to the rest of QuestJS (even behind the scenes), but is creating a `Set` object from the array, which is a built-in list that disallows duplicates. The three dots are the "spread" operator, which converts the `Set` back to an array.
 
 # JavaScript functions on arrays
 
