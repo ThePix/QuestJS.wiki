@@ -25,7 +25,7 @@ To react to moving, give the character an "afterMove" script, which again has th
 
 ### Further reactions when the player moves
 
-When the _player_ leaves a location, the `afterExit()` script on the location will trigger. Then, on entering a new location, various scripts on this location he enters can fire: `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`. None of these take parameters.
+When the _player_ leaves a location, the `afterExit()` script on the location will trigger. Then, on entering a new location, various scripts on this location he enters can fire: `beforeFirstEnter()`, `beforeEnter()`, `afterEnter()`, `afterFirstEnter()`. None of these take parameters.
 
 You could also use a custom "simpleUse" function to trigger when a specific exit is used.
 
