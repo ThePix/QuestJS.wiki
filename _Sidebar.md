@@ -45,6 +45,7 @@
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
 * [Complex commands](Creating-Commands)
 * [More on commands](https://github.com/ThePix/QuestJS/wiki/More-on-commands)
+* [Shortcut for commands](https://github.com/ThePix/QuestJS/wiki/Quick-Commands)
 * [Modifying existing commands](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands)
 * [Note on command results](Command-results)
 * [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
@@ -71,6 +72,7 @@
 * [Merchandise](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH) (including how to create a shop)
 * [Shiftable](https://github.com/ThePix/QuestJS/wiki/Template:-SHIFTABLE) (can be pushed from one room to another)
 * [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON) (lifts/elevators, buses, trains, simple vehicles)
+* [Room set](https://github.com/ThePix/QuestJS/wiki/Template:-ROOM_SET)
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates) (and alternatives)
 
 # Handing NPCs
