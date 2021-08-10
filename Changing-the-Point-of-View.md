@@ -25,3 +25,20 @@ This is the same function used to change the player character; suppose we want t
 util.changePOV("Lara")
 ```
 
+### Giving and receiving
+
+Note that the PLAYER template will cause the player object to accept anything given to him or her. As we are not using that, you will have to deal with that yourself. If you want all the characters the player can be to accept anything they are given, just given them all this:
+
+```
+  receiveItems:[
+    {
+      test:function() { return true },
+      f:function(options) { 
+        msg(lang.done_msg, options)
+        options.item.loc = this.name
+        return true
+      }
+    },
+  ],
+```
+
