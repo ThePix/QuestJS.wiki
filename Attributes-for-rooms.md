@@ -131,7 +131,7 @@ lang.exit_list.push({
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
-### `beforeEnter()`, `beforeFirstEnter()`, `afterEnter()`, `afterFirstEnter()`, `afterExit()`
+### `beforeFirstEnter()`, `beforeEnter()`, `afterEnter()`, `afterFirstEnter()`, `afterExit()`
 
 Functions that run when the player enters or exits a room. Note that the TRANSIT template uses the "beforeEnter" attribute; if you want to add this to a location that uses that template you will need to copy-and-paste the code from the template to your custom function.
 
