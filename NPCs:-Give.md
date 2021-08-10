@@ -18,7 +18,6 @@ It is an example for a carrot-obsessed rabbit called Lara. She will grudgingly a
       f:function() { 
         msg("'A knife?' says Lara. 'I guess I could use that... for something?'")
         w.knife.loc = this.name
-        return true
       }
     },
     {
@@ -28,7 +27,6 @@ It is an example for a carrot-obsessed rabbit called Lara. She will grudgingly a
       f:function(options) { 
         msg("'A carrot!' says Lara with delight, before stuffing it in her mouth. 'So, do you have any more?'")
         delete options.item.loc
-        return true
       }
     },
   ],
@@ -43,7 +41,6 @@ The second example is for a character who will accept anything, but has a specia
       f:function() { 
         msg("'Oh!' says Kyle. 'Is this a book?'")
         w.book.loc = this.name
-        return true
       }
     },
     {
@@ -51,7 +48,6 @@ The second example is for a character who will accept anything, but has a specia
       f:function(options) { 
         msg("{multi}Done.", options)
         options.item.loc = this.name
-        return true
       }
     },
   ],
@@ -67,3 +63,11 @@ npc|The receiver
 toLoc|The receiver's name
 fromLoc|The giver's name
 
+
+### Alternatively...
+
+You can also code your own give function for each character, by giving him his own "handleGiveTo". Note that this is an attribute of the character receiving the item, and will be passed a dictionary with the attributes described above.
+
+It is up to you to check the giver has the item, is willing and able to hand it over, and to handle the receiver dealing with it.
+
+It should return a Boolean indicating success or failure.
