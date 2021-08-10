@@ -209,6 +209,7 @@ To handle a menu, you must first set `test.menuResponseNumber` to the number of 
 
 # Notes
 
+_If you move items around to prepare for a test, you may need to force Quest to update the world, so the scoping gets recalculated. Call `world.update()` before running your tests._
 
 ### What Not To Test
 
