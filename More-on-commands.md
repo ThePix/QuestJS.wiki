@@ -89,3 +89,12 @@ parser.specialText.adverb = {
   },
 }
 ```
+
+
+### Count
+
+You can set "count" to `true` for a command, and Quest will track how often that command is used on an item (whether successful or not) - as long as the command uses the default "script".
+
+The count will be added as an attribute with the standard name with "_count" added. The EXAMINE command has this set, and as that uses the attribute "examine", the count is stored in "examine_count".
+
+Note that the attribute is only added when used, so is initially `undefined`.
