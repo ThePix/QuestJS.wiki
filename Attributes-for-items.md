@@ -192,6 +192,10 @@ Some templates (such as ROPE) use `examineAddendum()` to automatically append th
   },
 ```
 
+### `examine_count`
+
+Counts the number of times the item has been examined. Note that if the item has never been examined, this will not exist (be `undefined`).
+
 ### `parserPriority`
 
 If the parser cannot decide if the user is referring to a number of different items, the disambiguation menu is displayed. Sometimes we can guess in advance, and you can use this attribute to encourage or discourage the parser to pick this item when decided what the user is referring to. Use a positive value to have the parser tend towards this item (perhaps 10) and a negative to indicate it should tend not to (say -10).
