@@ -226,6 +226,17 @@ This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 The Quest 5 format is also supported for "here".
 
 
+### roomSet
+
+You can create a set of rooms using the [ROOM_SET](preventing the drunk from getting drunk in the first place!) template. This directive will then print text according to the order the rooms in the set are entered.
+
+This example is for the "desc" attribute of a location in a set. If this room is he first of the set to be entered, the user will see the first text every time the room is entered. If this is the second to be entered, the user will see the second, etc. In this case, if this is the fourth or later room, no text will be seen from the text processor.
+
+```
+{roomSet:When you enter the corridor, you are blown away by the amazing ceiling:This part of the corridor is like the other:More of he same corridor}. It continues south, and there is a door north.
+```
+
+
 ### money
 
 Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the object's selling price is used if held by the player, or the buying price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used (if no price is set you will get an error message). If the object is the player, the player's "money" attribute is used.
