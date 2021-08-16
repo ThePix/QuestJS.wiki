@@ -1,6 +1,6 @@
 A toolbar is a strip across the top of the page. It can be used to note the game status on the left, the current room in the middle and display buttons on the right.
 
-To add a toolbar, just add a `settings.toolbar` entry to your settins.js file. This should be a dictionary, containing up to three components.
+To add a toolbar, just add a `settings.toolbar` entry to your settings.js file. This should be a dictionary, containing up to three components.
 
 ```
 settings.toolbar = {
