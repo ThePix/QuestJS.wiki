@@ -4,7 +4,7 @@ The second is the "settings.js" file, which controls whether the various element
 
 For options for the main pane, see [here](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen)).
 
-### Side Pane
+### Options
 
 ```javascript
 settings.panes = 'left'
