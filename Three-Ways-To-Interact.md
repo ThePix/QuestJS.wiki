@@ -12,11 +12,15 @@ The command bar is the traditional input method for interactive fiction. It offe
 
 However, if you decide to turn off the command bar, you need to address the limitations of hyperlinks and the game panes. By default, they can only handle moving the player to another room and simple VERB OBJECT commands. How will the player do stings like SAVE, PUT BALL IN SACK and ATTACK ORC WITH FIREBALL?
 
+
 ### Game panes
 
 Quest supports a series of panes in a vertical panel to the right or left of the main text. They give a very different feel to a game. Firstly nothing is hidden. The compass also gives a quick indication of what exits are available, the inventory lists tell the player exactly what objects can be used at any moment.
 
-Secondly - if there is no text input - the player is restricted to just a handful of possible actions at any moment. On the plus side, this makes game creation easier, but you 
+Secondly - if there is no text input - the player is restricted to just a handful of possible actions at any moment. On the plus side, this makes game creation easier.
+
+For more on how to create a Quest 6 game when the player interacts through the game panes and not the text input, see [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line).
+
 
 ### Hyperlinks
 
