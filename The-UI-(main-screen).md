@@ -2,7 +2,7 @@ You can customise the UI in two places. The first is the CSS file in your game f
 
 The second is the "settings.js" file, which controls whether the various elements are displayed and the actual text that will appear there (and other things unrelated to the interface). Other options in the "settings.js" file are discussed [here](Settings).
 
-For options for the side panes, see [here]().
+For options for the side panes, see [here](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes)).
 
 
 ### Options
