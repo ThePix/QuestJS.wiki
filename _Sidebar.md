@@ -95,30 +95,24 @@
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience)
 * [Three Ways To Interact](https://github.com/ThePix/QuestJS/wiki/Three-Ways-To-Interact)
-
 * [User Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
 * [Character Creation](Character-Creation)
 * [Other example dialogs](https://github.com/ThePix/QuestJS/wiki/Dialog-examples)
-
 * [Printing Text Functions](Printing-Text)
 * [Special Text Effects](Special-Text-Effects)
 * [Output effects (including pausing)](https://github.com/ThePix/QuestJS/wiki/Output-effects-(including-pausing))
 * [UI (main screen)](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen))
-
 * [The UI (side panes](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes))
 * [Verb-orientated](Verb-orientated-side-pane)
 * [Buttons, buttons, buttons](https://github.com/ThePix/QuestJS/wiki/Buttons,-buttons,-buttons)
 * [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
-
 * [Destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
 * [Hyperlinks](https://github.com/ThePix/QuestJS/wiki/Hyperlinks)
 * [Responsive games](https://github.com/ThePix/QuestJS/wiki/Responsive-Games)
 * [Styling with CSS](Styling)
-
 * [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
 * [Youtube Video](https://gist.github.com/KVonGit/7934e8a7a6ac26fd7edcd6dda7f0bc04) (Contribution by KV)
-
 * [Toolbar](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar) (status bar across the top)
 * [Custom UI Elements](https://github.com/ThePix/QuestJS/wiki/Custom-UI-Elements)
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
