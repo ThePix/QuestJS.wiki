@@ -79,6 +79,11 @@ Will get the named object. If the name variable is actually an object itself, ju
 This is useful for functions that could be sent an object or the name of an object.
 
 
+### util.clamp(num, min, max)
+
+Returns the given number, num, but restricted to lie between min and max; i.e., if number is less than min, then min will be returned instead.
+
+
 # Scope functions
 
 ### function scopeReachable
