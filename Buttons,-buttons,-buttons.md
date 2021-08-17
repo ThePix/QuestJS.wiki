@@ -61,7 +61,7 @@ settings.updateCustomUI = function() {
 
 If you prefer to list the destinations, rather than the directions, you can change the line `s += ex.dir` to `s += ex.name`, but I would advise doing so only if the command line is disabled, because typing the destination will not work.
 
-In code.js
+### In code.js
 
 Lastly, we just need to replace the default function in `io` that creates the HTML for each item.
 
