@@ -2,7 +2,7 @@ So you want a character creation screen...
 
 This is not trivial, and the main complication is that you will need to work with HTML to display all the controls you want. If you are familiar with HTML controls, that will be a big help.
 
-Quest 6 has a built-in dialogue that will appear if `settings.startingDialogEnabled` is set to `true`... It just will not doing anything.
+Quest 6 has a built-in dialogue that will appear if `settings.startingDialogEnabled` is set to `true`... It just will not do anything.
 
 We will do a simple dialog just asking for name, sex and background, but really the sky is the limit here. Just be aware that players may be put off if it is too complicated. Consider whether shoe size really matters...
 
@@ -32,8 +32,8 @@ The fourth, `settings.startingDialogHtml` is the HTML code for all the widgets a
 ```javascript
 settings.startingDialogHtml = '<p>Name: <input id="namefield" type="text" value="Zoxx" /></p>'
 settings.startingDialogHtml += '<p>Male: <input type="radio" id="male" name="sex" value="male">&nbsp;&nbsp;&nbsp;&nbsp;'
-settings.startingDialogHtml += 'Female<input type="radio" id="female" name="sex" value="female" checked></p>'
-settings.startingDialogHtml += '<p>Job:<select id="job"><option value="fighter">Fighter</option><option value="wizard">Wizard</option></select></p>'
+settings.startingDialogHtml += 'Female: <input type="radio" id="female" name="sex" value="female" checked></p>'
+settings.startingDialogHtml += '<p>Job: <select id="job"><option value="fighter">Fighter</option><option value="wizard">Wizard</option></select></p>'
 ```
 
 The last three settings are functions that run at certain times. `settings.startingDialogOnClick` will run when the player clicks the okay button, so needs to get the data from the form, and apply it to your game. `settings.startingDialogInit` is optional; if present is will run when the dialogue is set up.
@@ -44,11 +44,10 @@ Here is an example of `settings.startingDialogOnClick` that will collect the dat
 
 ```javascript
 settings.startingDialogOnClick = function() {
-  const p = game.player
-  p.class = document.querySelector("#job").value
-  p.isFemale = document.querySelector("#female").checked
-  p.alias = document.querySelector("#namefield").value
-}        
+  player.class = document.querySelector("#job").value
+  player.isFemale = document.querySelector("#female").checked
+  player.alias = document.querySelector("#namefield").value
+}
 ```
 
 One useful thing to do in `settings.startingDialogInit` is to move the focus to the first field.
@@ -61,70 +60,80 @@ settings.startingDialogInit = function() {
 
 ### Add a slider
 
-_NOTE: This does not work. Looking for a non-jQuery solution_
+For number input, a slider can be a good way to ensure it is in a specific range. We will add one that allows the user to choose the percentage magic as opposed to combat.
 
-There is no built-in slider in HTML, but there is in JQuery, and Quest 6 has a function to sort out most of it for you. You need to put in a DIV element in the HTML where the slider is to be, with an id. This example two are added, "magic" and "job".
+These lines needs to be inserted after the other `settings.startingDialogHtml +=` lines. The first adds the control, the second line informa the user of the values.
 
 ```
-<div id="magic"/>
-<div id="job"/>
+settings.startingDialogHtml += '<p>Magic vs combat: <input type="range" id="magic" name="magic" value="50" min="0" max="100" oninput="settings.updateMagic()"></p>'
+settings.startingDialogHtml += '<p>Magic: <span id="sliderMagic">50</span> Combat: <span id="sliderCombat">50</span></p>'
 ```
 
-Then in `settings.startingDialogInit` call `io.addSlider` to add the actual slider. The "magic" slider is for a number, from 0 to 100. The "job" slider is for set values, as listed in the array. The first parameter is the ID you gave the DIV.
+Rather than change `settings.startingDialogOnClick`, we will have the values updated on the fly, so they can be displayed on screen. I am adding this to settings just to keep all this together; the name was determined by the "oninput" HTML attribute used above.
 
 ```javascript
-settings.startingDialogInit = function() {
-  io.addSlider('magic', 100)
-  io.addSlider('job', ['Alchemist', 'Ranger', 'Bard', 'Spirit warrior', 'Shaman'])
-  $('#namefield').focus()
+settings.updateMagic = function() {
+  player.magic = parseInt(document.querySelector("#magic").value)
+  player.combat = 100 - player.magic
+  document.querySelector('#sliderMagic').innerHTML = player.magic
+  document.querySelector('#sliderCombat').innerHTML = player.combat
 }
 ```
 
-Your `settings.startingDialogOnClick` might look like this. Note that "magic" is set to the number, whilst "job" is set to the associated string.
+### Add a point-buy system
+
+Many RPGs allow the user to distribute points among skills, or whatever, up to a limit. First we set it up, saying how many points there are to spend, and what they can be spent on. This needs to go before the `settings.startingDialogHtml +=` lines.
 
 ```javascript
-settings.startingDialogOnClick = function() {
-  const p = game.player
-  p.alias = $("#namefield").val()
-  p.magic = $('#magic-slider').slider('value')
-  p.job = settings.sliders.job.values[$('#job-slider').slider('value')]
+settings.maxPoints = 10
+settings.skills = [
+  "Athletics",
+  "Lore",
+  "Manipulation",
+  "Subterfuge",
+]
+```
+
+Then we add the HTML, so this needs to go with yous existing `settings.startingDialogHtml +=` lines, depending on where you want it to appear.
+
+```javascript
+settings.startingDialogHtml += '<table>'
+for (const s of settings.skills) {
+  settings.startingDialogHtml += '<tr><td>' + s + '</td><td id="points-' + s + '">0</td><td>'
+  settings.startingDialogHtml += '<input type="button" value="-" onclick="settings.pointsAdjust(\'' + s + '\', false)" />'
+  settings.startingDialogHtml += '<input type="button" value="+" onclick="settings.pointsAdjust(\'' + s + '\', true)" />'
+  settings.startingDialogHtml += '</td></tr>'
+}
+settings.startingDialogHtml += '<tr><td>Total</td><td id="points-total">0/' + settings.maxPoints + '</td><td>'
+settings.startingDialogHtml += '</td></tr>'
+settings.startingDialogHtml += '</table>'
+```
+
+Then we need a new function to respond to the button clicks.
+
+```javascript
+settings.pointsAdjust = function(skill, up) {
+  if (player[skill] === undefined) {
+    for (const s of settings.skills) player[s] = 0
+  }
+  let n = 0
+  for (const s of settings.skills) n += player[s]
+
+  if (up && n < settings.maxPoints) {
+    player[skill]++
+    n++
+  }
+  if (!up && player[skill] > 0) {
+    player[skill]--
+    n--
+  }
+
+  document.querySelector('#points-' + skill).innerHTML = player[skill]
+  document.querySelector('#points-total').innerHTML = n + '/' + settings.maxPoints
 }
 ```
 
-The default is for the slider to have the name and value above the widget, and the value will update as the player moves the control. However, you can change the text yourself by adding a function to `io.addSlider`.
-
-In this example, the "magic" slider above is modified so as "magic" is raised, "combat" is lowered, making the player decide which will be sacrificed.
-
-```javascript
-  io.addSlider('magic', 100, function(value) {
-    $('#magic-text').html('Magic: ' + value + ', Combat: ' + (100 - value))
-  })
-```
-
-What if we want several sliders that interact? Well that will get complicated, but here is a starting point. The player can set "magic" and "combat" from sliders; "wealth" is derived from that. First, we need an extra bit of HTML where the "wealth" will get displayed.
-
-```javascript
-settings.startingDialogHtml += '<div id="magic"/>'
-settings.startingDialogHtml += '<div id="combat"/>'
-settings.startingDialogHtml += '<div id="wealth"><p id="wealth-text"/></div>'
-```
-
-Then we set up the sliders (none for wealth). The values need to be saved somewhere, so "magic" can get the value of "combat" and vice versa, and the easiest way is to set the values on the player object.
-
-```javascript
-  io.addSlider('magic', 100, function(value) {
-    game.player.magic = value
-    const wealth = 200 - game.player.magic - game.player.combat
-    $('#magic-text').html('Magic: ' + value)
-    $('#wealth-text').html('Wealth: ' + wealth)
-  })
-  io.addSlider('combat', 100, function(value) {
-    game.player.combat = value
-    const wealth = 200 - game.player.magic - game.player.combat
-    $('#combat-text').html('Combat: ' + value)
-    $('#wealth-text').html('Wealth: ' + wealth)
-  })
-```
+As with the slider, the player attributes are updated on the fly, so no need to change `settings.startingDialogOnClick`
 
 
 # Delayed Dialogue
