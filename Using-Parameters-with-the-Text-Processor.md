@@ -30,12 +30,12 @@ Most of these will not be applicable most of the time. Only "char" will be prese
 The simplest way to use parameters is just to access them via the `show` directive. You can either provide a string, which is used as is; or an object together with an attribute name, to have the attribute inserted.
 
 ```javascript
-  msg("Here is some {param:my_text}.", {my_text:"interesting text"});
+  msg("Here is some {show:my_text}.", {my_text:"interesting text"});
   -> Here is some interesting text.
-  msg("Here is a {param:item:alias}.", {item:w.coin});
+  msg("Here is a {show:item:alias}.", {item:w.coin});
   -> Here is a gold coin.
   // can also be used without parameters!
-  msg("Here is a {param:coin:alias}.");
+  msg("Here is a {show:coin:alias}.");
   -> Here is a gold coin.
 ```
 
@@ -48,8 +48,8 @@ This rather contrived example is taken from the unit tests:
 ```javascript
   w.book.func1 = function() { return "test1" }
   w.book.func2 = function(options) { return "It is " + options.char.alias + " reading the book." }
-  msg("Simple text: p2={param:item:func1}", {item:w.book})
-  msg("Simple text: p2={param:item:func2}", {item:w.book, char:w.Kyle})
+  msg("Simple text: p2={show:item:func1}", {item:w.book})
+  msg("Simple text: p2={show:item:func2}", {item:w.book, char:w.Kyle})
 
 ->
 Simple text: p2=test1
@@ -59,6 +59,7 @@ Simple text: p2=It is Kyle reading the book.
 If you want to display a number, you might want to look at the `number` or `ordinal` directives.
 
 _Note that `show` can also be used to display object values, as discussed [here](https://github.com/ThePix/QuestJS/wiki/Controlling-text-with-the-text-processor#show). It will try to match an object in the parameters first, before looking for one in the game world._
+
 
 ### Other directives
 
@@ -71,17 +72,13 @@ msg("{nm:item:the:true} is {$:item}", {item:w.carrot})
 
 ### nm and nms
 
-To print the name of an object (i.e., what it is called, its alias, rather than the "name" attribute), use the `nm` directive. Behind the scenes this uses the `getName` function in lang-en.js (so it is language neutral), and you can specify if "the" or "a" should be prepended as required. You can add `true` as a further parameter to have it capitalised, as in the third and fourth examples.
+To print the name of an object (i.e., what it is called, its alias, rather than the "name" attribute), use the `nm` directive. Behind the scenes this uses the `getName` function in lang-en.js (so it is language neutral), and you can specify if "the" or "a" should be prepended as required. You can add `true` as a further parameter to have it capitalised.
 
 ```javascript
-  msg("Here is {nv:item:the}.", {item:"Kyle"});
+  msg("Here is {nm:item:the}.", {item:"Kyle"});
   -> Here is Kyle.
-  msg("Here is {nv:item:the}.", {item:"umbrella"});
+  msg("Here is {nm:item:the}.", {item:"umbrella"});
   -> Here is the umbrella.
-  msg("{nv:item:a:true}.", {item:"Kyle"});
-  -> Kyle is here.
-  msg("{nv:item:a:true}.", {item:"umbrella"});
-  -> An umbrella is here.
 ```
 
 To get the possessive form, use `nms`. This will append `'s` to the name, or replace it with "your" or "my" if appropriate.
