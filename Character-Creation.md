@@ -136,6 +136,104 @@ settings.pointsAdjust = function(skill, up) {
 As with the slider, the player attributes are updated on the fly, so no need to change `settings.startingDialogOnClick`
 
 
+### All Together Now...
+
+Here is our final code.
+
+```javascript
+
+settings.startingDialogEnabled  = true;
+
+settings.maxPoints = 10
+settings.skills = [
+  "Athletics",
+  "Lore",
+  "Manipulation",
+  "Subterfuge",
+]
+settings.professions = [
+  {name:"Farm hand", bonus:"strength"},
+  {name:"Scribe", bonus:"intelligence"},
+  {name:"Exotic dancer", bonus:"agility"},
+  {name:"Merchant", bonus:"charisma"},
+]
+
+settings.startingDialogTitle = "Who are you?"
+settings.startingDialogWidth = 500
+settings.startingDialogHeight = 480
+settings.startingDialogButton = 'OK'
+
+settings.startingDialogHtml = '<p>Name: <input id="namefield" type="text" value="Zoxx" /></p>'
+
+settings.startingDialogHtml += '<p>Male: <input type="radio" id="male" name="sex" value="male">&nbsp;&nbsp;&nbsp;&nbsp;'
+settings.startingDialogHtml += 'Female<input type="radio" id="female" name="sex" value="female" checked></p>'
+
+settings.startingDialogHtml += '<p>Background: <select id="job">'
+for (const s of settings.professions) {
+  settings.startingDialogHtml += '<option value="' + s.name + '">' + s.name + '</option>'
+}
+settings.startingDialogHtml += '</select></p>'
+
+settings.startingDialogHtml += '<p>Magic vs combat: <input type="range" id="magic" name="magic" value="50" min="0" max="100" oninput="settings.updateMagic()"></p>'
+settings.startingDialogHtml += '<p>Magic: <span id="sliderMagic">50</span> Combat: <span id="sliderCombat">50</span></p>'
+
+settings.startingDialogHtml += '<table>'
+for (const s of settings.skills) {
+  settings.startingDialogHtml += '<tr><td>' + s + '</td><td id="points-' + s + '">0</td><td>'
+  settings.startingDialogHtml += '<input type="button" value="-" onclick="settings.pointsAdjust(\'' + s + '\', false)" />'
+  settings.startingDialogHtml += '<input type="button" value="+" onclick="settings.pointsAdjust(\'' + s + '\', true)" />'
+  settings.startingDialogHtml += '</td></tr>'
+}
+settings.startingDialogHtml += '<tr><td>Total</td><td id="points-total">0/' + settings.maxPoints + '</td><td>'
+settings.startingDialogHtml += '</td></tr>'
+settings.startingDialogHtml += '</table>'
+
+
+settings.pointsAdjust = function(skill, up) {
+  if (player[skill] === undefined) {
+    for (const s of settings.skills) player[s] = 0
+  }
+  let n = 0
+  for (const s of settings.skills) n += player[s]
+
+  if (up && n < settings.maxPoints) {
+    player[skill]++
+    n++
+  }
+  if (!up && player[skill] > 0) {
+    player[skill]--
+    n--
+  }
+
+  document.querySelector('#points-' + skill).innerHTML = player[skill]
+  document.querySelector('#points-total').innerHTML = n + '/' + settings.maxPoints
+}
+
+settings.updateMagic = function() {
+  player.magic = parseInt(document.querySelector("#magic").value)
+  player.combat = 100 - player.magic
+  document.querySelector('#sliderMagic').innerHTML = player.magic
+  document.querySelector('#sliderCombat').innerHTML = player.combat
+}
+
+settings.startingDialogOnClick = function() {
+  player.class = document.querySelector("#job").value
+  player.isFemale = document.querySelector("#female").checked
+  player.setAlias(document.querySelector("#namefield").value)
+}
+settings.startingDialogInit = function() {
+  document.querySelector('#namefield').focus()
+}
+settings.startingDialogAlt = function() {
+  for (const s of settings.skills) player[s] = Math.floor(settings.maxPoints / settings.skills.length)
+  player.magic = 50
+  player.combat = 50
+  player.class = 'Merchant'
+  player.setAlias('Zoxx')
+}
+```
+
+
 # Delayed Dialogue
 
 By default, the dialogue will display immediately. You might want to delay it until you have set the scene. This is handled a little differently.
