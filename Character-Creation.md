@@ -1,5 +1,7 @@
 So you want a character creation screen...
 
+![cc_diag](https://user-images.githubusercontent.com/9852110/129709093-8933c0bd-a871-45f5-9bb7-3d5a97e59641.png)
+
 This is not trivial, and the main complication is that you will need to work with HTML to display all the controls you want. If you are familiar with HTML controls, that will be a big help.
 
 Quest 6 has a built-in dialogue that will appear if `settings.startingDialogEnabled` is set to `true`... It just will not do anything.
@@ -138,7 +140,7 @@ As with the slider, the player attributes are updated on the fly, so no need to 
 
 ### All Together Now...
 
-Here is our final code.
+Here is our final code, to get the dialog seen in the image at the top.
 
 ```javascript
 
