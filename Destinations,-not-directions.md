@@ -18,11 +18,12 @@ settings.setup = function() {
 
 settings.updateCustomUI = function() {
   let html = ''
-  for (const ex of currentLocation.getExits({excludeLocked:true})) {
+  for (const ex of currentLocation.dests) {
     const dest = w[ex.name]
-    html += '<div style="margin-bottom: 10px;"><p class="item" onclick="runCmd(\'' + ex.dir + '\')">' + dest.headingAlias + '</p></div>'
+    html += '<div style="margin-bottom: 10px;"><p class="item" onclick="runCmd(\'go to ' + ex.name + '\')">' + dest.headingAlias + '</p></div>'
   }
-  $('#directions').html(html)
+  const el = document.querySelector('#directions')
+  if (el) el.innerHTML = html
 }
 ```
 
@@ -37,7 +38,7 @@ Locations need to be set up differently because we now have a list of destinatio
 
 This example has three possible destinations one of which has extra attributes - just like a normal exit.
 
-```
+```javascript
 createRoom("kitchen", {
   desc:'A clean room, a clock hanging on the wall. There is a sink in the corner.',
   dirAlias:'the kitchen',
