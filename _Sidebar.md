@@ -101,6 +101,7 @@
 * [The UI](The-UI)
 * [Verb-orientated](Verb-orientated-side-pane)
 * [Destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
+* [Buttons in the side pane](https://github.com/ThePix/QuestJS/wiki/Buttons,-buttons,-buttons)
 * [Styling with CSS](Styling)
 * [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
 * [Toolbar](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar) (status bar across the top)
