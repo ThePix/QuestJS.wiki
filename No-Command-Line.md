@@ -1,6 +1,6 @@
 A big decision when creating a text adventure is whether the player will type commands into the command bar to interact with the world or will use the list of items and the compass rose in the side panes. It is important because it does not just affect how your game looks but also how you create it.
 
-This page is not in anyway saying whether you should or should not disable text input. It very much depends on you and your game. What it is saying is that there are some significant differences between the two.
+This page is not in anyway saying whether you should or should not disable text input - it very much depends on you and your game. If you are considering it, here are some things to think about.
 
 
 # Game play considerations
@@ -12,12 +12,12 @@ Inputting text via the command bar is the traditional input method for interacti
 
 ### No Text Input
 
-I am going to assume a game with all interactions going through the side panes; no text input or hyperlinks (if you want hyperlinks, see [here](https://github.com/ThePix/QuestJS/wiki/Hyperlinks)).
+_I am going to assume a game with all interactions going through the side panes; no text input or hyperlinks (if you want hyperlinks, see [here](https://github.com/ThePix/QuestJS/wiki/Hyperlinks))._
 
 If you decide to turn off the command bar, you need to address the limitations of the game panes. There are two parts: the compass rose with a built-in set of commands (going in 12 directions plus LOOK, HELP and WAIT); and the inventories.
 
 
-### Commands without item
+### Commands without items
 
 The simple way to deal with this is to attach the command to an item. The player cannot do SLEEP, instead he will need to find a bed, and select the "Sleep" verb from that.
 
@@ -51,13 +51,14 @@ _What do I have to do with this cartridge? Well, if I look at the verbs, one is 
 
 On the plus side, this is a solution to the "guess the verb" problem.
 
+
 # Coding issues
 
-###
+### Turning off the text input
 
-Turning off the text input. Thois is readily done by setting `settings.textInput` to `false`. However, there are some debugging commands you might still want to use, so you might actually want to keep the text input during the development. I therefore recommend setting it to be true when "playMode" is "dev" and not otherwise.
+This is readily done by setting `settings.textInput` to `false`. However, there are some debugging commands you might still want to use, so you might actually want to keep the text input during the development. I therefore recommend setting it to be true when "playMode" is "dev" and not otherwise.
 
-```
+```javascript
 settings.textInput = settings.playMode === 'dev'
 ```
 
@@ -70,7 +71,7 @@ However, for better control, you might want to look at the "verbFunction". This 
 
 Let us suppose we have an NPC, and we are tracking his state with the "state" attribute. At some point, the NPC is injured, and his state become 4. Thereafter it makes no sense to offer a TALK TO verb, so if the state is over 3 we remove the last entry in the list, using `pop`. However, the player may want to try first aid, so instead we add an ASSIST verb.
 
-```
+```javascript
   verbFunction:function(list) {
     if (this.state > 3) list.pop()
     if (this.state === 4) list.push("Assist")
@@ -85,7 +86,7 @@ Remember that you may want the verbs to depend on whether the item is held or no
 
 It is likely that the commands Quest needs to understand are going to be a bit different. I mentioned SLEEP before; if we do that with the bed item, then the command the parser will see is SLEEP BED. There are likely to be a lot of odd commands like this that you will need to implement. On the plus side, because you know the player will not be able to try SLEEP LAMP or SLEEP DOG, the implementation is easier than normal. In fact, we can put all the new commands in an arrange, and use the array to create almost the same command for every one.
 
-```
+```javascript
 const newCmds = [
   { name:'Press button' },
   { name:'Assign crew' },
@@ -115,7 +116,7 @@ Sometimes items the player can interact with are mentioned in the room descripti
 
 This can be done with a simple setting:
 
-```
+```javascript
 settings.sceneryInSidePane = true
 ```
 
@@ -125,6 +126,46 @@ There are various options for handling chatting to NPCs, some work better with n
 
 I like to do this for dynamic conversations, as it puts the options by the side pane, where all other interactions are.
 
-```
+```javascript
 settings.funcForDynamicConv = 'showMenuDiag'
+```
+
+
+### Save and Load
+
+How will the user indicate she wishes to save or load the game?
+
+A relatively simple approach is a save button, and then, when the game starts, have it check if there is a saved game, and if there is, ask the user if she wants to load it.
+
+This code will do the loading part.
+
+```javascript
+settings.saveGameName = 'savegame'
+settings.setup = function() {
+  if (!saveLoad.testExistsGame(settings.saveGameName)) return
+  
+  showMenuDiag({
+    title:'Load saved game?', 
+    text:'I cannot help noticing you have a game saved. Would you like to load your saved game, rather than start again?'
+  }, ['Yes, load the saved game', 'No, start again'], function(result) {
+  log('here')
+    if (result === 'Yes, load the saved game') {
+      saveLoad.loadGame(settings.saveGameName)
+    }
+  }, 'alert-dialog');  
+}
+```
+
+How you do the save button depends on where you want it, but for a button in the toolbar, it might look like this:
+
+```javascript
+settings.toolbar = {
+  content:function() { return 'Hitpoints: ' + game.player.hitpoints },
+  roomdisplay: true,
+  buttons:[
+    { title: "About", icon: "fa-info", cmd: "about" },
+    { title: "Dark mode", icon: "fa-moon", cmd: "dark" },
+    { title: "Save", icon: "fa-save", cmd: "save " + settings.saveGameName + " ow" },
+  ],
+}
 ```
