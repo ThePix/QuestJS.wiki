@@ -95,6 +95,7 @@
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience)
 * [Three Ways To Interact](https://github.com/ThePix/QuestJS/wiki/Three-Ways-To-Interact)
+* [No Command Line](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
 * [User Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
 * [Character Creation](Character-Creation)
 * [Other example dialogs](https://github.com/ThePix/QuestJS/wiki/Dialog-examples)
