@@ -82,3 +82,47 @@ io.getItemHtml = function(item, loc, isSubItem, highlight) {
 }
 ```
 
+### In style.css
+
+You also need some CSS styling. If you do not already have a CSS file in your game, create a new file, "style.css" in the game folder, and add this line to settings.js.
+
+```javascript
+settings.styleFile = 'style'
+```
+
+If you do have a CSS file, just add this to it.
+
+```css
+.side-panes {
+  width: 300px;
+}
+
+
+.item-class {
+  padding: 3px;
+  margin-top: 1em ;
+  margin-bottom: 1em ;
+  line-height: 2em;
+}
+
+.item-name {
+  font-style: italic;
+  padding-right: 5px;
+}
+
+.item-nothing {
+  font-style: italic;
+  padding: 3px;
+  line-height: 2em;
+}
+
+.item-action-button {
+  cursor: pointer;
+  color:white;
+  background-color:black;
+  border-radius: 3px;
+  padding: 3px;
+}
+```
+
+You should play around with this to get it to your like, but this is a good starting point.
