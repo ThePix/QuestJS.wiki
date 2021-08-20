@@ -28,7 +28,7 @@ Furniture does not record who is on it; it is done with the characters. The char
 
 ### Restrictions and reactions
 
-Before furniture is used, its "testPostureOn" will be called; if successful "afterPostureOn" is called. More [here](https://github.com/ThePix/QuestJS/wiki/Restrictions-and-Reactions).
+Before furniture is used, its "testPostureOn" will be called; if successful "afterPostureOn" is called. More [here](https://github.com/ThePix/QuestJS/wiki/Restrictions,-Messages-and-Reactions#restrictions-when-an-item-is-manipulated).
 
 
 ### Other postures
