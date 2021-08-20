@@ -36,13 +36,19 @@ Note that menu options start at zero.
 
 ### Recording
 
-To record a set of commands, use the transcript system, but set it to "walk".
+To record a set of commands, use the transcript system.
 
-```
-settings.transcript = 'walk'
-```
+Start recording with SCRIPT ON, and stop with SCRIPT OFF. To see the transcript, do SCRIPT WALK; the code will appear in a new tab. Copy-and-paste into your code, and modify as required (it defaults to "recorded" as a name).
 
-Start recording with SCRIPT ON, and stop with SCRIPT OFF. To see the transcript, do SCRIPT SHOW, or just press [Ctrl]-[Enter]. Copy-and-paste into your code, and modify as required (it defaults to "recorded" as a name).
+Note that unlike the normal transcript, the walk-though transcript is reset by SCRIPT ON, is not affected by TRANSCRIPT CLEAR and is not saved to localStorage, so will be lost when you reload the page or navigate elsewhere.
+
+If you have disable the command line, use these commands in the developer console:
+
+```javascript
+saveLoad.transcriptStart()
+saveLoad.transcriptEnd()
+saveLoad.transcriptWalk()
+```
 
 
 ### Shortcuts
@@ -83,7 +89,7 @@ const walkthroughs = {
     "turn on torch",
     "down",
     "turn on light",
-   /*  */
+    /*  */
   ]
 }
 ```
@@ -118,7 +124,7 @@ const walkthroughs = {
 }
 ```
 
-The "script on" after that means that we are automatically recording a transcript afterwards. If you have also set `settings.transcript = 'walk'`, when you complete a section, you can quickly do [ctrl][enter] to bring up the trascipt, paste the new lines into your existing walk-through, and move on to the next bit of the game.
+The "script on" after that means that we are automatically recording a transcript afterwards. When you complete a section, you can quickly do SCRIPT WALK to bring up the transcript, paste the new lines into your existing walk-through, and move on to the next bit of the game.
 
 
 ### Highlighting
