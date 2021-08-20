@@ -114,3 +114,9 @@ As discussed, Quest expects an array that starts with a string to only contain s
 > Error encountered with attribute "onGoActionList": Found type "object" in array - should be only strings.
 
 You need to either ensure the array only has strings, or, if it never changes, you can set it to be ignored by save/load by using "saveLoadExcludedAtts" as described earlier.
+
+# Transcripts
+
+Transcripts are also saved to localStorage, so the transcript system is also in _saveLoad.js.
+
+
