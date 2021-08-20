@@ -58,4 +58,12 @@ If you want something to happen after a pause, use the trigger function. This sh
   })
 ```
 
+### The `io.showInTab` function
+
+The function can be used to create a new tab in the browser. It should be given a string of HTML which will get inserted into the BODY element of the new tab. You can give a second attribute; this will be used as the page title.
+
+Be aware that some browsers block new tabs; in that event the user will see a message advising her of that. The user may be able to take action to allow it, and could then repeat the command.
+
+This is used by the transcript system; whether it is useful for anything else I am not sure.
+
 
