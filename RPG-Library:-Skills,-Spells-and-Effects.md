@@ -1,14 +1,19 @@
-Quest maintains a single list of all the skills, spells and effects available in the game. They are added to the game using the `skills.add` function, which takes the appropriate object. To display properly in the GUI, they need an icon attribute and a tooltip (but if there are only for monsters and NPCs or you are not using the special GUI that is not necessary).
+# Skills and Spells
 
-Note that these are not Quest 6 objects, so are handled a little differently, and that this means they do not get saved, so do not change their attributes during play.
+A skill here is a special action a character could do, probably in combat. Attacking with a sword would be a simple example, but it could be: evading an attack; attacking two foes at once; making a limited attack to give a bonus next round; making a precise attack, with a higher chance to hit, but lower damage; etc.
 
-The practical difference between the three is:
+In the game world, a skill is very different to a spell, but mechanically they are very similar, and Quest handles them almost the same.
+
+They are added to the game using the `skills.add` function, which takes the appropriate object. To display properly in the GUI, they need an icon attribute and a tooltip (but if there are only for monsters and NPCs or you are not using the special GUI that is not necessary).
+
+Note that these are not Quest 6 objects, so are handled a little differently, and this means they do not get saved, so you should not change their attributes during play.
+
+In fact, there are three types of spells, so we have:
 
 * **Skill:** Used with a weapon to create an attack
 * **Spell:** Used without a weapon to create an attack
 * **SpellSelf:** A special type of spell that targets the caster, and always works
 * **SpellInanimate:** A special type of spell that targets items, rather than NPCs
-* **Effect:** Something that is on-going, attached to a character or item
 
 Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
 
@@ -82,7 +87,15 @@ skills.add(new SpellSelf("Steelskin", {
 }))
 ```
 
-Some example effects. Weapons with limited ammo are handled by giving them an effect:
+# Effects
+
+An effect is a temporary condition on a character. The above skill and spells were all instant, but often a spell has an on-going effect. The Spell, in that case, has to add an effect to the target.
+
+There are broadly two approaches to effects. You can either have them do something when applied and undo it when removed, or you can have it react whilst there.
+
+Some example effects are below. The first set react whilst there - the RPG system will check for active effects, and give each a chance to modify the attack.
+
+Weapons with limited ammo are handled by giving them an effect:
 
 ```
 skills.add(new Effect("Limited ammo", {
@@ -112,35 +125,38 @@ skills.add(new Effect("Frost vulnerability", {
     if (attack.element === frost) attack.damageMultiplier *= 2
   },
 }))
+```
 
-// Effect for the Stellskin spell
-skills.add(new Effect("Steelskin effect", {
+This example shows how to combine a spell and an effect. The spell has "targetEffectName" set to `true`, so uses the effect with the same name; you can also set it to the actual name. The "incompatible" attribute means any matching effects will be removed; casting _Stoneskin_ will terminate _Steelskin_.
+
+This spell will terminate after three turns. If "targetEffectDuration" is absent, the spell will last indefintely.
+
+```
+skills.add(new SpellSelf("Stoneskin", {
+  targetEffectDescription:"Your skin becomes as hard as stone - and yet still just as flexible.",
+  targetEffectName:true,
+  targetEffectDuration:3,
+  incompatible:[/skin$/],
+}))
+skills.add(new Effect("Stoneskin", {
   modifyIncomingAttack:function(attack) {
-    attack.armourModifier += 4
+    attack.armourModifier += 2
   },
 }))
 ```
 
 
-### Attributes
+### Attributes for Skills And Spells
 
 _icon and tooltip:_ Used in the UI.
 
-_modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack with this skill or spell, or when this effect is active, before the attack is assigned to a target. For example, a skill might give a bonus to damage dealt, or an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. The source is the item or NPC this effect is attached to.
-
-_modifyIncomingAttack(attack, source):_ This function is run when a character receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`. The source is the item or NPC this effect is attached to.
-
-_targetEffect(attack, target, isPrimary, count):_ This function is run when an attack is resolved on a target. The attack has been determined to be successful and any reduction in hits applied (so the target could already be dead at this point!). `isPrimary` notes if this is a primary target, while `count` indicates which one it is (the first primary target is 0, the first secondary target is likewise 0).
-
-This can be used to apply affects to a target besides just loss of hits, such as adding an active effect.
+_modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack with this skill or spell - for example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`.
 
 _getPrimaryTargets(target):_ This function should return an array of all the primary targets. The default just returns the given target. You can use a built-in function, `rpg.getAll` or `rpg.getFoes`, or your own.
 
-_getSecondTargets(target):_ This function should return an array of all the primary targets. The default returns an empty array. You can use a built-in function, `rpg.getAll`, `rpg.getFoes`, `rpg.getAllBut` or `rpg.getFoesBut` (the third and fourth exclude the main target), or your own.
+_getSecondTargets(target):_ This function should return an array of all the secondary targets. The default returns an empty array. You can use a built-in function, `rpg.getAll`, `rpg.getFoes`, `rpg.getAllBut` or `rpg.getFoesBut` (the third and fourth exclude the main target), or your own.
 
 _onPrimaryFailure(attack):_ This function will be called for every primary target that is missed. For example, it is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
-
-_terminatingScript(item):_ This function will be called when an on-going effect terminates. It can return a string if it has anything to report.
 
 _noTarget:_ If `true`, the parser will not object if the player does not specify a target.
 
@@ -152,9 +168,21 @@ _secondaryDamage:_ The damage the skill does on a successful hit against seconda
 
 _automaticSuccess:_ A Boolean; if true the effect is automatically applied, otherwise it only applies if the attack roll is successful.
 
-_incompatibile:_ An array of regular expressions. Any activeEffects on the target that match one of these will be terminated if they match (and the effect is successful). In the above examples, casting _Stoneskin_ will cancel _Steelskin_.
-
 _primarySuccess, secondarySuccess, primaryFailure, secondaryFailure:_ Responses to give in the respective situation. You can use "target" as a text processor parameter.
 
 _statForOffensiveBonus:_ What statistic to use for the offensive bonus. Skills default to "offensiveBonus" and spells to "spellCasting".
 
+_incompatibile:_ An array of regular expressions. Any activeEffects on the target that match one of these will be terminated if they match (and the effect is successful). In the above examples, casting _Stoneskin_ will cancel _Steelskin_.
+
+_targetEffectDuration:_ The on-going effect will expire after this many turns (if absent, will last indefinitely).
+_targetEffectDescription:_ 
+_targetEffectName:_ 
+
+### Attributes for Skills And Spells
+
+_modifyOutgoingAttack(attack):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
+
+_modifyIncomingAttack(attack, target):_ This function is run when a character, target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
+
+
+_
