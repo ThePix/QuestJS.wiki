@@ -170,13 +170,15 @@ _automaticSuccess:_ A Boolean; if true the effect is automatically applied, othe
 
 _primarySuccess, secondarySuccess, primaryFailure, secondaryFailure:_ Responses to give in the respective situation. You can use "target" as a text processor parameter.
 
+_targetEffect(attack, target):_ A function that will be called if the attack hits. The default handles on-going effects, but this can be used for other things, such as to unlock all the doors for an _Unlock_ spell.
+
 _statForOffensiveBonus:_ What statistic to use for the offensive bonus. Skills default to "offensiveBonus" and spells to "spellCasting".
 
-_incompatibile:_ An array of regular expressions. Any activeEffects on the target that match one of these will be terminated if they match (and the effect is successful). In the above examples, casting _Stoneskin_ will cancel _Steelskin_.
+_incompatible:_ An array of regular expressions. Any activeEffects on the target that match one of these will be terminated if they match (and the effect is successful). In the above examples, casting _Stoneskin_ will cancel _Steelskin_.
 
-_targetEffectDuration:_ The on-going effect will expire after this many turns (if absent, will last indefinitely).
-_targetEffectDescription:_ 
-_targetEffectName:_ 
+_duration:_ The on-going effect will expire after this many turns (if absent, will last indefinitely).
+
+_targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
 
 ### Attributes for Skills And Spells
 
@@ -184,5 +186,7 @@ _modifyOutgoingAttack(attack):_ This function is run when this effect is active,
 
 _modifyIncomingAttack(attack, target):_ This function is run when a character, target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
 
+_start(target):_ Run when the effect starts, this should not print anything, but can return a string.
 
-_
+_finish(target):_ Run when the effect ends, this should not print anything, but can return a string.
+
