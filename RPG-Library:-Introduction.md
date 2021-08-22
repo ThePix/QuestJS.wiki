@@ -12,7 +12,7 @@ Use RPG_PLAYER and RPG_NPC for the player and NPCs/monsters, rather than the usu
 
 Use the WEAPON or SHIELD template. For armour, just use the WEARABLE template. More [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items).
 
-The protagonist might want to learn new skills and spells. See how [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells).
+The protagonist might want to learn new skills and spells. See how [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills,-Spells-and-Effects).
 
 Combat is handled by creating an Attack object, that gets processed by various stake-holders before being applied to the target. Details [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object).
 
