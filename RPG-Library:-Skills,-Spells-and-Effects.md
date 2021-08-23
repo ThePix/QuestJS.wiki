@@ -1,10 +1,8 @@
-# Skills and Spells
-
 A skill here is a special action a character could do, probably in combat. Attacking with a sword would be a simple example, but it could be: evading an attack; attacking two foes at once; making a limited attack to give a bonus next round; making a precise attack, with a higher chance to hit, but lower damage; etc.
 
 In the game world, a skill is very different to a spell, but mechanically they are very similar, and Quest handles them almost the same.
 
-They are added to the game using the `skills.add` function, which takes the appropriate object. To display properly in the GUI, they need an icon attribute and a tooltip (but if there are only for monsters and NPCs or you are not using the special GUI that is not necessary).
+They are added to the game using the `skills.add` function, which takes the appropriate object.
 
 Note that these are not Quest 6 objects, so are handled a little differently, and this means they do not get saved, so you should not change their attributes during play.
 
@@ -87,11 +85,11 @@ skills.add(new SpellSelf("Steelskin", {
 }))
 ```
 
-# Effects
+### Effects
 
-An effect is a temporary condition on a character. The above skill and spells were all instant, but often a spell has an on-going effect. The Spell, in that case, has to add an effect to the target.
+An _effect_ is a temporary condition on a character. The above skill and spells were all instant, but often a spell has an on-going effect. The spell, in that case, has to add an _effect_ to the target.
 
-There are broadly two approaches to effects. You can either have them do something when applied and undo it when removed, or you can have it react whilst there.
+There are broadly two approaches to effects. You can either have them do something when applied and undo it when removed, or - if it is purely combat-based - you can have it react whilst there.
 
 Some example effects are below. The first set react whilst there - the RPG system will check for active effects, and give each a chance to modify the attack.
 
@@ -129,7 +127,7 @@ skills.add(new Effect("Frost vulnerability", {
 
 This example shows how to combine a spell and an effect. The spell has "targetEffectName" set to `true`, so uses the effect with the same name; you can also set it to the actual name. The "incompatible" attribute means any matching effects will be removed; casting _Stoneskin_ will terminate _Steelskin_.
 
-This spell will terminate after three turns. If "targetEffectDuration" is absent, the spell will last indefintely.
+This spell will terminate after three turns. If "targetEffectDuration" is absent, the spell will last indefinitely.
 
 ```
 skills.add(new SpellSelf("Stoneskin", {
@@ -147,8 +145,6 @@ skills.add(new Effect("Stoneskin", {
 
 
 ### Attributes for Skills And Spells
-
-_icon and tooltip:_ Used in the UI.
 
 _modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack with this skill or spell - for example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`.
 
@@ -180,7 +176,8 @@ _duration:_ The on-going effect will expire after this many turns (if absent, wi
 
 _targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
 
-### Attributes for Skills And Spells
+
+### Attributes for Effects
 
 _modifyOutgoingAttack(attack):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
 
