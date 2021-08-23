@@ -14,7 +14,15 @@ _isHostile():_ A function that returns whether the NPC is currently hostile. The
 
 _getArmour():_ Returns the value of the "armour" attribute by default (but RPG_PLAYER does it by totally armour worn and dividing by 10).
 
-_acticeEffects_: As with items, you can give the player and NPC special effects that modify incoming and outgoing attacks. This is a list of strings.
+_activeEffects:_ As with items, you can give the player and NPC special effects that modify incoming and outgoing attacks. This is a list of strings.
+
+_health:_ The number of hits the character has. At zero, the character is dead. Quest will set a "maxHealth" attribute automatically with the same value.
+
+_offensiveBonus:_ Attacks made by this character will usually get this added to the "to hit" roll; represents how skilled the character can make an incoming attack.
+
+_defensiveBonus:_ Attacks targeting this character will usually get this taken off the "to hit" roll; represents how readily the character can dodge an incoming attack.
+
+_damage:_ For an NPC, the damage done on a successful 
 
 
 ### RPG_PLAYER
@@ -22,8 +30,28 @@ _acticeEffects_: As with items, you can give the player and NPC special effects 
 This should be used for the player rather than the normal PLAYER template. It combines PLAYER and RPG_TEMPLATE.
 
 
+```javascript
+createItem("me", RPG_PLAYER(), {
+  loc:"practice_room",
+  regex:/^(me|myself|player)$/,
+  health:100,
+  offensiveBonus:3,
+  examine:"Just a regular spell-slinging guy.",
+})
+```
+
+
 ### RPG_NPC
 
 This should be used for all NPCs (including any monsters) rather than the normal NPC template. It combines NPC and RPG_TEMPLATE, and can be sent a Boolean, `true` if female, `false` if male (but as with NPC you can override that).
 
+Here is a very simple example.
 
+```javascript
+createItem("goblin", RPG_NPC(false), {
+  loc:"practice_room",
+  damage:"d8",
+  health:40,
+  examine:"An example of a simple monster.",
+})
+```
