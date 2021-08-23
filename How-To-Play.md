@@ -64,7 +64,7 @@ Use `SILENT` to toggle sounds and music. Use `MAP` to toggle/show the map. Use `
 
 To save your progress, you can use SAVE...
 
-In Quest 6, you also need a file name, so type SAVE [filename]. By default, if you have already saved the game, you will not be permitted to save with the same filename, to prevent you accidentally saving when you meant to load. However, you can overwrite a file with the same name by using SAVE [filename] OVERWRITE or just SAVE [filename] OV.
+In Quest 6, you also need a file name, so type SAVE [filename]. By default, if you have already saved the game, you will not be permitted to save with the same filename, to prevent you accidentally saving when you meant to load. However, you can overwrite a file with the same name by using SAVE [filename] OVERWRITE or just SAVE [filename] OW.
 
 To load your game, refresh/reload the page in your browser, then type LOAD [filename]. To see a list of all your QuestJS save games, type DIR or LS. You can delete a saved file with DELETE [filename] or DEL [filename].
 
@@ -72,11 +72,11 @@ Quest 6 Games are saved on your computer in a special area for the browser calle
 
 #### Transcript
 
-The TRANSCRIPT or SCRIPT command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW of just [Ctrl]-[Enter] to display it (it will appear in a new tab; you will not lose your place in the game). To empty the file, use SCRIPT CLEAR.
+The TRANSCRIPT or SCRIPT command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW of just [Ctrl]-[Enter] to display it (it will appear in a new tab; you will not lose your place in the game). To empty the file, use SCRIPT CLEAR. You can also do SCRIPT START to both clear the old data and start recording.
 
 You can add a comment to the transcript by starting your text with an asterisk (*) - Quest will record it, but otherwise just ignore it.
 
-Everything gets saved to memory in Quest 6, and will be lost if you go to another web page or close your browser. The transcript is not saved when you save your game (but will not be lost when you load a game). If you complete the game the text input will disappear, however if you have a transcript recording, a link will be available to access it.
+If you complete the game the text input will disappear, however if you have a transcript recorded, a link will be available to access it.
 
 
 ### Accessibility
