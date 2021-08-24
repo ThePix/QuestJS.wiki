@@ -1,4 +1,4 @@
-A construction is an item that the player can make during the game. Generally, a construction has a list of items that player needs to make it, and these should be passed to the tempate as an array of item names.
+A construction is an item that the player can make during the game. Generally, a construction has a list of items that player needs to make it, and these should be passed to the template as an array of item names.
 
 ```javascript
 createItem("paper_funnel", TAKEABLE(), CONSTRUCTION(["sheet_of_paper"]), {
@@ -6,7 +6,7 @@ createItem("paper_funnel", TAKEABLE(), CONSTRUCTION(["sheet_of_paper"]), {
 })
 ```
 
-Here is another example. There is no list of components, but a custom "buildPrecheck" checks you player is on the beach instead. The item can also be destroyed. The "buildAtLocation" attribute is set to `true` so the item will be placed at the location, not in the player inventory.
+Here is another example. There is no list of components, but a custom "buildPrecheck" checks the player is on the beach instead. The item can also be destroyed. The "buildAtLocation" attribute is set to `true` so the item will be placed at the location, not in the player inventory. there is also a custom "msgConstruction".
 
 
 ```javascript
@@ -15,7 +15,7 @@ createItem("sandcastle", CONSTRUCTION(), {
   buildAtLocation:true,
   examine:'The sandcastle looks pretty good.',
   msgConstruction:"You build sandcastle.",
-  buildPrecheck = function(components, options) {
+  buildPrecheck:function(components, options) {
     if (this.loc) return falsemsg(lang.construction_already, options)
     if (options.loc !== 'beach') return falsemsg("There is no sand to build a sandcastle.")
     return true
