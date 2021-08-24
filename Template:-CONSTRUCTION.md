@@ -34,4 +34,4 @@ The system uses the existence of the item's "loc" attribute to decide if the ite
 
 By default the components used to build the item will get destroyed (their "loc" attribute will be deleted). To prevent that, set "destroyComponmentsOnBuild" to `false`.
 
-QuestJS also has a transform function; I would suggest using that when it is still the same thing. Animating a corpse should use transform, because it is still a corpse.
+QuestJS also has a transform function; I would suggest using that when it is still the same thing. Animating a corpse should use transform, because it is still a corpse; more [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#transform).
