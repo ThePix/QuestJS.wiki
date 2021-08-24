@@ -15,7 +15,7 @@ createItem("sandcastle", CONSTRUCTION(), {
   buildAtLocation:true,
   examine:'The sandcastle looks pretty good.',
   msgConstruction:"You build sandcastle.",
-  buildPrecheck:function(components, options) {
+  buildPrecheck:function(options) {
     if (this.loc) return falsemsg(lang.construction_already, options)
     if (options.loc !== 'beach') return falsemsg("There is no sand to build a sandcastle.")
     return true
