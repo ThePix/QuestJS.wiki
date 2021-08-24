@@ -258,6 +258,8 @@ To handle this, use "transform"
 
 The new item will be given the location of the old, whilst the location of the old is deleted. Any item with the first as the location will be moved to the second (which would include components, clothing, anything carried). The parser will also understand "it" to refer to the new item, as appropriate.
 
+If the change is into something different (such as making a funnel from a sheet of paper), the CONSTRUCTION template may be more appropriate - see [here](https://github.com/ThePix/QuestJS/wiki/Template:-CONSTRUCTION).
+
 
 # Notes
 
