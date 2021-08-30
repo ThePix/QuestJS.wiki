@@ -2,7 +2,9 @@ Competitions are a good way to reach a wider audience for your Quest adventure, 
 
 Probably the most significant Interactive Fiction competition is [IfComp](https://ifcomp.org/), run during October each year, and this page is mostly geared towards that. It will not guarantee your game is a winner, but hopefully will improve its ranking to some degree.
 
-I originally wrote this in 2013 for Quest 5, and have updated it slightly, and now moved it to the Quest 6 documentation. My game _The Myothian Falcon_ was placed 24th in IFComp 2011 (hey, it was high enough to get offered a prize), and I beta-tested three out of the top five games from IFComp 2012, including the winner, so I have at least some experience. That said, obviously, this is just my opinion.
+I originally wrote this in 2013 for Quest 5, and have updated it slightly, and now moved it to the Quest 6 documentation. My game _The Myothian Falcon_ was placed 24th in IFComp 2011 (hey, it was high enough to get offered a prize), and I beta-tested three out of the top five games from IFComp 2012, including the winner, so I have at least some experience. I have also have a QuestJS game in IFComp 2021.
+
+That said, obviously, this is just my opinion.
 
 # Starting Out
 
@@ -11,6 +13,8 @@ Before you start creating, think about your game:
 ### Time
 
 IFComp requires that games can be played in two hours. This is a practical necessity with dozens of games submitted each year. There were 81 in 2019 -  that adds up to nearly of week of solid playing time! They do not have time for longer games. Aim for a 1.5 to 2 hour play time.
+
+If you do exceed that, however, I would not worry about it too much. Better a longer game if that is going to work better. The form for IFComp will ask how long the game is - be realistic so players know what to expect. If you tell them it will take four hours, you will tend to get players who want to play longer games, and will judge your game better..
 
 ### Originality
 
@@ -33,7 +37,9 @@ Take a look at some other entries from previous years, and see what works and wh
 
 Include some in-game system to help users get to the end. They only have two hours and if they are stuck on a puzzle with no way to cheat, they just will not see the end of your game. Make sure the clues are both good (easy to follow) and comprehensive (cover all possible problems).
 
-IFComp requires a walk-through to prove the game is winnable, but a long list of commands is actually pretty useless to the user. Providing a walk-through that tells the user what to _do_, rather than what to _type_, will ensure they can get to the end and hopefully still enjoy the trip.
+IFComp recommends a walk-through to prove the game is winnable, but a long list of commands is actually pretty useless to the user. Providing a walk-through that tells the user what to _do_, rather than what to _type_, will ensure they can get to the end and hopefully still enjoy the trip.
+
+See [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command) for one way to do hint.
 
 ### About
 
@@ -43,7 +49,13 @@ Credit beta-testers here; you may be marked down otherwise. Seriously!
 
 ### Implement Everything
 
-Every object mentioned in the text should be implemented as an object that can be looked at in the game. Also aim to implement all the common commands such as “jump”, “xyzzy”, etc., even if they are not relevant. Default and error responses are bad.
+Every object mentioned in the text should be implemented as an object that can be looked at in the game. if that description mentions something, implement that too.
+
+If you use ASK/ABOUT with NPCs, think about all the topics they could be asked about. Any puzzle for one thing - if the user cannot work out how to pass the troll, she is likely to ask about the troll.
+
+Also aim to implement all the common commands such as “jump”, “xyzzy”, etc., even if they are not relevant. Default and error responses are bad.
+
+Think about what else players might want to do - if there is a beach, they might want to build a sandcastle, if there is a stage, they might want to act or dance. These are real examples beta-testers wanted to do in my game!
 
 [Or submit a game without a command line, such as a CYOA or gamebook.]
 
@@ -51,7 +63,9 @@ Every object mentioned in the text should be implemented as an object that can b
 
 Some games include feelies. Back in the day, commercial adventure games included posters, comic books, scratch-and-sniff cards, etc. to limit piracy as much as anything. Nowadays, these feelies are virtual… so you cannot actually feel them. Nevertheless, they seem to be popular, and can help to give a game a profession touch.
 
-Unfortunately, it is easy for users to miss feelies; if they play on-line, they just will not know they exist, so make it obvious. The Text Adventures website has support for cover art built-in.
+Unfortunately, it is easy for users to miss feelies; if they play on-line, they just will not know they exist, so make it obvious. One way is to put a link in the text to another file (use a relative address, and put the file in the "game" folder; see [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command) for an example).
+
+The Text Adventures website has support for cover art built-in; IFComp does similar.
 
 ### The User Interface
 
@@ -61,7 +75,7 @@ Turning off the command bar will make it much easier to build your game, as you 
 
 Also think about the colours and the font. Be sure to pick a font that reflects the style of your game, and is easy to read. Some users prefer white on black; check how your game looks in DARK mode.
 
-The important message here is to think about the UI, and make a choice for what is right for your game, and not just use the Quest defaults.
+The important message here is to _think_ about the UI, and make a choice for what is right for your game, and not just use the Quest defaults.
 
 # Testing
 
@@ -72,20 +86,20 @@ Beta-testing is getting other people to play your game before you release it. It
 It is tempting to get the game to beta-testers fast, but you are really just wasting their time and yours if you know there are problems before sending it. So:
 
 * Play the game through and correct any mistakes you can find.
-* Use a spell checker in your editor (Notepad++ has a spell checker, but you will need to install a plug in).
+* Use a spell checker in your editor (Notepad++ has a spell checker, but you will need to install a plug-in for it).
 * You might also want to record a transcript of a play through, and copy-and-paste that into a word processor, and see what that finds. It will probably highlight grammar errors too.
 
 Some things you might want to check, depending on your game:
 
 * Every room and object has a description
 * Everything mentioned in a description is actually implemented
-* The appropriate display and inventory verbs are there, and inappropriate ones are absent (if using the side pane)
+* The appropriate display and inventory verbs are there, and inappropriate ones are absent - if using the side pane
 
 All that said, if the competition deadline is approaching, you might want to start beta-testing earlier, whilst still working on certain sections of the game. Let the testers know what is a work-in-progress.
 
 ### Beta-Testing
 
-When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is "Unlisted" (if using textadventures.co.uk). This is important as the rules of IfComp mean your game will be disqualified if it is released openly before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
+When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is "Unlisted" if using textadventures.co.uk; itch.io has a similar option. This is important as the rules of IfComp mean your game will be disqualified if it is released openly before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
 
 More on beta-testing [here](https://github.com/ThePix/QuestJS/wiki/Beta-testing).
 
