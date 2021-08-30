@@ -15,7 +15,7 @@ In "beta" mode, a transcript is started automatically when the game starts, and 
   }
 ```
 
-When you upload a new version, make sure you have changed the text to say it is the new version. Hopefully your testers will tell you which version they were looking at.
+When you upload a new version, make sure you have changed the text to say it is the new version. Hopefully your testers will tell you which version they were looking at, if they are not using the transcript.
 
 If your tester chooses to use the transcript facility, she can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW or Crtl-Enter will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search through for errors and comments.
 
@@ -23,9 +23,11 @@ Not all testers will want to use a transcript, and ultimately it is up to them, 
 
 Obviously when you release your game, you should set `settings.playMode` to "play".
 
-### Finding testers
+### Finding Testers
 
 My personal approach is to get a couple of people on the TextAdventures forum to help, as they tend to be more forgiving, then family members to get an outsider's perspective, then ask for testers on [IntFinction](https://intfiction.org/c/playing/beta-testing/24).
+
+Be aware that beta-testers can get hard to find as the deadline for IFComp approaches at the end of September.
 
 ### Several Rounds
 
