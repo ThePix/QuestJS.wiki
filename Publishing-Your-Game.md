@@ -14,8 +14,12 @@ Here are some things to think about before unleashing your game on an unsuspecti
 * Think about all the different ways a player might type a command, and make sure you have enough alternatives set up.
 * Think about the different ways a player might refer to an object, and set up alternative names.
 * For NPCs, what happens if you try to talk to them or tell them to do something, such as move to another room?
+* If you use ASK/TELL, think of all the topics the player could ask - especially relating to how to solve puzzles
 * Make sure you test your game thoroughly.
 * Spell check!
+
+Beta-testing is discussed [here](* For NPCs, what happens if you try to talk to them or tell them to do something, such as move to another room?
+).
 
 # Uploading 
 
@@ -58,7 +62,7 @@ You will presumably already have a way to upload web pages (FileZilla and WinSCP
 * lib folder
 * lang folder
 * assets folder
-* your game folder
+* your game folder (rename to "game" after upload)
 
 Some web site platforms are designed such that the author edits the pages directly (this web site is an example). That makes things a little more difficult, but it should nevertheless have a way to upload media and it should be possible to upload your game using that. You may encounter two issues. The first it that it might consider JavaScript files a security risk, and just not allow them. If that is the case, the best you can do is find another platform, unfortunately.
 
@@ -106,7 +110,7 @@ If all is well, you can upload the files.
 
 You then need to work out the URL (web address) of the index.html file, so players can find it! In WordPress, it will tell you the link. If you are using FTP, it will end in the folder name, followed by "/index.html". 
 
-### Files and folders not required
+# Files and folders not required
 
 Optionally, you may want to then delete files from the folders you are not using. This will make you game smaller - though not by much, so arguably not worth the bother. Where it may be significant is the images, videos and sounds folder, if there are files in there you are sure are not used.
 
@@ -115,25 +119,6 @@ You can delete any language files you are not using from the "lang" folder, and 
 Do not delete assets/icons/favicon.png; this is used by the browser - but feel free to use your own icon.
 
 # Publishing
-
-### Beta testing
-
-Now you should get some other people to test it – you’ll be surprised at all the things they pick up that you would never have thought of. This is called beta-testing, and while it can be a pain, especially as you are keen to get your game out there fast, is well worth it in the long run. A couple of bugs in your game will quickly lead to bad reviews.
-
-I recommend setting `settings.playMode` to "beta" in your settings.js file to facilitate this.
-
-```
-settings.playMode = 'beta'
-```
-
-This will add a line to the start of your game saying it is a beta version, and give the version number.
-
-When you release, this should be set to "play" (or deleted or commented out).
-
-One way to approach beta-testing is to record a transcript (and the above setting will turn that on automatically). The tester can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search though for errors and comments - and can see how the player got in that situation.
-
-Transcripts can also be pasted into a word processor to check for spelling mistakes.
-
 
 ### Public upload
 
@@ -154,7 +139,7 @@ You can announce your game on:
 
 ### Size Limitations
 
-The TextAdventures web site has a 20 Mb upload limit; for Itch.io it is 1 Gb. This is the size of the ZIP file, and in terms of game, that is a huge amount, and you will be doing well to build a game that is even 1 Mb (the tutorial game is 0.16 Mb and my entry for IFComp 2021 is 0.22 Mb). However, images, videos and sounds can seriously inflate the file size.
+The TextAdventures web site has a 20 Mb upload limit; for Itch.io it is 1 Gb. This is the size of the ZIP file, and in terms of game, that is a huge amount, and you will be doing well to build a game that is even 1 Mb (the tutorial game is 0.16 Mb and my entry for IFComp 2021 is 0.24 Mb). However, images, videos and sounds can seriously inflate the file size.
 
 If you are uploading to your own web site that limitation does not apply, but it may still be worth reducing file sizes anyway, as it will make downloads faster.
 
@@ -194,4 +179,4 @@ Some operating systems are case sensitive (Linux?) and some are not (such as Win
 
 I would recommend keeping everything in lower case.
 
-Be away that windows might give a file a capitalised extension, but hide the fact from you. Do check the extension as well.
+Be aware that windows might give a file a capitalised extension, but hide the fact from you. Do check the extension as well.
