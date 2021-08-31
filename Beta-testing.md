@@ -4,6 +4,8 @@ That said, before beta-testing, be sure the game is as good as possible. Sending
 
 When you are ready for beta-testing, set `settings.playMode` to "beta" and also set `settings.version` in settings.js - it is important to track what version of your game is being tested.
 
+_There is a great article on beta-testing [here](https://emshort.blog/how-to-play/writing-if/my-articles/suggestions-for-testing/), which goes into more detail, including what to do it you are the tester._
+
 ### Transcript
 
 In "beta" mode, a transcript is started automatically when the game starts, and a message will be displayed saying this is a beta-version, with the version number. You can change the default message by adding a function to code.js, for example:
@@ -42,3 +44,5 @@ How many testers you use may depend on how many you can find as well as how comp
 ### Credit Your Testers
 
 Remember to credit your testers; you might want them to do it again for another game. If this is for a competition, you may get a lower score if you do not, as people will assume the game is untested.
+
+
