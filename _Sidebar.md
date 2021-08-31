@@ -141,34 +141,38 @@
 * [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
 * [Regular Expressions](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions)
 
-# Miscellany
+# How-to
 
-* [Naming Items and Rooms](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms)
 * [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
 * [Supporting USE](https://github.com/ThePix/QuestJS/wiki/Supporting-USE)
 * [Timed events](Timed-events)
 * [A HINT Command](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command)
 * [Destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
+* [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
 * [Phone a Friend](https://github.com/ThePix/QuestJS/wiki/Phone-A-Friend)
 * [Display verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
-* [Authoring several games at once](Authoring-several-games-at-once)
-* [Walk-throughs](Walk-throughs)
-* [Unit testing](Unit-testing)
 * [Change listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
 * [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/Quests-for-Quest)
 * [Handling regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions)
 * [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
-* [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
-* [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
-* [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
-* [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
 * [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
+
+# About The Whole Game
+
+* [Walk-throughs](Walk-throughs)
+* [Unit testing](Unit-testing)
+* [Authoring several games at once](Authoring-several-games-at-once)
+* [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
+* [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 * [Debugging](Debugging) (trouble-shooting)
+* [Beta-testing](https://github.com/ThePix/QuestJS/wiki/Beta-testing)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
 * [Third or first person](https://github.com/ThePix/QuestJS/wiki/Third-or-first-person)
 
 # Reference
 
+* [Naming Items and Rooms](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms)
+* [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [List of settings](https://github.com/ThePix/QuestJS/wiki/List-of-Settings)
 * [Scope](Scope)
 * [The Output Queue](https://github.com/ThePix/QuestJS/wiki/The-Output-Queue)
