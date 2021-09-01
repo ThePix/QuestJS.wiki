@@ -11,7 +11,7 @@ In fact, there are three types of spells, so we have:
 * **Skill:** Used with a weapon to create an attack
 * **Spell:** Used without a weapon to create an attack
 * **SpellSelf:** A special type of spell that targets the caster, and always works
-* **SpellInanimate:** A special type of spell that targets items, rather than NPCs
+* **SpellEnvironment:** A special type of spell that targets items, rather than NPCs
 
 Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
 
@@ -131,14 +131,13 @@ This spell will terminate after three turns. If "targetEffectDuration" is absent
 
 ```
 skills.add(new SpellSelf("Stoneskin", {
-  targetEffectDescription:"Your skin becomes as hard as stone - and yet still just as flexible.",
-  targetEffectName:true,
-  targetEffectDuration:3,
-  incompatible:[/skin$/],
-}))
-skills.add(new Effect("Stoneskin", {
-  modifyIncomingAttack:function(attack) {
-    attack.armourModifier += 2
+  level:2,
+  primarySuccess:"Your skin becomes as hard as stone - and yet still just as flexible.",
+  incompatible:'magic armour',
+  effect:{
+    modifyIncomingAttack:function(attack) {
+      attack.armourModifier += 2
+    },
   },
 }))
 ```
