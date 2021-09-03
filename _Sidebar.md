@@ -156,6 +156,7 @@
 * [Handling regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions)
 * [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 * [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
+* [Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
 
 # About The Whole Game
 
