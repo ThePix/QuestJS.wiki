@@ -8,6 +8,8 @@ For room attributes, see [here](https://github.com/ThePix/QuestJS/wiki/Attribute
 
 You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL); see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection).
 
+_NOTE:_ By default, QuestJS gives a message about the player moving from one location to another before givingthe room derscription. To suppress that across your entire game set `lang.go_successful` to `false` in code.js.
+
 # Basic Attributes
 
 ### `name`, `dir` and `origin`
