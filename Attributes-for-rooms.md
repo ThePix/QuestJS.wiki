@@ -135,7 +135,7 @@ A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
 
 Functions that run when the player enters or exits a room. Note that the TRANSIT template uses the "beforeEnter" attribute; if you want to add this to a location that uses that template you will need to copy-and-paste the code from the template to your custom function.
 
-The `afterExit()` function will have the exit sent to it, and you could, for example, check the "name" attribute of that to see where the player is going.
+These function will have the exit sent to it, and you could, for example, check the "name" attribute of that to see where the player is going. Note that exit may be `undefined` in some situations, in particular at the start of the game and if you call "moveChar" for the player or NPC without an exit.
 
 ### `afterEnterIf()`
 
