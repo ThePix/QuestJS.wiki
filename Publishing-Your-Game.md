@@ -25,9 +25,9 @@ Beta-testing is discussed [here](* For NPCs, what happens if you try to talk to 
 
 _If you have renamed the game folder, you will probably need to rename it to "game" in your upload (more [here](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once))._
 
-### Prepare a ZIP file for TextAdventures.co.uk or Itch.io
+### Prepare a ZIP file for TextAdventures.co.uk, IFComp or Itch.io
 
-These both require a ZIP file, and the same file can be used for both. You will also need an account on the site.
+These all require a ZIP file, and the same file can be used for all. You will also need an account on the site.
 
 How you create a ZIP file depends on your operating system and software. If you are using Windows, I recommend 7Zip, which is free and open source. There are versions for Mac and Linux, but it looks like they are unofficial, and I cannot comment on them, having never used them. You might also want to look at FreeArc for Linux or iZip for Mac.
 
@@ -42,7 +42,11 @@ How you create a ZIP file depends on your operating system and software. If you 
 
 ### Upload to TextAdventures.co.uk
 
-On the Text Adventurers web site, log in, then click on Create at the top, then Upload game below that. Then just follow the instructions. You should upload you game as "Unlisted" until you have completed beta-testing.
+On the Text Adventurers web site, log in, then click on Create at the top, then Upload game below that. Then just follow the instructions. Then just follow the instructions. You should upload you game as "Unlisted" until you have completed beta-testing.
+
+### Upload to IFComp
+
+On the Ifcomp.org web site, log in, then click on _Participate_ at the top, then _Register and manage your entries_ below that. I would advise using the "preview" facility to make sure the upload was successful (no files missing).
 
 ### Upload to Itch.io
 
@@ -50,7 +54,7 @@ Uploading to Itch.io is free... Indeed, it does offer the opportunity to make mo
 
 On the Itch.io web site, log in, then go to the _Creator Dashboard_, then click on _Create new project_. Then just follow the instructions. The default viewpoint is pretty small, you might want to try 900 by 700, and see how that looks. There are a lot of options to think about, but they can all be edited latter.
 
-Itch.io forces you to publish unlisted at first. Once you have it set up right, publish it publicly.
+Itch.io (wisely) forces you to publish unlisted at first. Once you have it set up right, publish it publicly.
 
 ### Uploading to Your Own Website
 
