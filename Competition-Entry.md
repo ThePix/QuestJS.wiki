@@ -33,7 +33,7 @@ Take a look at some other entries from previous years, and see what works and wh
 
 # Implementation
 
-### Help, Hints and Walk-though
+### Help, Hints and Walk-through
 
 Include some in-game system to help users get to the end. They only have two hours and if they are stuck on a puzzle with no way to cheat, they just will not see the end of your game. Make sure the clues are both good (easy to follow) and comprehensive (cover all possible problems).
 
@@ -51,7 +51,7 @@ Credit beta-testers here; you may be marked down otherwise. Seriously!
 
 Every object mentioned in the text should be implemented as an object that can be looked at in the game. if that description mentions something, implement that too.
 
-If you use ASK/ABOUT with NPCs, think about all the topics they could be asked about. Any puzzle for one thing - if the user cannot work out how to pass the troll, she is likely to ask about the troll.
+If you use ASK/ABOUT with NPCs, think about all the topics they could be asked about. Any puzzle for one thing - if the user cannot work out how to pass the troll, she is likely to ask _everyone_ about the troll.
 
 Also aim to implement all the common commands such as “jump”, “xyzzy”, etc., even if they are not relevant. Default and error responses are bad.
 
@@ -79,7 +79,7 @@ The important message here is to _think_ about the UI, and make a choice for wha
 
 # Testing
 
-Beta-testing is getting other people to play your game before you release it. It is absolutely vital; with the best will in the world, they are sure to find spelling mistakes, objects you have not implemented, verbs you have not thought of, routes through the game you have not considered. Better these things are found during beta-testing than after a release, and especially during a competition.
+Beta-testing is getting other people to play your game before you release it. It is absolutely vital; they are sure to find spelling mistakes, objects you have not implemented, verbs you have not thought of, routes through the game you have not considered. Better these things are found during beta-testing than after a release, and especially during a competition.
 
 ### Before Beta-Testing
 
@@ -95,11 +95,13 @@ Some things you might want to check, depending on your game:
 * Everything mentioned in a description is actually implemented
 * The appropriate display and inventory verbs are there, and inappropriate ones are absent - if using the side pane
 
-All that said, if the competition deadline is approaching, you might want to start beta-testing earlier, whilst still working on certain sections of the game. Let the testers know what is a work-in-progress.
+All that said, if the competition deadline is approaching, you might want to start beta-testing earlier, whilst still working on certain sections of the game. Let the testers know what is a work-in-progress (you can flag a room by settings its "todo" attribute). 
 
 ### Beta-Testing
 
-When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is "Unlisted" if using textadventures.co.uk; itch.io has a similar option. This is important as the rules of IfComp mean your game will be disqualified if it is released openly before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your tests a link to the game.
+When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is "Unlisted" if using textadventures.co.uk; itch.io has a similar option. This is important as the rules of IfComp mean your game will be disqualified if it is released openly before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your testers a link to the game.
+
+I allowed three months for beta-testing for my IFComp entry, and had fourteen testers. For a 2 hour parser game, this worked well. I would be reluctant to do it much faster. Be aware that as the deadline for IFComp approaches, testers can be hard to find.
 
 More on beta-testing [here](https://github.com/ThePix/QuestJS/wiki/Beta-testing).
 
