@@ -157,8 +157,9 @@
 * [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 * [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
 * [Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
+* [Third or first person](https://github.com/ThePix/QuestJS/wiki/Third-or-first-person)
 
-# About The Whole Game
+# Meta: About The Whole Game
 
 * [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
@@ -168,7 +169,6 @@
 * [Debugging](Debugging) (trouble-shooting)
 * [Beta-testing](https://github.com/ThePix/QuestJS/wiki/Beta-testing)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
-* [Third or first person](https://github.com/ThePix/QuestJS/wiki/Third-or-first-person)
 
 # Reference
 
