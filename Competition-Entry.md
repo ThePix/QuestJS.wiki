@@ -101,7 +101,9 @@ All that said, if the competition deadline is approaching, you might want to sta
 
 When you are ready for beta-testing, set `settings.playMode` to "beta", and then publish your game as normal, but ensure it is "Unlisted" if using textadventures.co.uk; itch.io has a similar option. This is important as the rules of IfComp mean your game will be disqualified if it is released openly before the competition. An unlisted game will not appear on the Text Adventurers web site, but you will be able to give your testers a link to the game.
 
-I allowed three months for beta-testing for my IFComp entry, and had fourteen testers. For a 2 hour parser game, this worked well. I would be reluctant to do it much faster. Be aware that as the deadline for IFComp approaches, testers can be hard to find.
+I allowed three months for beta-testing for my 2021 IFComp entry, and had fifteen testers. There were well over twenty versions released for testing! For a 2 hour parser game, this worked well - I would not advise trying to do it in less than two months. For a non-parser game (i.e., no text input), you may find it can be done faster.
+
+Be aware that as the deadline for IFComp approaches, testers can be hard to find. Also be aware that they vary in quality. You may get some who ffer help but never send you anything, while others will be happy to test various versions and offer plenty of advice.
 
 More on beta-testing [here](https://github.com/ThePix/QuestJS/wiki/Beta-testing).
 
