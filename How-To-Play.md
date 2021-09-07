@@ -68,11 +68,11 @@ In Quest 6, you also need a file name, so type SAVE [filename]. By default, if y
 
 To load your game, refresh/reload the page in your browser, then type LOAD [filename]. To see a list of all your QuestJS save games, type DIR or LS. You can delete a saved file with DELETE [filename] or DEL [filename].
 
-Quest 6 Games are saved on your computer in a special area for the browser called "localStorage". They may not be available on another computer.
+Quest 6 Games are saved on your computer in a special area for the browser called "localStorage". They may not be available on another computer. Niote also that save games will be lost if your browser is set to clear "localStorage" when the browser closes.
 
 #### Transcript
 
-The TRANSCRIPT or SCRIPT command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW of just [Ctrl]-[Enter] to display it (it will appear in a new tab; you will not lose your place in the game). To empty the file, use SCRIPT CLEAR. You can also do SCRIPT START to both clear the old data and start recording.
+The TRANSCRIPT or SCRIPT command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW or just [Ctrl]-[Enter] to display it (it will appear in a new tab; you will not lose your place in the game). To empty the file, use SCRIPT CLEAR. You can also do SCRIPT START to both clear the old data and start recording.
 
 You can add a comment to the transcript by starting your text with an asterisk (*) - Quest will record it, but otherwise just ignore it.
 
@@ -81,12 +81,14 @@ If you complete the game the text input will disappear, however if you have a tr
 
 ### Accessibility
 
-Type `DARK` to toggle dark mode or `SPOKEN` to toggle the text being read out. Use `FONT` to toggle all the fonts the author carefully chose to a standard sans-serif font.
+Type `DARK` to toggle dark mode or `SPOKEN` to toggle the text being read out (the latter is somewhat browser dependent). Use `FONT` to toggle all the fonts the author carefully chose to a standard sans-serif font.
 
 
 ### Shortcuts
 
 You can often just type the first few characters of an item's name and Quest will guess what you mean.  If fact, if you are in a room with Brian, who is holding a ball, and a box, Quest should be able to work out that `B,PUT B IN B` mean you want Brian to put the ball in the box.
+
+You can use `T` as a shortcut for `TAKE` and `D` for `DROP`.
 
 You can use the up and down arrows to scroll back though your previous typed commands - especially useful if you realise you spelled something wrong. If you do not have arrow keys, use `OOPS` to retrieve the last typed command so you can edit it. Use `AGAIN` or just `G` to repeat the last typed command.
 
