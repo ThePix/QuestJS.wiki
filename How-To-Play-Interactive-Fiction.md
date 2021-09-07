@@ -1,4 +1,4 @@
-Most of this Wiki is about how to create interactive fiction, but this is about how to _play_. It is a general document to cover most Quest 6 games - and indeed most parser-based interactive fiction.
+Most of this Wiki is about how to _create_ interactive fiction, but this is about how to _play_. It is a general document to cover most Quest 6 games - and to some degree most parser-based interactive fiction.
 
 We will assume the game allows text commands to be typed. Some games have a side pane, allowing some commands to be entered with mouse clicks, but that is fairly intuitive, and will not get addressed here.
 
