@@ -45,6 +45,7 @@ There is an explanation of many of these [here](https://github.com/ThePix/QuestJ
 <tr><td>dateTime</td><td>dictionary</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)</td></tr>
 <tr><td>setup</td><td>function</td><td>-</td><td>Run just before the game starts</td></tr>
 <tr><td>intro</td><td>string</td><td>-</td><td>Printed just before the game starts</td></tr>
+<tr><td>afterTurn</td><td>array of functions</td><td>[]</td><td>Functions run after each turn</td></tr>
 <tr><td>afterLoad</td><td>function</td><td>-</td><td>Run after a saved game is loaded</td></tr>
 <tr><td>oxfordComma</td><td>Boolean</td><td>false</td><td>Include an extra comma in list</td></tr>
 <tr><td>fluids</td><td>arrays of strings</td><td>[]</td><td>A list of the liquids and other fluids in the game.</td></tr>
