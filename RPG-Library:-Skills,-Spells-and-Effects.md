@@ -4,47 +4,96 @@ In the game world, a skill is very different to a spell, but mechanically they a
 
 They are added to the game using the `skills.add` function, which takes the appropriate object.
 
-Note that these are not Quest 6 objects, so are handled a little differently, and this means they do not get saved, so you should not change their attributes during play.
+Note that these are not QuestJS objects, so are handled a little differently, and this means they do not get saved, so you should not change their attributes during play.
 
-In fact, there are three types of spells, so we have:
+In fact, there are various types of spells, so we have:
 
 * **Skill:** Used with a weapon to create an attack
 * **Spell:** Used without a weapon to create an attack
 * **SpellSelf:** A special type of spell that targets the caster, and always works
-* **SpellEnvironment:** A special type of spell that targets items, rather than NPCs
+* **SpellSummon:** A special type of spell that summons a creature
+* **SpellInanimate:** A special type of spell that targets items, rather than NPCs
 
-Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn.
 
-```
-skills.add(new Skill("Double attack", {
-  icon:"sword2",
-  tooltip:"Attack one foe twice, but at -2 to the attack roll",
+### Skills
+
+Skills tend to be more straightforward, just because they is less a warrior can do with a sword. Here is a simple example of a skill that causes the player to make two attacks on a foe in one turn. This is done via the "modifyOutgoingAttack" function, which takes the current attack, and modifies it accordingly. The various attributes on the attack object can be found [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object).
+
+```javascript
+new Skill("Double attack", {
+  description:"Two attacks is better than one - though admittedky less accurate.",
+  tactical:"Attack one foe twice, but at -2 to the attack roll",
   modifyOutgoingAttack:function(attack) {
     attack.offensiveBonus -= 2
     attack.attackNumber = 2
   },
-}))
+})
 ```
 
-Here are some spells:
+This example has secondary targets. The built-in function `rpg.getFoesBut` will get all foes in the location except the primary target. The "modifyOutgoingAttack" function does nothing for the primary attack, only the secondary.
 
+```javascript
+new Skill("Sweeping attack", {
+  description:"You attack you foe with a flourish that may do minor damage to the others who assail you.",
+  tactical:"Attack one foe as normal. In addition, attack any other foe -2; on a success do 4 damage.", 
+  getSecondaryTargets:rpg.getFoesBut,
+  modifyOutgoingAttack:function(attack) {
+    if (options.secondary) {
+      attack.damageNumber = 0
+      attack.damageBonus = 4
+    }
+    attack.offensiveBonus -= 2
+  },
+})
 ```
-// Example of a spell that targets one person
-skills.add(new Spell("Ice shard", {
+
+The third example has a "testUseable" function - if the player tries to do this with a bow, it will fail.
+
+It also has an "afterUse" function, which is here used to add an active effect to the attacker, set to last 1 turn (it also does any default stuff too).
+
+```javascript
+new Skill("Defensive attack", {
+  description:"Make a cautious attack, careful to maintain your defense, at the expense of your attack.",
+  tactical:"Attack one foe with a -2 penalty, but any attacks on you will suffer a -3 penalty until your next turn.",
+  testUseable:function(char) {
+    if (char.getEquippedWeapon().weaponType === 'bow') return falsemsg("This skill is not useable with a bow.")
+    return skills.defaultSkillTestUseable(char)
+  },
+  modifyOutgoingAttack:function(attack) {
+    attack.offensiveBonus -= 2
+  },
+  afterUse:function(attack, count) {
+    const effect = skills.findEffect('Defensive')
+    effect.apply(attack, attack.attacker, 1)
+    skills.defaultSkillAfterUse(attack, count)
+  }
+})
+```
+
+### Attack Spells
+
+Attack spells - spells that just do damage - are essentially like skills - there is just no weapon.
+
+```javascript
+new Spell("Ice shard", {
+  description:"A blast of frost power blasts your target.",
+  tactical:"On a successful hit, target takes 3d6.",
   damage:'3d6',
-  icon:'ice-shard',
-  tooltip:"A shard of ice pierces your foe!",
   primarySuccess:"A shard of ice jumps from {nms:attacker:the} finger to {nm:target:the}!",
   modifyOutgoingAttack:function(attack) {
     attack.element = "frost";
   },
-}))
+})
+```
 
-// Example of a spell that affects everyone in the room other than the cast
-skills.add(new Spell("Fireball", {
+This one targets everyone except the caster.
+
+```javascript
+new Spell("Fireball", {
   noTarget:true,
+  description:"A ball of fire engulfs the room.",
+  tactical:"Targets all in the location except you; on a successful hit, target takes 2d6.",
   damage:'2d6',
-  tooltip:"A fireball that fills the room (but does not affect you!)",
   primarySuccess:"{nv:target:reel:true} from the explosion.",
   primaryFailure:"{nv:target:ignore:true} it.",
   getPrimaryTargets:rpg.getAll,
@@ -52,27 +101,54 @@ skills.add(new Spell("Fireball", {
     attack.element = "fire";
     attack.msg("The room is momentarily filled with fire.", 1)
   },
-}))
+})
+```
 
-// Example of a spell that has one primary target, if that is a hit all other foes in the room are secondary targets
-skills.add(new Spell("Lightning bolt", {
+This one ignore arnmour
+
+```javascript
+new Spell("Psi-blast", {
+  description:"A blast of pure mental energy blasts your target.",
+  tactical:"On a successful hit, target takes 3d6; ignores armour.",
   damage:'3d6',
+  primarySuccess:"A blast of raw psi-energy sends {nm:target:the} reeling.",
+  primaryFailure:"A blast of raw psi-energy... is barely noticed by {nm:target:the}.",
+  modifyOutgoingAttack:function(attack) {
+    attack.armourMultiplier = 0
+  },
+})
+```
+
+This one also targets other foes as secondary targets.
+
+```javascript
+new Spell("Lightning bolt", {
+  level:5,
+  description:"A blast of lightning leaps to your target - and perhaps his comrades too.",
+  tactical:"On a successful hit, target takes 3d6 and his allies take 2d6.",
+  damage:'3d6',
+  element:'storm',
   secondaryDamage:'2d6',
   icon:'lightning',
   tooltip:"A lightning bolt jumps from your out-reached hand to you foe!",
   primarySuccess:"A lightning bolt jumps from {nms:attacker:the} out-reached hand to {nm:target:the}!",
   secondarySuccess:"A smaller bolt jumps {nms:attacker:the} target to {nm:target:the}!",
-  primaryFailure:"A small spark jumps from {nms:attacker:the} out-reached hand to {nm:target:the}.",
+  primaryFailure:"A lightning bolt jumps from {nms:attacker:the} out-reached hand to {nm:target:the}, fizzling out before it can actually do anything.",
   secondaryFailure:"A smaller bolt jumps {nms:attacker:the} target, but entirely misses {nm:target:the}!",
   getSecondaryTargets:rpg.getFoesBut,
   modifyOutgoingAttack:function(attack) {
     attack.element = "storm";
   },
-  onPrimaryFailure:function(attack) {
+  afterPrimaryFailure:function(attack) {
     attack.secondaryTargets = []
   },
-}))
+})
+```
 
+
+
+
+```
 // Example of a spell that affects the target, lasting 3 turns
 // The "incompatible" attribute means that casting it will terminate any other spell with a name that ends "skin"
 // The effect is given later
