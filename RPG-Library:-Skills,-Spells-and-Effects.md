@@ -123,14 +123,11 @@ This one also targets other foes as secondary targets.
 
 ```javascript
 new Spell("Lightning bolt", {
-  level:5,
   description:"A blast of lightning leaps to your target - and perhaps his comrades too.",
   tactical:"On a successful hit, target takes 3d6 and his allies take 2d6.",
   damage:'3d6',
   element:'storm',
   secondaryDamage:'2d6',
-  icon:'lightning',
-  tooltip:"A lightning bolt jumps from your out-reached hand to you foe!",
   primarySuccess:"A lightning bolt jumps from {nms:attacker:the} out-reached hand to {nm:target:the}!",
   secondarySuccess:"A smaller bolt jumps {nms:attacker:the} target to {nm:target:the}!",
   primaryFailure:"A lightning bolt jumps from {nms:attacker:the} out-reached hand to {nm:target:the}, fizzling out before it can actually do anything.",
@@ -145,21 +142,126 @@ new Spell("Lightning bolt", {
 })
 ```
 
+### Effect Spells
 
+A spell or effect can give an on-going effect to the target. You can either specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (pr just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
 
+You can give an effect an "incompatible" attribute. When a character gets an effect, any other effects with the same "incompatible" attribute will be removed.
 
-```
-// Example of a spell that affects the target, lasting 3 turns
-// The "incompatible" attribute means that casting it will terminate any other spell with a name that ends "skin"
-// The effect is given later
-skills.add(new SpellSelf("Steelskin", {
-  targetEffect:function(attack, target) {
-    attack.msg("Your skin becomes as hard as steel - and yet still just as flexible.", 1)
-    skills.limitDuration(target, "Steelskin effect", 3)
+```javascript
+new Spell("Cursed armour", {
+  description:"Can be cast on a foe to reduce the protection armour gives.",
+  tactical:"Target loses 2 from their armour, to a minimum of zero.",
+  primarySuccess:"{nms:target:the:true} armour is reduced.",
+  incompatible:'magic armour',
+  effect:{
+    modifyOutgoingAttack:function(attack) {
+      attack.armourModifier = (attack.armourModifier > 2 ? attack.armourModifier - 2 : 0)
+    },
   },
-  incompatible:[/skin effect$/],
-}))
+})
+
+new SpellSelf("Stoneskin", {
+  description:"Can be cast on yourself to give protection to all physical and many elemental attacks.",
+  tactical:"Adds 2 to your armour.",
+  primarySuccess:"Your skin becomes as hard as stone - and yet still just as flexible.",
+  incompatible:'magic armour',
+  effect:{
+    modifyIncomingAttack:function(attack) {
+      attack.armourModifier += 2
+    },
+  },
+})
 ```
+
+The first is an attack spell, and the effect reduces the armour of the target. The second uses the `SpellSelf` class to make the spell parget the caster, giving a bonus to armour.
+
+Effects need not do something on their own - they could just flag that the effect is there and something else reacts to that.
+
+```javascript
+new SpellSelf("Lore", {
+  level:2,
+  description:"While this spell is active, you will gain new insights into items and creatures you look at.",
+  primarySuccess:"You feel enlightened.",
+  incompatible:'enhancements',
+  effect:{},
+})
+```
+
+You could then set up a text processor directive:
+
+```javascript
+tp.addDirective("lore", function(arr, params) {
+  return player.activeEffects.includes('Lore') ?  arr[1] : arr[0]
+})
+```
+
+Then add lore to the description of items.
+
+```javascript
+  examine:"{lore:It is just a stone with some squiggles scratched on it.:This is one of the Stones of Ugar, one of five made over seven centuries ago, by the arches Mages of Stifka.}",
+```
+
+This example allows the caster to access new areas.
+
+```javascript
+new SpellSelf("Walk On Water", {
+  level:2,
+  description:"While this spell is active, you can walk on water!",
+  primarySuccess:"You feel lighter.",
+  incompatible:'enhancements',
+  effect:{},
+})
+```
+
+You could then set up an exit by a lake or river that checks for the effect.
+
+```javascript
+  north:new Exit('lake_swimming', {
+    simpleUse:function(char) {
+      if (char.hasEffect('Walk On Water')) {
+        return util.defaultSimpleExitUse(char, new Exit('lake', {origin:this.origin, dir:this.dir, msg:"You walk out on to the surface of the lake."}))
+      }
+      return util.defaultSimpleExitUse(char, this)
+    },
+    msg:'You dive into the lake...',
+  }),
+```
+
+You can put an effect on an item too, using the SpellInanimate class. The "getTargets" attribute gets an array of target items, while "targetEffect" will get applied to each item in that list.
+
+```javascript
+new SpellInanimate("Storm Bow", {
+  level:2,
+  description:"The Storm Bow spell will temporarily enchant any bow to do extra Storm-based damage.",
+  tactical:"Can be cast on any bow the player is holding. The weapon will then do Storm damage, and an additional 6 damage.",
+  getTargets:function(attack) { return scopeReachable().filter(el => el.weaponType === 'bow' && el.loc === attack.attacker.name) },
+  targetEffect:function(attack, item) {
+    attack.msg(processText("{nm:item:the:true} now fizzles with electrical energy.", {item:item}), 1)
+    item.activeEffects.push('Storm Bow')
+  },
+  effect:{
+    modifyOutgoingAttack:function(attack) {
+      attack.element = "storm"
+      attack.damageBonus += 6
+    },
+  },
+  msgNoTarget:"You have no bow for this spell.",
+})
+```
+
+### Summoning Spells
+
+Summoning spells are very easy. Just use the `SpellSummon` class, and set the "prototype" attribute to the name of a monster to clone.
+
+```javascript
+new SpellSummon("Summon Frost Elemental", {
+  duration:6,
+  description:"Summons a lesser frost elemental; it will last about a minute, unless it is destroyed before then.",
+  prototype:'frost_elemental_prototype',
+})
+```
+
 
 ### Effects
 
@@ -172,7 +274,7 @@ Some example effects are below. The first set react whilst there - the RPG syste
 Weapons with limited ammo are handled by giving them an effect:
 
 ```
-skills.add(new Effect("Limited ammo", {
+new Effect("Limited ammo", {
   modifyOutgoingAttack:function(attack, source) {
     if (!source.equipped) return
     if (attack.weapon.ammo === 0) {
@@ -183,40 +285,25 @@ skills.add(new Effect("Limited ammo", {
       attack.weapon.ammo--
     }
   },
-}))
+})
 
 // Adds fire to an attack
-skills.add(new Effect("Flaming weapon", {
+new Effect("Flaming weapon", {
   modifyOutgoingAttack:function(attack, source) {
     if (!source.equipped) return
     attack.element = 'fire'
   },
-}))
+})
 
 // Make the NPC vulnerable to frost
-skills.add(new Effect("Frost vulnerability", {
+new Effect("Frost vulnerability", {
   modifyIncomingAttack:function(attack) {
     if (attack.element === frost) attack.damageMultiplier *= 2
   },
-}))
+})
 ```
 
-This example shows how to combine a spell and an effect. The spell has "targetEffectName" set to `true`, so uses the effect with the same name; you can also set it to the actual name. The "incompatible" attribute means any matching effects will be removed; casting _Stoneskin_ will terminate _Steelskin_.
 
-This spell will terminate after three turns. If "targetEffectDuration" is absent, the spell will last indefinitely.
-
-```
-skills.add(new SpellSelf("Stoneskin", {
-  level:2,
-  primarySuccess:"Your skin becomes as hard as stone - and yet still just as flexible.",
-  incompatible:'magic armour',
-  effect:{
-    modifyIncomingAttack:function(attack) {
-      attack.armourModifier += 2
-    },
-  },
-}))
-```
 
 
 ### Attributes for Skills And Spells
