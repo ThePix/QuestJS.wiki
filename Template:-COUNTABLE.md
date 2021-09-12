@@ -11,7 +11,6 @@ Here is a simple example:
 ```javascript
 createItem("brick", COUNTABLE({lounge:7, dining_room:1}), {
   examine:"A brick is a brick.",
-  regex:/^(\d+ )?bricks?$/,
 })
 ```
 
@@ -21,7 +20,9 @@ The other complicated bit is the "regex" attribute. Quest uses this attribute to
 
 ### The Regex
 
-Here is the regex, so we can look in detail:
+When the user types a command, the parser will try to match objects using [regular expressions](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions), and the "regex" attribute. Quest will set this for you, but it will only work properly if the plural is the singular plus the letter s, as is the case for brick above.
+
+Here is the regex Quest will create for the brick, so we can look in detail:
 
 ```
 /^(\d+ )?bricks?$/
