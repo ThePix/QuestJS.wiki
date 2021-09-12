@@ -15,7 +15,7 @@ There is an explanation of many of these [here](https://github.com/ThePix/QuestJ
 <tr><th colspan="4">Other meta-data</th></tr>
 <tr><td>subtitle</td><td>string</td><td>-</td><td>The sub-title - not used if absent</td></tr>
 <tr><td>questVersion</td><td>string</td><td>Current version</td><td>The version of Quest</td></tr>
-<tr><td>additionalAbout</td><td>array of strings</td><td>-</td><td>Further paragraphs for ABOUT</td></tr>
+<tr><td>additionalAbout</td><td>dictionary</td><td>-</td><td>Further paragraphs for ABOUT; the key is used as a sub-title and will appear in italics</td></tr>
 <tr><td>additionalHelp</td><td>array of strings</td><td>-</td><td>Further paragraphs for HELP</td></tr>
 <tr><td>saveLoadExcludedAtts</td><td>array of strings</td><td>*</td><td>These attributes will not get saved. By default it already includes several important values, so only modify this list using "push".</td></tr>
 <tr><th colspan="4">Files</th></tr>
