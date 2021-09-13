@@ -144,7 +144,7 @@ new Spell("Lightning bolt", {
 
 ### Effect Spells
 
-A spell or effect can give an on-going effect to the target. You can either specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (pr just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
+A spell can give an on-going effect to the target. You can specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (or just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
 
 You can give an effect an "incompatible" attribute. When a character gets an effect, any other effects with the same "incompatible" attribute will be removed.
 
@@ -174,7 +174,7 @@ new SpellSelf("Stoneskin", {
 })
 ```
 
-The first is an attack spell, and the effect reduces the armour of the target. The second uses the `SpellSelf` class to make the spell parget the caster, giving a bonus to armour.
+The first is an attack spell, and the effect reduces the armour of the target. The second uses the `SpellSelf` class to make the spell target the caster, giving a bonus to armour.
 
 Effects need not do something on their own - they could just flag that the effect is there and something else reacts to that.
 
@@ -263,49 +263,6 @@ new SpellSummon("Summon Frost Elemental", {
 ```
 
 
-### Effects
-
-An _effect_ is a temporary condition on a character. The above skill and spells were all instant, but often a spell has an on-going effect. The spell, in that case, has to add an _effect_ to the target.
-
-There are broadly two approaches to effects. You can either have them do something when applied and undo it when removed, or - if it is purely combat-based - you can have it react whilst there.
-
-Some example effects are below. The first set react whilst there - the RPG system will check for active effects, and give each a chance to modify the attack.
-
-Weapons with limited ammo are handled by giving them an effect:
-
-```
-new Effect("Limited ammo", {
-  modifyOutgoingAttack:function(attack, source) {
-    if (!source.equipped) return
-    if (attack.weapon.ammo === 0) {
-      attack.msg("Out of ammo!")
-      attack.abort = true
-    }
-    else {
-      attack.weapon.ammo--
-    }
-  },
-})
-
-// Adds fire to an attack
-new Effect("Flaming weapon", {
-  modifyOutgoingAttack:function(attack, source) {
-    if (!source.equipped) return
-    attack.element = 'fire'
-  },
-})
-
-// Make the NPC vulnerable to frost
-new Effect("Frost vulnerability", {
-  modifyIncomingAttack:function(attack) {
-    if (attack.element === frost) attack.damageMultiplier *= 2
-  },
-})
-```
-
-
-
-
 ### Attributes for Skills And Spells
 
 _modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack with this skill or spell - for example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`.
@@ -339,6 +296,44 @@ _duration:_ The on-going effect will expire after this many turns (if absent, wi
 _targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
 
 
+# Effects
+
+An _effect_ is a temporary condition on a character or item, and we saw examples above.
+
+Characters and equippable items (weapons and shields) will all have an "hasEffect" function attribute that you can use to determine if the character or item has a specific effect on it. For other items - or if you are not sure what the thing is - use `rpg.hasEffect`, passing it the object and the effect.
+
+```
+  if (rpg.hasEffect(obj, "On fire")) {
+    // ...
+```
+
+There are broadly two approaches to effects. You can either have them do something when applied and undo it when removed, or - if it is purely combat-based - you can have it react whilst there.
+
+Two example effects are below. Weapons with limited ammo are handled by giving them an effect, as seen in the first example, the second was used in the "defensive attack" skill earlier.
+
+```
+new Effect("Ammo tracker", {
+  modifyOutgoingAttack:function(attack, source) {
+    if (!source.equipped) return
+    if (attack.weapon.ammo === 0) {
+      attack.msg("Out of ammo!", 1)
+      attack.abort = true
+    }
+    else {
+      attack.weapon.ammo--
+    }
+  },
+})
+
+// Give a defensive bonus
+new Effect("Defensive", {
+  modifyIncomingAttack:function(attack) {
+    attack.offensiveBonus -= 3
+  },
+  suppressFinishMsg:true,
+})
+```
+
 ### Attributes for Effects
 
 _modifyOutgoingAttack(attack):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
@@ -349,3 +344,4 @@ _start(target):_ Run when the effect starts, this should not print anything, but
 
 _finish(target):_ Run when the effect ends, this should not print anything, but can return a string.
 
+_suppressFinishMsg:_ When the effect finishes, Quest will inform the user unless this is set to true.
