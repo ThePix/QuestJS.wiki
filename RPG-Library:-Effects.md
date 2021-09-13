@@ -1,0 +1,79 @@
+An _effect_ is a temporary condition on a character or item.
+
+### Testing for an effect
+
+Characters and equippable items (weapons and shields) will all have a "hasEffect" function attribute that you can use to determine if the character or item has a specific effect on it. For other items - or if you are not sure what the thing is - use `rpg.hasEffect`, passing it the object and the effect.
+
+```
+  if (rpg.hasEffect(obj, "On fire")) {
+    // ...
+```
+
+### Creating new effects
+
+There are broadly three approaches to effects, and a specific effect could use two or even three. You can:
+
+* have them do something when applied and undo it when removed
+* if it is purely combat-based you can have it react whilst there
+* you can have the world react to it
+
+This example uses the first approach.
+
+```javascript
+new Effect("Light giver", {
+  start:function(target) {
+    target.isLight = true
+    return "{nv:target:be:true} shines brightly."
+  },
+  finish:function(target) {
+    target.isLight = false
+    return "{nv:target:stop:true} shining."
+  },
+}
+```
+
+Two example effects using the second approach are below. Weapons with limited ammo are handled by giving them an effect, as seen in the first example, the second was used in the "defensive attack" skill earlier.
+
+```javascript
+new Effect("Ammo tracker", {
+  modifyOutgoingAttack:function(attack, source) {
+    if (!source.equipped) return
+    if (attack.weapon.ammo === 0) {
+      attack.msg("Out of ammo!", 1)
+      attack.abort = true
+    }
+    else {
+      attack.weapon.ammo--
+    }
+  },
+})
+
+// Give a defensive bonus
+new Effect("Defensive", {
+  modifyIncomingAttack:function(attack) {
+    attack.offensiveBonus -= 3
+  },
+  suppressFinishMsg:true,
+})
+```
+
+This is an example of the third approach. All the work is done elsewhere - all this is is flag up that the effect is active.
+
+```javascript
+new Effect("Lore", {
+}
+```
+
+### Attributes for Effects
+
+The "source" is the character, item, or whatever that the effect is on.
+
+_modifyOutgoingAttack(attack, source):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
+
+_modifyIncomingAttack(attack, source):_ This function is run when a character, target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
+
+_start(target):_ Run when the effect starts, this should not print anything, but can return a string.
+
+_finish(target):_ Run when the effect ends, this should not print anything, but can return a string.
+
+_suppressFinishMsg:_ When the effect finishes, Quest will inform the user unless this is set to true.
