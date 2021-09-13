@@ -1,105 +1,34 @@
 Adding an extra pane to those down the side of your game is very easy. However, creating content for it does require some [HTML](https://github.com/ThePix/QuestJS/wiki/HTML) and [CSS](https://github.com/ThePix/QuestJS/wiki/CSS).
 
-You can use this pane for anything you want; in this instance we will use it to add buttons that will execute commands.
+You can use this pane for anything you want; in this instance we will use it to add a spell book - the user can click on a spell to cast it. 
 
-Here is a very simple example to get us going.
-
-```javascript
-settings.setup = function() {
-  createPaneBox(2, "Extra options", '<input type="button" value="Click me" onclick="alert(\'Here!\')" />')
-}
-```
-
-It uses the `createPaneBox` function to create the pane. It will become the second pane, i.e., below the compass, and it will have a title "Extra options". The rest is the HTML that will get inserted into the pane. In this case just a button that when clicked will bring up an alert box.
-
-If you put that in your game, you will find the button right up to the left; it would look better centred. We will put it in a DIV.
-
-In this second example, the HTML string is being assembled bit by bit (otherwise the line would be _very_ long!). We have everything in a DIV with style set to centre its contents. Then there are two buttons. The `<br/>` is a line break, so the buttons are one on top of the other.
+We set it up in `settings.setup`. If you already have a `settings.setup` function, you need to add the lines inside the function below to your existing function.
 
 ```javascript
 settings.setup = function() {
-  game.player.hitpoints = 20;
-  game.player.status = "You are feeling fine";
-  io.updateStatus()
-  let html = '<div style="text-align: center">'
-  html += '<input type="button" value="Click me" onclick="alert(\'Here!\')" />'
-  html += '<br/>'
-  html += '<input type="button" value="No, click me" onclick="alert(\'Here too!\')" />'
-  html += '</div>'
-  createPaneBox(2, "Extra options", html)
-}
-```
-
-### Executing commands
-
-Of course, what we really want is for the buttons to actually _do_ something. This is done through their "onclick" attribute, into which you can put any JavaScript code. The simplest approach for us is to use the `parser.parse` function or the `runCmd` function (the difference being the latter will print the command out, as other clicks on the side pane do). Just pass the text the player would otherwise type.
-
-```javascript
-settings.setup = function() {
-  let html = '<div style="text-align: center">'
-  html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
-  html += '<br/>'
-  html += '<input type="button" value="Hint" onclick="runCmd(\'hint\')" />'
-  html += '</div>'
-  createPaneBox(2, "Extra options", html)
-}
-```
-
-Note the back slashes before the quotes in the function call. The function calls are a string ('give parcel to jim') within a string ("parser.parse('give parcel to jim')"). So far so good. However, that string is itself within a string, and that needs a set of quote marks too. I have been using single quotes to denote strings, so the single quotes in the function call need to be "escaped" by prefixing with a back-slash to indicate they are contained within the string, not marking the start or end.
-
-
-### Dynamic Buttons
-
-It might be cool if the buttons change to reflect the current situation. That first button only really makes sense if the player is carrying the parcel and Jim is here.
-
-Quest 6 has a function `settings.updateCustomUI` that is called (if it exists) after each turn just right for this purpose. We need the function to re-create the HTML each turn with the buttons we want. First, let us change the original code. As well as now using `runCmd` this gives the DIV an id that we can use later - this is the fourth paramter to `createPaneBox`, which we have not bothered with before.
-
-```javascript
-settings.setup = function() {
-  let html = ''
-  html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
-  html += '<br/>'
-  html += '<input type="button" value="Hint" onclick="runCmd(\'hint\')" />'
-  createPaneBox(2, "Extra options", html, "cmdPane")
-}
-```
-
-Now `settings.updateCustomUI`. Note that you can only have one of these functions in your game, but it can do other things besides this. As before we are going to build up the HTML - but not the DIV, as this will be inserted inside that. Note that the first bit only gets added if certain conditions are met.
-
-```javascript
-settings.updateCustomUI = function() {
-  const el = document.querySelector('#cmdPane')
-  if (!el) return
-
-  let html = ''
-  if (w.parcel.isAtLoc(game.player.name) && w.Jim.isHere()) {
-    html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
-    html += '<br/>'
-  }
-  html += '<input type="button" value="Hint" onclick="runCmd(\'hint\')" />'
-  el.innerHTML = html
-}
-```
-
-### A Spell Book
-
-Here is another example of how you could add a list of spells the player can click on.
-
-```javascript
-settings.setup = function() {
-  createPaneBox(1, "Spells", '', 'spells-known')
   player.skillsLearnt = ["Double attack", "Fireball"]
-  settings.updateCustomUI()
-}
+  createPaneBox(1, "Spells", 'spells-known', function() {
+    let html = ''
+    for (const name of player.skillsLearnt) {
+      html += '<p class="item" onclick="runCmd(\'cast ' + name + '\')">' + name + '</p><br/>'
+    }
+    return html
+  })
 
-
-settings.updateCustomUI = function() {
-  const el = document.querySelector('#spells-known')
-  if (!el) return
-  let html = ''
-  for (const name of player.skillsLearnt) {
-    html += '<p class="item" onclick="runCmd(\'cast ' + name + '\')" />' + name + '</p><br/>'
-  }
-  el.innerHTML = html
-}
 ```
+
+QuestJS expects spells the player can cast to be listed in `player.skillsLearnt`, and the first line in the function just sets up two so we can test it in action.
+
+The most important line here is the `createPaneBox` function, which creates the new pane. This needs four parameters.
+
+The first parameter is a number, and determines where the pane will appear. A zero would put it right at the top, a one, as in this case, just below the compass, etc. The second is the title the user will see at the top of the pane. The third is the ID of the HTML element. This has to be unique, start with a letter, and composed only of letters, numbers, hyphens and underscores.
+
+The fourth is a function that will return an HTML string to go into the pane. It is a function to allow it to change dynamically through the game - the function will be called after each turn. If the player learns a new spell, it will therefore appear on the list.
+
+In this instance, it will go through each spell in the list and create an entry for it. The HTML will look like this:
+
+```html
+<p class="item" onclick="runCmd('cast Fireball')">Fireball</p><br/>
+```
+
+This is a `p` for paragraph element, followed by a line break (`<br/>`). The `p` element is given the class "item" so it matches the style of the items inb the inventory. It is also given an "onclick" attribute that contains JavaScript that will run when the element is clicked. This simply calls the `runCmd` function passing the relevant command.
