@@ -2,11 +2,9 @@ A skill here is a special action a character could do, probably in combat. Attac
 
 In the game world, a skill is very different to a spell, but mechanically they are very similar, and Quest handles them almost the same.
 
-They are added to the game using the `skills.add` function, which takes the appropriate object.
+Note that skills and spells are stored in the `rpg` object, and not as part of the normal world system. An important side-effect of that is that the effect itself is not saved when the user saves the game. Quest does save details about who or what the effect is on and how long for, so generally this works fine, but you should consider the effect itself to be immutable.
 
-Note that these are not QuestJS objects, so are handled a little differently, and this means they do not get saved, so you should not change their attributes during play.
-
-In fact, there are various types of spells, so we have:
+There are various types of spells, so we have:
 
 * **Skill:** Used with a weapon to create an attack
 * **Spell:** Used without a weapon to create an attack
@@ -142,9 +140,68 @@ new Spell("Lightning bolt", {
 })
 ```
 
-### Effect Spells
 
-A spell can give an on-going effect to the target. You can specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (or just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
+### Other Instant Spells
+
+Summoning spells are very easy. Just use the `SpellSummon` class, and set the "prototype" attribute to the name of a monster to clone.
+
+```javascript
+new SpellSummon("Summon Frost Elemental", {
+  duration:6,
+  description:"Summons a lesser frost elemental; it will last about a minute, unless it is destroyed before then.",
+  prototype:'frost_elemental_prototype',
+})
+```
+
+We can use the `SpellInanimate` to create a spell that affects everything in the location that fits a certain profile. Here is an "Unlock" spell to illustrate.
+
+The "getTargets" function gets a list of things that the spell will affect. If there are none, the "msgNoTarget" string is shown. If there is at least one, the "targetEffect" function is used on each.
+
+```javascript
+new SpellInanimate("Unlock", {
+  description:"All locks in this location will unlock.",
+  getTargets:function(attack) { 
+    const list = w[attack.attacker.loc].getExits().filter(el => el.isLocked()) 
+    for (const key in w) {
+      if (w[key].isHere() && w[key].locked) list.push(w[key])
+    }
+    return list
+  },
+  targetEffect:function(attack, ex) {
+    if (ex instanceof Exit) {
+      attack.msg("The door to " + ex.nice() + " unlocks.", 1)
+      ex.setLock(false)
+    }
+    else {
+      attack.msg(processText("{nv:item:unlock:true}.", {item:ex}), 1)
+      ex.locked = false
+    }
+  },
+  msgNoTarget:"{nv:attacker:cast:true} the {i:{nm:skill}} spell, but there are no locked doors.",
+})
+```
+
+Despite the name, we can use `SpellInanimate` for monsters - it could, for example, target all undead (note, however, that it skips the active effects on the target). This example targets anything with an "unillusion" function. This could be an illusionary dragon, coin or wall.
+
+```javascript
+new SpellInanimate("Unillusion", {
+  description:"All illusions in this location will disappear.",
+  automaticSuccess:true,
+  getTargets:function(attack) { 
+    const list = scopeHereParser().filter(el => el.unillusion)
+    list.push(currentLocation)
+    return list
+  },
+  targetEffect:function(attack, ex) {
+    ex.unillusion(attack)
+  },
+  msgNoTarget:"{nv:attacker:cast:true} the {i:{nm:skill}} spell, but there are no illusions here.",
+})
+```
+
+### On-going Spells
+
+A spell can give an on-going effect to the target, by applying an effect - effects are discussed more elsewhere. You can specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (or just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
 
 You can give an effect an "incompatible" attribute. When a character gets an effect, any other effects with the same "incompatible" attribute will be removed.
 
@@ -250,17 +307,7 @@ new SpellInanimate("Storm Bow", {
 })
 ```
 
-### Summoning Spells
 
-Summoning spells are very easy. Just use the `SpellSummon` class, and set the "prototype" attribute to the name of a monster to clone.
-
-```javascript
-new SpellSummon("Summon Frost Elemental", {
-  duration:6,
-  description:"Summons a lesser frost elemental; it will last about a minute, unless it is destroyed before then.",
-  prototype:'frost_elemental_prototype',
-})
-```
 
 
 ### Attributes for Skills And Spells
@@ -294,56 +341,3 @@ _incompatible:_ An array of regular expressions. Any activeEffects on the target
 _duration:_ The on-going effect will expire after this many turns (if absent, will last indefinitely).
 
 _targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
-
-
-# Effects
-
-An _effect_ is a temporary condition on a character or item, and we saw examples above.
-
-Characters and equippable items (weapons and shields) will all have an "hasEffect" function attribute that you can use to determine if the character or item has a specific effect on it. For other items - or if you are not sure what the thing is - use `rpg.hasEffect`, passing it the object and the effect.
-
-```
-  if (rpg.hasEffect(obj, "On fire")) {
-    // ...
-```
-
-There are broadly two approaches to effects. You can either have them do something when applied and undo it when removed, or - if it is purely combat-based - you can have it react whilst there.
-
-Two example effects are below. Weapons with limited ammo are handled by giving them an effect, as seen in the first example, the second was used in the "defensive attack" skill earlier.
-
-```
-new Effect("Ammo tracker", {
-  modifyOutgoingAttack:function(attack, source) {
-    if (!source.equipped) return
-    if (attack.weapon.ammo === 0) {
-      attack.msg("Out of ammo!", 1)
-      attack.abort = true
-    }
-    else {
-      attack.weapon.ammo--
-    }
-  },
-})
-
-// Give a defensive bonus
-new Effect("Defensive", {
-  modifyIncomingAttack:function(attack) {
-    attack.offensiveBonus -= 3
-  },
-  suppressFinishMsg:true,
-})
-```
-
-### Attributes for Effects
-
-The "source" is the character, item, or whatever that the effect is on.
-
-_modifyOutgoingAttack(attack, source):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
-
-_modifyIncomingAttack(attack, source):_ This function is run when a character, target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
-
-_start(target):_ Run when the effect starts, this should not print anything, but can return a string.
-
-_finish(target):_ Run when the effect ends, this should not print anything, but can return a string.
-
-_suppressFinishMsg:_ When the effect finishes, Quest will inform the user unless this is set to true.
