@@ -68,58 +68,38 @@ Now `settings.updateCustomUI`. Note that you can only have one of these function
 
 ```javascript
 settings.updateCustomUI = function() {
+  const el = document.querySelector('#cmdPane')
+  if (!el) return
+
   let html = ''
   if (w.parcel.isAtLoc(game.player.name) && w.Jim.isHere()) {
     html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
     html += '<br/>'
   }
   html += '<input type="button" value="Hint" onclick="runCmd(\'hint\')" />'
-  $('#cmdPane').html(html)
+  el.innerHTML = html
 }
 ```
 
-### Sliders
+### A Spell Book
 
-_NOTE: This currently will not work, needs a non-jQuery solution._
-
-Let's do something entirely different... How about a mood controller? We can let the player adjust her mood throughout the game. How she speaks to other characters and and how they respond to her can be modified depending on the mood settings. In this case I am going to set up two sliders, one determining how sympathetic or aggressive the player is, the other how cool or eager.
-
-Again this goes into `settings.setup`; I am leaving the previous example to show how you can have as much as you want there. The empty line marks the break between the two.
+Here is another example of how you could add a list of spells the player can click on.
 
 ```javascript
 settings.setup = function() {
-  let html = '<div style="text-align: center" id="cmdPane">'
-  html += '<input type="button" value="Give parcel to Jim" onclick="runCmd(\'give parcel to jim\')" />'
-  html += '<br/>'
-  html += '<input type="button" value="Hint" onclick="runCmd(\'hint\')" />'
-  html += '</div>'
-  createPaneBox(2, "Extra options", html)
+  createPaneBox(1, "Spells", '', 'spells-known')
+  player.skillsLearnt = ["Double attack", "Fireball"]
+  settings.updateCustomUI()
+}
 
-  html = '<div style="padding:10px;text-align:center;" id="controlPane" class="pane-div">'
-  html += '<span style="font-size:8pt">Sympathetic - Aggressive</span><br/>'
-  html += '<div id="aggressiveSlider"/><br/>'
-  html += '<span style="font-size:8pt">Cool - Eager</span><br/>'
-  html += '<div id="eagerSlider"/>'
-  html += '</div>'
-  console.log(html)
-  createPaneBox(3, "Mood control", html)
-  $('#aggressiveSlider').slider()
-  $('#eagerSlider').slider()
+
+settings.updateCustomUI = function() {
+  const el = document.querySelector('#spells-known')
+  if (!el) return
+  let html = ''
+  for (const name of player.skillsLearnt) {
+    html += '<p class="item" onclick="runCmd(\'cast ' + name + '\')" />' + name + '</p><br/>'
+  }
+  el.innerHTML = html
 }
 ```
-
-Sliders are a JQuery addition, so work a little differently to standard HTML controls, specifically, they are set up as DIV elements, and once in place the `slider` function is called to add all the functionality in.
-
-Here are a couple of functionsd that can be used to get the value (which will range from 0 to 100)
-
-```javascript
-const getAggression = function() { return $('#aggressiveSlider').slider("option", "value") }
-const getEager = function() { return $('#eagerSlider').slider("option", "value") }
-```
-
-This could also be used to allow the player to choose how defensively he fights in an RPG-style game.
-
-
-### And more...
-
-There are a lot of options you can explore here. You might want to arrange buttons in a table, you might want to style them with CSS. You could use other controls, perhaps a checkbox to control dark mode or options.
