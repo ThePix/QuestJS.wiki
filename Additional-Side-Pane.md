@@ -7,7 +7,7 @@ We set it up in `settings.setup`. If you already have a `settings.setup` functio
 ```javascript
 settings.setup = function() {
   player.skillsLearnt = ["Double attack", "Fireball"]
-  createPaneBox(1, "Spells", 'spells-known', function() {
+  createAdditionalPane(1, "Spells", 'spells-known', function() {
     let html = ''
     for (const name of player.skillsLearnt) {
       html += '<p class="item" onclick="runCmd(\'cast ' + name + '\')">' + name + '</p><br/>'
@@ -19,7 +19,7 @@ settings.setup = function() {
 
 QuestJS expects spells the player can cast to be listed in `player.skillsLearnt`, and the first line in the function just sets up two so we can test it in action.
 
-The most important line here is the `createPaneBox` function, which creates the new pane. This needs four parameters.
+The most important line here is the `createAdditionalPane` function, which creates the new pane. This needs four parameters.
 
 The first parameter is a number, and determines where the pane will appear. A zero would put it right at the top, a one, as in this case, just below the compass, etc. The second is the title the user will see at the top of the pane. The third is the ID of the HTML element. This has to be unique, start with a letter, and composed only of letters, numbers, hyphens and underscores.
 
