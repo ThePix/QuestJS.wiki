@@ -336,9 +336,11 @@ new Effect("Defensive", {
 
 ### Attributes for Effects
 
-_modifyOutgoingAttack(attack):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
+The "source" is the character, item, or whatever that the effect is on.
 
-_modifyIncomingAttack(attack, target):_ This function is run when a character, target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
+_modifyOutgoingAttack(attack, source):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
+
+_modifyIncomingAttack(attack, source):_ This function is run when a character, target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
 
 _start(target):_ Run when the effect starts, this should not print anything, but can return a string.
 
