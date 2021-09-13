@@ -128,7 +128,8 @@
 * [Getting started](https://github.com/ThePix/QuestJS/wiki/RPG:-Getting-started)
 * [Items](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items)
 * [NPCs and Monsters](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters)
-* [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills,-Spells-and-Effects)
+* [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells)
+* [Effects](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects)
 * [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object)
 * [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface)
 
