@@ -1,5 +1,7 @@
 An _effect_ is a temporary condition on a character or item.
 
+Note that effects are stored in the `rpg` object, and not as part of the normal world system. An important side-effect of that is that the effect itself is not saved when the user saves the game. Quest does save details about who or what the effect is on and how long for, so generally this works fine, but you should consider the effect itself to be immutable.
+
 ### Testing for an effect
 
 Characters and equippable items (weapons and shields) will all have a "hasEffect" function attribute that you can use to determine if the character or item has a specific effect on it. For other items - or if you are not sure what the thing is - use `rpg.hasEffect`, passing it the object and the effect.
