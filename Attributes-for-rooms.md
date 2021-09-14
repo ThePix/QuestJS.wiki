@@ -177,6 +177,12 @@ This is updated after the beforeEnter and beforeFirstEnter scripts, and the desc
 
 Add these to a room to add a smell or sound, to be displayed if the user does SMELL or LISTEN.
 
+### hasExit, getExitObjs, getExits, getExitDirs, findExit
+
+A set of functions for when you are interested in the exists for the room. They all take a set of options where you can set "excludeAlsoDir" (defaults to `true`), "excludeLocked" and "excludeScenery". Exits for which "isHidden" returns true will always be excluded.
+
+The "hasExit" function should have a direction passed as well, before the options, while "FindExit" should have a destination, and returns the Exit object.
+
 ### todo
 
 You can add a "todo" string attribute to a location to note that you still have work to do here. It will be displayed in game unless the playmode is set to "play".
