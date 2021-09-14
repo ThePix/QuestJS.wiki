@@ -320,15 +320,17 @@ _getSecondTargets(target):_ This function should return an array of all the seco
 
 _onPrimaryFailure(attack):_ This function will be called for every primary target that is missed. For example, it is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
 
-_noTarget:_ If `true`, the parser will not object if the player does not specify a target.
-
-_noWeapon:_ If `true`, then the skill does not use a weapon. This is automatically set to true for spells. The skill/spell must provide the stats for the attack, specifically "damage" and optionally "offensiveBonus" and "element".
-
 _damage:_ The damage the skill does on a successful hit against primary targets, a string in the usual RPG format (eg "2d6+1"). This is only used if "noWeapon" is `true` (otherwise the damage is taken from the weapon). If "noWeapon" is true, and this is absent, no damage is done (though you could have it done in a function).
 
 _secondaryDamage:_ The damage the skill does on a successful hit against secondary targets, a string in the usual RPG format. If present, this is used regardless of "noWeapon". If absent, no damage is done (though you could have it done in a function).
 
-_automaticSuccess:_ A Boolean; if true the effect is automatically applied, otherwise it only applies if the attack roll is successful.
+
+_noTarget:_ If `true`, the parser will not object if the player does not specify a target. This is true by default for SpellSelf.
+
+_noWeapon:_ If `true`, then the skill does not use a weapon. This is automatically set to true for spells. The skill/spell must provide the stats for the attack, specifically "damage" and optionally "offensiveBonus" and "element".
+_automaticSuccess:_ A Boolean; if true the effect is automatically applied, otherwise it only applies if the attack roll is successful. This is true by default for SpellSelf.
+
+_notAnAttack:_ A Boolean; if true the attack should not be considered hostile. You might want to set this for a "Bless" or healing spell. This is true by default for SpellSelf.
 
 _primarySuccess, secondarySuccess, primaryFailure, secondaryFailure:_ Responses to give in the respective situation. You can use "target" as a text processor parameter.
 
@@ -336,8 +338,8 @@ _targetEffect(attack, target):_ A function that will be called if the attack hit
 
 _statForOffensiveBonus:_ What statistic to use for the offensive bonus. Skills default to "offensiveBonus" and spells to "spellCasting".
 
-_incompatible:_ An array of regular expressions. Any activeEffects on the target that match one of these will be terminated if they match (and the effect is successful). In the above examples, casting _Stoneskin_ will cancel _Steelskin_.
-
 _duration:_ The on-going effect will expire after this many turns (if absent, will last indefinitely).
 
 _targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
+
+_effect:_ A dictionary of attributes used to create an effect. The effect will have the same name as the spell/skill, and _targetEffectName" will be set to `true`. The attributes named in `rpg.copyToEffect` will be copied from the spell/skill to the effect.
