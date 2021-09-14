@@ -38,12 +38,13 @@ For styling a section of text within a string, you should use a [text processor 
 
 This is about customising the side panes. There are a lot of options here, and the built-in ones are discussed in the first page - what panes are shown, how to set up the status pane, adding extra inventories.
 
-Then we get into how we can change the way the panes work. "Verb-orientated" gives the user a list of verbs; select one, then choose the item. This is the opposite to the standard Quest approach introduced in Quest 1, I think (and possibly pre-dating Quest), but is how we say it in English.
+Then we get into how we can change the way the panes work. "Verb-orientated" gives the user a list of verbs; select one, then choose the item. This is the opposite to the standard Quest approach introduced in Quest 1, I think (and possibly pre-dating Quest), but is how we say it in English. Destination-orientated offers an alternative to the compass; the user selects a destination, rather than a direction.
 
 "Buttons, buttons, buttons" has all the verbs displayed immediately as button after the item name (click the link to see an example). This gives a very different feel to the panes. The "Additional side pane" describes more generally how you can add your own element.
 
 * [The UI (side panes](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes))
 * [Verb-orientated](Verb-orientated-side-pane)
+* [Destination-orientated](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
 * [Buttons, buttons, buttons](https://github.com/ThePix/QuestJS/wiki/Buttons,-buttons,-buttons)
 * [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
 
