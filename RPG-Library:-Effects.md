@@ -79,3 +79,5 @@ _start(target):_ Run when the effect starts, this should not print anything, but
 _finish(target):_ Run when the effect ends, this should not print anything, but can return a string.
 
 _suppressFinishMsg:_ When the effect finishes, Quest will inform the user unless this is set to true.
+
+_incompatible:_ A string - a character can only have one effect tagged with this value at a time. Any activeEffect on the target that has the same value as this will be terminated (if the effect is successful). For example, casting _Stoneskin_ will cancel _Steelskin_.
