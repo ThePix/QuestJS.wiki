@@ -106,6 +106,7 @@ This example tests a condition. If false, it again creates am exit on the fly, b
   }),
 ```
 
+_For exits that are not apparent, it is a good idea to use the "isHidden" function discussed later, to ensure the exit is not listed until it is visible.
 
 # Messages When Exits Are Used
 
