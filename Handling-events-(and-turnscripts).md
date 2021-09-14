@@ -1,7 +1,5 @@
 Quest 6 does not have turnscripts as such. Instead you can use any object as a turnscript by giving it the right attributes. This means that if you have an object that has to do something every turn, you can make that object itself be its own turnscript. A great example would be tracking the battery of a torch; you can attach the script that does that to the torch itself, rather than a turnscript in another part of the game. If you clone an object with a turnscript, the clone will have its own turnscript, and they will run entirely separately.
 
-Note that you cannot add a turnscript to an NPC, as they are handled by a [separate system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda).
-
 The system has a few extra options that makes it rather more flexible, but we will start with a simple example. This is not attached to another object, so in effect is just like a Quest 5 turnscript.
 
 ```javascript
