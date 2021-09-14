@@ -181,7 +181,6 @@
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
-* [Outstanding features](Outstanding-Features)
 * [Translate from Quest 5](https://github.com/ThePix/QuestJS/wiki/Quest-5-to-6-Translator)
 * [Save/load](Save-Load)
 * [UNDO](The-UNDO-Command)
