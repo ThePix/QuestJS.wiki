@@ -158,7 +158,6 @@
 * [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 * [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
 * [Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
-* [Third or first person](https://github.com/ThePix/QuestJS/wiki/Third-or-first-person)
 
 # Meta: About The Whole Game
 
