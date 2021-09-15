@@ -2,9 +2,9 @@ A skill here is a special action a character could do, probably in combat. Attac
 
 In the game world, a skill is very different to a spell, but mechanically they are very similar, and Quest handles them almost the same.
 
-Note that skills and spells are stored in the `rpg` object, and not as part of the normal world system. An important side-effect of that is that the effect itself is not saved when the user saves the game. Quest does save details about who or what the effect is on and how long for, so generally this works fine, but you should consider the effect itself to be immutable.
+Note that skills and spells are stored in the `rpg` object, and not as part of the normal world system. An important side-effect of that is that the effect itself is not saved when the user saves the game. Quest does save details about what skills/spells a character can use, so generally this works fine, but you should consider the skill/spell itself to be immutable.
 
-There are various types of spells, so we have:
+There are various types of skills/spells to cover some different basic situation:
 
 * **Skill:** Used with a weapon to create an attack
 * **Spell:** Used without a weapon to create an attack
@@ -28,7 +28,7 @@ new Skill("Double attack", {
 })
 ```
 
-This example has secondary targets. The built-in function `rpg.getFoesBut` will get all foes in the location except the primary target. The "modifyOutgoingAttack" function does nothing for the primary attack, only the secondary.
+This example has secondary targets. The built-in function `rpg.getFoesBut` will get all foes (from the player's perspective) in the location except the primary target. The "modifyOutgoingAttack" function does nothing for the primary attack, which proceeds as normal, only the secondary.
 
 ```javascript
 new Skill("Sweeping attack", {
@@ -102,7 +102,7 @@ new Spell("Fireball", {
 })
 ```
 
-This one ignore arnmour
+This one ignores armour through the "modifyOutgoingAttack" function.
 
 ```javascript
 new Spell("Psi-blast", {
@@ -143,7 +143,7 @@ new Spell("Lightning bolt", {
 
 ### Other Instant Spells
 
-Summoning spells are very easy. Just use the `SpellSummon` class, and set the "prototype" attribute to the name of a monster to clone.
+Summoning spells are very easy. Just use the `SpellSummon` class, and set the "prototype" attribute to the name of a monster to clone. It also needs a duration - the summoned entity will disappear after that many turns.
 
 ```javascript
 new SpellSummon("Summon Frost Elemental", {
@@ -153,7 +153,7 @@ new SpellSummon("Summon Frost Elemental", {
 })
 ```
 
-We can use the `SpellInanimate` to create a spell that affects everything in the location that fits a certain profile. Here is an "Unlock" spell to illustrate.
+We can use the `SpellInanimate` class to create a spell that affects everything in the location that fits a certain profile. Here is an "Unlock" spell to illustrate.
 
 The "getTargets" function gets a list of things that the spell will affect. If there are none, the "msgNoTarget" string is shown. If there is at least one, the "targetEffect" function is used on each.
 
@@ -181,7 +181,7 @@ new SpellInanimate("Unlock", {
 })
 ```
 
-Despite the name, we can use `SpellInanimate` for monsters - it could, for example, target all undead (note, however, that it skips the active effects on the target). This example targets anything with an "unillusion" function. This could be an illusionary dragon, coin or wall.
+Despite the name, we can use `SpellInanimate` for monsters - it could, for example, target all undead (note, however, that it skips the active effects on the target, as by default these spells have "inanimateTarget" set to true). This example targets anything with an "unillusion" function. This could be an illusionary dragon, coin or wall.
 
 ```javascript
 new SpellInanimate("Unillusion", {
@@ -201,17 +201,15 @@ new SpellInanimate("Unillusion", {
 
 ### On-going Spells
 
-A spell can give an on-going effect to the target, by applying an effect - effects are discussed more elsewhere. You can specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (or just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
-
-You can give an effect an "incompatible" attribute. When a character gets an effect, any other effects with the same "incompatible" attribute will be removed.
+A spell can give an on-going condition to the target, by applying an _effect_. You can specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (or just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
 
 ```javascript
 new Spell("Cursed armour", {
   description:"Can be cast on a foe to reduce the protection armour gives.",
   tactical:"Target loses 2 from their armour, to a minimum of zero.",
   primarySuccess:"{nms:target:the:true} armour is reduced.",
-  incompatible:'magic armour',
   effect:{
+    category:'armour',
     modifyOutgoingAttack:function(attack) {
       attack.armourModifier = (attack.armourModifier > 2 ? attack.armourModifier - 2 : 0)
     },
@@ -222,14 +220,16 @@ new SpellSelf("Stoneskin", {
   description:"Can be cast on yourself to give protection to all physical and many elemental attacks.",
   tactical:"Adds 2 to your armour.",
   primarySuccess:"Your skin becomes as hard as stone - and yet still just as flexible.",
-  incompatible:'magic armour',
   effect:{
+    category:'armour',
     modifyIncomingAttack:function(attack) {
       attack.armourModifier += 2
     },
   },
 })
 ```
+
+You can give an effect a "category" attribute as shown here; a character can only ever have one effect of a specific category active at one time. Applying a second one will cancel the first.
 
 The first is an attack spell, and the effect reduces the armour of the target. The second uses the `SpellSelf` class to make the spell target the caster, giving a bonus to armour.
 
@@ -240,7 +240,6 @@ new SpellSelf("Lore", {
   level:2,
   description:"While this spell is active, you will gain new insights into items and creatures you look at.",
   primarySuccess:"You feel enlightened.",
-  incompatible:'enhancements',
   effect:{},
 })
 ```
@@ -259,7 +258,7 @@ Then add lore to the description of items.
   examine:"{lore:It is just a stone with some squiggles scratched on it.:This is one of the Stones of Ugar, one of five made over seven centuries ago, by the arches Mages of Stifka.}",
 ```
 
-This example allows the caster to access new areas.
+This next example allows the caster to access new areas.
 
 ```javascript
 new SpellSelf("Walk On Water", {
@@ -306,8 +305,6 @@ new SpellInanimate("Storm Bow", {
   msgNoTarget:"You have no bow for this spell.",
 })
 ```
-
-
 
 
 ### Attributes for Skills And Spells
