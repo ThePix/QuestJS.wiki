@@ -1,6 +1,40 @@
-### RPG_TEMPLATE
+### RPG_PLAYER
 
-This is used internally for the next two templates, and it probably best not used by authors. The attributes are available, however.
+This should be used for the player rather than the normal PLAYER template. It combines PLAYER and RPG_TEMPLATE.
+
+```javascript
+createItem("me", RPG_PLAYER(), {
+  loc:"practice_room",
+  regex:/^(me|myself|player)$/,
+  health:100,
+  offensiveBonus:3,
+  spellCasting:2,
+  examine:"Just a regular spell-slinging guy.",
+})
+```
+
+
+### RPG_NPC
+
+This should be used for all NPCs (including any monsters) rather than the normal NPC template. It combines NPC and RPG_TEMPLATE, and can be sent a Boolean, `true` if female, `false` if male (but as with NPC you can override that).
+
+Here is a very simple example.
+
+```javascript
+createItem("goblin", RPG_NPC(false), {
+  loc:"practice_room",
+  damage:"d8",
+  health:40,
+  examine:"An example of a simple monster.",
+})
+```
+
+
+
+
+
+
+### Useful Attributes
 
 _modifyIncomingAttack(attack):_ This function is run when a character receives an attack; it could be used to make the character immune to fire, for example.
 
@@ -24,34 +58,3 @@ _defensiveBonus:_ Attacks targeting this character will usually get this taken o
 
 _damage:_ For an NPC, the damage done on a successful 
 
-
-### RPG_PLAYER
-
-This should be used for the player rather than the normal PLAYER template. It combines PLAYER and RPG_TEMPLATE.
-
-
-```javascript
-createItem("me", RPG_PLAYER(), {
-  loc:"practice_room",
-  regex:/^(me|myself|player)$/,
-  health:100,
-  offensiveBonus:3,
-  examine:"Just a regular spell-slinging guy.",
-})
-```
-
-
-### RPG_NPC
-
-This should be used for all NPCs (including any monsters) rather than the normal NPC template. It combines NPC and RPG_TEMPLATE, and can be sent a Boolean, `true` if female, `false` if male (but as with NPC you can override that).
-
-Here is a very simple example.
-
-```javascript
-createItem("goblin", RPG_NPC(false), {
-  loc:"practice_room",
-  damage:"d8",
-  health:40,
-  examine:"An example of a simple monster.",
-})
-```
