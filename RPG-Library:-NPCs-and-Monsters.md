@@ -25,11 +25,15 @@ createItem("goblin", RPG_NPC(false), {
   loc:"practice_room",
   damage:"d8",
   health:40,
-  examine:"An example of a simple monster.",
+  ex:"A rather small green humanoid; hairless and dressed in rags.",
 })
 ```
 
+The RPG module uses "ex" rather than "examine" for NPC descriptions; this allows it to add more information relating to the state of the NPC. For example, if `settings.includeHitsInExamine` is `true`, the user will see the current hits and maximum hits for the NPC.
 
+Note that if this is a function, it must return a string, rather than display it itself (like location descriptions).
+
+If the NPC is dead or asleep, Quest will append a comment. Alternatively you can give an NPC an "exDead" or "exAsleep" description.
 
 
 
