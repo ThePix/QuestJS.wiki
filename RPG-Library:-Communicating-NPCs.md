@@ -45,3 +45,21 @@ createItem("goblin", RPG_NPC(false), {
   examine:"An example of a simple monster.",
 })
 ```
+
+This does provide a way to have a spell affect every zombie in the world, for example. Put all the zombies in their own group, add a "destroy" message, and broadcast that message to the group in the spell.
+
+```javascript
+new SpellSelf("Dispel", {
+  icon:'annul',
+  description:"Destroys all zombies across the entire world!",
+  targetEffect:function(attack) {
+    rpg.broadcast('zombies', 'destroy', 'player')
+    return true
+  },
+})
+
+rpg.signalResponses.destroy = function() {
+  this.msg("{nv:item:be:true} destroyed.", {item:this})
+  rpg.destroy(this)
+}
+```
