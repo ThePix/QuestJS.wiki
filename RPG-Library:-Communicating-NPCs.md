@@ -46,7 +46,21 @@ createItem("goblin", RPG_NPC(false), {
 })
 ```
 
-This does provide a way to have a spell affect every zombie in the world, for example. Put all the zombies in their own group, add a "destroy" message, and broadcast that message to the group in the spell.
+You can set an exit to alert guards if the player tries to use it. this example tests the room is guarded and that the orc is still alive - if so, the player is not moved and any NPC in the "guards" signal attack will attack.
+ 
+```javascript
+  east:new Exit('passage', {
+    simpleUse:function(char) {
+      if (w.practice_room.guarded && !w.orc.dead) {
+        rpg.broadcast('guards', 'attack', 'practice room exit')
+        return falsemsg("You try to head east, but the orc bars your way. Looks like he is going to attack!")
+      }
+      return util.defaultSimpleExitUse(char, this)
+    }    
+  }),
+```
+
+This also provides a way to have a spell affect every zombie in the world, for example. Put all the zombies in their own group, add a "destroy" message, and broadcast that message to the group in the spell.
 
 ```javascript
 new SpellSelf("Dispel", {
