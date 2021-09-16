@@ -349,6 +349,12 @@ _duration:_ The on-going effect will expire after this many turns (if absent, wi
 
 _offensiveBonus:_ A bonus to the attack roll. This is only used if the skill/spell does not use a weapon. If it does use a weapon the bonus from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
 
+_damage:_ A string in the usual format (eg "3d6+2"). On a successful hit, the skill/spell will do this damage. This is only used if the skill/spell does not use a weapon. If it does use a weapon the damage from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
+
 _targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
 
 _effect:_ A dictionary of attributes used to create an effect. The effect will have the same name as the spell/skill, and _targetEffectName" will be set to `true`. The attributes named in `rpg.copyToEffect` will be copied from the spell/skill to the effect.
+
+_testUseable:_ A function that will be passed the character. Should return `true` if the skill/spell can be used by that character, or give a message and return `false` if not.
+
+_afterUse:_A function that will be run after the attack is resolved. It will have the attack object passed to it, together with the number ofd primary targets that were hit. If the attack aborted before being resolved, this function will still run, but the count will be -1.
