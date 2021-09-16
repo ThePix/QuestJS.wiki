@@ -12,6 +12,16 @@ There are various types of skills/spells to cover some different basic situation
 * **SpellSummon:** A special type of spell that summons a creature
 * **SpellInanimate:** A special type of spell that targets items, rather than NPCs
 
+All attacks must use a skill. If none is specified, the default is used (this is built-in).
+
+```
+const defaultSkill = new Skill("Basic attack", {
+  primarySuccess:lang.primarySuccess,
+  primaryFailure:lang.primaryFailure,
+  modifyOutgoingAttack:function(attack) {},
+})
+```
+
 
 ### Skills
 
