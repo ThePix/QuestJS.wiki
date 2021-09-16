@@ -337,6 +337,8 @@ _statForOffensiveBonus:_ What statistic to use for the offensive bonus. Skills d
 
 _duration:_ The on-going effect will expire after this many turns (if absent, will last indefinitely).
 
+_offensiveBonus:_ A bonus to the attack roll. This is only used if the skill/spell does not use a weapon. If it does use a weapon the bonus from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
+
 _targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
 
 _effect:_ A dictionary of attributes used to create an effect. The effect will have the same name as the spell/skill, and _targetEffectName" will be set to `true`. The attributes named in `rpg.copyToEffect` will be copied from the spell/skill to the effect.
