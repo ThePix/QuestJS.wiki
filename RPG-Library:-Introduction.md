@@ -16,3 +16,14 @@ The protagonist might want to learn new skills and spells. See how [here](https:
 
 Combat is handled by creating an Attack object, that gets processed by various stake-holders before being applied to the target. Details [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object).
 
+### Multi-User Dungeons
+
+Can you use QuestJS to create a multi-user game?
+
+The answer is yes, but you will have to do some significant coding yourself. You will need a server that the game on the user's computer communicates with, and that may cost money, so is worth researching first. You will also need some kind of user authentication.
+
+To my mind, a bigger issue is you need players. Is it worth taking two years to make your game multi-user if there are never more than six people on-line  at one time?
+
+### Further reading
+
+There are a couple of interesting articles on world building [here](http://web.archive.org/web/20160417165034/http://journal.imaginary-realities.com/volume-07/issue-03/a-text-mud-with-a-working-ecology-system/index.html) and [here](http://web.archive.org/web/20160801181543/http://journal.imaginary-realities.com/volume-06/issue-01/the-successful-quest-builder/index.html).
