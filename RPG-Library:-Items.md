@@ -9,7 +9,7 @@ An active effect will apply as long as an item is held, however you can modify t
 
 Use this template for weapons, obviously; it needs the damage as a string. For example: 
 
-```
+```javascript
 createItem("knife", WEAPON("d4+2"), {
   loc:"me",
   offensiveBonus:1,
@@ -28,7 +28,7 @@ _modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack 
 
 For weapons that take ammo, use the LIMITED_USE_WEAPON template instead, which also requires the initial ammo.
 
-```
+```javascript
 createItem("shotgun", LIMITED_USE_WEAPON("4d4", 1), {
   loc:"practice_room",
 });
@@ -39,7 +39,7 @@ createItem("shotgun", LIMITED_USE_WEAPON("4d4", 1), {
 
 A template for shields. Like weapons, shields have to be equipped. Has a built-in "modifyIncomingAttack" attribute. You could modify it for special effects, but it is probably better to add special effective using "activeEffects" (have the effect check if the shield is equipped).
 
-```
+```javascript
 createItem("target shield", SHIELD(2), {
   loc:"me",
 });
@@ -52,17 +52,20 @@ The parameter is the defensive bonus; this number willbe deducted from the "to h
 
 Makes a spell book from a list of spell names.
 
-```
+```javascript
 createItem("spellbook", SPELLBOOK(["Fireball", "Stoneskin"]), {
   loc:"practice_room",
 });
 ```
 
+The player can then LEARN FIREBALL, etc.
+
+
 ### Armour
 
 There is no template for armour; armour is any WEARABLE with an "armour" attribute.
 
-```
+```javascript
 createItem("helmet", WEARABLE(2, ['head']), {
   loc:"practice_room",
   armour:10,
@@ -72,3 +75,47 @@ createItem("helmet", WEARABLE(2, ['head']), {
 The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant under the default rules. I would suggest ensuring the player does not get as much as 50 armour total (i.e., +5 armour bonus) as that will stop so much damage, so it needs to be rationed out. That said, chest and head armour should be proportionally more as these are more vital areas. Armour that covers more of the body should also have a higher armour value.
 
 You really need to set armour to have a layer and slots to prevent the player wearing, say, fourteen helmets.
+
+### Magic Wearables
+
+You can make a wearable magic item in two way - either have it do something when the item is put on or remove, or give it a function to modify attacks.
+
+```javascript
+createItem("agility_amulet", WEARABLE(4, ['neck']), {
+  examine:"An example of a wearable magic item; it raises agility by 5.",
+  afterWear:function(options) {
+    options.char.agility += 5
+  },
+  afterRemove:function(options) {
+    options.char.agility -= 5
+  },
+})
+
+createItem("ice_amulet", WEARABLE(4, ['neck']), {
+  examine:"An example of a wearable magic item; it stops ice/frost damage.",
+  modifyIncomingAttack:function(attack) {
+    if (this.worn && attack.element === 'frost') {
+      attack.damageMultiplier = 0
+      attack.primarySuccess = attack.primarySuccess.replace(/[.!]/, ", but the ice amulet protects {sb:target}, and {pv:target:take} no damage.")
+    }
+  }
+})
+```
+
+### Potions and Scrolls
+
+These are one-off items - after use, the item is gone. They are created by giving the template the name of a spell. In my view, potions should only cast spells on the person drinking it, while scrolls can be used to cast any spell; it is necessary therefore, to tell Quest if this scroll-spell needs a target.
+
+```javascript
+createItem("pink_scroll", SCROLL("Fireball", false), {
+  examine:'A scroll with a magical glyph on it.',
+})
+
+createItem("blue_scroll", SCROLL("Ice shard", true), {
+  examine:'A scroll with a magical glyph on it.',
+})
+
+createItem("healing_potion", POTION("Healing"), {
+  examine:'A sweet smelling concoction!',
+})
+```
