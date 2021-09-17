@@ -6,17 +6,25 @@ This is not restricted to interactive fiction. Dungeons & Dragons is probably th
 
 RPGs are complex, and even with this starting point there will be a lot of work. By their nature they tend to be very big - it will take some time for the player to get to level 10, with many long adventures along the way.
 
-### Overview
+### Contents
 
-Use RPG_PLAYER and RPG_NPC for the player and NPCs/monsters, rather than the usual templates. More [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters).
+[_Characters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters) Use RPG_PLAYER and RPG_NPC for the player and NPCs (that includes any monsters), rather than the usual templates.
 
-Use the WEAPON or SHIELD template. For armour, just use the WEARABLE template. More [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items).
+[_Templates for monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Systema-Naturae) Various templates are available (with a fantasy bias!).
 
-The protagonist might want to learn new skills and spells. See how [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills and-Spells).
+[_Communication_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Communicating-NPCs) If the player attacks one guard, the rest should join the battle!
 
-Combat is handled by creating an Attack object, that gets processed by various stake-holders before being applied to the target. Details [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object).
+[_Items_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items) Use the WEAPON or SHIELD template. For armour, just use the WEARABLE template. You can also create amulets, scrolls, potions and spellbooks.
 
-### Multi-User Dungeons
+[_Skills and spells_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells) Special skills for warriors are handled much like spells, and there is a lot of scope!
+
+[_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects) Spells can put special conditions - _effects_ - of a character or item.
+
+[_Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object) Combat is handled by creating an Attack object, that gets processed by various stake-holders before being applied to the target. It all happens in the background, but an idea of how that works is useful.
+
+[_Extra functions_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Extra-Functions) Functions you may find useful.
+
+### A Note about Multi-User Dungeons
 
 Can you use QuestJS to create a multi-user game?
 
