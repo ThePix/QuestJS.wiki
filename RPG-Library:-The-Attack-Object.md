@@ -11,9 +11,9 @@ There are two distinct stages to an attack. In the first stage, no target is ass
 
 ### Stage One
 
-When an attack is made an Attack object is created. For a weapon attack, the attributes of the weapon are combined with the Skill (defaults for each are available if one or the other is not specified). For a Spell, just its the attributes are used. Lists of primary and secondary targets are made.
+When an attack is made an Attack object is created. For a weapon attack, the attributes of the weapon are combined with the skill (a default is used if no skill is specified). For a non-weapon attack - usually a Spell - just the skill/spell attributes are used. Lists of primary and secondary targets are made, as determined by the skill/spell.
 
-This is passed to various interested parties giving them the opportunity to respond to and modify the attack:
+This is passed to various interested parties giving them the opportunity to respond to and modify the _outgoing_ attack:
 
 * the skill or spell
 * the attacker
@@ -31,7 +31,7 @@ Prior to stage two, the parent Attack object is cloned, and it is the clone that
 
 ### Stage Two
 
-In stage two, the attack is considered from the target point of view, so is incoming. Therefore spells, items, whatever need a "modifyIncomingAttack" function to modify the attack (this means an amulet could modify both an attack made by the wearer, and an attack targeting the wearing, or just one or the other).
+In stage two, the attack is considered from the target point of view, so is _incoming_. Therefore spells, items, whatever need a "modifyIncomingAttack" function to modify the attack (this means an amulet could modify both an attack made by the wearer, and an attack targeting the wearing, or just one or the other).
 
 * active effects on the target
 * active effects on anything the target is carrying
@@ -104,6 +104,6 @@ settings.output = function(report) {
 }
 ```
 
-For this to work, all the output from your combat scripts need to go into the attack and collected, to be sent to this function on completion. The "report" attribute of the Attack object is an array of dictionaries, and each dictionary has a "t" attribute - the text - and a "level" attribute.
+For this to work, all the output from your combat scripts need to go into the attack and collected, to be sent to this function on completion. The "reportTexts" attribute of the Attack object is an array of dictionaries, and each dictionary has a "t" attribute - the text - and a "level" attribute.
 
 However, the easiest way to do output is to call the "msg" function of the attack itself. You can optionally include a number indicating the level of detail (1 is the most basic, while 4 reports die rolls, etc). The string will be passed through the text processor before adding, with the attack sent as a parameter, so you can refer to "weapon", "attacker" and "target".
