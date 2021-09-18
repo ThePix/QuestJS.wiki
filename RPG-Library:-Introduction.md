@@ -40,4 +40,8 @@ To my mind, a bigger issue is you need players. Is it worth taking two years to 
 
 ### Further reading
 
+See [here](https://github.com/ThePix/QuestJS/wiki/Date-and-Time#custom-calendars) for how to create a custom calendar.
+
+One way to create a large game is to break it into parts, and actually create several games, each a part of the whole. You could add additional parts at a later date. See [here](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together).
+
 There are a couple of interesting articles on world building [here](http://web.archive.org/web/20160417165034/http://journal.imaginary-realities.com/volume-07/issue-03/a-text-mud-with-a-working-ecology-system/index.html) and [here](http://web.archive.org/web/20160801181543/http://journal.imaginary-realities.com/volume-06/issue-01/the-successful-quest-builder/index.html).
