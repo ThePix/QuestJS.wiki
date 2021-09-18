@@ -20,9 +20,15 @@ RPGs are complex, and even with this starting point there will be a lot of work.
 
 [_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects) Spells can put special conditions - _effects_ - of a character or item.
 
-[_Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object) Combat is handled by creating an Attack object, that gets processed by various stake-holders before being applied to the target. It all happens in the background, but an idea of how that works is useful.
+[_Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object) Combat is handled by creating an Attack object, which gets processed by various stake-holders before being applied to the target. It all happens in the background, but an idea of how that works is useful.
 
 [_Extra functions_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Extra-Functions) Functions you may find useful.
+
+### A Note About Genre
+
+This is geared towards a classic fantasy world. I think the world model used by parser-games lends itself to hand-to-hand combat, rather than ranged combat where the user might expect to shot a target several locations away. However, the library can be readily adapted to any system.
+
+If you are wondering how this would work for your preferred genre, I would suggest you start by writing out a couple of transcripts of how a possible combat might go. That will force you to think about what commands the user will type, and what sort of responses will be appropriate. If the transcripts work, then your game should work.
 
 ### A Note about Multi-User Dungeons
 
