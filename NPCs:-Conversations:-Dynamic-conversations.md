@@ -52,8 +52,23 @@ If the topic's "belongsTo" function returns `true` when sent this NPC's name the
 Sometimes you have a topic that you want two or more NPCs to have, and it does not really matter which one the player talks to. You can accomplish this by using a custom "belongsTo" function. Let us say the player could ask Toby about the weather as well as Mary
 
 ```javascript
-createItem("Mary_The_Weather", TOPIC(true), {
-  belongsTo:function(loc) { return loc === "Mary" || loc === "Toby" },
+createItem("Mary_Toby_The_Weather", TOPIC(true), {
+  belongsTo:function(loc) { return ["Mary", "Toby"].includes(loc) },
+  alias:"The weather",
+  script:function(npc) {
+    msg("You talk to " + npc.alias + " about the weather.")
+  },
+})
+```
+
+If you have several topics available to a specific group, you might find it more convenient to create a dedicated function.
+
+```javascript
+const maryAndToby = function(loc) { return ["Mary", "Toby"].includes(loc) }
+
+
+createItem("Mary_Toby_The_Weather", TOPIC(true), {
+  belongsTo:maryAndToby,
   alias:"The weather",
   script:function(npc) {
     msg("You talk to " + npc.alias + " about the weather.")
@@ -71,6 +86,12 @@ createItem("Mary_The_Weather", TOPIC(true), {
     msg("You talk to " + npc.alias + " about the weather.")
   },
 })
+```
+
+Again, you could put that in its own function if you use it a lot.
+
+```javascript
+const meteorologist = function(loc) { return loc === game.player.meteorologist }
 ```
 
 #### Life cycle
