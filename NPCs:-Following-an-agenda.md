@@ -86,7 +86,7 @@ _setItemAtt:_ Sets one attribute on the given item, it will guess if Boolean, in
 
 _wait:_ Do nothing for one turn. Or give it a number, to wait that many turns.
 
-_waitFor:_ If the first value is a function attribute of the NPC, the other values are passed to that function. If the function returns `true`, this will be removed from the agenda, otherwise it will stay there to be called again next turn.
+_waitFor:_  If the first value is a function attribute of the NPC, tthen the function is called - the other values are passed to that function. If the function returns `true`, this will be removed from the agenda, otherwise it will stay there to be called again next turn.
 
 If the first value is _not_ a function attribute of the NPC, wait until the object named in the first value (or the player, if the first value is "player") is here, then print the rest of the array using _text_. This may be repeated any number of times.
 
