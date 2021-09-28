@@ -33,6 +33,7 @@ There is an explanation of many of these [here](https://github.com/ThePix/QuestJ
 <tr><td>favicon</td><td>string</td><td>settings.iconsFolder + 'favicon.png'</td><td>Favicon path, filename and extension</td></tr>
 <tr><td>test</td><td>Boolean</td><td>false</td><td>If true, the unit testing library will be added</td></tr>
 <tr><td>soundsFileExt</td><td>string</td><td>'.mp3'</td><td>The filename extension (and hence type) for sound files</td></tr>
+
 <tr><th colspan="4">Game play</th></tr>
 <tr><td>failCountsAsTurn</td><td>Boolean</td><td>false</td><td>If true, a turn passes even if the player types nonsense</td></tr>
 <tr><td>lookCountsAsTurn</td><td>Boolean</td><td>false</td><td>If true, a turn passes even if the player does LOOK</td></tr>
@@ -59,6 +60,9 @@ There is an explanation of many of these [here](https://github.com/ThePix/QuestJ
 <tr><td>npcReactionsAlways</td><td>Boolean</td><td>false</td><td>If true, NPC reactions are checked even when the NPC is not present</td></tr>
 <tr><td>dropdownForConv</td><td>Boolean</td><td>true</td><td>If true, dynamic conversations use a dropdown rather than links</td></tr>
 <tr><td>turnsQuestionsLast</td><td>number</td><td>5</td><td>If an NPC asks a question, the player has this many turns to SAY an answer</td></tr>
+<tr><td>roomCreateFunc</td><td>function</td><td>-</td><td>The is run after each room is created</td></tr>
+<tr><td>itemCreateFunc</td><td>function</td><td>-</td><td>The is run after each item is created</td></tr>
+
 <tr><th colspan="4">I/O main pane</th></tr>
 <tr><td>textInput</td><td>Boolean</td><td>true</td><td>If true, player can type in commands</td></tr>
 <tr><td>cursor</td><td>string</td><td>'>'</td><td>Prompt for the commands</td></tr>
@@ -66,6 +70,7 @@ There is an explanation of many of these [here](https://github.com/ThePix/QuestJ
 <tr><td>textEffectDelay</td><td>number</td><td>25</td><td>Delay in milliseconds between each character</td></tr>
 <tr><td>roomTemplate</td><td>*</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/The-UI)</td></tr>
 <tr><td>toolbar</td><td>*</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar)</td></tr>
+
 <tr><th colspan="4">I/O Side panes</th></tr>
 <tr><td>panes</td><td>string</td><td>'left'</td><td>Set to 'left', 'right' or 'none' to control placement of the side panes</td></tr>
 <tr><td>compassPane</td><td>Boolean</td><td>true</td><td>If true, show the compass rose</td></tr>
@@ -85,6 +90,11 @@ There is an explanation of many of these [here](https://github.com/ThePix/QuestJ
 <tr><td>startingDialogXXX</td><td>various</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/Character-Creation)</td></tr>
 <tr><td>mapXXX</td><td>various</td><td>*</td><td>See [here](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)</td></tr>
 <tr><td>silent</td><td>Boolean</td><td>false</td><td>If true, sounds are disabled</td></tr>
+<tr><td>convertDoubleDash</td><td>Boolean</td><td>false</td><td>If true, a -- in the outut text will get converted to a single long dash</td></tr>
+<tr><td>getDefaultRoomHeading</td><td>function</td><td>-</td><td>Function should return a string to use for the room heading; generally based on the alias with the desired capitalisation</td></tr>
+
+
+
 <tr><th colspan="4">Development</th></tr>
 <tr><td>reportAllSvg</td><td>Boolean</td><td>false</td><td>If true, when an SVG image is displayed, the raw text will go to the console</td></tr>
 <tr><td>statsData</td><td>array of dictionaries</td><td>*</td><td>Used by the STATS command, see [here](https://github.com/ThePix/QuestJS/wiki/Debugging#statistics).</td></tr>
