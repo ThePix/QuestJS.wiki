@@ -1,4 +1,4 @@
-The compass has been a part of parser-based games since the very first game, and there is a very good reason for that - it works. Pretty much everyone knows how north and south work, it is much less complicated to implement that a system that depends on which way the player is facing. However, it does not feel that nature. It is rare that a novel will mention a compass direction.
+The compass has been a part of parser-based games since the very first game, and there is a very good reason for that - it works. Pretty much everyone knows how north and south work, it is much less complicated to implement that a system that depends on which way the player is facing. However, it does not feel that natural. It is rare that a novel will mention a compass direction.
 
 One possible alternative is to offer the user a list of destinations. Instead of clicking on the compass rose, the user selects a destination from a list.
 
@@ -20,7 +20,7 @@ settings.updateCustomUI = function() {
   let html = ''
   for (const ex of currentLocation.dests) {
     const dest = w[ex.name]
-    html += '<div style="margin-bottom: 10px;"><p class="item" onclick="runCmd(\'go to ' + ex.name + '\')">' + dest.headingAlias + '</p></div>'
+    html += '<div style="margin-bottom: 10px;"><p class="item" onclick="runCmd(\'go to ' + dest.alias.toLowerCase() + '\')">' + dest.headingAlias + '</p></div>'
   }
   const el = document.querySelector('#directions')
   if (el) el.innerHTML = html
