@@ -12,24 +12,30 @@ All of this needs to go in settings.js; if you are not using the side pane, you 
 settings.compassPane = false
 
 settings.setup = function() {
-  createPaneBox(2, "Go to", '', 'directions')
-  settings.updateCustomUI()
+  createAdditionalPane(2, "Go to", 'directions', function() {
+    let html = ''
+    for (const ex of currentLocation.dests) {
+      const dest = w[ex.name]
+      html += '<div style="margin-bottom: 10px;"><p class="item" onclick="runCmd(\'go to ' + dest.alias.toLowerCase() + '\')">' + dest.headingAlias + '</p></div>'
+    }
+    return html
+  })
 }
 
-settings.updateCustomUI = function() {
-  let html = ''
-  for (const ex of currentLocation.dests) {
-    const dest = w[ex.name]
-    html += '<div style="margin-bottom: 10px;"><p class="item" onclick="runCmd(\'go to ' + dest.alias.toLowerCase() + '\')">' + dest.headingAlias + '</p></div>'
+
+settings.roomCreateFunc = function(o) {
+  if (o.dests) {
+    for (const ex of o.dests) {
+      ex.origin = o
+      ex.dir = 'to ' + (o.dirAlias ? o.dirAlias : o.alias)
+    }
   }
-  const el = document.querySelector('#directions')
-  if (el) el.innerHTML = html
 }
 ```
 
-The first line just turns off the existing compass. The next bit adds a new pane, with the `createPaneBox` function, which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane), and then calls `settings.updateCustomUI`. This is a special function that authors can add and will be called each turn to update any custom UI elements (hence the name). The rest is then defining that function.
+The first line just turns off the existing compass. The next bit adds a new pane, with the `createAdditionalPane` function, which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane), and includes a special function that authors can add and will be called each turn to update any custom UI elements. The rest is then defining that function.
 
-The `settings.updateCustomUI` creates a string called "html". The function goes though the exits for the current location, and for each adds the HTML code.
+The `settings.roomCreateFunc` goes through exits after a room is created, and sets its origin (this is done behind the scenes normally).
 
 
 ### The locations
