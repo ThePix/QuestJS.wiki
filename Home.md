@@ -60,6 +60,7 @@ Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:
 If you want to see what games look like:
 
 * There is a tutorial on how to play parser games on [TextAdventures.co.uk](http://textadventures.co.uk/submit/gamedetails/q16v8_fowu6twsvfduz4vg) and on [Itch.io](https://the-pixie.itch.io/professor-kleinscope).
+* A game, "The House of Highfield Lane", is an entry in IFComp this year. It can be found with the other entries on [this page](https://ifcomp.org/ballot/). The game is open source, the code is [here](https://github.com/ThePix/QuestJS/tree/master/game-house).
 * There is a "Cloak of Darkness" sample game, more about that [here](https://github.com/ThePix/QuestJS/wiki/The-Cloak-of-Darkness).
 * You can see a demo showing what is possible with the user interface (though not without a fair bit of effort) [here](http://textadventures.co.uk/games/view/ux9htpt4wucxfe2qcrxtmw/quest-6-interface-demo).
 * There is an example game where I test most of the features [here](http://textadventures.co.uk/games/view/48pkf40on0soigganjtatq/first-steps) - but be warned, it is not that coherent for playing.
