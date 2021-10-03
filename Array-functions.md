@@ -136,6 +136,23 @@ const result = a.map(el => lang.getName(el, {article:DEFINITE}))
 ```
 
 
+### a.sort(func)
+
+Returns a new array where each element of the original has been sorted by the given function. Say you want to have several objects listed in aphabetical order, based on their alias.
+
+```
+// get a list of objects where "candidate" is true
+const unsortedList = scopeBy(o => o.candidate)
+
+// sort the list
+const sortedList = unsortedList.sort(function(a, b) {
+  var nameA = a.name.toUpperCase()
+  var nameB = b.name.toUpperCase()
+  return (nameA < nameB ? -1 : 1)
+})
+```
+
+
 ### a.filter(func)
 
 Returns a new array containing only the element of the original that return `true` for the given function. Say you want to get a list of worn items, you could do this.
