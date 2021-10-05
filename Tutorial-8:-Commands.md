@@ -35,7 +35,7 @@ commands.unshift(new Cmd('Charge', {
   objects:[
     {scope:parser.isHeld}
   ],
-  defmsg:"{pv:item:'be:true} not something you can charge.",
+  defmsg:"{nv:item:be:true} not something you can charge.",
 }))
 ```
 
