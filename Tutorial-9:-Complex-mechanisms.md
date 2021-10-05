@@ -7,7 +7,7 @@ Let us suppose the charger is made up of two sub-components, a compartment and a
 ```javascript
 createItem("charger", {
   loc:"garage", 
-  examine: "A device bigger than a washing machine to charge a torch? It has a compartment and a button. {charger_state}.", 
+  examine: "A device bigger than a washing machine to charge a torch? It has a compartment and a button.", 
 })
 ```
 
