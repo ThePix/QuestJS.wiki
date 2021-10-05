@@ -76,7 +76,7 @@ We now want an exit from the kitchen to the garage. We will have it locked, to i
 ```javascript
 createRoom("kitchen", {
   desc:'A clean room.',
-  west:"lounge",
+  west:new Exit("lounge"),
   north:new Exit("garage"),
   exit_locked_north:true,
   afterEnterFirst:function() {
