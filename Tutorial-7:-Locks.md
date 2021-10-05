@@ -14,6 +14,7 @@ We will start with a locked container; the glass cabinet we put n the lounge ear
 ```javascript
 createItem("glass_cabinet", CONTAINER(true), LOCKED_WITH("cabinet_key"), {
   examine:"A cabinet with a glass front.",
+  loc:"lounge",
   transparent:true,
 })
 ```
