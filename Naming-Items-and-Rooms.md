@@ -188,7 +188,7 @@ parser.itemSetup = function(item) {
 This determines how this item is to be referred, and should be a dictionary, the keys of which are illustrated here:
 
 ```javascript
-{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"}
+  pronouns:{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"}
 ```
 
 That said, the best way to do this is to use the built-in dictionaries - and some functions assume this is the case:
@@ -203,9 +203,27 @@ lang.pronouns.plural
 lang.pronouns.massnoun
 ```
 
+It can then be set like this:
+
+```javascript
+pronouns:lang.pronouns.male
+```
+
 If `item` is set to be female, for instance, `item.pronouns.subjective` will be "she". You can use "massnoun" for underwear, and "plural" for pants, for example.
 
-The "pronouns" attribute does not get saved when the user saves her game. If this attribute changes during play for an object, you will need to ensure it gets saved in some way and then reset when the game is loaded. An example can be seen [here](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes).
+The "pronouns" attribute does not get saved when the user saves her game. If this attribute changes during play for an object, you will need to ensure it gets saved in some way and then is reset when the game is loaded. An example can be seen [here](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes).
+
+You can also set "parserPronouns", which is used only when the user types IT or THEM. A example of when this is useful might be a pair of boots. The item is singular - just one pair - but the player might want to EXAMINE THEM. So we set "pronouns" to `lang.pronouns.thirdperson` (in fact this is the default, so can be left) and "parserPronouns" to `lang.pronouns.plural`.
+
+```javascript
+createItem("boots", WEARABLE(), {
+  loc:"tool_room",
+  scenery:true,
+  parserPronouns:lang.pronouns.plural,
+  alias:"pair of boots",
+  // ...
+}
+```
 
 
 ### getDisplayName
