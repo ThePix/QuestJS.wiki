@@ -121,6 +121,14 @@ Note that the user cannot ignore a menu. Quest 5 allowed the user to just do som
 
 Note also that menus may not work properly in the "intro" or "setup" functions, and are best avoided at the start of your game. If you want to do some sort of character creation you are better served by a dialogue box, as discussed [here](https://github.com/ThePix/QuestJS/wiki/Character-Creation).
 
+Quest will guess that anything in the list of options that is not a string is a Quest object, and will use this to get the name to display:
+
+```javascript
+lang.getName(object, {article:DEFINITE, capital:true, noLinks:true})
+```
+
+This means you may find "The" gets prepended to a name when it should not. To prevent that, set "properNoun" to `true` for the object.
+
 If you want to see what each one looks like, put this command in your game. You can then do "dialog showMenuWithNumbers" etc., to see each menu. Note that is is case sensitive.
 
 ```
