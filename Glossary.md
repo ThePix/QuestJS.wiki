@@ -50,6 +50,12 @@ An exit is an attribute that defines a link from one location to another. It is 
 Exit attributes are named for the direction, so an exit to the north will have the attribute name "north". The [tutorial page](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits) gives a good introduction.
 
 
+### F12
+
+You may come across mention of F12 in this documentation or if you get an error while playing a game. F12 is simply one of the function keys, and pressing it on most browsers will bring up the developer console, which is very useful for debugging.
+
+That is not the case for Safari. You will need to first enable the "Developer Menu", by going to _Safari Menu - Preferences_ and selecting the "Advanced Tab", then ticking "Show develop menu in menu bar". Then you can do Option-Command-C to open the console.
+
 ### Free action
 
 A free action is a command that relates to the game world, but the user can do it without time passing. For example, the LOOK command gives the user information about the game world, but is (presumably) just reminding the user about the text she has already seen; it is not having the player take a minute to survey the location.
