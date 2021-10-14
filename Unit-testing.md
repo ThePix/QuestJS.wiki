@@ -6,13 +6,6 @@ We can further divide testing code in to function testing, system testing and ga
 
 Game testing is ensuring the whole thing works. At its simplest, making sure the player can get from the start to the end. Unit testing is not the best tool for this - you should be using [walk-throughs](https://github.com/ThePix/QuestJS/wiki/Walk-throughs) and [beta-testing](https://github.com/ThePix/QuestJS/wiki/Debugging#beta-testing) - so will will not consider it any further here.
 
-A simple checklist before releasing an update to your game (including for beta-testing) is to:
-
-run your unit-tests and confirm they all pass
-run your walk-though and confirm it reaches the end
-update settings.version number
-set settings.playMode to either "beta" or "play"
-
 _Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source - and it is far better if you find it than the users. In the long run it is definitely worthwhile for complicated games._
 
 # Basics
@@ -50,10 +43,7 @@ When you come to release your game, ensure `settings.playMode` is set to "play",
 
 Function testing focuses on a single function (or text processor directive). Whenever you create a function that is not trivial, you should consider testing it to make sure it returns what you expect.
 
-
-# Function Testing
-
-It is probably more important to test functions and similar code. When building a complicated system, unit testing is an excellent way to test each building block and give you the confidence that they are working.
+When building a complicated system, unit testing is an excellent way to test each building block and give you the confidence that they are working.
 
 You usually use the `test.assertEqual` function, which takes two parameters, the first being the expected value, the second being the result of your code.
 
