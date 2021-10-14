@@ -1,6 +1,6 @@
 NOTE: _The walk-though command is only available if `settings.playMode` is set to "dev" in setting.js. Remember to set it to "play" before releasing your game._
 
-Walk-throughs can be very useful when testing your game as they can get you past the bit of your game you have already done very easily. They can also be used for testing, but can lead to you only ever trying one route, so are limited and should be used with care.
+Walk-throughs can be very useful when creating your game as they can get you past the bit of your game you have already done very easily. They can also be used for testing, but can lead to you only ever trying one route, so are limited and should be used with care.
 
 You can have several walk-throughs in your game. Create a dictionary called "walkthroughs". Each entry is a walkthrough, i.e., an array of commands to be performed.
 
@@ -42,7 +42,7 @@ Start recording with SCRIPT ON, and stop with SCRIPT OFF. To see the transcript,
 
 Note that unlike the normal transcript, the walk-though transcript is reset by SCRIPT ON, is not affected by TRANSCRIPT CLEAR and is not saved to localStorage, so will be lost when you reload the page or navigate elsewhere.
 
-If you have disable the command line, use these commands in the developer console:
+If you have disabled the command line, use these commands in the developer console:
 
 ```javascript
 saveLoad.transcriptStart()
