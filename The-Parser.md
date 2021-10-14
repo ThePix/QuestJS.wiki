@@ -1,4 +1,4 @@
-This documents the parser (and in effect tells the users what is possible). As a game creator you would probably not need to touch the parser at all, but there may be times you wonder what is going on.
+This documents the parser - and tells the users what is possible. As a game creator you would probably not need to touch the parser at all, but there may be times you wonder what is going on.
 
 The parser uses the same basic principle as Quest 5, which is comparing a list of commands with the input text, using regular expressions, but has some big differences.
 
@@ -46,9 +46,9 @@ _Item attribute:_ Secondly the parser will give priority to certain objects. It 
 
 By default, the attribute will be the name of the command, but all lower case, but can be set with "attName" in the "objects" attribute.
 
-_Specific items:_ You can give an "items" attribute, and list the names of items to take priority
+_Specific items:_ You can give an "items" attribute to entries in the "objects" array, and list the names of items to take priority
 
-_Item priority:_ Items can be given an innate bonus by giving them a "parsePriority" attribute (or set to a negative number if you want the parser to favour every other object).
+_Item priority:_ Items can be given an innate bonus by giving them a "parserPriority" attribute (or set to a negative number if you want the parser to favour every other object).
 
 This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the user can type M,GET M and the parse will understand that Mary should get the map.
 
@@ -65,8 +65,7 @@ If the player types something that does not match any of the items, this will ge
 
 # Debugging
 
-If you are wondering about the parser's decisions, type PARSER during play to turn the debugger on. Now each time you type a command, it will tell you what it is consider as a match for both the command and the candidate objects.
-
+If you are wondering about the parser's decisions, type PARSER during play to turn the debugger on. Now each time you type a command, it will tell you what it is consider as a match for both the command and the candidate objects, plus the scores.
 
 ### Access the command
 
