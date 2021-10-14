@@ -1,77 +1,24 @@
+# Performance
+
+There is a compromise here between speed and convenience. Convenience here is how easy it is for authors to create games.
+
+It would be faster to load all the JavaScript files at the same time, however, they would then run more-or-less in size order, with the smallest file going first. That will make it impossible for one file to reliably access something in another file - the most obvious example of that is using `createItem` in your data files needs the file where `createItem` is defined already loaded. Now there are ways around this - just delay when `createItem` is called - but this adds extra complications to the data files and, rightly or wrongly, I chose not to do so.
+
+The second issue is with layout reflow. The browser does a lot of work trying to decide a page layout, and if you then change the layout part way through, it has to start again. I am not sure how big an issue this is with QuestJS, but again I took the decision that convenience to authors was more important. Testing on my PC indicates this typically takes 50 ms which to my mind is perfectly reasonable.
+
+With regards to commands, the slow bits are searching for the best fit command, which takes 15 to 20 ms on my PC, and running world.endTurn which takes a similar time. This means commands are being completed within 50 ms, which is fine.
+
 # Initialisation
 
+The initialisation process is kicked off in index.html, which loads lib/_util.js, lib/_settings.js and then your game settings.js file. Once the last has loaded, `settings.writeScript` is called.
 
-The initialisation process is kicked off by the "load event, which has a listened set up in _io.js. This will happen once the files are all loaded, and so after a lot of stuff has already happened.
+The `settings.writeScript` file loads all the CSS files, then sets the favicon, and then queues each script file, using `settings.loadScript`. When a script has been loaded, `settings.scriptOnLoad` is called, which either starts the next script loading, or, if the queue is now empty, kick-starts the game, first calling `world.init` then `io.init`.
 
-### Loaded in head
+The `world.init` function does some basic housekeeping, including initialising all the world objects, finding the player object and initialising all the commands.
 
-These files are loaded in the HTML HEAD, in this order, firstly directly in index,html.
+The `io.init` function sets up the user interface. It creates the side panes, adds event listeners to capture certain keypresses, loads sound files. Then it removes the game loading message, and displays the title. If the game has a starting dialog, that is now displayed, otherwise `world.begin` is called (if there is a dialog, `world.begin` will be called when that is closed).
 
-- lib/_util.js
-- lib/_settings.js
-- game/settings.js
-
-Then with `settings.writeScript`
-
-- styles (by default, asses/css/default.css, optionally your theme file, optionally your custom style.css)
-- if `settings.test` is set to true
-  - lib/test-lib.js
-  - game/tests.js
-- lang/lang-en.js*
-- files specified by settings.libraries, by default
-  - lib/_saveload.js
-  - lib/_text.js
-  - lib/_io.js
-  - lib/_command.js
-  - lib/_defaults.js
-  - lib/_templates.js
-  - lib/_world.js
-  - lib/_npc.js
-  - lib/_parser.js
-  - lib/_commands.js
-- files specified by settings.customLibraries, by default none
-- files specified by settings.files, by default
-  - game/code.js<sup>4</sup>
-  - game/data.js<sup>4</sup>
-
- \* Language depends on `settings.lang`
-
-Javacript files are run as they are loaded, so at this point we have already run all the code in those file, which will have generated all the locations and items in the world.
-
-At this point, initialisation begins, kicked off by this line in _io.js, which basically says, run the function when the document is ready.
-
-```
-$(document).ready(function() {
-```
-
-The first step of initialisation is to create the interface.
-
-### UI created
-
-Inside the HTML BODY, the web page is created. This involves calling `settings.writeScript()`.
-
-
-### Preparing the game world
-
-`game.initialise()` is called, which in turn calls `world.init()`.
-
-```
-world.init()
-  finds the player
-  sets up the background object
-  runs world.initItem on every item
-  sets world.isCreated true
-  initialise commands
-  set the title
-game.update()
-world.setBackground()
-intro()
-setup()
-world.enterRoom() (if not in wait)
-endTurnUI(true)
-```
-
-There is some final housekeeping, including updating the UI, then `game.begin()` is called, which calls `settings.setup` and prints out `settings.intro` - both user defined settings - and then runs `world.enterRoom`.
+The `world.begin` function shows the introductory text, `settings.intro` and runs `setting.setup`, then calls `world.enterRoom` which is the function that is called every time the player enters a room, so calls "afterEnter" and "afterFrstEnter".
 
 # Data Structures
 
@@ -95,12 +42,15 @@ The advantage of using a dictionary is there is no chance of a name collision. T
 
 ### game
 
-Some transitory game values are stored in a dictionary called `game` for convenience. It should be reset whenever the player changes rooms with `game.update()`, and when the lighting changes and possibly other times too. If the player object changes... hmm, that will be a problem. Don't do that yet!
+Some transitory game values are stored in a dictionary called `game` for convenience. It should be reset whenever the player changes rooms with `game.update()`, and when the lighting changes and possibly other times too.
+
 ```
-game.player
-game.room
+game.turnCount
+game.elapsedTime
+game.elapsedRealTime
 game.dark
 ```
+
 The `game` object is in `w` so string, integer and Boolean attributes will get saved.
 
 ### commands
@@ -138,7 +88,7 @@ For unit testing
 
 # No data files
 
-A lot of IF systems, including Quest 5, have software and data files. The data files contain all the information for a specific game, all the details for each item and location and probably more besides. The software loads it in and runs the game. Why not do that in Quest 6?
+A lot of IF systems, including Quest 5, have software files and data files as two distinct things. The data files contain all the information for a specific game, all the details for each item and location and probably more besides. The software loads it in and runs the game. Why not do that in Quest 6?
 
 The problem arises with scripts. People will inevitably want to do something new, so absolutely need the ability to code or to write their own scripts, and that has to be in the data files. To then run code from a data file, you either need to run JavaScript, using `eval` (or some variant), which has significant security issues, or you need some kind of interpreter in the software, which is the approach Quest 5 takes (and I guess other systems).
 
