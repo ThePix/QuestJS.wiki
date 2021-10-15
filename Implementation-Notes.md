@@ -1,6 +1,6 @@
 # Performance
 
-There is a compromise between speed and convenience. Convenience here is how easy it is for authors to create games.
+There is a compromise between speed and convenience. Convenience here is how easy it is for authors to create games, and includes how simple it is to create a basic item, how easy it is to customise to do the bizarre and how easy it is to understand the author's code.
 
 It would be faster to load all the JavaScript files at the same time, however, they would then run more-or-less in size order, with the smallest file going first. That will make it impossible for one file to reliably access something in another file - the most obvious example of that is using `createItem` in your data files needs the file where `createItem` is defined already loaded. Now there are ways around this - just delay when `createItem` is called - but this adds extra complications to the data files and, rightly or wrongly, I chose not to do so.
 
