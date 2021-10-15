@@ -206,6 +206,13 @@ As QuestJS runs in a browser, and is entirely written in JavaScript, there is a 
 It is a huge topic, and there are a lot of pages on your various options. [Here](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience) is the introduction.
 
 
+### use strict
+
+This is a special directive at the start of each Quest JS file, and it tells the browser to use strict mode when running JavaScript. Strict mode disallows certain things, which means it will catch certain bugs immediately. It is also more secure and potentially faster.
+
+More [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
+
+
 ### w
 
 In JavaScript the global world includes every built-in function, elements of the web page, etc. It is therefore necessary to have a sealed off section that is the game world. This is called `w`. To access an object called "table", you have to go via `w`, so must use `w.table` or `w["table"]` to get it.
