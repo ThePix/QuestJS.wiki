@@ -112,7 +112,7 @@ QuestJS normalises the users input by breaking it up into individual commands, r
 
 ### NPC
 
-A non-player character, or NPC, is a character in your game world other than the player. Creating good NPCs is quite n art, but there is a starting point [here](https://github.com/ThePix/QuestJS/wiki/NPCs).
+A non-player character, or NPC, is a character in your game world other than the player. Creating good NPCs is quite an art, but there is a starting point [here](https://github.com/ThePix/QuestJS/wiki/NPCs).
 
 
 ### Object
@@ -120,7 +120,7 @@ A non-player character, or NPC, is a character in your game world other than the
 An object is an entity in the game world; either a location or an item or the game object. All objects belong to the dictionary "w".
 
 
-### Object (computering)
+### Object (computing)
 
 An object is a set of data, together with functions that operate, modify or access that data. Most modern programming languages are object-orientated, include JavaScript. However, QuestJS does not [use objects](https://github.com/ThePix/QuestJS/wiki/Implementation-notes#templates-not-classes) in that way, so that is all that will be said on the subject!
 
@@ -134,16 +134,16 @@ The parser is the part of the software that tries to understand what the player 
 
 Interactive fiction can be broadly divided between parser-based and choice-based. In a choice-based game, at each turn the user is presented with a limited set of options to choose from. In a parser-based game, the user is presented with a text field where a command can be typed and a parser will attempt to understand it.
 
-There are variants, cross-overs and alternatives to these two approaches, but as far as I know, all interactive fiction systems target one or the other. 
+There are variants, cross-overs and alternatives to these two approaches, but as far as I know, all interactive fiction _systems_ target one or the other - Quest in all its versions targets parser-based games.
 
 
 ### Player
 
 The player can refer to the person playing the game or to the persona in the game world that is being controlled. The latter is a specific item.
 
-These help files are moving towards using "user" for the person player the game, in the hope that this will be less confusing, but at this stage with only some pages using that convention, it is possible worse...
+These help files are moving towards using "user" for the person sat at the computer playing the game, in the hope that this will be less confusing, but it may not always be so.
 
-Player can also mean the software used for playing a game, though this is not applicable to Quest 6.
+The player can also mean the software used for playing a game, rather than editing a game, though this is not applicable to Quest JS.
 
 
 ### Quest
@@ -167,7 +167,7 @@ See [location](#Location).
 
 ### RPG
 
-In a role-playing game, or RPG, the player is generally given the opportunity to customise the protagonist to some degree, and that customisation will then impact how successfully the protagonist can perform tasks in the game, most notably in combat. There will often be opportunities to further upgrade the protagonist as the game continues.
+In a role-playing game, or RPG, the user is generally given the opportunity to customise the player to some degree, and that customisation will then impact how successfully the player can perform tasks in the game, most notably in combat. There will often be opportunities to further upgrade the player as the game continues.
 
 This is not restricted to interactive fiction. Dungeons & Dragons is probably the most well-known example, but computer games like Skyrim and Mass Effect are other examples.
 
@@ -185,9 +185,10 @@ The text processor is a part of Quest that converts a string from one thing to a
 
 > You can see a {colour:red:red balloon} floating through the sky.
 
-The text processor can be used for all sorts of things; for example, it in used in the responses to most commands to allow Quest to give responses that are natural English, adapting to whether an item is singular or plural, for example.
+The text processor can be used for all sorts of things; for example, it in used in the responses to most commands to allow Quest to give responses that are natural English, adapting to whether an item is singular or plural.
 
 See more [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor).
+
 
 ### `this`
 
@@ -205,7 +206,7 @@ As QuestJS runs in a browser, and is entirely written in JavaScript, there is a 
 It is a huge topic, and there are a lot of pages on your various options. [Here](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience) is the introduction.
 
 
-### The world, `w`
+### w
 
 In JavaScript the global world includes every built-in function, elements of the web page, etc. It is therefore necessary to have a sealed off section that is the game world. This is called `w`. To access an object called "table", you have to go via `w`, so must use `w.table` or `w["table"]` to get it.
 
