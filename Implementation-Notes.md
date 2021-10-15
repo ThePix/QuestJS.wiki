@@ -12,7 +12,7 @@ With regards to commands, the slow bits are searching for the best fit command, 
 
 The initialisation process is kicked off in index.html, which loads lib/_util.js, lib/_settings.js and then your game settings.js file. Once the last has loaded, `settings.writeScript` is called.
 
-The `settings.writeScript` file loads all the CSS files, then sets the favicon, and then queues each script file, using `settings.loadScript`. When a script has been loaded, `settings.scriptOnLoad` is called, which either starts the next script loading, or, if the queue is now empty, kick-starts the game, first calling `world.init` then `io.init`.
+The `settings.writeScript` file loads all the CSS files, then sets the favicon, and then queues each script file, using `settings.loadScript`. When a script file has been loaded, it is run, so items and locations are created at this point. As each is done, `settings.scriptOnLoad` is called, which either starts the next script loading, or, if the queue is now empty, kick-starts the game, first calling `world.init` then `io.init`.
 
 The `world.init` function does some basic housekeeping, including initialising all the world objects, finding the player object and initialising all the commands.
 
