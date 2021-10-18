@@ -250,3 +250,18 @@ Now in settings.js you can set your function:
 ```
 settings.funcForDynamicConv = 'myCustomMenuFunction'
 ```
+
+
+### With other items
+
+What if the player can talk to something that is not an NPC, such as a magic painting? You do not want the painting to be an NPC, so cannot use the template. However, you can give it the relevant attributes. There are five to add, but you can just copy-and-paste from here.
+
+```JavaScript
+  hereVerbs:["Talk to"],
+  talkto:npc_utilities.talkto,
+  getTopics:npc_utilities.getTopics,
+  pause:function() {},
+  talker:true,
+```
+
+For more complex items you may need to handle display verbs differently - see [here](https://github.com/ThePix/QuestJS/wiki/Display-Verbs).
