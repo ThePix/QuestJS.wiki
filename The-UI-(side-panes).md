@@ -11,9 +11,9 @@ settings.panes = 'left'
 settings.compass = true
 settings.symbolsForCompass = true
 settings.inventoryPane = [
-  {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return game.player.name; } },
-  {name:'Items Worn', alt:'itemsWorn', test:settings.isWorn, getLoc:function() { return game.player.name; } },
-  {name:'Items Here', alt:'itemsHere', test:settings.isHere, getLoc:function() { return game.player.loc; } },
+  {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return player.name; } },
+  {name:'Items Worn', alt:'itemsWorn', test:settings.isWorn, getLoc:function() { return player.name; } },
+  {name:'Items Here', alt:'itemsHere', test:settings.isHere, getLoc:function() { return player.loc; } },
 ]
 settings.panesCollapseAt = 700
 settings.mapAndImageCollapseAt = 1200
@@ -30,8 +30,8 @@ The example below sets it up a bit differently. This is for a _Star Trek_ game. 
 ```
 settings.onView = function(item) { return w.ship.onView === item.name }
 settings.inventoryPane = [
-  {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return game.player.name; } },
-  {name:'People Here', alt:'itemsHere', test:settings.isHere, getLoc:function() { return game.player.loc; } },
+  {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return player.name; } },
+  {name:'People Here', alt:'itemsHere', test:settings.isHere, getLoc:function() { return player.loc; } },
   {name:'On Viewscreen', alt:'itemsView', test:settings.onView },
 ]
 ```
@@ -51,7 +51,7 @@ settings.statusPane = "Status"
 settings.statusWidthLeft = 120
 settings.statusWidthRight = 40
 settings.status = [
-  function() { return "<td>Health points:</td><td>" + game.player.hitpoints + "</td>"; },
+  function() { return "<td>Health points:</td><td>" + player.hitpoints + "</td>"; },
 ]
 ```
 
@@ -68,18 +68,18 @@ The `settings.status` value is an array of functions, where each function should
 Although this is more complicated than the Quest 5 version, it is far more flexible, and if you want to do something that is not just a simple number it will be more straightforward. For example, you might want to report the player status as a phrase, without a label. Just return the value in a single table cell set to span two columns.
 
 ```javascript
-  function() { return '<td colspan="2">' + game.player.status + "</td>" },
+  function() { return '<td colspan="2">' + player.status + "</td>" },
 ```
 This example will show both the current hits and maximum hits.
 
 ```javascript
-  function() { return "<td>Health points:</td><td>" + game.player.hitpoints + "/" + game.player.maxhitpoints + "</td>" },
+  function() { return "<td>Health points:</td><td>" + player.hitpoints + "/" + player.maxhitpoints + "</td>" },
 ```
 
 You could even change the background colour to red when hits go below 20%.
 
 ```javascript
-  function() { return '<td>Health points:</td><td' + (game.player.hitpoint / game.player.maxhitpoints < 0.2 ? ' style="background:red"' : '') + '>' + game.player.hitpoints + "/" + game.player.maxhitpoints + "</td>" },
+  function() { return '<td>Health points:</td><td' + (player.hitpoint / player.maxhitpoints < 0.2 ? ' style="background:red"' : '') + '>' + player.hitpoints + "/" + player.maxhitpoints + "</td>" },
 ```
 
 This is getting more complicated, and it might be better to move the work to the player object. Give the player a "getHitsStatus" attribute:
@@ -87,8 +87,8 @@ This is getting more complicated, and it might be better to move the work to the
 ```javascript
   getHitsStatus:function() {
     let s = '<td>Health points:</td><td'
-    if (game.player.hitpoint / game.player.maxhitpoints < 0.2) s += ' style="background:red"'
-    s += '>' + game.player.hitpoints + "/" + game.player.maxhitpoints + "</td>"
+    if (player.hitpoint / player.maxhitpoints < 0.2) s += ' style="background:red"'
+    s += '>' + player.hitpoints + "/" + player.maxhitpoints + "</td>"
     return s
   }
 ```
@@ -97,7 +97,7 @@ Call that in the status array:
 
 ```javascript
 settings.status = [
-  function() { return game.player.getHitsStatus() },
+  function() { return player.getHitsStatus() },
 ]
 ```
 
@@ -105,13 +105,13 @@ settings.status = [
 This example adds a dollar sign before and a "k" after the value.
 
 ```javascript
-  function() { return "<td>Bonus:</td><td>$" + game.player.bonus + "k</td>" },
+  function() { return "<td>Bonus:</td><td>$" + player.bonus + "k</td>" },
 ```
 
 Or better, use the `displayMoney` function.
 
 ```javascript
-  function() { return "<td>Bonus:</td><td>" + displayMoney(game.player.bonus) + "</td>" },
+  function() { return "<td>Bonus:</td><td>" + displayMoney(player.bonus) + "</td>" },
 ```
 
 
@@ -141,7 +141,7 @@ You can add a function, `settings.updateCustomUI`, to have Quest update your UI 
 
 ```javascript
 settings.updateCustomUI = function() {
-  $('#hits-indicator').css('padding-right', 120 * game.player.health / game.player.maxHealth);
+  $('#hits-indicator').css('padding-right', 120 * player.health / player.maxHealth);
 };
 ```
 
