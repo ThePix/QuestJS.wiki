@@ -103,7 +103,7 @@
 * [Special Text Effects](Special-Text-Effects)
 * [Output effects (including pausing)](https://github.com/ThePix/QuestJS/wiki/Output-effects-(including-pausing))
 * [UI (main screen)](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen))
-* [The UI (side panes](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes))
+* [UI (side panes)](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes))
 * [Verb-orientated](Verb-orientated-side-pane)
 * [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
 * [Buttons, buttons, buttons](https://github.com/ThePix/QuestJS/wiki/Buttons,-buttons,-buttons)
@@ -190,3 +190,4 @@
 * [Versions](https://github.com/ThePix/QuestJS/wiki/Versions)
 * [Quest 6 or QuestJS](https://github.com/ThePix/QuestJS/wiki/Quest-6-or-QuestJS%3F)
 * [The other Folders](https://github.com/ThePix/QuestJS/wiki/The-Other-Folders...)
+* [Choose your own adventure](https://github.com/ThePix/QuestJS/wiki/Choose-Your-Own-Adventure)
