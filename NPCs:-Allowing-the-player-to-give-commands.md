@@ -1,4 +1,4 @@
-By default, the player can tell an NPC to do something, and the NPC will just do it. This will work for all the built in commands except LOOK, LOOK AT and SPEAK TO, and is relatively easy to implement for custom commands too.
+By default, the player can tell an NPC to do something, and the NPC will just do it. This will work for all the built-in commands except LOOK, LOOK AT and SPEAK TO, and is relatively easy to implement for custom commands too.
 
 However, you probably do not want your NPCs to be compliant robots. They will be more interesting if they sometimes say no.
 
@@ -20,14 +20,14 @@ createItem("Lara", NPC(true), {
 
 The "getAgreement" function is a default for all actions. If it returns `true` the character will do everything, if it returns `false`, she will refuse to do anything. As with all these functions, you must provide a message to give the player a response if returning `false` (you could if returning `true` too, perhaps the NPC saying "Okay", but Quest will report the NPC doing the action, so it is optional).
 
-The "getAgreement" function will be set the command types, and other parameters, depending on what the command type is.
+The "getAgreement" function will be sent the command type, and other parameters, depending on what the command type is.
 
 Type|Other parameters|Comments
 ---|---|---
 Take|object|Also when taking out of a container
 Drop|object|
 Drop/in|object, container|
-Go|direction|
+Go|exit|
 Fill|vessel, fluid|Also used for emptying, in which case fluid is undefined
 Posture|posture|
 Give|object, receiver|
@@ -40,16 +40,16 @@ Push|object, direction|
 
 Alternatively, you can selectively give a "getAgreement" function for specific command types. The name to use is "getAgreement" plus the type of the command, as in the list above. It will be sent additional parameters, again as per the list above.
 
-In this example, Lara will only follow a command telling her to go to another room if the attribute "happy" is true. Note that this will not work if we have the "getAgreement" function; here we are using the default "getAgreement" function, which checks for the individual "getAgreement[x]" functions.
+In this example, Lara will only follow a command telling her to go to another room if the attribute "happy" is true. Note that this will not work if we have given the NPC a "getAgreement" function. NPCs here a default "getAgreement" function that checks for the individual "getAgreement[x]" functions - f yo give the NPC a "getAgreement" function that is not going to happen.
 
 ```javascript
 createItem("Lara", NPC(true), {
   loc:"dining_room",
   examine:"A normal-sized bunny.",
   happy:false,
-  getAgreementGo:function(dir) {
+  getAgreementGo:function(exit) {
     if (!this.happy) {
-      msg("'I'm not going " + dir + ",' says Lara indignantly. 'I don't like that room.'");
+      msg("'I'm not going " + exit.dir + ",' says Lara indignantly. 'I don't like that room.'");
       return false;
     }
     return true;
@@ -98,7 +98,7 @@ Using this example, you can flag a room with `noFollow:true,` to stop this NPC f
 
 ### Note on long range communication
 
-Where telling an NPC to do stuff could be especially useful is if the player cannot do herself. For example, the NPC could be half way round the world, talking on the phone. To allow the player to give commands (and to speak) to an NPC in another room, just have the "canTalkToPlayer" function return `true`.
+Where telling an NPC to do stuff could be especially useful is if the player cannot do it herself. For example, the NPC could be half way round the world, talking on the phone. To allow the player to give commands (and to speak) to an NPC in another room, just have the "canTalkToPlayer" function return `true`.
 
 ```
     canTalkToPlayer:function() { return true; },
