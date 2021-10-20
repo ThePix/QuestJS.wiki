@@ -9,13 +9,13 @@ As well as slots, clothing has layers. Trousers might go in layer 2, whilst unde
 ```javascript
 createItem("underwear", WEARABLE(1, ["lower"]), { 
   loc:"bedroom",
-  pronouns:PRONOUNS.massnoun,
+  pronouns:lang.pronouns.massnoun,
   examine:"Clean!",
 });
 
 createItem("jeans",  WEARABLE(2, ["lower"]),  {
   loc:"bedroom",
-  pronouns:PRONOUNS.plural,
+  pronouns:lang.pronouns.plural,
   examine:"Just some old jeans",
 });
 ```
@@ -47,10 +47,10 @@ You can control whether an item can be worn or removed by modifying its "canWear
     const garment = this.getWearRemoveBlocker(char, toWear);
     if (garment) {
       if (toWear) {
-        msg(CANNOT_WEAR_OVER(char, this, garment));
+        msg(lang.cannot_wear_over(char, this, garment));
       }
       else {
-        msg(CANNOT_REMOVE_UNDER(char, this, garment));
+        msg(lang.cannot_remove_under(char, this, garment));
       }
       return false;
     }
