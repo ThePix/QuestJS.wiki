@@ -21,8 +21,7 @@ createItem("Mary_The_Garden", TOPIC(true), {
 createItem("Mary_The_Garden_Again", TOPIC(false), {
   loc:"Mary",
   alias:"Seriously, what's the deal with the garden?",
-  script:function() {
-    msg("You ask Mary about the garden, but she's STILL not talking.")
+  msg:"You ask Mary about the garden, but she's STILL not talking.",
   },
 })
 
@@ -34,6 +33,10 @@ createItem("Mary_The_Weather", TOPIC(true), {
   },
 })
 ```
+
+You can either use a string attribute, "msg", or a function attribute, "script", to deliver the content. Or both, in which case "script" will go first.
+
+The "script" attribute can use "this" to refer to the character the player is talking to.
 
 ### Controlling when a topic is available - basic
 
