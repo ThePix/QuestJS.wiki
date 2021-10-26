@@ -126,11 +126,41 @@ For a COUNTABLE item, returns the number at the given location. Otherwise return
 
 ### `moveToFrom(options, to, from)`
 
-Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly. The "from" parameter is optional, and probably only useful for COUNTABLE items ("toLoc" will get set to the items currently location if not set, so should be supplied for items that do not use "loc").
+Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly, and reactive functions get called.
 
-If fromLoc is the same as toLoc, nothing happens (i.e., the three event functions below will not get called).
+The options parameter is a dictionary, with attributes: "char", the character doing it; and "item", the item being moved; and optionally "count", how many are being moved.
 
-_If you have an item with a custom "isAtLoc" or "isLocatedAt" you will need to give it a custom "moveToFrom" if the item can be moved._
+The "to" and "from" parameters are clearly used to indicate when the item is going to and from. Often these are quite general. For the TAKE command, the "to" is whichever character is doing it, the "from" is wherever the item is originally. To handle this situation, just use the strings "char" and "loc".
+
+```JavaScript
+  const options = {char:player, item:myItem}
+  myItem.moveToFrom(options, "char", "loc")
+```
+
+If "options" includes either "holder" or "container", the "loc" will indicate that location instead. This example could be when the item is given t another character.
+
+```JavaScript
+  const options = {char:player, item:myItem, holder:otherChar}
+  myItem.moveToFrom(options, "loc", "char")
+```
+
+You can also give a specific location, either by name or the object itself.
+
+If you have an item with a custom "isAtLoc" or "isLocatedAt" you will need to give it a custom "moveToFrom" if the item can be moved. You should use `util.setToFrom` to set "fromLoc" and "toLoc" in options following the rules above.
+
+
+```JavaScript
+  moveToFrom:function(options, toLoc, fromLoc) {
+    util.setToFrom(options, toLoc, fromLoc)
+    let count = options.count ? options.count : this.extractNumber()
+    if (!count) count = options.fromLoc === player.name ? 1 : this.countAtLoc(options.fromLoc)
+    if (count === 'infinity') count = 1
+    this.takeFrom(options.fromLoc, count)
+    this.giveTo(options.toLoc, count)
+  },
+```
+
+The "afterMove", "afterTakeOut" and "afterDropIn" functions use this same set of options, with "toLoc" and "fromLoc" set.
 
 ### `afterMove(options)`
 
@@ -163,31 +193,21 @@ It can be a good idea to check the value of this attribute in a room description
 The shed is disappointingly empty{if:flashlight:scenery:, apart from a torch in the far corner}.
 ```
 
+_If there is any other way to pick up the item, ensure you set "scenery" to `false`. If you do not it will disappear when the player drops it, which can be a very mysterious bug to resolve!_
+
 By default, items flagged as scenery do not appear in the lists in the side panes. However, setting `settings.showSceneryInSidePanes` to `true` will change that; items will still not appear in the list for rooms, but will appear in the side panes. This is important if you have no command line in your game.
 
 ### `examine`
 
 This can be a string or a function, and will be used when an item is looked at.
 
-If this is a function, it can be given two parameters. The first is a Boolean that will be true if this is one of several objects being examined. To allow for that, you should prefix the output with `prefix(item, isMultiple)`, for example like this:
-
-```javascript
-  examine:function(isMultiple) {
-    msg(prefix(item, isMultiple) + "A funny-looking thing.")
-  }
-```
-
-If it is a long description that makes clear what the object is, you may consider that to be unnecessary.
-
-The second parameter is the character doing the examining. By default that will only ever be the player, so generally this can be ignored, as in the example above.
-
-The function should return `true` to indicate the action was successful.
+If this is a function, it can be given an options parameter.
 
 Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if it is a string. You can add it to your own function like this:
 
 ```javascript
-  examine:function(isMultiple) {
-    msg(prefix(this, isMultiple) + "The rope is about 40' long." + this.examineAddendum())
+  examine:function() {
+    msg("The rope is about 40' long." + this.examineAddendum())
     return true
   },
 ```
@@ -203,7 +223,6 @@ If the parser cannot decide if the user is referring to a number of different it
 ### `excludeFromAll`
 
 If the user does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs and items flagged as scenery
-
 
 ### `takeable`, `player`, `room`, `wearable`, `countable`, etc.
 
