@@ -152,19 +152,19 @@ How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", a
 
 I am using the Quest terminology of "scripts", that is not so common in JavaScript - despite the name!
 
-The script is what runs when Quest has matched the command and any objects. You have two ways to approach this, simple and complex.
+If a command is selected as matching the user's text, it "script" attribute will be run. The default "script" attribute will hand responsibility for handling the command to the item (similar to how verbs work in Quest 5).
 
 ### Use an attribute of the items
 
-The simplest way is to use a property of the items (see also the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)). A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item. This is comparable to verbs in Quest 5, and is for simple commands involving a verb and an item.
+The simplest way to handle a command, then is to use an attribute of the items (see also the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)). A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item.
 
 Note that the parser will give higher priority to command-item matches where the item has the correct attribute.
 
-The value of this attribute can be a string or function (equivalent to a script in Quest 5), and can vary from item to item, even for the same command.
+The value of this attribute can be a string or function, and can vary from item to item, even for the same command.
 
 You can specify which attribute the command should use with the "attName" attribute of the command; by default it will use the name of the command, in lower-case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
 
-If the attribute is a string, it will be printed. If it is a function, the function will be called. Otherwise an error message will be displayed.
+If the attribute is a string, it will be printed. If it is a function, the function will be called.
 
 Here is the "Look at" command. The "attName" attribute is set to "examine", so if the player tries to examine an object, the object's "examine" attribute will be used (we cannot use "look at" as it has a space in it).
 
@@ -200,7 +200,7 @@ Although not show in these examples, the function will get sent a dictionary con
   },
 ```
 
-What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This should be a string but you can assume it will get sent to the text process wil the usual parameters, so "char" for whoever is doing it, "item" for the item.
+What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This should be a string but you can assume it will get sent to the text process with the usual parameters, so "char" for whoever is doing it, "item" for the item.
 
 ```javascript
   new Cmd('Take', {
@@ -238,7 +238,7 @@ createItem("knife", TAKEABLE(), {
 
 In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter. The "take" attribute is done in the TAKEABLE template.
 
-If the command allows multiple items, Quest will first go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes. If this is part of a set of several items, Quest will pre-pend the item's name, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
+If the command allows multiple items, Quest will go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes. If this is part of a set of several items, Quest will pre-pend the item's name, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
 
 The two approaches are illustrated here:
 
@@ -249,10 +249,19 @@ msg("{nv:char:take:true} the {nm:item:the}.", options)
 
 We can easily allow the user to have the player tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work (behind the scenes two new commands will be created to handle that).
 
+For commands that involve a second item, like the PUT HAT IN BOX example earlier, you can access the second item from the "secondItem" value in the dictionary. This example checks the second item is a crocodile tooth.
 
-### The `script` function
+```javascript
+  openwith:function(options) {
+    const item = options.secondItem
+    if (item !== w.crocodile_tooth) return falsemsg("Mandy wonders if she could open the grating with {nm:item:the}. She shakes her head - no, that will not work.", {item:item})
+    return this.take(options)
+  },
+```
 
-Ifyou are doing something a bit odd - anythng other than verb-item commands, you need to handle it in the "script" attribute of the command itself.
+### Custom `script` function
+
+If you are doing something a bit odd you may need to handle it in the "script" attribute of the command itself.
 
 **The 'objects' list of lists**
 
