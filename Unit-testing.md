@@ -196,6 +196,8 @@ To handle a menu, you must first set `test.menuResponseNumber` to the number of 
   test.assertCmd("speak to lara", /^You tell Lara/);
 ```
 
+If there are multiple successive menus, you can set `test.menuResponseNumber` to an array.
+
 
 # Notes
 
