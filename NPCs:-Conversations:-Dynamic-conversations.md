@@ -254,6 +254,40 @@ Now in settings.js you can set your function:
 settings.funcForDynamicConv = 'myCustomMenuFunction'
 ```
 
+### Have the NPC ask a question
+
+Why should the player be the only one to initiate a discussion? You can use this system to have an NPC ask the player.
+
+In this example, the player can ask the NPC about the weather - this is the first topic. In the response, the NPC's "askTopics" function attribute is called, which presents the player with a question, and the two options - which are topics as normal.
+
+```JavaScript
+  convTopics:[
+    {
+      showTopic:true,
+      alias:"The weather",
+      script:function() {
+        msg("You talk to " + this.alias + " about the weather; he asks your opinion...")
+        this.askTopics("Tell Kyle your view on the weather...", w.kyle_response_good, w.kyle_response_bad)
+      },
+    },
+    {
+      alias:"The weather is good",
+      name:'kyle_response_good',
+      script:function() {
+        msg("You tell Kyle you think the weather is good.")
+      },
+    },
+    {
+      alias:"The weather is bad",
+      name:'kyle_response_bad',
+      script:function() {
+        msg("You tell " + this.alias + " the weather is bad; he shakes his head sadly.")
+      },
+    },
+  ],
+```
+
+NPCs can ask questions in any situation, not just when the player has asked a question herself.
 
 ### With other items
 
