@@ -1,4 +1,4 @@
-_By default, this feature is turned off, as this allows Quest to tell the player that she is not going to get anywhere using TALK TO. To turn it on, go to the setting.js file, and add this:_
+_By default, this feature is turned off, as this allows Quest to tell the player that she is not going to get anywhere using TALK TO. To turn it on, go to the settings.js file, and add this:_
 
 ```javascript
 settings.noTalkTo = false
@@ -36,13 +36,15 @@ createItem("Mary_The_Weather", TOPIC(true), {
 
 You can either use a string attribute, "msg", or a function attribute, "script", to deliver the content. Or both, in which case "script" will go first.
 
-The "script" attribute can use "this" to refer to the character the player is talking to.
+The "script" attribute can use "this" to refer to the character the player is talking to, while the "msg" attribute can use "char" in text processor directives.
 
 ### Controlling when a topic is available - basic
 
-Each topic is an item with the TOPIC template. The template should be sent `true` if it is visible from the start. Its "loc" attribution has to be set to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The script function will be run if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
+Each topic is an item with the TOPIC template. The template should be sent `true` if it is visible from the start. Its "loc" attribution has to be set to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The topic will be used if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
 
-The "nowShow" attribute is an array of topic names that should become available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (these are not limited to the NPC; topics for other NPCs can also be shown and hidden). By default a topic is hidden after use, set "hideAfter" to `false` to stop that.
+The "nowShow" attribute is an array of topic names that should become available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (these are not limited to the NPC; topics for other NPCs can also be shown and hidden).
+
+By default a topic is hidden after use, set "hideAfter" to `false` to stop that.
 
 ### Controlling when a topic is available - advanced
 
@@ -109,18 +111,16 @@ Before|false|false
 Available|true|false
 After|true|true
 
-The initiation value of "showTopic" is determined by the Boolean used with TOPIC. After a topic is used, "hideTopic" gets set to `true` (unless "hideAfter is `false`).
+The initiation value of "showTopic" is usually determined by the Boolean used with TOPIC. After a topic is used, "hideTopic" gets set to `true` (unless "hideAfter is `false`). A topic's "nowShow" is used to set "showTopic" to `true` for the named topics, while "nowHide" is used to set "hideTopic" to `true`. 
 
-A topic's "nowShow" is used to set "showTopic" to `true` for the named topics, while "nowHide" is used to set "hideTopic" to `true`. 
-
-You can also set them yourself with "show()" and "hide()".
+You can, however, also set them yourself with "show()" and "hide()".
 
 ```
 w.Lara_ask_about_flowers.show()
 w.Kyle_destoyed_flowers.hide()
 ```
 
-An implication here is that a topic that has been used will not re-appear, hide takes priority over show, and once a topic is hidden, none of the standard functions will make it reappear.
+An implication here is that a topic that has been used will not re-appear, as _hide_ takes priority over _show_, and once a topic is hidden, none of the standard functions will make it reappear.
 
 #### Specific situation
 
@@ -194,12 +194,12 @@ If you want the topic to be visible from the start, set "showTopic" to `true`. N
 
 The object names will be the name of the NPC, followed by "_convTopics_" followed by a number, unless you give it a specific name.
 
-For "nowShow" and "nowHide", it maybe therefore more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_. See also...
+For "nowShow" and "nowHide", it maybe therefore more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_. Which brings us to...
 
 
 ### Accessing topics by alias
 
-To show or hide a topic in code, you can use the "findTopic", "showTopic" and "hideTopic" attributes of the _character_, which can take the alias, rather than the name - it will try to matych the name first, as that will be unique; if that fails it will try to make to an alias. You can add a second attribute, a number indicating which topic with that alias to show or hide.
+To show or hide a topic in code, you can use the "findTopic", "showTopic" and "hideTopic" attributes of the _character_, which can take the alias, rather than the name - it will try to match the name first, as that will be unique; if that fails it will try to make to an alias. You can add a second attribute, a number indicating which topic with that alias to show or hide.
 
 This example will show the third topic with the alias "Carrots" for Lara.
 
@@ -214,7 +214,7 @@ Note that if Quest fails to find a topic it will assume this is a bug, and will 
 
 ### Hyperlinks or Dropdowns or ...
 
-Quest 6 has various menu options. By default, dynamic conversations use hyperlinks with `showMenu`, but you can use any of them as specified in setting.js.
+Quest 6 has various menu options. By default, dynamic conversations use hyperlinks with `showMenu`, but you can use any of them as specified in settings.js.
 
 ```javascript
 settings.funcForDynamicConv = 'showMenuNumbersOnly'
