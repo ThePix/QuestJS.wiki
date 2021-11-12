@@ -93,8 +93,34 @@ parser.specialText.adverb = {
 
 ### Count
 
-You can set "count" to `true` for a command, and Quest will track how often that command is used on an item (whether successful or not) - as long as the command uses the default "script".
+Quest will track how often that command is used on an item - as long as the command uses the default "script". The count is only incremented if the function returns `true` (or `world.SUCCESS_NO_TURNSCRIPTS`).
 
-The count will be added as an attribute with the standard name with "_count" added. The EXAMINE command has this set, and as that uses the attribute "examine", the count is stored in "examine_count".
+The count will be added as an attribute with the standard name with "_count" added. For the EXAMINE command, the count is stored in "examine_count".
 
-Note that the attribute is only added when used, so is initially `undefined`.
+Note that the attribute is only added when used, so is initially `undefined`. If the command is used, but the function returns false because it fails, the value will be zero. The attribute will be set to zero, if necessary, before the function is called, but the value is not incremented until after.
+
+Here is an example function for "talkto". The default "talkto" for NPCs checks if the player and the NPC can talk before this is called. Let us suppose we have a rabbit. The player tries to talk to the rabbit, and count will be set to zero. However, it fails because rabbits cannot talk, so the count is not incremented. But then the player casts a spell allowing talking, and again tries to talk to the rabbit. The "talkto" function notes that that is allowed, so calls the "talk" function on the rabbit seen below. At this point count is zero, so the conversation happens. Then "talkto" returns true
+
+```javascript
+  talk:function() {
+    log(this.talkto_count)
+    switch (this.talkto_count) {
+      case 0 : 
+        msg("You say 'Hello,' to the rabbit, 'how is it going?'");
+        msg("The rabbit looks at you. 'Need carrots.' It looks plaintively at it round tummy. 'Fading away bunny!");
+        break;
+      default: msg("You wonder what you can talk to the rabbit about."); break;
+    }
+    return true
+  },  
+```
+
+If you want to check if something has been examined, you can use the fact that JavaScript considers both `undefined` and zero to be `false`. In this example, the code block will be executed if the rabbit has been examined (the count is 1 or more); it will not otherwise (the count is zero or undefined).
+
+```javascript
+  if (w.rabbit.examine_count) {
+    //...
+```
+
+
+
