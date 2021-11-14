@@ -109,13 +109,14 @@ Note that we are using numbers as the keys for the dictionary. JavaScript is qui
 Although this is described as a strict timetable, there is some flexibility here. You can pause the count at any time by setting `w.timetable.eventActive` to `false`, and restart it later. Your events can also behave differently depending on the current situation.
 
 
-### Flexible. but complicated
+### Flexible, but complicated
 
 Alternatively, we can tap into the [agenda system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) for NPCs. We do not need a full NPC, just an AGENDA_FOLLOWER, set up like this:
 
 ```javascript
 createItem("timetable", AGENDA_FOLLOWER(), {
   counter:0,
+  inSight:function() { return true },
   agenda:[
     'wait',                            // wait one turn
     'run:script',                      // run the script "script" on this object
@@ -144,6 +145,7 @@ You can set the "suspended" attribute to `true` to temporarily halt an agenda. S
 
 NPC agendas have several options for instructions, but most are not really applicable here, and some will just not work. Those in the example above will probably do all you need, given the functions can do anything. In fact, as a general strategy, I would suggest you use "wait" to delay for a set time, then "waitFor" to ensure conditions are right, and use that to call the function. Repeat as often as you need.
 
+The "inSight" function will make Quest show the messages; it will think this is an NPC that is present in the room, so his actions should be apparent.
 
 ### Branching
 
