@@ -62,3 +62,27 @@ _defensiveBonus:_ Attacks targeting this character will usually get this taken o
 
 _damage:_ For an NPC, the damage done on a successful 
 
+
+
+### Setting A Guard On An Exit
+
+Use the "setGuard" function of an NPC to have it guard an exit from a location. It takes three arguments - the location, the direction and an optional string that describes the NPC reacting to the player trying to use the exit.
+
+```javascript
+w.orc.setGuard(w.practice_room, "east", "The orc looks at {nm:char:the} suspiciously.")
+```
+
+The player will be unable to use the exit while the NPC is in place. If the NPC moves to another location or is dead, the player will be able to use it. Note that there is nothing to stop the player coming the other way.
+
+You can give an NPC a "guardingReaction" function attribute. This will fire when the player tries to use the exit, and will be sent the player object (or character, if another character moving), and the exit.
+
+
+### Setting A Guard In An Item
+
+To have the NPC guard an item, a rather different appriach works best. In this case, you are better giving the NPC an agenda.
+
+```javascript
+w.orc.agenda = ['guardScenery:tapestry:The orc draws his sword.', 'basicAttack']
+```
+
+This relies on the item being flagged as scenery. The guard will attack when the item in question no longer has the scenery tag - that is to say, when it gets picked up.
