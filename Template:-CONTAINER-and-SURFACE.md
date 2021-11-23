@@ -83,7 +83,7 @@ Note that _takeable_ containers must have a "loc" attribute so Quest can determi
 
 ### Limiting
 
-Sometimes you want to limit what can be put in a container or on a surface. This example from the tutorial illustrates doing that with the "testDropIn" function attribute (whether a surface or container).
+Sometimes you want to limit what can be put in a container or on a surface. This example from the tutorial illustrates doing that with the "testDropIn" function attribute (whether a surface or container), limiting it to just one item.
 
 ```javascript
 createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
@@ -92,6 +92,21 @@ createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
   testDropIn:function(options) {
     const contents = w.charger_compartment.getContents();
     if (contents.length > 0) return falsemsg("The compartment is full.")
+
+    return true
+  },
+})
+```
+
+This example limits it to a specific item.
+
+```javascript
+createItem('hatstand', SURFACE(), {
+  examine:'The hatstand is wooden, and badly made; it is a wonder it is still together.{if:floppy_hat:loc:hatstand: There is a floppy hat on it.}',
+  loc:'theatre',
+  scenery:true,
+  testDropIn:function(options) {
+    if (options.item !== w.floppy_hat) return falsemsg("You can only put hats on the hatstand - the clue is in the name.")
 
     return true
   },
