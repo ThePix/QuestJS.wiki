@@ -54,7 +54,7 @@ Credit beta-testers here; you may be marked down otherwise. Seriously!
 
 ### Implement Everything
 
-Every object mentioned in the text should be implemented as an object that can be looked at in the game. if that description mentions something, implement that too.
+Every object mentioned in the text should be implemented as an object that can be looked at in the game. if that description mentions something, implement that too. Seriously. I had someone complain I had not implemented "nose" and "hair" because the player-character's description mentioned them.
 
 If you use ASK/ABOUT with NPCs, think about all the topics they could be asked about. Any puzzle for one thing - if the user cannot work out how to pass the troll, she is likely to ask _everyone_ about the troll.
 
