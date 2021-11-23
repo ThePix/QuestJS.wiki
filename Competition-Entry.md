@@ -1,8 +1,8 @@
-Competitions are a good way to reach a wider audience for your Quest adventure, but you better be prepared to be judged harshly...
+Competitions can be a good way to reach a wider audience for your Quest adventure, but you better be prepared to be judged harshly...
 
-Probably the most significant Interactive Fiction competition is [IfComp](https://ifcomp.org/), run during October each year, and this page is mostly geared towards that. It will not guarantee your game is a winner, but hopefully will improve its ranking to some degree.
+Probably the most significant Interactive Fiction competition is [IfComp](https://ifcomp.org/), run during October each year, and this page is mostly geared towards that. It will not guarantee your game is a winner, but hopefully will improve its ranking to some degree. IFComp gives cash prizes to anyone in the top two thirds, though decreasing amounts!
 
-I originally wrote this in 2013 for Quest 5, and have updated it slightly, and now moved it to the Quest 6 documentation. My game _The Myothian Falcon_ was placed 24th in IFComp 2011 (hey, it was high enough to get offered a prize), and I beta-tested three out of the top five games from IFComp 2012, including the winner, so I have at least some experience. I have also have a QuestJS game in IFComp 2021.
+I originally wrote this in 2013 for Quest 5, and have updated it slightly, and now moved it to the Quest 6 documentation. My game _The Myothian Falcon_ was placed 24th out of 38 entries in IFComp 2011 (hey, it was high enough to get offered a prize), while _The House on Highfield Lane_, written in QuestJS, came 17th out of 71 in IFComp 2021. I have beta-tested a few entries two, including a few got placed in the top ten.
 
 That said, obviously, this is just my opinion.
 
@@ -22,7 +22,7 @@ Try to create a game that stands out from the crowd, something with a novel hook
 
 ### Easy Puzzles
 
-Do not make the puzzles too tricky. With only two hours playing time, if a user gets stuck on one puzzle, she might not find half your game. Of course, you need some challenges, the trick is to get the balance right.
+Do not make the puzzles too tricky. With only two hours playing time, if a user gets stuck on one puzzle, she might not find half your game. Of course, you need some challenges, the trick is to get the balance right (and to honest, I probably failed to do that in my entries).
 
 Adding hints may be a solution.
 
@@ -34,7 +34,7 @@ Take a look at some other entries from previous years, and see what works and wh
 
 A complex game takes more effort to create, longer to play and - most importantly - far more effort to properly test. If there is a single route through your game, all your testers see everything. If there are numerous branches, lots of items to manipulate, alternative approaches to puzzles, there will be gaps in your testing, and players will find them.
 
-If IFComp you are up against CYOA games that might only have three branching points. These things can be knocked out in three days, and thoroughly tested by just a couple of people, and judges will still see a polished, well-written game, and - unlike your - it has no bugs.
+In IFComp you are up against CYOA games that might only have three branching points. These things can be knocked out in three days, and thoroughly tested by just a couple of people, and judges will still see a polished, well-written game, and - unlike your - it has no bugs.
 
 # Implementation
 
@@ -54,7 +54,7 @@ Credit beta-testers here; you may be marked down otherwise. Seriously!
 
 ### Implement Everything
 
-Every object mentioned in the text should be implemented as an object that can be looked at in the game. if that description mentions something, implement that too. Seriously. I had someone complain I had not implemented "nose" and "hair" because the player-character's description mentioned them.
+Every object mentioned in the text should be implemented as an object that can be looked at in the game. if that description mentions something, implement that too. Seriously. I had someone - a player, not a beta-tester - complain I had not implemented "nose" and "hair" because the player-character's description mentioned them.
 
 If you use ASK/ABOUT with NPCs, think about all the topics they could be asked about. Any puzzle for one thing - if the user cannot work out how to pass the troll, she is likely to ask _everyone_ about the troll.
 
