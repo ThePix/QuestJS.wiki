@@ -65,7 +65,9 @@ createItem("big_kitchen_table",  SURFACE(), {
 
 Both containers and surfaces can react to items going in or out. This is discussed under the TAKEABLE template, [here](https://github.com/ThePix/QuestJS/wiki/Template:-TAKEABLE#events).
 
-# A note about recursion
+# Notes
+
+### Recursion
 
 By recursion, I mean putting one container inside another, when the second container is already insider the first. Suppose we have a box, and inside the box there is a bag. How do we handle:
 
@@ -77,3 +79,21 @@ Containers and surfaces have a "testRecurision" function that will check for thi
 ### Takeable containers
 
 Note that _takeable_ containers must have a "loc" attribute so Quest can determine exactly what a character is carrying. If the container canot be picked up, this is not required, and you can use a custom "isAtLoc" function.
+
+
+### Limiting
+
+Sometimes you want to limit what can be put in a container or on a surface. This example from the tutorial illustrates doing that with the "testDropIn" function attribute (whether a surface or container).
+
+```javascript
+createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
+  alias:"compartment",
+  examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.",
+  testDropIn:function(options) {
+    const contents = w.charger_compartment.getContents();
+    if (contents.length > 0) return falsemsg("The compartment is full.")
+
+    return true
+  },
+})
+```
