@@ -38,6 +38,17 @@ In stage two, the attack is considered from the target point of view, so is _inc
 * the target
 
 
+# Using
+
+There are, then three stages to makes an attack. First it is created, then it is applied, then the player is told what happened. In this example, a goblin is attacking the player.
+
+```javascript
+  const attack = Attack.createAttack(w.goblin, player)
+  attack.apply()
+  attack.output()
+```
+
+
 # Attributes
 
 As these functions can modify an attack, you need to know what the attributes of an Attack object are, and when it makes sense to change them. Those flagged as "yes" on the "first" column can be modified during the first stage, in a "modifyOutgoingAttack" function. Those flagged as "yes" on the "second" column can be modified during the second stage, in a "modifyIncomingAttack" function. 
