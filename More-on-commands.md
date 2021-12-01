@@ -122,5 +122,20 @@ If you want to check if something has been examined, you can use the fact that J
     //...
 ```
 
+### Extended Scope
 
+At the start of each turn, Quest will determine what is in scope - anything the player can see or reach. When a command is checked, Quest will use this reduced list of items to check against. Occasionally you want to look further a field. To tell Quest to do that, set "extendedScope" to `true`.
 
+The MAKE command requires the user to reference an item that does not exist yet. If the user types MAKE HAT, then presumably the hat is not present. We need to tell Quest to look outside the normal scope when searching for this object.
+
+```javascript
+  new Cmd('Make', {
+    objects:[
+      {scope:parser.isUnconstructed, extendedScope:true},
+    ],
+    script:function(objects) {
+      const obj = objects[0][0]
+      return obj.build({char:player, item:obj}) ? world.SUCCESS : world.FAILED
+    },
+  }),
+```
