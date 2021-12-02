@@ -6,6 +6,17 @@ This is not restricted to interactive fiction. Dungeons & Dragons is probably th
 
 RPGs are complex, and even with this starting point there will be a lot of work. By their nature they tend to be very big - it will take some time for the player to get to level 10, with many long adventures along the way.
 
+### Including in your game
+
+Due to its size, the RPG module is split across several files, and it is convenient to therefore keep it separate to the rest. It is therefore in its own folder.
+
+```JavaScript
+settings.customLibraries.push({folder:'rpg', files:["lang-en", "rpg", "skill", "attack", "item_templates", "npc_templates", "commands",]})
+```
+
+If you are using a different language, you will need to include your own language file.
+
+
 ### Contents
 
 [_Characters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters) Use RPG_PLAYER and RPG_NPC for the player and NPCs (that includes any monsters), rather than the usual templates.
