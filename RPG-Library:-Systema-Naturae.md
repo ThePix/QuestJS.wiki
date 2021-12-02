@@ -1,3 +1,5 @@
+Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
+
 It is convenient to divide the creatures of the multiverse into different categories, and give each category its own template. When creating a new monster, give it the right category and half the work is done.
 
 * RPG_NPC*: Any humanoid - eg man, goblin
