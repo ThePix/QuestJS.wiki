@@ -1,3 +1,7 @@
+You need to use a special template for the player object and all your NPCs
+
+Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
+
 ### RPG_PLAYER
 
 This should be used for the player rather than the normal PLAYER template. It combines PLAYER and RPG_TEMPLATE.
