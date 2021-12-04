@@ -11,7 +11,10 @@ RPGs are complex, and even with this starting point there will be a lot of work.
 Due to its size, the RPG module is split across several files, and it is convenient to therefore keep it separate to the rest. It is therefore in its own folder.
 
 ```JavaScript
-settings.customLibraries.push({folder:'rpg', files:["lang-en", "rpg", "skill", "attack", "item_templates", "npc_templates", "commands",]})
+settings.customLibraries.push({
+  folder:'rpg',
+  files:["lang-en", "rpg", "skill", "attack", "item_templates", "npc_templates", "commands",],
+})
 ```
 
 If you are using a different language, you will need to include your own language file.
