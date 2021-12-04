@@ -92,7 +92,9 @@ _waitFor:_  If the first value is a function attribute of the NPC, then the func
 
 If the first value is _not_ a function attribute of the NPC, wait until the object named in the first value (or the player, if the first value is "player") is here, then print the rest of the array using _text_. This may be repeated any number of times.
 
-_waitForQuick:_ This is the same as `waitFor` except that the next agenda item will run on the same turn that the condition is met, rather than the next turn.
+_waitWhile and waitUntil:_ The first value should be the name of an object, or "player", the second value should be the name of an attribute on that object. The NPC will while the attribute has the given value or until it has that value.
+
+_waitForNow, waitWhileNow and waitUntilNow:_ These are the same as `waitFor` , `waitWhile` and `waitUntil` except that the next agenda item will run on the same turn that the condition is met, rather than the next turn.
 
 _joinedBy:_ The first value should be the name of an NPC. The named NPC will become a follower of this NPC. The other values are passed to _text_.
 
