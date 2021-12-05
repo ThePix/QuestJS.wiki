@@ -18,18 +18,18 @@ createItem("me", RPG_PLAYER(), {
   loc:"practice_room",
   regex:/^(me|myself|player)$/,
   health:100,
-  maxHealth:100,
-  pp:40,
-  maxPP:40,
-  maxArmour:20,
-  armour:3,
   spellCasting:5,
   offensiveBonus:3,
+  defensiveBonus:1,
   examine:'Just some guy.',
 })
 ```
 
-Let us give the player a weapon, shield and some armour. The WEAPON template needs to be given the damage the weapon does as a parameter, in standard RPG format, while the SHIELD template needs a number, the bonus it gives. Armour is just any WEARABLE item with an "armour" attribute.
+Quest will give the player a "maxHealth" equal to the original health. It will use "spellCasting", and "offensiveBonus" to determine kills at casting spells and combat, while "defensiveBonus" is how easily the player dodges.. These could be derived from other attributes, such as _intelligence_ for "spellCasting", or you could set up your spells and skills to use the other attributes directly, but for now, this will work fine.
+
+Let us give the player a weapon, shield and some armour. The WEAPON template needs to be given the damage the weapon does as a parameter, in standard RPG format, while the SHIELD template needs a number, the bonus it gives to the "defensiveBonus" attribute. Armour is just any WEARABLE item with an "armour" attribute.
+
+Armour in QuestJS serves to reduce damage. The armour for all items worn is totalled, then divided by `settings.armourScaling`, which defaults to 10. This is multiplied by the number of dice in the attack roll (minimum of one), and this is deducted from the damage  (again, minimum of one). If the armour is 2, for a weapon that does d8+2, it will reduce damage by 2; for a weapon doing 3d6 the armour will reduce damage by 6. This means some weapons are good against armoured foes, others good against unarmoured.
 
 ```
 createItem("knife", WEAPON("d4+2"), {
@@ -49,15 +49,18 @@ The player must EQUIP a weapon or shield to get any benefit from using it, and m
 
 ### Monsters
 
-Now we need something to fight. We need to use the RPG_NPC template, which is based on the standard RPG_TEMPLATE that RPG_PLAYER uses, but extends it somewhat. It takes a Boolean as a parameter; `true` if female.
+Now we need something to fight. We need to use the RPG_NPC template, or one derived from it, which is based on the standard RPG_TEMPLATE that RPG_PLAYER uses, but extends it somewhat. It takes a Boolean as a parameter; `true` if female.
 
 ```
 createItem("goblin", RPG_NPC(false), {
   loc:"practice_room",
   damage:"d8",
   health:40,
+  ex:"A rather small green humanoid; hairless and dressed in rags.",
 })
 ```
+
+Note that the description should be added with the "ex" attribute, rather than "examine" - the template has a built-in "examine", that will use "ex", but add some extra information.
 
 RPG_NPCs can either use weapons or can be considered weapons themselves - generally the latter is easier. This RPG_NPC therefore has a "damage" attribute set as well as health.
 
