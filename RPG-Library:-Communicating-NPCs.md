@@ -10,7 +10,7 @@ This sends an "attack" message to all NPCs in the "guards" group, from "guard1".
 rpg.broadcast('attack', 'guard1')
 ```
 
-This will sendthe message to all the NPCs that share a group with guard1.
+This will send the message to all the NPCs that share a group with guard1.
 
 Here is how you would use it for an NPC. The important attributes are "signalGroups" and "afterAttack". The former is a list of groups this  NPC belongs to; he will receive signals sent to any of these groups. The latter attribute, "afterAttack", is a function that will fire when he is attacked; if that happens he will broadcast an "attack" message to everyone in the "guards" group.
 
