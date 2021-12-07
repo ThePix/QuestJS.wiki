@@ -4,7 +4,13 @@ If the player attacks one goblin, we would expect the others in the location to 
 rpg.broadcast('guards', 'attack', 'guard1')
 ```
 
-This sends an "attack" message to all NPCs in the "guard" group, from "guard1".
+This sends an "attack" message to all NPCs in the "guards" group, from "guard1". You can also use "broadcasdtAll":
+
+```javascript
+rpg.broadcast('attack', 'guard1')
+```
+
+This will sendthe message to all the NPCs that share a group with guard1.
 
 Here is how you would use it for an NPC. The important attributes are "signalGroups" and "afterAttack". The former is a list of groups this  NPC belongs to; he will receive signals sent to any of these groups. The latter attribute, "afterAttack", is a function that will fire when he is attacked; if that happens he will broadcast an "attack" message to everyone in the "guards" group.
 
@@ -19,10 +25,10 @@ createItem("goblin", RPG_NPC(false), {
 })
 ```
 
-There are four built-in messages, "test", "alert" (sets "alert" to true), "wake" (sets "asleep" to false) and "attack" (sets "attitude" to `rpg.BELLIGERENT_HOSTILE`). These are universal. You can add your own messages by adding them to `rpg.signalResponses`.
+There are four built-in messages, "test", "alert" (sets "alert" to true), "wake" (sets "asleep" to false) and "attack" (sets "attitude" to `rpg.BELLIGERENT_HOSTILE`). These are universal. You can add your own messages by adding them to `rpg`, and prepending "signalResponses_" to the name
 
 ```javascript
-  rpg.signalResponses.explode = function() {
+  rpg.signalResponse_explode = function() {
     msg("It explodes.")
     rpg.destroy(this)
   }
@@ -37,8 +43,7 @@ createItem("goblin", RPG_NPC(false), {
   health:40,
   signalGroups:['guards'],
   afterAttack:function() { rpg.broadcast('guards', 'attack', this.name) },
-  signalResponses:{
-    wake:function() {
+  signalResponse_wake:function() {
       msg("He rolls over and goes back to sleep.")
     },
   },  
@@ -46,7 +51,7 @@ createItem("goblin", RPG_NPC(false), {
 })
 ```
 
-You can set an exit to alert guards if the player tries to use it. this example tests the room is guarded and that the orc is still alive - if so, the player is not moved and any NPC in the "guards" signal attack will attack.
+You can set an exit to alert guards if the player tries to use it. This example tests the room is guarded and that the orc is still alive - if so, the player is not moved and any NPC in the "guards" signal attack will attack.
  
 ```javascript
   east:new Exit('passage', {
