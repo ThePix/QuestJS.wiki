@@ -96,7 +96,7 @@ This relies on the item being flagged as scenery. The guard will attack when the
 
 You can give an NPC attack options using its "attackPattern" attribute, an array of strings. Quest will pick one of these at random for each attack. If an attack sets the NPC's "nextAttack", the named skill or spell will be used instead.
 
-In this example, four spells are set up, none of which do anything. The orc is set to use one of the first three at random. The third, if used, will make the orc use the fourth in the next round.
+In this example, four spells are set up (none of which do anything!). The orc is set to use one of the first three at random. The third, if used, will make the orc use the fourth in the next turn.
 
 ```JavaScript
   new Spell("Test attack 1", {
@@ -126,8 +126,10 @@ You can further refine how a skill or spell is chosen by overriding the "perform
     if (target.dead) return true
 
     let skill
-    skill = myCustomSkill
+    skill = myCustomSkill  // modify as you please!
     Attack.createAttack(this, player, skill).apply().output()
     return target.dead
   }
 ```
+
+This could allow the NPC to select an attack based on the situation.
