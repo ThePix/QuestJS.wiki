@@ -321,9 +321,9 @@ new SpellInanimate("Storm Bow", {
 
 _modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack with this skill or spell - for example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`.
 
-_getPrimaryTargets(target):_ This function should return an array of all the primary targets. The default just returns the given target. You can use a built-in function, `rpg.getAll` or `rpg.getFoes`, or your own.
+_getPrimaryTargets(target):_ This function should return an array of all the primary targets. The default just returns the given target. You can use a built-in function, `rpg.getAll` or `rpg.getFoes` (any NPC whose alligiance is not 'friend') or `rog.getHosiles` (any NPC with aggressive set true, i.e., actively attacking), or your own.
 
-_getSecondTargets(target):_ This function should return an array of all the secondary targets. The default returns an empty array. You can use a built-in function, `rpg.getAll`, `rpg.getFoes`, `rpg.getAllBut` or `rpg.getFoesBut` (the third and fourth exclude the main target), or your own.
+_getSecondTargets(target):_ This function should return an array of all the secondary targets. The default returns an empty array. You can use a built-in function, as before. Versions that exclude the target are also available, so `rpg.getFoesBut` is like `rpg.getFoes`, but does not include the target, which is to be prefered if the target is affected by the primary effect.
 
 _onPrimaryFailure(attack):_ This function will be called for every primary target that is missed. For example, it is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
 
