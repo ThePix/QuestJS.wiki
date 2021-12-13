@@ -1,5 +1,25 @@
 Handling when an NPC will choose to attack is complicated because there are so many ways you might want to do it.
 
+NPCs have a "performAttack" function attribute that takes a target object. Calling this will make the NPC attempt one attack, though generally you are better leaving Quest to call it.
+
+If the NPC is not in the same room as the target, no attack will happen, however, if it exists, the NPC's "pursueToAttack" function will be called, and they could be used to have the NPC move closer to the target. the function should return `true` if the pursuit is still on or `false` to abandon the attack.
+
+```javascript
+  pursueToAttack:function(target) {
+    const exit = w[this.loc].findExit(target.loc)
+    if (!exit) return false  // not in adjacent room, so give up
+    this.movingMsg(exit) 
+    this.moveChar(exit)
+    return true
+  },
+```
+
+As this is a standard thing to want to do, it is actually built-in. Use like this:
+
+```javascript
+  pursueToAttack:rpg.pursueToAttack,
+```
+
 ### Who To Attack
 
 An NPC will attack if its "aggression" attribute is set to `true` and its target attribute is set to an object (usually the player!); it will attack that object.
