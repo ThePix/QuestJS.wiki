@@ -31,3 +31,54 @@ Use the "setLeader" function without a paramter to stop an NPC following. Unsett
 ```
 
 You can give an NPC a "testFollowTo" function attribute, which can be used to stop the NPC going in certain rooms. There is an example [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands#note-on-following).
+
+Note that if you want an NPC to follow the player from the start of the game, you should put the code inside `settings.setup` to ensure `player` has been set.
+
+```javascript
+settings.setup = function() {
+  w.magpie.setLeader(player)
+}
+```
+
+If an NPC will be following the player for much of the game, it is a good idea to mix up the text a bit. The best way to do that is with the NPC's "movingMsg" function attribute.
+
+For this example, I have assigned an "enviro" attribute to every location, and I am using that to determine what the magpie does. A location can also have its own "magpieFollowMsg" to further individualise it.
+
+```javascript
+  followMsgs:{
+    town:'The magpie perches on a {random:window ledge:gutter:ridgetile}.', 
+    forest_road:'The magpie hops along the road behind you.', 
+    forest:'The magpie jumps onto a branch, and looks at you quizzically.', 
+    marsh:'The magpe follows, circling for a moment before alighting on a relatively dry patch of ground.', 
+    cave:'The magpie follows you, jumping from rock to rock.',
+  },  
+  movingMsg:function(exit, isFollowing) {
+    if (isFollowing && currentLocation.magpieFollowMsg) {
+      currentLocation.magpieFollowMsg()
+    }
+    else if (isFollowing) {
+      msg(this.followMsgs[currentLocation.enviro])
+    }
+    else if (exit.msgNPC) {
+      exit.msgNPC(char)
+    }
+    else {
+      lang.npc_leaving_msg(this, exit)
+      lang.npc_entering_msg(this, exit)
+    }    
+  },
+```
+
+The tavern then has this:
+
+```javascript
+  magpieFollowMsg() {
+    msg("The magpie flies into tavern too, and perches on a beam.")
+    if (!this.magpieflag) {
+      this.magpieflag = true
+      msg("'Get that filthy bird out of here,' says the innkeeper.")
+      msg("'Don't look at me,' you say. 'Stupid thing follows me round everywhere.' You wave your arms at it, and get it to fly to another beam.")
+      msg("'If it craps in here...' mutters the innkeeper.")
+    }    
+  },
+```
