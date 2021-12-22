@@ -11,13 +11,13 @@ Quest 6 therefore uses a different approach; just saving certain attributes as r
 
 # Where To Save
 
-Quest reduces the game state to a string, as dsecribed in the next section. This string can either be saved to LocalStorage, or converted to a file and downloaded.
+Quest reduces the game state to a string, as described in the next section. This string can either be saved to LocalStorage, or converted to a file and downloaded (as the browser see it anyway).
 
 With LocalStorage, we have full control of the save files, do the player can do DIR or LS to see a list of save-games, including date and time, and can delete save-games from within the game. However, there is a size limitation, and big games may hit this. Note that the UNDO system uses LocalStorage, so will be eating into the space too.
 
 If the browser deletes its history - or is set to do so when the browser closes - all save-games in LocalStorage will disappear.
 
-How big is big? The House on Highfield Lane had a play time of two hours or so, and did not run into this problem, but other authors have.
+How big is big? The House on Highfield Lane had a play time of two hours or so, and did not run into this problem (save files are aroind 215 kB), but other authors have.
 
 Saving as a file, you lose control. The file gets saved wherever the browser wants, you cannot get a listing of save-games or delete games from within the game. But the save-games are not going to disappear and the user can have as many as she wants.
 
