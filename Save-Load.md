@@ -127,6 +127,10 @@ As discussed, Quest expects an array that starts with a string to only contain s
 
 You need to either ensure the array only has strings, or, if it never changes, you can set it to be ignored by save/load by using "saveLoadExcludedAtts" as described earlier.
 
+# Undo
+
+The UNDO system works by saving to an array, `world.saveGameState`, but the state is saved in exactly the same way as described above.
+
 # Transcripts
 
 Transcripts are also saved to localStorage, so the transcript system is also in _saveLoad.js.
