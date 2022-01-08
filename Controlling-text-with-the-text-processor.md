@@ -109,6 +109,14 @@ This offers a lot of flexibility. Here is an alternative version that puts every
   ],
 ```
 
+### contents
+
+Use "contents" to show the contents of a given item. As extra parameters, you can specify the list separator, the final separator and the text to use if it is empty.
+
+```
+You can see {contents:stasis_pod_drawer:,:and:nothing} stored in it.
+```
+
 
 # Two text options
 
@@ -143,6 +151,12 @@ If the attribute is an integer or string, it needs the value to test against, be
 
 ```
 Is the player exactly forty? {if:player:age:40:yes:no}
+```
+
+You can also use a Boolean in the params.
+
+```
+  msg("Simple text: {if:old:yes:no}", {old:player.age > 16})
 ```
 
 The `ifNot` directive is the same, but works in reverse.
