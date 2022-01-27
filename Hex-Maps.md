@@ -67,3 +67,13 @@ createRoom("tower", {
   out:new Exit(map.coordToCellName(1, -1)),
 })
 ```
+
+### Responding to Mouse Clicks
+
+If the player clicks on the map, you can capture that, and have the game react as you like. This example just report which cell was clicked to the console.
+
+```javascript
+settings.mapClick = function(x, y) {
+  log(x + ',' + y)
+}
+```
