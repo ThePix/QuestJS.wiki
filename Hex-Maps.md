@@ -1,6 +1,4 @@
-Quest 6 allows you to add a hex map - that is a map where each cell is a hexagon.
-
-In my opinion, this works best for a relatively small-scale map, where each hexagon is maybe a mile across or even bigger, and you are mapping out a large wilderness area.
+Quest 6 allows you to add a hex map - that is a map where each cell is a hexagon. These are popular in more recent strategy games, so not an obvious fit for a text adventure, but the facilities are there! In my opinion, this works best for a relatively small-scale map, where each hexagon is maybe a mile across or even bigger, and you are mapping out a large wilderness area.
 
 ### Coordinate System
 
@@ -68,7 +66,13 @@ Note that the map does not get updated when the player is in a location that is 
 
 ### Options for locations
 
-As seen above, you can give your hex a colour. You can also give it a symbol and a label
+As seen above, you can give your hex a colour. You can also give it a border, a symbol and a label. There are six up to border functions you can add to your location, numbered from 0 to 5, with 0 being the top border, and counting clockwise from there. The function should return a colour.
+
+```javascript
+  getHexBorder0:function() { return 'blue' },
+```
+
+Creating a label; the function just returns the text.
 
 ```javascript
   getHexLabel:function() { return 'Desert' },
@@ -87,6 +91,12 @@ You can also add a symbol. This should be a small image file, I would recommend 
 ```javascript
   getHexSymbol:function() { return 'assets/icons/houseicon.png' },
   getHexSymbolOffset:function() { return [-8, -8] },
+```
+
+Quest automatically creates exits between adjacent hexes, but you can stop the player accessing another hex from the current one by giving it a prohibiting flag. This example stops the player going northeast from this hex.
+
+```javascript
+  northeastProhibited:true,
 ```
 
 ### Responding to Mouse Clicks
