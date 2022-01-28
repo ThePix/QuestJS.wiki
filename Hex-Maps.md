@@ -17,11 +17,18 @@ settings.libraries.push('hex-map')
 There are various options you can use to control the map.
 
 ```javascript
-    settings.mapHexStroke = 'grey'
-    settings.mapDefaultColour = 'lightgrey'
-    settings.mapXOffset1 = 12
-    settings.mapXOffset2 = 25
-    settings.mapYOffset = 20
+settings.mapHexStroke = 'grey'
+settings.mapDefaultColour = 'lightgrey'
+settings.mapXOffset1 = 12
+settings.mapXOffset2 = 25
+settings.mapYOffset = 20
+settings.mapStyle = {
+  right:'0',
+  top:'0',
+  width:'390px',
+  height:'400px',
+  border:'3px black solid',
+}
 ```
 
 The mapYOffset is the number of pixels from the centre of a hexagon to the flat side above and below it; mapXOffset1 is the number of pixels from the centre of a flat side to the end of the flat side; mapXOffset2 is the number of pixels from the centre of a hexagon to the corner on either side.
@@ -29,6 +36,8 @@ The mapYOffset is the number of pixels from the centre of a hexagon to the flat 
 ![hex](https://user-images.githubusercontent.com/9852110/151534212-6ff35573-378b-4484-8688-c3eaa009073d.png)
 
 The mapDefaultColour is the default colour of a hex, while mapHexStroke is the colour of the outlines.
+
+The mapStyle sets the map itself, its size and place on the screen, plus a border.
 
 ### Hex rooms
 
@@ -72,6 +81,17 @@ As seen above, you can give your hex a colour. You can also give it a border, a 
   getHexBorder0:function() { return 'blue' },
 ```
 
+This example uses the border feature to make the hexagon appear raised.
+
+```javascript
+  getHexColour:function() { return 'red' },
+  getHexBorder0:function() { return 'pink' },
+  getHexBorder1:function() { return 'red' },
+  getHexBorder2:function() { return 'darkred' },
+  getHexBorder3:function() { return 'darkred' },
+  getHexBorder4:function() { return 'red' },
+  getHexBorder5:function() { return 'pink' },
+```
 Creating a label; the function just returns the text.
 
 ```javascript
