@@ -19,20 +19,16 @@ settings.libraries.push('hex-map')
 There are various options you can use to control the map.
 
 ```javascript
-    settings.mapTextColour = 'black'
-    settings.mapLabelOffset = 15
-    settings.mapLabelColour = 'black'
     settings.mapHexStroke = 'grey'
     settings.mapDefaultColour = 'lightgrey'
-    settings.mapSize = 5
     settings.mapXOffset1 = 12
     settings.mapXOffset2 = 25
     settings.mapYOffset = 20
 ```
 
-The map size is the number of hexagons out from the centre to draw. The default then is that there will be eleven hexagons across the map. If you choose a big number, it will get trunked at the edge of the map.
-
 The mapYOffset is the number of pixels from the centre of a hexagon to the flat side above and below it; mapXOffset1 is the number of pixels from the centre of a flat side to the end of the flat side; mapXOffset2 is the number of pixels from the centre of a hexagon to the corner on either side.
+
+![hex](https://user-images.githubusercontent.com/9852110/151534212-6ff35573-378b-4484-8688-c3eaa009073d.png)
 
 The mapDefaultColour is the default colour of a hex, while mapHexStroke is the colour of the outlines.
 
@@ -40,7 +36,7 @@ The mapDefaultColour is the default colour of a hex, while mapHexStroke is the c
 
 A hex only exists if you create a special room for it. In the image above, although the map is filled with hexes, the only ones that actually exist - that the player can get too - are the three coloured ones.
 
-Use the `createHex` function to do that, passing it the x and y coordinates, rather than a name. Other data can be set as normal. This example also sets the colour of the hex. Note that inside `createHex` the `createRoom` function will be used; this is creating a special room, and most of what applies to a room also applies to a hex.
+Use the `createHex` function to do that, passing it the x and y coordinates. This example also sets the colour of the hex. Note that inside `createHex` the `createRoom` function will be used; this is creating a special room, and most of what applies to a room also applies to a hex - the data here is the same as for a room, but with some extra options.
 
 ```javascript
 createHex(4, 1, {
@@ -49,7 +45,7 @@ createHex(4, 1, {
 })
 ```
 
-Quest will automatically create exits to adjacent hexes, if they have rooms. You can add your own too, as shown here:
+Quest will automatically create exits to adjacent hexes, if they have rooms (it does this on the fly, i.e., when the player uses the exit, discasrding it afterwards). You can add your own too, as shown here:
 
 ```javascript
 createHex(5, 1, {
@@ -68,9 +64,34 @@ createRoom("tower", {
 })
 ```
 
+Note that the map does not get updated when the player is in a location that is not a hex. Generally this will be fine; the old map is still displayed, while the player is in the tower. This can cause problems in two situations. If the player goes to another location on another hex, the map will not update. Perhaps thetre is a portal to another tower the other side of the continent. After using it, the map will still show the location of the first tower. The other situation is when the player loads a saved game, saved in a location that is not a hex; Quest will continue to show the original map.
+
+### Options for locations
+
+As seen above, you can give your hex a colour. You can also give it a symbol and a label
+
+```javascript
+  getHexLabel:function() { return 'Desert' },
+```
+
+Labels will be centred, but you can adjust the vertical position with settings.mapLabelOffset, the text colour with settings.mapLabelColour and, showe you want to, the rotation with settings.mapLabelRotate
+
+```javascript
+settings.mapLabelColour = 'blue'
+settings.mapLabelOffset = 15
+settings.mapLabelRotate = -20
+```
+
+You can also add a symbol. This should be a small image file, I would recommend in PNG format. You can set the position within the hex with "getHexSymbolOffset", relative to the centre of the hex.
+
+```javascript
+  getHexSymbol:function() { return 'assets/icons/houseicon.png' },
+  getHexSymbolOffset:function() { return [-8, -8] },
+```
+
 ### Responding to Mouse Clicks
 
-If the player clicks on the map, you can capture that, and have the game react as you like. This example just report which cell was clicked to the console.
+If the player clicks on the map, you can capture that, and have the game react as you like. This example just reports which cell was clicked to the console, but you could give the player information about the region, or teleport her straight there.
 
 ```javascript
 settings.mapClick = function(x, y) {
