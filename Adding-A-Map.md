@@ -26,6 +26,14 @@ You can have multiple maps, perhaps at different scales or for different regions
 
 See [here](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps).
 
+### Hex Maps
+
+For a strategy game, you might like you have a hex map. The hex map gives you a grid based on hexagons, which means that each cell is next to the adjacent one in an equivalent manner - as opposed to  square grid where diagonal movement is quite different to vertical and horizontal.
+
+![hex_grid](https://user-images.githubusercontent.com/9852110/151331178-fca9c765-af30-4c58-941e-dfe14e562bc9.png)
+
+See [here](https://github.com/ThePix/QuestJS/wiki/Hex-Maps).
+
 ### Custom Maps
 
 Of course, you could just write your own map system. The image below shows one possibility, in which the map changes depending on the deck the player is on, with the current room highlighted in yellow.
