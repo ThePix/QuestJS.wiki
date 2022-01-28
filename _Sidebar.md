@@ -120,7 +120,7 @@
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
 * [Node-based maps](https://github.com/ThePix/QuestJS/wiki/Node-based-Maps)
 * [Image-based maps](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps)
-* [Hex maps](![hex_grid](https://user-images.githubusercontent.com/9852110/151331178-fca9c765-af30-4c58-941e-dfe14e562bc9.png)
+* [Hex maps](https://github.com/ThePix/QuestJS/wiki/Hex-Maps)
 * [Adding a playing board](Showing-a-board)
 
 
