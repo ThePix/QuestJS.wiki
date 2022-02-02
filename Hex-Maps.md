@@ -128,3 +128,67 @@ settings.mapClick = function(x, y) {
   log(x + ',' + y)
 }
 ```
+
+### Biome hexes
+
+One hex is generally going to be used to represent a large chunk of land that is assumed to be of the same type - forest, marsh, etc. It is therefore generally convenient to associate your hex with a [biome](https://en.wikipedia.org/wiki/Biome). The advantage of doing this is that you set up the biome once and apply it to several hexes.
+
+First, then, we set up the biomes. Each is identified by a single character, and has a name and colour.
+
+```javascript
+settings.mapBiomes = {
+  G:{name:'grassland', colour:'palegreen',},
+  S:{name:'savanna', colour:'yellowgreen',},
+  D:{name:'deciduous forest', colour:'olivedrab',},
+  C:{name:'coniferous forest', colour:'darkgreen',},
+  R:{name:'rain forest', colour:'olive',},
+  M:{name:'marsh', colour:'teal',},
+  C:{name:'chaparral', colour:'burlywood',},
+  H:{name:'heath', colour:'sandybrown',},
+
+  s:{name:'sea', colour:'powderblue',},
+  m:{name:'mountains', colour:'darkgrey',},
+  l:{name:'lavafield', colour:'orange',},
+  d:{name:'desert', colour:'khaki',},
+  t:{name:'tundra', colour:'blanchedalmond',},
+  a:{name:'artic', colour:'white',},
+  r:{name:'reef', colour:'pink',},
+}
+```
+
+Creating a biome hex is then simply a case of using the `createBiome` function, and sending the relevant caracter as well as the other data.
+
+```javascript
+createBiome(5, -4, 'G', {
+  desc:"There is a tower here.",
+  getHexSymbol:function() { return 'assets/icons/houseicon.png' },
+  getHexSymbolOffset:function() { return [-8, -8] },
+  in:new Exit('tower'),
+})
+```
+
+Where this really excels is when you want to create a large map. The `map.generate` function will create a large number of biome hexes in one go. The first two parameters position the hexes on the map, then there is an array of strings. Each string is a rising row of hexes, and each character is one hex along that row. Spaces are used to align the rows, but will not lead to hexes in those positions. Note also the space in the last-but-three row; this is where the hex we created before will be.
+
+```javascript
+map.generate(-5, 8, [
+  '    ss  ',
+  '  sssms  ',
+  '  sSSGms',
+  ' ssGGGms',
+  ' sGGGmms',
+  'ssddGGms',
+  'sdddGGms',
+  'sdddGGGms',
+  'sddddGGms',
+  ' sddddGmss',
+  '  sdddmssms',
+  '   sddmss ms',
+  '    smmsssss',
+  '    smss',
+  '     ss',
+])
+```
+
+Here is the result:
+
+![hex-map](https://user-images.githubusercontent.com/9852110/152147646-7e38fb53-d059-40ce-b256-70bd2173be46.png)
