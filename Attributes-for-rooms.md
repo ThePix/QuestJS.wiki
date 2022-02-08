@@ -6,6 +6,8 @@ For attributes on exits, go [here](https://github.com/ThePix/QuestJS/wiki/Attrib
 
 Room names work the same as item names. The important attributes are `name` (set from the createRoom function), `alias` and `properName`. For full details go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
 
+The alias is used when NPC's are wondering around.
+
 ### `headingAlias`
 
 If you use a heading for the locations, you might set it up like this:
