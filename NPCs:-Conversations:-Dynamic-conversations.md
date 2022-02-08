@@ -36,7 +36,7 @@ createItem("Mary_The_Weather", TOPIC(true), {
 
 You can either use a string attribute, "msg", or a function attribute, "script", to deliver the content. Or both, in which case "script" will go first.
 
-The "script" attribute can use "this" to refer to the character the player is talking to, while the "msg" attribute can use "char" in text processor directives.
+NOTE: The "script" attribute can use "this" to refer to the character the player is talking to. The function is passed a dictionary, with "char" set to the NPC and "topic" set to the topic. The "msg" attribute can similarly use "char" and "topic" in text processor directives.
 
 ### Controlling when a topic is available - basic
 
