@@ -6,6 +6,23 @@ For attributes on exits, go [here](https://github.com/ThePix/QuestJS/wiki/Attrib
 
 Room names work the same as item names. The important attributes are `name` (set from the createRoom function), `alias` and `properName`. For full details go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
 
+### `headingAlias`
+
+If you use a heading for the locations, you might set it up like this:
+
+```javascript
+settings.roomTemplate = [
+  "#{cap:{hereName}}",
+  "{terse:{hereDesc}}",
+  "{objectsHere:Mary can see {objects} here.}",
+]
+```
+
+The "hereName" text processor directive will then use the room's "headingAlias". If you do not explicitly set a value, one will be created using `settings.getDefaultRoomHeading`. You may choose to modify that, for example:
+
+```javascript
+settings.getDefaultRoomHeading = function(item) { return titleCase(lang.addDefiniteArticle(item) + item.alias) }
+```
 
 ### `desc`
 
@@ -18,7 +35,7 @@ Note that you can use a vertical bar, `|`, to signal a new paragraph.
 
 If "desc" is a function, it must return the string to be printed rather than print itself (this is to be compatible with `settings.roomTemplates`). A good general approach is to create a string with `let`, and then to add to it as required, before returning it.
 
-```
+```javascript
   desc:function() {
     let s = "The cloakroom is {cloakHere:dimly:brightly} lit, and is little more than a cupboard. "
     if (w.cloak.isAtLoc('hook')) {
