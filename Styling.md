@@ -14,11 +14,11 @@ You can choose to add a built-in theme. Currently there are only two, "sans-seri
 settings.themes = ['sans-serif']
 ```
 
-You can put your own CSS files in here too, and add them to the list. You will probably want to add them to the end so they take priority. Alternatively you may prefer to add a CSS file to the game folder with the .js files (this may be more convenient if you have several games under development with different styles). The name must end with .css, but otherwise you can call it what you like. In this example, it is "mystyles.css", in the first instance it would be in the assets/css folder, in the second in the game folder.
+You can put your own CSS files in here too, and add them to the list. You will probably want to add them to the end so they take priority. Alternatively you may prefer to add a CSS file to the game folder with the .js files - this may be more convenient if you have several games under development with different styles. The name of the file must end with .css, but otherwise you can call it what you like. In this example, there is "general_styles.css" in the assets/css folder, and "game_styles.css" in the second in the game folder.
 
 ```
-settings.themes = ['sans-serif', 'mystyles']
-settings.styleFile = 'mystyles'
+settings.themes = ['sans-serif', 'general_styles']
+settings.styleFile = 'game_styles'
 ```
 
 ### Working with CSS
@@ -49,7 +49,7 @@ body {
 
 Users with some visual impairment may find it easier to see light text on a dark background, and Quest 6 offers the DARK command to handle that. However we do need to setup the CSS accordingly.
 
-The way dark mode works is that an additional set of CSS instructions gets added, called ".dark-body". Each CSS element that changes the colour needs to also have a dark mode version. The above CSS might look like this:
+The way dark mode works is that an additional set of CSS instructions gets added, a class called ".dark-body". Each CSS element that changes the colour needs to also have a dark mode version. The above CSS might look like this:
 
 ```
 @import url('https://fonts.googleapis.com/css2?family=Ranchers&display=swap');
@@ -84,18 +84,18 @@ Element|Comment
 ---|---
 body|Everything on the page is inside the body element
 #main|The main page, i.e., everything but the side panel
+.default-p|Standard output from the game
 .default-h|All headings
 .default-h2|Heading, the game title
 .default-h3|Heading, the game sub-title
 .default-h4|Heading, the location name
 .input-text|Text the player has typed will be echoed back to the screen with this
 #textbox|The widget the player types into
--|-
-.default-p|Standard output from the game
 .meta|Output that is about the game, rather than of the game (used by HELP and ABOUT).
 .parser|Messages from the parser saying it does not understand
 .error|Errors in the code will be reported with this
 .debug|A message for debugging only
+.old-text|This class gets added to output once a new command is handled
 -|-
 .side-panes|The side panel
 .pane-div|Each panel in the side panel
@@ -115,9 +115,6 @@ span.compass-button|The text on the compass button
 #dialog|The character creation dialog
 
 
-
-
-
 ### A Note About Colours
 
 See [here](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour) for how colours should be used.
@@ -125,7 +122,7 @@ See [here](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour) for how c
 
 ### A Note About Fonts
 
-As with Quest 5, you can use Google fonts. You can add as many as you like. Go [here](https://fonts.google.com/) to select the fonts. Select the ones you want by clicking the plus sign at the top right of the font. The web site will remember each selection. When you have all that you want, click the bar at the bottom, to see the list.
+As with Quest 5, you can use Google fonts. You can add as many as you like, though from an aesthetic point-of-view I would suggest you limit it! Go [here](https://fonts.google.com/) to select the fonts. Select the ones you want by clicking the plus sign at the top right of the font. The web site will remember each selection. When you have all that you want, click the bar at the bottom, to see the list.
 
 About half way down the box you should see "@IMPORT", click on that and something like this should appear:
 
