@@ -10,13 +10,13 @@ CSS information can put in various places, but in most instances it is best done
 
 You can choose to add a built-in theme. Currently there are only two, "sans-serif" is the default, and "serif" is the alternative. Both set the fonts to something fairly plain and hopefully easy to read. You will see this already in your settings.js file.
 
-```
+```javascript
 settings.themes = ['sans-serif']
 ```
 
 You can put your own CSS files in here too, and add them to the list. You will probably want to add them to the end so they take priority. Alternatively you may prefer to add a CSS file to the game folder with the .js files - this may be more convenient if you have several games under development with different styles. The name of the file must end with .css, but otherwise you can call it what you like. In this example, there is "general_styles.css" in the assets/css folder, and "game_styles.css" in the second in the game folder.
 
-```
+```javascript
 settings.themes = ['sans-serif', 'general_styles']
 settings.styleFile = 'game_styles'
 ```
@@ -27,7 +27,7 @@ The best way to use CSS with Quest 6 is to make a few changes at a time, then vi
 
 This example sets two fonts, one for titles and the side panes, the other for text. It then sets the background colour for the individual side panes.
 
-```
+```css
 @import url('https://fonts.googleapis.com/css2?family=Ranchers&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Gruppo&display=swap');
 
@@ -51,7 +51,7 @@ Users with some visual impairment may find it easier to see light text on a dark
 
 The way dark mode works is that an additional set of CSS instructions gets added, a class called ".dark-body". Each CSS element that changes the colour needs to also have a dark mode version. The above CSS might look like this:
 
-```
+```css
 @import url('https://fonts.googleapis.com/css2?family=Ranchers&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Gruppo&display=swap');
 
@@ -74,6 +74,37 @@ body {
 ```
 
 In normal mode the text is black, when the ".dark-body" is added, that overrides the default, and the text is white. For the side panes, the modified background colour is "aliceblue", but now when dark mode is enabled it becomes "darkblue".
+
+*NOTE:* The ".dark-body .pane-div" selector says apply this to any element that has the "pane-div" class itself and "dark-body" class in one of its parent elements.
+
+
+### Making old text more obvious
+
+If some commands can produce a lot of text, you might want to signal to the player where it starts. You can use CSS to do that, as Quest will ad the "old-text" class to all the previous text. This example will make the old text grey (if you choose to change the colour, do test in dark mode).
+
+```css
+.old-text {
+  color:grey;
+}
+```
+
+This example makes the old text smaller.
+
+```css
+.old-text {
+  font-size:80%;
+}
+```
+
+This example, which could be used with one of the above, hides meta, parser and error messages.
+
+```css
+.old-text.meta, .old-text.error, .old-text.parser {
+  display:none;
+}
+```
+
+*NOTE:* The ".old-text.meta" selector says apply this to any element that has both "old-text" class and the "meta" class - compare to the selector we used for dark mode, where the space indicated one class was in the parent. A comma is used to separate all that are allowed, so the whole selector is saying apply to any element that has both "old-text" class and the "meta" class OR has both "old-text" class and the "error" class OR has both "old-text" class and the "parser" class.
 
 
 ### Quest 6 Elements
@@ -136,14 +167,14 @@ You just need that middle line (which should include all the fonts you picked). 
 
 Go back to the web page, and a bit lower down you will see a number of lines like this (one line for each font you picked):
 
-```
+```css
 font-family: 'Lato', sans-serif;
 font-family: 'Charm', cursive;
 ```
 
 You need to copy these to the styles you want them to apply to. Here is an example of the first few lines of the "styles.css" file adding two new fonts, and applying "Montserrat" as the default to the body element:
 
-```
+```css
 @import url('https://fonts.googleapis.com/css?family=Montserrat|ZCOOL+XiaoWei');
 
 body {
