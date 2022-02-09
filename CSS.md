@@ -16,7 +16,7 @@ Here "p" is the selector. It tells the browser that this styling is to be applie
 
 That example was simple enough, but selectors can be very complex.
 
-To select a specific element, give the element an "id" attribute, then use `#` before that in the selector.
+To select a specific element, give the element an "id" attribute in the HTML, then use `#` before that in the selector.
 
 ```
 <div id="red-text">Some text</div>
@@ -38,7 +38,7 @@ To select a set of elements, give the elements a "class" attribute, then use `.`
 }
 ```
 
-More on selectors [here](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors).
+You can combine selectors in complex ways, and there are a couple of examples on [this page](https://github.com/ThePix/QuestJS/wiki/Styling#supporting-dark-mode). For more details, I recommend [this page](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors).
 
 ### Properties
 
