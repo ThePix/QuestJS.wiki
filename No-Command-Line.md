@@ -178,21 +178,7 @@ You may want to turn off echoing the command to the screen. One reason for that 
 settings.cmdEcho = false
 ```
 
-This raises a new issue (or arguably an issue for any game becomes more significant) - how does the player know what is new text? If a command just prints one paragraph, it will be obvious, but if there a a paragraph describing leaving one room, then the title of the new room, plus the text for that, it may not be clear.
+This raises a new issue (or arguably an issue for any game becomes more significant) - how does the player know what is new text? If a command just prints one paragraph, it will be obvious, but if there a a paragraph describing leaving one room, then the title of the new room, plus the text for that, it may not be clear. This can be done with CSS, as Quest will ad the "old-text" class to the old text.
 
-A nice way to make it clear is to grey out the older text. we can do that by hijacking the `settings.performanceLogStart` function, as this is run at the start of each command, and simply have it set all the existing text as grey, while the new text will appear in its normal colour.
+See [here](https://github.com/ThePix/QuestJS/wiki/Styling#making-old-text-more-obvious) for more.
 
-```javascript
-settings.performanceLogStart = function() {
-  settings.performanceLogStartTime = performance.now()
-  settings.setColourForClass("default-p", '#888')
-  settings.setColourForClass("default-h", '#888')
-}
-
-settings.setColourForClass = function(klass, colour) {
-  const collection = document.getElementsByClassName(klass)
-  for (const el of collection) el.style.color = colour
-}
-```
-
-If you choose to setit to a different colour, check it looks okay in dark mode.
