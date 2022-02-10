@@ -1,4 +1,4 @@
-This section is all about what the user sees and hears, beyond just the raw text. It is about adding colours and fonts, menus and maps, while this specific document will hopefully make it easier to find what you want, as I am conscious that this is a complex area with a lot of options.
+This section is all about what the user sees and hears, beyond just the raw text. It is about adding colours and fonts, menus and maps. While this specific document will hopefully make it easier to find what you want, as I am conscious that this is a complex area with a lot of options. There are about as many pages on this issue as there are for everything else combined.
 
 Quest offers broadly three options for the player to interact with the game:
 
