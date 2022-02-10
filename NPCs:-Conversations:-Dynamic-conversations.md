@@ -8,6 +8,8 @@ A dynamic conversation uses items as conversation topics, with the topics gettin
 
 What we need is some topics...
 
+Each topic is an item with the TOPIC template. The template should be sent `true` if it is visible from the start. Its "loc" attribution has to be set to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices.
+
 ```javascript
 createItem("Mary_The_Garden", TOPIC(true), {
   loc:"Mary",
@@ -34,13 +36,11 @@ createItem("Mary_The_Weather", TOPIC(true), {
 })
 ```
 
-You can either use a string attribute, "msg", or a function attribute, "script", to deliver the content. Or both, in which case "script" will go first.
+When the player talks to the NPC, a list of available topics will be displayed. A topic will be used if the player chooses that option (an extra option will be added allowing the player to choose none of the above). When a topic is used, its "script" function will be run (if there is one) and then its "msg" string displayed (if there is one).
 
 NOTE: The "script" attribute can use "this" to refer to the character the player is talking to. The function is passed a dictionary, with "char" set to the NPC and "topic" set to the topic. The "msg" attribute can similarly use "char" and "topic" in text processor directives.
 
 ### Controlling when a topic is available - basic
-
-Each topic is an item with the TOPIC template. The template should be sent `true` if it is visible from the start. Its "loc" attribution has to be set to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices. The topic will be used if the player chooses that option (an extra option will be added allowing the player to choose none of the above).
 
 The "nowShow" attribute is an array of topic names that should become available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (these are not limited to the NPC; topics for other NPCs can also be shown and hidden).
 
@@ -111,7 +111,7 @@ Before|false|false
 Available|true|false
 After|true|true
 
-The initiation value of "showTopic" is usually determined by the Boolean used with TOPIC. After a topic is used, "hideTopic" gets set to `true` (unless "hideAfter is `false`). A topic's "nowShow" is used to set "showTopic" to `true` for the named topics, while "nowHide" is used to set "hideTopic" to `true`. 
+The initial value of "showTopic" is usually determined by the Boolean used with TOPIC. After a topic is used, "hideTopic" gets set to `true` (unless "hideAfter is `false`). A topic's "nowShow" is used to set "showTopic" to `true` for the named topics, while "nowHide" is used to set "hideTopic" to `true`. 
 
 You can, however, also set them yourself with "show()" and "hide()".
 
@@ -120,7 +120,7 @@ w.Lara_ask_about_flowers.show()
 w.Kyle_destoyed_flowers.hide()
 ```
 
-An implication here is that a topic that has been used will not re-appear, as _hide_ takes priority over _show_, and once a topic is hidden, none of the standard functions will make it reappear.
+An implication here is that a topic that has been used will not re-appear, as _hide_ takes priority over _show_, and once a topic is hidden, none of the standard functions will make it reappear (you can set "hideTopic" to false to resurrect a topic, if you really feel you need to).
 
 #### Specific situation
 
@@ -157,7 +157,7 @@ An alternative approach to greetings is to give an NPC a single starting topic t
 
 ### Count
 
-Every topic has a "count" attribute that can be used to determine how many times the user has seen it.
+As mentioned above, each NPC has a "talktoCount" attribute. In addition, every topic has a "count" attribute that can be used to determine how many times the user has selected it.
 
 
 ### Topics as an attribute
@@ -190,11 +190,11 @@ You might prefer to create topics as an attribute of the character they belong t
   ],
 ```
 
-If you want the topic to be visible from the start, set "showTopic" to `true`. Note hat the "loc" is set automatically.
+If you want the topic to be visible from the start, set "showTopic" to `true`. Note that the "loc" attribute is set automatically.
 
 The object names will be the name of the NPC, followed by "_convTopics_" followed by a number, unless you give it a specific name.
 
-For "nowShow" and "nowHide", it maybe therefore more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_. Which brings us to...
+For "nowShow" and "nowHide", it maybe, therefore, be more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_. Which brings us to...
 
 
 ### Accessing topics by alias
@@ -207,7 +207,7 @@ This example will show the third topic with the alias "Carrots" for Lara.
 w.Lara.showTopic('Carrots', 3)
 ```
 
-Using the alias is a little more brittle than using the name; if you later realise you missed an apostrophe, say, you will need to make sure you update not just the topic, but every reference to it.
+Using the alias is a little more brittle than using the name; if you later realise you missed an apostrophe, say, you will need to make sure you update not just the topic, but every reference to it. It is not a great way to do it!
 
 Note that if Quest fails to find a topic it will assume this is a bug, and will show an error.
 
@@ -224,7 +224,7 @@ The various options are discussed [here](https://github.com/ThePix/QuestJS/wiki/
 
 Note that the setting needs the name as a string, as the function does not exist when settings.js is loaded.
 
-### ... Or something else
+#### ... Or something else
 
 If you want to create your own custom menu system, create a function that takes three parameters, the title, a list of options and a callback function. This example is just the default renamed. I suggest this is done in code.js.
 
