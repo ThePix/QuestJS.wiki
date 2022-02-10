@@ -91,38 +91,52 @@
 * [Followers](https://github.com/ThePix/QuestJS/wiki/NPCs:-Followers)
 * [Changing the player point-of-view](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
 
-# The User Experience
+# The User Experience (UI)
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience)
 * [Three Ways To Interact](https://github.com/ThePix/QuestJS/wiki/Three-Ways-To-Interact)
 * [No Command Line](https://github.com/ThePix/QuestJS/wiki/No-Command-Line)
-* [User Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
-* [Character Creation](Character-Creation)
-* [Other example dialogs](https://github.com/ThePix/QuestJS/wiki/Dialog-examples)
+* [Responsive games](https://github.com/ThePix/QuestJS/wiki/Responsive-Games)
+* [Styling with CSS](Styling)
+
+# UI: The main screen
+
+* [Basics](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen))
 * [Printing Text Functions](Printing-Text)
 * [Special Text Effects](Special-Text-Effects)
 * [Output effects (including pausing)](https://github.com/ThePix/QuestJS/wiki/Output-effects-(including-pausing))
-* [UI (main screen)](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen))
-* [UI (side panes)](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes))
-* [Verb-orientated](Verb-orientated-side-pane)
-* [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
-* [Buttons, buttons, buttons](https://github.com/ThePix/QuestJS/wiki/Buttons,-buttons,-buttons)
-* [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
-* [Destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
 * [Hyperlinks](https://github.com/ThePix/QuestJS/wiki/Hyperlinks)
-* [Responsive games](https://github.com/ThePix/QuestJS/wiki/Responsive-Games)
-* [Styling with CSS](Styling)
+* [User Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
+
+# UI: The Side Panes
+
+* [Basics](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes))
+* [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
+* [Verb-orientated](Verb-orientated-side-pane)
+* [Buttons, buttons, buttons](https://github.com/ThePix/QuestJS/wiki/Buttons,-buttons,-buttons)
+* [Destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
+
+# UI: Multi-media (sounds, images, maps, etc.)
+
 * [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
 * [Youtube Video](https://gist.github.com/KVonGit/7934e8a7a6ac26fd7edcd6dda7f0bc04) (Contribution by KV)
-* [Toolbar](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar) (status bar across the top)
-* [Custom UI Elements](https://github.com/ThePix/QuestJS/wiki/Custom-UI-Elements)
 * [Adding a map](https://github.com/ThePix/QuestJS/wiki/Adding-A-Map)
 * [Node-based maps](https://github.com/ThePix/QuestJS/wiki/Node-based-Maps)
 * [Image-based maps](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps)
 * [Hex maps](https://github.com/ThePix/QuestJS/wiki/Hex-Maps)
 * [Adding a playing board](Showing-a-board)
 
+# UI: Dialogue boxes
+
+* [Character Creation](Character-Creation)
+* [Other example dialogs](https://github.com/ThePix/QuestJS/wiki/Dialog-examples)
+[See also "User Input"]
+
+# UI: Other Elements
+
+* [Toolbar](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar) (status bar across the top)
+* [Custom UI Elements](https://github.com/ThePix/QuestJS/wiki/Custom-UI-Elements)
 
 # Role-playing Games
 
@@ -160,6 +174,7 @@
 * [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
 * [Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
 * [Background items](https://github.com/ThePix/QuestJS/wiki/Background-items)
+* [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
 
 # Meta: About The Whole Game
 
