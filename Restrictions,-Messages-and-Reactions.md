@@ -1,13 +1,13 @@
 Quest 6 gives authors all the common features of a text adventure built-in, but inevitably authors will want to tweak these to do somethng different, to make their game different. A broad approach to doing that is with restrictions, messages and reactions.
 
-When the user types a command, and the parser has successfully identified what the user wants to do, and the command itself as established that in general this is possible, Quest will go through this process:
+When the user types a command, the parser will try to identified what the user wants to do and get the appropriate command. The command will then establish if, in general, this is possible. Quest will go through this process:
 
-* test and specific restrictions (and abort if necessary)
+* test any specific restrictions (and abort if necessary)
 * perform the action
 * print a message to let the player know
 * determine any following reactions
 
-So restrictions prevent the player doing something. A hat cannot be picked up because it is nailed to the floor, or a belt cannot be removed because it is cursed. These are _function_ attributes, wiith a name in the form `test[Verb]`, such as `testOpen` or `testDropIn`; they should return a Boolean - `true` if the action is permitted, `false` if not. In addition, they should say why the action is not permitted if that is the case. This is only for your custom restrictions; you can assume Quest has done all the usual checks for this type of object.
+So restrictions prevent the player doing something. A hat cannot be picked up because it is nailed to the floor, or a belt cannot be removed because it is cursed. These are _function_ attributes, with a name in the form `test[Verb]`, such as `testOpen` or `testDropIn`; they should return a Boolean - `true` if the action is permitted, `false` if not. In addition, they should say why the action is not permitted if that is the case. This is only for your custom restrictions; you can assume Quest has done all the usual checks for this type of object.
 
 Messages let the user know the command was successful. They are _string_ attributes, and take the form `msg[Verb]`, for example `msgSwitchOn` or `msgWear`.
 
