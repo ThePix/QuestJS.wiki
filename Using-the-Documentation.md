@@ -32,7 +32,9 @@ _Role-Playing Games:_ Anything relating specifically to role-playing games will 
 
 _Web Basics:_ This section has articles giving a quick overview of the technologies used in Quest 6; JavaScript, HTML, etc.
 
-_Miscellany:_ Pages about authoring a game that do not fit elsewhere are here.
+_How-to:_ A number of guides about how to do a specific feature that do not fit else where.
+
+_Meta:_ Issues about the whole game, rather than a specific command, object or system.
 
 _Reference:_ Pages about Quest 6, but not about authoring, are here. This is mostly notes about the Quest 6 code itself, useful to anyone wanting to develop Quest 6 or know why it is written the way it is, as opposed to write games with it.
 
