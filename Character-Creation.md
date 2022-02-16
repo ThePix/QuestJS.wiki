@@ -255,3 +255,63 @@ settings.setup = function() {
 }
 ```
 
+
+### Keep It Simple
+
+If you are not that confident with HTML, you can use this basic template. Just paste this code into your settings.js file:
+
+```javascript
+settings.startingDialogEnabled  = true
+settings.startingDialogTitle = "Who are you?"
+settings.startingDialogWidth = 320
+settings.startingDialogHeight = 100 + 29 * settings.charData.length
+
+settings.startingDialogHtml = '<table border="1"><tr><td>Name</td><td><input id="namefield" type="text" value="Dani"  style="width:200px"/></td></tr>';
+for (const el of settings.charData) settings.addDropDown(el)
+settings.startingDialogHtml += '</table>'
+
+settings.addDropDown = function(data) {
+  settings.startingDialogHtml += '<tr><td>' + data.name + '</td><td><select id="' + verbify(data.name) + '" style="width:200px">'
+  const selected = random.int(data.values.length - 1)
+  data.values.forEach(function(s, i) {
+    settings.startingDialogHtml += '<option value="' + s + '"'
+    if (i === selected) settings.startingDialogHtml += ' selected="selected"'
+    settings.startingDialogHtml += '>' + s + '</option>'
+  })
+  settings.startingDialogHtml += '</select></td></tr>'
+}
+
+settings.startingDialogOnClick = function() {
+  const p = player
+  p.alias = document.querySelector("#namefield").value
+
+  for (const el of settings.charData) {
+    const value = document.querySelector('#' + verbify(el.name)).value
+    p[verbify(el.name)] = el.numeric ? el.values.indexOf(value) : value
+  }
+
+  endTurnUI()
+}
+
+settings.startingDialogInit = function() {
+  document.querySelector('#namefield').focus()
+}
+
+settings.startingDialogAlt = function() {
+  // do stuff
+}
+```
+
+The customise it by adding one relatively simple array. Each element in the array has a "name" which will appear on the dialogue and will converted to an attribute on the player stripping non-alphanumeric characters and by making it lower case (so 'Magic prowess' will become 'magicprocess'). Then "values" is an array of options, one of which will be picked at random. You can also have "numeric" set to `true` to convert the string to the index, giving an integer from zero.
+
+```javascript
+settings.charData = [
+  {name:'Job', values:['Student', 'Personal trainer', 'Underwear model', 'Scientist', 'Sales manager', 'Agricultural labourer', 'Software engineer', 'Career criminal']},
+  {name:'Sex', values:['Male', 'Female', 'Non-binary']},
+  {name:'Hair length', values:['Shaven', 'Cropped', 'Short', 'Shoulder-length', 'Long', 'Very long', 'Ponytail', 'Topknot']},
+  {name:'Hair colour', values:['Black', 'Brunette', 'Fair', 'Blonde', 'Auburn', 'Ginger', 'Blue']},
+  {name:'Magic prowess', values:['None', 'Meager', 'So-so', 'Good', 'Awesome'], numeric:true},
+]
+```
+
+You can have as many elements in the any as you like as long as they fit the screen.
