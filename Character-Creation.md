@@ -2,7 +2,7 @@ So you want a character creation screen...
 
 ![cc_diag](https://user-images.githubusercontent.com/9852110/129709093-8933c0bd-a871-45f5-9bb7-3d5a97e59641.png)
 
-This is not trivial, and the main complication is that you will need to work with HTML to display all the controls you want. If you are familiar with HTML controls, that will be a big help.
+This is not trivial, and the main complication is that you will need to work with HTML to display all the controls you want. If you are familiar with HTML controls, that will be a big help. That said, [at the end](#keep-it-simple) there is some general code for setting up a text field for name and a series of customisable drop-down menus that is most just copy-and-pasting.
 
 Quest 6 has a built-in dialogue that will appear if `settings.startingDialogEnabled` is set to `true`... It just will not do anything.
 
@@ -256,7 +256,7 @@ settings.setup = function() {
 ```
 
 
-### Keep It Simple
+# Keep It Simple
 
 If you are not that confident with HTML, you can use this basic template. Just paste this code into your settings.js file:
 
