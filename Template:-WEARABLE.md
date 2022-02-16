@@ -80,3 +80,12 @@ armour|getArmour()|Defaults to zero
 | |removeMsg(char, this)|Optional
 
 
+### Other Useful functions
+
+You can call `getWearing` on an NPC to get a list of garments.
+
+
+
+
+
+
