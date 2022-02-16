@@ -139,3 +139,10 @@ The MAKE command requires the user to reference an item that does not exist yet.
     },
   }),
 ```
+
+
+### `verbify`
+
+You can use the `verbify` function to convert a command name to its attribute; this will ensure consistency.
+
+It converts to lower case and strip out all non-alphanumeric characters.
