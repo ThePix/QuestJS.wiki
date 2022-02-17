@@ -116,6 +116,8 @@ _walkRandom:_ Moves this NPC to a random connected location (i.e., a location co
 
 _walkTo:_  Move to the given location, using available, unlocked exits, one room per turn, then print the rest of the array as text. Use "player" to go to the room the player is in (if the player moves, the NPC will head to the new position, but will be omniscient!). Use an item (i.e., an object not flagged as a room) to have the NPC move to the room containing the item. This may be repeated any number of turns until the NPC reaches the destination. An error will be thrown if the destination is not reachable.
 
+_leadTo:_ As walkTo, but at each location the NPC will wait for the player to get there. This allows the NPC to leads the player to the destination.
+
 ### Note on waitFor
 
 You can add extra attributes to `waitFor` to have something trigger the turn the test comes `true`. The test function will be passed all the remaining parameters, which gives you the opportunity to make the function general. in the agenda below, a test function "checkCharArrivesAt" takes the name of an NPC and a location as parameters. There is a problem there that when the test passes, all those parameters get passed to the `text` instruction. It is going to try to find a function `w.Lara.Kyle`. the trick is to consume those parameters in the check function. In this we are using two, so we need two `unshift` calls on the array. Now "askForCarrots" will be passed to `text`.
