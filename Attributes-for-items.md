@@ -65,7 +65,7 @@ For an item that is everywhere, check if the location is actually a location (so
 createItem("walls", {
   examine:"They're walls, what are you expecting?", 
   regex:/^wall$/,
-  isLocatedAt:function(location_name) { return w[room_name].room },
+  isLocatedAt:function(loc) { return w[loc].room },
 });
 ```
 
@@ -104,7 +104,7 @@ This simple example just returns `false` for the room description if this item i
 
 It is good to flag an item as "scenery" even if you have a custom "isApparentTo" function that serves that purpose, as the parser will check that when the player does ALL; if flagged as scenery it will be excluded from the list.
 
-In fact, in generally it is probably not that good an idea to have custom "isApparentTo" function. If you have strange situations, either handle it in the "isLocatedAt" function if it is specific to an item, or use a custom function that gets used for everything, as this will ensure consistency.
+In fact, in generally it is probably not that good an idea to have custom "isApparentTo" functions. If you have strange situations, either handle it in the "isLocatedAt" function if it is specific to an item, or use a custom function that gets used for everything, as this will ensure consistency.
 
 If you want to change how things are done across the whole game, you can have a `settings.defaultIsApparentTo` function in settings.js.
 
@@ -137,7 +137,7 @@ The "to" and "from" parameters are clearly used to indicate when the item is goi
   myItem.moveToFrom(options, "char", "loc")
 ```
 
-If "options" includes either "holder" or "container", the "loc" will indicate that location instead. This example could be when the item is given t another character.
+If "options" includes either "holder" or "container", the "loc" will indicate that location instead. This example could be when the item is given to another character.
 
 ```JavaScript
   const options = {char:player, item:myItem, holder:otherChar}
@@ -174,7 +174,7 @@ These are attributes of the location (or container or character), and will be tr
 
 ### `previousLoc`
 
-Stores the previous location for the player and NPCs (as long as they are moved using `world.setRoom`). Note that by default this will initially be `undefined`, so if you use this, you need to either check that or set an inital value in the `createItem` call..
+Stores the previous location for the player and NPCs (as long as they are moved using `world.setRoom`). Note that by default this will initially be `undefined`, so if you use this, you need to either check that or set an inital value in the `createItem` call.
 
 This could be useful for a lift system. When the player enters the lift, you want to know what floor she is currently on, which you can get from what the `previousLoc` value. If the game starts in the lift, you might want to set `previousLoc` to "lobby", say, to have the lift start the game on that floor.
 
@@ -193,7 +193,7 @@ It can be a good idea to check the value of this attribute in a room description
 The shed is disappointingly empty{if:flashlight:scenery:, apart from a torch in the far corner}.
 ```
 
-_If there is any other way to pick up the item, ensure you set "scenery" to `false`. If you do not it will disappear when the player drops it, which can be a very mysterious bug to resolve!_
+_If there is any other way to pick up the item, ensure you set "scenery" to `false`  there. If you do not it will disappear when the player drops it, which can be a very mysterious bug to resolve!_
 
 By default, items flagged as scenery do not appear in the lists in the side panes. However, setting `settings.showSceneryInSidePanes` to `true` will change that; items will still not appear in the list for rooms, but will appear in the side panes. This is important if you have no command line in your game.
 
@@ -222,7 +222,7 @@ If the parser cannot decide if the user is referring to a number of different it
 
 ### `excludeFromAll`
 
-If the user does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is set by default for NPCs and items flagged as scenery
+If the user does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is the case for NPCs and items flagged as scenery.
 
 ### `takeable`, `player`, `room`, `wearable`, `countable`, etc.
 
@@ -250,7 +250,7 @@ To facilitate this, you can give the object a go-direction attribute. This shoul
 
 Taking the tree example, if the user types CLIMB TREE, Quest will check the "goUpDirection", find it is set to "up" and so will use the "up" exit for the current location (and throw an error if there is none). The exit will be handled exactly as if the player typed UP.
 
-Generally, this should not be used with an item the player can carry around, as the current location could b e anywhere. However, the attribute is saved, so you could have a ladder, and set "goUpDirection" as appropriate (in the example below, when the "up" exit for a room has "ladder" set to `true`) when it is put down, and delete the attribute otherwise. The exit should also check if the ladder is in place, as the player could just type UP.
+Generally, this should not be used with an item the player can carry around, as the current location could be anywhere. However, the attribute is saved, so you could have a ladder, and set "goUpDirection" as appropriate (in the example below, when the "up" exit for a room has "ladder" set to `true`) when it is put down, and delete the attribute otherwise. The exit should also check if the ladder is in place, as the player could just type UP.
 
 ```javascript
   afterMove:function() {
@@ -269,7 +269,7 @@ Generally when the state of an item changes, it is best to change an attribute o
 
 If it is a big change, however, it may be easier to transform the item into a different one. For example, when you animate a body, it might be just an ordinary item before hand, but afterwards in has the NPC template.
 
-To handle this, use "transform"
+To handle this, use "transform".
 
 ```
   this.transform(w.animated_body)
