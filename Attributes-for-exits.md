@@ -14,7 +14,7 @@ _NOTE:_ By default, QuestJS gives a message about the player moving from one loc
 
 ### `name`, `dir` and `origin`
 
-These attributes are set implicitly when you create the exit. The "name" is where the name of the location the exit goes to, the "origin" is the location (not the name) where it comes from, and "dir" is the direction.
+These attributes are set implicitly when you create the exit; "name" is the name of the location the exit goes to, "origin" is the location (not the name) where it comes from, and "dir" is the direction.
 
 Consider:
 
@@ -93,6 +93,7 @@ The `util.defaultSimpleExitUse` function expects the exit as the second paramete
 ```
 
 This example tests a condition. If false, it again creates am exit on the fly, but this time starting from scratch, as we want to add a message.
+
 ```javascript
   in:new Exit('lift', {
     alsoDir:['southeast'],
@@ -106,7 +107,7 @@ This example tests a condition. If false, it again creates am exit on the fly, b
   }),
 ```
 
-_For exits that are not apparent, it is a good idea to use the "isHidden" function discussed later, to ensure the exit is not listed until it is visible.
+_For exits that are not apparent, it is a good idea to use the "isHidden" function discussed later, to ensure the exit is not listed until it is visible._
 
 # Messages When Exits Are Used
 
@@ -116,7 +117,7 @@ Used when the player uses the exit (if the default `use` script is used, or your
 
 ### `npcLeaveMsg` and `npcEnterMsg`
 
-These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is iused. When the NPC enters the current room, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a paramter. Quest will only call the functions once it has determined they are applicable, so no need to test.
+These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current room, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a parameter. Quest will only call the functions once it has determined they are applicable, so no need to test.
 
 ```
 createRoom("kitchen", {
@@ -217,6 +218,7 @@ createRoom("practice_room", {
 ### exit_hidden_[dir]
 
 Use to set an exit to be hidden. Works just like exit_locked_[dir].
+
 
 ### findExit(dest)
 
