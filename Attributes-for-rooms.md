@@ -83,7 +83,7 @@ Note that the "scenery" array is deleted after it is used, in part to prevent it
 
 An `Exit` object.
 
-Note that the attribute names depend on what you have set in lang.exit_list, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language. If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port", "starboard", etc. (see [here](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) for hoe that can be done).
+Note that the attribute names depend on what you have set in lang.exit_list, which by default is set in the language file. If you are producing a game in a language other than English, the attributes will be the compass directions in your language. If your game is set on a ship, and you are using "port" and "starboard", the attributes will be "port", "starboard", etc. (see [here](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) for how that can be done).
 
 Create an exit like this:
 
@@ -109,7 +109,7 @@ You can also use your own (it will be sent the exit itself, the character using 
 
 Note that exits are not saved, so any attributes set on the exit, as opposed to the room, will not get saved.
 
-Exits are discussed more at the end of this document.
+Exits are discussed more [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-exits).
 
 When the game starts, every location (in fact, every object) will be checked to ensure all direction attributes are Exit objects, and other attributes are not. It will also check the exit destination exists - if you want your exit to go nowhere, use the special name "_".
 
@@ -198,7 +198,7 @@ Add these to a room to add a smell or sound, to be displayed if the user does SM
 
 ### hasExit, getExitObjs, getExits, getExitDirs, findExit
 
-A set of functions for when you are interested in the exists for the room. They all take a set of options where you can set "excludeAlsoDir" (defaults to `true`), "excludeLocked" and "excludeScenery". Exits for which "isHidden" returns true will always be excluded.
+A set of functions for when you are interested in the exists for the room. They all take a set of options where you can set "excludeAlsoDir" (defaults to `true`), "excludeLocked" and "excludeScenery". Exits for which "isHidden" returns `true` will always be excluded.
 
 The "hasExit" function should have a direction passed as well, before the options, while "FindExit" should have a destination, and returns the Exit object.
 
