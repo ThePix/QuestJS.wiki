@@ -143,7 +143,7 @@ The general strategy is to move the player object directly to the relevant locat
 
 This example shows just that.
 
-```
+```javascript
   test.title("Hourglass")
   test.movePlayer('greenhouse_west')
 
@@ -168,6 +168,17 @@ This example shows just that.
 System testing usually revolves around the `test.assertCmd` function, which runs the given command, and compares the output with what was expected. The first parameter is the command, just as the player might type it. The second parameter is the expected response, and can be either a string for an exact match or a regular expression. It can also be an array of strings and/or regular expressions for commands that output more than one paragraph, as in the third one above.
 
 _You should test failures too!_ It is important that you test that the player cannot do things she should not be able to, and that the game gives a sensible response. In the use-case above, we are testing the player cannot plant seeds when the magic stuff is happening.
+
+### Testing the Side Pane
+
+You might want to test commands accessed from the side pane. Rather than `test.assertCmd`, use `test.assertSPCmd` which should be given the item and the verb, rather than the command string. As a first step, it will check the verb is currently available. You can also check the verb is *not* currently available by sending `null` as the result.
+
+```javascript
+  test.assertCmd(w.seed, "plant", "Mandy carefully plants one tamarind seed in the bare earth.")
+  test.assertCmd(w.seed, "plant", null)
+```
+
+Note that the verb in the test will be changed to sentence case, so all your verbs for the item should be properly capitalised!
 
 ### Ignore HTML codes
 
