@@ -4,6 +4,8 @@ The second is the "settings.js" file, which controls whether the various element
 
 For options for the main pane, see [here](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen)).
 
+For how to control the display verbs see [here](https://github.com/ThePix/QuestJS/wiki/Display-Verbs).
+
 ### Options
 
 ```javascript
