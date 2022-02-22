@@ -46,6 +46,16 @@ Do not reset the list attribute. This example will fail because behind the scene
   },
 ```
 
+
+### Using a dictionary instead of a string
+
+In the above examples, we just added a simple string, but for more control you can add a dictionary, with three entries, "name", "action" and, optionally, "style". The name is what will be used, while action is what will be used for the command.
+
+You can use % as a placeholder for the item in the action, otherwise it will get appended to the end. So, for example, if you have a hat item, with "get" the command will be GET HAT; with "put % on", the command will be PUT HAT ON. In English, PUT ON HAT would work, but the option is there, and may be more useful in other languages.
+
+The "style" entry adds an extra style to the text, which you would hen need to define in a CSS file. This would allow you have have verbs in different colours, or whatever.
+
+
 ### Dynamic for templates
 
 If you are creating a custom template, you have an extra problem, in that the author may want to add his own custom "verbFunction" attribute, which would override yours, and meanwhile other templates on an item might have their own ideas too.
