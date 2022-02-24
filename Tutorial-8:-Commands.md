@@ -1,8 +1,8 @@
 ... Continued from [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks).
 
-So we want a battery charger in the garage, and we want the player to CHARGE BATTERY, so we need a CHARGE command. This will be a very simple command, for more complicated commands, see [this page](https://github.com/ThePix/QuestJS/wiki/Creating-Commands).
+So we want a battery charger in the garage, and we want the player to CHARGE BATTERY... we need a CHARGE command. This will be a very simple command, for more complicated commands, see [this page](https://github.com/ThePix/QuestJS/wiki/Creating-Commands).
 
-There are two parts to this. First the command, and then the response for the torch.
+There are two parts to this. First the command itself, and second the response for the torch.
 
 
 ### The Command
