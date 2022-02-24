@@ -1,8 +1,10 @@
-Often in a text adventure one action can have numerous outcomes, depending on the exact nature of the action and the situation at the time. The `respond` function is a general way to handle this situation. It takes three parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "actor" should be amongst them. The second parameter is an array of possible responses. The third is an optional function to run after the response has been handled, and will itself be sent the "params" dictionary, plus the response.
+Often in a text adventure one command (or other action) can have numerous outcomes, depending on the situation at the time. The `respond` function is a general way to handle this. It takes three parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "actor" should be amongst them; this describes the situation. The second parameter is an array of possible responses. The third is an optional function to run after the response has been handled, and will itself be sent the "params" dictionary, plus the response.
 
-The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate how it is used.
+The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate.
 
-In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various thing later, so needs all the relevant details we might want to access later. The list parameter is all the possible responses, and we will look at that in a moment. Finally, there is a function that will be run after.
+In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various things later, so needs all the relevant details we might want to access later. Let us suppose the user types ASK KYLE ABOUT THE HOUSE. The "actor" is Kyle, "text" is set to THE HOUSE, "text2" to ABOUT and "action" to ASK.
+
+The "list" parameter is all the possible responses, and we will look at that in a moment. Finally, there is a function that will be run after.
 
 ```javascript
     const params = {
@@ -14,14 +16,14 @@ In this code a set of key-value pairs is assembled in a dictionary. This will be
     return respond(params, list, this.askTellDone)
 ```
 
-If no response is found, the function will report an error, and will return 'false'.
+If no response is found, the function will report an error, and will return `false`.
 
 If a response is found, and that response is flagged as "failed" (i.e., the "failed" attribute is set to `true`) if will return `false`, otherwise it will return `true`.
 
 
 ### The responses
 
-The responses in the array might look like this, which is how it might be used by an author for ASK/ABOUT .
+The responses in the array might look like this.
 
 ```javascript
   [
@@ -62,7 +64,7 @@ All but the last entry in the list should have a "test" attribute. All entries n
 
 ### Nested responses
 
-Responses can be nested. In the above example, three responses are matching garden. We could have a single test for that, and give it a "responses" array. Each test in that need only check the specific condition that applies for it; no need to check the text match again. The last entry in the "responses" needs no "test" of its own. These responses could have their own "responses" array, and these can go as deep as you like.
+Responses can be nested. In the above example, three responses are matching "garden". We could have a single test for that, and give it its own "responses" array. Each test in that need only check the specific condition that applies for it; no need to check the text match again. The last entry in the "responses" needs no "test" of its own. These responses could have their own "responses" array, and these can go as deep as you like.
 
 ```javascript
   askoptions:[
@@ -96,14 +98,16 @@ Responses can be nested. In the above example, three responses are matching gard
 
 The advantage of nesting is that it can be easier for the creator to see what situations are properly covered where. You know all the responses about the garden are in that one place. It does add a level of complexity, and whether that is helpful to you is for you to decide; there is no difference to the game-play.
 
-Every responses array, including the top level one, should end with an entry with no test, the default catch-all. You can send the list to `util.verifyResponses` to confirm that that is the case. This works recursively, so to give you a clue where it found an error reports the "depth". A depth of 1 is the top level, a depth of 2 indicates one level of nesting, and so on.
+Every "responses" array, including the top level one, should end with an entry with no test, the default catch-all. You can send the list to `util.verifyResponses` to confirm that that is the case. This works recursively, so to give you a clue where it found an error reports the "depth". A depth of 1 is the top level, a depth of 2 indicates one level of nesting, and so on.
 
 
 ### Handling steps for NPCs
 
-The [schedule](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turnscripts)) can be used to determine what phase we are in the game - is it dinner time, has the party started? But sometimes you need to orchestrate events on a turn by turn basis, and to have those events change depending on what the player is up to.
+The [schedule](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turnscripts)) can be used to determine what phase we are in the game - is it dinner time, has the party started? But sometimes you need to orchestrate events on a turn by turn basis, and to have those events change depending on what the player is up to, and the `respond` function offers a way to do that.
 
-By way of an example, let us set up a schedule, but each entry will have several steps that need to interact with the player. We start by waiting one turn to let the player get her bearings, then we do the starter, the main course and the desert.
+By way of an example, we will combine the two approaches. We will set up a schedule, but each entry will have several steps that need to interact with the player. 
+
+First the schedule. We start by waiting one turn to let the player get her bearings, then we do the starter, the main course and the desert.
 
 ```javascript
 createItem("dinner_timetable", AGENDA_FOLLOWER(), {
@@ -118,7 +122,7 @@ createItem("dinner_timetable", AGENDA_FOLLOWER(), {
 })
 ```
 
-Each course is going to be handled by the function, `w.dinner_timetable.stepped`, which is going to use the `respond` function. If the respend function return `true`, we will continue with the same course, so need to return `false` for the agenda, so we need the exclamation mark to reverse the Boolean result. The `respond` function is set a dictionary that contains the name of the course and our actor. It is also given the responses, an array called steps, that we still need to add.
+Each course is going to be handled by the function, `w.dinner_timetable.stepped`, which is going to use the `respond` function. If the `respond` function returns `true`, we will continue with the same course, so need to return `false` for the agenda. There is, therefore, the exclamation mark to reverse the Boolean result. The `respond` function is sent a dictionary that contains the name of the course and our actor. It is also given the responses, an array called "steps", that we still need to add.
 
 All the clever stuff happens in that array. I am going to nest it, so each course has its own sub-list. Here is a start. It only has two courses, and each has only one step so far. At the top level, it just checks what course we are on. Each entry just gives a message, and flags "failed" as `true`, which will cause this phase of the agenda to terminate, and move us on to the next course. At this point, it should be playable.
 
