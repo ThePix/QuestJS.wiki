@@ -14,7 +14,7 @@ Returns a new array, as a, but excluding any member that is in b.
 
 ### array.compare(a, b)
 
-Returns true if each element in a matches the corresponding element in b, in the same order. This is not quite the same as the arrays being equal. If the example below, `a` and `c` are equal, so `a === c` will be `true`. However, `a` and `b` are not equal, so `a === b` is `false`. Theydo all contain the same elements, so this function will return `true` for all of them.
+Returns true if each element in a matches the corresponding element in b, in the same order. This is not quite the same as the arrays being equal. If the example below, `a` and `c` are the same, so `a === c` will be `true`. However, `a` and `b` are not the same, so `a === b` is `false`. They do all contain the same elements, so this function will return `true` for all of them.
 
 ```
 const a = ['one' ,'two', 'three', 'four']
@@ -38,7 +38,7 @@ Removes the element `el` from the array, `a`.  Unlike array.subtract, no new arr
 
 Returns a new array based on `a`, by extracting the value of the given attribute (which defaults to "name" if not specified). If an element has a function for the given attribute, the function is run and the return value used (`undefined` if none is returned). If an element does not have the attribute, `undefined` is used.
 
-If you have an array of objects or exit, use this to get an array of names.
+If you have an array of objects or exits, use this to get an array of names.
 
 ### array.next(a, el, circular)
 
@@ -54,7 +54,7 @@ Returns a copy of the given array. Members of the array are not themselves clone
 
 ### array.fromTokens(ary, scope, cmdParams)
 
-Given an array of strings, "ary", this will try to match the strings to he items listed in "scope". It will try to do this _greedily_, i.e., it will try to match as many of the strings to a single item that is can.
+Given an array of strings, "ary", this will try to match the strings to the items listed in "scope". It will try to do this _greedily_, i.e., it will try to match as many of the strings to a single item that is can.
 
 The "cmdParams" parameter is optional. If used it should be a dictionary that can have an "attName" attribute to have the function favour items with this attribute, or an "items" attribute, an array of specific items to favour.
 
