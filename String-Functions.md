@@ -24,7 +24,7 @@ msg(prefix(item, isMultiple) + "Okay.");
 
 ### formatList(itemArray, options)
 
-Creates a string from an array. If the array element is a string, that is used, if it is an item, its byname is used (and passed the `options`). Items are sorted alphabetically, based on the "name" attribute.
+Creates a string from an array. If the array element is a string, that is used, if it is an item, `lang.getName` is used (and passed the `options`) to derive a name - generally the item's alias. Items are sorted alphabetically, based on the "name" attribute.
 
 Options:
 * article:    DEFINITE (for "the") or INDEFINITE (for "a"), defaults to none (see `lang.getName`)
@@ -33,7 +33,7 @@ Options:
 * modified:   item aliases modified (see byname) (defaults to false)
 * nothing:    return this if the list is empty (defaults to empty string)
 * count:      if this is a number, the name will be prefixed by that (instead of the article)
-* doNotSort   if true the list isnot sorted
+* doNotSort   if true the list is not sorted
 * separateEnsembles:  if true, ensembles are listed as the separate items
 
 For example:
@@ -45,8 +45,6 @@ formatList(listOfOjects, {def:"a", joiner:" and"})
 formatList(list, {joiner:" or", nothing:"nowhere");
 -> north, east or up
 ```
-
-Note that you can add further options for your own game, and then write your own byname function that uses it.
 
 If you set `settings.oxfordComma` to `true`, extra commas will be (erroneously, in my view!) added before the last joiner when there are three or more items.
 
@@ -98,7 +96,7 @@ These belong to the string itself, so take the form `s.func`. This is just a few
 
 ### length
 
-Technically not a function, so no brackets.
+Actually not a function, so no brackets.
 
 ```
 const s = 'This is a string'
@@ -122,7 +120,7 @@ const s3 = s.replace(/s/g, '$')
 
 The `split` function will break your string into bits, putting each bit into an array, which is returned. It will be split wherever there is a `sep`, so if `sep` is a space, it will be split wherever there is a space (and the spaces discarded). The separator can also be a regular expression.
 
-The `join` function does the reverse, going from an array to a single string, inserting `sep beween each element.
+The `join` function does the reverse, going from an array to a single string, inserting `sep` between each element.
 
 ```
 const s = 'This is a string'
