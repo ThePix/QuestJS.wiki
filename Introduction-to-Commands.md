@@ -4,7 +4,7 @@ QuestJS is designed for parser-based games, and therefore the handling of comman
 
 When the user types a command, the text is passed to the parser to deal with. This can be found in lib/_parser.js.
 
-The parser does some normalisation of the input text, and will then select the best command for the test by asking each command to look at the string and assign itself a score, and at the same time try to match items to the words. The command with the highest score gets selected.
+The parser does some normalisation of the input text, and will then select the best command for the text by asking each command to look at the string and assign itself a score, and at the same time try to match items to the words. The command with the highest score gets selected.
 
 Once it has a preferred command, it will "disambiguate" (ask the user to pick between items when the input text was ambiguous), and then run the "script" function attribute of that command, passing the list of items the command found earlier.
 
@@ -22,7 +22,7 @@ Most scripts will start by checking if the items the user typed are applicable. 
 
 Once everything has been checked, the script function can make any changes to the game world (move the hat to the player, set the "broken" flag on the window). It should also tell the user what has happened, as far as the player can see.
 
-Finally, the script function should return `world.SUCCESS`. This will let Quest know that time has passed in the game world and that the game world has potentially changed. Quest will run any applicable game scripts, then update the world, and finally will update the user interace (specifically the side pane).
+Finally, the script function should return `world.SUCCESS`. This will let Quest know that time has passed in the game world and that the game world has potentially changed. Quest will run any applicable game scripts, then update the world, and finally will update the user interface (specifically the side pane).
 
 
 ### Read More
