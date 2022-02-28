@@ -81,4 +81,4 @@ createItem("charger", {
 })
 ```
 
-... Concludes in [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-%CE%A9:-Uploading)
+... Concludes in [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Uploading)
