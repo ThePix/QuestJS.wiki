@@ -1,8 +1,8 @@
 ... Continued from [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands).
 
-At the moment, there is no charger item. As long as the player is in the garage, the torch can be charged.
+At the moment, there is no charger item. As long as the player is in the garage, the torch can be charged (just to be clear, this is a torch in the British sense, what in the US would be called a flashlight, an electrical device with batteries).
 
-Let us suppose the charger is made up of two sub-components, a compartment and a button plus the charger itself. To charge the torch, the player needs to put the torch in the compartment and then press the button. The charger itself is simple enough.
+Let us suppose the charger is made up of two sub-components, a compartment and a button plus the charger itself. To charge the torch, the player needs to put the torch in the compartment, close it and then press the button. The charger itself is simple enough.
 
 ```javascript
 createItem("charger", {
@@ -14,7 +14,7 @@ createItem("charger", {
 We can use the COMPONENT template to create a component. We will do the compartment first, as it is easiest. It is a container, so needs that template too. The description uses the text processor to show its state:
 
 ```javascript
-createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
+createItem("charger_compartment", COMPONENT("charger"), CONTAINER(true), {
   alias:"compartment",
   examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.",
 })
@@ -27,10 +27,10 @@ createItem("charger_button", COMPONENT("charger"), {
   examine:"A big red button.",
   alias:"button",
   push:function(options) {
-    if (!w.charger_compartment.closed || w.flashlight.loc !== "charger_compartment") return falsemsg("{pv:char:push:true} the button, but nothing happens.", options)
+    if (!w.charger_compartment.closed || w.torch.loc !== "charger_compartment") return falsemsg("{pv:char:push:true} the button, but nothing happens.", options)
 
     msg("{pv:char:push:true} the button. There is a brief hum of power, and a flash.", options)
-    w.flashlight.power = 20
+    w.torch.power = 20
     return true
   },
 })
@@ -43,7 +43,7 @@ That should now work. You may want to remove the CHARGE command, as that shortcu
 We can add a couple of improvements. Firstly, we will only allow the player to put a single item in the compartment. You can have a container restrict what goes into it by giving it a "testDropIn" function. This will get sent a set of options, including `options.item`, the object that is to go in the container. You could use it to stop specific items going in. We want to restrict the number, so we get the current contents with the "getContents" attribute, and if the length of that list is more than zero, we give a message and return false.
 
 ```javascript
-createItem("charger_compartment", COMPONENT("charger"), CONTAINER(false), {
+createItem("charger_compartment", COMPONENT("charger"), CONTAINER(true), {
   alias:"compartment",
   examine:"The compartment is just the right size for the torch. It is {if:charger_compartment:closed:closed:open}.", 
   testDropIn:function(options) {
