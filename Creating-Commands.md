@@ -101,7 +101,7 @@ Now we need to do that array. We have flagged two groups to be discarded with th
 
 We need to tell Quest where to look and whether multiple objects are allowed. This is done with attributes called "scope" and "multiple". The "multiple" just needs to be set to true if multiples are allowed, or false (or omitted) otherwise.
 
-For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `IsHeldNotWorn`, `isWorn`, `isPresent`, `isHere`, `isReachable` and `isVisible`. Note that these are functions of the parser object, so need to be prefixed "parser.":
+For the "scope" attribute, you need to tell Quest where to look first. Built in options are `isHeld`, `isHeldNotWorn`, `isWorn`, `isPresent`, `isHere`, `isReachable` and `isVisible`. Note that these are functions of the parser object, so need to be prefixed "parser.":
 
 ```javascript
 [
@@ -118,9 +118,26 @@ parser.isLearntSpell = function(item) {
 };
 ```
 
-_This must be before the command in your file (or in an earlier file). If it is not you will see "WARNING: No scope (or scope not found) in command GovernWorld" in the console, as `parser.isLearntSpell` will be `undefined` when the scope is set._
+_NOTE: This must be before the command in your file (or in an earlier file). If it is not you will see "WARNING: No scope (or scope not found) in command GovernWorld" in the console, as `parser.isLearntSpell` will be `undefined` when the scope is set. However, it cannot go in settings.js._
 
 We are telling Quest that "isLearntSpell" is a function, which takes a parameter "item". The function returns true if `item.loc`, the name of the location of the item, is equal to "spellbook". Note that when testing if two things are equal you need to use three equals signs.
+
+### Other options
+
+In the example above, you will see that the second entry has an "attName". This is a hint to the parser about which object the player is probably referring. The parser will guess it will be an object with the attribute. In this example, an object with a "container" attribute.
+
+If you do not specify an "attName", Quest will use the name of the command, which is generally good enough. If you recall the CHARGE command from the tutorial, that would prioritise objects with a "charge" attribute - i.e., the torch - without us having to do anything.
+
+There are various options for an object thst determine how matching is to be done.
+
+* attName: Objects with this attribute are prioritised..
+* items: An array of names of items to be prioritised.
+* scope: Objects in this scope are prioritised. Also allows you to get Quest to look outside the normal scope.
+* multiple: Allow multiple objects, eg GET ALL (this is pretty easy to implement, so worthwhile considering).
+
+How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
+
+
 
 ### Further options for the "objects" array
 
@@ -135,16 +152,8 @@ There are two types of entries for the "objects" array; special and object. Here
     ]
 ```
 
-The special option tells the parser to handle this bit different. For "ignore", it just ignores it. For "text", it passes the text to the command unaltered. There is also a "fluid" option that checks the text matches a string in the `settings.fluids` array, and if so passes the text. You can add your own too.
+The special option tells the parser to handle this bit different. For "ignore", it just ignores it (and generally that is better done in the regular expression as before). For "text", it passes the text to the command unaltered. There is also a "fluid" option that checks the text matches a string in the `settings.fluids` array, and if so passes the text. You can add your own too, see [here](https://github.com/ThePix/QuestJS/wiki/More-on-commands#custom-parser-types).
 
-There are various options for an object. Some will allow you to prioritise some items for a command. If there is a possible confusion between two items or two commands, this will tell Quest to prefer using this command-item combination.
-
-* attName: Objects with this attribute are prioritised (defaults to the attribute name of the command). Above, we prioritise objects with the "container" attribute for the container.
-* items: An array of item names to be prioritised.
-* scope: Objects in this scope are prioritised. Also allows you to get Quest to look outside the normal scope.
-* multiple: Allow multiple objects (this is pretty easy to implement, so worthwhile considering).
-
-How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
 
 
 
@@ -152,7 +161,7 @@ How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", a
 
 I am using the Quest terminology of "scripts", that is not so common in JavaScript - despite the name!
 
-If a command is selected as matching the user's text, it "script" attribute will be run. The default "script" attribute will hand responsibility for handling the command to the item (similar to how verbs work in Quest 5).
+If a command is selected as matching the user's text, it's "script" attribute will be run. The default "script" attribute will hand responsibility for handling the command to the item (similar to how verbs work in Quest 5).
 
 ### Use an attribute of the items
 
