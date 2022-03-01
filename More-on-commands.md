@@ -28,7 +28,7 @@ commands.unshift(new Cmd('SliceCarrot', {
 
 ### Aborting a concatenated command
 
-QuestJS allows th user to put in several commands at once, like this:
+QuestJS allows the user to put in several commands at once, like this:
 
 > get book, then read it.e.drop book
 
@@ -38,11 +38,13 @@ Sometimes it is a good idea to interrupt that. Suppose reading the book inadvert
 parser.abort()
 ```
 
-The user will see a message saying which commands were skipped (so you might want to consider when you put the above line; I suggest it go after the message about the ravenous demon.
+The user will see a message saying which commands were skipped (so you might want to consider where you put the above line; I suggest it go after the message about the ravenous demon.
+
+I appreciate this will require some careful forethought by the author; I am not entirely convinced anyone will actually think to use it, but the option is there.
 
 ### Allowing for multiple items in a command
 
-If the player does GET ALL, the response for each individual pick up needs to make clear what item is being processed. There are broadly two approaches; either given a long phrase that must it clear, such as "You pick up the book." or prefix a short phrase, such as "Book: Taken." Quest 6 tends to do the former, while Quest 5 generally the latter.
+If the player does GET ALL, the response for each individual pick-up needs to make clear what item is being processed. There are broadly two approaches; either given a long phrase that must it clear, such as "You pick up the book." or prefix a short phrase, such as "Book: Taken." Quest 6 tends to do the former, while Quest 5 generally the latter.
 
 If you want to use the latter, then the `multi` text processor directive should be used. This will automatically insert the alias of the item when needed. Here is an example:
 
@@ -57,7 +59,7 @@ The parser is built around matching commands, and then matching items within the
 
 Every command has an "objects" attribute; an array of dictionaries. Usually this tells Quest about what sort of objects to expect - hence the name. However, you can also use it to tell Quest to expect something else altogether, using the "special" attribute.
 
-This example is taken from the SAY command. It says the first bit will be text (the very, SAY, SHOUT, etc.), and the second bit is also text, what is being said.
+This example is taken from the SAY command. It says the first bit will be text (the verb; SAY, SHOUT, etc.), and the second bit is also text, what is being said.
 
 ```javascript
     objects:[
@@ -74,9 +76,11 @@ First we will add some adverbs using an attribute on settings:
 settings.adverbs = ['quickly', 'carefully', 'slowly', 'casually']
 ```
 
-Then (in code.js, perhaps), add a new attribute to `parser.specialText`. This has to have two function attributes, "error" and "exec", both of which will be sent the text and the dictionary from the "objects" array. The error function either returns `false` if it is not an error - the text is acceptable - or a message otherwise.
+Then (in code.js, perhaps), add a new attribute to `parser.specialText`. This has to have two function attributes, "error" and "exec", both of which will be sent the text and the dictionary from the "objects" array. The error function either returns `false` if it is not an error - the text is acceptable - or a message otherwise (it should not print anything itself).
 
-The "exec" function should return whatever is to be added to the list if matched items. In the example, it is the text, but you could look up a value in a dictionary and return that. If this returns `false`, nothing gets added to the list of items.
+The "exec" function should return whatever is to be added to the list of matched items. In the example, it is the text, but you could look up a value in a dictionary and return that. If this returns `false`, nothing gets added to the list of items.
+
+This example is from the built-in liquids system.
 
 ```javascript
 parser.specialText.adverb = {
@@ -139,6 +143,51 @@ The MAKE command requires the user to reference an item that does not exist yet.
     },
   }),
 ```
+
+
+### The "matchItems" function
+
+In a sense this function is the heart of the parser - when the player enters a command, the parser goes through every command and runs this function, allowing the command to decide how good a match it is to the text. The command that gives the highest score is selected. As part of the process, it will also attempt to match objects to the command (if there is a decent match; otherwise it will not bother).
+
+This function is automatically added to all your commands, but it is just possible you will want to write your own. As an example, the GIVE command uses this to allow GIVE MAN BOOTS.
+
+The function is passed the normalised string as a parameter, but is also passed the text the user types as a second parameter in case you ever want to use that.
+
+It creates a dictionary attribute for the command called "tmp" that will exist only for the duration of the command. This will hold the results of the matching process.
+
+* objectTexts - the matched object names from the player input
+* objects - the matched objects (lists of lists ready to be disambiguated)
+* score - a rating of how good the match is
+* error - a string to report why it failed, if it did!
+
+The objects will be an array for each object role (so PUT HAT IN BOX is two), of arrays for each object listed (so GET HAT, TEAPOT AND GUN is three), of possible object matches (so GET HAT is four if there are four hats in the room). After disambiguation, the lowest level will be resolved into a single object, but the "matchItems" function can rely on that happening elsewhere.
+
+The score is a rating for how well this command matches, based on the score attribute of the command itself (defaults to 10); if zero or less, this is an error.
+
+If this does give an error, it is only reported if no command is a success
+
+In the first place, this uses the _test function to decide if the regular expressions match. If not, it sets the score to -100 and gives up.
+
+
+### Anti-regexes
+
+You can give a command an array of regular expressions that it must not match.
+
+The only use-case I have so far is with GIVE where we want to match GIVE MAN BOOTS, but not GIVE BOOTS TO MAN (which is handled by the GIVE TO command).
+
+
+### lang.regex
+
+The language file, lang-en.js, contains a dictionary, lang.regex, where the regular expressions for all the built-in commands are stored. This allows other language files to use the same commands.
+
+You can add your own entries:
+
+```javascript
+lang.regex.Attack = /^(?:attack|att) (.+)$/
+lang.regex.Search = /^(?:search) (.+)$/
+```
+
+This is probably only useful for libraries that might one day get translated, but is worth including in case anyone is wondering why the built-in commands have no regex entries.
 
 
 ### `verbify`
