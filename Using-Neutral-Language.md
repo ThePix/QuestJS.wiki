@@ -1,6 +1,6 @@
 Often when creating a text adventure you will find you do not know what you are talking about! This is often the case with a command. Let us suppose we have an ATTACK command. In the command’s script, you have an object the player wants to attack, but what is it? It could be any item in your game!
 
-You need your command to work - and to read properly - whether the user did ATTACK ZOMBIE, ATTACK CROWD or ATTACK MARY (we are assuming the script has already decided this _is_ something you can attack). If the response is “You attack it. It looks angry.” for all three, the user will not be impressed. We need to make our response language neutral.
+You need your command to work - and the resultant text to read properly - whether the user did ATTACK ZOMBIE, ATTACK CROWD or ATTACK MARY (we are assuming the script has already decided this _is_ something you can attack). If the response is “You attack it. It looks angry.” for all three, the user will not be impressed. We need to make our response language neutral.
 
 
 # A Note About Pronouns
@@ -73,7 +73,7 @@ createItem("Leslie", NPC(),{
 
 ### Changing the player to first or third person
 
-Traditionally interactive fiction uses the second person ("you"), but traditional literature uses first person ("I") or more commonly third person ("he or "she"). By default Quest 6 follows the standard convention, using the second person, but you can change that in exactly the same way as above.
+Traditionally interactive fiction uses the second person ("you"), but literature uses first person ("I") or more commonly third person ("he or "she"). By default Quest 6 follows the standard convention, using the second person, but you can change that in exactly the same way as above.
 
 ```javascript
 createItem("Buddy", PLAYER(),{
@@ -150,7 +150,7 @@ We also need to conjugate the verb so it is of the correct form. Quest has the `
 -> You attack Mary. She looks angry.
 ```
 
-Because we often want to start a sentence with the object doing the verb, Quest has a `lang.pronounVerb` that will get the gender of the object, capitalise it and add the conjugated verb. Setting the third parameter to `true` capitalises the phrase for us.
+Because we often want to start a sentence with the object doing the verb, Quest has a `lang.pronounVerb` that will get the gender of the object and add the conjugated verb. Setting the third parameter to `true` capitalises the phrase for us.
 
 ```javascript
 "You attack " + lang.getName(object, {article:DEFINITE}) + ". " + lang.pronounVerb(object, "look", true) + " angry."
@@ -202,7 +202,7 @@ msg("{nv:object:be:true} carrying a bike.", {object:object})
 You can use an apostrophe to indicate you want a verbal contraction. This example will give "She's carrying a bike.".
 
 ```javascript
-msg("{pv:object:;be:true} carrying a bike.", {object:object})
+msg("{pv:object:'be:true} carrying a bike.", {object:object})
 ```
 
 
