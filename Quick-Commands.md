@@ -1,4 +1,4 @@
-Most commands are very similar, except for the verb itself, with all the work done in the item. QuestJS offers a short cut to quickjly create such commands.
+Most commands are very similar, except for the verb itself, with all the work done in the item. QuestJS offers a short cut to quickly create such commands.
 
 This is somewhat language dependant, so is in lang-en.js
 
@@ -8,9 +8,9 @@ Here is a simple example:
 lang.createVerb('Kick')
 ```
 
-This gives you a command caled "Kick" that will match, for example, KICK MACHINE, and call the "kick" attribute on the item,
+This gives you a command called "Kick" that will match, for example, KICK MACHINE, and call the "kick" attribute on the item,
 
-Sometime you might to include other options, which can be added as a dictionary. It you want to add synonyms, include a "words" option, a string with each variation separated by a vertical bar. If the verb has an unusual "ing" form, set the "ing" option. If the item is expected to be held, set "held" to true.
+Sometime you might want to include other options, these can be added as a dictionary. It you want to add synonyms, include a "words" option, a string with each variation separated by a vertical bar. If the verb has an unusual "ing" form, set the "ing" option. If the item is expected to be held, set "held" to true.
 
 ```javascript
 lang.createVerb('Roll', {words:'roll up|roll'})
@@ -22,7 +22,7 @@ It the item does not have the right attribute, Quest will give a default message
 
 ### With or Using
 
-You can create two item commands to, us the form <verb> <item1> USING <item2> (and some variations). The options are generally the same. Note that item2 is assumed to be held - you have no option to change it.
+You can create two item commands too, using the form <verb> <item1> USING <item2> (and some variations). The options are generally the same. Note that item2 is assumed to be held - you have no option to change it.
 
 ```javascript
 lang.createVerbWith("Slice", {held:true, ing:'Slicing'})
