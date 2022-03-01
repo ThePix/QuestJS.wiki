@@ -53,34 +53,34 @@ I am not sure how much a user will ever use TERSE or BRIEF, but they were presen
 
 ### TRANSCRIPT
 
-The TRANSCRIPT or SCRIPT command can be used to handle saving the input and output in a transcript. This can be useful during beta-testing; the beta-tester plays your game recording a transcript, and then sends it to you. You can then see exactly what got tested and how he got to a situation causing a bug.
+The TRANSCRIPT or SCRIPT commands can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there.
 
-The command on its own tells the user the options for the command, and whether it is currently on. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW to display it. To empty the data, use SCRIPT CLEAR. 
+Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. To clear the stored data, use SCRIPT CLEAR. To clear the old data and turn recording on in one step, use SCRIPT START.
 
-You can add options to the SCRIPT SHOW to hide various types of text. Use M to hide meta-information, I to hide your input, P to hide parser errors (when the parser says it has no clue what you mean), E to hide programming errors and D to hide debugging messages. These can be combined, so SCRIPT SHOW ED will hide programming errors and debugging messages, and SCRIPT SHOW EDPID will show only the output game text.
+Use SCRIPT SHOW to display it - it will appear in a new tab; you will not lose your place in the game. Some browsers (Firefox especially) may block the new tab, but will probably give the option to allow it in a banner at the top. You will probably need to do the command again.
 
-Everything gets saved to memory, and will be lost if the user goes to another web page or closes the browser, but should be saved when the game is saved.
+You can add a comment to the transcript by starting your text with an asterisk, *, or semi-colon, ;, - Quest will record it, but otherwise just ignore it.
 
-The user can add a comment to the transcript by starting text with a *.
+Everything gets saved to "LocalStorage", so will be saved between sessions. If you complete the game the text input will disappear, however if you have a transcript recording, a link will be available to access it.
 
 If `settings.playMode` is set to "beta" then the transcript will be automatically going from the start (so your beta-testers do not have to remember to). You can also do ctrl-Enter to quickly open a new tab showing the transcript (a shortcut for SCRIPT SHOW).
 
-Once you have a transcript, it is worthwhile pasting it into a word processor like MS Word or LibreOffice, and do a grammar and spell check. It will probably pick up things the Notepad++ spell check cannot.
+Once you have a transcript, it is worthwhile pasting it into a word processor like MS Word or LibreOffice, and doing a grammar and spell check. It will probably pick up things the Notepad++ spell check cannot.
 
-You can use the transcript facility to record a walk-through. Start it as normal, but do SCRIPT W to copy the commands only to the clipboard ready to be pasted into a walk-through (see[here](https://github.com/ThePix/QuestJS/wiki/Walk-throughs)).
+You can use the transcript facility to record a walk-through. Start it as normal, but do SCRIPT WALK to open a new tab with the walk-through. More on walk-throughs [here](https://github.com/ThePix/QuestJS/wiki/Walk-throughs).
 
 
 ### SAVE and LOAD
 
-The details of how a game is saved is discussed elsewhere.
+The details of how a game is saved is discussed [elsewhere](https://github.com/ThePix/QuestJS/wiki/Save-Load).
 
-Typing SAVE or LOAD tells the user about the save/load system. SAVE or LOAD with a filename will save or load the game. You can also DELETE a file, or use DIR to see a list of saved games.
+Typing SAVE or LOAD tells the user about the save/load system. SAVE or LOAD with a filename will save or load the game to or from LocalStorage. You can also DELETE a file, or use DIR to see a list of saved games. To save to file, use FSAVE or FLOAD with a filename.
 
 ### HINT
 
 The default HINT command just says there are no hints. There are a lot of ways to set up hints, making it difficult to build something in, but we will look at some alternatives.
 
-However you handle hints, you need to give  the existing command a new script. Here is an example for the hint command. It starts by using `findCmd` to get the named command, then sets it "script" attribute. This simple version just prints the same message whatever the player's progress.
+However you handle hints, you need to give  the existing command a new script. Here is a very simple example to get us going. It starts by using `findCmd` to get the named command, then sets its "script" attribute. This simple version just prints the same message whatever the player's progress.
 
 ```javascript
 findCmd('MetaHint').script = function() {
@@ -92,8 +92,8 @@ This version is location-based. If the current location has a "hint" attribute, 
 
 ```javascript
 findCmd('MetaHint').script = function() {
-  if (w[game.player.loc].hint) {
-    metamsg(w[game.player.loc].hint);
+  if (currentLocation.hint) {
+    metamsg(currentLocation.hint);
   }
   else {
     return lang.hintScript()
@@ -150,5 +150,3 @@ hint.before = function(name) {
   return (n > game.player.hintCounter) 
 }
 ```
-
-
