@@ -8,7 +8,7 @@ _Note 2:_ For how to display and track the value of attributes in the user inter
 
 There are a surprising number of attributes just to give an item a name! The only one you _must_ provide is "name", and that is usually enough. However, using the others where required will make your game far more slick, as Quest will know how to properly refer to the object.
 
-When you refer to a general object in text the user will see - that is, when the same text string can be used by different items - you should be using the `lang.getName` function - or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms) - as again this will allow Quest to decide exactly how to modify the name.
+When you refer to a general object in code that will produce text the user will see you should be using the `lang.getName` function - or better, use a [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms) - as this will allow Quest to decide exactly how to modify the name.
 
 For full details on attributes related to names, go [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms).
 
