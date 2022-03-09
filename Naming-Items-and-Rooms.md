@@ -309,7 +309,7 @@ msg("You pick up " + lang.getName(item, {article:DEFINITE}) + ", and stow " + it
 
 ### Text processor
 
-A better way - in my opinion - is to use the [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms)). Again we add a set of options in a dictionary as a second parameter, but this time to the `msg` function.
+A better way - in my opinion - is to use the [text processor directive](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#nm-and-nms). Again we add a set of options in a dictionary as a second parameter, but this time to the `msg` function.
 
 ```
 msg("You pick up {nm:item:the}, and stow {ob:item} in your pack.", {item:item})
