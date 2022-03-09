@@ -1,4 +1,4 @@
-Due to the peculiarities of the English language, and the necessity of allow for other languages too, naming items can get complicated... Consider a COUNTABLE item, brick. We might want to refer to a brick, some bricks, five bricks...
+Due to the peculiarities of the English language, and the necessity of allowing for other languages too, naming items can get complicated... Consider a COUNTABLE item, brick. We might want to refer to a brick, some bricks, five bricks...
 
 All things in the game world have a "name" attribute that they are identified by. Each should be unique, contain only standard letters, numbers and underscores, and not start with a number. That might be all you need...
 
@@ -123,13 +123,20 @@ settings.getDefaultRoomHeading = function(item) { return titleCase(lang.addDefin
 I would strongly advise deciding on a format earlier in the game creation process and ensuring all your room names conform to it.
 
 
+### The "owner"
+
+You can give an item an owner attribute, set to the name of another item. Quest will prepend the possessive adjective ("your", "his", etc) if the owner is the player, or the the possessive form of the alias (eg "Mary's") if not the player. You can change the owner, and indeed who the player is, during play.
+
+Setting the owner to an item that has this ite as the owner will cause a loop that will crash your game. I recommend only ever making NPCs and the player owners, and not setting any of them to have owners.
+
+
 ### Changing the Alias and Related
 
 _You should never change an object's "name" attribute._
 
-The alias should not be changed during play, as there are things set from it in the background that the parser uses. You can change whenever you like, but you should use the "setAlias" function to ensure other attributes relating to the parser are set correctly. 
+The "alias" attribute should not be set directly during play, as there are things set from it in the background that the parser uses. You can, however, change it whenever you like using the "setAlias" function; this will ensure other attributes relating to the parser are set correctly. 
 
-This example gives the mysterious man a new alias once his name is known. You can add a second parameter, a dictionary, where you can also set "listAlias", "pluralAlias" and "properNoun", as required (Quest will guess values for these based on the new alias if you choose not to).
+This example gives the mysterious man a new alias once his name is known. You can add a second parameter, a dictionary, where you can also set "listAlias", "pluralAlias" and "properNoun", as required - Quest will guess values for these based on the new alias if you choose not to.
 
 ```javascript
 w.mysterious_man.setAlias("Kyle")
