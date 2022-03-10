@@ -131,44 +131,37 @@ settings.funcForDynamicConv = 'showMenuDiag'
 ```
 
 
-### Save and Load
+### Meta-commads
 
-How will the user indicate she wishes to save or load the game?
+How will the user indicate she wishes to save or load the game? Or toggle dark mode?
 
-A relatively simple approach is a save button, and then, when the game starts, have it check if there is a saved game, and if there is, ask the user if she wants to load it.
-
-This code will do the loading part.
+A relatively simple approach is to add a tool bar. The code below will give you the score on the left, the game title and room in the middle, and a set of buttons on the right.
 
 ```javascript
-settings.saveGameName = 'savegame'
-settings.setup = function() {
-  if (!saveLoad.testExistsGame(settings.saveGameName)) return
-  
-  showMenuDiag({
-    title:'Load saved game?', 
-    text:'I cannot help noticing you have a game saved. Would you like to load your saved game, rather than start again?'
-  }, ['Yes, load the saved game', 'No, start again'], function(result) {
-  log('here')
-    if (result === 'Yes, load the saved game') {
-      saveLoad.loadGame(settings.saveGameName)
-    }
-  }, 'alert-dialog');  
-}
+settings.toolbar = [
+  {content:function() { return 'Score: ' + player.achievements.length + '/50' }},
+  {content:function() { return settings.title + ': <i>' + currentLocation.headingAlias +'</i>'}},
+  {
+    buttons:[
+      { title: "Undo", icon: "fa-backward", cmd: "undo" },
+      { title: "About", icon: "fa-info", cmd: "about" },
+      { title: "Dark mode", icon: "fa-moon", cmd: "dark" },
+      { title: "Save", icon: "fa-save", cmd: "save game" },
+      { title: "Load", icon: "fa-download", cmd: "load game" },
+    ],
+  }
+]
 ```
 
-How you do the save button depends on where you want it, but for a button in the toolbar, it might look like this:
+Each button has a title - the tooltip the user will see if she hovers over it - an icon and a command. Note that SAVE/LOAD gives the save game a name "game", so only one save is stored at a time. This is a bit limited for the user, but much easier for us!
+
+Add this line, and an extra button will appear allowing the user to toggle the text input in "dev" and "beta" mode. This can be useful to allow testers to add comments to the transcript, for example.
 
 ```javascript
-settings.toolbar = {
-  content:function() { return 'Hitpoints: ' + game.player.hitpoints },
-  roomdisplay: true,
-  buttons:[
-    { title: "About", icon: "fa-info", cmd: "about" },
-    { title: "Dark mode", icon: "fa-moon", cmd: "dark" },
-    { title: "Save", icon: "fa-save", cmd: "save " + settings.saveGameName + " ow" },
-  ],
-}
+if (settings.playMode !== "play") settings.toolbar[2].buttons.unshift({ title: "Toggle text input", icon: "fa-pen", cmd: "text" })
 ```
+
+
 
 ### Indicating new text
 
