@@ -146,14 +146,16 @@ settings.toolbar = [
       { title: "Undo", icon: "fa-backward", cmd: "undo" },
       { title: "About", icon: "fa-info", cmd: "about" },
       { title: "Dark mode", icon: "fa-moon", cmd: "dark" },
-      { title: "Save", icon: "fa-save", cmd: "save game" },
+      { title: "Save", icon: "fa-save", cmd: "save game ow" },
       { title: "Load", icon: "fa-download", cmd: "load game" },
     ],
   }
 ]
 ```
 
-Each button has a title - the tooltip the user will see if she hovers over it - an icon and a command. Note that SAVE/LOAD gives the save game a name "game", so only one save is stored at a time. This is a bit limited for the user, but much easier for us!
+Each button has a title - the tooltip the user will see if she hovers over it - an icon and a command.
+
+Note that SAVE/LOAD gives the save game a name "game", so only one save is stored at a time. This is a bit limited for the user, but much easier for us! However, it is worth warning the player in the HELP that saving the game will overwrite the old save.
 
 Add this line, and an extra button will appear allowing the user to toggle the text input in "dev" and "beta" mode. This can be useful to allow testers to add comments to the transcript, for example.
 
