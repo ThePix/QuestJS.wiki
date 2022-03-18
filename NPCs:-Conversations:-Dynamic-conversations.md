@@ -99,6 +99,33 @@ Again, you could put that in its own function if you use it a lot.
 const meteorologist = function(loc) { return loc === game.player.meteorologist }
 ```
 
+If you have an NPC who can follow the player, you could use this to control the topics asking the NPC to follow or not. Note that both are there from the start, and both set not to be hidden after use. Whether visible is determined in the "belongs_to" attribute.
+
+```javascript
+createItem("robot_follow_me", TOPIC(true), {
+  alias:"Follow me",
+  hideAfter:false,
+  belongsTo:function(loc) { return loc === "robot" && !w.robot.leaderName },
+  script:function() {
+    msg("'Follow me,' you say to the robot.")
+    msg("'Yes, sir.'")
+    w.robot.setLeader(player)
+  },  
+})
+
+createItem("robot_stop_following", TOPIC(true), {
+  alias:"Stop following me",
+  hideAfter:false,
+  belongsTo:function(loc) { return loc === "robot" && w.robot.leaderName },
+  script:function() {
+    msg("'Stop following me,' you say to the robot.")
+    msg("'Yes, sir.'")
+    w.robot.setLeader()
+  },
+})
+```
+
+
 #### Life cycle
 
 Generally a topic not available at the start, the player does something - perhaps using another topic - and it becomes available. Later the player uses the topic, and it is no longer available. This is the topic's life cycle, and behind the scenes is controlled by two attributes. The topic is available when "showTopic" is `true` and "hideTopic" is `false`.
