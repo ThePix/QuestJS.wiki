@@ -132,7 +132,7 @@ Generally a topic not available at the start, the player does something - perhap
 
 Why two? Because it is useful to differentiate between hidden before showing, and hidden after showing.
 
-Stage|showTopic|HideTopic
+Stage|showTopic|hideTopic
 ---|---|---
 Before|false|false
 Available|true|false
@@ -329,3 +329,22 @@ What if the player can talk to something that is not an NPC, such as a magic pai
 ```
 
 For more complex items you may need to handle display verbs differently - see [here](https://github.com/ThePix/QuestJS/wiki/Display-Verbs).
+
+## Resetting topics
+
+Occasionally you want to reset topics so the player can ask them again. Perhaps he can rewind time or something. It is not going to be something that crops up much, so there is no built in facility, but it is easy enough to do.
+
+The first thing to do is give all that topics that need to be reset an attribute that flags them as such. I am going to call it "resettingTopic". All those that will be visible straightway also need to have an attribute to flag that, say "showFromStart". Both should be set to `true`.
+
+I your code, you go thrugh every object in the game, looking for those with "resettingTopic" set to `true`, and for those objects, set "showTopic" and "hideTopic" appropriately.
+
+```JavaScript
+    for (const key in w) {
+      if (w[key].resettingTopic) {
+        w[key].showTopic = w[key].showFromStart
+        w[key].hideTopic = false
+      }
+    }
+```
+
+If it is all the topics for a certain character, you could check for that instead of using "resettingTopic".
