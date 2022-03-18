@@ -272,7 +272,7 @@ Alternatively, you can select from a list. In this example, which is effectively
   msg("Kyle is {select:Kyle:colours:colour}.")
 ```
 
-Note that both attributes must be on the same object.
+Note that both attributes must be on the same object. Also note that the order is reversed! Previously it was the state-tracking attribute, followed by the options, now it is the options (or the name of the attribute for them), followed by the state-tracking attribute. The reason for this is that it makes it easier for Quest to work out what is happening. It checks if the first bit is an array, and decided what to do from there.
 
 This version is probably better for longer descriptions, and for where the same list is used in different places. This example shows how you can have an object's description change when its state changes.
 
