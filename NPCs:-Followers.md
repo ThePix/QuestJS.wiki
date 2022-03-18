@@ -9,6 +9,8 @@ The player can ask an NPC to follow her with [NPC], FOLLOW ME or TELL [NPC] TO F
 
 You can use "getAgreement" or "getAgreementFollow" to have the NPC decide whether or not to follow the player; this is discussed more [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands).
 
+If you are using dynamic conversations, there are some example topics on [that page](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations#who-it-belongs-to).
+
 
 ### Handling in code
 
