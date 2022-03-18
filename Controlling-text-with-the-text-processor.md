@@ -315,6 +315,22 @@ createRoom("street" {
 }
 ```
 
+Note that Quest will object if the attribute tracking the text to use ("state" in the example above is missing for "select", as it will assume this is a bug. It will not object for "cycle"; it will create the attribute and set it to zero, as this is usually what you meant to do anyway. The above example could therefore be done like this:
+
+```javascript
+createRoom("street" {
+  descs:[
+    "A {random:red:black:blue} car is passing by.",
+    "You hear a dog bark.",
+    "It seems pretty quiet...",
+  ],
+  examine:"You are stood in the street outside your house. {cycleWrap:street:descs:state}",
+}
+```
+
+You could even check the value of `w.street.state` elsewhere, but be aware that it will not exist until the text is used.
+
+
 ### roomSet
 
 You can create a set of rooms using the [ROOM_SET](https://github.com/ThePix/QuestJS/wiki/Template:-ROOM_SET) template. This directive will then print text according to the order the rooms in the set are entered.
