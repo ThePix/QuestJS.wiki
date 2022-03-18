@@ -14,7 +14,7 @@ const walkthroughs = {
 }
 ```
 
-To use the walk-through, go into the game, and type WT <name>. In the above example, that would be WT A (do not use numbers, either digits or words, the parser may get confused).
+To use the walk-through, go into the game, and type WT <name>. In the above example, that would be WT A (do not use numbers, either letters or words, the parser may get confused).
 
 
 ### Handling menu choices
@@ -40,7 +40,7 @@ To record a set of commands, use the transcript system.
 
 Start recording with SCRIPT ON, and stop with SCRIPT OFF. To see the transcript, do SCRIPT WALK; the code will appear in a new tab. Copy-and-paste into your code, and modify as required (it defaults to "recorded" as a name).
 
-Note that unlike the normal transcript, the walk-though transcript is reset by SCRIPT ON, is not affected by TRANSCRIPT CLEAR and is not saved to localStorage, so will be lost when you reload the page or navigate elsewhere.
+Note that unlike the normal transcript, the walk-though transcript is reset by SCRIPT ON, is not affected by TRANSCRIPT CLEAR and is not saved to localStorage, so will be lost when you reload the page or navigate elsewhere. Commands that start SCRIPT or TRANSCRIPT are not recorded (they can cause your walkthrough to act strangely); this is controlled through `lang.noWalkthroughRegex`, which you could modify to ignore other commands (or for other languages).
 
 If you have disabled the command line, use these commands in the developer console:
 
