@@ -251,7 +251,7 @@ createItem("ball", TAKEABLE(), {
 ```
 
 
-### select
+### select and cycle
 
 You can use "select" to pick from a list in the directive itself - kind of like "random", but using an attribute to select a specific value. In this example, the "colour" attribute of the item is used to pick a value. In this case green will get displayed.
 
@@ -299,6 +299,21 @@ selectWrap|Repeated cycles through the list
 selectStart|Returns the first string
 selectEnd|Returns the last string
 
+The "cycle" directive works exactly the same as "select", except that after each use the value is incremented. While "select" is excellent for making your descriptions match the game state, cycle is great for adding variety; you can use it in a room description for a location the player will see often, and quest will change the description by going through each possibility.
+
+As with "select", there are four variations. This example uses "cycleWrap", so after it gets to the end of the list, it just repeats. Note that the first option has another text processor directive in it for more variation.
+
+```javascript
+createRoom("street" {
+  state:0,
+  descs:[
+    "A {random:red:black:blue} car is passing by.",
+    "You hear a dog bark.",
+    "It seems pretty quiet...",
+  ],
+  examine:"You are stood in the street outside your house. {cycleWrap:street:descs:state}",
+}
+```
 
 ### roomSet
 
