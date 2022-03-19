@@ -86,6 +86,10 @@ Used by several other functions, so this applies to them too. You can use _run_ 
 
 _setItemAtt:_ Sets one attribute on the given item, it will guess if Boolean, integer or string. The first value is the item name, the second the attribute name, the third the value. The rest are passed to _text_.
 
+_moveItem:_ Moves the given item to the location. The first value is the item name, the second the location name. The rest are passed to _text_.  If the location is "player", it will be the player is in whatever the name of the player object. Use "_" to have the item go nowhere (`loc = false`).
+
+**Waiting...**
+
 _wait:_ Do nothing for one turn. Or give it a number, to wait that many turns.
 
 _waitFor:_  If the first value is a function attribute of the NPC, then the function is called - the other values are passed to that function. If the function returns `true`, this will be removed from the agenda, otherwise it will stay there to be called again next turn.
@@ -96,23 +100,25 @@ _waitWhile and waitUntil:_ The first value should be the name of an object, or "
 
 _waitForNow, waitWhileNow and waitUntilNow:_ These are the same as `waitFor` , `waitWhile` and `waitUntil` except that the next agenda item will run on the same turn that the condition is met, rather than the next turn.
 
+**Groups**
+
 _joinedBy:_ The first value should be the name of an NPC. The named NPC will become a follower of this NPC. The other values are passed to _text_.
 
 _joining:_ The first value should be the name of an NPC. The this NPC will become a follower of the named NPC. The other values are passed to _text_.
 
 _disband:_ All followers of this NPC stop being followers. All the values are passed to _text_.
 
-_moveItem:_ Moves the given item to the location. The first value is the item name, the second the location name. The rest are passed to _text_.  If the location is "player", it will be the player is in whatever the name of the player object. Use "_" to have the item go nowhere (`loc = false`).
+**Moving**
 
-_moveTo:_ Moves this NPC to the location, as long as there is an exit (you will get an error if not). A message will be printed in the player is at the origin of destination. The other values are passed to _text_.
+_moveTo:_ Moves this NPC to the location, as long as there is an exit (you will get an error if not). A message will be printed if the player is at the origin or destination. The other values are passed to _text_.
 
-_jumpTo:_ Moves this NPC directly to the location (i.e., it will take one turn to get there no matter the distance or even whether there are connecting rooms). No messages will be printed, and no reactions will trigger - all it does is set the "loc" attribute. The other values are passed to _text_.
+_jumpTo:_ Moves this NPC directly to the location (i.e., it will take one turn to get there no matter the distance or even when there are no connecting rooms). No messages will be printed, and no reactions will trigger - all it does is set the "loc" attribute. The other values are passed to _text_.
 
-If the location is "player", it will be to the room the player is in whatever the name of the player object. Use "_" to have the NPC go nowhere (`loc = false`).
+If the location is "player", it will be to the room the player is in whatever the name of the player object. Use "_" to have the NPC go nowhere (`loc = undefined`).
 
-_patrol:_ Moves this NPC on a patrol route. Each value should be a room on that route, and the NPC will jump from one to the next in a single turn using the _moveTo_ action (so the same rules apply). The NPC will continue to patrol indefinitely. To temporarily stop the NPC patrolling you can send his "suspended" attribute to true. To permanently stop it, and allow the next item in the agenda to be used, remove this from the agenda array: `npc.agenda.shift()`.
+_patrol:_ Moves this NPC on a patrol route. Each value should be a room on that route, and the NPC will jump from one to the next in a single turn using the _moveTo_ action - so the same rules apply. The NPC will continue to patrol indefinitely. To temporarily stop the NPC patrolling you can send his "suspended" attribute to true. To permanently stop it, and allow the next item in the agenda to be used, remove this from the agenda array: `npc.agenda.shift()`.
 
-_walkRandom:_ Moves this NPC to a random connected location (i.e., a location connected to its current location via an exit that is neither hidden nor locked). A message will be printed in the player is at the origin of destination. This will repeat indefinitely. If there are no available exits, then the other values are passed to _text_, and this action will terminate (the NPC will move on to the next action on the agenda).
+_walkRandom:_ Moves this NPC to a random connected location (i.e., a location connected to its current location via an exit that is neither hidden nor locked). A message will be printed in the player is at the origin or destination. This will repeat indefinitely. If there are no available exits, then the other values are passed to _text_, and this action will terminate (the NPC will move on to the next action on the agenda).
 
 _walkTo:_  Move to the given location, using available, unlocked exits, one room per turn, then print the rest of the array as text. Use "player" to go to the room the player is in (if the player moves, the NPC will head to the new position, but will be omniscient!). Use an item (i.e., an object not flagged as a room) to have the NPC move to the room containing the item. This may be repeated any number of turns until the NPC reaches the destination. An error will be thrown if the destination is not reachable.
 
