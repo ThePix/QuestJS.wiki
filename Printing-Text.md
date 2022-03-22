@@ -56,6 +56,19 @@ If "char" is set to an object with the alias "shoes", the player will see "The s
 For more on how you can use that, see [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor).
 
 
+#### CSS class
+
+To add a certain CSS class to the entire text, add that as a string as a third parameter. If you are not using text processor paramters, just use an empty dictionary as the second parameter.
+
+```
+msg('string to show', {}, 'cssClassUsed')
+```
+
+If you want to use multiple classes they can be included in the string, separated by spaces.
+
+There is more on CSS [here](https://github.com/ThePix/QuestJS/wiki/CSS). If you want just a section of text to have a CSS class, use the [text processor](https://github.com/ThePix/QuestJS/wiki/Styling-with-the-text-processor#class).
+
+
 ## Different HTML Options
 
 Everything you see on a web page is contained in HTML elements. Different types of elements display in their own way, and Quest has various functions to use them.  These all take an optional "params" parameter, just as `msg` does. During testing, these are neither printed or saved.
