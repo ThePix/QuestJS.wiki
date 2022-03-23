@@ -36,6 +36,7 @@ clear|n|n|y|Empty the `#output` element
 ambient|n|n|n|Stop all current sounds, start name, looping
 sound|n|n|n|Start name
 effect|n|n|n|Calls its own `effect` function attribute, with itself as parameter
+func|n|n|?|Call the "func" attribute as a function; will go to next if the function returns `true`
 
 Usually after one item is printed, it calls `io.outputFromQueue` (noted under the "next" column in the table). However, if an action sets `io.outputSuspended` this will cause `io.outputFromQueue` to terminate before doing anything. Thus, if the author has some text printed, then a pause, then more text, as each line of text is printed, it calls `io.outputFromQueue`. When it gets to the pause, however, it does not, instead setting up a time out. The timeout then calls `io.forceOutputFromQueue`, which unsets `io.outputSuspended` before calling `io.outputFromQueue` and the rest of the text is printed.
 
