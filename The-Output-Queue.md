@@ -1,22 +1,22 @@
 Deciding when something should get written to the screen is not trivial. The author might want a pause of so many seconds or have the player click to continue. There are text effects that take time to complete. Sounds may need to be coordinated with that too. To handle all this, Quest 6 uses a queue. When the game determines something is to be written it gets added to the end of the queue. Meanwhile, Quest is pulling items from the start of the queue as required to show on the screen.
 
-The `io.addToOutputQueue(data)` function is used to add an item to the queue (ususually via `_msg`), while `io.outputFromQueue` takes the next item, and handles it; if it is ytext, it is passed to `io.print`. The queue itself is `io.outputQueue`, and the system uses `io.outputSuspended` to flag that output should be temporarily stopped.
+The `io.addToOutputQueue(data)` function is used to add an item to the queue (usually via `_msg`), while `io.outputFromQueue` takes the next item, and handles it; if it is text, it is passed to `io.print`. The queue itself is `io.outputQueue`, and the system uses `io.outputSuspended` to flag that output should be temporarily stopped.
 
-The `errormsg` and `debugmsg` bypass the queue, and directly use `io.print`.
+The `errormsg` and `debugmsg` functions bypass the queue, and directly use `io.print`, as the issue may be in the queue.
 
 The items are dictionaries with various attributes:
 
 ```
-action:     What to do, should be one of those listed below
+action:     What to do, should be one of those listed later
 cssClass:   The CSS class, defaults to "default-" plus the tag (eg "default-h2")
 delay:      How long to wait for, in seconds (only used for delay)
-destination:An image can be sent to the named element rather than the normal output
+destination:An image can be sent to the named HTML element rather than the normal output
 id:         A unique sequential number assigned by Quest - do not set this yourself
 height:     Used by images
 name:       Name of the audio element to play (only for sound and ambient)
 onclick:    Text to give to the element's "onclick" attribute.
 printBlank: Print even if there is no content (only for output)
-src:        As ususual for HTML images
+src:        As usual for HTML images
 tag:        HTML tag name to use for this element, defaults to "p"
 text:       The actual text
 volume:     How loud to play the sound (only for ambient)
