@@ -135,6 +135,12 @@ createRoom("kitchen", {
 })
 ```
 
+### msgNPC
+
+For more control, give your exit a "msgNPC" attribute. This should be a function, with the NPC as a character. It will be up to you to decide how to deal with different NPCs and to take account of where the player is.
+
+### movingMsg
+
 If you are coding your own exit, you can use the "movingMsg" function to handle when these are used. If will sort out whether this is the player or not, and whether the user needs to be told. You can see it is action here:
 
 ```
