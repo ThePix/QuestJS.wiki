@@ -46,9 +46,11 @@ char.moveChar(new Exit('interdimensional_rift', {dir:'west', origin:w[char.loc]}
 
 ### `movingMsg(exit)`
 
-Call this together with "moveChar" to tell the user the character is moving. Quest will work out if the player should be able to see it, and report accordingly.
+This is a function on the NPC; you can give the NPC a custom function to give it specific messages when it moves.
 
-This is generally best called the move, so reactions to the move are reported after it happened.
+You should call this before you use "moveChar" in your own code to ensure the user is told the character is moving. Quest will work out if the player should be able to see it, and report accordingly.
+
+This is generally best called before the move, so reactions to the move are reported after it happened.
 
 Generally not used for the player character - you can just use a standard `msg` command.
 
