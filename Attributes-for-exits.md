@@ -92,7 +92,7 @@ The `util.defaultSimpleExitUse` function expects the exit as the second paramete
   }}),
 ```
 
-This example tests a condition. If false, it again creates am exit on the fly, but this time starting from scratch, as we want to add a message.
+This example tests a condition. If false, it again creates an exit on the fly, but this time starting from scratch, as we want to add a message.
 
 ```javascript
   in:new Exit('lift', {
@@ -100,7 +100,7 @@ This example tests a condition. If false, it again creates am exit on the fly, b
     msg:'She steps into the lift.',
     simpleUse:function(char) {
       if (w.lift.getTransitDestLocation() !== this.origin) {
-        return util.defaultSimpleExitUse(char, new Exit('lift_shaft', {origin:this.origin, dir:this.dir, msg:"She heads through the doorway."})
+        return util.defaultSimpleExitUse(char, new Exit('lift_shaft', {origin:this.origin, dir:this.dir, msg:"She heads through the doorway."}))
       }
       return util.defaultSimpleExitUse(char, this)
     },
@@ -117,7 +117,7 @@ Used when the player uses the exit (if the default `use` script is used, or your
 
 ### `npcLeaveMsg` and `npcEnterMsg`
 
-These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current room, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a parameter. Quest will only call the functions once it has determined they are applicable, so no need to test.
+These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current room, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a parameter. Quest will only call the functions once it has determined they are applicable (the player can see the NPC leaving the current room, or entering it), so no need to test.
 
 ```
 createRoom("kitchen", {
