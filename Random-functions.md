@@ -26,6 +26,8 @@ Returns a random number based on the standard RPG dice notation. For example "2d
 * You can also specify unusual dice, i.e., not a sequence from one to n, by separating each value with a colon, so "d1:5:6" rolls a three sided die, with 1, 5 and 6 on the sides. For exploding dice, you must specify the number to be qualify, so "3d1:5:6e6" is okay, but "3d1:5:6e" is not.
 * It will cope with any number of parts, so "-19+2d1:5:6-d4" will be fine.
 * It is not case sensitive.
+* The rolls for the last call of `random.dice` are stored in `random.diceLog`.
+
 
 ### random.prime(number or array)
 
