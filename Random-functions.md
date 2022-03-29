@@ -18,7 +18,14 @@ Returns the given array, in random order using the Fisher-Yates algorithm.
 
 ### random.dice(dice)
 
-Returns a random number based on the standard RPG dice notation. For example "2d6+3" means roll two six sided dice and add three. Returns the number if sent a number. It can cope with complex strings such as "2d8-3d6". You can also specify unusual dice, i.e., not a sequence from one to n, by separating each value with a colon, so "d1:5:6" rolls a three sided die, with 1, 5 and 6 on the sides. It will cope with any number of parts, so "-19+2d1:5:6-d4" will be fine.
+Returns a random number based on the standard RPG dice notation. For example "2d6+3" means roll two six sided dice and add three. Returns the number if sent a number. 
+
+* It can cope with complex strings such as "2d8-3d6".
+* You can take the highest or lowest dice; for example 3d6h2 will roll three six-sided dice, and just use the highest 2, while 3D6L will use the lowest one.
+* You can "explode" dice; 3d6e will roll again for every 6, and 3d6e5 will roll again for every 5 and over. Note that rolling high on your bonus dice will allow a further roll, so potentially exploding dice can give very high numbers!
+* You can also specify unusual dice, i.e., not a sequence from one to n, by separating each value with a colon, so "d1:5:6" rolls a three sided die, with 1, 5 and 6 on the sides. For exploding dice, you must specify the number to be qualify, so "3d1:5:6e6" is okay, but "3d1:5:6e" is not.
+* It will cope with any number of parts, so "-19+2d1:5:6-d4" will be fine.
+* It is not case sensitive.
 
 ### random.prime(number or array)
 
