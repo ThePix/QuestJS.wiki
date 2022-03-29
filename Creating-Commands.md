@@ -175,7 +175,7 @@ You can specify which attribute the command should use with the "attName" attrib
 
 If the attribute is a string, it will be printed. If it is a function, the function will be called.
 
-Here is the "Look at" command. The "attName" attribute is set to "examine", so if the player tries to examine an object, the object's "examine" attribute will be used (we cannot use "look at" as it has a space in it).
+Here is the "Look at" command. The "attName" attribute is set to "examine", so if the player tries to examine an object, the object's "examine" attribute will be used (we cannot use "look at" for the attribute name as it has a space in it).
 
 ```javascript
   new Cmd('Look at', {
