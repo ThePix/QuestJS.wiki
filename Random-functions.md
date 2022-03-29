@@ -29,6 +29,7 @@ Returns a random number based on the standard RPG dice notation. For example "2d
 * It will cope with any number of parts, so "-19+2d1:5:6-d4" will be fine.
 * The rolls for the last call of `random.dice` are stored in `random.diceLog`.
 
+If you want to do a range of numbers that do not start from zero, add or subtract the result. For example, if you want to roll from -1 to 1, do "d3-2".
 
 ### random.prime(number or array)
 
