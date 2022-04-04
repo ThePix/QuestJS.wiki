@@ -6,24 +6,20 @@ A Quest 6 game is essentially just a web page, and like all web pages you can us
 
 ### Files
 
-CSS information can put in various places, but in most instances it is best done in a file. In fact, Quest uses several files to set up the view, the most important being assets/css/default.css.
+CSS information can put in various places, but in most instances it is best done in a file. In fact, Quest uses several files to set up the view. the first is assets/css/default.css, which sets all the default values.
 
-You can choose to add a built-in theme. Currently there are only two, "sans-serif" is the default, and "serif" is the alternative. Both set the fonts to something fairly plain and hopefully easy to read. You will see this already in your settings.js file.
+The second is the built-in theme. Currently there are only two, "sans-serif" is the default, and "serif" is the alternative. Both set the fonts to something fairly plain and hopefully easy to read. You will see this already in your settings.js file.
 
 ```javascript
 settings.themes = ['sans-serif']
 ```
 
-You can put your own CSS files in here too, and add them to the list. You will probably want to add them to the end so they take priority. Alternatively you may prefer to add a CSS file to the game folder with the .js files - this may be more convenient if you have several games under development with different styles. The name of the file must end with .css, but otherwise you can call it what you like. In this example, there is "general_styles.css" in the assets/css folder, and "game_styles.css" in the second in the game folder.
+The third is game/style.css. Generally this is the file you should be editing. As this is applied last, settings here will over-ride other settings. By default it is empty.
 
-```javascript
-settings.themes = ['sans-serif', 'general_styles']
-settings.styleFile = 'game_styles'
-```
 
 ### Working with CSS
 
-The best way to use CSS with Quest 6 is to make a few changes at a time, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected. It will show you the hierarchy of elements at the top or left, and if you click on one, the rules governing is style will appear at the bottom or right, and you can see if you rule is there and what might over-riding it.
+The best way to use CSS with Quest 6 is to make a few changes at a time in game/style.css, then view it in your game (click reload/refresh to see changes). If you open the "developer tools" window with F12 and go to the "Elements" tab, you can get a better idea of what is happening if it does not look as you expected. It will show you the hierarchy of elements at the top or left, and if you click on one, the rules governing is style will appear at the bottom or right, and you can see if you rule is there and what might over-riding it.
 
 This example sets two fonts, one for titles and the side panes, the other for text. It then sets the background colour for the individual side panes.
 
@@ -49,7 +45,7 @@ body {
 
 Users with some visual impairment may find it easier to see light text on a dark background, and Quest 6 offers the DARK command to handle that. However we do need to setup the CSS accordingly.
 
-The way dark mode works is that an additional set of CSS instructions gets added, a class called ".dark-body". Each CSS element that changes the colour needs to also have a dark mode version. The above CSS might look like this:
+The way dark mode works is that an additional set of CSS instructions gets added, a class called ".dark-body". Each CSS element that changes the colour needs to also have a dark mode version. The above CSS would be better like this:
 
 ```css
 @import url('https://fonts.googleapis.com/css2?family=Ranchers&display=swap');
@@ -80,7 +76,7 @@ In normal mode the text is black, when the ".dark-body" is added, that overrides
 
 ### Making old text more obvious
 
-If some commands can produce a lot of text, you might want to signal to the player where it starts. You can use CSS to do that, as Quest will ad the "old-text" class to all the previous text. This example will make the old text grey (if you choose to change the colour, do test in dark mode).
+If some commands can produce a lot of text, you might want to signal to the player where it starts. You can use CSS to do that, as Quest will add the "old-text" class to all the previous text. This example will make the old text grey (if you choose to change the colour, do test in dark mode).
 
 ```css
 .old-text {
