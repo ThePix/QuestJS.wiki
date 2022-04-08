@@ -128,9 +128,9 @@ If you want to check if something has been examined, you can use the fact that J
 
 ### Extended Scope
 
-At the start of each turn, Quest will determine what is in scope - anything the player can see or reach. When a command is checked, Quest will use this reduced list of items to check against. Occasionally you want to look further a field. To tell Quest to do that, set "extendedScope" to `true`.
+At the start of each turn, Quest will determine what is in scope - anything the player can see or reach, plus the current room. When a command is checked, Quest will use this reduced list of items to check against. Occasionally you want to look further afield. To tell Quest to do that, set "extendedScope" to `true`.
 
-The MAKE command requires the user to reference an item that does not exist yet. If the user types MAKE HAT, then presumably the hat is not present. We need to tell Quest to look outside the normal scope when searching for this object.
+For example, the MAKE command requires the user to reference an item that does not exist yet. If the user types MAKE HAT, then presumably the hat is not present. We need to tell Quest to look outside the normal scope when searching for this object.
 
 ```javascript
   new Cmd('Make', {
@@ -147,13 +147,13 @@ The MAKE command requires the user to reference an item that does not exist yet.
 
 ### The "matchItems" function
 
-In a sense this function is the heart of the parser - when the player enters a command, the parser goes through every command and runs this function, allowing the command to decide how good a match it is to the text. The command that gives the highest score is selected. As part of the process, it will also attempt to match objects to the command (if there is a decent match; otherwise it will not bother).
+In a sense this function is the heart of the parser - when the player enters a command, the parser goes through every command and runs this function, allowing the command itself to decide how good a match it is to the text. The command that gives the highest score is selected. As part of the process, it will also attempt to match objects to the command (if there is a decent match; otherwise it will not bother).
 
 This function is automatically added to all your commands, but it is just possible you will want to write your own. As an example, the GIVE command uses this to allow GIVE MAN BOOTS.
 
 The function is passed the normalised string as a parameter, but is also passed the text the user types as a second parameter in case you ever want to use that.
 
-It creates a dictionary attribute for the command called "tmp" that will exist only for the duration of the command. This will hold the results of the matching process.
+It creates a dictionary attribute for the command called "tmp" that will exist only for the this turn. This will hold the results of the matching process.
 
 * objectTexts - the matched object names from the player input
 * objects - the matched objects (lists of lists ready to be disambiguated)
@@ -171,7 +171,7 @@ In the first place, this uses the _test function to decide if the regular expres
 
 ### Anti-regexes
 
-You can give a command an array of regular expressions that it must not match.
+You can give a command an array of regular expressions that it must _not_ match.
 
 The only use-case I have so far is with GIVE where we want to match GIVE MAN BOOTS, but not GIVE BOOTS TO MAN (which is handled by the GIVE TO command).
 
