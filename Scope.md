@@ -12,6 +12,11 @@ My first attempt at this involved iterating through every object, and for each o
 
 You can call `game.update()` to ensure scope is up-to-date after moving the player or an item, changing lighting, opening/closing, etc. if this is going to be an issue. This is called at the end of each turn anyway to ensure the side pane is right; you would only need to call it yourself if you are modifying the world and then have some further processing to do.
 
+### world.scope
+
+Items that are in scope will be in the list `world.scope` which is re-built when a snapshot is taken. This will include the room itself.
+
+By default, commands are restricted to items in `world.scope`, but you can change that for a specific command (see [here](https://github.com/ThePix/QuestJS/wiki/More-on-commands#extended-scope).
 
 ### Methods on items
 
