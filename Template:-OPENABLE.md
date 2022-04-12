@@ -10,12 +10,8 @@ createItem("secret_door", OPENABLE(false), {
   loc:"lab",
   scenery:true,
   examine:'The door blends perfectly with the wall.',
-  openMsg:function(isMultiple, char) {
-    msg(prefix(this, isMultiple) + "The door silently opens.");
-  },
-  closeMsg:function(isMultiple, char) {
-    msg(prefix(this, isMultiple) + "The door silently closes, and is hardly noticeable.");
-  },
+  msgOpen:"The door silently opens.",
+  msgClose:"The door silently closes, and is hardly noticeable.",
 });
 ```
 
