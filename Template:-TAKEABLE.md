@@ -1,12 +1,12 @@
-Use this template to allow the player to pick something up and drop it. Both use the moveToFrom function to do the work, which will call `onMove(toLoc, fromLoc)` if it exists.
+Use this template to allow the player to pick something up and drop it. Both use the moveToFrom function to do the work, which will call `afterMove(options)` if it exists and the move is successful.
 
 ```javascript
 createItem("old_newspaper", TAKEABLE(), {
   examine:'A newspaper from the eighties; yellow with age.',
   read:'You spend a few minutes reading about what happens on the day 14th June 1987 (or perhaps the day before).',
   loc:'basement',
-  onMove:function(toLoc, fromLoc) {
-    if (toLoc === game.player.name) msg("Great, now you are carrying an old newspaper...")
+  afterMove:function(options) {
+    if (options.toLoc === game.player.name) msg("Great, now you are carrying an old newspaper...")
   },
 })
 
@@ -63,12 +63,10 @@ Use "testDrop" and "testTake" to control whether the item can be dropped or pick
   }
 ```
 
-For custom take and drop messages, use "getTakeMsg" and "getDropMsg", which both take the character as a parameter, and should return a string. The string can use text processor directives with the parameters "char" and "item". For example:
+For custom take and drop messages, use "msgTake" and "msgDrop", strings that can use "char" and "item" as [text processor parameters](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor). For example:
 
 ```
-  getTakeMsg:function(char) {
-    return "{nv:char:take:true} {nm:item:the}."
-  },
+  msgTake:"{nv:char:take:true} {nm:item:the}.",
 ```
 
 
@@ -80,7 +78,7 @@ The TAKEABLE template is a function. If you want to add the template to a custom
 const TEAPOT = function() {
   const res = $.extend({}, TAKEABLE_DICTIONARY)
   res.teapot = true
-...
+  ...
   return res
 }
 ```
@@ -88,7 +86,7 @@ const TEAPOT = function() {
 
 ### Not takeable
 
-As an aside, if you have an item that cannot be picked up, but there is achance the player will try to do so, you can just give the item a "take" attribute.
+As an aside, if you have an item that cannot be picked up, but there is a chance the player will try to do so, you can just give the item a "take" attribute.
 
 ```javascript
 createItem("old_newspaper", {
