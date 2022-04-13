@@ -1,3 +1,5 @@
+Containers and surfaces are items that can hold other items. A box, sack or chest would be a container; items go inside it. A shelf or table could be a surface; items go on top of a surface.
+
 # CONTAINER
 
 The CONTAINER template should be sent a Boolean, indicating if it can be opened and closed. A container that can be opened defaults to starting closed. A container that cannot be opened and closed defaults to being open.
@@ -78,7 +80,7 @@ Containers and surfaces have a "testRecurision" function that will check for thi
 
 ### Takeable containers
 
-Note that _takeable_ containers must have a "loc" attribute so Quest can determine exactly what a character is carrying. If the container canot be picked up, this is not required, and you can use a custom "isAtLoc" function.
+Note that _takeable_ containers must have a "loc" attribute so Quest can determine exactly what a character is carrying. If the container cannot be picked up, this is not required, and you can use a custom "isAtLoc" function.
 
 
 ### Limiting
@@ -107,7 +109,6 @@ createItem('hatstand', SURFACE(), {
   scenery:true,
   testDropIn:function(options) {
     if (options.item !== w.floppy_hat) return falsemsg("You can only put hats on the hatstand - the clue is in the name.")
-
     return true
   },
 })
