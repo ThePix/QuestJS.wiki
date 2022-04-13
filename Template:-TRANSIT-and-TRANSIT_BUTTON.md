@@ -48,7 +48,7 @@ That is it, you now have a working lift. Of course, they are plenty of options y
 
 ### Checking and changing state
 
-Use the `getTransitDestLocation()` function of the transit location to get the name of the location the transit is current at, or use `getTransitDestButton()` to get the button object.
+Use the `getTransitDestLocation()` function of the transit location (e.g., the lift, `w.lift`) to get the name of the location the transit is current at (e.g., "dining_room" if it is on the ground floor), or use `getTransitDestButton()` to get the button object (e.g., `w.button_g`).
 
 Use `isTransitHere(char)` to determine if the transit is at the location the given character is at (defaults to the player if not given). Probably only useful if you are implementing a call button.
 
@@ -64,7 +64,7 @@ You can set a button to be locked (`locked:true`), and when the player tries to 
 
 Alternatively, give a button a "testTransitButton" function. If the button can be used, it should return `true`. otherwise it should print a message and return `false`.
 
-You can also give the transit itself a "testTransit" function that works like "testTransitButton", but applies to the entire system; useful if the player has to first get power to the lift or what.
+You can also give the transit itself a "testTransit" function that works like "testTransitButton", but applies to the entire system; useful if the player has to first get power to the lift or whatever.
 
 
 ### `transitDest` text processor directive
