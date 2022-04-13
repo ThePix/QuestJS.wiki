@@ -70,9 +70,9 @@ These can also be done with the text processor.
 
 ```
 "{nm:item:a:true}", {item:w.brick, brick_count:5}
-"{nm:item:a}", {item:w.brick, item_count:5}
-"{nm:item:a}", {item:w.brick, brick_count:1}
-"{nm:item:count}", {item:w.brick, brick_count:1}
+"{nm:item:a}", {item:w.brick, item_count:'infinity'}
+"{nm:item:a}", {item:w.brick, brick_count_loc:'lounge'}
+"{nm:item:count:true}", {item:w.brick, brick_count:1}
 ```
 
 
