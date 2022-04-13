@@ -8,7 +8,7 @@ The parser does some normalisation of the input text, and will then select the b
 
 Once it has a preferred command, it will "disambiguate" (ask the user to pick between items when the input text was ambiguous), and then run the "script" function attribute of that command, passing the list of items the command found earlier.
 
-Commands are held in a list `commands`, which is set up in lib\_commands.js, but authors can also add their own custom commands.
+Commands are held in a list `commands`, which is set up in lib/_commands.js, but authors can also add their own custom commands.
 
 The real work is therefore done in the commands when they assign a score and match items. This is done in a function called "matchItems", which is added automatically to every command without you doing anything. However, it does uses other attributes, "regex" and "objects", that you do need to set yourself.
 
