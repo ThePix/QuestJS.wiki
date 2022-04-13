@@ -60,7 +60,7 @@ For even more control, you can change the "getSellingPrice" and "getBuyingPrice"
 
 ### Services
 
-You can also offer a service at a shop in the same way. Just over-ride the "purchaseScript" function to do the service. This example allows the player to get his hair dyed orange.
+You can also offer a service at a shop in the same way - create an item that represents that service. Just over-ride the "purchaseScript" function to do the service. This example allows the player to get his hair dyed orange.
 
 ```
 createItem("hair_dyed_orange", MERCH(2000, ["hairstylist"]), {
