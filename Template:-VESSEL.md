@@ -1,4 +1,4 @@
-This is about how to handle liquids, but can also be used for powders like salt or sand, so the term "fluid" is generally used in the code. It is fairly basic system that assumes a vessel is either full of empty and all vessels are the same volume. It does not allow for mixing of liquids either. It would certainly be possible to extend it, if required, but you should think carefully if the complexity is worth it.
+This is about how to handle liquids, but can also be used for powders like salt or sand, so the term "fluid" is generally used in the code. It is fairly basic system that assumes a vessel is either full or empty and all vessels are the same volume. It does not allow for mixing of liquids either. It would certainly be possible to extend it, if required, but you should think carefully if the complexity is worth it.
 
 A "fluid" comes from a "source", can be placed in a "vessel", potentially transferred to another, and finally disposed of in a "sink". Thus there are four components to consider.
 
@@ -46,9 +46,7 @@ createItem("jug", TAKEABLE(), VESSEL(), {
 
 The "containedFluidName" attribute will contain the name of the liquid when the vessel is full.
 
-If the vessel has an "onFill" function, this will fire when the item is filled. Similarly, if it has an "onEmpty" function that will fire when it is emptied (after the sink function discussed later has fired). In either case it will get sent the fluid name, the character and the source or sink (which could be `undefined` for sink).
-
-You can also add a "testFillRestrictions" with the parameters character object  and fluid to control when the vessel can be filled (but not emptied). It should return `true` if the character can add that liquid, or give a message saying why and return `false` otherwise. You could use this to stop the player filling it with certain liquids, or only fill it when the hole is seal, for example.
+If the vessel has an "afterFill" function, this will fire when the item is filled. Similarly, if it has an "afterEmpty" function that will fire when it is emptied (after the sink function discussed later has fired). You can also add "testFill" and "testEmpty" attributes to restrict either action. These are discussed in more detail [here](https://github.com/ThePix/QuestJS/wiki/Restrictions,-Messages-and-Reactions).
 
 
 ### Sinks
