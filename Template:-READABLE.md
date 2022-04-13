@@ -57,7 +57,7 @@ createItem("book", TAKEABLE(), READABLE(true), {
 })
 ```
 
-The last example is a box. I want this to have the icon for a container, so I need that template to be after READABLE. The text is on the lid, and the player might do READ BOX or READ LID, so I have added a regex to allow the box to be referred to either way. Once the label has been read the box can be opened, and I have used the LOCKED_WITH template to do that.
+The last example is a box. I want this to have the icon for a container when listed in the item pane, so I need that template to be _after_ READABLE. The text is on the lid, and the player might do READ BOX or READ LID, so I have added a regex to allow the box to be referred to either way. Once the label has been read the box can be opened, and I have used the LOCKED_WITH template to do that.
 
 ```javascript
 createItem("box", READABLE(), CONTAINER(true), LOCKED_WITH([]), {
