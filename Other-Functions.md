@@ -58,19 +58,17 @@ You can use this to run a command as though it was typed by the user. It will ge
 
 ### printOrRun(char, item, attname, options)
 
-If the given attribute of the given item is a string it is printed, if it is a function it is called. Otherwise an error is generated.
+This function is designed to be used within a command. It is common for a command to relate to an item, and to access an attribute of that item, which might be a string or a function. For examine, the TAKE command accesses the "take" attribute of the item.
 
-This function is used by several commands as it allows an attribute to be a string or a function. Generally the `char` will be the player, but if the player is telling an NPC to do it, it will be the NPC.
+With this in mind, then, the function has these parameters:
 
+* char: the character doing the command; usually the player, but the player might ask an NPC to take the hat, for example
+* item: the item, obviously
+* attName: the name of the attribute
+* options: an optional dictionary of further parameters (the function will set "char" to the character and "item" to the item unless these are already set)
 
-If the attribute is a string:
+If the attribute is a string, the string is printed, using options as text processor parameters. If the attribute is a function, the function is called, using options as the only parameter.
 
-* If `options.multi` is `true`, the object name is prefixed
-* If the item also has an attibute called `[attname]Addendum`, then the latter will be appended
-
-If the attribute is a function:
-
-* These parameters will be sent: options.multi, char, options
 
 ### util.getObj(name)
 
