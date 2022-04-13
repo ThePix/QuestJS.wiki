@@ -128,12 +128,13 @@ In the example above, you will see that the second entry has an "attName". This 
 
 If you do not specify an "attName", Quest will use the name of the command, which is generally good enough. If you recall the CHARGE command from the tutorial, that would prioritise objects with a "charge" attribute - i.e., the torch - without us having to do anything.
 
-There are various options for an object thst determine how matching is to be done.
+There are various options for an object that determine how matching is to be done.
 
 * attName: Objects with this attribute are prioritised..
 * items: An array of names of items to be prioritised.
-* scope: Objects in this scope are prioritised. Also allows you to get Quest to look outside the normal scope.
+* scope: Objects in this scope are prioritised.
 * multiple: Allow multiple objects, eg GET ALL (this is pretty easy to implement, so worthwhile considering).
+* extendedScope: If set to `true` Quest will search the entire world to match objects, rather than the usual places (essentially the player and location)
 
 How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
 
@@ -152,7 +153,7 @@ There are two types of entries for the "objects" array; special and object. Here
     ]
 ```
 
-The special option tells the parser to handle this bit different. For "ignore", it just ignores it (and generally that is better done in the regular expression as before). For "text", it passes the text to the command unaltered. There is also a "fluid" option that checks the text matches a string in the `settings.fluids` array, and if so passes the text. You can add your own too, see [here](https://github.com/ThePix/QuestJS/wiki/More-on-commands#custom-parser-types).
+The special option tells the parser to handle this bit differently. For "ignore", it just ignores it (and generally that is better done in the regular expression as before). For "text", it passes the text to the command unaltered. There is also a "fluid" option that checks the text matches a string in the `settings.fluids` array, and if so passes the text. You can add your own too, see [here](https://github.com/ThePix/QuestJS/wiki/More-on-commands#custom-parser-types).
 
 
 
@@ -161,17 +162,17 @@ The special option tells the parser to handle this bit different. For "ignore", 
 
 I am using the Quest terminology of "scripts", that is not so common in JavaScript - despite the name!
 
-If a command is selected as matching the user's text, it's "script" attribute will be run. The default "script" attribute will hand responsibility for handling the command to the item (similar to how verbs work in Quest 5).
+If a command is selected as matching the user's text, its "script" attribute will be run. The default "script" attribute will hand responsibility for handling the command to the item (similar to how verbs work in Quest 5).
 
 ### Use an attribute of the items
 
-The simplest way to handle a command, then is to use an attribute of the items (see also the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)). A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item.
+The simplest way to handle a command, then, is to use an attribute of the items (see also the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)). A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item.
 
 Note that the parser will give higher priority to command-item matches where the item has the correct attribute.
 
 The value of this attribute can be a string or function, and can vary from item to item, even for the same command.
 
-You can specify which attribute the command should use with the "attName" attribute of the command; by default it will use the name of the command, in lower-case. If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
+You can specify which attribute the command should use with the "attName" attribute of the command; by default it will use the name of the command, in lower-case (in fact, it uses `verbify` to convert the command name to attribute name). If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
 
 If the attribute is a string, it will be printed. If it is a function, the function will be called.
 
@@ -247,7 +248,7 @@ createItem("knife", TAKEABLE(), {
 
 In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter. The "take" attribute is done in the TAKEABLE template.
 
-If the command allows multiple items, Quest will go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes. If this is part of a set of several items, Quest will pre-pend the item's name, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
+If the command allows multiple items, Quest will go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes - if this is part of a set of several items, Quest will prepend the item's name for you, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
 
 The two approaches are illustrated here:
 
@@ -274,18 +275,18 @@ If you are doing something a bit odd you may need to handle it in the "script" a
 
 **The 'objects' list of lists**
 
-It takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the user has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
+The script function takes a list of lists, and it is important to understand exactly what that will be. Let us go back to the earlier example, and suppose the user has typed PUT TEAPOT, HAT AND CUP IN CHEST. The command will be sent an array containing two elements, the first being what will put in the container, and the second being the container.
 ```javascript
 objects = [
-  [teapot, hat, cup],
-  [chest],
+  [w.teapot, w.hat, w.cup],
+  [w.chest],
 ];
 ```
 
 Suppose the user types KILL GOBLIN... There would still be a list of lists:
 ```javascript
 objects = [
-  [goblin],
+  [w.goblin],
 ];
 ```
 
@@ -295,9 +296,9 @@ We will continue looking at the PUT/IN command. It is a good idea to create a fu
 
 ```javascript
 function handlePutInContainer(char, objects) {
-  var success = false;
-  var container = objects[1][0];
-  var multiple = objects[0].length > 1 || parser.currentCommand.all;
+  let success = false;
+  const container = objects[1][0];
+  const multiple = objects[0].length > 1 || parser.currentCommand.all;
 
   if (!container.container) {
     msg(CMD_NOT_CONTAINER(char, container));
@@ -388,7 +389,7 @@ Then we can add a further command to handle instructing an NPC. There are two fo
   }),
 ```
 
-**Alternative aproach**
+**Alternative approach**
 
 An alternative approach for letting the player tell the NPC to do it, is to flag the command to tell Quest to create the two versions for the NPC. _You can only do this for commands in the form verb-object._ We could not use this for PUT OBJECT IN CONTAINER, but we can for BURN OBJECT.
 
