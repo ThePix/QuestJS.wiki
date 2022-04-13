@@ -15,42 +15,28 @@ The player can press it, but nothing happens. You can make it do somthing by add
 createItem("charger_button", COMPONENT("charger"), BUTTON(), {
   examine:"A big red button.",
   alias:"button",
-  push:function(isMultiple, char) {
+  push:function(options) {
     const contents = w.charger_compartment.getContents(world.ALL)[0]
-    if (!w.charger_compartment.closed || !contents) {
-      msg(lang.pronounVerb(char, "push", true) + " the button, but nothing happens.");
-      return false
-    }
-    else if (!contents.chargeResponse) {
-      msg(lang.pronounVerb(char, "push", true) + " the button. There is a brief hum of power, but nothing happens.")
-      return false
-    }
-    else {
-      return contents.chargeResponse(char)
-    }
+    if (!w.charger_compartment.closed || !contents) return falsemsg("{pv:char:push:true} the button, but nothing happens.", options)
+    if (!contents.chargeResponse) return falsemsg("{pv:char:push:true} the button. There is a brief hum of power, but nothing happens.", options)
+    return contents.chargeResponse(options)
   }
 })
 ```
 
 ### Events
 
-If you use the default "push" function, the "onPress(char)" event will fire when the button is pressed. This offers an alternative approach to replacing the "push" function. The big difference is if you do it this way you get the default message.
+If you use the default "push" function, the "afterPress(options)" event will fire when the button is pressed. This offers an alternative approach to replacing the "push" function. The big difference is if you do it this way you always get the default message.
 
 ```
 createItem("charger_button", COMPONENT("charger"), BUTTON(), {
   examine:"A big red button.",
   alias:"button",
-  onPress:function(char) {
+  afterPress:function(options) {
     const contents = w.charger_compartment.getContents(world.ALL)[0]
-    if (!w.charger_compartment.closed || !contents) {
-      msg("Nothing seems to happens.");
-    }
-    else if (!contents.chargeResponse) {
-      msg("There is a brief hum of power, but nothing happens.")
-    }
-    else {
-      contents.chargeResponse(char)
-    }
+    if (!w.charger_compartment.closed || !contents) return falsemsg("Nothing happens.", options)
+    if (!contents.chargeResponse) return falsemsg("There is a brief hum of power, but nothing happens.", options)
+    return contents.chargeResponse(options)
   }
 })
 ```
@@ -88,13 +74,14 @@ createRoom("basement", {
 });
 ```
 
-You can control whether the switch can be turned on with the "checkCanSwitchOn" function. It should either return `true`, or give a message saying why it fails and return `false`.
+You can control whether the switch can be turned on with the "testSwitchOn" function. It should either return `true`, or give a message saying why it fails and return `false`. You can use "testSwitchOff" too.
 
 ```
 createItem("light_switch", SWITCHABLE(false), {
-  loc:"basement",
-  examine:"A switch, presumably for the light.",
-  checkCanSwitchOn:function() {
+  loc:"basement", 
+  examine:"A switch, presumably for the light.", 
+  alias:"light switch",
+  testSwitchOn:function() {
     if (!w.crates.moved) {
       msg("You cannot reach the light switch, without first moving the crates.");
       return false;
@@ -103,11 +90,11 @@ createItem("light_switch", SWITCHABLE(false), {
       return true;
     }
   }
-});
+})
 ```
 
 The SWITCH ON and SWITCH OFF commands call `doSwitchon()` and `doSwitchoff()` respectively to do the work (but not print anything to screen). As well as setting `switchedon` they ensure the game world lighting is updated. If your switch changes state other than via a player command, you should do it with `doSwitchon()` and `doSwitchoff()` too.
 
-You can use testSwitchOn and testSwitchOff to restrict using the button, and afterSwitchOn and afterSwitchOff to react to it happening. Details [here](https://github.com/ThePix/QuestJS/wiki/Restrictions-and-Reactions).
+You can use `afterSwitchOn` and `afterSwitchOff` to react to it happening - details [here](https://github.com/ThePix/QuestJS/wiki/Restrictions-and-Reactions).
 
 Set "suppressMsgs" to prevent the default switch on/off messages; you can then add your own to these events.
