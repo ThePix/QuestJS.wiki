@@ -1,3 +1,5 @@
+A component is a part of another item; it is assumed the component cannot be removed. In the tutorial, the battery compartment for the charger was set up as a component.
+
 The COMPONENT template needs the name of the object that it is part of. That is all there is to it!
 
 You do need to create the item it is a part of before hand. Any component will have `component` set to `true`, whilst the whole item will have `componentHolder` set to `true`.
@@ -8,7 +10,7 @@ If your component's description depends on the state of the the main object, you
 
 ```
 createItem("protrusion", COMPONENT("machine"), {
-  examine:"{select:machine:protrusionDescriptions:state}",
+  examine:"The protrusion is about two inches long{select:machine:protrusionDescriptions:state}.",
 })
 ```
 
@@ -19,9 +21,9 @@ createItem("machine", {
   loc:'lab',
   state:0,
   protrusionDescriptions:[
-    'The protrusion is about two inches long, and made of a dull metal.',
-    'The protrusion is about two inches long, and made of a dull metal. It feels warm.',
-    'The protrusion is about two inches long; the metal is glowing red.',
+    ', and made of a dull metal',
+    ', and made of a dull metal. It feels warm',
+    '; the metal is glowing red',
   ],
 })
 ```
