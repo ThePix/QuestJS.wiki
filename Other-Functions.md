@@ -69,6 +69,13 @@ With this in mind, then, the function has these parameters:
 
 If the attribute is a string, the string is printed, using options as text processor parameters. If the attribute is a function, the function is called, using options as the only parameter.
 
+NOTE: If you know the attribute is a function, it is probably better to just call the function yourself.
+
+```
+  item.attName()
+  item.attName(options)
+```
+
 
 ### util.getObj(name)
 
