@@ -9,12 +9,11 @@ Note that NPCs may be unable to navigate their own path across a zone (they can 
 
 ## How do we create a zone?
 
-Zones are in an optional library, so the first step is to tell Quest to include. Somewhere in your settings.js file add this line:
+Zones are in an optional library, so the first step is to tell Quest to include it. Somewhere in your settings.js file add this line:
 
 ```
 settings.libraries.push('zone')
 ```
-
 
 In Quest 6 you can create a zone very easily using a single location, by giving it the ZONE template. Here is a simple example for a desert.
 
@@ -47,7 +46,7 @@ Let us put a tower in the desert. A tower will be visible from some distance awa
       examine:"The tower looks ancient, but in a fair state of repair. It is about four storeys high.",
     });
 
-The ZONE_FEATURE template requires four parameters; the first is the name of the zone (the room we created earlier). The next two given the x and y co-ordinates of the location the feature is in. The fourth is the range; how close the player has to be to see the feature. In this case she will be able to see the tower if within 3 squares.
+The ZONE_FEATURE template requires four parameters; the first is the name of the zone (the room we created earlier). The next two given the x and y co-ordinates of the location the feature is in. The fourth is the range; how close the player has to be to see the feature. In this case she will be able to see the tower if within 4 squares.
 
 If the player is within range, the "featureLook" text will get added to the location description (and the # replaced by the direction of the feature). If the player is in the same location as the feature, the "featureLookHere" text is used instead. The "examine" text is used if the player does EXAMINE TOWER, as with any item.
 
@@ -62,6 +61,7 @@ You will likely want to limit the extent of the wilderness (otherwise some playe
 
 Borders are items with the ZONE_BORDER template, and some special attributes.
 
+```
     createItem("barrier", ZONE_BORDER('desert'), {
       examine:"It is invisible!",
       scenery:true,
@@ -81,10 +81,11 @@ Borders are items with the ZONE_BORDER template, and some special attributes.
       //borderMsg:"You cannot go #, the canyon is too wide to jump and too steep to climb.",
       borderDesc:"There is a deep canyon southeast of you, running from the southwest to the northeast.",
     });
+```
 
-The template needs to be given the name of the zone. "borderDesc" will be added to the location description when the player is adjacent to the border (and is optional). I have chosen to flag both as scenery.
+The template needs to be given the name of the zone, as usual. "borderDesc" will be added to the location description when the player is adjacent to the border (and is optional). I have chosen to flag both as scenery.
 
-There are two types of border - obvious and hidden. If the border has a "borderMsg" attribute, then it will be a hidden border. It will look like the player can go that way (it will be active in the compass rose, and listed as an available exit) until she tries to, at which point a message is displayed saying she cannot using the "borderMsg" attribute. If there is no "borderMsg" attribute, the player will not be told that that direction is an exit, snd it will not be active in the compass rose; if the player nevertheless tries to go that way, she will get the standard "can't go that way" message.
+There are two types of border - obvious and hidden. If the border has a "borderMsg" attribute, then it will be a hidden border. It will look like the player can go that way (it will be active in the compass rose, and listed as an available exit) until she tries to, at which point a message is displayed saying she cannot using the "borderMsg" attribute. If there is no "borderMsg" attribute, the player will not be told that that direction is an exit, and it will not be active in the compass rose; if the player nevertheless tries to go that way, she will get the standard "can't go that way" message.
 
 The complicated bit is the "border" attribute. This is a function that takes the x and y co-ordinates, and must return `true` if the given location is outside the border and `false` if it is inside. This does require some maths...
 
@@ -95,7 +96,7 @@ The second defines a region to the southeast the player cannot go. The border is
 
 ## Exits
 
-We need at least one way for the player to escape the desert. Perhaps the player can enter the tower with "in", and let us suppose there is a bridge over the canyon due east of the origin. To do that we need to go back to the "desert" object, and add a "zoneExits" attribute.
+We need at least one way for the player to escape the desert. Perhaps, in addition, the player can enter the tower with "in", and let us suppose there is a bridge over the canyon due east of the origin. To do that we need to go back to the "desert" object, and add a "zoneExits" attribute.
 
     createRoom("desert", ZONE(), {
       zoneExits:[
@@ -107,7 +108,7 @@ We need at least one way for the player to escape the desert. Perhaps the player
       },
     });
 
-The "zoneExits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same as the tower - plus a direction, "dir". You also need to set the destination with "dest", the name of the room the player will go to. The "msg" is the text that will be shown.
+The "zoneExits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same as the tower - plus a direction, "dir". You also need to set the destination with "dest" - the name of the room the player will go to. The "msg" is the text that will be shown.
 
 Note that the direction must be all lowercase, the full word, no spaces.
 
@@ -134,7 +135,7 @@ If you want to have ordinary items in the zone at the start of your game, you sh
       examine:"A curious silver coin; you do not recognise it. It says it is worth two dollars.",
     });
 
-If the zone is big, the chances of the player just stumbling across an item is small.
+If the zone is big, the chances of the player just stumbling across an item is small, so plan accordingly.
 
 
 ## Better descriptions
