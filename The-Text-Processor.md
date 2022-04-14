@@ -38,6 +38,20 @@ The `msg` function automatically uses the text processor, but sometimes you want
 const s = processText("{nv:char:take:true} {nm:item:the}.", {char:player, item:w.Mike})
 ```
 
+### Line breaks
+
+When using the `msg` function (and related functions), you can use a vertical bar, `|`, to tell Quest to start a new line. The text processor is then used with each line. What this means is that text processor directives cannot straddle line breaks.
+
+In the first examples below the directive stops before the line break, and then starts again after it; this is the right way to do it. In the second line, the directive continues right across the line break - it will not work properly.
+
+```
+"Here is my first line with {i:italics.}|{Still italics} on second line."
+"Here is my first line with {i:italics.|Still italics} on second line."
+```
+
+Note that the `processText` function will not convert vertical bars to new lines.
+
+
 ### Circumventing the text processor
 
 The `msg` function automatically uses the text processor, if you want to not use it, use the `rawPrint` function.
