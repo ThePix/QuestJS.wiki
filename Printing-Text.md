@@ -25,6 +25,8 @@ msg("There is a strange tree here.|You also see an odd flower.")
 
 If you want a vertical bar in your output text, use the special escape code `@@@vert@@@`.
 
+Text processor directives cannot straddle line breaks. The `msg` function will break your string up first, and then apply the text processor to each line, so each line has to stand on its own (more [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor#line-breaks)).
+
 
 #### Long dash
 
