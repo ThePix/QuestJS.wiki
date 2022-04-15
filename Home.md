@@ -1,10 +1,10 @@
 _Welcome to the QuestJS wiki!_
 
-QuestJS is a framework for creating parser-based text adventures. As yet there is no GUI editor (though it is under development), but there is a tutorial to walk you through creating a simple game by coding in a text editor, and the system is sufficiently complete that you can use that to create games of any complexity. This is still in development, and the files do get updated occasionally, though it is fairly stable now.
+QuestJS is a framework for creating parser-based text adventures. As yet there is no GUI editor (though it is under development), but there is a tutorial to walk you through creating a simple game by coding in a text editor, and the system is sufficiently complete that you can use that to create games of any complexity. This is still in development, but version 1.0.0 has now been released.
 
 ### Why Use QuestJS?
 
-The Quest system has been around for twenty years. QuestJS, or Quest 6, draws on that experience to offer a mature, full-featured system, capable of handling the most complex game mechanics, including containers and countables and support for NPCs.
+The Quest system has been around for over twenty years. QuestJS, or Quest 6, draws on that experience to offer a mature, full-featured system, capable of handling the most complex game mechanics, including containers and countables and support for NPCs.
 
 What makes QuestJS different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
 
@@ -60,8 +60,8 @@ Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:
 If you want to see what games look like:
 
 * There is a tutorial on how to play parser games on [TextAdventures.co.uk](http://textadventures.co.uk/submit/gamedetails/q16v8_fowu6twsvfduz4vg) and on [Itch.io](https://the-pixie.itch.io/professor-kleinscope).
-* A game, "The House of Highfield Lane", is an entry in IFComp this year. It can be found with the other entries on [this page](https://ifcomp.org/ballot/). The game is open source, the code is [here](https://github.com/ThePix/QuestJS/tree/master/game-house).
+* A game, "The House of Highfield Lane", was an entry in IFComp 2021. It can be found with the other entries on [this page](https://ifcomp.org/ballot/). The game is open source, the code is [here](https://github.com/ThePix/QuestJS/tree/master/game-house).
 * There is a "Cloak of Darkness" sample game, more about that [here](https://github.com/ThePix/QuestJS/wiki/The-Cloak-of-Darkness).
 * You can see a demo showing what is possible with the user interface (though not without a fair bit of effort) [here](http://textadventures.co.uk/games/view/ux9htpt4wucxfe2qcrxtmw/quest-6-interface-demo).
 * There is an example game where I test most of the features [here](http://textadventures.co.uk/games/view/48pkf40on0soigganjtatq/first-steps) - but be warned, it is not that coherent for playing.
-* There is a game by a guy/girl called XelX using QuestJS [here](http://textadventures.co.uk/games/view/idlwftkafewxlyaxmvsspw/internal-audit); the first proper QuestJS game!
+* There is a game by someone called XelX using QuestJS [here](http://textadventures.co.uk/games/view/idlwftkafewxlyaxmvsspw/internal-audit); this was the first proper QuestJS game!
