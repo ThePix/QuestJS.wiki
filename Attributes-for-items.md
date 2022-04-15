@@ -19,9 +19,11 @@ These are attributes involving in defining where the item is. Note that "loc" (s
 
 ### `loc`
 
-Used by the default `isAtLoc` to determine where the item is. You cannot rely on setting this to work for all items, as some (for example COUNTABLE items) will ignore it.
+Used by the default "isAtLoc" to determine where the item is, so for most items you just set this. If you do not set it, or set it to `undefined`, the item will be nowhere. This is often useful!
 
-_Only use this attribute to determine an item's location when you are certain it will exist for that specific item._
+Note that if an item has a custom "isAtloc" or "isLocatedAt" (or uses a template that does, such as COUNTABLE items), this attribute may well be ignored.
+
+Only use this attribute to determine an item's location when you are certain it will exist for that specific item. Commands, for example, are generally designed to handle any type of item, and in that situation you cannot rely on the "loc" attribute being used for the item, and should use "isAtLoc" instead.
 
 ### `isAtLoc(location_name, situation)`
 
@@ -31,7 +33,7 @@ Behind the scenes, this uses two functions to decide, the first, "isLocatedAt", 
 
 If you want to know if something is here, use "isAtLoc". However, if you want to modify the behavior of an item, it is generally easier to give is a custom "isLocatedAt" or "isApparentTo".
 
-The "isAtLoc" should be able to accept either the name of the object or the object itself, and ideally will also check the item exists; "isLocatedAt" expects the name of the object.
+The "isAtLoc" should be able to accept either the name of the location or the location object, and ideally will also check the location exists; "isLocatedAt" expects the name of the location.
 
 This example of a custom "isAtLoc" is from the COMPONENT template.
 
@@ -47,7 +49,7 @@ This example of a custom "isAtLoc" is from the COMPONENT template.
 
 ### `isLocatedAt(location_name, situation)`
 
-Is this object at the given location? By default, this returns `true` if the given location matches the "loc" attribute (which must be the name of the location, not the location itself), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the cabinet is in two rooms (and note, has no "loc" attribute):
+Is this object at the given location? By default, this returns `true` if the given location matches the "loc" attribute (which must be the name of the location, not the location object), but you can override this to give ultimate control on where an item is. If it always returns `true`, an item will be everywhere. In this example, the cabinet is in two rooms (and note, has no "loc" attribute):
 
 ```javascript
 createItem("glass_cabinet", CONTAINER(true), {
@@ -74,6 +76,8 @@ createItem("walls", {
 This is used by "isAtLoc" to decide if we want to hide the item for this situation. Why would we want to do that?
 
 A common reason is because an item is flagged as scenery. We want the parser to be able to find the object here, but the list of items in the room.
+
+The situation could have any of these values:
 
 ```
 world.ALL
@@ -102,7 +106,7 @@ This simple example just returns `false` for the room description if this item i
   },
 ```
 
-It is good to flag an item as "scenery" even if you have a custom "isApparentTo" function that serves that purpose, as the parser will check that when the player does ALL; if flagged as scenery it will be excluded from the list.
+Note that it is good to flag an item as "scenery" even if you have a custom "isApparentTo" function that serves that purpose, as the parser will check that when the player does ALL; if flagged as scenery it will be excluded from the list.
 
 In fact, in generally it is probably not that good an idea to have custom "isApparentTo" functions. If you have strange situations, either handle it in the "isLocatedAt" function if it is specific to an item, or use a custom function that gets used for everything, as this will ensure consistency.
 
@@ -222,7 +226,7 @@ If the parser cannot decide if the user is referring to a number of different it
 
 ### `excludeFromAll`
 
-If the user does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is the case for NPCs and items flagged as scenery.
+If the user does GET ALL, any item with `excludeFromAll` set to true will be skipped. This is the case for NPCs and items flagged as scenery by default.
 
 ### `takeable`, `player`, `room`, `wearable`, `countable`, etc.
 
@@ -230,7 +234,7 @@ Most templates set a Boolean flag, so items can be identified as that type. Shou
 
 ### `lightSource()`
 
-A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
+A function, defaults to return LIGHT_FULL for rooms and LIGHT_NONE for items.
 
 ### `icon()`
 
@@ -265,7 +269,7 @@ Generally, this should not be used with an item the player can carry around, as 
 
 ### transform
 
-Generally when the state of an item changes, it is best to change an attribute of the item, and have everything refer to that item.
+Generally when the state of an item changes, it is best to change an attribute of the item, and have everything refer to that attribute.
 
 If it is a big change, however, it may be easier to transform the item into a different one. For example, when you animate a body, it might be just an ordinary item before hand, but afterwards in has the NPC template.
 
