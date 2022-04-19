@@ -1,11 +1,28 @@
 NPCs are characters in your story. Getting NPCs to act in a realistic way is very difficult, and we are just going to skim the surface here. This page looks at conversations. Quest 6 has four conversation mechanisms built-in.
 
 * [Simple TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Simple-TALK-TO)
-* [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say)
-* [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell)
 * [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations)
+* [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell)
+* [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say)
+
+You need to decide what is right for your game. You can have more than one, but my view is that consistency is best - the user will feel more comfortably if, having established how to talk to one character, she knows how to talk to all the rest.
+
+Simple TALK TO is, as you might imagine, the simplest to implement, but it gives the user no choice in what the player character will say.
+
+The dynamic conversations system presents the user with a list of options as dictated by the current situation. I think this works well with games with no text input; it feels like the same type of input.
+
+ASK and TELL work well with text input but not at all with hyperlinks and buttons/menus. They are open-ended, so help maintain the illusion the user can type anything... but that means more work for the author to ensure all the options are covered.
+
+Using SAY is perhaps the most flexible. Effectively the player character is broadcasting to all NPCs in range, and could say literally anything, so this will be most work to get right.
+
 
 ### Notes
+
+#### "onPhoneTo" attribute
+
+Note that you can allow the player to talk to one NPC who is not present by setting her "onPhoneTo" attribute to the name of the NPC. This is useful for phone conversations, etc.
+
+#### Turned off by default
 
 By default, TALK TO and ASK/TELL ABOUT are turned off. This is so Quest can tell the user that these are not part of the game, and not to waste time trying different variations. To turn them on, you just have to set the respective attribute in setting to `false`.
 
@@ -23,6 +40,6 @@ settings.noAskTell = false
 settings.noTalkTo = "Use ASK/TELL <character> ABOUT/TO <subject> to talk to people."
 ```
 
-You might like to look at [this page](http://www.tads.org/t3doc/doc/techman/convbkg.htm); although from the TADS documentation, it is platform neutral, and gives another perspective. Another interesting page [here](https://emshort.blog/how-to-play/writing-if/my-articles/conversation/).
+#### See also
 
-Note that you can allow the player to talk to one NPC who is not present by setting her "onPhoneTo" attribute to the name of the NPC. This is useful for phone conversations, etc.
+You might like to look at [this page](http://www.tads.org/t3doc/doc/techman/convbkg.htm); although from the TADS documentation, it is platform neutral, and gives another perspective. Another interesting page [here](https://emshort.blog/how-to-play/writing-if/my-articles/conversation/).
