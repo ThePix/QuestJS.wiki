@@ -4,7 +4,7 @@ _By default, this feature is turned off, as this allows Quest to tell the player
 settings.noAskTell = false
 ```
 
-One approach to conversations is to allow the player to ask the NPC about each topic, in the form ASK KYLE ABOUT THE GARDEN. By default, Quest will just response that the NPC has nothing to say on the subject, but we can give Kyle some opinions by giving him an "askoptions" attribute.
+One approach to conversations is to allow the player to ask the NPC about each topic, in the form ASK KYLE ABOUT THE GARDEN. By default, Quest will just response that the NPC has nothing to say on the subject, but we can give Kyle some opinions by giving him an "askOptions" attribute.
 
 ```javascript
 createItem("Kyle", NPC(false),
@@ -105,12 +105,12 @@ You can have as many alternatives as you like, separated by a vertical bar. Note
 
 Is that a problem? It depends on how likely the player is to try the alternatives, which very much depends on your game. If there is a housefly in your game, the player may well ask about it. If not, it is very unlikely to come up.
 
-Let us suppose there is, there are a number of approaches. The simplest is to simply have an earlier entry that matches "housefly". Quest will go though until it finds a match, use that, then stop.
+Let us suppose there is - there are a number of approaches. The simplest is to simply have an earlier entry that matches "housefly". Quest will go though until it finds a match, use that, then stop.
 
 ```javascript
     {
       test:function(p) { return p.text.match(/(housefly)/); }, 
-      msg:"'I don't like that pesk fly,' says Kyle.",
+      msg:"'I don't like that pesky fly,' says Kyle.",
     },
     {
       test:function(p) { return p.text.match(/(house|home)/); }, 
