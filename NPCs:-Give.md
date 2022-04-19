@@ -6,9 +6,9 @@ What we are concerned with here is the second step, the character receiving the 
 
 This is handled by two attributes, "receiveItems" and "receiveItemsFailMsg". The former is an array Quest will look though for a suitable response. The latter is a string or function that is used if the search fails.
 
-The array, "receiveItems", is made up of dictionaries, each containing an "item" attribute that is a soecific item or a "test" that is a function. This entry will be used if the item matches or the test returns true. If there is a match, the function, "f" is run, and the search terminates.
+The array, "receiveItems", is made up of dictionaries, each containing an "item" attribute that is a specific item or a "test" that is a function. This entry will be used if the item matches or the test returns true. If there is a match, the function, "f" is run, and the search terminates.
 
-It is an example for a carrot-obsessed rabbit called Lara. She will grudgingly accept the knife, but rejects anything else that is not a carrot. Note that carrots are clones, so we check the name starts with "carrot" in the second entry.
+Here is an example for a carrot-obsessed rabbit called Lara. She will grudgingly accept the knife, but rejects anything else that is not a carrot. Note that carrots are clones, so we check the name starts with "carrot" in the second entry.
 
 ```
   receiveItemsFailMsg:"'That's not a carrot,' Lara points out.",
