@@ -1,8 +1,10 @@
 # Background
 
-Secure JavaScript (i.e., JavaScript that gives the least risk to the user) cannot convert a string to a script. An obvious result is that you cannot use the `eval` function, which is in both Quest 5 and JavaScript. That is not much of a big deal. What is a big problem is that if you save an object during play, when that object is loaded into the game again, none of its scripts will work.
+Secure JavaScript (i.e., JavaScript that gives the least risk to the user) cannot convert a string to a script. An obvious result is that you cannot use the `eval` function, which is in both Quest 5 and JavaScript. That is not much of a big deal most of the time. However, what is a big problem is that if you save an object during play, the only way a script canbe saved is at a string, and when that object is loaded into the game again, none of its scripts will work because they will remain as strings.
 
-The solution to that is an entirely different approach to saving games, which is a little more restricted - you cannot have objects that change their scripts for example - but does allow an author to update her game and users to then load an old save game into the new version. However, the new save system does not allow new objects to be created.
+The solution to that is an entirely different approach to saving games, which is a little more restricted - you cannot have objects that change their scripts for example - but does allow an author to update her game and users to then load an old save game into the new version. This is discussed in more detail [here](https://github.com/ThePix/QuestJS/wiki/Save-Load).
+
+However, the new save system does not allow new objects to be created.
 
 So what are we to do if we want to create an item?
 
@@ -27,7 +29,7 @@ clone.examine = processText('The pod is {random:pale brown:brown:tan:beige}, kno
 
 Note that the text directives are handled at creation, so they are set in stone for this clone. If it was done when the text is displayed, it would change each time.
 
-Clones are not exact copies; these attributes will be different:
+Clones are not quite exact copies; these attributes will be different:
 
 * name: Each clone will have a unique name
 * clonePrototype: Set to the prototype (if you clone a clone, this will be set to the original, not the cloned clone)
