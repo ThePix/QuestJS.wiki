@@ -169,7 +169,6 @@ This is a built-in function, but you may want to override it to do your own thin
 
 `isLocked()` is a built-in function, but you may want to override it to do your own thing. If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
 
-
 ### `scenery`
 
 Set `scenery` to `true` (as with objects) to make an exit scenery. Note that by default this will not get saved when the user saves the game, so do not change the value during play.
@@ -188,6 +187,12 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
 ```
 
 The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different directions). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
+
+### `illuminated`
+
+If set to true, this exit will be useable, will be listed and will appear on the compass rose even when the location is dark.
+
+This can be useful to ensure the player is not trapped in a dark location with no way back!
 
 
 # Exit attributes on the room
