@@ -25,7 +25,7 @@ createItem("light_switch", SWITCHABLE(true), {
 
 > JavaScript has a conditional operator denoted by a question mark and a colon. If the condition before the question mark is `true`, the value left on the colon is returned, otherwise the value on the right is. In the above code, if `w.light_switch.switchedon` is true, then `world.LIGHT_FULL` is the result, otherwise `world.LIGHT_NONE` is the result.
 
-You also need an exit to the kitchen: `down:new Exit('basement'),` (if you are not sure how, wait, and we will make it clear).
+You also need an exit to the kitchen: `down:new Exit('basement'),` (if you are not sure how, we will get to that later).
 
 The light switch gets the SWITCHABLE template, and is sent `true` so the switch will be on at the start, so we can see if it works. It is otherwise pretty simple.
 
@@ -35,14 +35,14 @@ There is also a "darkDesc", a description that will get used when the room is da
 
 You should be able to go into the basement, take a look around, and then turn off the light, and it will be dark... At which point you are stuck, because you cannot see the exit.
 
-We need to update the basement, giving the exit a dictionary so we can then override the "isHidden" function to always return `false` (by default, it will return `true` if the room is dark).
+We need to update the basement, giving the exit a dictionary so we can flag that the exit is "illuminated".
 
 ```javascript
 createRoom("basement", {
   desc:"A dank room, with piles of crates everywhere.",
   darkDesc:"It is dark, but you can just see the outline of the trapdoor above you.",
   up:new Exit('kitchen', {
-    isHidden:function() { return false }
+    illuminated:true,
   }),
   lightSource:function() {
     return w.light_switch.switchedon ? world.LIGHT_FULL : world.LIGHT_NONE;
