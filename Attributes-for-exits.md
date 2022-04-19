@@ -190,9 +190,9 @@ The added directions will be added as scenery. This means that it will not appea
 
 ### `illuminated`
 
-If set to true, this exit will be useable, will be listed and will appear on the compass rose even when the location is dark.
+If set to true, this exit will be useable, will be listed and will appear on the compass rose even when the location is dark. This can be useful to ensure the player is not trapped in a dark location with no way back!
 
-This can be useful to ensure the player is not trapped in a dark location with no way back!
+If your exit is illuminated sometimes, but not all the time, you should use a custom "isHidden" function as this value will not get saved.
 
 
 # Exit attributes on the room
