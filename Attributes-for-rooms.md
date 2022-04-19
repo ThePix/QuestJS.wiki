@@ -54,6 +54,10 @@ If "desc" is a function, it must return the string to be printed rather than pri
   },
 ```
 
+### darkDesc
+
+An alternative description used when the location is dark. Works just like "desc".
+
 ### `scenery`
 
 Use the "scenery" attribute to tell Quest to quickly generate some scenery items for this room. The attribute should be an array where each element is an item in the location. Elements can be just a string, which will be used as the alias for the item, and Quest will give it a description saying it is just scenery. Alternatively, you can provide a dictionary, with "alias" and "examine" attributes, allowing you give an actual description. The "alias" attribute can be an array of alternative names. This example illustrates some options:
