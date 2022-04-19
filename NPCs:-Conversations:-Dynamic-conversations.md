@@ -8,6 +8,9 @@ A dynamic conversation uses items as conversation topics, with the topics gettin
 
 What we need is some topics...
 
+
+### Topics as Items
+
 Each topic is an item with the TOPIC template. The template should be sent `true` if it is visible from the start. Its "loc" attribution has to be set to the name of the NPC, and the "alias" attribute to what the player will see in the menu of conversation choices.
 
 ```javascript
@@ -36,13 +39,51 @@ createItem("Mary_The_Weather", TOPIC(true), {
 })
 ```
 
+### Topics as an attribute
+
+You might prefer to create topics as an attribute of the character they belong to. This keeps them together, and is a little less typing. Behind the scenes Quest will use the attribute to create the usual topic objects (and then delete the attribute), so the end result is the same, and in fact there is no reason you could not create some topics one way and some the other way.
+
+```javascript
+  convTopics:[
+    {
+      showTopic:true,
+      alias:"What's the deal with the garden?",
+      nowShow:["Seriously, what's the deal with the garden?"],
+      script:function() {
+        msg("You ask Mary about the garden, but she's not talking.")
+      },
+    },
+    {
+      alias:"Seriously, what's the deal with the garden?",
+      script:function() {
+        msg("You ask Mary about the garden, but she's STILL not talking.")
+      },
+    },
+    {
+      showTopic:true,
+      alias:"The weather",
+      script:function() {
+        msg("You talk to Mary about the weather.")
+      },
+    },
+  ],
+```
+
+If you want the topic to be visible from the start, set "showTopic" to `true`. Note that the "loc" attribute is set automatically.
+
+The object names will be the name of the NPC, followed by "_convTopics_" followed by a number, unless you give it a specific name.
+
+For "nowShow" and "nowHide", it maybe, therefore, be more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_.
+
+### Topics in Action
+
 When the player talks to the NPC, a list of available topics will be displayed. A topic will be used if the player chooses that option (an extra option will be added allowing the player to choose none of the above). When a topic is used, its "script" function will be run (if there is one) and then its "msg" string displayed (if there is one).
 
 NOTE: The "script" attribute can use "this" to refer to the character the player is talking to. The function is passed a dictionary, with "char" set to the NPC and "topic" set to the topic. The "msg" attribute can similarly use "char" and "topic" in text processor directives.
 
 ### Controlling when a topic is available - basic
 
-The "nowShow" attribute is an array of topic names that should become available after this topic has been used. Conversely, "nowHide" can be used to hide other topics (these are not limited to the NPC; topics for other NPCs can also be shown and hidden).
+The "nowShow" attribute is an array of topic names that should become available after this topic has been used (but only if they have not already been hidden). Conversely, "nowHide" can be used to hide other topics. These are not limited to the NPC; topics for other NPCs can also be shown and hidden here.
 
 By default a topic is hidden after use, set "hideAfter" to `false` to stop that.
 
@@ -128,7 +169,7 @@ createItem("robot_stop_following", TOPIC(true), {
 
 #### Life cycle
 
-Generally a topic not available at the start, the player does something - perhaps using another topic - and it becomes available. Later the player uses the topic, and it is no longer available. This is the topic's life cycle, and behind the scenes is controlled by two attributes. The topic is available when "showTopic" is `true` and "hideTopic" is `false`.
+Generally a topic is not available at the start, the player does something - perhaps using another topic - and it becomes available. Later the player uses this topic, and it is no longer available. This is the topic's life cycle, and behind the scenes is controlled by two attributes. The topic is available when both "showTopic" is `true` and "hideTopic" is `false`.
 
 Why two? Because it is useful to differentiate between hidden before showing, and hidden after showing.
 
@@ -138,7 +179,9 @@ Before|false|false
 Available|true|false
 After|true|true
 
-The initial value of "showTopic" is usually determined by the Boolean used with TOPIC. After a topic is used, "hideTopic" gets set to `true` (unless "hideAfter is `false`). A topic's "nowShow" is used to set "showTopic" to `true` for the named topics, while "nowHide" is used to set "hideTopic" to `true`. 
+The initial value of "showTopic" can be set by the Boolean used with TOPIC.
+
+After a topic is used, "hideTopic" gets set to `true` (unless "hideAfter is `false`). A topic's "nowShow" is used to set "showTopic" to `true` for the named topics, while "nowHide" is used to set "hideTopic" to `true`. 
 
 You can, however, also set them yourself with "show()" and "hide()".
 
@@ -147,11 +190,11 @@ w.Lara_ask_about_flowers.show()
 w.Kyle_destoyed_flowers.hide()
 ```
 
-An implication here is that a topic that has been used will not re-appear, as _hide_ takes priority over _show_, and once a topic is hidden, none of the standard functions will make it reappear (you can set "hideTopic" to false to resurrect a topic, if you really feel you need to).
+An implication here is that a topic that has been used will not re-appear, as _hide_ takes priority over _show_, and once a topic is hidden, none of the standard functions will make it reappear - though you can set "hideTopic" to false to resurrect a topic, if you really feel you need to.
 
 #### Specific situation
 
-Finally, you can have a topic only visible is a certain situation. A topic will only be available if its "isVisible" function returns `true` when sent this NPC. By default this is always the case, but you can add your custom "isVisible" function. This example has the topic only available when the NPC is in the kitchen.
+Finally, you can have a topic only visible in a certain situation. A topic will only be available if its "isVisible" function returns `true` when sent this NPC. By default this is always the case, but you can add your custom "isVisible" function. This example has the topic only available when the NPC is in the kitchen.
 
 ```javascript
 isVisible:function(char) {
@@ -187,43 +230,6 @@ An alternative approach to greetings is to give an NPC a single starting topic t
 As mentioned above, each NPC has a "talktoCount" attribute. In addition, every topic has a "count" attribute that can be used to determine how many times the user has selected it.
 
 
-### Topics as an attribute
-
-You might prefer to create topics as an attribute of the character they belong to. This keeps them together, and is a little less typing. Behind the scenes Quest will use the attribute to create the usual topic objects (and then delete the attribute), so the end result is the same, and in fact there is no reason you could not create some topics one way and some the other way.
-
-```javascript
-  convTopics:[
-    {
-      showTopic:true,
-      alias:"What's the deal with the garden?",
-      nowShow:["Seriously, what's the deal with the garden?"],
-      script:function() {
-        msg("You ask Mary about the garden, but she's not talking.")
-      },
-    },
-    {
-      alias:"Seriously, what's the deal with the garden?",
-      script:function() {
-        msg("You ask Mary about the garden, but she's STILL not talking.")
-      },
-    },
-    {
-      showTopic:true,
-      alias:"The weather",
-      script:function() {
-        msg("You talk to Mary about the weather.")
-      },
-    },
-  ],
-```
-
-If you want the topic to be visible from the start, set "showTopic" to `true`. Note that the "loc" attribute is set automatically.
-
-The object names will be the name of the NPC, followed by "_convTopics_" followed by a number, unless you give it a specific name.
-
-For "nowShow" and "nowHide", it maybe, therefore, be more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_. Which brings us to...
-
-
 ### Accessing topics by alias
 
 To show or hide a topic in code, you can use the "findTopic", "showTopic" and "hideTopic" attributes of the _character_, which can take the alias, rather than the name - it will try to match the name first, as that will be unique; if that fails it will try to make to an alias. You can add a second attribute, a number indicating which topic with that alias to show or hide.
@@ -249,7 +255,7 @@ settings.funcForDynamicConv = 'showMenuNumbersOnly'
 
 The various options are discussed [here](https://github.com/ThePix/QuestJS/wiki/user-Input).
 
-Note that the setting needs the name as a string, as the function does not exist when settings.js is loaded.
+Note that the setting needs the name as a _string_, as the function does not exist when settings.js is loaded.
 
 #### ... Or something else
 
@@ -336,7 +342,7 @@ Occasionally you want to reset topics so the player can ask them again. Perhaps 
 
 The first thing to do is give all that topics that need to be reset an attribute that flags them as such. I am going to call it "resettingTopic". All those that will be visible straightway also need to have an attribute to flag that, say "showFromStart". Both should be set to `true`.
 
-I your code, you go thrugh every object in the game, looking for those with "resettingTopic" set to `true`, and for those objects, set "showTopic" and "hideTopic" appropriately.
+In your code, you go through every object in the game, looking for those with "resettingTopic" set to `true`, and for those objects, set "showTopic" and "hideTopic" appropriately.
 
 ```JavaScript
     for (const key in w) {
