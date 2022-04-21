@@ -2,7 +2,7 @@ These directives change the content of the text depending on the state of the ga
 
 Most of them will take the name of an object as a parameter, but you can also use "player", "currentLocation" or "settings" to represent the player object, the current location or the settings object (as you might have guessed), whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
-The directives are divided up into how many texts are included in the directive itself. For example, the `if` directive has two, one for when the condition is true, one for when if is false (though the latter is optional). Thus we have directives with zero, two or more text option.
+The directives are divided up into how many texts are included in the directive itself. For example, the `if` directive has two, one for when the condition is true, one for when if is false (though the latter is optional). Thus we have directives with no text, with either/or texts or multiple texts.
 
 You need to be a little bit careful with spaces with these and other directives that are shown conditionally. You need to consider what spaces will be required in either situation. Usually it is best to have a space inside the text directive, at the start of the text, as indicated below.
 
@@ -24,7 +24,9 @@ The room looks incredible! {once:It blows your mind:Been there, done that}.
 
 
 
-# Zero text options
+# No text options
+
+In these cases, none of the text within the text processor director gets shown ever. The directive tells Quest to get the text from elsewhere.
 
 ### show
 
@@ -120,7 +122,7 @@ You can see {contents:stasis_pod_drawer:,:and:nothing} stored in it.
 ```
 
 
-# Two text options
+# Either/or text options
 
 All of these check a condition; if true it uses the first text, if false it uses the second, though the second is optional in every case.
 
@@ -337,7 +339,7 @@ You could even check the value of `w.street.state` elsewhere, but be aware that 
 
 You can create a set of rooms using the [ROOM_SET](https://github.com/ThePix/QuestJS/wiki/Template:-ROOM_SET) template. This directive will then print text according to the order the rooms in the set are entered.
 
-This example is for the "desc" attribute of a location in a set. If this room is he first of the set to be entered, the user will see the first text every time the room is entered. If this is the second to be entered, the user will see the second, etc. In this case, if this is the fourth or later room, no text will be seen from the text processor.
+This example is for the "desc" attribute of a location in a set. If this room is the first of the set to be entered, the user will see the first text every time the room is entered. If this is the second to be entered, the user will see the second, etc. In this case, if this is the fourth or later room, no text will be seen from the text processor.
 
 ```
 {roomSet:When you enter the corridor, you are blown away by the amazing ceiling:This part of the corridor is like the other:More of he same corridor}. It continues south, and there is a door north.
