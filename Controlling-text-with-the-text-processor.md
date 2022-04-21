@@ -339,7 +339,9 @@ You could even check the value of `w.street.state` elsewhere, but be aware that 
 
 You can create a set of rooms using the [ROOM_SET](https://github.com/ThePix/QuestJS/wiki/Template:-ROOM_SET) template. This directive will then print text according to the order the rooms in the set are entered.
 
-This example is for the "desc" attribute of a location in a set. If this room is the first of the set to be entered, the user will see the first text every time the room is entered. If this is the second to be entered, the user will see the second, etc. In this case, if this is the fourth or later room, no text will be seen from the text processor.
+This is useful for locations that have some commonality, but the player can approach from multiple directions. Consider a corridor, which is set up as two locations, north and south. If the player enters the north end first, she will be amazed by the fancy ceiling. However, if she has already been down the south end of the corridor, she has already seen it, and it would be odd if she blown away by it a second time.
+
+Here is how the description for the north end might be set up.
 
 ```
 {roomSet:When you enter the corridor, you are blown away by the amazing ceiling:This part of the corridor is like the other:More of he same corridor}. It continues south, and there is a door north.
