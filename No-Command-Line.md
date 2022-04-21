@@ -117,7 +117,7 @@ Sometimes items the player can interact with are mentioned in the room descripti
 This can be done with a simple setting:
 
 ```javascript
-settings.sceneryInSidePane = true
+settings.showSceneryInSidePanes = true
 ```
 
 ### Conversations
