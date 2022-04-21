@@ -2,7 +2,7 @@ These directives change the content of the text depending on the state of the ga
 
 Most of them will take the name of an object as a parameter, but you can also use "player", "currentLocation" or "settings" to represent the player object, the current location or the settings object (as you might have guessed), whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
-The directives are divided up into hiw many texts are included in the directive itself. For example, the `if` directive has two, one for when the condition is true, one for when if is false (though the latter is optional). Thus we have directives with zero, two or more text option.
+The directives are divided up into how many texts are included in the directive itself. For example, the `if` directive has two, one for when the condition is true, one for when if is false (though the latter is optional). Thus we have directives with zero, two or more text option.
 
 You need to be a little bit careful with spaces with these and other directives that are shown conditionally. You need to consider what spaces will be required in either situation. Usually it is best to have a space inside the text directive, at the start of the text, as indicated below.
 
@@ -41,10 +41,12 @@ You have {player:hitpoints} hit points.
 You have {player.hitpoints} hit points.
 ```
 
-If the attribute is a function, it should return a string; the function will be called, with the text processor parameters, and the resultant string inserted into the text. This contrived example is from the unit tests.
+If the attribute is a function, it should return a string; the function will be called, with the text processor parameters as a dictionary, and the resultant string inserted into the text. This contrived example is from the unit tests.
 
 ```
-  player.tpTest1 = function(params) { return lang.toWords(2 * params.val) }
+  player.tpTest1 = function(params) { 
+    return lang.toWords(2 * params.val) 
+  }
   processText("Simple text: {show:player:tpTest1}", {val:8})
 
 -> "Simple text: sixteen"
@@ -66,7 +68,7 @@ _Note that `show` can also be used to display parameter values, as discussed [he
 
 ### money
 
-Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the object's selling price is used if held by the player, or the buying price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used (if no price is set you will get an error message). If the object is the player, the player's "money" attribute is used.
+Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the object's selling price is used if held by the player, or the buying price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used. And if no price is set you will get an error message. If the object is the player, the player's "money" attribute is used.
 
 You can use a dollar sign as a short cut for this directive.
 
