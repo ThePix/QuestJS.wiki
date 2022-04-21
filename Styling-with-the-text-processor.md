@@ -23,7 +23,7 @@ small|80% the size|*
 tiny|60% the size|*
 smallcaps|small capitals|*
 
-* The Github wiki software does not allow some styles to be displayed.
+\* The Github wiki software does not allow some styles to be displayed.
 
 ### Capitalise
 
@@ -78,7 +78,7 @@ Paste it into the top of the style.css file, and you are good to go.
 
 ### Class
 
-Use the class directive to have the section of text in a given CSS class (which should be defined in a .css file somewhere). The advantage of this for colours is that your CSS can include a definition for dark mode.
+Use the class directive to have the section of text in a given CSS class (which should be defined in a .css file somewhere, probably style.css). The advantage of this for colours is that your CSS can include a definition for dark mode.
 
 ### Dialogue
 
@@ -110,7 +110,7 @@ In the second mode, you specify the styling in the directive. For the first para
 
 #### Dialogue by object
 
-You can also associate the styling with an object; this allows you to consistently colour-code the NPCs in your game. To do this, specify a parameter, and Quest will use its "dialogueStyle" to get the styling, which must be is the standard CSS format. In this example, Kyle's "dialogueColour" is set to magenta, Lara's to orange and italic. The text is then set to use the object set to "char" in the parameters.
+You can also associate the styling with an object; this allows you to consistently colour-code the NPCs in your game. To do this, specify a parameter (as discussed [here](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor)), and Quest will use its "dialogueStyle" to get the styling, which must be in the standard CSS format. In this example, Kyle's "dialogueColour" is set to magenta, Lara's to orange and italic. The text is then set to use the object set to "char" in the parameters.
 
 ```
 w.Kyle.dialogueStyle= 'color:#ff00ff;'
