@@ -1,13 +1,17 @@
-If the player attacks one goblin, we would expect the others in the location to join the battle. To make this happen, QuestJS has a broadcast feature. It looks like this:
+_If the player attacks one goblin, we would expect the others in the location to join the battle. To make this happen, QuestJS has a broadcast feature._
+
+Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
+
+It looks like this:
 
 ```javascript
 rpg.broadcast('guards', 'attack', 'guard1')
 ```
 
-This sends an "attack" message to all NPCs in the "guards" group, from "guard1". You can also use "broadcasdtAll":
+This sends an "attack" message to all NPCs in the "guards" group, from "guard1". You can also use "broadcastAll":
 
 ```javascript
-rpg.broadcast('attack', 'guard1')
+rpg.broadcastAll('attack', 'guard1')
 ```
 
 This will send the message to all the NPCs that share a group with guard1.
