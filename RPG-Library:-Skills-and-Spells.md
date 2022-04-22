@@ -1,5 +1,7 @@
 A skill here is a special action a character could do, probably in combat. Attacking with a sword would be a simple example, but it could be: evading an attack; attacking two foes at once; making a limited attack to give a bonus next round; making a precise attack, with a higher chance to hit, but lower damage; etc.
 
+Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
+
 In the game world, a skill is very different to a spell, but mechanically they are very similar, and Quest handles them almost the same.
 
 Note that skills and spells are stored in the `rpg` object, and not as part of the normal world system. An important side-effect of that is that the effect itself is not saved when the user saves the game. Quest does save details about what skills/spells a character can use, so generally this works fine, but you should consider the skill/spell itself to be immutable.
