@@ -80,7 +80,7 @@ new Skill("Defensive attack", {
 
 ### Attack Spells
 
-Attack spells - spells that just do damage - are essentially like skills - there is just no weapon.
+Attack spells - spells that just do damage - are essentially like skills, except that there is no weapon.
 
 ```javascript
 new Spell("Ice shard", {
@@ -229,7 +229,7 @@ new Spell("Cursed armour", {
 new SpellSelf("Stoneskin", {
   description:"Can be cast on yourself to give protection to all physical and many elemental attacks.",
   tactical:"Adds 2 to your armour.",
-  primarySuccess:"Your skin becomes as hard as stone - and yet still just as flexible.",
+  primarySuccess:"Your skin becomes as hard as stone - and yet as flexible as it was.",
   effect:{
     category:'armour',
     modifyIncomingAttack:function(attack) {
