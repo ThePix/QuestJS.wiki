@@ -1,5 +1,7 @@
 An _effect_ is a temporary condition on a character or item.
 
+Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
+
 Note that effects are stored in the `rpg` object, and not as part of the normal world system. An important side-effect of that is that the effect itself is not saved when the user saves the game. Quest does save details about who or what the effect is on and how long for, so generally this works fine, but you should consider the effect itself to be immutable.
 
 ### Testing for an effect
@@ -34,7 +36,7 @@ new Effect("Light giver", {
 }
 ```
 
-Two example effects using the second approach are below. Weapons with limited ammo are handled by giving them an effect, as seen in the first example, the second was used in the "defensive attack" skill earlier.
+Two example effects using the second approach are below. Weapons with limited ammo are handled by giving them an effect, as seen in the first example, the second was used in the "defensive attack" skill from [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells#skills).
 
 ```javascript
 new Effect("Ammo tracker", {
@@ -63,7 +65,7 @@ This is an example of the third approach. All the work is done elsewhere - all t
 
 ```javascript
 new Effect("Lore", {
-}
+})
 ```
 
 ### Attributes for Effects
@@ -72,7 +74,7 @@ The "source" is the character, item, or whatever that the effect is on.
 
 _modifyOutgoingAttack(attack, source):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
 
-_modifyIncomingAttack(attack, source):_ This function is run when a character, target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
+_modifyIncomingAttack(attack, source):_ This function is run when a character, the target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
 
 _start(target):_ Run when the effect starts, this should not print anything, but can return a string.
 
