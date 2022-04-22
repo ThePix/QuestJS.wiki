@@ -1,4 +1,4 @@
-You need to use a special template for the player object and all your NPCs
+_You need to use a special template for the player object and all your NPCs._
 
 Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
 
@@ -41,7 +41,7 @@ Note that if this is a function, it must return a string, rather than display it
 
 If the NPC is dead or asleep, Quest will append a comment. Alternatively you can give an NPC an "exDead" or "exAsleep" description.
 
-
+There are specialised templates described [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Systema-Naturae).
 
 
 
