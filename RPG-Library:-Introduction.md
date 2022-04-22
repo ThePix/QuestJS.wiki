@@ -22,19 +22,21 @@ If you are using a different language, you will need to include your own languag
 
 ### Contents
 
-[_Characters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters) Use RPG_PLAYER and RPG_NPC for the player and NPCs (that includes any monsters), rather than the usual templates.
-
-[_Templates for monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Systema-Naturae) Various templates are available (with a fantasy bias!).
-
-[_Communication_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Communicating-NPCs) If the player attacks one guard, the rest should join the battle!
+[_Getting Started_](https://github.com/ThePix/QuestJS/wiki/RPG:-Getting-started) How to add the libraries to your game, set up the player and create a few of the basics.
 
 [_Items_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items) Use the WEAPON or SHIELD template. For armour, just use the WEARABLE template. You can also create amulets, scrolls, potions and spellbooks.
+
+[_NPCs and Monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters) Use RPG_PLAYER and RPG_NPC for the player and NPCs (that includes any monsters), rather than the usual templates.
+
+[_Templates for monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Systema-Naturae) Various templates are available (with a fantasy bias!).
 
 [_Skills and spells_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells) Special skills for warriors are handled much like spells, and there is a lot of scope!
 
 [_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects) Spells can put special conditions - _effects_ - of a character or item.
 
 [_Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object) Combat is handled by creating an Attack object, which gets processed by various stake-holders before being applied to the target. It all happens in the background, but an idea of how that works is useful.
+
+[_Communication_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Communicating-NPCs) If the player attacks one guard, the rest should join the battle!
 
 [_Extra functions_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Extra-Functions) Functions you may find useful.
 
