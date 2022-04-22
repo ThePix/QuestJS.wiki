@@ -1,4 +1,7 @@
+ _There are various templates for specific types of monsters._
+
 Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
+
 
 It is convenient to divide the creatures of the multiverse into different categories, and give each category its own template. When creating a new monster, give it the right category and half the work is done.
 
@@ -16,4 +19,5 @@ It is convenient to divide the creatures of the multiverse into different catego
 
 Those mark * can be male or female (pass `true` in the template for female as usual), others will be referred to as "it" by default.
 
-[This page takes its name from the book by Carl Linnaeus in case you are wondering]
+ These include the standard
+
