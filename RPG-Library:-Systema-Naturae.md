@@ -2,6 +2,7 @@
 
 Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
 
+[This page takes its name from the book by Carl Linnaeus in case you are wondering]
 
 It is convenient to divide the creatures of the multiverse into different categories, and give each category its own template. When creating a new monster, give it the right category and half the work is done.
 
@@ -19,5 +20,14 @@ It is convenient to divide the creatures of the multiverse into different catego
 
 Those mark * can be male or female (pass `true` in the template for female as usual), others will be referred to as "it" by default.
 
- These include the standard
+All these include the standard RPG_TEMPLATE. An example of one in use:
 
+```
+  createItem("iron_cobra", RPG_CONSTRUCT(), {
+    "alias": "Iron cobra",
+    "desc": "A huge, mechanical snake, constructed of articulated segments.",
+    "hitpoints":50,
+    "armour":4,
+    "level":10,
+  }),          
+```
