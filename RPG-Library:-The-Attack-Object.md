@@ -1,15 +1,12 @@
-In theory, an RPG is all about role-playing. In practice, RPGs are most heavily concerned with combat, and so in a sense, this is the heart of the library.
+_The attack object does most of the work during combat. The attack object is created when a character initiates an attack, and destroyed when applied to the target. In theory, an RPG is all about role-playing, but in practice, RPGs are most heavily concerned with combat, and so in a sense, this is the heart of the library._
 
-Attack objects exist only while the attack is resolved, and are then destroyed, so will not get saved when the player saves the game.
-
-
+Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
 
 # Attacks
 
 There are two distinct stages to an attack. In the first stage, no target is assigned; changes here will affect them all. In the second stage the Attack object is cloned and assigned to one target; changes to the Attack object at this stage will apply to that target only.
 
-
-### Stage One
+### Stage One - Outgoing From The Attacker
 
 When an attack is made an Attack object is created. For a weapon attack, the attributes of the weapon are combined with the skill (a default is used if no skill is specified). For a non-weapon attack - usually a Spell - just the skill/spell attributes are used. Lists of primary and secondary targets are made, as determined by the skill/spell.
 
@@ -29,7 +26,7 @@ Any of these with a "modifyOutgoingAttack" function will have that function call
 
 Prior to stage two, the parent Attack object is cloned, and it is the clone that is then passed to each target (if there are multiple attacks against one target, a clone is created for each one). Stage two therefore applies to the clone of the original attack, and any changes made apply to only the clone.
 
-### Stage Two
+### Stage Two - Incoming To The Target
 
 In stage two, the attack is considered from the target point of view, so is _incoming_. Therefore spells, items, whatever need a "modifyIncomingAttack" function to modify the attack (this means an amulet could modify both an attack made by the wearer, and an attack targeting the wearing, or just one or the other).
 
@@ -37,6 +34,9 @@ In stage two, the attack is considered from the target point of view, so is _inc
 * active effects on anything the target is carrying
 * the target
 
+### Output
+
+The attack then needs to state what happened.
 
 # Using
 
