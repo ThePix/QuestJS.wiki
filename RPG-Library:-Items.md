@@ -1,3 +1,5 @@
+_RPGs have a lot of items, from magic weapons, to cursed rings._
+
 Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
 
 ### All items
