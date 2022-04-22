@@ -1,4 +1,4 @@
-An _effect_ is a temporary condition on a character or item.
+_An effect is a temporary condition on a character or item, such as the character being on fire or having a spell active on him._
 
 Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
 
