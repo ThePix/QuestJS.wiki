@@ -39,6 +39,8 @@ createItem("Mary_The_Weather", TOPIC(true), {
 })
 ```
 
+Topics can have a "msg" attribute, a "script" or both. If it has both, the script will be used first.
+
 ### Topics as an attribute
 
 You might prefer to create topics as an attribute of the character they belong to. This keeps them together, and is a little less typing. Behind the scenes Quest will use the attribute to create the usual topic objects (and then delete the attribute), so the end result is the same, and in fact there is no reason you could not create some topics one way and some the other way.
