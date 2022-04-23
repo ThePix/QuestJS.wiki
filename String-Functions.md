@@ -35,6 +35,7 @@ Options:
 * count:      if this is a number, the name will be prefixed by that (instead of the article)
 * doNotSort   if true the list is not sorted
 * separateEnsembles:  if true, ensembles are listed as the separate items
+* other attributes as described for [lang.getName](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms#langgetname)
 
 For example:
 
