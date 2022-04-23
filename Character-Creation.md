@@ -2,7 +2,7 @@ So you want a character creation screen...
 
 ![cc_diag](https://user-images.githubusercontent.com/9852110/129709093-8933c0bd-a871-45f5-9bb7-3d5a97e59641.png)
 
-This is not trivial, and the main complication is that you will need to work with HTML to display all the controls you want. If you are familiar with HTML controls, that will be a big help. That said, [at the end](#keep-it-simple) there is some general code for setting up a text field for name and a series of customisable drop-down menus that is most just copy-and-pasting.
+This is not trivial, and the main complication is that you will need to work with HTML to display all the controls you want. If you are familiar with HTML controls, that will be a big help. That said, [at the end](#keep-it-simple) there is some general code for setting up a text field for name and a series of customisable drop-down menus that is mostly just copy-and-pasting.
 
 Quest 6 has a built-in dialogue that will appear if `settings.startingDialogEnabled` is set to `true`... It just will not do anything.
 
@@ -232,6 +232,25 @@ settings.startingDialogAlt = function() {
   player.combat = 50
   player.class = 'Merchant'
   player.setAlias('Zoxx')
+}
+```
+
+### Further Customisation
+
+If you want to get deeper into customising the dialog, you might want to change the button. This needs to happen inside ` = function() {
+`, and if you write your own button, you need to give it an event listener.
+
+This example is for a dialogue where the content can change a lot, and the default button was moving up and down, depending on how big the content was. It therefore rebuilds the footer with an absolute position, but then has to give the new button the event listener.
+
+```
+settings.startingDialogInit = function() {
+  ...
+  document.querySelector('#name_input').focus()
+  document.querySelector('#dialog-footer').style.position = 'absolute';
+  document.querySelector('#dialog-footer').style.width = '460px'
+  document.querySelector('#dialog-footer').style.top = settings.startingDialogHeight - 10 + 'px'
+  document.querySelector('#dialog-footer').innerHTML = '<p style="text-align:center">[Click on blue text to scroll through available options]</p><button id="dialog-button" value="default">Confirm</button>'
+  document.querySelector("#dialog-button").addEventListener('click', settings.setUpDialogClick)
 }
 ```
 
