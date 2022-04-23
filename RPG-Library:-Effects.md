@@ -83,3 +83,20 @@ _finish(target):_ Run when the effect ends, this should not print anything, but 
 _suppressFinishMsg:_ When the effect finishes, Quest will inform the user unless this is set to true.
 
 _category:_ A string - a character can only have one effect of any specific category at a time. If a new effect is applied, an effect already there will be terminated. For example, casting _Stoneskin_ will cancel _Steelskin_.
+
+
+### Text processor support
+
+You can use the "effect" directive, which will test if an effect is on the player. This is useful if the effect will cause the player to see the world differently. The second parameter is the name of the effect, and must match exactly, including capitalisation. The third is the special text to use if the effect is on the player, while the fourth - which is optional - is used when the effect is not on the player.
+
+```
+"You see a {effect:Lore:Kalrish sovereign, probably about 300 years old:grubby coin}."
+```
+
+In fact there are some built-in shortcuts for more common effects, "lore" for "Lore", "darkV" for "Dark vision", "trueV" for "True vision" and "befuddled" for "Befuddled". The above could therefore be written:
+
+```
+"You see a {lore:Kalrish sovereign, probably about 300 years old:grubby coin}."
+```
+
+The names of these effects are set in rpg/lang-en.js, so can be modified if necessary.
