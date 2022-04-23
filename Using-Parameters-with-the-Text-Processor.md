@@ -90,6 +90,13 @@ To get the possessive form, use `nms`. This will append `'s` to the name, or rep
   -> It is Kyle's book.
 ```
 
+You can use "the-pa" instead of "the", and "a-pa" instead of "a" to have it use the possessive form. You need to specify whose it is with the fifth parameter. These two examples therefore have two colons together as they do not use the fourth. The first specifies the owner in the directive, the second as a parameter.
+
+```
+"There is {nm:obj:a-pa::Kyle}.", {obj:w.book}
+"There is {nm:obj:a-pa::npc}.", {obj:w.book, npc:w.Kyle})
+```
+
 ### cj, nv and pv
 
 To conjugate a verb, use cj (conjugate; which just gives the correct form of the verb), nv (noun-verb; prepends the name of the object to the verb) or pv (pronoun-verb; prepends the correct pronoun to the verb). Add a third parameter, `true`, to capitalise.
