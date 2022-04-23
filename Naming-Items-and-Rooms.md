@@ -300,7 +300,7 @@ You can include a number of options in a dictionary as a second parameter:
 * [itemname]_count: The count (of a COUNTABLE) to be prepended to the name
 * possessive: Gives the possessive form (appending `'s`, or just ' if ends in s) if `true`
 * ignorePossessive: If the item has an owner, set this to ture to ignore that
-* poss_adj: Set to an NPC. If that is the owner, it will use "his/her" rather than the name.
+* possAdj: Set to an NPC. If that is the owner, it will use "his/her" rather than the name.
 
 This improved version will have "the" before the item name, but only if appropriate to that item.
 
