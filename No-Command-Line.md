@@ -131,7 +131,7 @@ settings.funcForDynamicConv = 'showMenuDiag'
 ```
 
 
-### Meta-commads
+### Meta-commands
 
 How will the user indicate she wishes to save or load the game? Or toggle dark mode?
 
@@ -152,6 +152,8 @@ settings.toolbar = [
   }
 ]
 ```
+
+This assumes a score attribute on the player, by the way.
 
 Each button has a title - the tooltip the user will see if she hovers over it - an icon and a command.
 
