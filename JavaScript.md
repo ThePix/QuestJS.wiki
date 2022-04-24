@@ -55,7 +55,7 @@ const list = []                 // list cannot change...
 list.push(n)                    // but its contents can
 ```
 
-If you are unsure if a variable will change, use `let`. There is also an older keyword, `var`, which is much like `let`, but has some odd behaviour and no advantages, so I suggest avoiding it.
+If you are unsure if a variable will change, use `let`. There is also an older keyword, `var`, which is much like `let`, but has some odd behaviour and no advantages, so I suggest avoiding it, though you will see it a lot in on-line examples elsewhere.
 
 [In fact, you do not need to declare them if your file is not in "strict" mode, but you will have less bugs if you use "strict" mode, so declare your variables.]
 
