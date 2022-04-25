@@ -164,6 +164,14 @@ if (typeof w.table.alias === 'string') {
 }
 ```
 
+Note that you are comparing to a string, which could be "string", "number", "object" (which includes dictionary and array) or "boolean". If you need to test if it is an array (aka list), do this:
+
+```javascript
+if (Array.isarray(w.table.listOfStuff)) {
+  msg('It is a list!')
+}
+```
+
 In ASL you would probably not use GetString as you can use the `.` operator there too (the function exists for the visual editor), however it is common to use GetBoolean as that handles the case where the attribute does not exist.
 
 ```
