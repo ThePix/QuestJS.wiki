@@ -83,7 +83,7 @@ const createPlayerMoodObject = function(name, options) {
     afterCreation:function(o) {
       for (const s of o.options) {
         commands.unshift(new Cmd(s, {
-          regex:new RegExp('^' + s.toLowerCase() + ' ' + o.alias + '$'),
+          regex:new RegExp('^' + s.toLowerCase() + ' ' + o.alias.toLowerCase() + '$'),
           objects:[],
           value:s,
           object:o,
