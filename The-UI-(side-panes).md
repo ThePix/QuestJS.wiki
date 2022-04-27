@@ -44,6 +44,86 @@ Note that the default help command will modify its text based on these settings,
 
 The side pane will disappear when the screen width is less than `settings.panesCollapseAt`; this is for mobile users. However, you will want to set this to zero if you have no text input to ensure the side pane is always there. The map and/or image windows will disappear when the screen width is less than `settings.mapAndImageCollapseAt`.
 
+#### A game with attitude
+
+You could use this to allow the user to set on-going state for the player. This could be defensive or offensive during combat for an RPG or, is in this example, set the player's attitude to other characters. The line in the `settings.inventoryPane` dictionary is this:
+
+```
+  {name:'Set Player\'s...', alt:'settings', test:function(o) { return o.setting }, },
+```
+
+It will therefore list any object with "setting" set to `true`. You also need to set the initial values, which needs to be in settings.js again, but inside `settings.setup` (you may have other stuff going on in this function; that is fine). This is some general code that will set the value for all these to the first in the list.
+
+```
+settings.setup = function() {
+  for (const key in w) {
+    if (w[key].setting) w[key].set()
+  }
+}
+```
+
+We then need to create an object for each aspect the player can control. I am going to do this as a general function; you can just copy the lot into your game, perhaps in code.js.
+
+```
+const createPlayerMoodObject = function(name, options) {
+  createItem(name, {
+    setting:true,
+    options:options,
+    verbFunction:function(list) {
+      list.pop()
+      for (const s of this.options) list.push(s)
+    },
+    set:function(s) {
+      if (!s) s = this.options[0]
+      this.listAlias = this.alias + ': ' + s
+      player[this.name] = s
+    },
+    afterCreation:function(o) {
+      for (const s of o.options) {
+        commands.unshift(new Cmd(s, {
+          regex:new RegExp('^' + s.toLowerCase() + ' ' + o.alias + '$'),
+          objects:[],
+          value:s,
+          object:o,
+          script:function() {
+            o.set(this.value)
+            return world.SUCCESS_NO_TURNSCRIPTS
+          }
+        }))
+      }
+    },
+  })
+}
+```
+
+Then you need to call that function with your data. I am going to do two, so the user can select differently when interacting with men and women, mainly to show how it is done. The first attribute is the name, using the usual notation with underscores for spaces. The other attribute is the list of options.
+
+```
+createPlayerMoodObject("Attitude_to_men", ["Eager", "Aloof", "Jerk"])
+createPlayerMoodObject("Attitude_to_women", ["Friendly", "Aloof", "Bitch"])
+```
+
+The attitude is a setting on the player object.
+
+```
+if (player.Attitude_to_men === 'Jerk') {
+  kickHimWhenHeIsDown()
+}
+```
+
+I suspect the user will get annoyed if you change it for her, but it can be done:
+
+```
+w.Attitude_to_men.set('Aloof')
+```
+
+You could add extra options as the game progresses.
+
+```
+w.Attitude_to_men.options.push('Jaded')
+```
+
+
 ### Status Attributes
 
 Adding status attributes is quite unlike Quest 5. Rather than flag an attribute of the game or player as a status attribute, we set up an array of functions; each function can display anything from the game.
