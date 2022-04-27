@@ -27,6 +27,8 @@ The `compassPane` value turns the compass on or off. Set `symbolsForCompass` to 
 
 The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories.
 
+#### More on the inventory pane
+
 The example below sets it up a bit differently. This is for a _Star Trek_ game. The player can hold stuff, but everything else is done through crew members on the bridge. There is also an inventory for talking to someone on the main screen. An "onView" function is created first (and it _must_ be done first).
 
 ```
