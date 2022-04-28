@@ -125,6 +125,7 @@ You could add extra options as the game progresses.
 w.Attitude_to_men.options.push('Jaded')
 ```
 
+See [here](https://github.com/ThePix/QuestJS/wiki/Custom-Templates#update-an-existing-template-item-by-item) for how you could get this to work with dynamic conversations.
 
 ### Status Attributes
 
