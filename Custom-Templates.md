@@ -157,6 +157,50 @@ for (let i = 1; i < 6; i++) {
 
 There is an example with items [here](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON#buttons-in-a-loop).
 
+### Update an existing template item-by-item
+
+Most templates set a flag saying what they are, so in the `settings.setup` function you could go through all the objects in the world, and modify these specific objects.
+
+As an example, we will modify the TOPIC template. Let us suppose the user can select an attitude for how the player will interactive with men and another for women. This is set up [here](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes)#a-game-with-attitude). Now in your topics, you want different scripts to run depending on that attitude. The way to do that is to give each TOPIC objec a modified "runscript".
+
+the script could be set up elsewhere, perhaps in code.js. Here is an example. It assumes every object has either a "script" function or a full set of attitude scripts, "script_eager", "script_aloof", etc. (unlike the original, there is checking and you cannot use "msg").
+
+```javascript
+const altTopicRunscript = function() {
+  let obj = player.conversingWithNpc
+  if (obj === undefined) return errormsg("No conversing NPC called " + player.conversingWithNpc + " found.")
+  obj.pause()
+  this.hideTopic = this.hideAfter
+  const params = {char:obj, player:player, topic:this}
+
+  if (this.script) {
+    this.script.bind(obj)(params)
+  }
+  if (obj === w.Karina) {
+    if (obj['script_' + player.attitude_to_Karina]) obj['script_' + player.attitude_to_Karina].bind(obj)(params)  
+  }
+  else if (obj.isFemale) {
+    if (obj['script_' + player.attitude_to_Women]) obj['script_' + player.attitude_to_Women].bind(obj)(params)  
+  }
+  else if (obj.isMale) {
+    if (obj['script_' + player.attitude_to_Men]) obj['script_' + player.attitude_to_Men].bind(obj)(params)  
+  }
+  this.showHideList(this.nowShow, true)
+  this.showHideList(this.nowHide, false)
+  this.count++
+  world.endTurn(world.SUCCESS)
+}
+```
+
+In `settings.setup` you would need to include this code:
+
+```javascript
+  for (const key in w) {
+    if (w[key].conversationTopic) w[key].runscript = altTopicRunscript
+  }
+```
+
+
 ### Custom function
 
 Another approach is to have your own create function that calls the base function, but then does extra stuff.
