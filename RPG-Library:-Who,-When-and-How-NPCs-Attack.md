@@ -2,7 +2,7 @@ Handling when an NPC will choose to attack is complicated because there are so m
 
 NPCs have a "performAttack" function attribute that takes a target object. Calling this will make the NPC attempt one attack, though generally you are better leaving Quest to call it.
 
-If the NPC is not in the same room as the target, no attack will happen, however, if it exists, the NPC's "pursueToAttack" function will be called, and they could be used to have the NPC move closer to the target. the function should return `true` if the pursuit is still on or `false` to abandon the attack.
+If the NPC is not in the same room as the target, no attack will happen, however, if it exists, the NPC's "pursueToAttack" function will be called, and they could be used to have the NPC move closer to the target. The function should return `true` if the pursuit is still on or `false` to abandon the attack.
 
 ```javascript
   pursueToAttack:function(target) {
@@ -22,7 +22,7 @@ As this is a standard thing to want to do, it is actually built-in. Use like thi
 
 ### Who To Attack
 
-An NPC will attack if its "aggression" attribute is set to `true` and its target attribute is set to an object (usually the player!); it will attack that object.
+An NPC will attack if its "hostile" attribute is set to `true` and its target attribute is set to an object (usually the player!); it will attack that object.
 
 
 #### Allegiance
@@ -49,7 +49,7 @@ This works for NPCs too. If an NPC attacks one guard, all the guards will attack
 
 #### isHostile(target)
 
-To test if an NPC is hostile, use "isHostile", plus the target object. If the NPC has "aggression" set to true, and "target" set to the given target, or they are of the same allegiance, this will return `true`.
+To test if an NPC is hostile, use "isHostile", plus the target object. Hostile means the NPC will attack this round if in the same room as the player.
 
 
 ### When To Attack
@@ -68,9 +68,28 @@ Using "antagonise" will cause other NPCs that share signal groups to start attac
 
 #### When Attacked
 
-When a character (including the player) attacks another, "antagonise" will be called on the targeted character. Thus, if the player attacks any NPC, friend or foe, that NPC will respond in kind.
+When a character (including the player) attacks another, "antagonise" will be automaticallycalled on the targeted character. Thus, if the player attacks any NPC, friend or foe, that NPC will respond in kind.
 
-You can turn that off for a specific skill or spell by setting "suppressAntagonise" to true (you should do hat for healing spells for example). Alternatively "suppressAntagonise" can be a function that returns `true` when "antagonise" should be suppressed.
+You can turn that off for a specific skill or spell by setting "suppressAntagonise" to true (you should do that for healing spells for example). Alternatively "suppressAntagonise" can be a function that returns `true` when "antagonise" should be suppressed.
+
+#### Guarding a room or exit
+
+Use "setGuard" to have an NPC guard an exit or location. In this example, the first paramter is `false` - the orc will guard the room it is in. When it enters, the response, the second parameter will given. In this case it is a string, so it will just be printed - it will do no more than that (the orc will not actually attack), and it will do it every turn the player is in the room.
+
+```javascript
+  w.orc.setGuard(false, 'The orc eyes you suspiciously.')
+```
+
+This example has the first parameter set to a direction, so the orc is now guarding the exit, not the room. The second parameter is a function this time, so we could have it make an attack. The player will not use the exit either way.
+
+```javascript
+  w.orc.setGuard("east", function(char, exit) {
+    msg("It chucks a rock at you when you try to go east.")
+  })
+```
+
+You would use "w.orc.unsetGuard()" to stop it guarding either the location or exit.
+
 
 #### Agendas
 
