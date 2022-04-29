@@ -38,6 +38,10 @@ If you are using a different language, you will need to include your own languag
 
 [_Communication_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Communicating-NPCs) If the player attacks one guard, the rest should join the battle!
 
+[_Who, When and How NPCs Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Who,-When-and-How-NPCs-Attack) Controlling when NPCs attack, guard, etc.
+
+[_User Interface_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface) Under construction...
+
 [_Extra functions_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Extra-Functions) Functions you may find useful.
 
 ### A Note About Genre
