@@ -1,22 +1,23 @@
-Often in a text adventure one command (or other action) can have numerous outcomes, depending on the situation at the time. The `respond` function is a general way to handle this. It takes three parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "actor" should be amongst them; this describes the situation. The second parameter is an array of possible responses. The third is an optional function to run after the response has been handled, and will itself be sent the "params" dictionary, plus the response.
+Often in a text adventure one command (or other action) can have numerous outcomes, depending on the situation at the time. The `respond` function is a general way to handle this. It takes two parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "char" should be amongst them; this describes the situation. The second parameter is an array of possible responses.
 
 The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate.
 
 In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various things later, so needs all the relevant details we might want to access later. Let us suppose the user types ASK KYLE ABOUT THE HOUSE. The "actor" is Kyle, "text" is set to THE HOUSE, "text2" to ABOUT and "action" to ASK.
 
-The "list" parameter is all the possible responses, and we will look at that in a moment. Finally, there is a function that will be run after.
+The "list" parameter is all the possible responses, and we will look at that in a moment.
 
 ```javascript
     const params = {
       text:text1,
       text2:text2,
-      actor:this,
-      action:action,      
+      char:this,
+      action:action,
+      defaultScript:this.askTellDone
     }
-    return respond(params, list, this.askTellDone)
+    return respond(params, list)
 ```
 
-If no response is found, the function will report an error, and will return `false`.
+If no response is found, the function will report an error, and will return `false` - the system does expect you to have a default that will catch everything.
 
 If a response is found, and that response is flagged as "failed" (i.e., the "failed" attribute is set to `true`) if will return `false`, otherwise it will return `true`.
 
@@ -238,3 +239,13 @@ createItem("dinner_timetable", AGENDA_FOLLOWER(), {
 ```
 
 This is a simple system. In principle, your system could go down different branches depending on what the player does. Perhaps Kyle just gives up if the player tips away the soup three times...
+
+### Further Options
+
+You "params" dictionary can contain any data that is going to be useful to your tests and scripts, but at a minimum should include "char", the character this relates to - you will get an error otherwise. In addition you can include:
+
+**extraScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found
+
+**extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists).
+
+**noResponseNotError:** If set to `true` no error will be thrown if there is no response found. Generally this is bad as you want the user to see something, but the reactions system uses this because it is fine for the user to see nothing when an NPC is not reacting.
