@@ -11,39 +11,41 @@ settings.npcReactionsAlways = true
 
 This is an array of dictionaries, with each entry in the array being a different reaction.
 
-Each reaction has a "name", a "test", an "action" and (optionally) an "override". The "test" and "action" attributes should be functions taking a parameter, the NPC (you cannot use `this` inside the functions as it will refer to the dictionary in the array, not the NPC).
+Each reaction has a "name", a "test", a "script" and (optionally) an "override". The "test" and "script" attributes should be functions taking a dictionary parameter which will include the NPC as the "char2 attribute (you cannot use `this` inside the functions as it will refer to the dictionary in the array, not the NPC).
 
 The "override" attribute, if present, should be an array of strings. The "name" attribute is just a string used by the reaction system to identify each reaction. If an NPC has several reactions with the same name, only one will ever get used - this can be useful!
 
 If the NPC is present, Quest will go through each reaction in the dictionary. If the reaction has already been used, it will be skipped. Otherwise, the test is run, and if it returns `true`, the action will be run and any reactions listed in override will be flagged as completed as well as this one. Only one action will be used per turn per character - the first in the list that returns true from its "test" function.
 
-In this example, two reactions are set. The two test functions determine if the reaction will be used, whilst the action functions do the work of the reaction. The parameter in "test" and "action" can be omitted when not used, the second "action" uses it to illustrate how to do so.
+In this example, two reactions are set. The two "test" functions determine if the reaction will be used, whilst the "script" functions do the work of the reaction. The parameter in "test" and "script" can be omitted when not used, the second "script" uses it to illustrate how to do so.
 
 Note that the "bigHat" reaction takes priority, it overrides "smallHat". If the first reaction fires, it will override the second, so Mary will never comment on the small hat if she sees the player wearing the big hat first. The reaction that takes priority must appear earlier in the list.
 
 ```javascript
-   reactions:[
-      {
-        name:'bigHat',
-        test:function() {
-          return game.player.getOuterWearable("hat") === w.bigHat
-        },
-        script:function() { 
-          msg("'Wow, what a great hat,' Mary says.") 
-        },
-        override:["smallHat"],
+  reactions:[
+    {
+      name:'big_hat',
+      test:function() {
+        return player.getOuterWearable("head") === w.big_hat
       },
+      script:function() { 
+        msg("'Wow, what a great hat,' Mary says.") 
+      },
+      override:["small_hat"],
+    },
 
-      {
-        name:'smallHat',
-        test:function() {
-          return game.player.getOuterWearable("hat") === w.smallHat
-        },
-        script:function(npc) {
-          msg("'What a lovely hat,' " + lang.getName(npc) + " says.") 
-        },
+    {
+      name:'small_hat',
+      test:function() {
+        return player.getOuterWearable("head") === w.small_hat
       },
-    ],
+      script:function(params) {
+        msg("'What a lovely hat,' " + lang.getName(params.char) + " says.") 
+      },
+    },
+  ],  
 ```
 
 If there is a reaction, Quest will call pause() on the NPC to stop him doing anything else this turn. If you do not want that to happen, add `noPause:true,` to the dictionary.
+
+Reactions use the [`respond` function](https://github.com/ThePix/QuestJS/wiki/The-respond-function), and so can be nested.
