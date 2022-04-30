@@ -1,6 +1,6 @@
 Often in a text adventure one command (or other action) can have numerous outcomes, depending on the situation at the time. The `respond` function is a general way to handle this. It takes two parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "char" should be amongst them; this describes the situation. The second parameter is an array of possible responses.
 
-The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate.
+The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate (the [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) does too).
 
 In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various things later, so needs all the relevant details we might want to access later. Let us suppose the user types ASK KYLE ABOUT THE HOUSE. The "actor" is Kyle, "text" is set to THE HOUSE, "text2" to ABOUT and "action" to ASK.
 
