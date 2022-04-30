@@ -22,13 +22,13 @@ In this example, two reactions are set. The two test functions determine if the 
 Note that the "bigHat" reaction takes priority, it overrides "smallHat". If the first reaction fires, it will override the second, so Mary will never comment on the small hat if she sees the player wearing the big hat first. The reaction that takes priority must appear earlier in the list.
 
 ```javascript
-    reactions:[
+   reactions:[
       {
         name:'bigHat',
         test:function() {
           return game.player.getOuterWearable("hat") === w.bigHat
         },
-        action:function() { 
+        script:function() { 
           msg("'Wow, what a great hat,' Mary says.") 
         },
         override:["smallHat"],
@@ -39,7 +39,7 @@ Note that the "bigHat" reaction takes priority, it overrides "smallHat". If the 
         test:function() {
           return game.player.getOuterWearable("hat") === w.smallHat
         },
-        action:function(npc) {
+        script:function(npc) {
           msg("'What a lovely hat,' " + lang.getName(npc) + " says.") 
         },
       },
