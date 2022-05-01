@@ -1,6 +1,6 @@
-You can customise the UI in two places. The first is the CSS file in your game folder (the name of which you set with `settings.styleFile`); that controls thee colours, the fonts and stuff like that, and is discussed [here](Styling).
+You can customise the UI in two places. The first is the CSS file in your game folder (the name of which you set with `settings.styleFile`); that controls thee colours, the fonts and stuff like that, and is discussed [here](Styling). The second is the "settings.js" file, which controls whether the various elements are displayed and the actual text that will appear there (and other things unrelated to the interface). Other options in the "settings.js" file are discussed [here](Settings).
 
-The second is the "settings.js" file, which controls whether the various elements are displayed and the actual text that will appear there (and other things unrelated to the interface). Other options in the "settings.js" file are discussed [here](Settings).
+Note that the default HELP command will modify its text based on these settings, so it will be automatically customised for your game.
 
 For options for the main pane, see [here](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen)).
 
@@ -12,11 +12,6 @@ For how to control the display verbs see [here](https://github.com/ThePix/QuestJ
 settings.panes = 'left'
 settings.compass = true
 settings.symbolsForCompass = true
-settings.inventoryPane = [
-  {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return player.name; } },
-  {name:'Items Worn', alt:'itemsWorn', test:settings.isWorn, getLoc:function() { return player.name; } },
-  {name:'Items Here', alt:'itemsHere', test:settings.isHere, getLoc:function() { return player.loc; } },
-]
 settings.panesCollapseAt = 700
 settings.mapAndImageCollapseAt = 1200
 ```
@@ -25,11 +20,23 @@ The `panes` value can be set to "left", "right" or "none". If set to anything el
 
 The `compassPane` value turns the compass on or off. Set `symbolsForCompass` to true to have arrows, etc. instead of characters in the compass rose.
 
-The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories.
 
-#### More on the inventory pane
+The side pane will disappear when the screen width is less than `settings.panesCollapseAt`; this is for mobile users. However, you will want to set this to zero if you have no text input to ensure the side pane is always there. The map and/or image windows will disappear when the screen width is less than `settings.mapAndImageCollapseAt`.
 
-The example below sets it up a bit differently. This is for a _Star Trek_ game. The player can hold stuff, but everything else is done through crew members on the bridge. There is also an inventory for talking to someone on the main screen. An "onView" function is created first (and it _must_ be done first).
+
+### The inventory pane
+
+The "inventoryPane" value is an array of dictionaries. Set to an empty array to turn off inventories. Here is a basic example.
+
+```javascript
+settings.inventoryPane = [
+  {name:'Items Held', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return player.name; } },
+  {name:'Items Worn', alt:'itemsWorn', test:settings.isWorn, getLoc:function() { return player.name; } },
+  {name:'Items Here', alt:'itemsHere', test:settings.isHere, getLoc:function() { return player.loc; } },
+]
+```
+
+The next example is more involved. This is for a _Star Trek_ style game. The player can hold stuff, but everything else is done through crew members on the bridge. There is also an inventory for talking to someone on the main screen. An "onView" function is created first (and it _must_ be done first).
 
 ```
 settings.onView = function(item) { return w.ship.onView === item.name }
@@ -42,9 +49,28 @@ settings.inventoryPane = [
 
 The "getLoc" function is required in some cases where the location is not static - for example, the room the player is in changes. It is not required in this example.
 
-Note that the default help command will modify its text based on these settings, so it will be automatically customised for your game.
+Here is another example, which will say "Nothing" if there is nothing there.
 
-The side pane will disappear when the screen width is less than `settings.panesCollapseAt`; this is for mobile users. However, you will want to set this to zero if you have no text input to ensure the side pane is always there. The map and/or image windows will disappear when the screen width is less than `settings.mapAndImageCollapseAt`.
+```javascript
+settings.inventoryPane = [
+  {name:'You are holding...', alt:'itemsHeld', test:settings.isHeldNotWorn, getLoc:function() { return player.name; }, noContent:'Nothing' },
+  {name:'You are wearing...', alt:'itemsWorn', test:settings.isWorn, getLoc:function() { return player.name; }, noContent:'Nothing' },
+  {
+    name:'You can see...', 
+    alt:'itemsHere',
+    test:settings.isHere, 
+    getLoc:function() { return player.loc; },
+    noContent:'Nothing',
+    highlight:function(item) { 
+      if (item.npc) return 1
+      if (item.scenery) return 2
+      return 0
+    },
+  },
+]
+```
+
+It will also highlight some items. NPC items will additionally have the CSS class "highlight-item1", while scenery items will get "highlight-item2". The CSS classes will need to be set up in style.css, and could, for example, give NPCs a yellow background. Do check what it looks like in dark mode when you do this!
 
 #### A game with attitude
 
