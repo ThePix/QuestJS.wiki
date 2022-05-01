@@ -1,3 +1,7 @@
+QuestJS offers a num,ber of options for tracking time and scheduling events.
+
+# Turnscripts
+
 Quest 6 does not have turnscripts as such. Instead you can use any object as a turnscript by giving it the right attributes. This means that if you have an object that has to do something every turn, you can make that object itself be its own turnscript. A great example would be tracking the battery of a torch; you can attach the script that does that to the torch itself, rather than a turnscript in another part of the game. If you clone an object with a turnscript, the clone will have its own turnscript, and they will run entirely separately.
 
 The system has a few extra options that makes it rather more flexible, but we will start with a simple example. This is not attached to another object, so in effect is just like a Quest 5 turnscript.
@@ -74,11 +78,9 @@ The default "eventIsActive" attribute is a function that just returns the value 
     },
 ```
 
-# Scheduling Events
+### Scheduling Events
 
 What if you have things happening to a timetable? You might be writing a detective story, and the murderer is still active; the player has to act to stop more people being murdered. There are, therefore, events scheduled to fire at various points throughout the game. What is the best way to do that?
-
-### Strict, but simple
 
 If this is a simple timetable with events occurring on specific turns, regardless of what the player has done, we can set up a simple event script that fires the right event.
 
@@ -109,7 +111,7 @@ Note that we are using numbers as the keys for the dictionary. JavaScript is qui
 Although this is described as a strict timetable, there is some flexibility here. You can pause the count at any time by setting `w.timetable.eventActive` to `false`, and restart it later. Your events can also behave differently depending on the current situation.
 
 
-### Flexible, but complicated
+# Agendas
 
 Alternatively, we can tap into the [agenda system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) for NPCs. We do not need a full NPC, just an AGENDA_FOLLOWER, set up like this:
 
@@ -184,15 +186,16 @@ createItem("timetable", AGENDA_FOLLOWER(), {
 })
 ```
 
-# Coordinated events
+# Coordinated events with "respond"
 
 The schedule is a great way to manage the high level events, but what if you need finer control? By that I mean that the schedule can be used to determine what phase we are in the game, is it dinner time, has the party started? But sometimes you need to orchestrate events on a turn by turn basis.
 
 A great way to do this is with the [`respond`](https://github.com/ThePix/QuestJS/wiki/The-respond-function) function. It is not trivial, but it will allow you to create NPCs that seem to live independent lives, reacting to what goes on around them. There is a discussion of using `respond` with a timetable at the end of that page.
 
+
 # A Staged approach
 
-Another way to handle it is to break the game into a sequence of stages. This is a more high level approach, and you might want to still use the above to handle the turn-by-turn details, while a stage might last several hours. For example, one stage could be the player going to the dining room. Once there, stage two kicks in, where food is served, according to an agenda. After dinner stage three starts.
+Another way to handle scheduling is to break the game into a sequence of stages. This is a more high level approach, and you might want to still use the above to handle the turn-by-turn details, while a stage might last several hours. For example, one stage could be the player going to the dining room. Once there, stage two kicks in, where food is served, according to an agenda. After dinner stage three starts.
 
 This is probably best put inside the timetable object we created before. We need a few attributes. A function that handles it all, and a dictionary of functions to fire as we progress from one stage to the next, and an attribute to store the current value.
 
