@@ -189,3 +189,37 @@ createItem("timetable", AGENDA_FOLLOWER(), {
 The schedule is a great way to manage the high level events, but what if you need finer control? By that I mean that the schedule can be used to determine what phase we are in the game, is it dinner time, has the party started? But sometimes you need to orchestrate events on a turn by turn basis.
 
 A great way to do this is with the [`respond`](https://github.com/ThePix/QuestJS/wiki/The-respond-function) function. It is not trivial, but it will allow you to create NPCs that seem to live independent lives, reacting to what goes on around them. There is a discussion of using `respond` with a timetable at the end of that page.
+
+# A Staged approach
+
+Another way to handle it is to break the game into a sequence of stages. This is a more high level approach, and you might want to still use the above to handle the turn-by-turn details. One stage could be the player going to the dining room. One there, stage two kicks in, where food is served, according to an agenda. After dinner stage three starts.
+
+This is probably best put inside the timetable object we created before. We need three attributes. A function that handles it all, and a dictionary of functions to fire as we progress from one stage to the next, and an attribute to store the current value.
+
+```
+  stage:'beforeDinner',
+  launchStage:function(name) {
+    debugmsg("STAGE {show:name} IS HERE!", {name:name})
+    this.stage = name
+    this.gameStages[name]()
+    for (let key in w) {
+      if (w[key]['loc_' + name]) w[key].loc = w[key]['loc' + name]
+      if (w[key]['agenda_' + name]) w[key].agenda = w[key]['agenda_' + name]
+      if (w[key]['launchStage_' + name]) w[key]['launchStage_' + name]()
+      if (w[key]['show_' + name]) w[key].show()
+      if (w[key]['hide_' + name]) w[key].hide()
+    } 
+  },
+  gameStages:{
+    dinner:function() {
+    },
+    afterDinner:function() {
+    },
+  }
+```
+
+When dinner starts, do `w.timetable.launchStage('dinner')` to move to the next stage, and the "dinner" function will run. 
+
+In addition, and object with a "loc_dinner" attribute will be moved to that location, an "agenda_dinner" agenda will start that agenda, and a "launchStage_dinner" function will have that function called. Also, any topic with "show_dinner" will be shown and with "hide_dinner" will be hidden (following the usually rules for topics). This means you can set up your NPCs and topics to react to the change in stage, keeping the code there rather than in the timetable, which I think makes it easier to modify later.
+
+
