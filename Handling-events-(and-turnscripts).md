@@ -192,12 +192,16 @@ A great way to do this is with the [`respond`](https://github.com/ThePix/QuestJS
 
 # A Staged approach
 
-Another way to handle it is to break the game into a sequence of stages. This is a more high level approach, and you might want to still use the above to handle the turn-by-turn details. One stage could be the player going to the dining room. One there, stage two kicks in, where food is served, according to an agenda. After dinner stage three starts.
+Another way to handle it is to break the game into a sequence of stages. This is a more high level approach, and you might want to still use the above to handle the turn-by-turn details, while a stage might last several hours. For example, one stage could be the player going to the dining room. Once there, stage two kicks in, where food is served, according to an agenda. After dinner stage three starts.
 
-This is probably best put inside the timetable object we created before. We need three attributes. A function that handles it all, and a dictionary of functions to fire as we progress from one stage to the next, and an attribute to store the current value.
+This is probably best put inside the timetable object we created before. We need a few attributes. A function that handles it all, and a dictionary of functions to fire as we progress from one stage to the next, and an attribute to store the current value.
 
-```
+```javascript
   stage:'beforeDinner',
+  stagesElapsed:[],
+  afterStage:function(name) {
+    return !this.stagesElapsed.includes(name) 
+  },
   launchStage:function(name) {
     debugmsg("STAGE {show:name} IS HERE!", {name:name})
     this.stage = name
@@ -221,5 +225,19 @@ This is probably best put inside the timetable object we created before. We need
 When dinner starts, do `w.timetable.launchStage('dinner')` to move to the next stage, and the "dinner" function will run. 
 
 In addition, and object with a "loc_dinner" attribute will be moved to that location, an "agenda_dinner" agenda will start that agenda, and a "launchStage_dinner" function will have that function called. Also, any topic with "show_dinner" will be shown and with "hide_dinner" will be hidden (following the usually rules for topics). This means you can set up your NPCs and topics to react to the change in stage, keeping the code there rather than in the timetable, which I think makes it easier to modify later.
+
+If during play you want to know if this is the dinner stage, do:
+
+```
+  if (w.timetable.stage === 'dinner') {
+    // ...
+```
+
+If you need to know if we are in a stage after the dinner stage (and not currently the dinner stage), use:
+
+```
+  if (w.timetable.afterStage('dinner')) {
+    // ...
+```
 
 
