@@ -203,7 +203,7 @@ This is probably best put inside the timetable object we created before. We need
   stage:'beforeDinner',
   stagesElapsed:[],
   afterStage:function(name) {
-    return !this.stagesElapsed.includes(name) 
+    return this.stagesElapsed.includes(name) 
   },
   launchStage:function(name) {
     debugmsg("STAGE {show:name} IS HERE!", {name:name})
