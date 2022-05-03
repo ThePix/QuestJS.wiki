@@ -4,16 +4,16 @@ A quest is a task that the player is given within a game.
 
 In any game the player clearly has something to achieve to win the game, but there may be parts to that or besides that that have a defined set of steps to reach a specific goal. This is different to a puzzle because the player is told what is necessary for the next step - though that could require solving a puzzle. Quests are often given by other characters, and might include retrieving a certain object, handing a certain object to a specific individual, or whatever.
 
-Authors create a quest using `quest.create`. This adds the quest to an array `quest.data`. Note that this is not saved when the player saves; this means it can be modified when a game is updated. However, progress in a quest is attached to the player object, so is saved. If your game allows the player to control multiple characters, each character's progress in a quest is stored separately, so two or more characters can do the same quest, but each has to do every step of it.
+Authors create a quest using `quest.create`. This adds the quest to an array `quest.data`. Note that this is not saved when the player saves; this means a quest can be modified when the author updates a game. However, progress in a quest is attached to the player object, so is saved. If your game allows the player to control multiple characters, each character's progress in a quest is stored separately, so two or more characters can do the same quest, but each has to do every step of it.
 
 ### Creating
 
 The `quest.create` requires a string that is the name of the quest, an array that is each stage of the quest, and optionally a dictionary of other options.
 
 ```
-quest.create('An apple for Lara', [
-  {text:'Go find an apple.'},
-  {text:'Give the apple to Lara.'},
+quest.create('A carrot for Lara', [
+  {text:'Go find a carrot.'},
+  {text:'Give the carrot to Lara.'},
 ])
 ```
 
