@@ -35,3 +35,70 @@ Clones are not quite exact copies; these attributes will be different:
 * clonePrototype: Set to the prototype (if you clone a clone, this will be set to the original, not the cloned clone)
 * loc: Set to the location specified when the clone was created (undefined if none was set)
 * getSaveString: This attribute is used when saving the game, and is different for clones
+
+
+### Modifying Clones
+
+You can change clones quite a bit, as long as you only change string or number attributes. Here is an example of a function that will create a drink from a generic prototype, but then change its attributes to allow for different drinks.
+
+```javascript
+const createDrink = function(data) {
+  const drink = cloneObject(w.drink_prototype)
+  drink.setAlias(data.alias)
+  drink.alcohol = data.alcohol
+  drink.examine = data.examine
+  drink.msgDrink = data.drink
+  drink.loc = player.name
+  return drink
+}
+```
+
+The prototype might look like this:
+
+```javascript
+createItem("drink_prototype", TAKEABLE(), {
+  drink:true,
+  heldVerbs:["Sip", "Drink"], 
+  drink:function(options) {
+    msg(this.msgDrink, options)
+    options.drunk += this.alcohol
+    delete w[this.name]
+  },
+})
+```
+
+The data for each drink is a dictionary, which could be in an array somewhere, perhaps on the bar tender:
+
+```javascript
+  drinkList:[
+    {
+      name:'red wine', 
+      alias:'glass of red wine', 
+      examine:'A wineglass half full of red wine', 
+      drink:'You gulp back the red wine.',
+      alcohol:1,
+    },
+    {
+      name:'vodka', 
+      alias:'glass of Devlune vodka', 
+      examine:'A glass tumbler with an inch of vodka in it.', 
+      drink:'You take a breath, then knock the vodka back in one.',
+      alcohol:3,
+    },
+  ],
+```
+
+If you are using [dynamic conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations), you could then use that list to generate some conversation topics.
+
+```javascript
+for (const d of w.barman.drinkList) {
+  createItem("barman_" + verbify(d.name), TOPIC(true), {
+    loc:'barman',
+    alias:"Get me a " + d.name,
+    hideAfter:false,
+    data:d,
+  })
+}
+```
+
+What I like about systems like this is that if I later want to add a new drink to the list, it is just an addition to the array, "drinkList". Everything else will be done for you.
