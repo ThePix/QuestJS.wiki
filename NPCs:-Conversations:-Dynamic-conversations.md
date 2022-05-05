@@ -229,7 +229,7 @@ An alternative approach to greetings is to give an NPC a single starting topic t
 
 ### Count
 
-As mentioned above, each NPC has a "talktoCount" attribute. In addition, every topic has a "count" attribute that can be used to determine how many times the user has selected it.
+As mentioned above, each NPC has a "talktoCount" attribute. In addition, every topic has a "count" attribute that can be used to determine how many times the user has selected it. It will be zero in the topic's script the first time the topic is used.
 
 
 ### Accessing topics by alias
