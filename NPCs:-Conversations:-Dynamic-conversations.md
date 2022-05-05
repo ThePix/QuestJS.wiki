@@ -77,6 +77,10 @@ The object names will be the name of the NPC, followed by "_convTopics_" followe
 
 For "nowShow" and "nowHide", it maybe, therefore, be more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_.
 
+### Generating Topics
+
+If you have a lot of similar topics, you might want to think about creating them in a loop. The example [here](https://github.com/ThePix/QuestJS/wiki/Creating-objects-on-the-fly#modifying-clones) allows for several topics for a bar tender asking for different drinks.
+
 ### Topics in Action
 
 When the player talks to the NPC, a list of available topics will be displayed. A topic will be used if the player chooses that option (an extra option will be added allowing the player to choose none of the above). When a topic is used, its "script" function will be run (if there is one) and then its "msg" string displayed (if there is one).
