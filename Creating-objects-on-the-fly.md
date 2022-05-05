@@ -97,6 +97,12 @@ for (const d of w.barman.drinkList) {
     alias:"Get me a " + d.name,
     hideAfter:false,
     data:d,
+    script:function() {
+      let s = "'Get me a {show:drink:name},' you say to the barman.|"
+      s += "'Certainly.' He pours a generous glass of {show:drink:name}, and slides it over the bar to you."
+      msg(s, {drink:options.topic.data})
+      createDrink(options.topic.data)
+    }
   })
 }
 ```
