@@ -2,6 +2,9 @@ I am conscious that as Quest 6 gets more and more comprehensive, the documentati
 
 Note that I write documentation as I go along, so it is up-to-date with the latest GitHub upload. That means the most recent .zip file version may be a little behind the documentation. I also have to acknowledge that some pages may still be on older versions; if for example a function has been modified, the documentation for the function will get updated at the time, but example code that uses the function on other pages may be missed.
 
+You should be able to clone the help pages (i.e., make an offline copy), using this link. I have not tried it, but you probably need the Github Desktop installed.
+https://github.com/ThePix/QuestJS.wiki.git
+
 If you get stuck, post you questions in the QuestKit forum (which will hopefully get re-named soon...): http://textadventures.co.uk/forum/questkit
 
 ### Tutorial
