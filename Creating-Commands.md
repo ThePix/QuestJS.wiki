@@ -315,8 +315,6 @@ objects = [
 ];
 ```
 
-**Using a function**
-
 We will continue looking at the PUT/IN command. It is a good idea to create a function to do the work, as this will make it easy to add further commands instructing an NPC to do the command. With that in mind, the function needs to be sent the character who is doing it, plus the `objects` list discussed earlier.
 
 ```javascript
@@ -352,7 +350,11 @@ function handlePutInContainer(char, objects) {
 }
 ```
 
-I would suggest using text processor directives for the messages; I think it is less typing and you get better messages. This version also allows for different characters doing it. The loop would look like this:
+Note that to move the object we use its `moveFromTo` function. For most objects, this just sets the "loc" attribute to the destination, but some objects may work differently. For example, COUNTABLE objects need to add the count to the destination and deduct it from the source.
+
+Note also that in the verb attributes we were returning `true` or `false`, or using "falsemsg". This script has to return `world.SUCCESS` or `world.FAILED`, or use `failedmsg`.
+
+I would suggest using text processor directives for the messages; I think it is less typing and you get better messages. This version also allows for NPCs doing it. The loop would look like this:
 
 ```javascript
   // Go through each item
@@ -374,8 +376,6 @@ I would suggest using text processor directives for the messages; I think it is 
 }
 ```
 
-Note that to move the object we use its `moveFromTo` function. For most objects, this just sets the "loc" attribute to the destination, but some objects may work differently. For example, COUNTABLE objects need to add the count to the destination and deduct it from the source.
-
 The command, then, is just this:
 
 ```javascript
@@ -393,7 +393,7 @@ The command, then, is just this:
   }),
 ```
 
-### Instructing NPCs
+#### Instructing NPCs
 
 Then we can add a further command to handle instructing an NPC. There are two forms, TELL NPC TO... and NPC,..., so we give it two regular expressions:
 
@@ -479,11 +479,11 @@ commands.unshift(new Cmd('HelpCredits', {
   regex:/^(?:credits?|about)$/,
   score:10,
   script:function() {
-    metamsg("{b:Credits:}");
-    metamsg("This was written by The Pixie, on a game system created by The Pixie.");
-    return SUCCESS_NO_TURNSCRIPTS;
+    metamsg("{b:Credits:}")
+    metamsg("This was written by The Pixie, on a game system created by The Pixie.")
+    return world.SUCCESS_NO_TURNSCRIPTS
   },
-}));
+}))
 ```
 
 A second example, this one uses an item, and calls a function, `cmdDamage`.
@@ -500,14 +500,13 @@ commands.unshift(new Cmd('Burn', {
   useThisScriptForNpcs:true,
   script:function(objects) {
     const char = extractChar(this, objects)
-    if (!char) return FAILED;
+    if (!char) return world.FAILED
     if (!haveFireSource(char)) {
-      failedmsg(nounVerb(char, "need", true) + " a source of fire to burn something.");
-      return FAILED;
+      return failedmsg(nounVerb(char, "need", true) + " a source of fire to burn something.")
     }
-    return cmdDamage("fire", char, objects[0], "#### will not burn.");
+    return cmdDamage("fire", char, objects[0], "#### will not burn.")
   },
-}));
+}))
 ```
 
 Note that the commands in "commands.js" look slightly different as they are added to the `commands` array when it is initialised.
