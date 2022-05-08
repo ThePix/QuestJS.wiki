@@ -174,8 +174,6 @@ The value of this attribute can be a string or function, and can vary from item 
 
 You can specify which attribute the command should use with the "attName" attribute of the command; by default it will use the name of the command, in lower-case (in fact, it uses `verbify` to convert the command name to attribute name). If there are any non-alphanumeric characters in the name, you should specify an attribute that is only alphanumeric.
 
-If the attribute is a string, it will be printed. If it is a function, the function will be called.
-
 Here is the "Look at" command. The "attName" attribute is set to "examine", so if the player tries to examine an object, the object's "examine" attribute will be used (we cannot use "look at" for the attribute name as it has a space in it).
 
 ```javascript
@@ -199,29 +197,8 @@ If the command was called "Examine", we could omit the "attName" attribute:
   }),
 ```
 
-Although not show in these examples, the function will get sent a dictionary containing "char", the character doing the command, and "item", the object involved. This example uses the "char" entry to see who is reading the book.
 
-```javascript
-  read:function(options) {
-    if (options.char === w.Lara) {
-      return falsemsg ("It is not in a language {pv:char:understand}.", options)
-    }
-    msg ("'Okay.' Lara spends a few minutes reading the book.")
-  },
-```
-
-What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This should be a string but you can assume it will get sent to the text process with the usual parameters, so "char" for whoever is doing it, "item" for the item.
-
-```javascript
-  new Cmd('Take', {
-    regex:/^(?:take|get|pick up) (.+)$/,
-    objects:[
-      {scope:parser.isHere, multiple:true},
-    ],
-    defmsg:"{nv:chat:can't:true} take {nm:item:the}!";
-    },
-  }),
-```
+#### The verb attribute
 
 Your items can then be set up like this:
 
@@ -246,9 +223,54 @@ createItem("knife", TAKEABLE(), {
 })
 ```
 
-In the first example, "examine" is a simple string. In the second it is a function, taking the item as a parameter. The "take" attribute is done in the TAKEABLE template.
+In the first example, "examine" is a simple string. It will be given parameters so you can use text processor directives described [here](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
-If the command allows multiple items, Quest will go through each one and try it. If any one of them results in a success, this command will be considered successful (and turnscripts will run). To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes - if this is part of a set of several items, Quest will prepend the item's name for you, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
+In the second it is a function. This gives you more control; you might want additional checks and you will probably want the world to change. The function will get sent a dictionary containing "char", the character doing the command, and "item", the object involved. It should return `true` or `false` is successful or not - or more specifically whether a turn passes - though `true` is taken as the default.
+
+This example uses the "char" entry to see who is reading the book.
+
+```javascript
+  read:function(options) {
+    if (options.char === w.Lara) {
+      msg ("It is not in a language {pv:char:understand}.", options)
+      return false
+    }
+    msg ("'Okay.' Lara spends a few minutes reading the book.")
+    return true
+  },
+```
+
+There is a short cut that allows you to print a message and return false in one go, as this is very common in command attributes.
+
+```javascript
+  read:function(options) {
+    if (options.char === w.Lara) return falsemsg ("It is not in a language {pv:char:understand}.", options)
+
+    msg ("'Okay.' Lara spends a few minutes reading the book.")
+    return true
+  },
+```
+
+
+#### Adding a default
+
+What happens if an item has no attribute? You need to include a default to handle it, called "defmsg". This should be a string but you can assume it will get sent to the text process with the usual parameters, so "char" for whoever is doing it, "item" for the item.
+
+```javascript
+  new Cmd('Take', {
+    regex:/^(?:take|get|pick up) (.+)$/,
+    objects:[
+      {scope:parser.isHere, multiple:true},
+    ],
+    defmsg:"{nv:chat:can't:true} take {nm:item:the}!";
+    },
+  }),
+```
+
+
+#### Allowing for mutiple items
+
+If the command allows multiple items (that is, the player can do EXAMINE ALL or LOOK AT BOOK AND FIS), Quest will go through each one and try it. If any one of them results in a success, this command will be considered successful, and turnscripts will run. To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes - if this is part of a set of several items, Quest will prepend the item's name for you, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
 
 The two approaches are illustrated here:
 
@@ -256,6 +278,9 @@ The two approaches are illustrated here:
 msg("{multi}Taken!", options)
 msg("{nv:char:take:true} the {nm:item:the}.", options)
 ```
+
+
+#### Support for NPCs
 
 We can easily allow the user to have the player tell an NPC to use the this command too, just add "npcCmd:true" to it, and Quest will do all the hard work (behind the scenes two new commands will be created to handle that).
 
@@ -296,49 +321,58 @@ We will continue looking at the PUT/IN command. It is a good idea to create a fu
 
 ```javascript
 function handlePutInContainer(char, objects) {
+  // set up some useful variables
   let success = false;
   const container = objects[1][0];
   const multiple = objects[0].length > 1 || parser.currentCommand.all;
 
-  if (!container.container) {
-    msg(CMD_NOT_CONTAINER(char, container));
-    return FAILED; 
-  }
-  if (container.closed) {
-    msg(CMD_CONTAINER_CLOSED(char, container));
-    return FAILED; 
-  }
+  // Check the container
+  if (!container.container) return failedmsg("That's not a container!")
+  if (container.closed) return failedmsg("It's closed!")
 
-  for (var i = 0; i < objects[0].length; i++) {
-    debugmsg("About to do " + objects[0][i].name);
-    var flag = true;
-    if (!char.getAgreement("Put/in", objects[0][i])) {
-      // The getAgreement should give the response
-      continue;
-    }
+  // Go through each item
+  for (const obj of objects[0]) {
+    // Check each item; if it fails, continue to next item
     if (container.testRestrictions) {
-      flag = container.testRestrictions(objects[0][i]);
+      if (!container.testRestrictions(obj)) continue
     }
-    if (flag) {
-      debugmsg("Doing it");
-      if (!objects[0][i].isAtLoc(char.name)) {
-        msg(prefix(objects[0][i], multiple) + CMD_NOT_CARRYING(char, objects[1][i]));
-      }
-      else {
-        objects[0][i].moveFromTo(char.name, container.name);
-        msg(prefix(objects[0][i], multiple) + CMD_DONE);
-        success = true;
-      }
+    if (!obj.isAtLoc(char.name)) {
+      msg("You are not carrying " + lang.getName(item, {article:INDEFINITE}) + ".")
+      continue
     }
+
+    // If we get here, all is good, so go for it!
+    obj.moveFromTo(char.name, container.name);
+    msg("You put " + lang.getName(obj, {article:DEFINITE}) + " in " + lang.getName(container, {article:DEFINITE}) + ".")
+    success = true;
   }
-  return success ? SUCCESS : FAILED;
+  
+  // If any item was successful, that is a success
+  return success ? world.SUCCESS : world.FAILED
 }
 ```
-The first part of the code sets up some variables. Then we handle the container, checking it really is a container and it is open.
 
-Then we go through each item in turn, testing if the character will do it, checking if the container will accept it.
+I would suggest using text processor directives for the messages; I think it is less typing and you get better messages. This version also allows for different characters doing it. The loop would look like this:
 
-Note that the `msg` commands all start with a prefix. If the user types PUT ALL IN BOX, the prefix will be used, added before each response so the user know what it relates to.
+```javascript
+  // Go through each item
+  for (const obj of objects[0]) {
+    // Check each item; if it fails, continue to next item
+    if (container.testRestrictions) {
+      if (!container.testRestrictions(obj)) continue
+    }
+    if (!obj.isAtLoc(char.name)) {
+      msg("{nv:char:be:true} not carrying {nm:item:a}.", {char:char, item:obj})
+      continue
+    }
+
+    // If we get here, all is good, so go for it!
+    obj.moveFromTo(char.name, container.name);
+    msg("{nv:char:put:true} {nm:item:the} in {nm:containter:the}", {char:char, item:obj, container:container})
+    success = true;
+  }
+}
+```
 
 Note that to move the object we use its `moveFromTo` function. For most objects, this just sets the "loc" attribute to the destination, but some objects may work differently. For example, COUNTABLE objects need to add the count to the destination and deduct it from the source.
 
@@ -354,7 +388,7 @@ The command, then, is just this:
       {scope:parser.isPresent, attName: "container"},
     ],
     script:function(objects) {
-      return handlePutInContainer(game.player, objects);
+      return handlePutInContainer(player, objects);
     },
   }),
 ```
@@ -364,7 +398,7 @@ The command, then, is just this:
 Then we can add a further command to handle instructing an NPC. There are two forms, TELL NPC TO... and NPC,..., so we give it two regular expressions:
 
 ```javascript
-  new Cmd('NpcPut/in1', {
+  new Cmd('NpcPutIn', {
     regexes:[
       /^(.+), ?(put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
       /^tell (.+) to (put|place|drop) (.+) (in to|into|in|on to|onto|on) (.+)$/,
@@ -389,47 +423,6 @@ Then we can add a further command to handle instructing an NPC. There are two fo
   }),
 ```
 
-**Alternative approach**
-
-An alternative approach for letting the player tell the NPC to do it, is to flag the command to tell Quest to create the two versions for the NPC. _You can only do this for commands in the form verb-object._ We could not use this for PUT OBJECT IN CONTAINER, but we can for BURN OBJECT.
-
-This is done by setting "npcCmd" to `true`, just as with the first method of just using an attribute. In this case, however, we have our own script, so we need to tell Quest to use that for the NPC commands that it creates, by setting "useThisScriptForNpcs" to `true`.
-
-We also need to modify the script to handle the case where this is a request to an NPC. Here is an example; the first two lines can be copied into your own command.
-
-```javascript
-    const char = extractChar(this, objects)
-    if (!char) return FAILED;
-    return cmdDamage("fire", char, objects[0], "#### will not burn.");
-```
-
-What we are doing is assigning either the NPC or the player to the variable `char`. The `extractChar` function checks if "forNpc" is set to `true`, and if it is, it extracts the NPC from the list of objects.
-
-The last line does the actual work of the command - or as in this case calling another function to do it. This is where the character's "getAgreement()" function is called.
-
-Here is the whole command:
-
-```javascript
-new Cmd('Burn', {
-  npcCmd:true,
-  rules:[cmdRules.isHereRule],
-  regex:/^(burn) (.+)$/,
-  objects:[
-    {ignore:true},
-    {scope:parser.isPresent}
-  ],
-  useThisScriptForNpcs:true,
-  script:function(objects) {
-    const char = extractChar(this, objects)
-    if (!char) return FAILED;
-    if (!haveFireSource(char)) {
-      msg(nounVerb(char, "need", true) + " a source of fire to burn something.");
-      return FAILED;
-    }
-    return cmdDamage("fire", char, objects[0], "#### will not burn.");
-  },
-})
-```
 
 
 # Rules
@@ -475,13 +468,16 @@ commands.push(new Cmd('Spray', {
 
 # Adding to your game
 
-Once you have a command, you need to add it to the game system. Quest 6 looks for commands in an array called "commands", so it is simply a case of adding your command to that. JavaScript has two functions to do that; `push` adds an item to the end, and `unshift` adds it to the beginning. Usually it will not matter which you use, but if you are overriding an exist command, you need to use `unshift`, so Quest finds it first.
+Once you have a command, you need to add it to the game system. Quest 6 looks for commands in an array called "commands", so it is simply a case of adding your command to that. JavaScript has two functions to do that; `push` adds an item to the end, and `unshift` adds it to the beginning, you can use either (I use `unshift` because at one time the order mattered, and now it is habit).
 
-Here is an example where the command is created and added in one go. It overrides the built-in Credits command, so has to use `unshift`.
+If you are overriding an exist command, you should give your command a "score" attribute, set to, say 10, so Quest gives it priority.
+
+Here is an example where the command is created and added in one go. It overrides the built-in Credits command, so has a "score" attribute.
 
 ```javascript
 commands.unshift(new Cmd('HelpCredits', {
   regex:/^(?:credits?|about)$/,
+  score:10,
   script:function() {
     metamsg("{b:Credits:}");
     metamsg("This was written by The Pixie, on a game system created by The Pixie.");
@@ -514,4 +510,4 @@ commands.unshift(new Cmd('Burn', {
 }));
 ```
 
-Note that the commands in "commands.js" are slightly different as they are added to the `commands` array when it is initialised.
+Note that the commands in "commands.js" look slightly different as they are added to the `commands` array when it is initialised.
