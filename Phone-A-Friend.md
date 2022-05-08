@@ -378,29 +378,7 @@ For a news feeds, we give the phone an array of news pieces. As the game progres
 
 ### Search the internet
 
-The code for this is quite easy, but it will take a lot of effort to create all the entries. 
-
-There is an "internet" attribute for the data. This is a dictionary - in party because it is less typing that way. Then we have a "searchinternet" function that does the work. It presents a dialog the user can type into, then searches the keys of the dictionary.
-
-```javascript
-  internet:{
-    rabbit:"Rabbits are small mammals in the family Leporidae (along with the hare) of the order Lagomorpha (along with the pika).",
-  },
-  searchinternet:function() {
-    showTextDiag("Search the web", function(s) {
-      msg("On your phone you search for \"" + s + "\".")
-      const regex = RegExp(s)
-      for (const key in w.phone.internet) {
-        if (regex.test(key)) {
-          msg("You find: {i:" + w.phone.internet[key] + "}")
-          return true
-        }
-      }
-      msg("You find nothing of interest.")
-      return false      
-    })
-  },
-```
+See [here](https://github.com/ThePix/QuestJS/wiki/User-Input#text-input).
 
 
 ### Supporting save
