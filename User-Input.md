@@ -177,6 +177,52 @@ askText("What colour?", function(result) {
 })
 ```
 
-The `askDiag` function will show a dialog panel, with a text input, so is probably a better option if text input is disabled. It works example the same, except that there is a further option, which is the label for the "Submit" button. If no string is provided, there will be no button, but whetrher the button is there or not, the user can press Enter to submit their text.
+The `askDiag` function will show a dialog panel, with a text input, so is probably a better option if text input is disabled. It works exactly the same, except that there is a further option, which is the label for the "Submit" button. If no string is provided, there will be no button, but whether the button is there or not, the user can press Enter to submit their text.
 
-NOTE: Remember the user may submit an empty string. It is up to you to handle it.
+Remember the user may submit an empty string. It is up to you to handle it.
+
+Here is a more involved example. This might be on a mobile phone (cell phone), to allow the player to search the internet. The internet is represented by an array of day called internetData, which is not attached to an object, so will not be saved. Each entry in the array is a dictionary with a "name", "text" and optional "func" attributes.
+
+The code asks the user to type in a search term, then searches the names of each entry for a match. An exact word match gets priority over a part word. Entries earlier in the list will also get priority.
+
+```javascript
+    askDiag("Use your phone to look up..?", function(result) {
+      // Nothing typed, so do nothing
+      if (!result) return false
+      
+      // Require at least three characters to prevent the player just guessing entries
+      if (result.length < 3) {
+        return falsemsg("You can find nothing about \"" + result + "\" on your phone; perhaps a longer search term might work better?.")
+      }
+      
+      // Create regular expressions to search, the first needs a whole word match
+      const regex1 = new RegExp("\\b" + result + "\\b", 'i')
+      const regex2 = new RegExp(result, 'i')
+      
+      // exact word match goes in result1, otherwise result2
+      let result1, result2
+
+      // Search the data
+      for (const entry of internetData) {
+        if (entry.name.match(regex1)) {
+          result1 = entry
+          break
+        }
+        if (!result2 && entry.name.match(regex2)) {
+          result2 = entry
+        }
+      }
+
+      // handle the result
+      if (!result1) result1 = result2
+      if (!result1) {
+        return falsemsg("You can find nothing interesting about \"" + result + "\" on your phone.")
+      }
+      msg('You look up "' + result + '" on your phone:')
+      // Use "lookup" CSS class to differentiate the text (set up in style.css)
+      msg(result1.t, {}, 'lookup')
+      if (result1.func) result1.func()
+    })
+```
+ 
+
