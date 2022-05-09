@@ -1,5 +1,13 @@
 There are a lot of options available to you when you create a command - so many that it may be over-whelming at first. This page presents some of the more obscure points.
 
+
+### The PARSER command
+
+In "dev" mode, you can use the PARSER command to see debugging information from the parser. This is useful if the parser is getting the wrong command or wrong item. You can check if it thinks your command is a match at all, and then see how it scores.
+
+There are various ways to point the parser to a command or item, but an easy one is to give the command a "score" attribute, or the item a "parserPriority" attribute, both of which should be a number. The higher the number, the more the parser will tend to pick that one. Or set it to a negative number to discourage the parser from picking it.
+
+
 ### Regular Expressions
 
 Quest uses regular expressions to match input to commands, and then fragments of the text to match items. It is a big subject, discussed [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
@@ -41,6 +49,7 @@ parser.abort()
 The user will see a message saying which commands were skipped (so you might want to consider where you put the above line; I suggest it go after the message about the ravenous demon.
 
 I appreciate this will require some careful forethought by the author; I am not entirely convinced anyone will actually think to use it, but the option is there.
+
 
 ### Allowing for multiple items in a command
 
@@ -125,6 +134,7 @@ If you want to check if something has been examined, you can use the fact that J
   if (w.rabbit.examine_count) {
     //...
 ```
+
 
 ### Extended Scope
 
