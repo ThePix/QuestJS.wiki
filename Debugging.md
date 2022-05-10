@@ -126,6 +126,7 @@ const walkthroughs = {
   ]
 }
 ```
+Type HIGHLIGHT to highlight parser, error and meta messages. This can be helpful to pick out issues in a long walkthrough.
 
 More [here](https://github.com/ThePix/QuestJS/wiki/Walk-throughs).
 
