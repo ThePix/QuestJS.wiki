@@ -117,6 +117,12 @@ When in dev mode, a number of extra commands are available, as discussed in the 
 
 # Debugging Commands
 
+### Warp
+
+Type `WARP <object name>`. If the object is a room, the player will immediately go there. If it is an item - and it uses the usual "loc" attribute - if will be held by the player (and "scenery" attribute removed). A turn will pass.
+
+This is a quick way to get to where you need to test.
+
 ### Walk-through
 
 Type `WT <name>` to run a walk-through.
