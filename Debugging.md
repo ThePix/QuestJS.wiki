@@ -171,3 +171,25 @@ settings.statsData = [
 ```
 
 Note that numbers could change as the game progresses; for example an item might stop being scenery.
+
+
+### Custom debugging commands
+
+You can easily add your own debugging commands - just wrap the normal command in an `if` statement. This example adds a CHEAT command that will get the player to a certain location, with attributes set and with a certain item. This can be very useful during game development as you can quickly get to the bit of your game that you are working on. When you start on another bit, just change the script. And when you release your game, as long as you set `settings.playMode` to "play" - which you should be doing anyway - users will not have access to the command as it just will not exist.
+
+```
+if (settings.playMode === 'dev') {
+  commands.push(new Cmd('DebugCheat', {
+    regex:/^cheat$/,  
+    objects:[
+    ],
+    script:function(objects) {
+      player.loc = 'palace'
+      player.status = 14
+      player.hasSeenEvidence = true
+      w.macguffin.loc = player.name
+      return world.SUCCESS
+    },
+  })) 
+}
+```
