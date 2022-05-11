@@ -97,7 +97,9 @@ There is an explanation of many of these [here](https://github.com/ThePix/QuestJ
 
 <tr><th colspan="4">Development</th></tr>
 <tr><td>reportAllSvg</td><td>Boolean</td><td>false</td><td>If true, when an SVG image is displayed, the raw text will go to the console</td></tr>
-<tr><td>statsData</td><td>array of dictionaries</td><td>*</td><td>Used by the STATS command, see [here](https://github.com/ThePix/QuestJS/wiki/Debugging#statistics).</td></tr>
+<tr><td>statsData</td><td>array of dictionaries</td><td>*</td><td>Used by the STATS command, see [here](https://github.com/ThePix/QuestJS/wiki/Debugging#statistics)</td></tr>
+<tr><td>disableWaitInDevMode</td><td>Boolean</td><td>false</td><td>If true the game will ignore `wait` and `pause` when in development mode</td></tr>
+
 </table>
 
 
