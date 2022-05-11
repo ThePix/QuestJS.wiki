@@ -82,6 +82,10 @@ If you send an object or array, the entire object or array will be there and you
 
 ![console1](https://user-images.githubusercontent.com/9852110/71088607-b4c76980-2196-11ea-9ede-a6170f31772f.png)
 
+Do not be afraid to put these statements in the built-in libraries if that is going to help. As long as you remove them later, it will be fine (and the console will tell exactly where they are in case you forget).
+
+Note that `msg` output is stored in a buffer and may appear out of order compared to other output, so can be misleading.
+
 ### JavaScript commands
 
 You can also type into the console. Want to know the state of the "torch" object? Just type `w.torch` (and press enter twice) and all the attributes will be listed, and you can check they are what you expect them to be. You can even run functions from here. Type `msg('hello')` and "hello" will appear in your game screen. Type `w.torch.loc=game.player.name` and the torch will be in the player's possession. You can do literally anything from here!
