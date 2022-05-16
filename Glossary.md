@@ -27,7 +27,7 @@ A dictionary is a collection of values, where each value is accessed through a k
 
 In computing a dictionary is a whole bunch of key-value pairs. And really, that is all an object is in both Quest 5 and Quest 6 (and indeed any interactive fiction system, I would guess).
 
-In Quest 6, a dictionary can store anything; numbers, strings, functions, arrays, dictionaries. One dictionary can be used for multiple types, but note that dictionary attributes of objects will not be saved.
+In QuestJS, a dictionary can store anything; numbers, strings, functions, arrays, dictionaries. One dictionary can be used for multiple types, but note that dictionary attributes of objects will not be saved.
 
 Technically, there are no dictionaries in JavaScript, they are actually objects, but you can treat them as dictionaries, and it is useful to distinguish them from objects in the sense of items and locations.
 
@@ -56,13 +56,14 @@ You may come across mention of F12 in this documentation or if you get an error 
 
 That is not the case for Safari. You will need to first enable the "Developer Menu", by going to _Safari Menu - Preferences_ and selecting the "Advanced Tab", then ticking "Show develop menu in menu bar". Then you can do Option-Command-C to open the console.
 
+
 ### Free action
 
 A free action is a command that relates to the game world, but the user can do it without time passing. For example, the LOOK command gives the user information about the game world, but is (presumably) just reminding the user about the text she has already seen; it is not having the player take a minute to survey the location.
 
 LOOK, EXITS, INVENTORY, MAP and TOPICS are all free actions.
 
-In Quest 6, authors can set `settings.lookCountsAsTurn` to true to make all free actions become normal commands.
+In QuestJS, authors can set `settings.lookCountsAsTurn` to true to make all free actions become normal commands.
 
 See also Meta-command.
 
@@ -74,7 +75,7 @@ From Wiki: _Interactive fiction, often abbreviated IF, is software simulating en
 
 ### Item
 
-An item is a type of object; an entity in the game world. Items are things the player can manipulate; everything except locations is considered an item in Quest 6.
+An item is a type of object; an entity in the game world. Items are things the player can manipulate; everything that is not a location is considered an item in QuestJS. It is possibly for an object to be both, but this is not supported and probably a bad idea.
 
 
 ### Key
@@ -155,7 +156,7 @@ QuestJS or Quest 6 is the latest version.
 
 ### Regular Expression (Regex)
 
-A regular expression, or regex for short, is a pattern that can be matched against a string. It allows for various types of wildcards, quantifiers, groups and anchors, allowing for the construction of very complex patterns. They are an important part of the parser as commands are both found by matching against regexes, but a superficial knowledge of them will suffice for Quest 6.
+A regular expression, or regex for short, is a pattern that can be matched against a string. It allows for various types of wildcards, quantifiers, groups and anchors, allowing for the construction of very complex patterns. They are an important part of the parser as commands are both found by matching against regexes, but a superficial knowledge of them will suffice for QuestJS.
 
 More [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
 
@@ -201,7 +202,7 @@ Note that if you have an object with a dictionary attribute, and a function insi
 
 The user interface, or UI, is the bit of your game between the game and the real world - that is to say, what appears on the screen and how the player interacts with it.
 
-As QuestJS runs in a browser, and is entirely written in JavaScript, there is a huge amount you can do. If you have every seen it on a web site, you can do it in QuestJS - but not necessarily be easily...
+As QuestJS runs in a browser, and is entirely written in JavaScript, there is a huge amount you can do. If you have every seen it on a web site, you can do it in QuestJS - but not necessarily easily...
 
 It is a huge topic, and there are a lot of pages on your various options. [Here](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience) is the introduction.
 
