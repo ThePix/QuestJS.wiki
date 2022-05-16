@@ -126,6 +126,7 @@
 * [Image-based maps](https://github.com/ThePix/QuestJS/wiki/Image-based-Maps)
 * [Hex maps](https://github.com/ThePix/QuestJS/wiki/Hex-Maps)
 * [Adding a playing board](Showing-a-board)
+* [Roulette!](https://github.com/ThePix/QuestJS/wiki/Roulette!)... in a grid
 
 # UI: Dialogue boxes
 
