@@ -6,10 +6,12 @@ This is pretty easy to do.
 
 ### The Settings
 
-If you are using side panes, all of this needs to go in settings.js. It turns off the compass, adds a new side pane (which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)) and modifies some settings in rooms.
+If you are using side panes, all of this needs to go in settings.js. It turns off the compass, stops the location lit of directions getting save, then adds a new side pane (which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)) and finally goes through all the locations and modifies them, as discussed later.
 
 ```javascript
 settings.compassPane = false
+
+settings.saveLoadExcludedAtts.push("dests")
 
 settings.setup = function() {
   createAdditionalPane(2, "Go to", 'directions', function() {
