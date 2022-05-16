@@ -13,7 +13,7 @@ Everything is done via a bunch of settings, the basics of which are here:
 ```javascript
 settings.startingDialogTitle = "Who are you?"
 settings.startingDialogWidth = 500
-settings.startingDialogHeight = 480
+settings.startingDialogHeight = 'auto'
 settings.startingDialogButton = 'OK'
 settings.startingDialogHtml = '<p>Empty</p>'
 settings.startingDialogOnClick = function() {
@@ -162,7 +162,7 @@ settings.professions = [
 
 settings.startingDialogTitle = "Who are you?"
 settings.startingDialogWidth = 500
-settings.startingDialogHeight = 480
+settings.startingDialogHeight = 'auto'
 settings.startingDialogButton = 'OK'
 
 settings.startingDialogHtml = '<p>Name: <input id="namefield" type="text" value="Zoxx" /></p>'
@@ -283,7 +283,7 @@ If you are not that confident with HTML, you can use this basic template. Just p
 settings.startingDialogEnabled  = true
 settings.startingDialogTitle = "Who are you?"
 settings.startingDialogWidth = 320
-settings.startingDialogHeight = 100 + 29 * settings.charData.length
+settings.startingDialogHeight = 'auto'
 
 settings.startingDialogHtml = '<table border="1"><tr><td>Name</td><td><input id="namefield" type="text" value="Dani"  style="width:200px"/></td></tr>';
 for (const el of settings.charData) settings.addDropDown(el)
