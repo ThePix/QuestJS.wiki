@@ -4,9 +4,9 @@ One possible alternative is to offer the user a list of destinations. Instead of
 
 This is pretty easy to do. 
 
-### The Sidepane
+### The Settings
 
-All of this needs to go in settings.js; if you are not using the side pane, you can skip it.
+If you are using side panes, all of this needs to go in settings.js. It turns off the compass, adds a new side pane (which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)) and modifies some settings in rooms.
 
 ```javascript
 settings.compassPane = false
@@ -15,29 +15,44 @@ settings.setup = function() {
   createAdditionalPane(2, "Go to", 'directions', function() {
     let html = ''
     if (!currentLocation.dests) return html
-
+    
     for (const ex of currentLocation.dests) {
       const dest = w[ex.name]
       html += '<div style="margin-bottom: 10px;"><p class="item" onclick="runCmd(\'go to ' + dest.alias.toLowerCase() + '\')">' + dest.headingAlias + '</p></div>'
     }
     return html
   })
+  
+  for (const key in w) {
+    const o = w[key]
+    if (o.dests) {
+      for (const ex of o.dests) {
+        const dest = w[ex.name]
+        if (!dest) log('Warning: ' + ex + ' in the destinations for ' + key + ' is not a location.')
+        ex.origin = o
+        ex.dir = 'to ' + (dest.dirAlias ? dest.dirAlias : dest.alias)
+      }
+    }
+  }
 }
 
+If you are not using side panes, you can skip much of that, and just use this instead:
 
-settings.roomCreateFunc = function(o) {
-  if (o.dests) {
-    for (const ex of o.dests) {
-      ex.origin = o
-      ex.dir = 'to ' + (o.dirAlias ? o.dirAlias : o.alias)
+```javascript
+settings.setup = function() {
+  for (const key in w) {
+    const o = w[key]
+    if (o.dests) {
+      for (const ex of o.dests) {
+        const dest = w[ex.name]
+        if (!dest) log('Warning: ' + ex + ' in the destinations for ' + key + ' is not a location.')
+        ex.origin = o
+        ex.dir = 'to ' + (ex.dirAlias ? ex.dirAlias : dest.alias)
+      }
     }
   }
 }
 ```
-
-The first line just turns off the existing compass. The next bit adds a new pane, with the `createAdditionalPane` function, which is discussed [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane), and includes a special function that authors can add and will be called each turn to update any custom UI elements. The rest is then defining that function.
-
-The `settings.roomCreateFunc` goes through exits after a room is created, and sets its origin (this is done behind the scenes normally).
 
 
 ### The locations
@@ -63,22 +78,10 @@ createRoom("kitchen", {
 })
 ```
 
-There is also a "dirAlias" attribute. This will be used when the game says the player is going somewhere. We want it to say the player is going to "the kitchen".
+There is also a "dirAlias" attribute you can add to the exit. This will be used when the game says the player is going somewhere. We want it to say the player is going to "the kitchen".
 
-Quest sets the "dir" and "origin" attributes of exits automatically, but because our exits are in an unexpected place, we will need to do that. However, we can still get Quest to do most of the work, by adding this to settings.js.
+Quest sets the "dir" and "origin" attributes of exits automatically, but because our exits are in an unexpected place, we will need to do that. However, we can still get Quest to do most of the work - this was what we did in settings.js.
 
-This will be run after a location is created, and will now automatically set the attributes for all our exits.
-
-```
-settings.roomCreateFunc = function(o) {
-  if (o.dests) {
-    for (const ex of o.dests) {
-      ex.origin = o
-      ex.dir = 'to ' + (o.dirAlias ? o.dirAlias : o.alias)
-    }
-  }
-}
-```
 
 ### The command
 
