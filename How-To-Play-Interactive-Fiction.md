@@ -7,11 +7,11 @@ We will assume the game allows text commands to be typed. Some games have a side
 
 The basic concept here is that the user - the person playing the game - types commands, and the parser attempts to understand them, and apply them to the  the character in the game world.
 
-Quest 6 tries to make it clear if it has understood the words. In the image below, user has first used a word the game does not understand, and gets a response from the parser saying so. Then the user has tried again, and this time the parser understands the text. If the text is red, that means Quest 6 hit an internal error; hopefully you will not see that!
+QuestJS tries to make it clear if it has understood the words. In the image below, user has first used a word the game does not understand, and gets a response from the parser saying so. Then the user has tried again, and this time the parser understands the text. If the text is red, that means QuestJS hit an internal error; hopefully you will not see that!
 
 ![play02](https://user-images.githubusercontent.com/9852110/122008228-b20bfb80-cdb0-11eb-97d8-9607d2bacdd4.png)
 
-Even if a command has been understood, it may not be applicable right now. In the third try in the image above, we try to pick up the latter a second time. The game knows what we mean, but tells us it is not possible, because we already have it.
+Even if a command has been understood, it may not be applicable right now. In the third try in the image above, we try to pick up the letter a second time. The game knows what we mean, but tells us it is not possible, because we already have it.
 
 Generally, a turn will pass only if the command was understood and was also successful.
 
@@ -27,7 +27,7 @@ _If you are using a full keyboard for a Quest 6 game, when "Num-Lock" is on you 
 
 ### Other One-Word Commands
 
-You can also use `LOOK` (or just `L` or 5 on the number pad) to see the room description again, or `WAIT` (or `Z` or the dot on the number pad) to allow time to pass without the player doing anything. Type INVENTORY (or `I` or `INV`) to display your inventory, that is, a list of items you are carrying. The EXITS command will tell you any obvious exits.
+You can also use `LOOK` (or just `L` or 5 on the number pad) to see the room description again, or `WAIT` (or `Z` or the dot on the number pad) to allow time to pass without the player doing anything. Type INVENTORY (or `I` or `INV`) to display your inventory, that is, a list of items you are carrying (or wearing). The EXITS command will tell you any obvious exits.
 
 You can also go back a turn with `UNDO`.
 
@@ -62,31 +62,21 @@ Use `SILENT` to toggle sounds and music. Use `MAP` to toggle/show the map. Use `
 
 #### Save/Load
 
-To save your progress, you can use SAVE...
+To save your progress, you can use `SAVE` and `LOAD`.
 
-In Quest 6, you also need a file name, so type SAVE [filename]. By default, if you have already saved the game, you will not be permitted to save with the same filename, to prevent you accidentally saving when you meant to load. However, you can overwrite a file with the same name by using SAVE [filename] OVERWRITE or just SAVE [filename] OW.
-
-To load your game, refresh/reload the page in your browser, then type LOAD [filename]. To see a list of all your QuestJS save games, type DIR or LS. You can delete a saved file with DELETE [filename] or DEL [filename].
-
-Quest 6 Games are saved on your computer in a special area for the browser called "localStorage". They may not be available on another computer. Niote also that save games will be lost if your browser is set to clear "localStorage" when the browser closes.
+In QuestJS the `SAVE` command on its own gives instructions on how to save, so try that!
 
 #### Transcript
 
-The TRANSCRIPT or SCRIPT command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. Use SCRIPT ON to turn on recording and SCRIPT OFF to turn it off. Use SCRIPT SHOW or just [Ctrl]-[Enter] to display it (it will appear in a new tab; you will not lose your place in the game). To empty the file, use SCRIPT CLEAR. You can also do SCRIPT START to both clear the old data and start recording.
-
-You can add a comment to the transcript by starting your text with an asterisk (*) - Quest will record it, but otherwise just ignore it.
-
-If you complete the game the text input will disappear, however if you have a transcript recorded, a link will be available to access it.
-
+The `TRANSCRIPT` or `SCRIPT` command can be used to handle recording the input and output. This can be very useful when testing a game, as the author can go back through it and see exactly what happened, and how the user got there. As with `SAVE`, in QuestJS just type `SCRIPT` on its own to see instructions on how to use this feature.
 
 ### Accessibility
 
 Type `DARK` to toggle dark mode or `SPOKEN` to toggle the text being read out (the latter is somewhat browser dependent). Use `FONT` to toggle all the fonts the author carefully chose to a standard sans-serif font.
 
-
 ### Shortcuts
 
-You can often just type the first few characters of an item's name and Quest will guess what you mean.  If fact, if you are in a room with Brian, who is holding a ball, and a box, Quest should be able to work out that `B,PUT B IN B` mean you want Brian to put the ball in the box.
+You can often just type the first few characters of an item's name and QuestJS will guess what you mean.  If fact, if you are in a room with Brian, who is holding a ball, and a box, QuestJS should be able to work out that `B,PUT B IN B` mean you want Brian to put the ball in the box.
 
 You can use `T` as a shortcut for `TAKE` and `D` for `DROP`.
 
