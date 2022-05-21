@@ -1,8 +1,8 @@
 CSS, Cascading Style Sheets, is the standard way to add styling to a web page. It is actually a pretty complicated topic, so this is only going to be a fairly superficial overview.
 
-CSS styling can be defined in several places, and the format is slightly different depending on where it is done, but we will start with the CSS file. In Quest 6, this is styles.css.
+CSS styling can be defined in several places, and the format is slightly different depending on where it is done, but we will start with the CSS file. In Quest 6, this is style.css.
 
-A CSS definition has two parts; a selector and a declaration. The declaration can itself be composed of several properties, where each property consists of a name and a value. Here is an example:
+A CSS definition has two parts; a selector and a declaration. The declaration can itself be composed of several properties, where each property consists of a name and a value - just like attributes in Quest in fact, except each line ends with a semi-colon, not a comma. Here is an example:
 
 ```
 p {
