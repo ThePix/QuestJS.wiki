@@ -6,7 +6,11 @@ We can further divide testing code in to function testing, system testing and ga
 
 Game testing is ensuring the whole thing works. At its simplest, making sure the player can get from the start to the end. Unit testing is not the best tool for this - you should be using [walk-throughs](https://github.com/ThePix/QuestJS/wiki/Walk-throughs) and [beta-testing](https://github.com/ThePix/QuestJS/wiki/Debugging#beta-testing) - so will will not consider it any further here.
 
-_Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source - and it is far better if you find it than the users. In the long run it is definitely worthwhile for complicated games._
+Unit testing can be frustrating! I find about two thirds of the bugs it finds are bugs in my tests rather than my actual code, and it can feel like you are wasting your time. However, it does pick up real bugs, and when it does it is usually easier to locate the source - and it is far better if you find it than the users.
+
+Where it really excels is when you make a change that could impact different parts of your game. How can you be sure every part still works as it should?  If you have good unit testing, just run your tests and you can be confident all is good. This is especially good when updating a competition entry during the judging period, as you need to be quick getting the update out, but also need to sure you have not messed anything up.
+
+In the long run it is definitely worthwhile for complicated games.
 
 # Basics
 
@@ -131,8 +135,6 @@ If you turn on `test.fullOutputData` both these functions will get arrays of dic
 
 Remember to turn off `test.fullOutputData` when done, as seen here.
 
-
-
 # System Testing
 
 At an intermediate level between game testing and function testing we have system testing. This is taking a part of your game and testing it thoroughly in isolation from the rest of the game. We are probably looking only at one location and only a handful of items at most.
@@ -202,13 +204,11 @@ As an alternative, it can be helpful to look at the raw HTML. Open up the develo
 
 ### Ignore Output
 
-You can use `test.noAssertCmd` when you do not care what the output will be. It just takes the command as the only parameter. This is useful for setting up another test, without making your test suite too brittle. If you want to move the player to the kitchen to test something, you do not want to worryt about the item list in the room description as that might later in development.
+You can use `test.noAssertCmd` when you do not care what the output will be. It just takes the command as the only parameter. This is useful for setting up another test, without making your test suite too brittle. If you want to move the player to the kitchen to test something, you do not want to worry about the item list in the room description as that might later in development.
 
 ```javascript
 test.noAssertCmd("e")
 ```
-
-
 
 ### Menus
 
@@ -224,7 +224,7 @@ If there are multiple successive menus, you can set `test.menuResponseNumber` to
 
 # Notes
 
-_If you move items around to prepare for a test, you may need to force Quest to update the world, so the scoping gets recalculated. Call `world.update()` before running your tests._
+_If you move items around to prepare for a test, you may need to force Quest to update the world, so the scoping gets recalculated. Call `world.update()` before running that set of tests._
 
 ### What Not To Test
 
@@ -236,7 +236,7 @@ If is far better to use the walk-through facility to prove the player can get to
 
 ### Move the player
 
-It is often useful to move the player object to a different location so test things there. Using the normal `world.setRoom` will cause messages to be printed to the screen and could trigger various scripts. A better way is this:
+It is often useful to move the player object to a different location to test things there. Using the normal `world.setRoom` will cause messages to be printed to the screen and could trigger various scripts. A better way is this:
 
 ```
   test.movePlayer('lounge')
@@ -250,9 +250,6 @@ Often you will only be interested in the first one or two paragraphs that get ou
   test.assertCmd("e", test.padArray(["The kitchen is very messy."], 2));
 ```
 
-You need to think carefully when this is appropriate to use; it is kind of cheating the tests.
-
-
 ### Resetting
 
 By default, the game will reset back to its starting point after the tests complete. Often, it is convenient to keep it at that final point, so you can check what the game looks like there. Set `test.resetOnCompletion` to `false` to turn off resetting (I suggest doing this at the top of your tests.js file, after "use strict").
@@ -263,7 +260,7 @@ test.resetOnCompletion = false
 
 ### Progress
 
-If you have a vast number of tests, you might want to be reassured they are actually getting done. Put this at the top of your tests.js file, after "use strict", and the section titles will appear in the console as they are started.
+If you have a vast number of tests, you might want to be reassured they are actually getting done. Put this at the top of your tests.js file, after "use strict", and the section titles will appear in the console as they are started. It can slow the tests down.
 
 ```
 test.printTitles = true
@@ -311,7 +308,7 @@ If you use `random.chance`, prime with 0 to get `true` and with `100` to get `fa
 
 ### Testing display verbs
 
-Use `test.verbs` to check the display verbs on an item at any time,
+Use `test.verbs` to check the display verbs on an item at any time. It expects an exact match!
 
 ```javascript
   test.verbs(w.lounge_chair, ['Examine', 'Sit on'])
@@ -356,17 +353,6 @@ In this example, we expect an error because there is no such topic for Lara.
 ```
 
 
-### Generating tests
-
-A quick way to create tests is to use the transcript system.
-
-```
-settings.transcript = 'test'
-```
-
-Then play your game. Start by doing SCRIPT ON to turn transcripts on, then go do everything (perhaps from a walk-through). When you are done, do SCRIPT SHOW, and a new tab will appear with the contents of the tests.js file. The first and last can probably be deleted, as that will be the SCRIPT commands. Any menu choices will need attention too.
-
-Do read responses carefully to make sure they really are right before putting them into test.
 
 
 ### Comments
