@@ -171,14 +171,16 @@ _You should test failures too!_ It is important that you test that the player ca
 
 ### Testing the Side Pane
 
-You might want to test commands accessed from the side pane. Rather than `test.assertCmd`, use `test.assertSPCmd` which should be given the item and the verb, rather than the command string. As a first step, it will check the verb is currently available. You can also check the verb is *not* currently available by sending `null` as the result.
+You might want to test commands accessed from the side pane. Rather than `test.assertCmd`, use `test.assertSPCmd`, which should be given the item and the verb, rather than the command string. As a first step, it will check the verb is currently available. You can also check the verb is *not* currently available by sending `null` as the result.
 
 ```javascript
   test.assertCmd(w.seed, "plant", "Mandy carefully plants one tamarind seed in the bare earth.")
   test.assertCmd(w.seed, "plant", null)
 ```
 
-Note that the verb in the test will be changed to sentence case, so all your verbs for the item should be properly capitalised!
+Note that the verb in the test must be what will be displayed (so a button with "press" displayed will not work with "push", even though the parser would accept either), but is not case sensitive.
+
+This can also cope with items with "sidebarButtonVerb" set.
 
 ### Ignore HTML codes
 
@@ -197,6 +199,16 @@ Web pages do not always display text exactly - for example two spaces together w
 This will compare each dissimilar string character by character, and tell you the ASCII code and position where they are different (in the console window, so F12 to see). If the first difference is due to character number 32, that is an extraneous space character. Count along the string to that position to find it.
 
 As an alternative, it can be helpful to look at the raw HTML. Open up the developer tools (F12) and go to the _Elements_ tab, then dig down to find the offending strings. Copy-and-pasting the outer HTML from there into a text processor may help too.
+
+### Ignore Output
+
+You can use `test.noAssertCmd` when you do not care what the output will be. It just takes the command as the only parameter. This is useful for setting up another test, without making your test suite too brittle. If you want to move the player to the kitchen to test something, you do not want to worryt about the item list in the room description as that might later in development.
+
+```javascript
+test.noAssertCmd("e")
+```
+
+
 
 ### Menus
 
