@@ -117,7 +117,7 @@ A variable that has not been given a value is `undefined`, as is any attribute t
 
 If you want to know if a variable exists, as opposed to whether it has been assigned a value, you cannot compare if to `undefined` as JS will complain that it does not exist. Instead, test if its type is "undefined".
 
-```
+```javascript
 if (typeof myVariable === "undefined") msg("That does not exist!")
 
 ### Strings
@@ -134,7 +134,7 @@ s = '"No!" she said emphatically.'
 
 ASL has a bunch of functions for checking if an object has a certain attribute or to get its value.
 
-```
+```javascript
 if (HasString(table, "alias")) {
   msg(GetString(table, "alias"))
 }
@@ -148,7 +148,7 @@ if (w.table.alias) {
 }
 ```
 
-That said, if the attribute "alias" could be zero or false, be aware that JavaScript will treat these as not existing. If that is possible, and you want to know if the attribute exists, check against whether it is undefined.
+That said, if the attribute "alias" could be zero or false, be aware that JavaScript will treat these as not existing. If that is possible, and you want to know if the attribute exists, check against whether it is `undefined`.
 
 ```javascript
 if (w.table.alias !== undefined) {
@@ -321,7 +321,7 @@ You can also do +=, /= and *=.
 
 ### Increment and decrement
 
-Another short cut, when adding or subtracting 1. Is ASL (or JavaScript):
+Another short cut, when adding or subtracting 1. In ASL:
 
 ```
 player.counter = player.counter - 1
@@ -393,7 +393,7 @@ Note that JavaScript is very relaxed about the parameters passed to a script. If
 
 ### Objects and `this`
 
-In ASL objects in the language are also objects in the game. Confusingly there is also a concept of objects that prevades most modern programming languages. The idea is that the language models the real world, and it is convenient therefore to capture that by associating data and functions with the thing they belong to. It is not actually that far from the ASL idea, you just need to be away that objects are more general than just the items in the game world.
+In ASL objects in the language are also objects in the game. Confusingly there is also a concept of objects that pervades most modern programming languages. The idea is that the language models the real world, and it is convenient therefore to capture that by associating data and functions with the thing they belong to. It is not actually that far from the ASL idea, you just need to be away that objects are more general than just the items in the game world.
 
 Just to muddy the waters a bit, JavaScript is a bit odd because objects and dictionaries are the same thing. And we have already discussed dictionaries so you know all about them already!
 
@@ -506,7 +506,6 @@ value = StringDictionaryItem(dictionary, key)|value = dictionary[key]
 
 
 #### String Functions
-
 
 ASL|Quest 6
 ---|---
