@@ -127,7 +127,9 @@ I would strongly advise deciding on a format earlier in the game creation proces
 
 You can give an item an owner attribute, set to the name of another item. Quest will prepend the possessive adjective ("your", "his", etc) if the owner is the player, or the the possessive form of the alias (eg "Mary's") if not the player. You can change the owner, and indeed who the player is, during play.
 
-Setting the owner to an item that has this ite as the owner will cause a loop that will crash your game. I recommend only ever making NPCs and the player owners, and not setting any of them to have owners.
+NOTE 1: Setting the owner to an item that has this item as the owner will cause a loop that will crash your game. I recommend only ever making NPCs and the player owners, and not setting any of them to have owners.
+
+NOTE 2: You can only set an owner to be an item (NPC, etc.) that already exists; that is the owner must be created earlier in the file or in a previously loaded file, if you are setting the owner when the item is created.
 
 
 ### Changing the Alias and Related
