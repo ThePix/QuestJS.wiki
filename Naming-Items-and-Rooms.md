@@ -301,7 +301,7 @@ You can include a number of options in a dictionary as a second parameter:
 * modified: Set to `true` to have any modifier added such as "(worn)" for clothing or the contents for a container
 * [itemname]_count: The count (of a COUNTABLE) to be prepended to the name
 * possessive: Gives the possessive form (appending `'s`, or just ' if ends in s) if `true`
-* ignorePossessive: If the item has an owner, set this to ture to ignore that
+* ignorePossessive: If article is set and the item has an owner, the item's owner will, by default, be prepended instead, so "Lara's carrot" or "your hat". Set this to true to ignore that, and have the usual "the" or "a" prepended. If using the item link library, you can set it to "noLink" to have the name prepended, but without item links.
 * possAdj: Set to an NPC. If that is the owner, it will use "his/her" rather than the name.
 
 This improved version will have "the" before the item name, but only if appropriate to that item.
