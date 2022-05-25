@@ -12,6 +12,61 @@ Returns the string with the first letter capitalised.
 
 Returns the string with the first letter or each word capitalised.
 
+### sentenceCaseForHTML(str)
+
+sentenceCase and titleCase are very simple; they just take the string as-is, and change the case of letters on that basis. Usually that is fine, but if you have formatting commands in the text, they may well fail.
+
+```javascript
+let s = "{i:simple} text to show capitalisation."
+
+sentenceCase(s)
+-> '{i:simple} text to show capitalisation.'
+```
+
+Note that sentenceCase has failed to capitalise "simple" as the first character of the word is "{".
+
+To allow for that, there is sentenceCaseForHTML and titleCaseForHTML. The sentenceCaseForHTML function is fairly straight forward; it just digs down into the HTML to find the actual first word. It will be a bit slower, but no real downside.
+
+Note that it works on HTML, not text processor directives. Either use `processText` first, or use the "cap" text processor directive.
+
+```javascript
+let s = "{i:simple} text to show capitalisation."
+
+// This will not work properly
+sentenceCaseForHTML(s)
+-> '{i:simple} text to show capitalisation.'
+
+// Process the text first
+sentenceCaseForHTML(processText(s))
+-> '<i>Simple</i> text to show capitalisation.'
+
+// Or use the "cap" text processor
+s = "{cap:{i:simple} text to show capitalisation.}"
+processText(s)
+-> '<i>Simple</i> text to show capitalisation.'
+```
+
+### titleCaseForHTML(str)
+
+The titleCaseForHTML function works quite differently to sentenceCaseForHTML. It does not change the string, but instead inserts it into a set of HTML tags that will make the browser capitalise each word.
+
+```javascript
+let s = "simple text to {i:show} capitalisation."
+
+titleCaseForHTML(s)
+-> '<span style="text-transform: capitalize;">simple text to {i:show} capitalisation.</span>'
+```
+
+When printed on screen, the user will see:
+
+> Simple Text To _Show_ Capitalisation.
+
+If you later break the string up, you could lose the span tag, and it may not work properly. If you insert text into the middle of it, that text will get capitalised, whether you want that or not. If you compare the string to another, you need to remember that it is not actually capitalised. Unlike sentenceCaseForHTML, this works fine with text processor directives.
+
+As a general rule, if this is a string you are formatting to display immediately, use titleCaseForHTML, but if this is a string that is not formatted, or you are storing to use later, use titleCase.
+
+Note that the "title" text processor directive uses titleCaseForHTML, as the text processor is generally used for formatting and for printing directly to screen.
+
 
 ### prefix(item, isMultiple)
 
