@@ -27,7 +27,7 @@ smallcaps|small capitals|*
 
 ### Capitalise
 
-Use `cap` to capitalise the first letter of the text, or `title` to capitalise the first letter of every word - all other letters will be unchanged.
+Use `cap` to capitalise the first letter of the text, or `title` to capitalise the first letter of every word - all other letters will be unchanged. Behind the scenes these use `sentenceCaseForHTML` and `titleCaseForHTML`; for details of the implications see [here](https://github.com/ThePix/QuestJS/wiki/String-Functions#sentencecaseforhtmlstr).
 
 User `upper` or `lower` to change every latter to upper case or lower case respectively.
 
