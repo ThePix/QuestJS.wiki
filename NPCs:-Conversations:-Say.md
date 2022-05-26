@@ -18,10 +18,26 @@ Here is an example for an NPC, Lara, with just one response, which will be used 
         regex:/^(hi|hello)$/,
         id:"hello",
         response:function() {
-          msg("'Oh, hello there,' replies Lara.");
+          msg("'Oh, hello there,' replies Lara.")
+        },
+      }
+    ],
+```
+
+### Asking a question
+
+We can modify the above to have an NPC ask a question. We use the "askQuestion" function attribute of an NPC, and pass it the name of the question object.
+
+```javascript
+    sayResponses:[
+      {
+        regex:/^(hi|hello)$/,
+        id:"hello",
+        response:function() {
+          msg("'Oh, hello there,' replies Lara.")
           if (w.Kyle.isHere()) {
-            msg("'Have you two met before?' asks Kyle.");
-            w.Kyle.askQuestion("kyle_question");
+            msg("'Have you two met before?' asks Kyle.")
+            w.Kyle.askQuestion("kyle_question")
           }
         },
       }
