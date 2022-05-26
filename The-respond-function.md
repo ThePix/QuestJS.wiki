@@ -112,7 +112,9 @@ You "params" dictionary can contain any data that is going to be useful to your 
 
 **noResponseNotError:** If set to `true` no error will be thrown if there is no response found. Generally this is bad as you want the user to see something, but the reactions system uses this because it is fine for the user to see nothing when an NPC is not reacting.
 
-For an example of these in action, look at how SAY is handled. The possible responses have two extra attributes, a "regex" to test the text again and, in some cases, an "id" to store to ensure the response is only used once. Here is an example:
+#### Custom attributes for responses
+
+An important use of "extraTest" is to allow you to add custom attributes to test against. For an example of these in action, look at how SAY is handled. The possible responses have two extra attributes, a "regex" to test the text again and, in some cases, an "id" to store to ensure the response is only used once. Here is an example:
 
 ```javascript
   sayResponses:[
