@@ -1,6 +1,6 @@
 Often in a text adventure one command (or other action) can have numerous outcomes, depending on the situation at the time. The `respond` function is a general way to handle this. It takes two parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "char" should be amongst them; this describes the situation. The second parameter is an array of possible responses.
 
-The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate (the [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) does too).
+The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate. The [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) and [SAY command](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say) do too).
 
 In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various things later, so needs all the relevant details we might want to access later. Let us suppose the user types ASK KYLE ABOUT THE HOUSE. The "actor" is Kyle, "text" is set to THE HOUSE, "text2" to ABOUT and "action" to ASK.
 
@@ -112,7 +112,25 @@ You "params" dictionary can contain any data that is going to be useful to your 
 
 **noResponseNotError:** If set to `true` no error will be thrown if there is no response found. Generally this is bad as you want the user to see something, but the reactions system uses this because it is fine for the user to see nothing when an NPC is not reacting.
 
-For an example of these in action, look at how SAY is handled. The possible responses have two extra attributes, a "regex" to test the text again and, in some cases, an "id" to store to ensure the response is only used once. The "extraTest" function checks these, while "extraScript" handles saving the "id" and other house-keeping.
+For an example of these in action, look at how SAY is handled. The possible responses have two extra attributes, a "regex" to test the text again and, in some cases, an "id" to store to ensure the response is only used once. Here is an example:
+
+```javascript
+  sayResponses:[
+    {
+      regex:/^(hi|hello)$/,
+      id:"hello",
+      script:function() {
+        msg("'Oh, hello there,' replies Lara.")
+        if (w.Kyle.isHere()) {
+          msg("'Have you two met before?' asks Kyle.")
+          w.Kyle.askQuestion("kyle_question")
+        }
+      },
+    }
+  ],
+```
+
+The "extraTest" function checks these, while "extraScript" handles saving the "id" and other house-keeping.
 
 ```javascript
   res.sayResponse = function(s) {
