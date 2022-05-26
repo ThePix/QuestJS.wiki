@@ -17,7 +17,7 @@ Here is an example for an NPC, Lara, with just one response, which will be used 
       {
         regex:/^(hi|hello)$/,
         id:"hello",
-        response:function() {
+        script:function() {
           msg("'Oh, hello there,' replies Lara.")
         },
       }
@@ -33,7 +33,7 @@ We can modify the above to have an NPC ask a question. We use the "askQuestion" 
       {
         regex:/^(hi|hello)$/,
         id:"hello",
-        response:function() {
+        script:function() {
           msg("'Oh, hello there,' replies Lara.")
           if (w.Kyle.isHere()) {
             msg("'Have you two met before?' asks Kyle.")
@@ -53,56 +53,59 @@ createItem("kyle_question", QUESTION(), {
   responses:[
     {
       regex:/^(yes)$/,
-      response:function() {
+      script:function() {
         msg("'Oh, cool,' says Kyle.");
-      }
+      },
     },
     {
       regex:/^(no)$/,
-      response:function() {
+      script:function() {
         msg("'Oh, well, Lara, this is Tester, he or she is testing Quest 6,' says Kyle.");
-      }
+      },
     },
   ],
 });  
 ```
 
-You can add a default by including a response that has no regex. This must be at the end, as Quest checks them in order, and goes with the first it finds that matches. Here the above question has been modified so if the player says anything other than "yes" or "no", Kyle will complain, and the question is asked again. Note that this does not guarantee the player will give an answer; he is not obliged to say anything within the five turn limit.
+You can add a default by including a response that has no regex. This must be at the end, as Quest checks them in order, and goes with the first it finds that matches. Here the above question has been modified so if the player says anything other than "yes" or "no", Kyle will complain, and the question is asked again. This does not guarantee the player will give an answer; he is not obliged to say anything within the five turn limit.
 
 ```javascript
 createItem("kyle_question", QUESTION(), {
   responses:[
     {
       regex:/^(yes)$/,
-      response:function() {
+      script:function() {
         msg("'Oh, cool,' says Kyle.");
-      }
+      },
     },
     {
       regex:/^(no)$/,
-      response:function() {
+      script:function() {
         msg("'Oh, well, Lara, this is Tester,' says Kyle.");
-      }
+      },
     },
     {
-      response:function() {
+      script:function() {
         msg("'I don't know what that means,' says Kyle.");
         w.Kyle.askQuestion("kyle_question");
-      }
+      },
+      disableReset:true,
     },
   ],
 });  
 ```
 
-If you ask the user for the player's name, you need to respond to any text at all. That means just the one response, but set up to take a string parameter,
+Note that we set "disableReset" to `true`, this ensures the new question is active. Quest gives the active question a boost to ensure it gets priority, but then removes that afterwards; we need to disable that.
+
+If you ask the user for the player's name, you need to respond to any text at all. That means just the one response, using the "text" attribute of the sent parameters (the "char" attribute will have the NPC object).
 
 ```javascript
 createItem("name_question", QUESTION(), {
   responses:[
     {
-      response:function(str) {
-        game.player.alias = str;
-        msg("'Hello, " + game.player.alias + ".'");
+      script:function(params) {
+        game.player.alias = params.text
+        msg("'Hello, " + game.player.alias + ".'")
       },
     },
   ],
@@ -117,12 +120,12 @@ The example above, could be modified to include the player talking (only the fir
 createItem("name_question", QUESTION(), {
   responses:[
     {
-      response:function(str) {
-        game.player.alias = str;
-        msg("'My name is " + game.player.alias + ".'");
-        msg("'Hello, " + game.player.alias + ".'");
+      script:function(params) {
+        game.player.alias = params.text
+        msg("'My name is " + game.player.alias + ".'")
+        msg("'Hello, " + game.player.alias + ".'")
       },
     },
   ],
-});
+})
 ```
