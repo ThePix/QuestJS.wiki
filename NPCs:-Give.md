@@ -6,31 +6,38 @@ What we are concerned with here is the second step, the character receiving the 
 
 This is handled by two attributes, "receiveItems" and "receiveItemsFailMsg". The former is an array Quest will look though for a suitable response. The latter is a string or function that is used if the search fails.
 
-The array, "receiveItems", is made up of dictionaries, each containing an "item" attribute that is a specific item or a "test" that is a function. This entry will be used if the item matches or the test returns true. If there is a match, the function, "f" is run, and the search terminates.
+The array, "receiveItems", is made up of dictionaries, each containing an "item" attribute that is a specific item or a "test" that is a function (or both). This entry will be used if the item matches or the test returns true (or both, if both are present). If there is a match, the function, "script" is run, and the search terminates. It will be passed a dictionary with attributes "item" and "npc".
+
+You can have is print a message as well as or instead of running a script using the "msg" attribute, but usually the script is required as you need some code to handle transferring the item.
 
 Here is an example for a carrot-obsessed rabbit called Lara. She will grudgingly accept the knife, but rejects anything else that is not a carrot. Note that carrots are clones, so we check the name starts with "carrot" in the second entry.
 
 ```
-  receiveItemsFailMsg:"'That's not a carrot,' Lara points out.",
   receiveItems:[
     {
       item:w.knife, 
-      f:function() { 
+      script:function(p) { 
         msg("'A knife?' says Lara. 'I guess I could use that... for something?'")
-        w.knife.loc = this.name
+        w.knife.loc = p.npc.name
       }
     },
     {
       test:function(options) {
         return options.item.name.startsWith('carrot')
       },
-      f:function(options) { 
+      script:function(options) { 
         msg("'A carrot!' says Lara with delight, before stuffing it in her mouth. 'So, do you have any more?'")
         delete options.item.loc
       }
     },
+    {
+      msg:"'That's not a carrot,' Lara points out.",
+      failed:true,
+    },
   ],
 ```
+
+Note the last entry, which has no test, so catches everything else. The item is not transferred to Lara, so no script used. It is flagged as a faoiled command.
 
 The second example is for a character who will accept anything, but has a special response for the book.
 
@@ -38,16 +45,18 @@ The second example is for a character who will accept anything, but has a specia
   receiveItems:[
     {
       item:w.book, 
-      f:function() { 
+      script:function(p) { 
         msg("'Oh!' says Kyle. 'Is this a book?'")
-        w.book.loc = this.name
+        w.book.loc = p.npc.name
+        return true
       }
     },
     {
       test:function() { return true },
-      f:function(options) { 
-        msg("{multi}Done.", options)
-        options.item.loc = this.name
+      script:function(p) { 
+        msg("{multi}Done.", p)
+        p.item.loc = p.npc.name
+        return true
       }
     },
   ],
@@ -58,7 +67,7 @@ The functions here use a single parameter, which is a dictionary with the follow
 Name|Description
 ---|---
 item|The item being given
-char|The giver
+char|The giver (usually the player)
 npc|The receiver
 toLoc|The receiver's name
 fromLoc|The giver's name
