@@ -22,7 +22,7 @@ If no response is found, the function will report an error, and will return `fal
 If a response is found, and that response is flagged as "failed" (i.e., the "failed" attribute is set to `true`) if will return `false`, otherwise it will return `true`.
 
 
-### The responses
+#### The responses
 
 The responses in the array might look like this.
 
@@ -63,7 +63,7 @@ failed|Boolean|If `true` this indicates this response should be considered a fai
 
 All but the last entry in the list should have a "test" attribute. All entries need one of "msg", "script" or "failed", but can have two or even three of them.
 
-### Nested responses
+#### Nested responses
 
 Responses can be nested. In the above example, three responses are matching "garden". We could have a single test for that, and give it its own "responses" array. Each test in that need only check the specific condition that applies for it; no need to check the text match again. The last entry in the "responses" needs no "test" of its own. These responses could have their own "responses" array, and these can go as deep as you like.
 
@@ -102,7 +102,43 @@ The advantage of nesting is that it can be easier for the creator to see what si
 Every "responses" array, including the top level one, should end with an entry with no test, the default catch-all. You can send the list to `util.verifyResponses` to confirm that that is the case. This works recursively, so to give you a clue where it found an error reports the "depth". A depth of 1 is the top level, a depth of 2 indicates one level of nesting, and so on.
 
 
-### Handling steps for NPCs
+#### Further Options
+
+You "params" dictionary can contain any data that is going to be useful to your tests and scripts, but at a minimum should include "char", the character this relates to - you will get an error otherwise. In addition you can include:
+
+**extraScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found
+
+**extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists).
+
+**noResponseNotError:** If set to `true` no error will be thrown if there is no response found. Generally this is bad as you want the user to see something, but the reactions system uses this because it is fine for the user to see nothing when an NPC is not reacting.
+
+For an example of these in action, look at how SAY is handled. The possible responses have two extra attributes, a "regex" to test the text again and, in some cases, an "id" to store to ensure the response is only used once. The "extraTest" function checks these, while "extraScript" handles saving the "id" and other house-keeping.
+
+```javascript
+  res.sayResponse = function(s) {
+    if (!this.sayResponses) return false
+
+    const params = {
+      text:s,
+      char:this,
+      extraTest:function(params, response) {
+        if (!response.regex) return true
+        if (response.id && params.char.sayUsed.match(new RegExp('\\b' + response.id + '\\b'))) return false
+        return response.regex.test(params.text)
+      },
+      extraScript:function(params, response) {
+        if (!response) return
+        params.char.sayBonus = 0
+        params.char.sayQuestion = false
+        if (response.id) params.char.sayUsed += response.id + " "
+      },
+      noResponseNotError:true,
+    }
+    return respond(params, this.sayResponses)
+```
+
+
+### Example: Handling steps for NPCs
 
 The [schedule](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turnscripts)) can be used to determine what phase we are in the game - is it dinner time, has the party started? But sometimes you need to orchestrate events on a turn by turn basis, and to have those events change depending on what the player is up to, and the `respond` function offers a way to do that.
 
@@ -240,12 +276,3 @@ createItem("dinner_timetable", AGENDA_FOLLOWER(), {
 
 This is a simple system. In principle, your system could go down different branches depending on what the player does. Perhaps Kyle just gives up if the player tips away the soup three times...
 
-### Further Options
-
-You "params" dictionary can contain any data that is going to be useful to your tests and scripts, but at a minimum should include "char", the character this relates to - you will get an error otherwise. In addition you can include:
-
-**extraScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found
-
-**extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists).
-
-**noResponseNotError:** If set to `true` no error will be thrown if there is no response found. Generally this is bad as you want the user to see something, but the reactions system uses this because it is fine for the user to see nothing when an NPC is not reacting.
