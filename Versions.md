@@ -15,6 +15,9 @@ Version|Date|Comments
 0.7|14/Apr/21|Now includes index.html (forgotten in 0.6!)
 0.8|07/Jul/21|This turned out to be a pretty big update. Besides more bug fixes numerous functions have been renamed and/or had parameters rearranged, towards a more consistent API - see [here](http://textadventures.co.uk/forum/questkit/topic/agsnxs3fwkkvtyugvi62bw/game-changing-updates-in-0-8).
 0.9|26/Sep/21|Transcripts redone; a lot of stuff for RPG done; `createPaneBox` replaced by `createAdditionalPane`; CONSTRUCTION and ROOM_SET templates added; jQuery removed; parser refactored to allow better GIVE command
+1.0|05/Apr/22|Full release! Motivated by a lack of changes, so no big changes
+1.1|01/May/22|Changes to "respond" (and under the hood NPC reactions now uses it); also improvements to RPG
+1.2|Soon...|The "respond" function also used for SAY and item giving
 
 As of 0.2, `settings.questVersion` records the version and the ABOUT command reports it.
 
