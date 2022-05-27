@@ -4,7 +4,7 @@ IFWiki says of it:
 
 _This adventure is a tiny adventure designed to be easy to port to a given Authoring system. It is, if you will, the interactive fiction equivalent of “Hello, world!”_
 
-There are three versions written for Quest. For Quest 3.5, see [here](http://www.firthworks.com/roger/cloak/quest/index.html) (source code [here](http://www.firthworks.com/roger/cloak/quest/source.html)); this was written in October 2003 and if you look at the source code you will see it is very different to the version of Quest that we know today.
+There are three versions written for Quest. For Quest 3.5, see [here](http://www.firthworks.com/roger/cloak/quest/index.html) (source code [here](http://www.firthworks.com/roger/cloak/quest/source.html)); this was written in October 2003 and if you look at the source code you will see it is very different to the version of Quest that we know today. [As of May 2020, these links do not work properly; I will leave them in place inthe hope this is temporary]
 
 A version for Quest 5 can be found [here](http://docs.textadventures.co.uk/quest/cloak_of_darkness.html), and I will be freely coping from that here (I wrote it, so I am allowed to!).
 
@@ -30,7 +30,9 @@ So how would one go about creating that in Quest 6?
 
 # The settings.js file
 
-We will start in the settings file. Here it is:
+The settings.js file loads up early; nite quite first, but before most of the library files. This is where we set up the game environment.
+
+Here is the file for this game:
 
 ```javascript
 "use strict"
@@ -49,22 +51,20 @@ settings.roomTemplate = [
   "{hereDesc}",
   "{objectsHere:You can see {objects} here.}",
 ]
-
-settings.styleFile = 'style'
 ```
 
-The first line just says we want to use a safer version of JavaScript. Then some meta-data is set in the next five lines. The side panes are turned off.
+The first line just says we want to use a safer version of JavaScript, and is at the top of all our files.
 
-Then there is the template for the room descriptions. I have chosen not to list exits, but to have room names as headings. This is an array of strings. The square brackets demark the array, and the double quotes demark each string, with one string per paragraph. Each string uses a _text processor directive_ to have the right text inserted when the template is used - more on the text processor [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor).
+Then some meta-data is set in the next five lines. The side panes are turned off.
 
-Finally, we tell quest what file to use for CSS styling.
+Then there is the template for the room descriptions. This is an array of strings, and I have chosen not to list exits, but to have room names as headings. The square brackets demark the array, and the double quotes demark each string, with one string per paragraph. Each string uses a _text processor directive_ to have the right text inserted when the template is used - more on the text processor [here](https://github.com/ThePix/QuestJS/wiki/The-Text-Processor).
 
 We cannot do much at all in the settings.js file except set the settings as the game world does not exist yet and libraries have not been loaded.
 
 
 # The styles.css file
 
-This is where the style of the page is set - what font to use, the colours, etc. Most of this is done elsewhere; in this file we just need to add what we want to change.
+This is where the style of the page is set - what font to use, the colours, etc. Most of this is done elsewhere; in this file we just need to add what we want to change to make our game different.
 
 This uses a language called Cascading Style Sheets (CSS), rather than JavaScript - that is just how web pages do it.
 
@@ -116,7 +116,7 @@ The second creates a new function that we can use later. Because the game revolv
 
 The third and fourth replace default responses in the `lang` object, and are just strings.
 
-The fifth adds a custom directive to the text processor. It uses the function we defined earlier to decide whether to print the first or second string. We will see it in action later, and will hopefully make more sense then. 
+The fifth bit adds a custom directive to the text processor. It uses the function we defined earlier to decide whether to print the first or second string. We will see it in action later, and will hopefully make more sense then. 
 
 
 ### The code.js file - commands
@@ -142,27 +142,20 @@ commands.push(new Cmd('HangUp', {
     {scope:parser.isHeld},
   ],
   script:function(objects) {
-    if (!objects[0][0].isAtLoc(player)) {
-      return failedmsg ("You're not carrying {sb:obj}.", {obj:objects[0][0]})
-    }
-    else if (objects[0][0].worn) {
-      return failedmsg ("Not while you're wearing {sb:obj}!", {obj:objects[0][0]})
-    }
-    else if (!player.isAtLoc('cloakroom')) {
-      return failedmsg ("Hang {sb:obj} where, exactly?", {obj:objects[0][0]})
-    }
-    else {
-      objects[0][0].moveToFrom(player, w.hook)
-      msg ("You hang {nm:obj:the} on the hook.", {obj:objects[0][0]})
-      return world.SUCCESS
-    }
+    if (!objects[0][0].isAtLoc(player)) return failedmsg ("You're not carrying {sb:obj}.", {obj:objects[0][0]})
+    if (objects[0][0].worn) return failedmsg ("Not while you're wearing {sb:obj}!", {obj:objects[0][0]})
+    if (!player.isAtLoc('cloakroom')) return failedmsg ("Hang {sb:obj} where, exactly?", {obj:objects[0][0]})
+
+    objects[0][0].moveToFrom(player, w.hook)
+    msg ("You hang {nm:obj:the} on the hook.", {obj:objects[0][0]})
+    return world.SUCCESS
   }  
 }))
 ```
 
-There are three attributes to note here. The first is "regex"; this is a _regular expression_ that Quest needs to match against the user's input for the command to be used; this is a relatively complicated one as the player could try HANK CLOAK or HANG UP CLOAK ON THE HOOK, and we neede to cover as much as possible. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case treat it as an object, looking first for something the player is holding. It is worth noting that this allows Quest 6 to make educated guesses about what the player is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, Quest 6 will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
+There are three attributes to note here. The first is "regex"; this is a _regular expression_ that Quest needs to match against the user's input for the command to be used; this is a relatively complicated one as the player could try HANK CLOAK or HANG UP CLOAK ON THE HOOK, and we need to cover as much as possible. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case treat it as an object, looking first for something the player is holding. It is worth noting that this allows Quest 6 to make educated guesses about what the player is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, Quest 6 will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
 
-The script checks for various situations where it would fail. If it gets to the end, the object is put on the hook.
+Finally there is the "script" attribute that is executed if the parser decides this is the best matching command. It follows a very standard pattern, first checking various situations where it would fail - the player is not carrying the item, the player is wearing the item, the player is not in the cloakroom. If it gets to the end, the object is put on the hook.
 
 More details on commands can be found [here](https://github.com/ThePix/QuestJS/wiki/Creating-Commands)
 
@@ -183,7 +176,7 @@ createItem("me", PLAYER(), {
 })
 ```
 
-We also have the cloak object, a WEARABLE, set to be already worn.
+We also have the cloak object, a WEARABLE, so we add that dictionary (or a function that supplies it) and set it to be already worn.
 
 ```javascript
 createItem('cloak', WEARABLE(), {
@@ -195,7 +188,7 @@ createItem('cloak', WEARABLE(), {
 
 ### The data.js file - lobby
 
-The lobby is the first room, and the introductory text is here as the "beforeFirstEnter" attribute (I could have done that in settings.intro, but I prefer to keep story text out of that file). The exit north is notable because you cannot go that way - the "use" attribute prints a message and returns `false`. There is also an "onSmell" attribute that will be used if the player does SMELL.
+The lobby is the first room, and the introductory text is here as the "beforeFirstEnter" attribute (I could have done that in settings.intro). The exit north is notable because you cannot go that way - the "use" attribute prints a message and returns `false`. There is also an "smell" attribute that will be used if the player does SMELL.
 
 The "desc" attribute is a string that is used when the player looks at the room. We can see the text processor directive we defined earlier, "cloakHere". If the cloak is present, the room is described as dark, otherwise it is merely dingy.
 
@@ -231,7 +224,7 @@ The "posters" object is scenery and otherwise very simple.
 
 ### The data.js file - cloakroom
 
-The cloakroom is only complicated in its "desc" attribute which returns a string that depends on the state of the room. The hook is also pretty simple other than the "examine" attribute.
+The cloakroom is only complicated in its "desc" attribute, which returns a string that depends on the state of the room. The hook is also pretty simple other than the "examine" attribute.
 
 ```javascript
 createRoom("cloakroom", {
