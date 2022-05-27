@@ -223,3 +223,43 @@ settings.roomCreateFunc = function(o) {
   o.zone = zone
 }
 ```
+
+
+### Both item and room
+
+You can create objects that are both items and rooms. This example uses `createRoom` and passes the defaults for items, but you can also do it the ither way around.
+
+```javascript
+createRoom('large_box', DEFAULT_ITEM, {
+  ...
+```
+
+That said, I would discourage doing so. When I started Quest 6, I followed the Quest 5 practice, which freely allows this, but as time has passed, the dividing line between item and room has widened, and at this point I think you are better keeping the two separate. One issue is that rooms are flagged with the "room" attribute; items are taken to be anything without the "room" attribute - that is going to fail if te object is both.
+
+A better approach is to have two objects, one the room and one the item. Or even three, and have the item as seen when inside it, the item as seen from outside it and the item as a room. This example is for some boots the player can climb inside.
+
+```javascript
+createItem("boots", {
+  loc:"secret_room",
+  scenery:true,
+  parserPronouns:lang.pronouns.plural,
+  alias:"pair of boots",
+  examine:"Giant boots! So big you could probably get inside one of them.",
+})
+
+createRoom("boots_room", {
+  out:new Exit("room_small", {msg:"You climb out of the giant boot, thankful to be out of there."}),
+  alias:'inside a boot',
+  headingAlias:"Inside a left boot",
+  desc:"The interior of the boot is no more pleasant than the exterior; just darker.",
+})
+
+createItem("boots_from_inside", {
+  loc:"boots_room",
+  scenery:true,
+  alias:'boot',
+  examine:function() { msg(w.boots_room.desc) },
+  goOutDirection:'out',
+})
+```
+
