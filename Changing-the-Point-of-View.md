@@ -1,4 +1,4 @@
-In most games, the user controls a single character throughout the game, but occasionally, you might want the user to be able to control more one. Perhaps in the first part, the user plays the part of the villain, and in the second part, the hero who has to thwart him. Perhaps the user can swap between any of the four members of the the gang, and each has his or her own special abilities.
+In most games, the user controls a single character throughout the game, but occasionally, you might want the user to be able to control more than one. Perhaps in the first part, the user plays the part of the villain, and in the second part, the hero who has to thwart him. Perhaps the user can swap between any of the four members of the the gang, and each has his or her own special abilities.
 
 There is nothing special about an NPC the user can control - indeed, the only real issue here is that you must not use the PLAYER template because when the user swaps to another character, the old one will need the infrastructure of a proper NPC.
 
