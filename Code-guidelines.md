@@ -45,7 +45,7 @@ Advocates of semi-colons will point to examples where JavaScript will erroneousl
 
 There are edge cases where a semi-colon can be necessary, but these all seem to be when a line starts with a `(`, `[` or `{` and you have split a statement across two lines or the interpreter thinks you have. These are generally things you can avoid doing (if you use Immediately-invoked Function Expression, then be careful, but if you are using them, you probably know more JavaScript than I do, and you can work out when you need semi-colons for yourself).
 
-If you do want to start a line with `(`, `[` or `{`, put a semi-colon at the start of _that_ line. That line is the problem, so it makes sense to give responsibility for fixing it to that line and not the next line. It will be unpopular, but it is one semi-colon where it is needs, rather than tens of thousands where they are not.
+If you do want to start a line with `(`, `[` or `{`, put a semi-colon at the start of _that_ line. That line is the problem, so it makes sense to give responsibility for fixing it to that line and not the next/previous line. It will be unpopular, but it is one semi-colon where it is needed, rather than tens of thousands where they are not.
 
 
 # Language support
