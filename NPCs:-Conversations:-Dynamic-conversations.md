@@ -217,12 +217,12 @@ You can set a conversation topic to expire after so many turns, by giving it a "
 
 You can give a character a "greeting" function; this will fire before the user is invited to select a topic - but not if there are no topics or the player cannot speak.
 
-This is probably most useful to give a greeting the first time the player talks to this NPC. This is readily accomplished by checking how many times the player has spoken to the NPC; if "talktoCount" is one, this is the first time.
+This is probably most useful to give a greeting the first time the player talks to this NPC. This is readily accomplished by checking how many times the player has spoken to the NPC; if "talkto_count" is zero, this is the first time.
 
 
 ```javascript
   greeting: function() {
-    if (this.talktoCount === 1) {
+    if (this.talkto_count === 0) {
       msg("'Excuse me, can I have a word,' you say to Lara.")
     }
   }
@@ -233,7 +233,7 @@ An alternative approach to greetings is to give an NPC a single starting topic t
 
 ### Count
 
-As mentioned above, each NPC has a "talktoCount" attribute. In addition, every topic has a "count" attribute that can be used to determine how many times the user has selected it. It will be zero in the topic's script the first time the topic is used.
+As mentioned above, each NPC has a "talkto_count" attribute. In addition, every topic has a "count" attribute that can be used to determine how many times the user has selected it. It will be zero in the topic's script the first time the topic is used.
 
 
 ### Accessing topics by alias
