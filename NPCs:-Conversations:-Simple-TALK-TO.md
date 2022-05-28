@@ -22,7 +22,7 @@ Note that "properName" is set to `true`, so Quest knows not to put "the" or "a" 
 This is a bit dull, if the player repeatedly does TALK TO MARY, they will just be saying hello to each other all the time.
 
 
-We can make the "talkto" attribute a function, and have it print something different every time (at least, as many as you are willing to write). Quest will automatically do the counting in the "talktoCount" attribute, so the function can just use that with a `switch`. Here is an example:
+We can make the "talkto" attribute a function, and have it print something different every time (at least, as many as you are willing to write). Quest will automatically do the counting in the "talkto_count" attribute, so the function can just use that with a `switch`. Here is an example:
 
 ```javascript
 createItem("Mary",  NPC(true), { 
@@ -30,7 +30,7 @@ createItem("Mary",  NPC(true), {
   examine:"An attractive young lady.",
   properName:true,
   talkto:function() {
-    switch (this.talktoCount) {
+    switch (this.talkto_count) {
       case 0 : msg("You say 'Hello,' to Mary, and she replies in kind."); break;
       case 1 : msg("You ask Mary how to get upstairs. 'You know,' she replies, 'I have no idea.'"); break;
       case 2 : msg("'Where do you sleep?' you ask Mary."); msg("'What's \"sleep\"?'"); break;
