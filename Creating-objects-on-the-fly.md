@@ -108,3 +108,15 @@ for (const d of w.barman.drinkList) {
 ```
 
 What I like about systems like this is that if I later want to add a new drink to the list, it is just an addition to the array, "drinkList". Everything else will be done for you.
+
+#### Naming clones
+
+By default clones are given the name of the prototype with a number appended to keep it unique, so for the above that would be drink_prototype0, drink_prototype1, etc. If your item has a name ending in numerals, Quest will handle that fine - though you may be confused!
+
+You can specify a name by using a third parameter.
+
+```javascript
+cloneObject(w.tamarind_pod_prototype, 'greenhouse_west', 'pod_clone')
+```
+
+If the name is not unique, numbers will again be appended.
