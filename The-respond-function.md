@@ -1,8 +1,10 @@
-Often in a text adventure one command (or other action) can have numerous outcomes, depending on the situation at the time. The `respond` function is a general way to handle this. It takes two parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "char" should be amongst them; this describes the situation. The second parameter is an array of possible responses.
+Often in a text adventure one command (or other action) can have numerous outcomes, depending on the situation at the time. The `respond` function is a general way to handle this. The basic principle is that it has a list of possible outcomes, and it searches through for one that fits the current situation, and uses that.
+
+It takes two parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "char" should be amongst them; this describes the situation. The second parameter is an array of possible responses.
 
 The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate. The [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions), [SAY command](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say) and [item giving system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give) do too.
 
-In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various things later, so needs all the relevant details we might want to access later. Let us suppose the user types ASK KYLE ABOUT THE HOUSE. The "actor" is Kyle, "text" is set to THE HOUSE, "text2" to ABOUT and "action" to ASK.
+In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various things later, so needs all the relevant details we might want to access later. Let us suppose the user types ASK KYLE ABOUT THE HOUSE. The "char" is Kyle, "text" is set to THE HOUSE, "text2" to ABOUT and "action" to ASK.
 
 The "list" parameter is all the possible responses, and we will look at that in a moment.
 
@@ -56,9 +58,9 @@ Each entry in the array is a dictionary, with these values:
 
 name|type|comments
 ---|---|---
-test|function(params)|A function that is sent the "params" dictionary, and should return `true` if this is a suitable response.
-msg|string|A message to print if this response is used. If "params" includes an actor, then the actors "msg" function is called (which means thetext is only seen if the player is present); oterwise the standard `msg` functin is used. Either way "params" will be used to provide parameters for the text processor.
-script|function(params)|A function to run if this response is used, and is sent the "params" dictionary.
+test|function(params)|A function that is sent the "params" dictionary and this response, and should return `true` if this is a suitable response.
+msg|string|A message to print if this response is used. The charscter's "msg" function is called (which means the text is only seen if the player is present). The "params" will be used to provide parameters for the text processor.
+script|function(params)|A function to run if this response is used; it and is sent the "params" dictionary and this response.
 failed|Boolean|If `true` this indicates this response should be considered a failed command, and the function will return `false`.
 
 All but the last entry in the list should have a "test" attribute. All entries need one of "msg", "script" or "failed", but can have two or even three of them.
@@ -132,7 +134,7 @@ An important use of "extraTest" is to allow you to add custom attributes to test
   ],
 ```
 
-The "extraTest" function checks these, while "extraScript" handles saving the "id" and other house-keeping.
+The "extraTest" function checks these, while "extraScript" handles saving the "id" and other house-keeping. Here is the code in _npc.js that handles that.
 
 ```javascript
   res.sayResponse = function(s) {
@@ -181,7 +183,7 @@ createItem("dinner_timetable", AGENDA_FOLLOWER(), {
 
 Each course is going to be handled by the function, `w.dinner_timetable.stepped`, which is going to use the `respond` function. If the `respond` function returns `true`, we will continue with the same course, so need to return `false` for the agenda. There is, therefore, the exclamation mark to reverse the Boolean result. The `respond` function is sent a dictionary that contains the name of the course and our actor. It is also given the responses, an array called "steps", that we still need to add.
 
-All the clever stuff happens in that array. I am going to nest it, so each course has its own sub-list. Here is a start. It only has two courses, and each has only one step so far. At the top level, it just checks what course we are on. Each entry just gives a message, and flags "failed" as `true`, which will cause this phase of the agenda to terminate, and move us on to the next course. At this point, it should be playable.
+All the clever stuff happens in that array. I am going to nest it, so each course has its own sub-list. Here is a start - it only has two courses, and each has only one step so far. At the top level, it just checks what course we are on. Each entry just gives a message, and flags "failed" as `true`, which will cause this phase of the agenda to terminate, and move us on to the next course. At this point, it should be playable.
 
 ```javascript
 createItem("dinner_timetable", AGENDA_FOLLOWER(), {
