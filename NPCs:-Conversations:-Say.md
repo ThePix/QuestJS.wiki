@@ -153,7 +153,7 @@ util.createQuestion("kyle_question", [
   },
 ], {
   extraScript:function() {
-    //msg("Kyle looks around excitedly")
+    msg("Kyle looks around excitedly")
   },
   expiredScript:function() {
     msg("'Well, you can keep it secret if you like,' sighs Kyle. 'I suppose.'")
