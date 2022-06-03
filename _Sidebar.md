@@ -67,6 +67,7 @@
 * [Vessel](https://github.com/ThePix/QuestJS/wiki/Template:-VESSEL) (handling liquids)
 * [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
 * [Countable](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
+* [Consultable](https://github.com/ThePix/QuestJS/wiki/Template:-CONSULTABLE)
 * [Rope](https://github.com/ThePix/QuestJS/wiki/Template:-ROPE)
 * [Zone](https://github.com/ThePix/QuestJS/wiki/Template:-ZONE)
 * [Merchandise](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH) (including how to create a shop)
