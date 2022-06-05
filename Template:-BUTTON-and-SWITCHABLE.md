@@ -3,7 +3,7 @@
 A button is very simple, though by default it does not do anything.
 
 
-```
+```javascript
 createItem("charger_button", BUTTON(), {
   examine:"A big red button.",
 })
@@ -11,7 +11,7 @@ createItem("charger_button", BUTTON(), {
 
 The player can press it, but nothing happens. You can make it do somthing by adding a custom "push" attribute, as in this example:
 
-```
+```javascript
 createItem("charger_button", COMPONENT("charger"), BUTTON(), {
   examine:"A big red button.",
   alias:"button",
@@ -28,7 +28,7 @@ createItem("charger_button", COMPONENT("charger"), BUTTON(), {
 
 If you use the default "push" function, the "afterPress(options)" event will fire when the button is pressed. This offers an alternative approach to replacing the "push" function. The big difference is if you do it this way you always get the default message.
 
-```
+```javascript
 createItem("charger_button", COMPONENT("charger"), BUTTON(), {
   examine:"A big red button.",
   alias:"button",
@@ -76,7 +76,7 @@ createRoom("basement", {
 
 You can control whether the switch can be turned on with the "testSwitchOn" function. It should either return `true`, or give a message saying why it fails and return `false`. You can use "testSwitchOff" too.
 
-```
+```javascript
 createItem("light_switch", SWITCHABLE(false), {
   loc:"basement", 
   examine:"A switch, presumably for the light.", 
