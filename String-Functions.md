@@ -124,25 +124,25 @@ Converts the string to the standard direction name, so "down", "dn" and "d" will
 
 # Language specific string functions
 
-### conjugate(item, verb)
+### lang.conjugate(item, verb)
 
 Returns the correct form of the given verb (string) for the given item.
 
 
-### pronounVerb(item, verb, capitalise)
+### lang.pronounVerb(item, verb, capitalise)
 
 Returns a string containing the pronoun for the item with the verb conjugated, capitalised if "capitalise" is true.
 
 
-### nounVerb(item, verb, capitalise)
+### lang.nounVerb(item, verb, capitalise)
 
 Returns a string containing the alias for the item with the verb conjugated, capitalised if "capitalise" is true.
 
-### toWords(number)
+### lang.toWords(number)
 
 Converts the given number to the actual words.
 
-### toOrdinal(number)
+### lang.toOrdinal(number)
 
 Converts the given number to the ordinal word (first, second, etc.).
 
