@@ -227,9 +227,11 @@ for (const key in w) {
 }
 ```
 
-Note that this code must be after all the locations have been created.
+Note that this code must be after all the locations have been created. Also, buttons will appear in the side pane in the order they appear in files; I suggest therefore having the top floor first, and working down the levels.
 
 If you later decide you want to add an additional storey, just create a new location with a "liftDestName" attribute, and you are done. You can even do this after you release your game. Users will be able to load a saved game, and access the new area.
+
+You might want to consider having each level in is own file.
 
 #### Exits with a sub-class
 
