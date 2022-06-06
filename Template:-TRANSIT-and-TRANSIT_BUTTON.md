@@ -202,6 +202,35 @@ for (let i = liftDests.length-1; i >= 0; i--) {
 }
 ```
 
+Here is another version that searches through all the locations in your game and connects the lift to any that have a "liftDestName" attribute (which should be a string). It will add that location as a button for the lift, and will also add an exit to that location going into the lift.
+
+```javascript
+let count = 1
+for (const key in w) {
+  const o = w[key]
+  if (o.liftDestName) {
+    createItem("button_" + o.name, TRANSIT_BUTTON("elevator"), {
+      alias:"Button: " + count + ' (' + o.liftDestName + ')',
+      examine:"A button with the number " + lang.toWords(count) + " on it.",
+      sidebarButtonVerb:'push',
+      transitDest:o.name,
+      transitDestName:o.liftDestName,
+      title:'Deck ' + count + ': ' + o.liftDestName,
+      transitAlreadyHere:"You press the button; nothing happens.",
+      transitGoToDest:function() {
+        msg("You press the button; the door closes and the elevator moves to the {show:button:transitDestName} floor.", {button:this})
+      },
+    })
+    o.in = new Exit("elevator")
+    count++
+  }
+}
+```
+
+Note that this code must be after all the locations have been created.
+
+If you later decide you want to add an additional storey, just create a new location with a "liftDestName" attribute, and you are done. You can even do this after you release your game. Users will be able to load a saved game, and access the new area.
+
 #### Exits with a sub-class
 
 If the exits going into the lift all do something odd, but the same thing, you could create a new class that extends the existing `Exit` class. A good example would be if you only want the lift useable if on the right floor.
