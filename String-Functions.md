@@ -72,7 +72,7 @@ Note that the "title" text processor directive uses titleCaseForHTML, as the tex
 
 If isMultiple is true, returns the item name to be prefixed to the command response. This is useful for commands that allow multiple objects, as you can just put this at the start of the string.
 
-```
+```javascript
 msg(prefix(item, isMultiple) + "Okay.");
 ```
 
@@ -94,7 +94,7 @@ Options:
 
 For example:
 
-```
+```javascript
 formatList(listOfOjects, {def:"a", joiner:" and"})
 -> "a hat, Mary and some boots"
 
@@ -154,9 +154,10 @@ These belong to the string itself, so take the form `s.func`. This is just a few
 
 Actually not a function, so no brackets.
 
-```
+```javascript
 const s = 'This is a string'
 const length = s.length
+```
 
 ### replace(oldValue, newValue)
 
@@ -164,7 +165,7 @@ Returns a new string, in which `oldValue` has been replaced by `newValue`.
 
 If `oldValue` is a string, it will only replace the first instance in the string. If you want to replace every instance, use a regular expression tagged as global.
 
-```
+```javascript
 const s = 'This is a string'
 const s2 = s.replace('s', '$')
 // s2 will be 'Thi$ is a string'
@@ -178,7 +179,7 @@ The `split` function will break your string into bits, putting each bit into an 
 
 The `join` function does the reverse, going from an array to a single string, inserting `sep` between each element.
 
-```
+```javascript
 const s = 'This is a string'
 const a = s.split(' ')
 // a is now ['This', 'is', 'a', 'string']
