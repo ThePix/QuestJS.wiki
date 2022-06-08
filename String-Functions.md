@@ -70,10 +70,10 @@ Note that the "title" text processor directive uses titleCaseForHTML, as the tex
 
 ### prefix(item, isMultiple)
 
-If isMultiple is true, returns the item name to be prefixed to the command response. This is useful for commands that allow multiple objects, as you can just put this at the start of the string.
+If isMultiple is true, returns the item name to be prefixed to the command response, otherwise returns an empty string. This is useful for commands that allow multiple objects, as you can just put this at the start of the string.
 
 ```javascript
-msg(prefix(item, isMultiple) + "Okay.");
+msg(prefix(item, isMultiple) + "Okay.")
 ```
 
 
@@ -107,7 +107,7 @@ If you set `settings.oxfordComma` to `true`, extra commas will be (erroneously, 
 
 ### toRoman(number)
 
-Converts the given number to Roman numerals.
+Converts the given number to Roman numerals. Can only handle numbers from 1 to 3999 (which is a limitation inherent in Roman numerals).
 
 ### getDateTime()
 
@@ -140,11 +140,11 @@ Returns a string containing the alias for the item with the verb conjugated, cap
 
 ### lang.toWords(number)
 
-Converts the given number to the actual words.
+Converts the given number (rounded to a whole number) to the actual words (one, two, etc.). You are going to get an error if it has more than forty digits, but JavaScript does not readily handle integers over about 9 quadrillion anyway.
 
 ### lang.toOrdinal(number)
 
-Converts the given number to the ordinal word (first, second, etc.).
+Converts the given number to the ordinal word (first, second, etc.). Will happily handle negative numbers and huge numbers, whether that is useful or not
 
 # JavaScript string functions
 
@@ -196,4 +196,36 @@ Returns `null` if no match.
 ### toUpperCase(), toLowerCase()
 
 Returns a new string with every character converted to upper or lower case.
+
+### endsWith(s), startsWith(s)
+
+Returns `true`1 if the string starts with or ends with the string`s`.
+
+### substring, substr, slice
+
+These three methods all return a section of the given string. The "substr" method is deprecated, so is only here to note that it exists and should not be used.
+
+The substring and slice methods take two numbers as parameters, the start address and the end address. Addresses count from zero, so in this example, the fifth character is the start of the returned value. The second parameter indicates the first character not returned, so the length of the returned string will be the difference between the parameters. If the second parameter is omitted, the end of the string is assumed
+
+```javascript
+const s = 'This is my string'
+s.substring(4, 10)
+// -> ' is my'
+s.slice(4, 10)
+// -> ' is my'
+s.substring(10)
+// -> ' string'
+s.slice(10)
+// -> ' string'
+```
+
+The substring  does not care which way round the parameters are, so `s.substring(10, 4)` would give the result above. Slice will return an empty string. Slice can handle negative numbers; it indicates the position is counted from the right.
+
+```javascript
+s.slice(-4)
+// -> 'ring'
+s.slice(-4, -2)
+// -> 'ri'
+```
+
 
