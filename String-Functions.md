@@ -175,6 +175,14 @@ const s3 = s.replace(/s/g, '$')
 // s2 will be 'Thi$ is a $tring'
 ```
 
+You can also use capture groups in your regular expression, and then refer to them with $1, $2, etc. This example will convert codes in the text into text processor directives for commands that look up the terms.
+
+```javascript
+s = 'You look at the [[cottage|house]] and see a strange [[chimney|chimney]] at the side.'
+s.replace(/\[\[(.+?)\|(.+?)\]\]/g, '{cmd:ask computer about $2:$1}')
+//-> 'You look at the {cmd:ask computer about house:cottage} and see a strange {cmd:ask computer about chimney:chimney} at the side.'
+```
+
 ### split(sep) and join(sep)
 
 The `split` function will break your string into bits, putting each bit into an array, which is returned. It will be split wherever there is a `sep`, so if `sep` is a space, it will be split wherever there is a space (and the spaces discarded). The separator can also be a regular expression.
