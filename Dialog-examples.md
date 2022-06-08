@@ -1,21 +1,28 @@
 Not sure how useful this is, but I have it, so it might as well be available.
 
-The situation here is that we want to present the player with a large number of options in table. For example, the player is selecting a dress, and can have any combination of style and colour; or the player is picking a tattoo and can pick a design and location. In either case, one set of option is listed across the top (colours or locations) and another listed down the left (length or design). The player clicks a button in the middle of the table with the desired combination.
+The situation here is that we want to present the player with a large number of options in table. For example, the player is selecting a dress, and can have any combination of style and colour; or the player is picking a tattoo and can pick a design and location. In either case, one set of option is listed across the top (colours or locations) and another listed down the left (style or design). The player clicks a button in the middle of the table with the desired combination.
 
 Here is the code, which is probably best in code.js
 
 ```javascript
 let diagTableFunction = false
 const tableDiagSelect = function(col, row) {
-  $("#dialog").dialog("close")
+  const diag = document.getElementById("dialog")
+  diag.style.display = 'none'
   diagTableFunction(col, row)
   diagTableFunction = false
 }
 const table = function(title, cols, rows, fn) {
+  if (test.testing || settings.walkthroughMenuResponses.length > 0) {
+    fn(cols[1], typeof row === 'string' ? rows[1] : rows[1].name)
+    return
+  }
+
   diagTableFunction = fn
-  const diag = $("#dialog")
+  const diag = document.getElementById("dialog")
   
-  let html = '<table id="diag-table">'
+  let html = '<h4>' + title + '</h4><br/>'
+  html += '<table id="diag-table">'
   for (let i = 0; i <= cols.length; i++) html += '<colgroup></colgroup>'
   html += '<thead><tr><th></th>'
   for (const col of cols) {
@@ -35,35 +42,15 @@ const table = function(title, cols, rows, fn) {
     html += '</tr>'
   }
   html += "</tbody></table>"
-  html += '<p>Click the cross at the top right to close without making a selection.'
-  if (typeof rows[0] !== 'string') html += '<br/>Hover over the row title for more information.'
-  html += '</p>'
-  diag.html(html)
-
-  diag.dialog({
-    modal:true,
-    width: 70 * (cols.length + 2),
-    height: 37 * (rows.length + 4),
-    title:title,
-  });
-
-  $('.diag-table-button').hover(
-    function() {
-      $(this).parent().parent().addClass( "hover" )
-      log($(this).parent().index())
-      $("colgroup").eq($(this).parent().index()).addClass("hover")
-    }, function() {
-      $(this).parent().parent().removeClass( "hover" )
-      $("colgroup").eq($(this).parent().index()).removeClass("hover")
-    }
-  )
+  html += '<p><input type="button" value="Cancel" class="diag-table-button" style="color:grey;float: right;" onclick="tableDiagSelect()"/></p>'
+  diag.innerHTML = html
+  diag.style.width = 80 * (cols.length + 2) + 'px'
+  diag.style.height = 'auto'
+  diag.style.top = '80px'
+  diag.style.position = 'fixed'
+  diag.title = title
+  diag.style.display = 'block'
 }
-```
-
-In your CSS styles file, you can add this, to have the row and column highlight as the player hovers over a button.
-
-```javascript
-.hover { background-color: #ffb; }
 ```
 
 So how do you use it? Here is an example. You need two arrays, one for the columns, one for the rows. Pass them to the function `table`, together with a title and a call-back function. In this case the function just reports back what was selected.
@@ -89,7 +76,7 @@ A slightly different version, this uses an arrays of dictionaries for the rows (
   })
 ```
 
-If you try these out you will see one table is wide and short, the other tall and thin - it has sized it for you. This does rely on short names for your columns and rows. Note that the player can click the cross at the top right to dismiss the dialog without making a selection.
+If you try these out you will see one table is wide and short, the other tall and thin - it has sized it for you. This does rely on short names for your columns and rows. Note that the player can click the cancel button at the bottomtop right to dismiss the dialog without making a selection; the call-back function is still called, but with no parameters, so your function needs to check for that.
 
 
 ### Unit testing and walk-throughs
