@@ -60,6 +60,18 @@ If you want to display a number, you might want to look at the `number` or `ordi
 
 _Note that `show` can also be used to display object values, as discussed [here](https://github.com/ThePix/QuestJS/wiki/Controlling-text-with-the-text-processor#show). It will try to match an object in the parameters first, before looking for one in the game world._
 
+### multi
+
+Gives the item's alias, followed by a colon, if "multiple" in the params is true. This has a very specific role, and it probably but much use outside of that, but for the role is very use.
+
+If the player does GET ALL, the response for each individual pick-up needs to make clear what item is being processed. There are broadly two approaches; either giving a long phrase that must it clear, such as "You pick up the book." or prefix a short phrase, such as "Book: Taken." Quest 6 tends to do the former, while Quest 5 generally the latter.
+
+If you want to use the latter, then this directive is the answer. This will automatically insert the alias of the item when needed. Here is an example:
+
+```
+lang.take_successful = "{multi}Taken."
+```
+
 
 ### Other directives
 
