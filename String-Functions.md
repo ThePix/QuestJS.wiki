@@ -68,13 +68,15 @@ As a general rule, if this is a string you are formatting to display immediately
 Note that the "title" text processor directive uses titleCaseForHTML, as the text processor is generally used for formatting and for printing directly to screen.
 
 
-### prefix(item, isMultiple)
+### prefix(item, options)
 
-If isMultiple is true, returns the item name to be prefixed to the command response, otherwise returns an empty string. This is useful for commands that allow multiple objects, as you can just put this at the start of the string.
+If `options.multiple` is true, returns the item name to be prefixed to the command response, otherwise returns an empty string. This is useful for commands that allow multiple ojects, as you can just put this at the start of the string. The default command script will pass `options` to the item, with multiple set as appropriate, which can pass this to prefix.
 
 ```javascript
-msg(prefix(item, isMultiple) + "Okay.")
+msg(prefix(item, options) + "Okay.")
 ```
+
+I think a better way is to use the ["multi"](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor#multi) text processor directive.
 
 
 ### formatList(itemArray, options)
