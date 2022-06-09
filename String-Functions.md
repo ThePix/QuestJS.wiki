@@ -131,22 +131,45 @@ Converts the string to the standard direction name, so "down", "dn" and "d" will
 Returns the correct form of the given verb (string) for the given item.
 
 
-### lang.pronounVerb(item, verb, capitalise)
+### lang.pronounVerb(item, verb, options)
 
-Returns a string containing the pronoun for the item with the verb conjugated, capitalised if "capitalise" is true.
+Returns a string containing the pronoun for the item with the verb conjugated, capitalised if "options.capitalise" is true.
 
+```javascript
+lang.pronounVerb(w.book, "say", {capitalise:true})
+//--> 'It says'
+lang.pronounVerb(w.boots, "say", {capitalise:true})
+//--> 'They say'
+```
 
-### lang.nounVerb(item, verb, capitalise)
+### lang.nounVerb(item, verb, options)
 
-Returns a string containing the alias for the item with the verb conjugated, capitalised if "capitalise" is true.
+Returns a string containing the alias for the item with the verb conjugated, capitalised if "options.capitalise" is true.
+
+```javascript
+lang.nounVerb(w.book, "say", {capitalise:true})
+//--> 'The book says'
+```
 
 ### lang.toWords(number)
 
 Converts the given number (rounded to a whole number) to the actual words (one, two, etc.). You are going to get an error if it has more than forty digits, but JavaScript does not readily handle integers over about 9 quadrillion anyway.
 
+```javascript
+lang.toWords(-2084)
+//--> 'minus two thousand and eighty-four'
+lang.toWords(1405425762084)
+//--> 'one trillion, four hundred and five billion, four hundred and twenty-five million, seven hundred and sixty-two thousand, and eighty-four'
+```
+
 ### lang.toOrdinal(number)
 
-Converts the given number to the ordinal word (first, second, etc.). Will happily handle negative numbers and huge numbers, whether that is useful or not
+Converts the given number to the ordinal word (first, second, etc.). Will happily handle negative numbers and huge numbers, whether that is meaningful or not.
+
+```javascript
+lang.toOrdinal(2084)
+//--> 'two thousand and eighty-fourth'
+```
 
 # JavaScript string functions
 
