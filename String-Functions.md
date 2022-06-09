@@ -86,21 +86,21 @@ Creates a string from an array. If the array element is a string, that is used, 
 Options:
 * article:    DEFINITE (for "the") or INDEFINITE (for "a"), defaults to none (see `lang.getName`)
 * sep:        separator (defaults to comma)
-* lastJoiner: separator for last two items (just separator if not provided); you should not include any spaces
-* modified:   item aliases modified (see byname) (defaults to false)
+* lastSep:    separator for last two items (just separator if not provided); you should not include any spaces
+* modified:   item aliases modified (see `lang.getName`) (defaults to `false`)
 * nothing:    return this if the list is empty (defaults to empty string)
 * count:      if this is a number, the name will be prefixed by that (instead of the article)
-* doNotSort   if true the list is not sorted
+* doNotSort   if true the list is not sorted (otherwise sorted alphabetically)
 * separateEnsembles:  if true, ensembles are listed as the separate items
 * other attributes as described for [lang.getName](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms#langgetname)
 
 For example:
 
 ```javascript
-formatList(listOfOjects, {def:"a", joiner:" and"})
+formatList(listOfOjects, {def:"a", lastSep:"and"})
 -> "a hat, Mary and some boots"
 
-formatList(list, {joiner:" or", nothing:"nowhere");
+formatList(list, {lastSep:"or", nothing:"nowhere");
 -> north, east or up
 ```
 
