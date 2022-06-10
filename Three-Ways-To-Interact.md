@@ -40,4 +40,6 @@ You can add a library that will automatically add links to items; the user click
 
 It can be easier to create puzzles for a game using the command bar, as it is far less obvious to the player what to do at a certain point (in contrast to randomly linking links until something works). This can also lead to the “guess the verb” problem, where the player is trying to work out what obscure phrase the game is expecting next.
 
+There is an argument that you should be consistent. For example, when conversing with NPCs, if there is a command line it might be better to have the player type SAY HELLO and ASK LARA ABOUT THE CARROT, rather than using dynamic conversations with menus. If you are using the side pane, dynamic conversations with menus in a dialog panel works best, whilst for hyperlinks dynamic conversations with menus as clickable links will fit best.
+
 If you choose to have the command bar in addition to either hyperlinks or the game panes, be aware that some players may assume they can complete the game using exclusively one or the other. Personally, I would pick just one of the three, and build the game around that.
