@@ -1,4 +1,4 @@
-A big decision when creating a text adventure is whether the player will type commands into the command bar to interact with the world or will use the list of items and the compass rose in the side panes. It is important because it does not just affect how your game looks but also how you create it.
+A big decision when creating a text adventure is whether the player will type commands into the command bar to interact with the world or will use the list of items and the compass rose in the side panes. It is important because it does not just affect how your game looks but also the nature of the game you create.
 
 This page is not in anyway saying whether you should or should not disable text input - it very much depends on you and your game. If you are considering it, here are some things to think about.
 
@@ -23,6 +23,8 @@ The simple way to deal with this is to attach the command to an item. The player
 
 It is also possible to modify the side panes, say adding your own custom pane, perhaps called location commands. This could be modified each turn to reflect the current situation. SLEEP is only an option if there is a bed at this location. This is a decidedly more complex solution! See [here](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane) for more on how to do that.
 
+Adding a tool bar is also a good approach, and can be done easily, as described [here](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar).
+
 
 ### Commands with multiple items
 
@@ -33,7 +35,7 @@ You could try implementing commands where the second item is implicit. Perhaps U
 
 ### No hidden exits
 
-The compass also gives a quick indication of what exits are available; you cannot have them buried in the room description, and require the player to work out she can go that way.
+The compass also gives a quick indication of what exits are available; you cannot have them buried in the room description, and require the player to work out she can go that way. However, you can have exits hidden until something happens.
 
 
 ### No hidden objects
