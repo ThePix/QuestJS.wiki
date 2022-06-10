@@ -24,7 +24,7 @@ For more on how to create a Quest 6 game when the player interacts through the g
 
 ### Hyperlinks
 
-Hyperlinks are the bread-and-butter of hypertext books (and this Wiki of course), and Quest allows you to build games that are entirely navigated by such link, but still has a sophisticated world model (i.e., objects and rooms existing in a meaningful relationship to each other).
+Hyperlinks are the bread-and-butter of hypertext books (and this Wiki of course), and Quest allows you to build games that are entirely navigated by such link, but still has a sophisticated world model (i.e., objects and rooms existing in a meaningful relationship to each other). Many of the issues discussed in the document linked above are relevant here (though the solutions may not be), and it would be worth having a quick look.
 
 Links are not created automatically in Quest 6, but you can easily use text processor commands to add your own. Text processor commands are indicated by curly braces, with the sections separated by colons.
 
