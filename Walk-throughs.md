@@ -17,9 +17,9 @@ const walkthroughs = {
 To use the walk-through, go into the game, and type WT <name>. In the above example, that would be WT A (do not use numbers, either letters or words, the parser may get confused).
 
 
-### Handling menu choices
+### Handling menu choices and questions
 
-Use a dictionary rather than a string to handle menu options. The "cmd" attribute should be the command. the "menu" attribute can be a number or array of numbers - the menu choice.
+Use a dictionary rather than a string to handle menu options and questions. The "cmd" attribute should be the command. the "menu" attribute can be a string or number, or array of strings and numbers. Use numbers for menus and strings for questions.
 
 ```javascript
 const walkthroughs = {
