@@ -46,6 +46,8 @@ Note that the "bigHat" reaction takes priority, it overrides "smallHat". If the 
   ],  
 ```
 
+If a reaction has no name, it can be used multiple times. This can be useful too.
+
 If there is a reaction, Quest will call pause() on the NPC to stop him doing anything else this turn. If you do not want that to happen, add `noPause:true,` to the dictionary.
 
 Reactions use the [`respond` function](https://github.com/ThePix/QuestJS/wiki/The-respond-function), and so can be nested.
