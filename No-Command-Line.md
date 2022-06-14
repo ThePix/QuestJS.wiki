@@ -86,7 +86,9 @@ Remember that you may want the verbs to depend on whether the item is held or no
 
 ### Parsing verbs
 
-It is likely that the commands Quest needs to understand are going to be a bit different. I mentioned SLEEP before; if we do that with the bed item, then the command the parser will see is SLEEP BED. There are likely to be a lot of odd commands like this that you will need to implement. On the plus side, because you know the player will not be able to try SLEEP LAMP or SLEEP DOG, the implementation is easier than normal. In fact, we can put all the new commands in an arrange, and use the array to create almost the same command for every one.
+It is likely that the commands Quest needs to understand are going to be a bit different. I mentioned SLEEP before; if we do that with the bed item, then the command the parser will see is SLEEP BED. There are likely to be a lot of odd commands like this that you will need to implement. On the plus side, because you know the player will not be able to try SLEEP LAMP or SLEEP DOG, the implementation is easier than normal. In fact, we can put all the new commands in an array, and use the array to create almost the same command for every one.
+
+Here is an example array; you should modify it to suit your game. Note that the fourth entry is for a verb that will be used when an item is held - the default is for items in the location.
 
 ```javascript
 const newCmds = [
@@ -95,7 +97,11 @@ const newCmds = [
   { name:'Contact planet' },
   { name:'Countersign', scopeHeld:true },
 ]
+```
 
+This is the code that creates the commands; you can copy-and-paste it straight into your game. It has to be after the array; I suggest both go in the code.js file.
+
+```javascript
 for (let el of newCmds) {
   commands.unshift(new Cmd(el.name, {
     regex:new RegExp('^' + el.name.toLowerCase() + ' (.+)$'),
@@ -108,9 +114,7 @@ for (let el of newCmds) {
 }
 ```
 
-For the item, you just add the relevant attribute. For the strange machine, give it a "pressbutton" attribute (all lowercase, no spaces). For the computer console, "assigncrew" and "contactplanet", and the crew manifest a "countersign" attribute. Note the last one is set up for items the player is holding.
-
-Clearly for your game you will have your own list, but the rest of the code will work fine in any game.
+For the item, you just add the relevant attribute. For the strange machine, give it a "pressbutton" attribute (all lowercase, no spaces). For the computer console, "assigncrew" and "contactplanet", and the crew manifest a "countersign" attribute.
 
 ### Scenery items
 
@@ -161,7 +165,7 @@ Each button has a title - the tooltip the user will see if she hovers over it - 
 
 Note that SAVE/LOAD gives the save game a name "game", so only one save is stored at a time. This is a bit limited for the user, but much easier for us! However, it is worth warning the player in the HELP that saving the game will overwrite the old save.
 
-Add this line, and an extra button will appear allowing the user to toggle the text input in "dev" and "beta" mode. This can be useful to allow testers to add comments to the transcript, for example.
+Add this line at the end, and an extra button will appear allowing the user to toggle the text input in "dev" and "beta" mode. This can be useful to allow testers to add comments to the transcript, for example.
 
 ```javascript
 if (settings.playMode !== "play") settings.toolbar[2].buttons.unshift({ title: "Toggle text input", icon: "fa-pen", cmd: "text" })
