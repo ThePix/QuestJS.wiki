@@ -7,7 +7,7 @@ If you look back at the room, you will see it has a "desc" attribute; the descri
 
 > In Quest 6 terminology, the "user" is the person sat at a computer playing the game, whilst the "player" is the person in the game world that you user controls.
 
-As with the "examine" attribute of the player, this can be a string or a function (that returns a string).
+As with the "examine" attribute of the player, this can be a string or a function.
 
 
 ### A second room
@@ -47,7 +47,7 @@ You may have noticed that the kitchen has a script (or a function in the usual J
   },
 ```
 
-Again, this is a name-value pair in the dictionary, with the name "afterFirstEnter", followed by a colon, as usual. Then we have the "function" keyword, followed by the parameters in curved brackets. There are no parameters in this case, but we still need the brackets. The code itself goes inside the curly braces, and has a single line - the `msg` function is used to print some text.
+Again, this is a name-value pair in the dictionary, with the name "afterFirstEnter", followed by a colon, as usual. Then we have the "function" keyword, followed by the parameters in curved brackets. There are no parameters in this case, but we still need the brackets. The code itself goes inside the curly braces, and has a single line - the `msg` function that is used to print some text.
 
 There are five attributes for rooms that can be given scripts that will run as the player moves about:
 
