@@ -57,7 +57,7 @@ There is a lot of punctuation in JavaScript and we need to get it right. We will
   createItem()
 ```
 
-The `createItem` function (and the `createRoom`function`) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built-in dictionary using "PLAYER()" (which is a function that returns a dictionary, so has its own empty parameter list in brackets) and then our own dictionary, which starts and ends with curly braces.
+The `createItem` function (and the `createRoom` function) can take any number of parameters, but expects the first to be the name of the object, and all the rest to be dictionaries. In this case we add a built-in dictionary using "PLAYER()" (which is a function that returns a dictionary, so has its own empty parameter list in brackets) and then our own dictionary, which starts and ends with curly braces.
 
 > It is worth pointing out at this point that strings in JavaScript can use either single or double quotes, but you need the same at each end! This means you can use single quotes in a string delineated by double quotes, and vice versa. You can also use backticks to delimit strings; they work slightly differently, but you will probably not notice.
 
@@ -83,7 +83,7 @@ Note that you need a comma between each name-value pair. If each pair is on a li
 
 The "loc" attribute determines where the object is (the location). It should be a string, so needs to go inside quotes.
 
-The "synonyms" attribute is a list of alternative names - the square brackets indicate this is a list or array. For most objects this is not required, but the user might refer to the player as "me" or "myself" or "player", so we need it here.
+The "synonyms" attribute is a list of alternative names - the square brackets indicate this is a list or array. For most objects this is not required, but the user might refer to the player as "me" or "myself", so we need it here.
 
 The "examine" attribute is what the user sees when she examines the object. In this case it is a string, but it can be a function (i.e., script), which we will look at later.
 
@@ -95,7 +95,7 @@ Hopefully you now have a split window, with the game in one part and the develop
 
 So in the developer tools sections, make sure you have "Console" selected at the top (you may need to pull the divider to the left to see the list of tabs across the top). Any errors will show up here. Hopefully none so far, but when one or more appear look at the top one and it will give you a file name and a line number. This tells you exactly where the error is (a _big_ advantage over Quest 5!). I recommend keeping this open whenever you look at your game, so you can quickly see if there are errors.
 
-Note that one small error can generate lots of messages. Only the first one is important - try to fix that, then reload your game. You may need to scrolled to the top to find it.
+Note that one small error can generate lots of messages. Only the first one is important - try to fix that, then reload your game. You may need to scroll to the top to find it.
 
 ### Settings
 
