@@ -60,28 +60,44 @@ There are five attributes for rooms that can be given scripts that will run as t
 ```
 
 
-### A Third Room
+### A Third Room, Using a `Link`
 
 Let us create a garage:
 
 ```javascript
 createRoom("garage", {
   desc:'An empty garage.',
-  south:new Exit('kitchen'),
 })
 ```
 
-We now want an exit from the kitchen to the garage. We will have it locked, to illustrate how that is done. Exits are not saved when the user saves the game, so we do not set the exit itself to be locked, but instead a flag on the room.
+We now want an exit from the kitchen to the garage. Most of the time you will be adding exits that go both ways, so Quest has a shortcut to handle that. Set it up as a `Link` in one room, and Quest will created the return exit for you.
 
 ```javascript
 createRoom("kitchen", {
   desc:'A clean room.',
   west:new Exit("lounge"),
-  north:new Exit("garage"),
-  exit_locked_north:true,
+  north:new Link("garage"),
   afterEnterFirst:function() {
     msg("A fresh smell here!")
   }
+})
+```
+
+Note that the return exit can only be a simple exit and must be in the opposite direction. If you want to do anything else, just use an `Exit` for each direction.
+
+### Locking the Door
+
+We will have this new door locked, to illustrate how that is done. Exits are not saved when the user saves the game, so we do not set the exit itself to be locked, but instead a flag on the room. Add this extra line:
+
+```javascript
+createRoom("kitchen", {
+  desc:'A clean room.',
+  west:new Exit("lounge"),
+  north:new Link("garage"),
+  afterEnterFirst:function() {
+    msg("A fresh smell here!")
+  }
+  exit_locked_north:true,
 })
 ```
 
