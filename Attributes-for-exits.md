@@ -6,7 +6,7 @@ _Note:_ For locked exits, consider using the [LOCKED_DOOR](https://github.com/Th
 
 ```javascript
 createRoom("lounge", {
-  desc:'A smelly room with an old settee and a tv. There is a tatty rug on the floor.{if:player:name:piggy_suu: This is Piggy-Suu\'s favourite room.}',
+  desc:'A smelly room with an old settee and a tv. There is a tatty rug on the floor.',
   east:new Exit('kitchen'),
   south:new Exit("conservatory"),
 })
@@ -24,7 +24,7 @@ As of version 1.3, Quest supports Links. A Link is an type of Exit that flags th
 
 ```javascript
 createRoom("lounge", {
-  desc:'A smelly room with an old settee and a tv. There is a tatty rug on the floor.{if:player:name:piggy_suu: This is Piggy-Suu\'s favourite room.}',
+  desc:'A smelly room with an old settee and a tv. There is a tatty rug on the floor.',
   east:new Link('kitchen'),
   south:new Exit("conservatory"),
 })
