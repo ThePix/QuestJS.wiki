@@ -10,6 +10,10 @@ You can set up items to stand in for exits (when the user types, for example, CL
 
 _NOTE:_ By default, QuestJS gives a message about the player moving from one location to another before givingthe room derscription. To suppress that across your entire game set `lang.go_successful` to `false` in code.js.
 
+# Links
+
+As of version 1.3, Quest supports Links. A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction. You can, however, set attributes as normal for the forward direction.
+
 # Basic Attributes
 
 ### `name`, `dir` and `origin`
