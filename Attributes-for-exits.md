@@ -4,6 +4,14 @@ This means that all the attributes on an exit can be divided between: those you 
 
 _Note:_ For locked exits, consider using the [LOCKED_DOOR](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY#locked_door) template.
 
+```javascript
+createRoom("lounge", {
+  desc:'A smelly room with an old settee and a tv. There is a tatty rug on the floor.{if:player:name:piggy_suu: This is Piggy-Suu\'s favourite room.}',
+  east:new Exit('kitchen'),
+  south:new Exit("conservatory"),
+})
+```
+
 For room attributes, see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms).
 
 You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL); see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection).
@@ -13,6 +21,15 @@ _NOTE:_ By default, QuestJS gives a message about the player moving from one loc
 # Links
 
 As of version 1.3, Quest supports Links. A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction. You can, however, set attributes as normal for the forward direction.
+
+```javascript
+createRoom("lounge", {
+  desc:'A smelly room with an old settee and a tv. There is a tatty rug on the floor.{if:player:name:piggy_suu: This is Piggy-Suu\'s favourite room.}',
+  east:new Link('kitchen'),
+  south:new Exit("conservatory"),
+})
+```
+
 
 # Basic Attributes
 
