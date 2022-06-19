@@ -87,14 +87,7 @@ util.createQuestion("kyle_question", [
       w.Kyle.askQuestion("kyle_question")
     },
   },
-], {
-  extraScript:function() {
-    //msg("Kyle looks around excitedly")
-  },
-  expiredScript:function() {
-    msg("'Well, you can keep it secret if you like,' sighs Kyle. 'I suppose.'")
-  },
-})  
+])  
 ```
 
 
@@ -129,7 +122,7 @@ util.createQuestion("name_question", [
 
 #### Further options
 
-You can pass other options when creating a question - they will all get added as attributes. Not sure how usefdul that will be in general, but three have a specific use. If there is an "extraScript" function that will be run after the player responds, whatever the response. If there is an "expiredScript" function that will be run after the turns have passed and the question has expired. You can also set "countdown" to the number of turns to wait.
+You can pass other options when creating a question - they will all get added as attributes. Not sure how usefdul that will be in general, but three have a specific use. If there is an "afterScript" function that will be run after the player responds, whatever the response. If there is an "expiredScript" function that will be run after the turns have passed and the question has expired. You can also set "countdown" to the number of turns to wait.
 
 ```javascript
 util.createQuestion("kyle_question", [
@@ -152,7 +145,7 @@ util.createQuestion("kyle_question", [
     },
   },
 ], {
-  extraScript:function() {
+  afterScript:function() {
     msg("Kyle looks around excitedly")
   },
   expiredScript:function() {
