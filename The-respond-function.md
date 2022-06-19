@@ -14,7 +14,7 @@ The "list" parameter is all the possible responses, and we will look at that in 
       text2:text2,
       char:this,
       action:action,
-      extraScript:this.askTellDone
+      afterScript:this.askTellDone
     }
     return respond(params, list)
 ```
@@ -108,7 +108,9 @@ Every "responses" array, including the top level one, should end with an entry w
 
 You "params" dictionary can contain any data that is going to be useful to your tests and scripts, but at a minimum should include "char", the character this relates to - you will get an error otherwise. In addition you can include:
 
-**extraScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found
+**beforeScript(params, response):** This function will be run before the script of the selected response has run and its message printed. Note that it will not be used if no response was found
+
+**afterScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found
 
 **extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists).
 
