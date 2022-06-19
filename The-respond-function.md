@@ -136,7 +136,7 @@ An important use of "extraTest" is to allow you to add custom attributes to test
   ],
 ```
 
-The "extraTest" function checks these, while "extraScript" handles saving the "id" and other house-keeping. Here is the code in _npc.js that handles that.
+The "extraTest" function checks these, while "afterScript" handles saving the "id" and other house-keeping. Here is the code in _npc.js that handles that.
 
 ```javascript
   res.sayResponse = function(s) {
@@ -150,7 +150,7 @@ The "extraTest" function checks these, while "extraScript" handles saving the "i
         if (response.id && params.char.sayUsed.match(new RegExp('\\b' + response.id + '\\b'))) return false
         return response.regex.test(params.text)
       },
-      extraScript:function(params, response) {
+      afterScript:function(params, response) {
         if (!response) return
         params.char.sayBonus = 0
         params.char.sayQuestion = false
