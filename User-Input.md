@@ -31,29 +31,121 @@ In the example above, each option in the array is a string, but objects can also
     })
 ```
 
-Here is a more advanced use, which separates out the options into an attribute of the object. Note that the function called cannot use `this` so has to access the "useOptions" attribute with `w.phone.useOptions`. Also, as Quest 6 only saves certain types of attributes, the useOptions attribute will not be saved, and as we want the list of options to vary through the course of the game, these needs to be saved in a separate string array. It is vital that the names in that array match the ones in "useOptions".
+You are not restricted to Quest objects, you can use any dictionary/object, as long as it has an "alias" attribute. This example is for a phone. In the "use" function, an array of options is created, and then passed to the menu function. Quest then runs the "script" attribute of the selected option.
+
+Note that "properNoun" is set to `true` so "The" is not prepended. If you fail to do this, Quest will not recognise the selected item and will throw an error.
 
 ```javascript
 createItem("phone", TAKEABLE(), {
   examine:'The phone is the elite version, with a polished silver finish.',
-  useOptions:[
-    {name:'Phone Mike', func:function() {
-      msg("You try to phone Mike, but there is no reply.")
-    }},
-    {name:'Search for "delores mining"', func:function() {
-      msg('You Google "delores mining" on your phone, and find an interesting article.')
-    }},
-    {name:'Nothing', func:function() {
-    }},
-  ],
-  activeOptions:['Phone Mike', 'Nothing'],
   use:function() {
-    showDropDown("Use your phone to..?", this.activeOptions, function(result) {
-      const option = w.phone.useOptions.find(el => el.name === result)
-      option.func()
+    const options = [
+      {
+        alias:'Phone Mike',
+        properNoun:true,
+        script:function() {
+          msg("You try to phone Mike, but there is no reply.")
+        }
+      },
+      {
+        alias:'Search for "delores mining"', 
+        properNoun:true,
+        script:function() {
+          msg('You Google "delores mining" on your phone, and find an interesting article.')
+        }
+      },
+      { 
+        alias:'Nothing', 
+        properNoun:true,
+        script:function() {
+        }
+      },
+    ]
+    showDropDown("Use your phone to..?", options, function(result) {
+      result.script()
     })
   },
   loc:"me",
+})
+```
+
+Here is a more advanced use, which separates out the options into an attribute of the object, allowing you to dynamically change the options as the game progresses. As Quest 6 only saves certain types of attributes, the useOptions attribute will not be saved - and we flag as such so Quest will not even try to - and instead the active options are stored in "activeOptions"; this can be modified to control the options available, and will be saved. It is vital that the names in that array match the ones in "useOptions".
+
+```javascript
+createItem("phone", TAKEABLE(), {
+  examine:'The phone is the elite version, with a polished silver finish.',
+  saveLoadExcludedAtts:['useOptions'],
+  useOptions:[
+    {
+      alias:'Phone Mike',
+      properNoun:true,
+      script:function() {
+        msg("You try to phone Mike, but there is no reply.")
+      }
+    },
+    {
+      alias:'Search for "delores mining"', 
+      properNoun:true,
+      script:function() {
+        msg('You Google "delores mining" on your phone, and find an interesting article.')
+      }
+    },
+    { 
+      alias:'Nothing', 
+      properNoun:true,
+      script:function() {
+      }
+    },
+  ],
+  activeOptions:['Phone Mike', 'Nothing'],
+  use:function() {
+    const options = this.activeOptions.map(el => this.useOptions.find(el2 => el2.alias === el))
+    showDropDown("Use your phone to..?", options, function(result) {
+      result.script()
+    })
+  },
+  loc:"me",
+})
+```
+
+Here is an alternative approach that gives each option a "test" function; the option is shown when "test" returns `true`. I prefer this approach, as it keeps responsibilities separate. Events that change the game state just focus on that, without having to worry about their impact on the phone or other parts of the game; each option here is responsible for deciding if it is applicable.
+
+```javascript
+createItem("phone", TAKEABLE(), {
+  examine:'The phone is the elite version, with a polished silver finish.',
+  saveLoadExcludedAtts:['useOptions'],
+  useOptions:[
+    {
+      alias:'Phone Mike',
+      properNoun:true,
+      test:function() { return true },
+      script:function() {
+        msg("You try to phone Mike, but there is no reply.")
+      }
+    },
+    {
+      alias:'Search for "delores mining"', 
+      properNoun:true,
+      test:function() { return player.status > 4 },
+      script:function() {
+        msg('You Google "delores mining" on your phone, and find an interesting article.')
+      }
+    },
+    { 
+      alias:'Nothing', 
+      properNoun:true,
+      test:function() { return true },
+      script:function() {
+      }
+    },
+  ],
+  use:function() {
+    const options = this.useOptions.filter(el => el.test())
+    showDropDown("Use your phone to..?", options, function(result) {
+      result.script()
+    })
+  },
+  loc:"Buddy",
 })
 ```
 
