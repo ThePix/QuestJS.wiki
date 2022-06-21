@@ -13,7 +13,7 @@ settings.dateTime.start = new Date('April 14, 2387 09:43:00')
 
 Then use `util.getDateTime()` to get the current game time as a string, or the "dateTime" text processor directive. If you want the actual data, it is more convenient to use `util.getDateTimeDict()`, which will return the time as a dictionary, like this:
 
-```
+```javascript
 {
   date: 14
   hour: 13
@@ -59,7 +59,7 @@ For an exit, you can set an "extraTime" attribute, and this will be added to the
 
 As Quest works in seconds, it is often useful to convert a number of days, hours, minutes and seconds to just seconds. The `util.seconds` function does just that. The `util.elapsed` function returns true if that number of second has elapsed in the game.
 
-```
+```javascript
 util.seconds(30, 4)    // get the number of seconds in four and a half minutes
 util.seconds(0, 0, 3)    // get the number of seconds in 3 hours
 util.seconds(0, 0, 0, 1)    // get the number of seconds in 1 day
@@ -69,9 +69,9 @@ util.elapsed(0, 0, 3)    // true if three hours (or more) has elapsed
 util.elapsed(0, 0, 0, 1)    // true if one day (or more) has elapsed
 ```
 
-If you prefer to use actual times, use the `util.isAfter` function. This can be sent a full date and time, in which case it will return `true` if he game time is after that moment, or just a time in 24 hour clock, and then it will return `true` it it is later than that time, regardless of the date. You can also pass it the number of seconds since the game started.
+If you prefer to use actual times, use the `util.isAfter` function. This can be sent a full date and time, in which case it will return `true` if the game time is after that moment, or just a time in 24 hour clock, and then it will return `true` it it is later than that time, regardless of the date. You can also pass it the number of seconds since the game started.
 
-```
+```javascript
 if (util.isAfter('February 14, 2019 09:43:00')) msg("Since the explosion, the shed is just a pile of rubble.")
 if (util.isAfter('0903') && !util.isAfter('1718')) msg("The shop is currently open.")
 if (util.isAfter(3*60)) msg("The gnome has disappeared.")
@@ -79,7 +79,7 @@ if (util.isAfter(3*60)) msg("The gnome has disappeared.")
 
 This makes it easy to set up a shop, for example, that is only open certain times of the day. As you may have several such businesses, we will create one function to cover them all (and assign it to the `util` object with the existing time functions).
 
-```jabascript
+```javascript
 util.openingTimes = function () {
   if (util.isAfter('1700')) return falsemsg('The business is now closed.')
   if (!util.isAfter('0800')) return falsemsg('The business closed until eight.')
@@ -87,9 +87,9 @@ util.openingTimes = function () {
 }
 ```
 
-All is does is tests if it is after five in the afternoon, if it is, it returns false and gives a message. Then it checks if it is before eight in the morning, if it is, it returns false and gives a message. If neither failed, it returns `true`.
+All it does is tests if it is after five in the afternoon; if it is, it returns false and gives a message. Then it checks if it is before eight in the morning, if it is, it returns false and gives a message. If neither failed, it returns `true`.
 
-We than need to add that to the exits going into the shop (do not add to the exits out of the stop; you do not want the player trapped there overnight). To have an exit use our script, just set its "isUnlocked" attribute, as seen here:
+We then need to add that to the exits going into the shop (do not add to the exits out of the stop; you do not want the player trapped there overnight). To have an exit use our script, just set its "isUnlocked" attribute, as seen here:
 
 ```javascript
 createRoom("wheat_road", {
@@ -103,7 +103,7 @@ createRoom("wheat_road", {
 
 If you are tracking time, it can be useful to have descriptions change depending on the time of day. To facilitate this, there is the `hour` text processor directive. This requires 3 parameters; the start hour, the end hour, and the string to print if it is between the two.
 
-```
+```javascript
 The market square is large. {hour:0:8:It is quiet this early in the morning}{hour:9:17:It is busy}{hour:17:24:Despite the market being closed, they are still many people around}.
 ```
 
@@ -120,7 +120,7 @@ util.getDateTime({add:10000000})
 
 These can also be used with the text processor directive, but you have to get the order right: format, is, add. The "format" is set in the first example, "add" in the second (note the extra colons).
 
-```
+```javascript
 It is {dateTime:time}.
 It will be {dateTime:::1000} in 1000 seconds.'))
 ```
@@ -296,7 +296,7 @@ The functions `util.getDateTimeDict` and `util.getDateTime` will both work as ex
 
 If your have set up seconds, minutes and hours as normal, then `util.seconds` and `util.elapsed` functions will also work okay. If you have a custom time system you will need to define a `settings.dateTime.convertSeconds` function. This example has 100 seconds in a minute, 100 minutes in an hour and 10 hours in a day.
 
-```
+```javascript
 settings.dateTime.convertSeconds = function(seconds, minutes = 0, hours = 0, days = 0) {
   return ((((days * 10) + hours) * 100) + minutes) * 100 + seconds
 }
