@@ -52,7 +52,7 @@ settings.getLocationDescriptionAttName = function() {
 }
 ```
 
-As for a normal "desc" attribute, the "apocDesc" on your locations could be either a string or a function that returns a string, and is optional; it will just use the normal "desc" attribute if there is no "apodDesc".
+As for a normal "desc" attribute, the "apocDesc" on your locations could be either a string or a function that returns a string, and is optional; it will just use the normal "desc" attribute if there is no "apocDesc".
 
 ```javascript
 createRoom("back_room", {
