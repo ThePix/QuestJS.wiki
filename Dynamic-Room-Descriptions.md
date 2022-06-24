@@ -38,3 +38,28 @@ tp.addDirective("roomDescExtra", function(arr, params) {
 ```
 
 This can be readily extended to allow for all sorts of changes to your locations.
+
+
+### Global changes
+
+If you want your game to reflect changes across the world, you can change `settings.getLocationDescriptionAttName`. By default, Quest uses the locations "desc" attribute to give the description, however the built-in `settings.getLocationDescriptionAttName` first checks if `game.dark` is true, and if it is tells Quest to use "darkDesc" instead.
+
+You can include your custom version to tell Quest to use different descriptions, depending on the game state. This example checks to see if `player.apocalypse` is true. If it is - and the location has the right attribute - it tells Quest to use "apocDesc" for the desciption.
+
+```javascript
+settings.getLocationDescriptionAttName = function() {
+  return player.apocalypse && currentLocation.apocDesc ? "apocDesc" : "desc"
+}
+```
+
+As for a normal "desc" attribute, the "apocDesc" on your locations could be either a string or a function that returns a string, and is optional; it will just use the normal "desc" attribute if there is no "apodDesc".
+
+```javascript
+createRoom("back_room", {
+  desc:'A large room with straw scattered across the floor. The only exit is west',
+  apocDesc:'A large room with writhing worms all across the floor, and ichor dropping from the walls. The only exit is west',
+  west:new Exit('great_hall'),
+})
+```
+
+You could have several different alternative descriptions, perhaps reflecting the weather or time of day day or something else. Bear in mind that if you use "darkDesc" you also need to allow for that.
