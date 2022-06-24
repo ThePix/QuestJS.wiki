@@ -112,3 +112,7 @@ commands.unshift(new Cmd('GoTo', {
   },
 }))
 ```
+
+### Note
+
+Ensure you use a custom HELP command, as they built-in help text will be wrong.
