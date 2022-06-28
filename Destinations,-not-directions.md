@@ -37,6 +37,7 @@ settings.setup = function() {
     }
   }
 }
+```
 
 If you are not using side panes, you can skip much of that, and just use this instead:
 
