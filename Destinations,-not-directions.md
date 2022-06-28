@@ -116,4 +116,4 @@ commands.unshift(new Cmd('GoTo', {
 
 ### Note
 
-Ensure you use a custom HELP command, as they built-in help text will be wrong.
+Ensure you use a [custom HELP command](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands#a-new-script), as they built-in help text will be wrong.
