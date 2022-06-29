@@ -1,8 +1,4 @@
-_Note:_ Attributes of Exits are not saved by default. It is generally better to have a function on the exit that checks the state of something else, such as the room. If you do want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room.
-
-This means that all the attributes on an exit can be divided between: those you set when creating them; those that are actually on the room; and a number of utility functions you can use during play.
-
-_Note:_ For locked exits, consider using the [LOCKED_DOOR](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY#locked_door) template.
+Exits are created by giving a location an attribute that is a direction. The attribute has to be a new Exit, and at its simplest just has the name of the destination.
 
 ```javascript
 createRoom("lounge", {
@@ -12,15 +8,37 @@ createRoom("lounge", {
 })
 ```
 
-For room attributes, see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms).
+The directions you can use are defined in `lang.exit_list`. This means if you are using another language or custom directions (eg port and starboard), you can use those directions.
 
-You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL); see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection).
 
-_NOTE:_ By default, QuestJS gives a message about the player moving from one location to another before givingthe room derscription. To suppress that across your entire game set `lang.go_successful` to `false` in code.js.
+# Notes
 
-# Links
+_Saving attributes:_ Attributes of Exits are not saved by default. It is generally better to have a function on the exit that checks the state of something else, such as the room. If you do want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room.
 
-As of version 1.2, Quest supports Links. A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults. You can, however, set attributes as normal for the forward direction.
+This means that all the attributes on an exit can be divided between: those you set when creating them; those that are actually on the room; and a number of utility functions you can use during play.
+
+
+_Locked exits:_ For locked exits, depending on the situation, consider using the [LOCKED_DOOR](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY#locked_door) template.
+
+
+_Location attributes:_ See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms).
+
+
+_Nowhere:_ If your exit goes nowhere, use "_" as the destination (Quest will assume a bug if you just leave the destination name blank).
+
+```javascript
+  south:new Exit("_"),
+})
+```
+
+
+_Moving message:_ By default, QuestJS gives a message about the player moving from one location to another before giving the room description. To customise that across your entire game set `lang.go_successful` in code.js. Set it to `false` to prevent any message appearing.
+
+
+_Go with item:_ You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL). See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection); there is also an example at the end of this article.
+
+
+_Links:_ As of version 1.2, Quest supports Links. A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults. You can, however, set attributes as normal for the forward direction.
 
 ```javascript
 createRoom("lounge", {
@@ -105,7 +123,7 @@ Here are two examples. The first checks a couple of situations where the exit ca
   }}),
 ```
 
-The `util.defaultSimpleExitUse` function expects the exit as the second parameter, but you can fool into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of something else. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it creates a disposable exit on the fly, using the original exit via `this`.
+The `util.defaultSimpleExitUse` function expects the exit as the second parameter, but you can fool into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of another attribute. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it creates a disposable exit on the fly, using the original exit via `this`.
 
 ```javascript
   east:new Exit("_", {simpleUse:function(char) {
@@ -160,22 +178,9 @@ createRoom("kitchen", {
 
 ### msgNPC
 
-For more control, give your exit a "msgNPC" attribute. This should be a function, with the NPC as a character. It will be up to you to decide how to deal with different NPCs and to take account of where the player is.
+For more control, give your exit a "msgNPC" attribute. This should be a function, with the NPC as the parameter. It will be up to you to decide how to deal with different NPCs and to take account of where the player is.
 
-### movingMsg
-
-If you are coding your own exit, you can use the "movingMsg" function to handle when these are used. If will sort out whether this is the player or not, and whether the user needs to be told. You can see it is action here:
-
-```
-util.defaultSimpleExitUse = function(char, dir, exit) {
-  if (exit.name === '_') return errormsg("Not good...")
-
-  char.msg(lang.stop_posture(char))
-  char.movingMsg(exit) 
-  char.moveChar(exit.name, dir)
-  return true  
-}
-```
+As an aside, you can also use the "movingMsg" function attribute on an NPC to handle this.
 
 
 # Other attributes on the Exit
@@ -209,7 +214,7 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
   }),
 ```
 
-The added directions will be added as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different directions). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
+The added direction will be flagged as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different directions). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
 
 ### `illuminated`
 
@@ -218,9 +223,9 @@ If set to true, this exit will be useable, will be listed and will appear on the
 If your exit is illuminated sometimes, but not all the time, you should use a custom "isHidden" function as this value will not get saved.
 
 
-# Exit attributes on the room
+# Exit attributes on the location
 
-If an attribute can change during play, it should be on the room, rather than the exit. There are two built-in
+If an attribute can change during play, it should be on the _location_, rather than the exit. There are two built-in.
 
 ### exit_locked_[dir]
 
@@ -272,7 +277,7 @@ Returns `true` if the exit is locked. Behind the scenes, locked and hidden use a
 
 ### `setLock(locked)`
 
-Locks the exit - see `isLocked`.
+Locks or unlocks the exit - see `isLocked`.
 
 ### `isHidden()`
 
@@ -280,7 +285,7 @@ Returns `true` if hidden - see `isLocked`.
 
 ### `setHide(hidden)`
 
-Hides the exit - see `isLocked`.
+Hides or unhides the exit - see `isLocked`.
 
 ### `nice()`
 
@@ -304,12 +309,13 @@ lang.exit_list.push({
   name:'climb', alt:'climb up', abbrev:'Cl', niceDir:"above",
   type:'vertical', x:0 ,y:0, z:1, opp:'down',
   not_that_way:'Nothing to climb here.'
-},)
+})
+
 lang.exit_list.push({
   name:'climb_down', alt:'climb down', abbrev:'CD', niceDir:"below",
   type:'vertical', x:0 ,y:0, z:-1, opp:'climb',
   not_that_way:'Nothing to climb down here.'
-},)
+})
 ```
 
 You can then use it as a regular exit. In fact, it is probably best combined with "up", so for example:
