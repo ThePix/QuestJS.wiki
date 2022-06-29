@@ -45,30 +45,6 @@ There are specialised templates described [here](https://github.com/ThePix/Quest
 
 
 
-### Setting A Guard On An Exit
-
-Use the "setGuard" function of an NPC to have it guard an exit from a location. It takes three arguments - the location, the direction and an optional string that describes the NPC reacting to the player trying to use the exit.
-
-```javascript
-w.orc.setGuard(w.practice_room, "east", "The orc looks at {nm:char:the} suspiciously.")
-```
-
-The player will be unable to use the exit while the NPC is in place. If the NPC moves to another location or is dead, the player will be able to use it. Note that there is nothing to stop the player coming the other way, as that uses a different exit.
-
-You can give an NPC a "guardingReaction" function attribute. This will fire when the player tries to use the exit, and will be sent the player object (or character, if another character moving), and the exit.
-
-
-### Setting A Guard On An Item
-
-To have the NPC guard an item, a rather different approach works best. In this case, you are better giving the NPC an agenda.
-
-```javascript
-w.orc.agenda = ['guardScenery:tapestry:The orc draws his sword.', 'basicAttack']
-```
-
-This relies on the item being flagged as scenery. The guard will attack when the item in question no longer has the scenery tag - that is to say, when it gets picked up.
-
-
 ### Looting the Dead
 
 An important part of any RPG seems to be looting the dead. The RPG library adds a SEARCH command to handle that. If the NPC is alive and awake, the `lang.searchAlive` response is given and the command fails. If the NPC has a "search" attribute, the command will use that, otherwise, if there is default action is set in `settings.defaultSearch` it will use that, otherwise it will just report that nothing is found. Repeatedly searching the same NPC will just give a message saying nothing more is set.
