@@ -1,11 +1,12 @@
 ...Continued from [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps).
 
+> A room is the same as a location; it is not necessarily a chamber in a building. I tend to use the words interchangeably.
 
 ### Room descriptions
 
 If you look back at the room, you will see it has a "desc" attribute; the description the user sees when entering the room.
 
-> In Quest 6 terminology, the "user" is the person sat at a computer playing the game, whilst the "player" is the person in the game world that you user controls.
+> In QuestJS terminology, the "user" is the person sat at a computer playing the game, whilst the "player" is the person in the game world that you user controls.
 
 As with the "examine" attribute of the player, this can be a string or a function.
 
