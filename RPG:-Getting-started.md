@@ -29,7 +29,7 @@ Quest will give the player a "maxHealth" equal to the original health. It will u
 
 Let us give the player a weapon, shield and some armour. The WEAPON template needs to be given the damage the weapon does as a parameter, in standard RPG format, while the SHIELD template needs a number, the bonus it gives to the "defensiveBonus" attribute. Armour is just any WEARABLE item with an "armour" attribute.
 
-Armour in QuestJS serves to reduce damage. The armour for all items worn is totalled, then divided by `settings.armourScaling`, which defaults to 10. This is multiplied by the number of dice in the attack roll (minimum of one), and this is deducted from the damage  (again, minimum of one). If the armour is 2, for a weapon that does d8+2, it will reduce damage by 2; for a weapon doing 3d6 the armour will reduce damage by 6. This means some weapons are good against armoured foes, others good against unarmoured.
+Armour in QuestJS serves to reduce damage. The armour for all items worn is totalled, then divided by `settings.armourScaling`, which defaults to 10. This is multiplied by the number of dice in the attack roll (minimum of one), and this is deducted from the damage  (again, minimum of one). For example, if the armour is 2, for a weapon that does d8+2, it will reduce damage by 2; for a weapon doing 3d6 the armour will reduce damage by 6. This means some weapons are good against armoured foes, others good against unarmoured.
 
 ```
 createItem("knife", WEAPON("d4+2"), {
@@ -64,7 +64,7 @@ Note that the description should be added with the "ex" attribute, rather than "
 
 RPG_NPCs can either use weapons or can be considered weapons themselves - generally the latter is easier. This RPG_NPC therefore has a "damage" attribute set as well as health.
 
-By default, RPG_NPCs are automatically hostile, but you can add an "isHostile" function to modify that. This example simply returns `false`, unless the player has a flag, "hasStolenCarrot" set to true.
+By default, RPG_NPCs are automatically hostile, but you can add an "isHostile" function to modify that. This example simply returns `false`, unless the player has a flag, "hasStolenCarrot" set to true. Note that they only attack if they have a target too.
 
 ```
 createItem("rabbit", RPG_NPC(false), {
