@@ -20,7 +20,7 @@ _NOTE:_ By default, QuestJS gives a message about the player moving from one loc
 
 # Links
 
-As of version 1.2, Quest supports Links. A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction. You can, however, set attributes as normal for the forward direction.
+As of version 1.2, Quest supports Links. A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults. You can, however, set attributes as normal for the forward direction.
 
 ```javascript
 createRoom("lounge", {
@@ -29,6 +29,8 @@ createRoom("lounge", {
   south:new Exit("conservatory"),
 })
 ```
+
+Whether Links are a good idea is for you to decide. There is an argument that using Exits you can immediately see what is in each location, and that this is how the player will see it. There is also less chance of Exits colliding.
 
 
 # Basic Attributes
