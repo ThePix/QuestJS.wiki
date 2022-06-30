@@ -98,7 +98,7 @@ createItem("agility_amulet", WEARABLE(4, ['neck']), {
 
 #### AMULET
 
-The AMULET template is just a WEARABLE with the slots done for you; just as for the above example, it will fill slot "neck" at layer 4. This amulet illustrates how a magic item can modify an incoming attack.
+The AMULET template is just a WEARABLE with the slots done for you; just as for the above example, it will fill slot "amulet" at layer 0. This amulet illustrates how a magic item can modify an incoming attack.
 
 ```javascript
 createItem("ice_amulet", AMULET(), {
