@@ -106,7 +106,7 @@ health|number|The number of hits the character has. At zero, the character is de
 maxHealth|number|The character's maximum health. Defaults to the same value as "health" if not set.
 offensiveBonus|number|Attacks made by this character will usually get this added to the "to hit" roll; represents how skilled the character can make an incoming attack.
 defensiveBonus|number|Attacks targeting this character will usually get this taken off the "to hit" roll; represents how readily the character can dodge an incoming attack.
-pursueToAttack|function|Used by the agenda item "ongoingAttack"; if set, the NPC will potentially chase the player to adjacent locations to continue the fight (you can set it to `rpg.pursueToAttack` to do that).
+pursueToAttack|function|If set, an attacking NPC will potentially chase the player to adjacent locations to continue the fight (you can set it to `rpg.pursueToAttack` to do that).
 aggressive|Boolean|
 allegiance|string|Defaults tyo "foe". Set to "friend" to have the NPC fight with the player. You could potentially split enemies into different teams too.
 element|string|You can give an element, such as fire or earth, to an NPC.
