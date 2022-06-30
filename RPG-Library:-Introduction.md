@@ -30,6 +30,8 @@ If you are using a different language, you will need to include your own languag
 
 [_Templates for monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Systema-Naturae) Various templates are available (with a fantasy bias!).
 
+[_NPC Behavior_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPC-Behaviour): Attacking and guarding.
+
 [_Skills and spells_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells) Special skills for warriors are handled much like spells, and there is a lot of scope!
 
 [_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects) Spells can put special conditions - _effects_ - of a character or item.
@@ -38,15 +40,15 @@ If you are using a different language, you will need to include your own languag
 
 [_Communication_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Communicating-NPCs) If the player attacks one guard, the rest should join the battle!
 
-[_Who, When and How NPCs Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Who,-When-and-How-NPCs-Attack) Controlling when NPCs attack, guard, etc.
-
 [_User Interface_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface) Under construction...
 
 [_Extra functions_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Extra-Functions) Functions you may find useful.
 
+[_Character Creation Dialog_](https://github.com/ThePix/QuestJS/wiki/Character-Creation) Let the user create their custom character.
+
 ### A Note About Genre
 
-This is geared towards a classic fantasy world. I think the world model used by parser-games lends itself to hand-to-hand combat, rather than ranged combat where the user might expect to shot a target several locations away. However, the library can be readily adapted to any system.
+This is geared towards a classic fantasy world. I think the world model used by parser-games lends itself to hand-to-hand combat, rather than ranged combat where the user might expect to shoot a target several locations away. However, the library can be readily adapted to any system.
 
 If you are wondering how this would work for your preferred genre, I would suggest you start by writing out a couple of transcripts of how a possible combat might go. That will force you to think about what commands the user will type, and what sort of responses will be appropriate. If the transcripts work, then your game should work.
 
@@ -56,7 +58,7 @@ Can you use QuestJS to create a multi-user game?
 
 The answer is yes, but you will have to do some significant coding yourself. You will need a server that the game on the user's computer communicates with, and that may cost money, so is worth researching first. You will also need some kind of user authentication.
 
-To my mind, a bigger issue is you need players. Is it worth taking two years to make your game multi-user if there are never more than six people on-line  at one time?
+To my mind, a bigger issue is you need _players_. Is it worth taking two years to make your game multi-user if there are never more than six people on-line  at one time?
 
 ### Further reading
 
