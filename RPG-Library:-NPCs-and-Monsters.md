@@ -150,7 +150,7 @@ offensiveBonus|number|Attacks made by this character will usually get this added
 defensiveBonus|number|Attacks targeting this character will usually get this taken off the "to hit" roll; represents how readily the character can dodge an incoming attack.
 pursueToAttack|function|If set, an attacking NPC will potentially chase the player to adjacent locations to continue the fight (you can set it to `rpg.pursueToAttack` to do that).
 aggressive|Boolean|
-allegiance|string|Defaults tyo "foe". Set to "friend" to have the NPC fight with the player. You could potentially split enemies into different teams too.
+allegiance|string|Defaults to "foe". Set to "friend" to have the NPC fight with the player. You could potentially split enemies into different teams too.
 element|string|You can give an element, such as fire or earth, to an NPC.
 beast|Boolean|Flag this as a beast.
 fey|Boolean|Flag this as fey, such as a pixie.
@@ -160,3 +160,5 @@ msgPoisonImmunity|string|Used when a poisoned weapon is used and the poison is i
 unillusionable|Boolean|
 unillusion|function|
 noCorpse|Boolean|When the thing dies, there are no remains.
+afterAttack|function|Runs after this NPC is the target of an attack; sent the attack object.
+afterDeath|function|Runs after this NPC dies; sent the attack object.
