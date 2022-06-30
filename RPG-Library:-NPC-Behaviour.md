@@ -48,13 +48,15 @@ w.orc.setGuard("east", function(char, exit) {
 })
 ```
 
-The player will be unable to use the exit while the NPC is in place. If the NPC moves to another location or is dead, the player will be able to use it. Note that there is nothing to stop the player coming the other way, as that uses a different exit.
+The player will be unable to use the exit while the NPC is in place; instead the message will be displayed or function run. If the NPC moves to another location or is dead, the player will be able to use it. Note that there is nothing to stop the player coming the other way, as that uses a different exit.
 
 Use "unsetGuard" to stop the NPC guarding the exit.
 
 ```javascript
 w.orc.setGuard()
 ```
+
+Note that both the room and the NPC must exist before you call "setGuard". I suggest creating the room first, then the guards, then calling this function.
 
 ### Setting A Guard On A Room
 
@@ -64,7 +66,7 @@ Use the "setGuard" function, as before, but set the direction to `false`.
   w.orc.setGuard(false, 'The orc eyes you suspiciously.')
 ```
 
-In this example, he orc will not actually stop the player, but you could give it a function that initiates an attack.
+In this example, the orc will not actually stop the player, but you could give it a function that initiates an attack.
 
 
 ### Setting A Guard On An Item
@@ -91,5 +93,3 @@ You can use the "waitUntil" or waitUntilNow" agenda items to gave any attribute 
 w.orc.agenda = ['waitUntilNow:tapestry:scenery:false:The orc draws his sword.', 'antagoniseNow']
 ```
 
-
-```
