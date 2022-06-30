@@ -35,3 +35,6 @@ unillusion|function|
 noCorpse|Boolean|When the thing dies, there are no remains.
 afterAttack|function|Runs after this NPC is the target of an attack; sent the attack object.
 afterDeath|function|Runs after this NPC dies; sent the attack object.
+talkProhibited|string|A string that states why the character cannot talk (or `undefined` if she can). By default, spells cannot be cast.
+manipulateProhibited|string|A string that states why the character cannot manipulate item (or `undefined` if she can). By default, skills cannot be used.
+
