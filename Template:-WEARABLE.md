@@ -48,9 +48,9 @@ You can add "testWear" and "testRemove" functions to an object; these will run b
 This example is for a spacesuit. If the room is has air, it can be taken off. Otherwise, a message is printed and `false` returned.
 
 ```
-  testRemove:function(char) {
-    if (isRoomPressured(w[char.loc])) return true
-    msg("{nv:char:start:true} to unseal {pa:char} spacesuit... There is a hissing sound, and suddenly {nv:char:be} struggling for breath. Quickly, {nv:char:seal:true} it up again. Perhaps taking a spacesuit off in a vacuum is not such a good idea?")
+  testRemove:function(options) {
+    if (isRoomPressured(w[optionschar.loc])) return true
+    msg("{nv:char:start:true} to unseal {pa:char} spacesuit... There is a hissing sound, and suddenly {nv:char:be} struggling for breath. Quickly, {nv:char:seal:true} it up again. Perhaps taking a spacesuit off in a vacuum is not such a good idea?", options)
     return false
   }
 ```
