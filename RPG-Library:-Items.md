@@ -4,7 +4,7 @@ Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for 
 
 ### All items
 
-Any item can have an "activeEffects" attribute that is a list of strings. Each entry should be the name of an effect. Thus, an item can have any number of effects at one time, and more can be added or removed as the game progresses.
+Any item can have an "activeEffects" attribute that is a list of strings. Each entry should be the name of an [effect](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects). Thus, an item can have any number of effects at one time, and more can be added or removed as the game progresses.
 
 An active effect will apply as long as an item is held, however you can modify the effect to make it selective. For example, for an effect for a weapon, you might want to have the "modifyOutgoingAttack" function check that the item is equipped; for armour, you might want to have the "modifyIncomingAttack" function check that the item is worn.
 
@@ -41,7 +41,7 @@ createItem("shotgun", LIMITED_USE_WEAPON("4d4", 1), {
 
 ### SHIELD
 
-A template for shields. Like weapons, shields have to be equipped. Has a built-in "modifyIncomingAttack" attribute. You could modify it for special effects, but it is probably better to add special effective using "activeEffects" (have the effect check if the shield is equipped).
+A template for shields. Like weapons, shields have to be equipped. Has a built-in "modifyIncomingAttack" attribute. You could modify it for special effects, but it is probably better to add special effects using "activeEffects" (have the effect check if the shield is equipped).
 
 ```javascript
 createItem("target shield", SHIELD(2), {
@@ -49,7 +49,7 @@ createItem("target shield", SHIELD(2), {
 });
 ```
 
-The parameter is the defensive bonus; this number willbe deducted from the "to hit" roll.
+The parameter is the defensive bonus; this number will be deducted from the "to hit" roll.
 
 
 ### SPELLBOOK
@@ -82,7 +82,7 @@ You really need to set armour to have a layer and slots to prevent the player we
 
 ### Magic Wearables
 
-You can make a wearable magic item in two way - either have it do something when the item is put on or remove, or give it a function to modify attacks.
+You can make a wearable magic item in two ways - either have it do something when the item is put on or removed, or give it a function to modify attacks.
 
 ```javascript
 createItem("agility_amulet", WEARABLE(4, ['neck']), {
@@ -104,6 +104,28 @@ createItem("ice_amulet", WEARABLE(4, ['neck']), {
     }
   }
 })
+```
+
+### Rings
+
+Rings are slightly different to wearables because a character can wear more than one. The number is determined by their "maxNumberOfRings" attribute, which defaults to two, but you could argue a character can wear up to ten, or even twenty if you allow toes as well.
+
+```javascript
+createItem("blue_ring", RING(), {
+  loc:"me",
+  worn:true,
+  examine:"A fancy blue ring.",
+})
+```
+
+Note that behind the scenes rings use the WEARABLE template. If you want to restrict when a ring can be worn using "testWorn" you wil need to include the existing code.
+
+```javascript
+  testWear:function(options) {
+    if (!this.testWearForRing(options)) return false
+    // your tests here
+    return true
+  },
 ```
 
 ### Potions and Scrolls
