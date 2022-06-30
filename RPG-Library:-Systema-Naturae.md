@@ -22,7 +22,7 @@ Those mark * can be male or female (pass `true` in the template for female as us
 
 All these include the standard RPG_TEMPLATE. An example of one in use:
 
-```
+```javascript
   createItem("iron_cobra", RPG_CONSTRUCT(), {
     "alias": "Iron cobra",
     "desc": "A huge, mechanical snake, constructed of articulated segments.",
@@ -31,3 +31,26 @@ All these include the standard RPG_TEMPLATE. An example of one in use:
     "level":10,
   }),          
 ```
+
+### Custom templates
+
+You may want to create you own templates. If you are creating a science fiction world, you might want a template for each alien race, for example.
+
+This example is for RPG_NON_CORPOREAL_UNDEAD, and shows how you can build on an existing template, in this case RPG_CORPOREAL_UNDEAD. Modify the first line to the name of your new template and the second to the base template it uses. The last two lines should not be altered. All the rest add or modify attributes as you desire.
+
+```javascript
+const RPG_NON_CORPOREAL_UNDEAD = function() {
+  const res = RPG_CORPOREAL_UNDEAD();
+  res.noCorpse = true
+  res.msgDeath = lang.deathUndeadNoCorpse
+  res.modifyIncomingAttack = function(attack) {
+    if (attack.element || attack.isMagic || attack.spell) {
+      attack.damageMultiplier = 0
+      attack.primarySuccess = attack.primarySuccess.replace(/[.!]/, ", but it passes straight through {sb:target}.")
+    }
+  }
+  return res
+}
+```
+
+Note how "modifyIncomingAttack" is used to make these monsters immune to normal weapons.
