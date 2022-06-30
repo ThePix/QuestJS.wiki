@@ -43,7 +43,49 @@ If the NPC is dead or asleep, Quest will append a comment. Alternatively you can
 
 There are specialised templates described [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Systema-Naturae).
 
+### Multi-attack
 
+By default, NPCs have a single attack which (behind the scenes) uses the NPC as the weapon. The goblin above is not just an NPC but also a weapon that does d8 damage. Often you will want an NPC to have a number of different attacks. The goblin shaman, for example, can cast any spell from her spell book.
+
+To handle that, give the NPC a "skillOptions" attribute, a list of spells and skills she can use. One will be selected at random for each attack. 
+
+```javascript
+createItem("goblin_shaman", RPG_NPC(true), {
+  loc:"practice_room",
+  health:40,
+  defensiveBonus:2,
+  skillOptions:['Ice shard', 'Fireball'],
+  ex:"A rather small green humanoid; hairless and dressed in rags and bizarre bone-jewellery.",
+})
+```
+
+This example uses the built-in spells, but in my opinion creating specialised spells adds more flavour. You are not limited to spells; your dragon might have a tail slam attack, a claw attack, a bite attack and fire breathe. Create each as a skill, and list them all on the "skillOptions" attribute.
+
+Here is a contrived example from the unit tests. Four attacks are created (that do not actually do anything!), the third being preparation for the fourth. All but the last are give in the "skillOptions" attribute. If the third is selected, the player is informed the orc is preparing a special attack, giving her a chance to take some defensive action. The next turn, as the orcs "nextAttack" attribute is set, the list of ptions is ignored and instead the fourth attack is used.
+
+```javascript
+  new Spell("Test attack 1", {
+    primarySuccess:"Test attack one was performed",
+  })
+  new Spell("Test attack 2", {
+    primarySuccess:"Test attack two was performed",
+  })  
+  new Spell("Test attack 3A", {
+    primarySuccess:"Test attack three was prepared",
+    afterUse:function(attack) {
+      attack.attacker.nextAttack = "Test attack 3B"
+    }
+  })  
+  new Spell("Test attack 3B", {
+    primarySuccess:"Test attack three was performed",
+  })  
+  
+  w.orc.skillOptions = ['Test attack 1', 'Test attack 2', "Test attack 3A"]
+```
+
+You can change the "skillOptions" attribute as the game progresses, giving an NPC new options as time passes, or conversely removing options as the player progressively weakens it. Perhaps the first attack is always one skill/spell, but after that it has a choice of several.
+
+You can also give an NPC a custom "selectSkill" attribute. This should return the skill/spell to use, and you can have it do anything you want.
 
 ### Looting the Dead
 
