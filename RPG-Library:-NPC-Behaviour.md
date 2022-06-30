@@ -93,3 +93,11 @@ You can use the "waitUntil" or waitUntilNow" agenda items to gave any attribute 
 w.orc.agenda = ['waitUntilNow:tapestry:scenery:false:The orc draws his sword.', 'antagoniseNow']
 ```
 
+
+# Kill
+
+To just kill an NPC call the "terminate" function, passing the fatal attack as a parameter, if applicable. If it is already dead, nothing will happened. If it is alive, it will become dead, triggering its afterDeath function and printing its "msgDeath". Its "dead" attribute will be set to `true`.
+
+```javascript
+w.orc.terminate()
+```
