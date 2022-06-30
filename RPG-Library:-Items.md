@@ -82,7 +82,7 @@ You really need to set armour to have a layer and slots to prevent the player we
 
 ### Magic Wearables
 
-You can make a wearable magic item in two ways - either have it do something when the item is put on or removed, or give it a function to modify attacks.
+You can make a wearable magic item in two ways - either have it do something when the item is put on or removed, or give it a function to modify attacks. This example does the former.
 
 ```javascript
 createItem("agility_amulet", WEARABLE(4, ['neck']), {
@@ -94,8 +94,14 @@ createItem("agility_amulet", WEARABLE(4, ['neck']), {
     options.char.agility -= 5
   },
 })
+```
 
-createItem("ice_amulet", WEARABLE(4, ['neck']), {
+#### AMULET
+
+The AMULET template is just a WEARABLE with the slots done for you; just as for the above example, it will fill slot "neck" at layer 4. This amulet illustrates how a magic item can modify an incoming attack.
+
+```javascript
+createItem("ice_amulet", AMULET(), {
   examine:"An example of a wearable magic item; it stops ice/frost damage.",
   modifyIncomingAttack:function(attack) {
     if (this.worn && attack.element === 'frost') {
@@ -106,7 +112,7 @@ createItem("ice_amulet", WEARABLE(4, ['neck']), {
 })
 ```
 
-### Rings
+#### RING
 
 Rings are slightly different to wearables because a character can wear more than one. The number is determined by their "maxNumberOfRings" attribute, which defaults to two, but you could argue a character can wear up to ten, or even twenty if you allow toes as well.
 
@@ -118,7 +124,7 @@ createItem("blue_ring", RING(), {
 })
 ```
 
-Note that behind the scenes rings use the WEARABLE template. If you want to restrict when a ring can be worn using "testWorn" you wil need to include the existing code.
+Note that behind the scenes rings use the WEARABLE template (but without a slot or layer). If you want to restrict when a ring can be worn using "testWorn" you will need to include the existing code.
 
 ```javascript
   testWear:function(options) {
