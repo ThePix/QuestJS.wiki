@@ -26,7 +26,7 @@ We can add some variety. The "mutate" function that is called when the monster i
 
 This new zombie prototype has two sets of alternative descriptions, "stdExs" and "hospitalExs". The latter is used half the time, if this is the hospital zone. Also, these are set up so they will also change the alias.
 
-```
+```javascript
 createItem("zombie_prototype", RPG_CORPOREAL_UNDEAD(), {
   alias:'zombie',
   damage:"2d4",
