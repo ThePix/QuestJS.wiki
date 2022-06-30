@@ -7,7 +7,7 @@ So now you have a settings.js file, you can add this line, which will tell Quest
 ```javascript
 settings.customLibraries.push({
   folder:'rpg', 
-  files:["lang-en", "rpg", "skill", "attack", "item_templates", "npc_templates", "commands",],
+  files:["lang-en", "rpg", "skill", "attack", "item_templates", "npc_templates", "commands", "spells", "weapons", "agenda"],
 })
 ```
 
@@ -71,7 +71,7 @@ createItem("rabbit", RPG_NPC(false), {
   loc:"practice_room",
   damage:"2d4",
   health:20,
-  isHostile:function() { return game.player.hasStolenCarrot },
+  isHostile:function() { return player.hasStolenCarrot },
 })
 ```
 
@@ -87,7 +87,7 @@ The `Attack` object will then be cloned, with a clone assigned to each target. N
 The details are discussed more [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object).
 
 
-### Spells
+### Spells and Skills
 
 Spells are stored in SPELLBOOKs. Well, actually only the name is stored there, the spell itself is elsewhere. The SPELLBOOK template should, therefore, be given a list of spells as a parameter.
 
@@ -97,173 +97,6 @@ createItem("spellbook", SPELLBOOK(["Fireball", "Stoneskin", "Steelskin", "Lightn
 });
 ```
 
-So now we need some spells. This is rather more complicated, because there is so much a spell can potentially do.
+So now we need some spells. This is rather more complicated, because there is so much a spell can potentially do and details are given [elsewhere](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells). QuestJS gives you a bunch of built-in spells, in the file rpg/spells.js, so we can just use them.
 
-All spells (and skills, which we will look at later) belong to the `skills` object, so when we create a spell, we add it to that. Note that these will not be saved when the player saves the game, so you should consider a spell to be set in stone once created; never change any of its attributes (this does mean you can change spells when you update a game, and those changes will be applied to saved games). 
-
-The basic format for adding a spell is to create a new `Spell` object, and add it using `skills.add`.
-
-```
-skills.add(new Spell(spellName, spellAttributes))
-```
-
-However, there are a lot of options for your spell attributes, as these four examples will illustrate. The first is _Fireball_.
-
-```javascript
-skills.add(new Spell("Fireball", {
-  noTarget:true,
-  damage:'2d6',
-  tooltip:"A fireball that fills the room (but does not affect you!)",
-  primarySuccess:"{nv:target:reel:true} from the explosion.",
-  primaryFailure:"{nv:target:ignore:true} it.",
-  getPrimaryTargets:rpg.getAll,
-  modifyOutgoingAttack:function(attack) {
-    attack.element = "fire";
-    attack.msg("The room is momentarily filled with fire.", 1)
-  },
-}))
-```
-
-_Fireball_ affects all in the room, so has "getPrimaryTargets" set to the built in function `rpg.getAll`. Also, "noTarget" is set to `true` - the player types CAST FIREBALL, rather than CAST FIREBALL AT GOBLIN.
-
-The spell has a "modifyOutgoingAttack" function that will modify the attack object. This will set the attack to be of the element of fire, and will also give some text.
-
-
-The next spell targets a specific RPG_NPC. The "targetEffect" function is used to modify the target, setting a flag that notes the target can now talk. There is also a "terminatingScript" function to end the effect, which will fire after "duration" turns. Note that ts is flagged as an "ongoing" spell.
-
-```javascript
-skills.add(new Spell("Commune with animal", {
-  icon:'commune',
-  targetEffect:function(attack) {
-    if (attack.target.canTalkFlag) {
-      attack.msg("{nv:attacker:can:true} talk to {nm:target:the} for a short time (like before the spell...).", 1)
-    }
-    else {
-      attack.target.canTalkFlag = true
-      attack.target.canTalkFlagIsTemporary = true
-      attack.msg("{nv:attacker:can:true} now talk to {nm:target:the} for a short time.", 1)
-    }
-  },
-  regex:/commune/,
-  ongoing:true,
-  duration:5,
-  automaticSuccess:true,
-  terminatingScript:function(target) {
-    if (target.canTalkFlagIsTemporary) {
-      target.canTalkFlag = false
-      delete target.canTalkFlagIsTemporary
-      return "The {i:Commune with animal} spell on " + lang.getName(target, {article:DEFINITE}) + " expires."
-    }
-    return ''
-  },
-}))
-```
-
-The _StoneSkin_ also has "targetEffect", but the real work is done in the background. The target here will be the caster, because the spell object is actually a _SpellSelf_. On-going spells get added to a list attached to the character, and any attacks will give each of those spells a chance to modify the attack. If the attack was made by the player, "modifyOutgoingAttack" is used. For attacks where the character is the target, "modifyIncomingAttack" will get run. In this case, then, while the spell is active, whenever the character is attacked the spell's "modifyIncomingAttack" will cause the armour modifier to be increased by 2.
-
-I could add a "duration" as with the previous spell, but chose not to. This will last indefinitely... Or at least until another similar spell is cast on the character. The spell will terminate when a spell that matches any regular expressions in the "incompatible" list. If the player later learns "Ironskin", casting that will cancel the ongoing "Stoneskin". Perhaps an enemy could cast "Paperskin" to remove the effects?
-
-```javascript
-skills.add(new SpellSelf("Stoneskin", {
-  targetEffect:function(attack) {
-    attack.msg("Your skin becomes as hard as stone - and yet still just as flexible.", 1)
-  },
-  ongoing:true,
-  incompatible:[/skin$/],
-  modifyIncomingAttack:function(attack) {
-    attack.armourModifier += 2
-  },
-}))
-```
-
-Spells target RPG_NPCs only, so the _Unlock_ spell has no targets as such. Instead, it has a function, targetEffect, that finds any locked doors near the caster.
-
-```javascript
-skills.add(new SpellSelf("Unlock", {
-  targetEffect:function(attack) {
-    const room = w[attack.attacker.loc]
-    let flag = false
-    for (let el of util.exitList(attack.attacker)) {
-      if (room[el].locked) {
-        attack.msg("The door to " + util.niceDirection(el) + " unlocks.", 1)
-        room[el].locked = false
-        flag = true
-      }
-    }
-    if (!flag) attack.msg("There are no locked doors.", 1)
-  },
-}))
-```
-
-### Skills
-
-No need to limit flashy moves to wizards, you can give fighters special skills too. They behave very much like spells, but you use _Skill_ objects. In the first of these two examples, the character will do two attacks against a single target. In the second, all foes are targeted.
-
-```javascript
-skills.add(new Skill("Double attack", {
-  modifyOutgoingAttack:function(attack) {
-    attack.offensiveBonus -= 2
-    attack.attackNumber = 2
-  },
-}))
-
-skills.add(new Skill("Sweeping attack", {
-  getPrimaryTargets:getFoes,
-  modifyOutgoingAttack:function(attack) {
-    if (options.secondary) {
-      attack.damageNumber = 0;
-      attack.damageBonus = 4;
-    }
-    attack.offensiveBonus -= 3;
-  },
-}))
-```
-
-All the spells and skills known to a character are contained in a attribute called "skillsLearnt", which is an array of their names (so will get saved properly).
-
-
-### Magic Effects
-
-The _Stoneskin_ spell gets added to a list attribute of the character, "activeEffects". This string list can be used to add any number of magical effects to a character or item. Here is a flaming sword; it is made into a flaming sword by giving it the "Flaming weapon" active effect.
-
-```
-createItem("flaming_sword", WEAPON("3d6+2"), {
-  loc:"me",
-  image:"sword",
-  activeEffects:["Flaming weapon"],
-})
-```
-
-We do now need to create that effect. Effects are added to quest just like spells and skills. This example just changes the attack's element to "fire".
-
-```
-skills.add(new Effect("Flaming weapon", {
-  modifyOutgoingAttack:function(attack) {
-    attack.element = 'fire'
-  },
-}))
-```
-
-For this to have an effect on some targets, we need them to have active effects too. We will set some effects first. These all affect an attribute called "damageMultiplier" of the attack. There could be several effects doing things here, so we cannot just set the multiplier to 2 to double it. What if something has previously trebled it? If ou want two times the damage, you should multiply the multiplier by two. JavaScript has a special operator that both multiplies and assigns, `*=`, and the code `attack.damageMultiplier *= 2` says multiply the value by two, then set the variable to that value.
-
-```
-skills.add(new Effect("Fire vulnerability", {
-  modifyIncomingAttack:function(attack) {
-    if (attack.element === 'fire') attack.damageMultiplier *= 2
-  },
-}))
-
-skills.add(new Effect("Fire protection", {
-  modifyIncomingAttack:function(attack) {
-    if (attack.element === 'fire') attack.damageMultiplier /= 2
-  },
-}))
-
-skills.add(new Effect("Fire immunity", {
-  modifyIncomingAttack:function(attack) {
-    if (attack.element === 'fire') attack.damageMultiplier = 0
-  },
-}))
-```
-
-These can be given to characters or items, possibly during play. 
+No need to limit flashy moves to wizards, you can give fighters special skills too. They behave very much like spells, so see the previous link.
