@@ -22,6 +22,12 @@ This is passed to various interested parties giving them the opportunity to resp
 
 Any of these with a "modifyOutgoingAttack" function will have that function called, and sent the attack object, giving them the potential to change both themselves and the attack. The function may choose to do nothing in some situations; an amulet might only have an effect when worn, for example.
 
+To terminate the attack altogether call "abort" on the attack. You might want to do this after establishing the player is out of ammunition, for example.
+
+```javascript
+  attack.abort("Out of ammo!")
+```
+
 ### Transition
 
 Prior to stage two, the parent Attack object is cloned, and it is the clone that is then passed to each target (if there are multiple attacks against one target, a clone is created for each one). Stage two therefore applies to the clone of the original attack, and any changes made apply to only the clone.
