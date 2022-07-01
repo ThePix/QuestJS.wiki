@@ -33,9 +33,12 @@ If you are using a different language, you will need to include your own languag
 [_Spawning_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Spawning-monsters-and-items) How to spawn monsters and items
 
 [_NPC Behavior_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPC-Behaviour): Attacking and guarding.
+
 [_NPC Attributes_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-List-of-Attributes)
 
 [_Skills and spells_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells) Special skills for warriors are handled much like spells, and there is a lot of scope!
+
+[_Limiting Magic_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Limiting-Magic) adding power points/mana, Vancian magic, cooldown, etc.
 
 [_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects) Spells can put special conditions - _effects_ - of a character or item.
 
