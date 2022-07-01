@@ -8,6 +8,8 @@ _There is a great article on beta-testing [here](https://emshort.blog/how-to-pla
 
 ### Transcript
 
+Using a transcript is a great way to beta-test as the author can see exactly how the user got into that situation, and can see all the things the user did that failed. If the user tried fifteen verbs before hitting on the right one to solve the puzzle, you probably need to implement those fifteen verbs, even if they only say it does not work. Not all testers will want to use a transcript, and ultimately it is up to them, but it is great when they do because you can see everything they tried. 
+
 In "beta" mode, a transcript is started automatically when the game starts, and a message will be displayed saying this is a beta-version, with the version number. You can change the default message by adding a function to code.js, for example:
 
 ```
@@ -17,17 +19,15 @@ In "beta" mode, a transcript is started automatically when the game starts, and 
   }
 ```
 
-When you upload a new version, make sure you have changed the text to say it is the new version. Hopefully your testers will tell you which version they were looking at, if they are not using the transcript.
+When you upload a new version, make sure you have changed the version (hopefully your testers will tell you which version they were looking at, if they are not using the transcript).
 
-If your tester chooses to use the transcript facility, she can add a comment at any point by typing a * at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW or Crtl-Enter will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search through for errors and comments.
-
-Not all testers will want to use a transcript, and ultimately it is up to them, but it is great when they do because you can see everything they tried. Ideally, pretty much every command a tester tries should be implemented, even if it is only a comment to say it did not work.
+If your tester chooses to use the transcript facility, she can add a comment at any point by typing a `*` or a `;` at the start of the line, and then typing whatever she wants. At the end of the session SCRIPT SHOW or Crtl-Enter will display the transcript in a new tab (a link will allow the player to do this if the game has finished, and the text input is no longer there). This can be copy-and-pasted to the author, who can then quickly search through for errors and comments.
 
 Obviously when you release your game, you should set `settings.playMode` to "play".
 
 ### Finding Testers
 
-My personal approach is to get a couple of people on the TextAdventures forum to help, as they tend to be more forgiving, then family members to get an outsider's perspective, then ask for testers on [IntFinction](https://intfiction.org/c/playing/beta-testing/24).
+My personal approach is to get a couple of people on the TextAdventures forum to help, as they tend to be more forgiving, then family members to get an outsider's perspective, then ask for testers on [IntFiction](https://intfiction.org/c/playing/beta-testing/24).
 
 Be aware that beta-testers can get hard to find as the deadline for IFComp approaches at the end of September.
 
