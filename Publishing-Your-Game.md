@@ -7,7 +7,7 @@ There are two sides to this:
 
 With regards to the second, before you even think about releasing your game, you need to thoroughly check to make sure it works properly, and that it has sensible responses for things that a player might reasonably type while playing it. To create a good game is a lot of hard work, and while it might be tempting to release your first efforts after a minimal amount of testing, your players won’t thank you for it. It will get poor reviews, and less people will want to try it out.
 
-Here are some things to think about before unleashing your game on an unsuspecting public:
+Here are some things to think about before unleashing your game on an unsuspecting public (if you have turned off text input, only the last two apply):
 
 * Think about all the objects a player might refer to – make sure everything you refer to in your descriptions is at least set up as a scenery object.
 * Think about all the different things a player might reasonably try to do with an object – set up commands, even if they just tell the player that they can’t do that.
@@ -18,8 +18,7 @@ Here are some things to think about before unleashing your game on an unsuspecti
 * Make sure you test your game thoroughly.
 * Spell check!
 
-Beta-testing is discussed [here](* For NPCs, what happens if you try to talk to them or tell them to do something, such as move to another room?
-).
+Beta-testing is discussed [here](https://github.com/ThePix/QuestJS/wiki/Beta-testing), and is vital. For a sizeable game, you should be looking at getting a dozen people to beta-test, if you can.
 
 # Uploading 
 
@@ -39,10 +38,11 @@ How you create a ZIP file depends on your operating system and software. If you 
 * Right click one of them, and go to _7Zip - Add to archive..._
 * Give a suitable name, check the format is "zip", and click _Okay_
 * If your game folder is not called "game", right click your new .zip file, and go to _7Zip - Open archive_. Right click on the game folder, select _Rename_, and change the name to "game".
+* Optionally, you could remove unwanted files; right click your new .zip file, and go to _7Zip - Open archive_, then delete the files you are sure you are not using.
 
 ### Upload to TextAdventures.co.uk
 
-On the Text Adventurers web site, log in, then click on Create at the top, then Upload game below that. Then just follow the instructions. Then just follow the instructions. You should upload you game as "Unlisted" until you have completed beta-testing.
+On the Text Adventurers web site, log in, then click on Create at the top, then Upload game below that. Then just follow the instructions. You should upload you game as "Unlisted" until you have completed beta-testing. You might want to upload a cover image too.
 
 ### Upload to IFComp
 
@@ -66,7 +66,7 @@ You will presumably already have a way to upload web pages (FileZilla and WinSCP
 * lib folder
 * lang folder
 * assets folder
-* your game folder (rename to "game" after upload)
+* your game folder (rename to "game" after upload if necessary)
 
 Some web site platforms are designed such that the author edits the pages directly (this web site is an example). That makes things a little more difficult, but it should nevertheless have a way to upload media and it should be possible to upload your game using that. You may encounter two issues. The first it that it might consider JavaScript files a security risk, and just not allow them. If that is the case, the best you can do is find another platform, unfortunately.
 
@@ -91,7 +91,7 @@ You will need to set the relevant folders to an empty string in settings.js.
 
 ```
 
-You will also need to edit index.html so the other files can be found. Open the file u, and replace lines 18 to 26 with these lines:
+You will also need to edit index.html so the other files can be found. Open the file up, and replace lines 18 to 26 with these lines:
 
 ```
   <script src="_util.js"></script>
@@ -116,7 +116,7 @@ You then need to work out the URL (web address) of the index.html file, so playe
 
 # Files and folders not required
 
-Optionally, you may want to then delete files from the folders you are not using. This will make you game smaller - though not by much, so arguably not worth the bother. Where it may be significant is the images, videos and sounds folder, if there are files in there you are sure are not used.
+Optionally, you may want to delete files from the folders you are not using. This will make you game smaller - though not by much, so arguably not worth the bother. Where it may be significant is the images, videos and sounds folder, if there are files in there you are sure are not used.
 
 You can delete any language files you are not using from the "lang" folder, and any library file not used from "lib" (any starting with an underscore are required, as are any you have included with `settings.libraries.push` in your settings.js file).
 
@@ -151,12 +151,12 @@ You can reduce the size of your game by:
 
 * Removing files that are not used
 * Use smaller or lower quality images, videos and sound clips (I have heard Pixillion Image Converter and Switch Sound Converter are useful here)
-* Host larger video/image/sound files on another web site
+* Host larger video/image/sound files on another web site (you will need to modify the Content Security Policy in the index.html file to allow this)
 
 
 ### Cover Image
 
-The Text Adventures web site allows you to add an image to your file listing, in Quest 5 you can add that to your game, in Quest 6 you need to upload it separately. Go to your game listing, click "Edit Image", then upload the file.
+The Text Adventures web site allows you to add an image to your file listing. In Quest 5 you can add that to your game, in Quest 6 you need to upload it separately. Go to your game listing, click "Edit Image", then upload the file.
 
 I think somewhere there is a recommendation that the image is 512 by 512 pixels, however the front page will stretch and squeeze it to fit the page, so it does not matter that much.
 
@@ -171,16 +171,16 @@ settings.ifid = 'FFFBBB6B-E49E-4E76-B77C-C0D906C1E543'
 
 ### Updates
 
-Remember to update the version. Apart from anything else, this allows you to test the upload worked, just be going into the game and typing ABOUT.
+Remember to update the version. Apart from anything else, this allows you to test the upload worked, just by going into the game and typing ABOUT.
 
 Also remember to set the play mode as appropriate.
 
-The textaventures.co.uk web site can be slow to update your game. When you first upload it, it is there immediately, but when you upload an update it can take an hour or so before it takes effective (I would guess games are cached somewhere). You just have to be patient! It also seems to forget your cover image when you update, so remember to add that each time.
+The textaventures.co.uk web site can be slow to update your game. When you first upload it, it is there immediately, but when you upload an update it can take an hour or so before it takes effective (I would guess games are cached somewhere). You just have to be patient! Using a different file name seems to help. It also seems to forget your cover image when you update, so remember to add that each time.
 
 ### Capitals in file names
 
 Some operating systems are case sensitive (Linux?) and some are not (such as Windows). If you develop your game on Windows, and then upload it to a server with a case sensitive file system, you may find files are not getting loaded because there is a capital in the name but not in the settings where you specify it or vice versa.
 
-I would recommend keeping everything in lower case.
+I would therefore recommend keeping everything in lower case.
 
 Be aware that windows might give a file a capitalised extension, but hide the fact from you. Do check the extension as well.
