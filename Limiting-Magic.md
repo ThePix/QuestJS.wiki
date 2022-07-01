@@ -89,12 +89,52 @@ You also need to limit when the player can learn her spell. One approach would b
 
 _After casting a spell, there is a cooldown time during which the spell - or possibly all spells - cannot be cast. This is common in computer RPGs, as it requires more calculating and characters in computer RPGs rarely sleep._
 
-Still working on this.
+This is going to work best with a very combat-orientated game. Outside of combat there is little to stop the player casting a spell, then just waiting for the cooldown to pass.
+
+There are two approaches to cooldown; either an overall cooldown for the player or individual cooldown for each spell. The latter is significantly more complicated to implement, so I will be doing the former. You can use the built-in "Spell cooldown" effect, which prevents spells being cast for a number of turns equal to the spell level, but you do need to set up an event handler on the player.
+
+```javascript
+createItem("me", RPG_PLAYER(), {
+  loc:"practice_room",
+  regex:/^(me|myself|player)$/,
+  health:100,
+  activeEffects:['Spell cooldown'],
+  spellCasting:5,
+  offensiveBonus:3,
+  cooldown:0,
+  eventPeriod:1,
+  eventActive:true,
+  eventScript:function() { this.cooldown-- },
+  examine:"A regular spell-slinging guy.",
+})
+```
+
+You may want to roll your own effect. This example has the cooldown last for twice the spell level, minus the player level.
+
+```
+new Effect("Skill cooldown", {
+  modifyOutgoingAttack:function(attack, source) {
+    if (source.cooldown === undefined) return
+    if (!attack.skill) return
+    if (attack.skill instanceof Spell) return
+    if (!attack.skill.level) return
+
+    if (source.cooldown < 0) {
+      source.cooldown = 2 * attack.skill.level - source.level
+    }
+    else {
+      attack.abort('Cooldown still in progress, cannot cast ' + attack.skill.name)
+    }
+  },
+})
+```
+
+You could readily modify this to affect skills rather than spells (and there is a built-in "Spell cooldown" effect). Your combat skills would than have a cooldown, while spells perhaps require mana.
 
 
 ### Bad things may happen
 
-A less common approach is to have a chance that something will go wrong with each spell cast; the more often the player casts a spell, the greater the chances of the impending apocalyse. Perhaps a better approach is to have low level spells free, but the powerful ones come with a significant risk. An issue is that the player can easily cheat - just save before casting, and if the world ends reload and try again. Is that a problem? You will need to decide that for yourself.
+A less common approach is to have a chance that something will go wrong with each spell cast; the more often the player casts a spell, the greater the chances of the impending apocalypse. Perhaps a better approach is to have low level spells free, but the powerful ones come with a significant risk. An issue is that the player can easily cheat - just save before casting, and if the world ends reload and try again. Is that a problem? You will need to decide that for yourself.
 
 You could have an accumulator, and when the player has cast so many spells, the world ends, but this is in effect the same as having power points except there is no way to replenishment them.
 
