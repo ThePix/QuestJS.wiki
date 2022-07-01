@@ -148,6 +148,7 @@
 * [NPCs and Monsters](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters)
 * [Attacking and guarding](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPC-Behaviour)
 * [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells)
+* [Limiting Magic](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Limiting-Magic)
 * [Effects](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects)
 * [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object)
 * [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface)
