@@ -52,7 +52,7 @@ createItem("target shield", SHIELD(2), {
 The parameter is the defensive bonus; this number will be deducted from the "to hit" roll.
 
 
-### SPELLBOOK
+### SPELLBOOK and SPELLFONT
 
 Makes a spell book from a list of spell names.
 
@@ -62,8 +62,11 @@ createItem("spellbook", SPELLBOOK(["Fireball", "Stoneskin"]), {
 });
 ```
 
-The player can then LEARN FIREBALL, etc.
+The player can then LEARN FIREBALL, etc. as long as she holding the book.
 
+A SPELLFONT is the same, except it cannot be picked up, and therefore does not need to be held to learn the spells.
+
+Both use their "spellsAvailableToLearn" to store the spells available, as a string list, and this can be modified during play if desitred.
 
 ### Armour
 
