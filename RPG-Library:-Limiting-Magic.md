@@ -101,35 +101,28 @@ createItem("me", RPG_PLAYER(), {
   activeEffects:['Spell cooldown'],
   spellCasting:5,
   offensiveBonus:3,
-  cooldown:0,
-  eventPeriod:1,
-  eventActive:true,
-  eventScript:function() { this.cooldown-- },
   examine:"A regular spell-slinging guy.",
 })
 ```
 
-You may want to roll your own effect. This example has the cooldown last for twice the spell level, minus the player level.
+You can add a custom "getSpellCooldownDelay" function to set your own cooldown delay This example, it lasts for twice the spell level, minus the player level.
 
-```
-new Effect("Skill cooldown", {
-  modifyOutgoingAttack:function(attack, source) {
-    if (source.cooldown === undefined) return
-    if (!attack.skill) return
-    if (attack.skill instanceof Spell) return
-    if (!attack.skill.level) return
-
-    if (source.cooldown < 0) {
-      source.cooldown = 2 * attack.skill.level - source.level
-    }
-    else {
-      attack.abort('Cooldown still in progress, cannot cast ' + attack.skill.name)
-    }
+```javascript
+createItem("me", RPG_PLAYER(), {
+  loc:"practice_room",
+  regex:/^(me|myself|player)$/,
+  health:100,
+  activeEffects:['Spell cooldown'],
+  spellCasting:5,
+  offensiveBonus:3,
+  getSpellCooldownDelay:function() {
+    return source.cooldown = 2 * attack.skill.level - source.level
   },
+  examine:"A regular spell-slinging guy.",
 })
 ```
 
-You could readily modify this to affect skills rather than spells (and there is a built-in "Spell cooldown" effect). Your combat skills would than have a cooldown, while spells perhaps require mana.
+You could readily modify this to affect skills rather than spells (and there is a built-in "Skill cooldown" effect, and "getSkillCooldownDelay" function attribute). Your combat skills would than have a cooldown, while spells perhaps require mana.
 
 
 ### Bad things may happen
