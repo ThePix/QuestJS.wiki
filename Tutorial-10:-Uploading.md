@@ -1,5 +1,13 @@
 So you want to publish your game...
 
+_This is a quick overview. If you are about to publish your masterpiece, I very much encourage to use the link at the bottom, which goes into more details, discusses beta-testing and other concerns. If you have spent weeks or months creating a game, you want to get the last step right!_
+
+The first step in publishing is to go to the settings.js file, and change the "settings.playMode" line to:
+
+```javascript
+settings.playMode = 'play'
+```
+
 # Uploading to textadventures.co.uk
 
 Having you game hosted on textadventures.co.uk is great because you do not need your own website, but it has other advantages. It is one of the biggest repositories of interactive fiction on the internet, which means people go there to find games. Furthermore, it has a comment and review system built-in.
@@ -8,7 +16,7 @@ Open up you file manager (eg Windows Explorer) to the game directory. You should
 
 Now go to the textadventures.co.uk web site, and click on "Create", then "Upload game". Follow the instructions on the screen, and away you go!
 
-When you upload a new game, it should then be available immediately. If you are updating an existing game, it can take quite a while for the changes to manifest (I think somewhere your old game will be cached, and it takes a while for the cache to expire; if you give the ZIP file a ifdferent name it should be instant). If the new version is not there after 24 hours, though, something has gone wrong.
+When you upload a new game, it should then be available immediately. If you are updating an existing game, it can take quite a while for the changes to manifest (I think somewhere your old game will be cached, and it takes a while for the cache to expire; if you give the ZIP file a different name it should be instant). If the new version is not there after 24 hours, though, something has gone wrong.
 
 
 # Uploading to your own web site
