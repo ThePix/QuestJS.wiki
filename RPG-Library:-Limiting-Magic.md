@@ -115,14 +115,14 @@ createItem("me", RPG_PLAYER(), {
   activeEffects:['Spell cooldown'],
   spellCasting:5,
   offensiveBonus:3,
-  getSpellCooldownDelay:function() {
-    return source.cooldown = 2 * attack.skill.level - source.level
+  getSpellCooldownDelay:function(skill) {
+    return 2 * skill.level - this.level
   },
   examine:"A regular spell-slinging guy.",
 })
 ```
 
-You could readily modify this to affect skills rather than spells (and there is a built-in "Skill cooldown" effect, and "getSkillCooldownDelay" function attribute). Your combat skills would than have a cooldown, while spells perhaps require mana.
+You could readily modify this to affect skills rather than spells (and there are a built-in "Weapon attack cooldown" and "Natural attack cooldown" effects, and "getWeaponAttackCooldownDelay" and "getNaturalAttackCooldownDelay" function attributes). Your combat skills would than have a cooldown, while spells perhaps require mana.
 
 
 ### Bad things may happen
