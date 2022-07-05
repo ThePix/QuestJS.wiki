@@ -162,6 +162,18 @@ lang.toWords(1405425762084)
 //--> 'one trillion, four hundred and five billion, four hundred and twenty-five million, seven hundred and sixty-two thousand, and eighty-four'
 ```
 
+You can also add a string, which should be a noun. Quest will return the number followed by the noun, appropriately pluralised.
+
+```javascript
+lang.toWords(2, 'log')
+//--> 'two logs'
+lang.toWords(1, 'stadium')
+//--> 'one stadium'
+lang.toWords(3, 'stadium')
+//--> 'three stadia'
+```
+
+
 ### lang.toOrdinal(number)
 
 Converts the given number to the ordinal word (first, second, etc.). Will happily handle negative numbers and huge numbers, whether that is meaningful or not.
