@@ -5,8 +5,8 @@ In theory, Quest 6 can be readily converted to another language. That said, I do
 
 Once other languages are available, selecting one is done via a line in settings.js.
 
-```
-settings.lang = "lang-en.js";
+```javascript
+settings.lang = "lang-en.js"
 ```
 
 # The language file
@@ -21,7 +21,7 @@ The "lang" dictionary need a lot of data, we will take a quick look. There are b
 
 Every command has a regular expression, associated with the name of the command. Here is an example:
 
-```
+```javascript
   MetaCredits:/^about$|^credits?$/,
 ```
 
@@ -29,7 +29,7 @@ Every command has a regular expression, associated with the name of the command.
 
 Brackets are used for _capture groups_. These are vital because they allow Quest to capture the matched text, match it to an object, and pass that to a command. Brackets also provide a way to group options. Here is an example:
 
-```
+```javascript
   Examine:/^(?:examine|exam|ex|x) (.+)$/,
 ```
 
@@ -39,7 +39,7 @@ Note that the first starts with `?:`, indicating it is captured and discarded.
 
 Here is a more complicated example, with four capture groups, two of which are discarded:
 
-```
+```javascript
   PutIn:/^(?:put|place|drop) (.+) (?:in to|into|in|on to|onto|on) (.+)$/,
 ```
 
@@ -68,7 +68,8 @@ Like language data, but the strings are structured, so there is a dictionary of 
 ### Pronouns
 
 The "pronouns" value is a dictionary of dictionaries. You can add further entries as required by your language, but you need "secondperson" as the PLAYER templates uses it, "thirdperson" as the ITEMS template uses it, and "male" and "female" as the NPC template uses it.
-```
+
+```javascript
   pronouns:{
     thirdperson:{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"},
     massnoun:{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"},
@@ -88,7 +89,7 @@ The "verbs" dictionary is a list of display verbs used in the side pane. For ver
 
 For the example, "Carefully examine" will be displayed. If the player selects that for the gold crown, the command will be "Look at gold crown carefully".
 
-```
+```javascript
   verbs:{
     examine:{name:"Carefully examine", action:'Look at % carefully'},
     use:"Use",
@@ -100,7 +101,7 @@ For the example, "Carefully examine" will be displayed. If the player selects th
 
 The "exit_list" value is an array of dictionaries, one entry for each direction. The dictionaries need a name, this will be the name of the attribute for the room object. The "abbrev" is a one or two letter abbreviation that appears in the compass rose. The "niceDir" string is how it might appear in a string; "Kyle enters the room from _the north_.". The "key" indicates which key on the number pad can be used. The optional "alt" allows for different phrases to be recognised. If "nocmd" is true, this entry will not be used to generate an exit command (these commands are added elsewhere).
 
-```
+```javascript
   exit_list:[
     {name:'northwest', abbrev:'NW', niceDir:"the northwest", type:'compass', key:103, x:-1 ,y:1, z:0, opp:'southeast', symbol:'&#129132;'}, 
     {name:'north', abbrev:'N', niceDir:"the north", type:'compass', key:104, x:0 ,y:1, z:0, opp:'south', symbol:'&#129129;'}, 
@@ -134,12 +135,12 @@ The `getName` function returns he name of the given object. Usually that is the 
 
 The `toWords` function returns a number as a string, so _5_ becomes "five". The `toOrdinal` function does likewise, but would convert _5_ to "fifth". If you are happy with using numerals, a quick solution is this:
 
-```
-  toWords:function(number) {
-    return number.toString();
+```javascript
+  toWords:function(number, noun) {
+    return noun ? number.toString()  + " " + noun:number.toString()
   },
   toOrdinal:function(number) {
-    return number.toString() + "th";
+    return number.toString() + "th"
   },
 ```
 
@@ -149,40 +150,40 @@ The `convertNumbers` function goes the other way, convert a word for a number in
 
 The big function is `conjugate`, which returns a verb is the form modified for the given item (so "go" becomes "goes" for a ball). The best way to do that is very much language dependent. In English we have only one regular verb form, which makes it much easier, but numerous irregular ones, handled via an array called "conjugations".
 
-```
+```javascript
   conjugate:function(item, verb) {
-    let gender = item.pronouns.subjective;
+    let gender = item.pronouns.subjective
     if (gender === "he" || gender === "she") { gender = "it"; }
-    const arr = lang.conjugations[gender.toLowerCase()];
+    const arr = lang.conjugations[gender.toLowerCase()]
 
     if (!arr) {
-      errormsg("No conjugations found: conjugations_" + gender.toLowerCase());
-      return verb;
+      errormsg("No conjugations found: conjugations_" + gender.toLowerCase())
+      return verb
     }
     for (let conj of arr) {
       if (conj.name === verb) {
-        return conj.value;
+        return conj.value
       }
     }
     
     for (let conj of arr) {
-      const name = conj.name;
-      const value = conj.value;
+      const name = conj.name
+      const value = conj.value
       if (name.startsWith("@") && verb.endsWith(name.substring(1))) {
-        return lang.conjugate (item, verb.substring(0, verb.length - name.length + 1)) + value;
+        return lang.conjugate (item, verb.substring(0, verb.length - name.length + 1)) + value
       }
       else if (name.startsWith("*") && verb.endsWith(name.substring(1))) {
-        return item, verb.substring(0, verb.length - name.length + 1) + value;
+        return item, verb.substring(0, verb.length - name.length + 1) + value
       }
     }
-    return verb;
+    return verb
   },
 ```
 
 
 Then there are a number of convenience functions that use `conjugate` to form a pair from a noun or pronoun with the verb, optionally capitalised.
 
-```
+```javascript
   pronounVerb:function(item, verb, capitalise) {
     let s = item.pronouns.subjective + " " + lang.conjugate (item, verb);
     s = s.replace(/ +\'/, "'");  // yes this is a hack!
@@ -211,7 +212,7 @@ Now start translating! I suggest starting with the language data and language co
 
 If you want to just change a few language settings (you still want English, but want to customise the responses), you are better off changing the `lang` dictionary. If you want to do that in setting.js, it has to be done inside the `settings.setup` function.
 
-```
+```javascript
 settings.setup = function() {
   // other stuff
   lang.inventoryPreamble = "Lara is carrying"
