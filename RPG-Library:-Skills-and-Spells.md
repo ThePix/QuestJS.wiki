@@ -2,14 +2,16 @@ _A skill here is a special action a character could do, probably in combat. Atta
 
 Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
 
-In the game world, a skill is very different to a spell, but mechanically they are very similar, and Quest handles them almost the same.
+In the game world, a weapon attack is very different to a spell, but mechanically they are very similar, and Quest handles them almost the same, under the general heading of skills.
 
-Note that skills and spells are stored in the `rpg` object, and not as part of the normal world system. An important side-effect of that is that the effect itself is not saved when the user saves the game. Quest does save details about what skills/spells a character can use, so generally this works fine, but you should consider the skill/spell itself to be immutable.
+Note that skills are stored in the `rpg` object, and not as part of the normal world system. An important side-effect of that is that the effect itself is not saved when the user saves the game. Quest _does_ save details about what skills/spells a character can use, so generally this works fine, but you should consider the skill/spell itself to be immutable.
 
 There are various types of skills/spells to cover some different basic situation:
 
-* **Skill:** Used with a weapon to create an attack
-* **Spell:** Used without a weapon to create an attack
+* **Skill:** A generic attack, generally best not used directly
+* **Weapon attack:** Used with a weapon to create an Attack object
+* **Natural attack:** Used without a weapon to create an Attack, but not a spell (for example, a bite or claw attack or a breath attack)
+* **Spell:** Used without a weapon to create an Attack; a spell must be learnt before it can be used
 * **SpellSelf:** A special type of spell that targets the caster, and always works
 * **SpellSummon:** A special type of spell that summons a creature
 * **SpellInanimate:** A special type of spell that targets items, rather than NPCs
@@ -17,13 +19,14 @@ There are various types of skills/spells to cover some different basic situation
 All attacks must use a skill. If none is specified, the default is used (this is built-in).
 
 ```
-const defaultSkill = new Skill("Basic attack", {
+const defaultSkill = new WeaponAttack("Basic attack", {
   primarySuccess:lang.primarySuccess,
   primaryFailure:lang.primaryFailure,
   modifyOutgoingAttack:function(attack) {},
 })
 ```
 
+Just to muddy tge waters a little, if the player has no weapon equipped, she will by default attack using the default WeaponAttack, with her fists as the weapon, even though this should really be a NaturalAttack.
 
 ### Skills
 
