@@ -74,6 +74,7 @@ Note that you need to set the location of the sword and shield to the orc to ens
 
 You could change the attributes during the game; perhaps the player can catch the orc unawares while it is unarmed, or has a skill to disarm it. To allow for this, the orc also has a "damage" attribute, which will be used when no weapon is set.
 
+The third approach to NPC attacks is the multi-attack...
 
 ### Multi-attack
 
