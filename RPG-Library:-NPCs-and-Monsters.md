@@ -60,19 +60,17 @@ createItem("orc", RPG_NPC(false), {
 })
 
 createItem("orc_sword", WEAPON('2d10+4'), {
-  loc:"orc",
   examine:'A crude, but hefty sword.',
 })
 
 createItem("huge_shield", SHIELD(10), {
-  loc:"orc",
   examine:'A very big shield.',
 })
 ```
 
-Note that you need to set the location of the sword and shield to the orc to ensure they are  there to be picked up when it is killed, and you also needto set the "weapon" and "shield" attributes of the orc to ensure they are equipped.
+Note that the location of the sword and shield will get automatically set to the orc to ensure they are there to be picked up when it is killed. You just need to set the "weapon" and "shield" attributes of the orc to ensure they are equipped. If the name ends "_prototype", the NPC will get a clone of the item, rather than the item itself.
 
-You could change the attributes during the game; perhaps the player can catch the orc unawares while it is unarmed, or has a skill to disarm it. To allow for this, the orc also has a "damage" attribute, which will be used when no weapon is set.
+You could change the attributes during the game; perhaps the player can catch the orc unawares while it is unarmed, or has a skill to disarm it. To allow for this, the orc also has a "damage" attribute, which will be used when no weapon is set. It is up to you to ensure the "loc" attribute of the weapon or shield are set appropriately - Quest only does that at the start.
 
 The third approach to NPC attacks is the multi-attack...
 
