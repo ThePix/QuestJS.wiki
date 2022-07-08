@@ -43,6 +43,38 @@ If the NPC is dead or asleep, Quest will append a comment. Alternatively you can
 
 There are specialised templates described [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Systema-Naturae).
 
+### Attacking
+
+There are broadly three approaches to giving your NPC an attack. The simplest uses the NPC itself as the weapon; just give the NPC a damage attribute, as you see for the goblin above.
+
+If the NPC has a weapon, a better approach is to create the weapon and assign it. This means that when the NPC is killed, the weapon can be picked up. This example gives us an orc with both a sword and shield.
+
+```javascript
+createItem("orc", RPG_NPC(false), {
+  loc:"practice_room",
+  damage:"2d6",
+  health:60,
+  ex:"A large green humanoid; hairless and dressed in leather.",
+  weapon:'orc_sword',
+  shield:"huge_shield",
+})
+
+createItem("orc_sword", WEAPON('2d10+4'), {
+  loc:"orc",
+  examine:'A crude, but hefty sword.',
+})
+
+createItem("huge_shield", SHIELD(10), {
+  loc:"orc",
+  examine:'A very big shield.',
+})
+```
+
+Note that you need to set the location of the sword and shield to the orc to ensure they are  there to be picked up when it is killed, and you also needto set the "weapon" and "shield" attributes of the orc to ensure they are equipped.
+
+You could change the attributes during the game; perhaps the player can catch the orc unawares while it is unarmed, or has a skill to disarm it. To allow for this, the orc also has a "damage" attribute, which will be used when no weapon is set.
+
+
 ### Multi-attack
 
 By default, NPCs have a single attack which (behind the scenes) uses the NPC as the weapon. The goblin above is not just an NPC but also a weapon that does d8 damage. Often you will want an NPC to have a number of different attacks. The goblin shaman, for example, can cast any spell from her spell book.
