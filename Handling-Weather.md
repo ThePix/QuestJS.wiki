@@ -4,21 +4,23 @@ The system uses a set of Weather objects that link to each other in specific way
 
 We will store the current weather situation on the player object to ensure it gets saved. This will be in four attributes: "currentWeatherName", "currentWeatherCount", "currentWeatherTotal" and "currentWeatherDisabled".
 
-We need something to happen every turn, where we will potentially change the current weather. It can also set the starting weather. We can do this by adding a function to `settings.afterTurn`.
+We need something to happen every turn, where we will potentially change the current weather. It can also set the starting weather. We can do this by creating an object or dictionary with an "update" function attribute, and adding it to `io.modulesToUpdate`.
 
 ```javascript
-settings.afterTurn.push(function() {
-  if (player.currentWeatherDisabled) return
-  if (player.currentWeatherName) {
-    weatherTypes[player.currentWeatherName].turn()
+const weather = {
+  update:function() {
+    if (player.currentWeatherDisabled) return
+    if (player.currentWeatherName) {
+      weatherTypes[player.currentWeatherName].turn()
+    }
+    else {
+      player.currentWeatherName = Object.keys(weatherTypes)[0]
+      player.currentWeatherCount = 0
+      player.currentWeatherTotal = weatherTypes[player.currentWeatherName].getNumberOfTurns()
+    }  
   }
-  else {
-    // We need to initialise, start with the first weather type
-    player.currentWeatherName = Object.keys(weatherTypes)[0]
-    player.currentWeatherCount = 0
-    player.currentWeatherTotal = weatherTypes[player.currentWeatherName].getNumberOfTurns()
-  }  
-})
+}
+io.modulesToUpdate.push(weather)
 ```
 
 All the different weather types will be stored in a dictionary. Note that this will not be saved when the user saves her game.
