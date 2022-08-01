@@ -20,7 +20,7 @@ What makes QuestJS different to earlier versions of Quest is that it is written 
 
 QuestJS (like Quest 5) is open source.
 
-If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet! That said, because QuestJS has already all the hard work, you will only need to a small bit of JavaScript to get going, and to create great games.
+If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet! That said, with QuestJS all the hard work has been done already, you will only need to a small bit of JavaScript to get going, and to create great games.
 
 
 ### What does QuestJS code look like?
