@@ -2,6 +2,9 @@ _Welcome to the QuestJS wiki!_
 
 QuestJS is a framework for creating parser-based text adventures. As yet there is no GUI editor (though it is under development), but there is a tutorial to walk you through creating a simple game by coding in a text editor, and the system is sufficiently complete that you can use that to create games of any complexity. This is still in development, but version 1.0.0 has now been released.
 
+If you want to jump straight in, the first page of the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) will get you going.
+
+
 ### Why Use QuestJS?
 
 The Quest system has been around for over twenty years. QuestJS, or Quest 6, draws on that experience to offer a mature, full-featured system, capable of handling the most complex game mechanics, including containers and countables and support for NPCs.
@@ -55,7 +58,7 @@ createItem("hat", WEARABLE(), {
 
 If you want to do complex stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do. Plus, there is a huge number of web sites already dedicated to JavaScript on the internet, so even if the answer is not here, you may well find it elsewhere.
 
-Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) if you want to see more.
+Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) if you want to see more; it will take you through downloading the game files, creating your own simple game and then uploading it.
 
 If you want to see what games look like:
 
