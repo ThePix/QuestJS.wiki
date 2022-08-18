@@ -114,8 +114,8 @@ You can add your own scope testing functions very easily. Here is an example tha
 
 ```javascript
 parser.isLearntSpell = function(item) {
-  return (item.loc == "spellbook");
-};
+  return (item.loc == "spellbook")
+}
 ```
 
 _NOTE: This must be before the command in your file (or in an earlier file). If it is not you will see "WARNING: No scope (or scope not found) in command GovernWorld" in the console, as `parser.isLearntSpell` will be `undefined` when the scope is set. However, it cannot go in settings.js._
@@ -182,7 +182,7 @@ Here is the "Look at" command. The "attName" attribute is set to "examine", so i
     attName:'examine',
     objects:[
       {scope:parser.isPresent}
-    ]
+    ],
   }),
 ```
 
@@ -193,7 +193,7 @@ If the command was called "Examine", we could omit the "attName" attribute:
     regex:/^(?:x|look at|examine) (.+)$/,
     objects:[
       {scope:parser.isPresent}
-    ]
+    ],
   }),
 ```
 
@@ -268,7 +268,7 @@ What happens if an item has no attribute? You need to include a default to handl
 ```
 
 
-#### Allowing for mutiple items
+#### Allowing for multiple items
 
 If the command allows multiple items (that is, the player can do EXAMINE ALL or LOOK AT BOOK AND FIS), Quest will go through each one and try it. If any one of them results in a success, this command will be considered successful, and turnscripts will run. To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes - if this is part of a set of several items, Quest will prepend the item's name for you, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
 
@@ -305,14 +305,14 @@ The script function takes a list of lists, and it is important to understand exa
 objects = [
   [w.teapot, w.hat, w.cup],
   [w.chest],
-];
+]
 ```
 
 Suppose the user types KILL GOBLIN... There would still be a list of lists:
 ```javascript
 objects = [
   [w.goblin],
-];
+]
 ```
 
 We will continue looking at the PUT/IN command. It is a good idea to create a function to do the work, as this will make it easy to add further commands instructing an NPC to do the command. With that in mind, the function needs to be sent the character who is doing it, plus the `objects` list discussed earlier.
@@ -320,9 +320,9 @@ We will continue looking at the PUT/IN command. It is a good idea to create a fu
 ```javascript
 function handlePutInContainer(char, objects) {
   // set up some useful variables
-  let success = false;
-  const container = objects[1][0];
-  const multiple = objects[0].length > 1 || parser.currentCommand.all;
+  let success = false
+  const container = objects[1][0]
+  const multiple = objects[0].length > 1 || parser.currentCommand.all
 
   // Check the container
   if (!container.container) return failedmsg("That's not a container!")
@@ -342,7 +342,7 @@ function handlePutInContainer(char, objects) {
     // If we get here, all is good, so go for it!
     obj.moveFromTo(char.name, container.name);
     msg("You put " + lang.getName(obj, {article:DEFINITE}) + " in " + lang.getName(container, {article:DEFINITE}) + ".")
-    success = true;
+    success = true
   }
   
   // If any item was successful, that is a success
@@ -369,9 +369,9 @@ I would suggest using text processor directives for the messages; I think it is 
     }
 
     // If we get here, all is good, so go for it!
-    obj.moveFromTo(char.name, container.name);
+    obj.moveFromTo(char.name, container.name)
     msg("{nv:char:put:true} {nm:item:the} in {nm:containter:the}", {char:char, item:obj, container:container})
-    success = true;
+    success = true
   }
 }
 ```
@@ -413,12 +413,10 @@ Then we can add a further command to handle instructing an NPC. There are two fo
     script:function(objects) {
       var npc = objects[0][0];
       npc.actedThisTurn = true;
-      if (!npc.npc) {
-        msg(CMD_NOT_NPC(npc));
-        return FAILED; 
-      }
-      objects.shift();
-      return handlePutInContainer(npc, objects);
+      if (!npc.npc) return failedmsg(CMD_NOT_NPC(npc))
+
+      objects.shift()
+      return handlePutInContainer(npc, objects)
     },
   }),
 ```
@@ -495,7 +493,7 @@ commands.unshift(new Cmd('Burn', {
   regex:/^(burn) (.+)$/,
   objects:[
     {ignore:true},
-    {scope:parser.isPresent}
+    {scope:parser.isPresent},
   ],
   useThisScriptForNpcs:true,
   script:function(objects) {
