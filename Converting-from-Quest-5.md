@@ -38,7 +38,7 @@ Open up your game, and see what happens.
 
 If you are really lucky, it will open up fine, but chances are you will have some tweaking to do. Press F12 to open the console, and see where is choked. Do one issue at a time; when corrected, reload the page, and see where it gets to.
 
-#### Hints
+### Hints
 
 [This page](https://github.com/ThePix/QuestJS/wiki/JavaScript) will be helpful in highlighting possible issues converting to QuestJS. The page on [debugging](https://github.com/ThePix/QuestJS/wiki/Debugging) may also be useful.
 
@@ -63,5 +63,59 @@ const CloakHere = function() {
 }
 ```
 
+An issue with commands is that the Quest 5 script will usually be sent a variable called "object", but sometimes not - when there is more than one, or you want the text not the object. If you just have the one object, the easiest way is to just add `const object = objects[0][0]` to the top of the script.
 
+This example has two objects, so we need to do more.
 
+```javascript
+commands.unshift(new Cmd('HangOn', {
+  // CONVERTER: Check this!!!
+  regex:/(?:hang (.+) on (.+))$/,
+  objects:[
+    {scope:parser.isHere},
+  ],
+  script:function(objects) {
+    // CONVERTER: Check this code!!!
+    if (!object1.loc === player) {
+      msg ("You aren't carrying " + object1.pronouns.objective + ".")
+    }
+    else if (!object2 === hook) {
+      msg ("You can't hang stuff on " + lang.getName(object2,{}) + ".")
+    }
+    else {
+      object1.loc = object2
+      msg ("You hang the " + lang.getName(object1,{}) + " on the " + lang.getName(object2,{}) + ".")
+    }
+  },
+}))
+```
+
+First, check the regular expression. In this case it is fine, but it may not for you. Then we need a second entry in the objects array, and one of them has to be held.
+
+Then we need to change the script. The easiest way is to create the variables.
+
+We also have some further general issues. Quest 5 is happy with `if (not X = Y)` but QuestJS wants `if (X !== Y)`, plus we have the isue with "loc" being a string, not an object.
+
+```javascript
+commands.unshift(new Cmd('HangOn', {
+  regex:/(?:hang (.+) on (.+))$/,
+  objects:[
+    {scope:parser.isHeld},
+    {scope:parser.isHere},
+  ],
+  script:function(objects) {
+    const object1 = objects[0][0]
+    const object2 = objects[1][0]
+    if (object1.loc !== player.name) {
+      msg ("You aren't carrying " + object1.pronouns.objective + ".")
+    }
+    else if (!object2 === hook) {
+      msg ("You can't hang stuff on " + lang.getName(object2,{}) + ".")
+    }
+    else {
+      object1.loc = object2.name
+      msg ("You hang the " + lang.getName(object1,{}) + " on the " + lang.getName(object2,{}) + ".")
+    }
+  },
+}))
+```
