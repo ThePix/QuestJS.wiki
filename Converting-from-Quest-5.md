@@ -1,0 +1,67 @@
+As of QuestJS 1.2, conversion software is included. This is in the folder "convert" and comprises a web page, plus a JavaScript file.
+
+However, please understand that this is no magic bullet. You will still need to go though every script and check it yourself. It may improve over time, but probably not to a huge degree and it will ever be perfect. How it fares on your game will depend on many scripts you have and how complex they are.
+
+### How To Use
+
+#### Fire up the convertor
+
+Double click converter/index.html. You should see a web page with two big text areas and some blue text. Quest 5 goes in the top, QuestJS comers out the bottom.
+
+#### Create a blank game
+
+You will also need a blank game, so make a copy of the "game" folder. You can call it what you like, but I will assume it is called "game-conv" for these instructions. You can rename later.
+
+#### Access the Quest 5 code
+
+Now open up your Quest 5 game so you can see the code. There are various ways to do this. In Windows, and I guess other systems, right click the file to get additional options on how to load it, and select a text editor. Alternatively, open up a text editor, such as Notepad, and open the file there. Or open it up in the desktop editor and go to code view.
+
+If your game is online, you will, of course, need to download it first.
+
+Hopefully you can now see the code for your game. It should start like this (the numbers might be different)
+
+<!--Saved by Quest 5.8.6809.15141-->
+<asl version="580">
+
+#### Conversion
+
+Select the whole thing - use [ctrl]-A to select all - and copy-and-paste the entire thing into the top text box on the converter web page.
+
+You can now click on each of the five buttons to extract the respective QuestJS code. For example, click "Settings" to get the code to go into the settings.js file. The blue text will tell you what to do with the code.
+
+
+#### Test and tweak
+
+Open up your game, and see what happens.
+
+    index.html?conv
+
+If you are really lucky, it will open up fine, but chances are you will have some tweaking to do. Press F12 to open the console, and see where is choked. Do one issue at a time; when corrected, reload the page, and see where it gets to.
+
+#### Hints
+
+[This page](https://github.com/ThePix/QuestJS/wiki/JavaScript) will be helpful in highlighting possible issues converting to QuestJS. The page on [debugging](https://github.com/ThePix/QuestJS/wiki/Debugging) may also be useful.
+
+The convertor will flag all scripts as requiring checking. I suggest you remove the line when you have checked it is okay.
+
+In particular, look out for testing equality. Quest 5 uses a single equals sign, QuestJS uses three. The convertor will correct that in some places but not others, so you could see something like this:
+
+```javascript
+const CloakHere = function() {
+    // CONVERTER: Check this code!!!
+  return (cloak.loc = player.loc || cloak.loc = player)
+}
+```
+
+It will also have issues with places. In Quest 5, the object's "parent" is the object. In QuestJS, its "loc" is the name of the object, not the object itself.
+
+With all that in mind, our code becomes.
+
+```javascript
+const CloakHere = function() {
+  return (cloak.loc === player.loc || cloak.loc === player.name)
+}
+```
+
+
+
