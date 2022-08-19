@@ -182,6 +182,7 @@
 
 # Meta: About The Whole Game
 
+* [Translate from Quest 5](https://github.com/ThePix/QuestJS/wiki/Converting-from-Quest-5)
 * [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
 * [Authoring several games at once](Authoring-several-games-at-once)
@@ -202,7 +203,6 @@
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
-* [Translate from Quest 5](https://github.com/ThePix/QuestJS/wiki/Quest-5-to-6-Translator)
 * [Save/load](Save-Load)
 * [UNDO](The-UNDO-Command)
 * [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
