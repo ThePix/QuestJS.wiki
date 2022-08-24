@@ -2,11 +2,11 @@ _RPGs have a lot of items, from magic weapons, to cursed rings._
 
 Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
 
-### All items
+### For all items
 
-Any item can have an "activeEffects" attribute that is a list of strings. Each entry should be the name of an [effect](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects). Thus, an item can have any number of effects at one time, and more can be added or removed as the game progresses.
+Any item (or character) can have an "activeEffects" attribute that is a list of strings. Each entry should be the name of an [effect](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects). Thus, an item can have any number of effects at one time, and more can be added or removed as the game progresses.
 
-An active effect will apply as long as an item is held, however you can modify the effect to make it selective. For example, for an effect for a weapon, you might want to have the "modifyOutgoingAttack" function check that the item is equipped; for armour, you might want to have the "modifyIncomingAttack" function check that the item is worn.
+An active effect will apply to the player as long as an item is held, however you can modify the effect to make it selective. For example, for an effect for a weapon, you might want to have the "modifyOutgoingAttack" function check that the item is equipped; for armour, you might want to have the "modifyIncomingAttack" function check that the item is worn.
 
 
 ### WEAPON
@@ -49,7 +49,7 @@ createItem("target shield", SHIELD(2), {
 });
 ```
 
-The parameter is the defensive bonus; this number will be deducted from the "to hit" roll.
+The parameter is the defensive bonus; this number will be deducted from the "to hit" roll (so works very differently to armour, which reduces damage).
 
 
 ### SPELLBOOK and SPELLFONT
@@ -66,7 +66,7 @@ The player can then LEARN FIREBALL, etc. as long as she holding the book.
 
 A SPELLFONT is the same, except it cannot be picked up, and therefore does not need to be held to learn the spells.
 
-Both use their "spellsAvailableToLearn" to store the spells available, as a string list, and this can be modified during play if desitred.
+Both use their "spellsAvailableToLearn" attribute to store the spells available, as a string list, and this can be modified during play if desired.
 
 ### Armour
 
@@ -79,9 +79,9 @@ createItem("helmet", WEARABLE(2, ['head']), {
 });
 ```
 
-The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant under the default rules. I would suggest ensuring the player does not get as much as 50 armour total (i.e., +5 armour bonus) as that will stop so much damage, so it needs to be rationed out. That said, chest and head armour should be proportionally more as these are more vital areas. Armour that covers more of the body should also have a higher armour value.
+The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant under the default rules. I would suggest ensuring the player does not get much more than 50 armour total (i.e., +5 armour bonus) even at high level, as that will stop so much damage. Rationed out appropriately. That said, chest and head armour should be proportionally more as these are more vital areas. Armour that covers more of the body should also have a higher armour value.
 
-You really need to set armour to have a layer and slots to prevent the player wearing, say, fourteen helmets.
+You really need to set armour to have a layer and slots to prevent the player wearing, say, fourteen helmets. See the [WEARABLE](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE) template for details on that.
 
 ### Magic Wearables
 
@@ -144,13 +144,17 @@ These are one-off items - after use, the item is gone. They are created by givin
 ```javascript
 createItem("pink_scroll", SCROLL("Fireball", false), {
   examine:'A scroll with a magical glyph on it.',
+  identify:'Contains the spell "Fireball".',
 })
 
 createItem("blue_scroll", SCROLL("Ice shard", true), {
   examine:'A scroll with a magical glyph on it.',
+  identify:'Contains the spell "Ice shard".',
 })
 
 createItem("healing_potion", POTION("Healing"), {
   examine:'A sweet smelling concoction!',
 })
 ```
+
+I would suggest you have some way for the player to determine what a potion or scroll does. In the examples above, the healing potion is obvious. The scrolls can be identified with the "Identify" spell, as they have an "identify" attribute.
