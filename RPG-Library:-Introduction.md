@@ -1,14 +1,15 @@
 _This is still under development to some extent._
 
-In an RPG (Role-Playing Game) the player is generally given the opportunity to customise the protagonist to some degree, and that customisation will then impact how successfully the protagonist can perform tasks in the game, most notably in combat. There will often be opportunities to further upgrade the protagonist as the game continues.
+In an RPG (Role-Playing Game) the user is generally given the opportunity to customise the protagonist to some degree, and that customisation will then impact how successfully the protagonist can perform tasks in the game, most notably in combat. There will often be opportunities to further upgrade the protagonist as the game continues.
 
 This is not restricted to interactive fiction. Dungeons & Dragons is probably the most example, but computer games like Skyrim and Mass Effect are other examples.
 
-RPGs are complex, and even with this starting point there will be a lot of work. By their nature they tend to be very big - it will take some time for the player to get to level 10, with many long adventures along the way.
+RPGs are complex, and even with this starting point there will be a lot of work. By their nature they tend to be very big - it will take some time for the player to get to level 10, with many long adventures along the way. On the other hand there may be a low expectation in the level of detail required for each room and less need to implement everything, and you may be able to generate some areas procedurally.
 
 ### Including in your game
 
-Due to its size, the RPG module is split across several files, and it is convenient to therefore keep it separate to the rest. It is therefore in its own folder.
+Due to its size, the RPG module is split across several files, and it is convenient to keep it separate to the rest. It is therefore in its own folder. 
+This works a little differently to the other optional library files; you need to tell Quest the file, and then the files in there.
 
 ```JavaScript
 settings.customLibraries.push({
@@ -17,7 +18,7 @@ settings.customLibraries.push({
 })
 ```
 
-If you are using a different language, you will need to include your own language file.
+If you are using a different language, you will need to include your own language file (and indeed create your own language file). There are other files in the folder you might also want to add.
 
 
 ### Contents
@@ -64,7 +65,7 @@ Can you use QuestJS to create a multi-user game?
 
 The answer is yes, but you will have to do some significant coding yourself. You will need a server that the game on the user's computer communicates with, and that may cost money, so is worth researching first. You will also need some kind of user authentication.
 
-To my mind, a bigger issue is you need _players_. Is it worth taking two years to make your game multi-user if there are never more than six people on-line  at one time?
+To my mind, a bigger issue is you need _players_. Is it worth taking two years to make your game multi-user if there are never more than six people on-line at one time and they rarely meet one another?
 
 ### Further reading
 
@@ -72,4 +73,4 @@ See [here](https://github.com/ThePix/QuestJS/wiki/Date-and-Time#custom-calendars
 
 One way to create a large game is to break it into parts, and actually create several games, each a part of the whole. You could add additional parts at a later date. See [here](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together).
 
-There are a couple of interesting articles on world building [here](http://web.archive.org/web/20160417165034/http://journal.imaginary-realities.com/volume-07/issue-03/a-text-mud-with-a-working-ecology-system/index.html) and [here](http://web.archive.org/web/20160801181543/http://journal.imaginary-realities.com/volume-06/issue-01/the-successful-quest-builder/index.html).
+There are a couple of interesting off-site articles on world building [here](http://web.archive.org/web/20160417165034/http://journal.imaginary-realities.com/volume-07/issue-03/a-text-mud-with-a-working-ecology-system/index.html) and [here](http://web.archive.org/web/20160801181543/http://journal.imaginary-realities.com/volume-06/issue-01/the-successful-quest-builder/index.html).
