@@ -14,14 +14,14 @@ The trick with all these is to have a scope function that will pick up NPCs in t
 parser.isContact = function(o) { return o.contact}
 ```
 
-Then we need a function. The scope for the object uses the function we just defined, so Quest will look for any object with "contact" set to true - and then any item present, so we cannot reply on this being set.
+Then we need a function. The scope for the object uses the function we just defined, so Quest will look for any object with "contact" set to true - and then any item present, so we cannot reply on this being set (also needs `extendedScope:true` as we are looking beyond the normal scope).
 
 ```javascript
 commands.unshift(new Cmd('Phone', {
   npcCmd:true,
   regex:/^(?:telephone|phone|call|contact) (.+)$/,
   objects:[
-    {scope:parser.isContact}
+    {scope:parser.isContact, extendedScope:true}
   ],
   script:function(objects) {
     const npc = objects[0][0]
@@ -66,7 +66,7 @@ commands.unshift(new Cmd('Phone', {
   npcCmd:true,
   regex:/^(?:telephone|phone|call|contact) (.+)$/,
   objects:[
-    {scope:parser.isContact}
+    {scope:parser.isContact, extendedScope:true}
   ],
   script:function(objects) {
     const npc = objects[0][0]
@@ -131,9 +131,9 @@ Actually, that will just say the phone cannot be dropped, leaving the user wonde
 createItem("phone", {
   loc:"me",
   examine: "Your phone.",
-  testDropIn:function(options) { return falsemsg("The think about putting your phone in {nm:container:the}, but figure it is best to keep it to hand.", options) },
-  drop:"The think about putting down your phone, but figure it is best to keep it to hand.",
-  testDrop:function(options) { return falsemsg("The think about putting down your phone, but figure it is best to keep it to hand.") },
+  testDropIn:function(options) { return falsemsg("You think about putting your phone in {nm:container:the}, but figure it is best to keep it to hand.", options) },
+  drop:"You think about putting down your phone, but figure it is best to keep it to hand.",
+  testDrop:function(options) { return falsemsg("You think about putting down your phone, but figure it is best to keep it to hand.") },
 })
 ```
 
@@ -148,7 +148,7 @@ commands.unshift(new Cmd('Phone', {
   npcCmd:true,
   regex:/^(?:telephone|phone|call|contact) (.+)$/,
   objects:[
-    {scope:parser.isContact}
+    {scope:parser.isContact, extendedScope:true}
   ],
   script:function(objects) {
     return w.phone.makeCall(objects[0][0]) ? world.SUCCESS : world.FAILED
@@ -213,7 +213,7 @@ createItem("phone", TAKEABLE(), {
 })
 ```
 
-A point to note in the above that a call is terminated before the phone is dropped. We are cheating a bit and use the test function as that is run before the action is done. We just have to remember to return `true`. 
+A point to note in the above is that a call is terminated before the phone is dropped. We are cheating a bit and use the test function as that is run before the action is done. We just have to remember to return `true`. 
 
 The "use" function gets all the NPCs flagged as contacts, and uses them to produce a menu. I have chosen `showMenuDiag` but others can be found [here](https://github.com/ThePix/QuestJS/wiki/user-Input#menus). The callback function does a couple of checks, uses "makeCall".
 
@@ -253,7 +253,7 @@ settings.afterEnter = function() {
 
 If you disable text input, there are some short cuts you can make, so while what follows can be done either way, I am going to assume no text input. We are going to turn your old brick into a smart phone! This is a lot more expensive, so you will not be allowed to drop it. This is because we will be setting the display verbs which will be much easier if the phone is always in the player inventory.
 
-Here is out new phone - the top part of the code anyway. The "use" attribute has been renamed to "contacts", the "testDrop" function has gone, as has the TAKEABLE template, and there is a "verbFunction" function that handles the display verbs.
+Here is our new phone - the top part of the code anyway. The "use" attribute has been renamed to "contacts", the "testDrop" function has gone, as has the TAKEABLE template, and there is a "verbFunction" function that handles the display verbs.
 
 ```javascript
 createItem("phone", {
