@@ -22,7 +22,7 @@ To create a zombie at the current location:
 spawn('zombie')
 ```
 
-We can add some variety. The "mutate" function that is called when the monster is spawned. This could give them different attacks, hits, treasure drops, etc. As it has "options" passed to it, you could have this change depending on the situation - for example, in a hospital a large proportion of the zombies might be in scrubs, nurses uniforms, etc. You might want to change the alias too, if there will be several zombies at one location.
+We can add some variety. The "mutate" function is called when the monster is spawned. This could give them different attacks, hits, treasure drops, etc. As it has "options" passed to it, you could have this change depending on the situation - for example, in a hospital a large proportion of the zombies might be in scrubs, nurses uniforms, etc. You might want to change the alias too, if there will be several zombies at one location.
 
 This new zombie prototype has two sets of alternative descriptions, "stdExs" and "hospitalExs". The latter is used half the time, if this is the hospital zone. Also, these are set up so they will also change the alias.
 
@@ -62,4 +62,4 @@ To create five zombies on North Road, outside the hospital:
 for (let i = 0; i < 5; i++) spawn('zombie', 'north_road', {zone:'hospital'})
 ```
 
- There is a huge scope here; you could have the zombie doctors armed with scalpels, or patients that explode on death, or anything you can imagine. One limitation to be aware of is to only set attributes to Boolean, integer string or string list values, as others will not be saved. For your scalpel-wielding zombie, change its ["skillOptions"](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters#multi-attack) attribute, rather than giving it special code.
+There is a huge scope here; you could have the zombie doctors armed with scalpels, or patients that explode on death, or anything you can imagine. One limitation to be aware of is to only set attributes to Boolean, integer string or string list values, as others will not be saved. For your scalpel-wielding zombie, change its ["skillOptions"](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters#multi-attack) attribute, rather than giving it special code.
