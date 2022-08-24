@@ -37,7 +37,7 @@ createItem("goblin", RPG_NPC(false), {
 
 The RPG module uses "ex" rather than "examine" for NPC descriptions; this allows it to add more information relating to the state of the NPC. For example, if `settings.includeHitsInExamine` is `true`, the user will see the current hits and maximum hits for the NPC.
 
-Note that if this is a function, it must return a string, rather than display it itself (like location descriptions).
+Note that if this is a function, it must return a string, rather than display it itself (like location descriptions). It can also be string as normal.
 
 If the NPC is dead or asleep, Quest will append a comment. Alternatively you can give an NPC an "exDead" or "exAsleep" description.
 
@@ -76,7 +76,7 @@ The third approach to NPC attacks is the multi-attack...
 
 ### Multi-attack
 
-By default, NPCs have a single attack which (behind the scenes) uses the NPC as the weapon. The goblin above is not just an NPC but also a weapon that does d8 damage. Often you will want an NPC to have a number of different attacks. The goblin shaman, for example, can cast any spell from her spell book.
+By default, NPCs have a single attack. Often you will want an NPC to have a number of different attacks. The goblin shaman, for example, can cast any spell from her spell book.
 
 To handle that, give the NPC a "skillOptions" attribute, a list of spells and skills she can use. One will be selected at random for each attack. 
 
@@ -90,9 +90,9 @@ createItem("goblin_shaman", RPG_NPC(true), {
 })
 ```
 
-This example uses the built-in spells, but in my opinion creating specialised spells adds more flavour. You are not limited to spells; your dragon might have a tail slam attack, a claw attack, a bite attack and fire breathe. Create each as a skill, and list them all on the "skillOptions" attribute.
+This example uses the built-in spells, but in my opinion creating specialised spells adds more flavour. You are not limited to spells; your dragon might have a tail slam attack, a claw attack, a bite attack and fire breathe. Create each as a skill (I suggest prefixing the name of each "dragon_"), and list them all on the "skillOptions" attribute.
 
-Here is a contrived example from the unit tests. Four attacks are created (that do not actually do anything!), the third being preparation for the fourth. All but the last are give in the "skillOptions" attribute. If the third is selected, the player is informed the orc is preparing a special attack, giving her a chance to take some defensive action. The next turn, as the orcs "nextAttack" attribute is set, the list of ptions is ignored and instead the fourth attack is used.
+Here is a contrived example from the unit tests. Four attacks are created (that do not actually do anything!), the third being preparation for the fourth. All but the last are give in the "skillOptions" attribute. If the third is selected, the player is informed the orc is preparing a special attack, giving her a chance to take some defensive action. The next turn, as the orc's "nextAttack" attribute is set, the list of options is ignored and instead the fourth attack is used.
 
 ```javascript
   new Spell("Test attack 1", {
@@ -120,11 +120,11 @@ You can also give an NPC a custom "selectSkill" attribute. This should return th
 
 ### Looting the Dead
 
-An important part of any RPG seems to be looting the dead. The RPG library adds a SEARCH command to handle that. If the NPC is alive and awake, the `lang.searchAlive` response is given and the command fails. If the NPC has a "search" attribute, the command will use that, otherwise, if there is default action is set in `settings.defaultSearch` it will use that, otherwise it will just report that nothing is found. Repeatedly searching the same NPC will just give a message saying nothing more is set.
+An important part of any RPG seems to be looting the dead. The RPG library adds a SEARCH command to handle that. If the NPC is alive and awake, the `lang.searchAlive` response is given and the command fails. If the NPC has a "search" attribute, the command will use that, otherwise, if there is default action is set in `settings.defaultSearch` it will use that, otherwise it will just report that nothing is found. Repeatedly searching the same NPC will just give a message saying nothing more is found.
 
-There are, therefore, two approaches you can take to handling searching, and you can use both in the same game. You can  set `settings.defaultSearch` function to handle it across all your NPCs, and you can also override the "search" function attribute on a specific NPC.
+There are, therefore, two approaches you can take to handling searching, and you can use both in the same game. You can set `settings.defaultSearch` function to handle it across all your NPCs, and you can also override the "search" function attribute on a specific NPC.
 
-You could set up the "search" attribute like this. This simple example just adds 9 to the money of the character doing the searching (it could be another NPC), and then tells the player.
+You could set up the "search" attribute like this. This simple example just adds 9 to the player's money, and then tells the player.
 
 ```
   search:function(options) {
@@ -133,7 +133,7 @@ You could set up the "search" attribute like this. This simple example just adds
   },
 ```
 
-This version allows for NPCsto search bodies too.
+This version allows for NPCs to search bodies too.
 
 ```
   search:function(options) {
