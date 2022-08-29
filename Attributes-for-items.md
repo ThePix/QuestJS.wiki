@@ -254,6 +254,21 @@ To facilitate this, you can give the object a go-direction attribute. This shoul
 
 Taking the tree example, if the user types CLIMB TREE, Quest will check the "goUpDirection", find it is set to "up" and so will use the "up" exit for the current location (and throw an error if there is none). The exit will be handled exactly as if the player typed UP.
 
+Here is a complete example that also adds a display verb.
+
+```javascript
+createItem("cage_in_square", {
+  alias:"cage",
+  examine:"The cage is about six foot along each side and maybe seven foot high.",
+  goInDirection:'in',
+  verbFunction:function(list) {
+    list.push("Enter")
+  },
+  loc:'demon_prince_parlour',
+  scenery:true,
+})
+```
+
 Generally, this should not be used with an item the player can carry around, as the current location could be anywhere. However, the attribute is saved, so you could have a ladder, and set "goUpDirection" as appropriate (in the example below, when the "up" exit for a room has "ladder" set to `true`) when it is put down, and delete the attribute otherwise. The exit should also check if the ladder is in place, as the player could just type UP.
 
 ```javascript
