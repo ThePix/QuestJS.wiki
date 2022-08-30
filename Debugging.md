@@ -66,6 +66,19 @@ If the top line is "errormsg" or a line in _io.js below line 20, you can ignore 
 
 Note that it has an annoying habit of split line numbers; I have stared at line 28 for ages before realising the error is online 289!
 
+# Command not recognised
+
+What if there is no error message, but the parser just fails to find your command or fails to find the right object with it?
+
+The first thing to try is the PARSER command. Use this to turn parser debugging on, then try your command again. You will see a bunch of text; Quest is saying how it scored each command and each object.
+
+If your command is not being considered, the issue may be the regular expression. You might want to try pasting the regular expression into a web site like [this](https://regex101.com/), and test the command with it.
+
+If your object is not being considered, is it in scope? If your command does not use extended scope, only the items in `world.scope` will be considered.  You can check what is currently in there by typing `world.scope` and pressing return.
+
+If your command/object is found by Quest, but Quest is picking another, consider boosting the score for a command, or parserPriority for an object (or reducing it for whatever is beating it).
+
+
 # Other Debugging Notes
 
 ### Custom messages
