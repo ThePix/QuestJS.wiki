@@ -14,7 +14,7 @@ The trick with all these is to have a scope function that will pick up NPCs in t
 parser.isContact = function(o) { return o.contact}
 ```
 
-Then we need a function. The scope for the object uses the function we just defined, so Quest will look for any object with "contact" set to true - and then any item present, so we cannot reply on this being set (also needs `extendedScope:true` as we are looking beyond the normal scope).
+Then we need a command. The scope for the object uses the function we just defined, so Quest will look for any object with "contact" set to true - and then any item present, so we cannot reply on this being set (also needs `extendedScope:true` as we are looking beyond the normal scope).
 
 ```javascript
 commands.unshift(new Cmd('Phone', {
@@ -34,7 +34,7 @@ commands.unshift(new Cmd('Phone', {
 }))
 ```
 
-The script itself follows the usual format. We check through a set of conditions that would disallow the action - trying to phone an inanimate object, trying to phone someone we do not have he number for, trying to phone someone stood in the room with you.
+The script itself follows the usual format. We check through a set of conditions that would disallow the action - trying to phone an inanimate object, trying to phone someone we do not have the number for, trying to phone someone stood in the room with you.
 
 If all goes well, we call the "phone" attribute on the NPC, and return a value depending on whether that returns `true` or `false`.
 
@@ -51,7 +51,7 @@ createItem("Lara", NPC(true), {
 })
 ```
 
-The "phone" function here does not do much, but has a lot of potential; if could check or set a number of attributes to make the phone change depending on game state.
+The "phone" function here does not do much, but has a lot of potential; if could check or set a number of attributes to make the phone conversation change depending on game state, or indeed make the game state change.
 
 ### Advanced
 
