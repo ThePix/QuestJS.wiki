@@ -78,6 +78,7 @@ commands.unshift(new Cmd('Phone', {
 
     if (npc.phone()) {
       player.onPhoneTo = npc.name
+      world.update()
       return world.SUCCESS
     }
     else {
@@ -86,6 +87,8 @@ commands.unshift(new Cmd('Phone', {
   },
 }))
 ```
+
+Note that we have to call `world.update()` to ensure the scope gets updated properly. This is because this will be done out of sequence - the turn will end when the menu is displayed, rather than when the user makes a selection. We need the scope to be updated later.
 
 We also need a HANG UP command.
 
