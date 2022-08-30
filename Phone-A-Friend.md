@@ -78,7 +78,6 @@ commands.unshift(new Cmd('Phone', {
 
     if (npc.phone()) {
       player.onPhoneTo = npc.name
-      world.update()
       return world.SUCCESS
     }
     else {
@@ -87,8 +86,6 @@ commands.unshift(new Cmd('Phone', {
   },
 }))
 ```
-
-Note that we have to call `world.update()` to ensure the scope gets updated properly. This is because this will be done out of sequence - the turn will end when the menu is displayed, rather than when the user makes a selection. We need the scope to be updated later.
 
 We also need a HANG UP command.
 
@@ -199,6 +196,7 @@ createItem("phone", TAKEABLE(), {
 
     if (npc.phone()) {
       player.onPhoneTo = npc.name
+      world.update()
       return true
     }
     return false
@@ -218,7 +216,9 @@ createItem("phone", TAKEABLE(), {
 
 A point to note in the above is that a call is terminated before the phone is dropped. We are cheating a bit and use the test function as that is run before the action is done. We just have to remember to return `true`. 
 
-The "use" function gets all the NPCs flagged as contacts, and uses them to produce a menu. I have chosen `showMenuDiag` but others can be found [here](https://github.com/ThePix/QuestJS/wiki/user-Input#menus). The callback function does a couple of checks, uses "makeCall".
+The "use" function gets all the NPCs that are flagged as contacts, and uses them to produce a menu. I have chosen `showMenuDiag` but others can be found [here](https://github.com/ThePix/QuestJS/wiki/user-Input#menus). The callback function does a couple of checks, uses "makeCall".
+
+Note that we have to call `world.update()` to ensure the scope gets updated properly. This is because this could be done out of sequence, if the user selects someone to call from a list of contacts. The turn will end when the menu is displayed, rather than when the user makes a selection - we need the scope to be updated later.
 
 
 
@@ -378,6 +378,7 @@ For a news feeds, we give the phone an array of news pieces. As the game progres
     return true
   },
 ```
+
 
 ### Search the internet
 
