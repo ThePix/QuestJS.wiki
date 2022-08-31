@@ -9,7 +9,7 @@ This is a small dungeon.{once: There is a bad smell in here.}
 ```
 The text processor takes the entire underlined section. The directive here is "once". Note that it is followed by a colon. Some directives take several parts; these will always be split up with colons. In this case there is just the one extra part. If this is the first time the message is show, that will be added to the text. Otherwise it will not.
 
-_The basic text processor is very similar to Quest 5, and nearly all Quest 5 text will work without change, the only exception being the "eval" directive, and its short cut using the equals sign. In fact the example above is identical to the once in the Quest 5 documentaion. However, there are a lot more options available is Quest 6!_
+_The basic text processor is very similar to Quest 5, and nearly all Quest 5 text will work without change, the only exception being the "eval" directive, and its short cut using the equals sign. In fact the example above is identical to the one in the Quest 5 documentation. However, there are a lot more options available is Quest 6!_
 
 The Quest 6 text processor introduces parameters. That is, when you print a string, you can also pass along a set of parameters and the text processor will use them to decide what should be printed.
 
