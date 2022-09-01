@@ -17,7 +17,7 @@ Version|Date|Comments
 0.9|26/Sep/21|Transcripts redone; a lot of stuff for RPG done; `createPaneBox` replaced by `createAdditionalPane`; CONSTRUCTION and ROOM_SET templates added; jQuery removed; parser refactored to allow better GIVE command
 1.0|05/Apr/22|Full release! Motivated by a lack of changes, so no big changes
 1.1|01/May/22|Changes to "respond" (and under the hood NPC reactions now uses it); also improvements to RPG
-1.2|Soon...|The "respond" function also used for SAY and item giving, plus you can have two-ways exits with Link
+1.2|01/Sep/22|The "respond" function also used for SAY and item giving, plus you can have two-ways exits with Link
 
 As of 0.2, `settings.questVersion` records the version and the ABOUT command reports it.
 
