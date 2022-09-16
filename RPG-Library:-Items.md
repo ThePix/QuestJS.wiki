@@ -30,12 +30,23 @@ _element:_ A weapon can be associated with an element; gives increased or decrea
 
 _modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack though this function. Unlike the "activeEffects", this will only apply if the weapon is equipped.
 
+_damageType:_ You may want to specify the type of damage a weapon does, to allow different enemies to have vulnerabilites. For example, skeletons might only take damage from crushing weapons. The suggested types are Slash, Bash, Pierce and Axe.
+
+_weaponClass:_ ou may want to specify the class of a weapon, for example to allow different spells to affect different weapons. The suggested types are Blade, Crushing, Firearm, Bow, Thrown, Axe and Polearm.
+
 For weapons that take ammo, use the LIMITED_USE_WEAPON template instead, which also requires the initial ammo.
 
 ```javascript
 createItem("shotgun", LIMITED_USE_WEAPON("4d4", 1), {
   loc:"practice_room",
 });
+```
+
+The rpg/weapons.js file can be used to add 30 weapon prototypes, and a good approach is to simply clone these. You should add descriptions.
+
+```javascript
+const orc_chief_axe = cloneObject(w.great_axe_prototype, 'orc_chief')
+orc_chief_axe.examine = 'This axe is huge. Crudely made, it still looks pretty viscious.'
 ```
 
 
