@@ -216,7 +216,7 @@ new SpellInanimate("Unillusion", {
 
 ### On-going Spells
 
-A spell can give an on-going condition to the target, by applying an _effect_. You can specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (or just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
+A spell can give an on-going condition to the target, by applying an _effect_ (for more details on effects, see also [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects)). You can specify the name of an effect that is set up elsewhere in the spell's "targetEffectName" attribute (or just set it to `true` if the effect has the same name as the spell). Alternatively, you can set up the effect in the spell itself, as done here.
 
 ```javascript
 new Spell("Cursed armour", {
