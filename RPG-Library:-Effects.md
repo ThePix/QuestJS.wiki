@@ -78,7 +78,7 @@ _modifyIncomingAttack(attack, source):_ This function is run when a character, t
 
 _start(target):_ Run when the effect starts, this should not print anything, but can return a string.
 
-_finish(target):_ Run when the effect ends, this should not print anything, but can return a string.
+_finish(target):_ Run when the effect ends, this should not print anything, but can return a string. If it does not return a string, a default message will be printed (unless suppressFinishMsg is true).
 
 _suppressFinishMsg:_ When the effect finishes, Quest will inform the user unless this is set to true.
 
