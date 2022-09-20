@@ -30,7 +30,7 @@ In these cases, none of the text within the text processor director gets shown e
 
 ### show
 
-To show an attribute, use `show`. You then need the object, then the attribute name, all separated by colons.
+To show an attribute, use `show`. You then need the object, followed by the attribute name, all separated by colons.
 
 ```
 You have {show:player:hitpoints} hit points.
@@ -43,9 +43,9 @@ You have {player:hitpoints} hit points.
 You have {player.hitpoints} hit points.
 ```
 
-If the attribute is a function, it should return a string; the function will be called, with the text processor parameters as a dictionary, and the resultant string inserted into the text. This contrived example is from the unit tests.
+If the attribute is a function, it should return a value; the function will be called, with the text processor parameters as a dictionary, and the result converted to a string and inserted into the text (if the returned value is an object you can add a further colon and an attribute name). This contrived example is from the unit tests.
 
-```
+```javascript
   player.tpTest1 = function(params) { 
     return lang.toWords(2 * params.val) 
   }
@@ -55,6 +55,14 @@ If the attribute is a function, it should return a string; the function will be 
 ```
 
 If the attribute does not exist or is set to `null`, `undefined` or `false` nothing will be shown.
+
+### showOrNot
+
+To show an attribute, but also handle when it does not exist, use `showOrNot`. It works exactly like show except that it needs a extra parameter after the object.
+
+```
+You have {showOrNot:player:zero:hitpoints} hit points.
+```
 
 
 ### number and ordinal
