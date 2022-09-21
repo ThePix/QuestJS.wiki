@@ -40,7 +40,7 @@ This is a `p` for paragraph element, followed by a line break (`<br/>`). The `p`
 
 What if you want to have panes on both sides? You might want to do this if there are likely to be a lot of items and a large status pane, and are worried it will not fit, but be aware that it can look more cluttered.
 
-We will be disabling the [responsive feature](https://github.com/ThePix/QuestJS/wiki/Responsive-Games); this hides the side pane when the screen is narrow. If the panes are so important you need both sides, I assume you do not want them to disappear - and it makes it easier to. This may impact playability on mobile.
+We will be disabling the [responsive feature](https://github.com/ThePix/QuestJS/wiki/Responsive-Games); this hides the side pane when the screen is narrow. If the panes are so important you need both sides, I assume you do not want them to disappear - and it makes it easier to do. This may impact playability on mobile.
 
 ```javascript
 settings.panesCollapseAt = 0
