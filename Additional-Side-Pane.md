@@ -38,16 +38,20 @@ This is a `p` for paragraph element, followed by a line break (`<br/>`). The `p`
 
 ### Panes on both sides
 
-What if you want to have panes on both sides? No problem! That said, we will be disabling the [responsive feature](https://github.com/ThePix/QuestJS/wiki/Responsive-Games).
+What if you want to have panes on both sides? You might want to do this if there are likely to be a lot of items and a large status pane, and are worried it will not fit, but be aware that it can look more cluttered.
 
-```
+We will be disabling the [responsive feature](https://github.com/ThePix/QuestJS/wiki/Responsive-Games); this hides the side pane when the screen is narrow. If the panes are so important you need both sides, I assume you do not want them to disappear - and it makes it easier to. This may impact playability on mobile.
+
+```javascript
 settings.panesCollapseAt = 0
 settings.mapAndImageCollapseAt = 0
 ```
 
 The rest of the code needs to go in the `setting.setup` and `settings.customUI` functions. You may already have code in either of these; if so you will need to combine it with the new code. You can only have one of each of these functions in your game.
 
-```
+The bit in `settings.customUI` creates the second side pane on the right, using existing CSS classes. This example also moves the status pane to the right.
+
+```javascript
 settings.customUI = function() {
   // create the side pane
   const div = document.createElement('div')
@@ -55,7 +59,7 @@ settings.customUI = function() {
   div.className = 'side-panes side-panes-right'
   document.body.appendChild(div)
   
-  // the second pane from the left to the right
+  // Move the second pane from the left to the right
   const divs = document.body.querySelectorAll('.pane-div')
   div.appendChild(divs[1])
 }
@@ -63,7 +67,7 @@ settings.customUI = function() {
 
 We also need some code is `settings.setup`. The issue here is timing. The `settings.setup` is run late in the setting up process, once evertything is in place, so it is here we set the margins, after the elements themselves have been created.
 
-```
+```javascript
 settings.setup = function() {
   const main = document.body.querySelector('#main')
   main.style.marginRight = '190px'
@@ -71,3 +75,33 @@ settings.setup = function() {
   inner.style.marginLeft = 'auto'
   inner.style.marginRight = 'auto'
 }
+```
+
+### An extra pane on the other side
+
+So we started by creating a new pane on the left for spells. What if we want that on the right sde instead? We need to modify `settings.customUI`.
+
+```javascript
+settings.customUI = function() {
+
+  const div = document.createElement('div')
+  div.id = 'right-pane'
+  div.className = 'side-panes side-panes-right'
+
+  let s = '<div id="right-status" class="pane-div">'
+  s += '<h4 clas="center">'
+  s += '<table align="center">'
+  s += '<tr><td><b>Health</b></td></tr>'
+  s += '<tr><td style="border: thin solid black;background:white;text-align:left;\"><span id="hits-indicator" style="background-color:green;padding-right:100px;"></span></td></tr>'
+  s += '</table>'
+  s += '</div>'
+
+  div.innerHTML = s
+  document.body.appendChild(div)
+  
+  const divs = document.body.querySelectorAll('.pane-div')
+  
+  //div.appendChild(divs[0])
+  div.appendChild(divs[1])
+}
+```
