@@ -31,6 +31,8 @@ createItem("great_sword", WEAPON("2d6"),
 ```
 Note that both define a `weapon` attribute so we can later check if an item is of this type.
 
+You need to be a little bit careful when copying a dictionary as is done with TAKEABLE_DICTIONARY. If the dictionary contains a list or another dictionary, a _reference_ to that will get copied across, and any change made to one will (in effect) change them all, because behind the scenes there is only the one. If the dictionary you are copying contains only functions and simple values (numbers, string and Booleans) this is not a problem. If you need to include arrays or strings or arrays of numbers - and they will change during the game - you need to set it up as a function (as WEAPON is), rather than a dictionary. If you need other arrays or dictionaries, and they will change during the game, you need to do that, but will also need some custom code to get them to save, and really is better avoided.
+
 
 
 
