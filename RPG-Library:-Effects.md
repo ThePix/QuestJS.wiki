@@ -6,20 +6,28 @@ Note that effects are stored in the `rpg` object, and not as part of the normal 
 
 ### Testing for an effect
 
-Characters and equippable items (weapons and shields) will all have a "hasEffect" function attribute that you can use to determine if the character or item has a specific effect on it. For other items - or if you are not sure what the thing is - use `rpg.hasEffect`, passing it the object and the effect.
+Characters and equippable items (weapons and shields) will all have a "hasEffect" function attribute that you can use to determine if the character or item has a specific effect on it.
 
+```javascript
+  if (obj.hasEffect("On fire")) {
+    // ...
 ```
+
+For other items - or if you are not sure what the thing is - use `rpg.hasEffect`, passing it the object and the effect.
+
+```javascript
   if (rpg.hasEffect(obj, "On fire")) {
     // ...
 ```
 
 ### Creating new effects
 
-There are broadly three approaches to effects, and a specific effect could use two or even three. You can:
+An effect can get used in a number of ways; usually just one is applicable, but any combination is allowed. You can:
 
-* have them do something when applied and undo it when removed
+* have it do something when applied and undo it when removed
 * if it is purely combat-based you can have it react whilst there
 * you can have the world react to it
+* have it do something at the end of the turn
 
 This example uses the first approach.
 
@@ -65,6 +73,18 @@ This is an example of the third approach. All the work is done elsewhere - all t
 
 ```javascript
 new Effect("Lore", {
+})
+```
+
+This example causes the afflicted character to lose 2 health every round.
+
+
+```javascript
+new Effect("On fire", {
+  endOfTurn:function(o) {
+    o.health -= 2
+    return processText("{nv:char:take:true} 2 points of damage due to being on fire.", {char:o})
+  },
 })
 ```
 
