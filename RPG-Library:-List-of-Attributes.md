@@ -15,11 +15,14 @@ getEquippedWeapon|function|Returns the currently equipped weapon. By default it 
 getEquippedShield|function|Returns the currently equipped shield, or `null` if there is none.
 isHostile|function|Returns whether the NPC is currently hostile. The default function just returns `true`, so all NPCs are hostile all of the time.
 getArmour|function|Returns the value of the "armour" attribute by default, but RPG_PLAYER does it by totally armour worn and dividing by 10. Generally you will not want to set this, but you might need to use it.
-skillOptions|array of strings|When attacked, a skill will usually be randomly selected from this list of skill names. 
+skillOptions|array of strings|When attacking, a skill will usually be randomly selected from this list of skill names. 
 activeEffects|array of strings|As with items, you can give the player and NPC special effects that modify incoming and outgoing attacks.
 health|number|The number of hits the character has. At zero, the character is dead.
 maxHealth|number|The character's maximum health. Defaults to the same value as "health" if not set.
-offensiveBonus|number|Attacks made by this character will usually get this added to the "to hit" roll; represents how skilled the character can make an incoming attack.
+offensiveBonus|number|Attacks made by this character will usually get this added to the "to hit" roll; represents how skilled the character can make an attack. But see the next three attributes, as these can override this (and you can use your own types too, it all keys off the skill.type attribute). Defaults to 0.
+offensiveBonus_natural|number|Natural attacks made by this character will usually get this added to the "to hit" roll; defaults to offensiveBonus.
+offensiveBonus_weapon|number|Weapon attacks made by this character will usually get this added to the "to hit" roll; defaults to offensiveBonus.
+offensiveBonus_spell|number|Spell attacks made by this character will usually get this added to the "to hit" roll; defaults to offensiveBonus.
 defensiveBonus|number|Attacks targeting this character will usually get this taken off the "to hit" roll; represents how readily the character can dodge an incoming attack.
 pursueToAttack|function|If set, an attacking NPC will potentially chase the player to adjacent locations to continue the fight (you can set it to `rpg.pursueToAttack` to do that).
 aggressive|Boolean|
@@ -37,4 +40,6 @@ afterAttack|function|Runs after this NPC is the target of an attack; sent the at
 afterDeath|function|Runs after this NPC dies; sent the attack object.
 talkProhibited|string|A string that states why the character cannot talk (or `undefined` if she can). By default, spells cannot be cast.
 manipulateProhibited|string|A string that states why the character cannot manipulate item (or `undefined` if she can). By default, skills cannot be used.
+castSpellProhibited|string|A string that states why the character cannot cast a spell (or `undefined` if she can)
+attackProhibited|string|A string that states why the character cannot attack (or `undefined` if she can). Does not stop spell attacks.
 
