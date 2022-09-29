@@ -324,18 +324,40 @@ new SpellInanimate("Storm Bow", {
 
 ### Attributes for Skills And Spells
 
-_modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack with this skill or spell - for example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`.
+#### Basics
 
-_getPrimaryTargets(target):_ This function should return an array of all the primary targets. The default just returns the given target. You can use a built-in function, `rpg.getAll` or `rpg.getFoes` (any NPC whose alligiance is not 'friend') or `rog.getHosiles` (any NPC with aggressive set true, i.e., actively attacking), or your own.
+_name_: The skill is identified in code using this.
 
-_getSecondTargets(target):_ This function should return an array of all the secondary targets. The default returns an empty array. You can use a built-in function, as before. Versions that exclude the target are also available, so `rpg.getFoesBut` is like `rpg.getFoes`, but does not include the target, which is to be prefered if the target is affected by the primary effect.
+_alias_: The user sees this name. Defaults to the name, and mostly for people translating to another language.
 
-_onPrimaryFailure(attack):_ This function will be called for every primary target that is missed. For example, it is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
+_regex:_ User can type anything that matches this to reference the skill.
 
-_damage:_ The damage the skill does on a successful hit against primary targets, a string in the usual RPG format (eg "2d6+1"). This is only used if "noWeapon" is `true` (otherwise the damage is taken from the weapon). If "noWeapon" is true, and this is absent, no damage is done (though you could have it done in a function).
+_type_: What sort of skill is this? Use "weapon" if it uses a weapon, "natural" for natural attacks like punch or bite, or "spell" for spells. You can have your own types too.
+
+_element:_ A spell can be given an element.
+
+_level:_ A spell can be given a level.
+
+
+
+_offensiveBonus:_ A bonus to the attack roll. This is only used if the skill/spell does not use a weapon. If it does use a weapon the bonus from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
+
+_statForOffensiveBonus:_ What attribute of the attacker to use for the offensive bonus. It will default to "offensiveBonus_[type]" if that exists, or "offensiveBonus" otherwise, so rarely needed.
+
+_damage:_ A string in the usual format (eg "3d6+2"). On a successful hit, the skill/spell will do this damage. This is only used if the skill/spell does not use a weapon. If it does use a weapon the damage from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
 
 _secondaryDamage:_ The damage the skill does on a successful hit against secondary targets, a string in the usual RPG format. If present, this is used regardless of "noWeapon". If absent, no damage is done (though you could have it done in a function).
 
+_targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
+
+_effect:_ A dictionary of attributes used to create an effect. The effect will have the same name as the spell/skill, and _targetEffectName" will be set to `true`. The attributes named in `rpg.copyToEffect` will be copied from the spell/skill to the effect.
+
+_duration:_ The on-going effect will expire after this many turns (if absent, will last indefinitely).
+
+
+#### Flags
+
+_noDamage:_ If `true`, then no damage is calculated when the attack is successful. Spells have this set automatically unless they have a damage attribute. Other attacks will use the character's default damage if none is given.
 
 _noTarget:_ If `true`, the parser will not object if the player does not specify a target. This is true by default for SpellSelf.
 
@@ -344,22 +366,42 @@ _automaticSuccess:_ A Boolean; if true the effect is automatically applied, othe
 
 _notAnAttack:_ A Boolean; if true the attack should not be considered hostile. You might want to set this for a "Bless" or healing spell. This is true by default for SpellSelf.
 
-_primarySuccess, secondarySuccess, primaryFailure, secondaryFailure:_ Responses to give in the respective situation. You can use "target" as a text processor parameter.
+_automaticSuccess:_ Attack always succeeds - use for spells that target the caster.
 
-_targetEffect(attack, target):_ A function that will be called if the attack hits. The default handles on-going effects, but this can be used for other things, such as to unlock all the doors for an _Unlock_ spell.
+_inanimateTarget:_ This spell targets inanimate objects.
 
-_statForOffensiveBonus:_ What statistic to use for the offensive bonus. Skills default to "offensiveBonus" and spells to "spellCasting".
+_suppressAntagonise:_ This spell will not annoy the target.
 
-_duration:_ The on-going effect will expire after this many turns (if absent, will last indefinitely).
 
-_offensiveBonus:_ A bonus to the attack roll. This is only used if the skill/spell does not use a weapon. If it does use a weapon the bonus from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
+#### Functions
 
-_damage:_ A string in the usual format (eg "3d6+2"). On a successful hit, the skill/spell will do this damage. This is only used if the skill/spell does not use a weapon. If it does use a weapon the damage from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
+_modifyOutgoingAttack(attack, source):_ This function is run when a character performs an attack with this skill or spell - for example, a skill might give a bonus to damage dealt. You can use it to add output text by appending comments to `attack.report`.
 
-_targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
+_getPrimaryTargets(target):_ This function should return an array of all the primary targets. The default just returns the given target. You can use a built-in function, `rpg.getAll` or `rpg.getFoes` (any NPC whose alligiance is not 'friend') or `rog.getHosiles` (any NPC with aggressive set true, i.e., actively attacking), or your own.
 
-_effect:_ A dictionary of attributes used to create an effect. The effect will have the same name as the spell/skill, and _targetEffectName" will be set to `true`. The attributes named in `rpg.copyToEffect` will be copied from the spell/skill to the effect.
+_getSecondTargets(target):_ This function should return an array of all the secondary targets. The default returns an empty array. You can use a built-in function, as before. Versions that exclude the target are also available, so `rpg.getFoesBut` is like `rpg.getFoes`, but does not include the target, which is to be prefered if the target is affected by the primary effect.
+
+_getTargets():_ This function is is used when targeting inanimate object.
+
+_afterPrimaryFailure(attack):_ This function will be called for every primary target that is missed. For example, it is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
 
 _testUseable:_ A function that will be passed the character. Should return `true` if the skill/spell can be used by that character, or give a message and return `false` if not.
 
-_afterUse:_A function that will be run after the attack is resolved. It will have the attack object passed to it, together with the number ofd primary targets that were hit. If the attack aborted before being resolved, this function will still run, but the count will be -1.
+_afterUse:_A function that will be run after the attack is resolved. It will have the attack object passed to it, together with the number of primary targets that were hit. If the attack aborted before being resolved, this function will still run, but the count will be -1.
+
+_targetEffect(attack, target):_ A function that will be called if the attack hits. The default handles on-going effects, but this can be used for other things, such as to unlock all the doors for an _Unlock_ spell.
+
+
+#### Strings
+
+_primarySuccess, secondarySuccess, primaryFailure, secondaryFailure:_ Responses to give in the respective situation. You can use "target" as a text processor parameter.
+
+_msgNoTarget_: If a spell targets the lwhole location, but there happens to be no applicable targets, this message is used.
+
+_description:_ The "in character" description of the spell - how someone in the game world might describe it.
+
+_tactical:_ The "out of character" description - the numbers.
+
+_tooltip:_ This text will be used as a tooltip to let the user know what the skill does.
+
+_msgAttack:_ Used when an attack is made.
