@@ -88,21 +88,6 @@ new Effect("On fire", {
 })
 ```
 
-### Attributes for Effects
-
-The "source" is the character, item, or whatever that the effect is on.
-
-_modifyOutgoingAttack(attack, source):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
-
-_modifyIncomingAttack(attack, source):_ This function is run when a character, the target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
-
-_start(target):_ Run when the effect starts, this should not print anything, but can return a string.
-
-_finish(target):_ Run when the effect ends, this should not print anything, but can return a string. If it does not return a string, a default message will be printed (unless suppressFinishMsg is true).
-
-_suppressFinishMsg:_ When the effect finishes, Quest will inform the user unless this is set to true.
-
-_category:_ A string - a character can only have one effect of any specific category at a time. If a new effect is applied, an effect already there will be terminated. For example, casting _Stoneskin_ will cancel _Steelskin_.
 
 
 ### Text processor support
@@ -120,3 +105,32 @@ In fact there are some built-in shortcuts for more common effects, "lore" for "L
 ```
 
 The names of these effects are set in rpg/lang-en.js, so can be modified if necessary.
+
+
+### Attributes for Effects
+
+The "source" is the character, item, or whatever that the effect is on.
+
+_name:_ The skill is identified in code using this._
+
+_alias:_ The user sees this name. Defaults to the name, and mostly for people translating to another language.
+
+_css:_ In the side pane, display using this CSS class.
+
+_doNotList:_ In the side pane, do not display.
+
+_tooltip:_ Used in the side pane.
+
+_modifyOutgoingAttack(attack, source):_ This function is run when this effect is active, before the attack is assigned to a target. For example, an on-going effect might add a bonus to hit. You can use it to add output text by appending comments to `attack.report`. 
+
+_modifyIncomingAttack(attack, source):_ This function is run when a character, the target, receives an attack, and this effect is on-going. For example, a spell might give a reduction to damage received. You can use it to add output text by appending comments to `attack.report`.
+
+_start(target):_ Run when the effect starts, this should not print anything, but can return a string.
+
+_finish(target):_ Run when the effect ends, this should not print anything, but can return a string. If it does not return a string, a default message will be printed (unless suppressFinishMsg is true).
+
+_endOfTurn(target):_ Run when the turn ends.
+
+_suppressFinishMsg:_ When the effect finishes, Quest will inform the user unless this is set to true.
+
+_category:_ A string - a character can only have one effect of any specific category at a time. If a new effect is applied, an effect already there will be terminated. For example, casting _Stoneskin_ will cancel _Steelskin_.
