@@ -334,6 +334,8 @@ _regex:_ User can type anything that matches this to reference the skill. If not
 
 _type_: What sort of skill is this? Use "weapon" if it uses a weapon, "natural" for natural attacks like punch or bite, or "spell" for spells. This will get set automatically. However, you can have your own types too, and would have to set it for those.
 
+_activityType_: Like type, but used specifically for matching with activities. Usually the same as "type", but for spells use "castSpell", "castSpellSelf" or "castSpellMind". If set to "castSpellSelf", the spell can be cast when blinded. If set to "castSpellMind", the spell can be cast when dumb and unhanded.  This will get set automatically, however, you can have your own types too, and would have to set it for those.
+
 _element:_ A spell can be given an element.
 
 _level:_ A spell can be given a level.
