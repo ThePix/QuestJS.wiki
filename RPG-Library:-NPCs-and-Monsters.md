@@ -11,8 +11,8 @@ createItem("me", RPG_PLAYER(), {
   loc:"practice_room",
   regex:/^(me|myself|player)$/,
   health:100,
-  offensiveBonus:3,
-  spellCasting:2,
+  offensiveBonus_weapon:3,
+  offensiveBonus_spell:2,
   examine:"Just a regular spell-slinging guy.",
 })
 ```
@@ -20,7 +20,7 @@ createItem("me", RPG_PLAYER(), {
 
 ### RPG_NPC
 
-This (or one of the several templates that are derived from it) should be used for all NPCs - including any monsters -  rather than the normal NPC template. It combines NPC and RPG_TEMPLATE, and can be sent a Boolean, `true` if female, `false` if male (but as with NPC you can override that).
+This, or one of the several templates that are derived from it, should be used for all NPCs - including any monsters -  rather than the normal NPC template; you will get a warning in the console if it is not. It combines NPC and RPG_TEMPLATE, and can be sent a Boolean, `true` if female, `false` if male (but as with NPC you can override that).
 
 Here is a very simple example. Note that it sets the NPC's health and the damage it does.
 
@@ -30,7 +30,6 @@ createItem("goblin", RPG_NPC(false), {
   damage:"d8",
   health:40,
   offensiveBonus:1,
-  defensiveBonus:2,
   ex:"A rather small green humanoid; hairless and dressed in rags.",
 })
 ```
