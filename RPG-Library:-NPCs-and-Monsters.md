@@ -1,6 +1,6 @@
 _You need to use a special template for the player object and all your NPCs._
 
-Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG, or [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Spawning-monsters-and-items) for how to spawn more monsters during play. See [here](RPG Library: List of Attributes) for a list of attributes.
+Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG, or [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Spawning-monsters-and-items) for how to spawn more monsters during play. See [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-List-of-Attributes) for a list of attributes.
 
 ### RPG_PLAYER
 
