@@ -14,6 +14,15 @@ attackProhibited|all|string|A string that states why the character cannot attack
 _FLAGS_|-|-|_Attributes that are Booleans that are likely to change during play to track the status of the character_
 dead|npc|Boolean|True if dead.
 asleep|npc|Boolean|True if asleep.
+blinded|all|Boolean|Can talk but nothing else
+stunned|all|Boolean|Cannot do anything
+petrified|all|Boolean|Cannot do anything
+dumb|all|Boolean|Cannot talk or cast spells
+befuddled|all|Boolean|Cannot do anything
+immobilised|all|Boolean|Cannot leave this location
+paralysed|all|Boolean|Cannot do anything
+unhanded|all|Boolean|No hands, so cannot attack, cast spells, pick stuff up, but can talk and go to other locations
+nullified|all|Boolean|Cannot cast spells
 aggressive|npc|Boolean|
 beast|all|Boolean|Flag this as a beast.
 fey|all|Boolean|Flag this as fey, such as a pixie.
