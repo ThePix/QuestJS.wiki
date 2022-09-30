@@ -326,13 +326,13 @@ new SpellInanimate("Storm Bow", {
 
 #### Basics
 
-_name_: The skill is identified in code using this.
+_name_: The skill is identified in code using this. Must be present and must be unique, but unlike objects can contain spaces.
 
-_alias_: The user sees this name. Defaults to the name, and mostly for people translating to another language.
+_alias_: The user sees this name. If al alias is not givem this will be set to the name. It is mostly for people translating to another language.
 
-_regex:_ User can type anything that matches this to reference the skill.
+_regex:_ User can type anything that matches this to reference the skill. If not given, it will be set from the alias.
 
-_type_: What sort of skill is this? Use "weapon" if it uses a weapon, "natural" for natural attacks like punch or bite, or "spell" for spells. You can have your own types too.
+_type_: What sort of skill is this? Use "weapon" if it uses a weapon, "natural" for natural attacks like punch or bite, or "spell" for spells. This will get set automatically. However, you can have your own types too, and would have to set it for those.
 
 _element:_ A spell can be given an element.
 
@@ -342,13 +342,16 @@ _level:_ A spell can be given a level.
 
 _offensiveBonus:_ A bonus to the attack roll. This is only used if the skill/spell does not use a weapon. If it does use a weapon the bonus from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
 
-_statForOffensiveBonus:_ What attribute of the attacker to use for the offensive bonus. It will default to "offensiveBonus_[type]" if that exists, or "offensiveBonus" otherwise, so rarely needed.
+_statForOffensiveBonus:_ What attribute of the attacker to use for the offensive bonus. It will default to "offensiveBonus_[type]" if that exists, or "offensiveBonus" if the character does not have that, but may be useful if you do something weird.
 
 _damage:_ A string in the usual format (eg "3d6+2"). On a successful hit, the skill/spell will do this damage. This is only used if the skill/spell does not use a weapon. If it does use a weapon the damage from the weapon will be used, and you should use "modifyOutgoingAttack" to give any bonus or penalty.
 
 _secondaryDamage:_ The damage the skill does on a successful hit against secondary targets, a string in the usual RPG format. If present, this is used regardless of "noWeapon". If absent, no damage is done (though you could have it done in a function).
 
-_targetEffectName:_ Set to `true` if the effect has the same name as the spell, the name as a string for a different name, or omit if not applicable.
+
+#### Effects
+
+_targetEffectName:_ Set to `true` if the effect has the same name as the spell, or set to the name as a string for a different name, or omit if not applicable.
 
 _effect:_ A dictionary of attributes used to create an effect. The effect will have the same name as the spell/skill, and _targetEffectName" will be set to `true`. The attributes named in `rpg.copyToEffect` will be copied from the spell/skill to the effect.
 
@@ -357,20 +360,17 @@ _duration:_ The on-going effect will expire after this many turns (if absent, wi
 
 #### Flags
 
-_noDamage:_ If `true`, then no damage is calculated when the attack is successful. Spells have this set automatically unless they have a damage attribute. Other attacks will use the character's default damage if none is given.
+_noDamage:_ If `true`, then no damage is calculated when the attack is successful. Spells have this set automatically unless they have a damage attribute. Other attacks will use the character's default damage if none is given, unless this is set.
 
 _noTarget:_ If `true`, the parser will not object if the player does not specify a target. This is true by default for SpellSelf.
 
 _noWeapon:_ If `true`, then the skill does not use a weapon. This is automatically set to true for spells. The skill/spell must provide the stats for the attack, specifically "damage" and optionally "offensiveBonus" and "element".
-_automaticSuccess:_ A Boolean; if true the effect is automatically applied, otherwise it only applies if the attack roll is successful. This is true by default for SpellSelf.
 
-_notAnAttack:_ A Boolean; if true the attack should not be considered hostile. You might want to set this for a "Bless" or healing spell. This is true by default for SpellSelf.
-
-_automaticSuccess:_ Attack always succeeds - use for spells that target the caster.
+_automaticSuccess:_ If true the effect is automatically applied, otherwise it only applies if the attack roll is successful. This is true by default for SpellSelf.
 
 _inanimateTarget:_ This spell targets inanimate objects.
 
-_suppressAntagonise:_ This spell will not annoy the target.
+_suppressAntagonise:_ This spell will not annoy the target; perhaps because it is a buff or healing, or maybe just part of its magic.
 
 
 #### Functions
@@ -385,9 +385,9 @@ _getTargets():_ This function is is used when targeting inanimate object.
 
 _afterPrimaryFailure(attack):_ This function will be called for every primary target that is missed. For example, it is used in _Lightning bolt_ above to stop secondary targets if the attack misses.
 
-_testUseable:_ A function that will be passed the character. Should return `true` if the skill/spell can be used by that character, or give a message and return `false` if not.
+_testUseable(attacker):_ A function that will be passed the character. Should return `true` if the skill/spell can be used by that character, or give a message and return `false` if not.
 
-_afterUse:_A function that will be run after the attack is resolved. It will have the attack object passed to it, together with the number of primary targets that were hit. If the attack aborted before being resolved, this function will still run, but the count will be -1.
+_afterUse(attack, count):_A function that will be run after the attack is resolved. It will have the attack object passed to it, together with the number of primary targets that were hit. If the attack aborted before being resolved, this function will still run, but the count will be -1.
 
 _targetEffect(attack, target):_ A function that will be called if the attack hits. The default handles on-going effects, but this can be used for other things, such as to unlock all the doors for an _Unlock_ spell.
 
@@ -396,7 +396,7 @@ _targetEffect(attack, target):_ A function that will be called if the attack hit
 
 _primarySuccess, secondarySuccess, primaryFailure, secondaryFailure:_ Responses to give in the respective situation. You can use "target" as a text processor parameter.
 
-_msgNoTarget_: If a spell targets the lwhole location, but there happens to be no applicable targets, this message is used.
+_msgNoTarget_: If there are no primary targets, this message is used (or the default if not given).
 
 _description:_ The "in character" description of the spell - how someone in the game world might describe it.
 
