@@ -158,3 +158,43 @@ Note that you can check the "searched" attribute of an NPC to see if he has alre
 
 
 
+### Character state
+
+To allow spells, etc. to affect a character in various ways, the system has various state flags, such as _dead_ and _blinded_. These are all `undefined` by default. The built-in states are (in the "nullified" state, no spell can be cast):
+
+```
+'dead', 'blinded', 'stunned', 'petrified', 'asleep', 'dumb', 'befuddled', 'immobilised', 'paralysed', 'unhanded', 'nullified'
+```
+
+You can add your own simply by appending to `rpg.situations` in `settings.setup`.
+
+```
+rpg.situations.push('wet')
+```
+
+There is also a list of activities that determine what the character can do when in a certain state ("breath" is using a breath attack, like a dragon).
+
+```
+'posture', 'move', 'manipulate', 'talk', 'castSpell', 'castSpellSelf', 'castSpellMind', 'weapon', 'natural', 'breath'
+```
+
+Again, you can add your own, but it is a bit more complicated as you need to add a dictionary, not just a name. The dictionary needs to flag each situation where the situation is allowed.
+
+```
+rpg.activities.push({name:'remember', allow_immobilised:true, allow_dumb:true, allow_unhanded:true})
+```
+
+Going back to our "wet" situation, we will need to update the existing activities. We might decide you can still mmove to another location when wet.
+
+```
+rpg.activities.find(el => el.name === 'move').allow_wet = true
+```
+
+Actually, you might decide you can do all the activities when wet except one.
+
+```
+for (const act of rpg.activities) act.allow_wet = true
+rpg.activities.find(el => el.name === 'breath').allow_wet = undefined
+```
+
+These state flags can be used be effects, and you might wonder why not just use effects? The advantage of doing it this way is that the library does not need to know all the effects; it can decide if the character can cast a spell based on the state flags, while the author can invent any new effects she likes and both just need to interact with the flags and not worry about the other.
