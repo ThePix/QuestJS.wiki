@@ -21,14 +21,14 @@ createItem("me", RPG_PLAYER(), {
   loc:"lounge",
   regex:/^(me|myself|player)$/,
   health:100,
-  spellCasting:5,
+  offensiveBonus_spell:5,
   offensiveBonus:3,
   defensiveBonus:1,
   examine:'Just some guy.',
 })
 ```
 
-Quest will give the player a "maxHealth" equal to the original health. It will use "spellCasting", and "offensiveBonus" to determine kills at casting spells and combat, while "defensiveBonus" is how easily the player dodges.. These could be derived from other attributes, such as _intelligence_ for "spellCasting", or you could set up your spells and skills to use the other attributes directly, but for now, this will work fine.
+Quest will give the player a "maxHealth" equal to the original health. It will use "offensiveBonus_spell", and "offensiveBonus" to determine skills at casting spells and at combat in general, while "defensiveBonus" is how easily the player dodges.
 
 Let us give the player a weapon, shield and some armour. The WEAPON template needs to be given the damage the weapon does as a parameter, in standard RPG format, while the SHIELD template needs a number, the bonus it gives to the "defensiveBonus" attribute. Armour is just any WEARABLE item with an "armour" attribute.
 
