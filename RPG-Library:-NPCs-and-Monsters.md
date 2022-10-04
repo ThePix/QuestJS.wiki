@@ -115,7 +115,29 @@ Here is a contrived example from the unit tests. Four attacks are created (that 
 
 You can change the "skillOptions" attribute as the game progresses, giving an NPC new options as time passes, or conversely removing options as the player progressively weakens it. Perhaps the first attack is always one skill/spell, but after that it has a choice of several.
 
-You can also give an NPC a custom "selectSkill" attribute. This should return the skill/spell to use, and you can have it do anything you want.
+You can also give an NPC a custom "selectSkill" attribute. This should return the skill/spell to use, and you can have it do anything you want. You should take account of the character's state - can she currently cast spells, etc. To see how this might be done, this is the default script:
+
+```javascript
+  res.selectSkill = function(target) {
+    const weapon = this.getEquippedWeapon()
+    if (!this.skillOptions) {
+      if (this.attackProhibited) return null
+      return weapon ? defaultWeaponAttack : defaultNaturalAttack
+    }
+    
+    let skills = this.skillOptions.map(el => rpg.findSkill(el))
+    if (!this.testActivity('castSpell')) skills = skills.filter(el => !el.type === 'spell')
+    if (!this.testActivity('attack')) skills = skills.filter(el => el.type === 'spell')
+    if (!this.testActivity('breath')) skills = skills.filter(el => el.type !== 'breath')
+    if (!weapon) skills = skills.filter(el => el.noWeapon)
+    // do we also need to check if a weapon is available?
+    
+    if (skills.length === 0) return null
+    
+    const skillName = random.fromArray(this.skillOptions)
+    return rpg.findSkill(skillName)
+  }
+```
 
 ### Looting the Dead
 
@@ -125,7 +147,7 @@ There are, therefore, two approaches you can take to handling searching, and you
 
 You could set up the "search" attribute like this. This simple example just adds 9 to the player's money, and then tells the player.
 
-```
+```javascript
   search:function(options) {
     player.money += 9
     msg("You find 9 gold coins on the body.")
@@ -134,16 +156,16 @@ You could set up the "search" attribute like this. This simple example just adds
 
 This version allows for NPCs to search bodies too.
 
-```
+```javascript
   search:function(options) {
     options.char.money += 9
     msg("{nv:char:find:true} 9 gold coins on the body.", options)
   },
 ```
 
-Your `settings.defaultSearch` might look like this. I am adding the amount of gold found to the `options` so it can be access by the text processor, and making the amount at least 2 so I do not have to worry about coin/coins.
+Your `settings.defaultSearch` might look like this. I am adding the amount of gold found to the `options` so it can be accessed by the text processor, and making the amount at least 2 so I do not have to worry about coin/coins.
 
-```
+```javascript
   settings.defaultSearch = function(npc, options) {
     options.gp = random.int(2,10)
     options.char.money += options.gp
@@ -152,7 +174,7 @@ Your `settings.defaultSearch` might look like this. I am adding the amount of go
   }
 ```
 
-You could have this vary depending on the "level" or "maxHealth" of the npc, have a small chance of a magic item, or any amount of other clutter.
+You could have this vary depending on the "level" or "maxHealth" of the NPC, have a small chance of a magic item, or any amount of other clutter.
 
 Note that you can check the "searched" attribute of an NPC to see if he has already been searched.
 
@@ -184,7 +206,7 @@ Again, you can add your own, but it is a bit more complicated as you need to add
 rpg.activities.push({name:'remember', allow_immobilised:true, allow_dumb:true, allow_unhanded:true})
 ```
 
-Going back to our "wet" situation, we will need to update the existing activities. We might decide you can still mmove to another location when wet.
+Going back to our "wet" situation, we will need to update the existing activities. We might decide you can still move to another location when wet.
 
 ```
 rpg.activities.find(el => el.name === 'move').allow_wet = true
@@ -197,4 +219,4 @@ for (const act of rpg.activities) act.allow_wet = true
 rpg.activities.find(el => el.name === 'breath').allow_wet = undefined
 ```
 
-These state flags can be used be effects, and you might wonder why not just use effects? The advantage of doing it this way is that the library does not need to know all the effects; it can decide if the character can cast a spell based on the state flags, while the author can invent any new effects she likes and both just need to interact with the flags and not worry about the other.
+These state flags can be used by effects, and you might wonder why not just use effects? The advantage of doing it this way is that the library does not need to know all the effects; it can decide if the character can cast a spell based on the state flags, while the author can invent any new effects she likes and both just need to interact with the flags and not worry about the other.
