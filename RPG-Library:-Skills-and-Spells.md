@@ -77,7 +77,7 @@ new Skill("Defensive attack", {
   },
   afterUse:function(attack, count) {
     const effect = skills.findEffect('Defensive')
-    effect.apply(attack, attack.attacker, 1)
+    effect.apply(attack.attacker, attack, 1)
     skills.defaultSkillAfterUse(attack, count)
   }
 })
@@ -99,6 +99,11 @@ new Spell("Ice shard", {
 })
 ```
 
+Or just do:
+
+```javascript
+new SpellElementalAttack("Rainbow blast", 'rainbow', '4d12', 'A great dazzling ball of rainbow colour')
+```
 This one targets everyone except the caster.
 
 ```javascript
