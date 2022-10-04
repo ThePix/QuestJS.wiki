@@ -28,11 +28,11 @@ _offensiveBonus:_ A bonus (or penalty) to the hit roll (defaults to zero).
 
 _element:_ A weapon can be associated with an element; gives increased or decreased damage against some foes (defaults to none).
 
-_modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack though this function. Unlike the "activeEffects", this will only apply if the weapon is equipped.
+_modifyOutgoingAttack:_ A weapon can change any of the parameters of the attack though this function. Unlike the "activeEffects", this will only apply if the weapon is used in the attack.
 
 _damageType:_ You may want to specify the type of damage a weapon does, to allow different enemies to have vulnerabilites. For example, skeletons might only take damage from crushing weapons. The suggested types are Slash, Bash, Pierce and Axe.
 
-_weaponClass:_ ou may want to specify the class of a weapon, for example to allow different spells to affect different weapons. The suggested types are Blade, Crushing, Firearm, Bow, Thrown, Axe and Polearm.
+_weaponClass:_ You may want to specify the class of a weapon, for example to allow different spells to affect different weapons. The suggested types are Blade, Crushing, Firearm, Bow, Thrown, Axe and Polearm.
 
 For weapons that take ammo, use the LIMITED_USE_WEAPON template instead, which also requires the initial ammo.
 
@@ -90,7 +90,7 @@ createItem("helmet", WEARABLE(2, ['head']), {
 });
 ```
 
-The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant under the default rules. I would suggest ensuring the player does not get much more than 50 armour total (i.e., +5 armour bonus) even at high level, as that will stop so much damage. Rationed out appropriately. That said, chest and head armour should be proportionally more as these are more vital areas. Armour that covers more of the body should also have a higher armour value.
+The armour of the player is the total armour of all she is wearing divided by 10 (modify `settings.armourScaling` to change). This means the helmet in the example gives +1 to the player's armour, which is quite significant under the default rules. I would suggest ensuring the player does not get much more than 50 armour total (i.e., +5 armour bonus) even at high level, as that will stop so much damage. Ration out appropriately! That said, chest and head armour should be proportionally more as these are more vital areas. Armour that covers more of the body should also have a higher armour value.
 
 You really need to set armour to have a layer and slots to prevent the player wearing, say, fourteen helmets. See the [WEARABLE](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE) template for details on that.
 
