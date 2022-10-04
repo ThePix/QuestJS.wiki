@@ -6,15 +6,24 @@ By default the player can learn any spell she can find. You can give the player 
 createItem("me", RPG_PLAYER(), {
   loc:"practice_room",
   regex:/^(me|myself|player)$/,
-  health:100,
-  spellCasting:5,
-  offensiveBonus:3,
-  level:3,
   maxSpellLevel:function() { return this.level },
+  ...
 ```
 
-You can give the player a custom "isSpellLearningAllowed" functon attribute if you want more control; it will be sent the spell and the source of the spell. It should return `true` if the spell can be learnt, or give a message and return `false` otherwise. 
+You can give the player a custom "isSpellLearningAllowed" functon attribute if you want more control; it will be sent the spell and the source of the spell. It should return `true` if the spell can be learnt, or give a message and return `false` otherwise. This example stops the player learning spells of their opposed element.
 
+```javascript
+createItem("me", RPG_PLAYER(), {
+  loc:"practice_room",
+  regex:/^(me|myself|player)$/,
+  isSpellLearningAllowed:function(spell) { 
+    if (spell.element && rpg.elements.opposed(spell.element) === player.element) {
+      return falsemsg("Can't learn a spell from the element of " + spell.element)
+    }
+    return true
+  },
+  ...
+```
 
 
 # Casting Spells
@@ -24,9 +33,9 @@ It is often desirable to limit how much magic can be expended. There are several
 
 ### Unlimited Magic
 
-_More common in interactive fiction; the character is limited more by the applicability of the spell. An unlock spell is only useful while there are locks to unlock, so is limited anyway. I would suggest that this works better with games with less combat. If the player can cast Mega-firestorm every turn, she is going to do so._
+_More common in interactive fiction; the character is limited more by the applicability of the spell. An unlock spell is only useful while there are locks to unlock, so is limited anyway._
 
-A perfectly reasonable solution is not to give the player powerful spells, if that works for your game. I think this works better for games with little of no character progression. If you start with a level one wizard, but by the end you are level ninety four, you are going to expect to be throwing around some pretty impressive spells.
+A perfectly reasonable solution is not to give the player powerful spells, if that works for your game. I think this works better for games with little of no character progression. If you start with a level one wizard, but by the end you are level ninety four, you are going to expect to be throwing around some pretty impressive spells. I would suggest that this works better with games with less combat. If the player can cast Mega-firestorm every turn, she is going to do so.
 
 This is the default; nothing has to done to implement.
 
@@ -46,7 +55,7 @@ createItem("me", RPG_PLAYER(), {
   mana:10,
   maxMana:10,
   activeEffects:['Limited mana'],
-  spellCasting:5,
+  offensiveBonus_spell:5,
   offensiveBonus:3,
   examine:"A regular spell-slinging guy.",
 })
@@ -74,7 +83,7 @@ createItem("me", RPG_PLAYER(), {
   activeEffects:['Fire and forget'],
   maxSpellLevel:function() { return this.level },
   maxSpellPoints:function() { return 2 * this.level },
-  spellCasting:5,
+  offensiveBonus_spell:5,
   offensiveBonus:3,
   examine:"A regular spell-slinging guy.",
 })
@@ -87,7 +96,7 @@ You also need to limit when the player can learn her spell. One approach would b
 
 ### Cooldown
 
-_After casting a spell, there is a cooldown time during which the spell - or possibly all spells - cannot be cast. This is common in computer RPGs, as it requires more calculating and characters in computer RPGs rarely sleep._
+_After casting a spell, there is a cooldown time during which the spell - or possibly all spells - cannot be cast. This is common in computer RPGs, as the extra maths involved can be readily done by the computer and characters in computer RPGs rarely sleep._
 
 This is going to work best with a very combat-orientated game. Outside of combat there is little to stop the player casting a spell, then just waiting for the cooldown to pass.
 
@@ -99,7 +108,7 @@ createItem("me", RPG_PLAYER(), {
   regex:/^(me|myself|player)$/,
   health:100,
   activeEffects:['Spell cooldown'],
-  spellCasting:5,
+  offensiveBonus_spell:5,
   offensiveBonus:3,
   examine:"A regular spell-slinging guy.",
 })
@@ -113,7 +122,7 @@ createItem("me", RPG_PLAYER(), {
   regex:/^(me|myself|player)$/,
   health:100,
   activeEffects:['Spell cooldown'],
-  spellCasting:5,
+  offensiveBonus_spell:5,
   offensiveBonus:3,
   getSpellCooldownDelay:function(skill) {
     return 2 * skill.level - this.level
@@ -122,7 +131,7 @@ createItem("me", RPG_PLAYER(), {
 })
 ```
 
-You could readily modify this to affect skills rather than spells (and there are a built-in "Weapon attack cooldown" and "Natural attack cooldown" effects, and "getWeaponAttackCooldownDelay" and "getNaturalAttackCooldownDelay" function attributes). Your combat skills would than have a cooldown, while spells perhaps require mana.
+You could readily modify this to affect skills rather than spells - and there are a built-in "Weapon attack cooldown" and "Natural attack cooldown" effects, and "getWeaponAttackCooldownDelay" and "getNaturalAttackCooldownDelay" function attributes. Your combat skills would than have a cooldown, while spells perhaps require mana.
 
 
 ### Bad things may happen
@@ -163,7 +172,7 @@ createItem("me", RPG_PLAYER(), {
   health:100,
   activeEffects:['Casting magic leads to the apocalypse'],
   apocalypseAccumulator:0,
-  spellCasting:5,
+  offensiveBonus_spell:5,
   offensiveBonus:3,
   examine:"A regular spell-slinging guy.",
 })
