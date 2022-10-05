@@ -161,7 +161,7 @@ new Spell("Lightning bolt", {
 ```
 
 
-### Other Instant Spells
+### Summoning spells
 
 Summoning spells are very easy. Just use the `SpellSummon` class, and set the "prototype" attribute to the name of a monster to clone. It also needs a duration - the summoned entity will disappear after that many turns.
 
@@ -172,6 +172,8 @@ new SpellSummon("Summon Frost Elemental", {
   prototype:'frost_elemental_prototype',
 })
 ```
+
+### Spells that target inanimate objects
 
 We can use the `SpellInanimate` class to create a spell that affects everything in the location that fits a certain profile. Here is an "Unlock" spell to illustrate.
 
@@ -218,6 +220,38 @@ new SpellInanimate("Unillusion", {
   msgNoTarget:"{nv:attacker:cast:true} the {i:{nm:skill}} spell, but there are no illusions here.",
 })
 ```
+
+Note that having SpellInanimate target all the qualifying objects in the location rather than targeting a specific one was a design decision made mainly because while it is easy to add a "target" verb to NPCs, it is not so easy to do it for everything.
+
+
+### Transforming spells
+
+These are a special case of SpellInanimate spells. It needs to be given a prototype (it assumes the prototype will have a name that ends "_prototype", and that this ending is omitted in thisattribute). It will target all objects in the location with a "transform_[prototype]" attribute. Targeted objects will be removed and replaced with a clone of the given prototype. the clone will be modified by the target's transform_[prototype]" function.
+
+This example will transform any statues in the location into stone golems. It is assumed there is a "stone_golem_prototype" object.
+
+```javascript
+new SpellTransformInanimate("Animate statues", {
+  level:2,
+  description:"Targeted statue will become a stone golem.",
+  prototype:'stone_golem',
+  msgNoTarget:"{nv:attacker:cast:true} the {i:{nm:skill}} spell, but there are no statues here.",
+})
+```
+
+Statues need to be set up for this. Specifically they need a "transform_stone_golem" function; this will be passed the cloned object. I this case it is used to make the result stone golem look like a lion. It could also be used to modify attacks, etc., but bear in mind you cannot add functions or dictionaries as they will not get saved.
+
+```javascript
+createItem("statue_lion", {
+  alias:'statue of a lion',
+  examine:'A marble statue of a lion rampant.',
+  transform_stone_golem:function(o) {
+    o.ex = 'A stone golem in the form of a lion.'
+  },
+  loc:"yard",
+})
+```
+
 
 ### On-going Spells
 
