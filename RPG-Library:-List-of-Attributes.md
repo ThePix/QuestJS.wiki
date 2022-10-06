@@ -3,7 +3,7 @@
 
 Name|Applies to|Type|Comments
 ---|---|---|---
-_STATUS_|-|-|_Attributes that are not Booleans that are likely to change during play to track the status of the character_
+_STATUS_|-|-|_Attributes that are not situation flags, but that are likely to change during play to track the status of the character_
 skillOptions|npc|array of strings|When attacking, a skill will usually be randomly selected from this list of skill names. 
 spellsLearnt|char|array of strings|When attacking, a skill will usually be randomly selected from this list of skill names. 
 activeEffects|all|array of strings|As with items, you can give the player and NPC special effects that modify incoming and outgoing attacks.
@@ -11,8 +11,9 @@ talkProhibited|all|string|A string that states why the character cannot talk (or
 manipulateProhibited|all|string|A string that states why the character cannot manipulate item (or `undefined` if she can). By default, skills cannot be used.
 castSpellProhibited|all|string|A string that states why the character cannot cast a spell (or `undefined` if she can)
 attackProhibited|all|string|A string that states why the character cannot attack (or `undefined` if she can). Does not stop spell attacks.
-_FLAGS_|-|-|_Attributes that are Booleans that are likely to change during play to track the status of the character_
 dead|npc|Boolean|True if dead.
+aggressive|npc|Boolean|
+_SITUATION FLAGS_|-|-|_Attributes that are Booleans that are likely to change during play because of effects - you should not change these directly, only throygh the "flags" attribute of an effect_
 asleep|npc|Boolean|True if asleep.
 blinded|all|Boolean|Can talk but nothing else
 stunned|all|Boolean|Cannot do anything
@@ -23,13 +24,11 @@ immobilised|all|Boolean|Cannot leave this location
 paralysed|all|Boolean|Cannot do anything
 unhanded|all|Boolean|No hands, so cannot attack, cast spells, pick stuff up, but can talk and go to other locations
 nullified|all|Boolean|Cannot cast spells
-aggressive|npc|Boolean|
+_DESCRIPTIONS_|-|-|_Attributes that are mostly strings, used to describe something or a situation; these are unlikely to change for a given NPC_
 beast|all|Boolean|Flag this as a beast.
 fey|all|Boolean|Flag this as fey, such as a pixie.
 poisonImmunity|all|Boolean|
-unillusionable|npc|Boolean|Casting unillusion has an effect on this
 noCorpse|npc|Boolean|When the thing dies, there are no remains.
-_DESCRIPTIONS_|-|-|_Attributes that are strings, used to describe something or a situation_
 ex|all|string or function|Use this for the NPCs descripotion instead of examine, to allow Quest to append tactical data. If a function, it should return the description as a string, rather than printing it itself.
 exDead|npc|string|Description to use when dead.
 exAsleep|npc|string|Description to use when asleep.
