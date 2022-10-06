@@ -28,6 +28,7 @@ An effect can get used in a number of ways; usually just one is applicable, but 
 * if it is purely combat-based you can have it react whilst there
 * you can have the world react to it
 * have it do something at the end of the turn
+* set a situation flag
 
 This example uses the first approach.
 
@@ -88,7 +89,19 @@ new Effect("On fire", {
 })
 ```
 
+This effect sets a [situation flag](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters#situation-flags) on the target. It also uses "start" and "finish" to tell the user about it.
 
+```javascript
+new Effect("Muted", {
+  flags:['mute'],
+  start:function(target) {
+    return "{nv:target:can:true} no longer talk."
+  },
+  finish:function(target) {
+    return "{nv:target:can:true} talk again."
+  },
+})
+```
 
 ### Text processor support
 
