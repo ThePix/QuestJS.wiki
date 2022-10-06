@@ -17,7 +17,7 @@ asleep|npc|Boolean|True if asleep.
 blinded|all|Boolean|Can talk but nothing else
 stunned|all|Boolean|Cannot do anything
 petrified|all|Boolean|Cannot do anything
-dumb|all|Boolean|Cannot talk or cast spells
+mute|all|Boolean|Cannot talk or cast spells
 befuddled|all|Boolean|Cannot do anything
 immobilised|all|Boolean|Cannot leave this location
 paralysed|all|Boolean|Cannot do anything
