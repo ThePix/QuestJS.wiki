@@ -27,13 +27,12 @@ nullified|all|Boolean|Cannot cast spells
 _DESCRIPTIONS_|-|-|_Attributes that are mostly strings, used to describe something or a situation; these are unlikely to change for a given NPC_
 beast|all|Boolean|Flag this as a beast.
 fey|all|Boolean|Flag this as fey, such as a pixie.
-poisonImmunity|all|Boolean|
 noCorpse|npc|Boolean|When the thing dies, there are no remains.
 ex|all|string or function|Use this for the NPCs descripotion instead of examine, to allow Quest to append tactical data. If a function, it should return the description as a string, rather than printing it itself.
 exDead|npc|string|Description to use when dead.
 exAsleep|npc|string|Description to use when asleep.
 msgDeath|npc|string|Used when the thing dies.
-msgPoisonImmunity|all|string|Used when a poisoned weapon is used and the poison is ignored.
+msgPoisonImmunity|all|string|Used when a poisoned weapon is used and the poison is ignored. If a character has this attribute, it is taken as being immune to poison.
 allegiance|all|string|Defaults to "foe". Set to "friend" to have the NPC fight with the player. You could potentially split enemies into different teams too.
 element|npc|string|You can give an element, such as fire or earth, to an NPC.
 _COMBAT STATS_|-|-|_Basic stats used in combat_
