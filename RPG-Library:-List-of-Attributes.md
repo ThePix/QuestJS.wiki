@@ -7,10 +7,6 @@ _STATUS_|-|-|_Attributes that are not situation flags, but that are likely to ch
 skillOptions|npc|array of strings|When attacking, a skill will usually be randomly selected from this list of skill names. 
 spellsLearnt|char|array of strings|When attacking, a skill will usually be randomly selected from this list of skill names. 
 activeEffects|all|array of strings|As with items, you can give the player and NPC special effects that modify incoming and outgoing attacks.
-talkProhibited|all|string|A string that states why the character cannot talk (or `undefined` if she can). By default, spells cannot be cast.
-manipulateProhibited|all|string|A string that states why the character cannot manipulate item (or `undefined` if she can). By default, skills cannot be used.
-castSpellProhibited|all|string|A string that states why the character cannot cast a spell (or `undefined` if she can)
-attackProhibited|all|string|A string that states why the character cannot attack (or `undefined` if she can). Does not stop spell attacks.
 dead|npc|Boolean|True if dead.
 aggressive|npc|Boolean|
 _SITUATION FLAGS_|-|-|_Attributes that are Booleans that are likely to change during play because of effects - you should not change these directly, only throygh the "flags" attribute of an effect_
