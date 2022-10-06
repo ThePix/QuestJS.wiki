@@ -180,43 +180,46 @@ Note that you can check the "searched" attribute of an NPC to see if he has alre
 
 
 
-### Character state
+### Situation flags
 
-To allow spells, etc. to affect a character in various ways, the system has various state flags, such as _dead_ and _blinded_. These are all `undefined` by default. The built-in states are (in the "nullified" state, no spell can be cast):
+To allow spells, etc. to affect a character in various ways, the system has various situation flags, such as _stunned_ and _blinded_. These are all `undefined` or `false` by default on a character.
 
+These situation flags are used by effects, and you might wonder why not just use effects? The advantage of doing it this way is that the library does not need to know all the effects; it can decide if the character can cast a spell based on the state flags, while the author can invent any new effects she likes and both just need to interact with the flags and not worry about the other. It also allows for a character to be affected by multiple effects. Note however that you should not set these except through the "flags" attributes of an effect, as they are likely to be turned off at the end of each turn.
+
+The built-in states are (in the "nullified" state, no spell can be cast):
+
+```javascript
+'dead', 'blinded', 'stunned', 'petrified', 'asleep', 'mute', 'befuddled', 'immobilised', 'paralysed', 'unhanded', 'nullified'
 ```
-'dead', 'blinded', 'stunned', 'petrified', 'asleep', 'dumb', 'befuddled', 'immobilised', 'paralysed', 'unhanded', 'nullified'
-```
 
-You can add your own simply by appending to `rpg.situations` in `settings.setup`.
+You can add your own simply by appending to `rpg.situations` in `settings.setup`. And by the way, some games really do use "wet" as a status effect!
 
-```
+```javascript
 rpg.situations.push('wet')
 ```
 
 There is also a list of activities that determine what the character can do when in a certain state ("breath" is using a breath attack, like a dragon).
 
-```
+```javascript
 'posture', 'move', 'manipulate', 'talk', 'castSpell', 'castSpellSelf', 'castSpellMind', 'weapon', 'natural', 'breath'
 ```
 
 Again, you can add your own, but it is a bit more complicated as you need to add a dictionary, not just a name. The dictionary needs to flag each situation where the situation is allowed.
 
-```
+```javascript
 rpg.activities.push({name:'remember', allow_immobilised:true, allow_dumb:true, allow_unhanded:true})
 ```
 
 Going back to our "wet" situation, we will need to update the existing activities. We might decide you can still move to another location when wet.
 
-```
+```javascript
 rpg.activities.find(el => el.name === 'move').allow_wet = true
 ```
 
 Actually, you might decide you can do all the activities when wet except one.
 
-```
+```javascript
 for (const act of rpg.activities) act.allow_wet = true
 rpg.activities.find(el => el.name === 'breath').allow_wet = undefined
 ```
 
-These state flags can be used by effects, and you might wonder why not just use effects? The advantage of doing it this way is that the library does not need to know all the effects; it can decide if the character can cast a spell based on the state flags, while the author can invent any new effects she likes and both just need to interact with the flags and not worry about the other.
