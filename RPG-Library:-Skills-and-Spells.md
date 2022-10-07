@@ -83,6 +83,31 @@ new Skill("Defensive attack", {
 })
 ```
 
+This assumes the skill is only to be used by the player. If it is only to be used by NPCs it should not print a message in "testUseable" if the NPC tries to use it. If a skill can be used by either the player or an NPC, it needs to test for that to decide if a message is needed. This example shows how to do that.
+
+```javascript
+new WeaponAttack("Sweeping attack", {
+  level:1,
+  description:"You attack you foe with a flourish that may do minor damage to the others who assail you.",
+  tactical:"Attack one foe as normal. In addition, attack any other foe -2; on a success do 4 damage.", 
+  getSecondaryTargets:rpg.getFoesBut,
+  testUseable:function(char) {
+    if (!char.equipped.weaponType === 'blade') {
+      if (char === player) msg("This skill is only useable with a bladed weapon.")
+      return false
+    }
+    return rpg.defaultSkillTestUseable(char)
+  },
+  modifyOutgoingAttack:function(attack) {
+    if (options.secondary) {
+      attack.damageNumber = 0
+      attack.damageBonus = 4
+    }
+    attack.offensiveBonus -= 2
+  },
+})
+```
+
 ### Attack Spells
 
 Attack spells - spells that just do damage - are essentially like skills, except that there is no weapon.
