@@ -183,7 +183,27 @@ In the first place, this uses the _test function to decide if the regular expres
 
 You can give a command an array of regular expressions that it must _not_ match.
 
-The only use-case I have so far is with GIVE where we want to match GIVE MAN BOOTS, but not GIVE BOOTS TO MAN (which is handled by the GIVE TO command).
+This can be helpful if you have two similar commands. One example is with GIVE where we want to match GIVE MAN BOOTS, but not GIVE BOOTS TO MAN (which is handled by the GIVE TO command).
+
+Another is for casting spells, where you want CAST STONESKIN and CAST STONESKIN ON ME to be handled by one command, but CAST ICE SHARD AT ORC to be handled with another. The issue is that CAST STONESKIN ON ME is going to be matched by both, and the latter will win as it matches an item. the solution is to giv
+
+```javascript
+commands.push(new Cmd('CastSpell', {
+  regexes:[
+    /^(?:cast|invoke) (.+)$/,
+    /^(?:cast|invoke) (.+) on (?:me|self)$/,
+  ],
+...
+
+
+commands.push(new Cmd('CastSpellAt', {
+  antiRegexes:[
+    /^(?:cast|invoke) (.+) on (?:me|self)$/,
+  ],
+  regex:/^(?:cast|invoke) (.+) (?:at|on) (.+)$/,
+...
+```
+
 
 
 ### lang.regex
