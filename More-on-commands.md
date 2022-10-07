@@ -1,14 +1,18 @@
 There are a lot of options available to you when you create a command - so many that it may be over-whelming at first. This page presents some of the more obscure points.
 
 
-### The PARSER command
+#### The PARSER command
 
 In "dev" mode, you can use the PARSER command to see debugging information from the parser. This is useful if the parser is getting the wrong command or wrong item. You can check if it thinks your command is a match at all, and then see how it scores.
 
+
+### Matching
+
+#### The "score" attribute
+
 There are various ways to point the parser to a command or item, but an easy one is to give the command a "score" attribute, or the item a "parserPriority" attribute, both of which should be a number. The higher the number, the more the parser will tend to pick that one. Or set it to a negative number to discourage the parser from picking it.
 
-
-### Regular Expressions
+#### Regular Expressions
 
 Quest uses regular expressions to match input to commands, and then fragments of the text to match items. It is a big subject, discussed [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
 
@@ -33,25 +37,49 @@ commands.unshift(new Cmd('SliceCarrot', {
 }))
 ```
 
+#### Anti-regexes
 
-### Aborting a concatenated command
+You can give a command an array of regular expressions that it must _not_ match.
 
-QuestJS allows the user to put in several commands at once, like this:
+This can be helpful if you have two similar commands. One example is with GIVE where we want to match GIVE MAN BOOTS, but not GIVE BOOTS TO MAN (which is handled by the GIVE TO command).
 
-> get book, then read it.e.drop book
+Another is for casting spells, where you want CAST STONESKIN and CAST STONESKIN ON ME to be handled by one command, but CAST ICE SHARD AT ORC to be handled with another. The issue is that CAST STONESKIN ON ME is going to be matched by both, and the latter will win as it matches an item. the solution is to giv
 
-Sometimes it is a good idea to interrupt that. Suppose reading the book inadvertently summons a demon? It is just possible the user will want to think again. Just add this line:
+```javascript
+commands.push(new Cmd('CastSpell', {
+  regexes:[
+    /^(?:cast|invoke) (.+)$/,
+    /^(?:cast|invoke) (.+) on (?:me|self)$/,
+  ],
+...
 
+
+commands.push(new Cmd('CastSpellAt', {
+  antiRegexes:[
+    /^(?:cast|invoke) (.+) on (?:me|self)$/,
+  ],
+  regex:/^(?:cast|invoke) (.+) (?:at|on) (.+)$/,
+...
 ```
-parser.abort()
+
+#### lang.regex
+
+The language file, lang-en.js, contains a dictionary, lang.regex, where the regular expressions for all the built-in commands are stored. This allows other language files to use the same commands.
+
+You can add your own entries:
+
+```javascript
+lang.regex.Attack = /^(?:attack|att) (.+)$/
+lang.regex.Search = /^(?:search) (.+)$/
 ```
 
-The user will see a message saying which commands were skipped (so you might want to consider where you put the above line; I suggest it go after the message about the ravenous demon.
-
-I appreciate this will require some careful forethought by the author; I am not entirely convinced anyone will actually think to use it, but the option is there.
+This is probably only useful for libraries that might one day get translated, but is worth including in case anyone is wondering why the built-in commands have no regex entries.
 
 
-### Allowing for multiple items in a command
+
+### Items
+
+#### Allowing for multiple items in a command
 
 If the player does GET ALL, the response for each individual pick-up needs to make clear what item is being processed. There are broadly two approaches; either given a long phrase that must it clear, such as "You pick up the book." or prefix a short phrase, such as "Book: Taken." Quest 6 tends to do the former, while Quest 5 generally the latter.
 
@@ -61,8 +89,82 @@ If you want to use the latter, then the `multi` text processor directive should 
 lang.take_successful = "{multi}Taken."
 ```
 
+#### Count
 
-### Custom parser types
+Quest will track how often that command is used on an item - as long as the command uses the default "script". The count is only incremented if the function returns `true` (or `world.SUCCESS_NO_TURNSCRIPTS`).
+
+The count will be added as an attribute with the standard name with "_count" added. For the EXAMINE command, the count is stored in "examine_count".
+
+Note that the attribute is only added when used, so is initially `undefined`. If the command is used, but the function returns false because it fails, the value will be zero. The attribute will be set to zero, if necessary, before the function is called, but the value is not incremented until after.
+
+Here is an example function for "talkto". The default "talkto" for NPCs checks if the player and the NPC can talk before this is called. Let us suppose we have a rabbit. The player tries to talk to the rabbit, and count will be set to zero. However, it fails because rabbits cannot talk, so the count is not incremented. But then the player casts a spell allowing talking, and again tries to talk to the rabbit. The "talkto" function notes that that is allowed, so calls the "talk" function on the rabbit seen below. At this point count is zero, so the conversation happens. Then "talkto" returns true
+
+```javascript
+  talk:function() {
+    log(this.talkto_count)
+    switch (this.talkto_count) {
+      case 0 : 
+        msg("You say 'Hello,' to the rabbit, 'how is it going?'");
+        msg("The rabbit looks at you. 'Need carrots.' It looks plaintively at it round tummy. 'Fading away bunny!");
+        break;
+      default: msg("You wonder what you can talk to the rabbit about."); break;
+    }
+    return true
+  },  
+```
+
+If you want to check if something has been examined, you can use the fact that JavaScript considers both `undefined` and zero to be `false`. In this example, the code block will be executed if the rabbit has been examined (the count is 1 or more); it will not otherwise (the count is zero or undefined).
+
+```javascript
+  if (w.rabbit.examine_count) {
+    //...
+```
+
+#### Extended Scope
+
+At the start of each turn, Quest will determine what is in scope - anything the player can see or reach, plus the current room. When a command is checked, Quest will use this reduced list of items to check against. Occasionally you want to look further afield. To tell Quest to do that, set "extendedScope" to `true`.
+
+For example, the MAKE command requires the user to reference an item that does not exist yet. If the user types MAKE HAT, then presumably the hat is not present. We need to tell Quest to look outside the normal scope when searching for this object.
+
+```javascript
+  new Cmd('Make', {
+    objects:[
+      {scope:parser.isUnconstructed, extendedScope:true},
+    ],
+    script:function(objects) {
+      const obj = objects[0][0]
+      return obj.build({char:player, item:obj}) ? world.SUCCESS : world.FAILED
+    },
+  }),
+```
+
+#### The "matchItems" function
+
+In a sense this function is the heart of the parser - when the player enters a command, the parser goes through every command and runs this function, allowing the command itself to decide how good a match it is to the text. The command that gives the highest score is selected. As part of the process, it will also attempt to match objects to the command (if there is a decent match; otherwise it will not bother).
+
+This function is automatically added to all your commands, but it is just possible you will want to write your own. As an example, the GIVE command uses this to allow GIVE MAN BOOTS.
+
+The function is passed the normalised string as a parameter, but is also passed the text the user types as a second parameter in case you ever want to use that.
+
+It creates a dictionary attribute for the command called "tmp" that will exist only for the this turn. This will hold the results of the matching process.
+
+* objectTexts - the matched object names from the player input
+* objects - the matched objects (lists of lists ready to be disambiguated)
+* score - a rating of how good the match is
+* error - a string to report why it failed, if it did!
+
+The objects will be an array for each object role (so PUT HAT IN BOX is two), of arrays for each object listed (so GET HAT, TEAPOT AND GUN is three), of possible object matches (so GET HAT is four if there are four hats in the room). After disambiguation, the lowest level will be resolved into a single object, but the "matchItems" function can rely on that happening elsewhere.
+
+The score is a rating for how well this command matches, based on the score attribute of the command itself (defaults to 10); if zero or less, this is an error.
+
+If this does give an error, it is only reported if no command is a success
+
+In the first place, this uses the _test function to decide if the regular expressions match. If not, it sets the score to -100 and gives up.
+
+
+### Other Notes
+
+#### Custom parser types
 
 The parser is built around matching commands, and then matching items within the commands. What if you want your command to match something other than items?
 
@@ -103,125 +205,26 @@ parser.specialText.adverb = {
 }
 ```
 
-
-### Count
-
-Quest will track how often that command is used on an item - as long as the command uses the default "script". The count is only incremented if the function returns `true` (or `world.SUCCESS_NO_TURNSCRIPTS`).
-
-The count will be added as an attribute with the standard name with "_count" added. For the EXAMINE command, the count is stored in "examine_count".
-
-Note that the attribute is only added when used, so is initially `undefined`. If the command is used, but the function returns false because it fails, the value will be zero. The attribute will be set to zero, if necessary, before the function is called, but the value is not incremented until after.
-
-Here is an example function for "talkto". The default "talkto" for NPCs checks if the player and the NPC can talk before this is called. Let us suppose we have a rabbit. The player tries to talk to the rabbit, and count will be set to zero. However, it fails because rabbits cannot talk, so the count is not incremented. But then the player casts a spell allowing talking, and again tries to talk to the rabbit. The "talkto" function notes that that is allowed, so calls the "talk" function on the rabbit seen below. At this point count is zero, so the conversation happens. Then "talkto" returns true
-
-```javascript
-  talk:function() {
-    log(this.talkto_count)
-    switch (this.talkto_count) {
-      case 0 : 
-        msg("You say 'Hello,' to the rabbit, 'how is it going?'");
-        msg("The rabbit looks at you. 'Need carrots.' It looks plaintively at it round tummy. 'Fading away bunny!");
-        break;
-      default: msg("You wonder what you can talk to the rabbit about."); break;
-    }
-    return true
-  },  
-```
-
-If you want to check if something has been examined, you can use the fact that JavaScript considers both `undefined` and zero to be `false`. In this example, the code block will be executed if the rabbit has been examined (the count is 1 or more); it will not otherwise (the count is zero or undefined).
-
-```javascript
-  if (w.rabbit.examine_count) {
-    //...
-```
-
-
-### Extended Scope
-
-At the start of each turn, Quest will determine what is in scope - anything the player can see or reach, plus the current room. When a command is checked, Quest will use this reduced list of items to check against. Occasionally you want to look further afield. To tell Quest to do that, set "extendedScope" to `true`.
-
-For example, the MAKE command requires the user to reference an item that does not exist yet. If the user types MAKE HAT, then presumably the hat is not present. We need to tell Quest to look outside the normal scope when searching for this object.
-
-```javascript
-  new Cmd('Make', {
-    objects:[
-      {scope:parser.isUnconstructed, extendedScope:true},
-    ],
-    script:function(objects) {
-      const obj = objects[0][0]
-      return obj.build({char:player, item:obj}) ? world.SUCCESS : world.FAILED
-    },
-  }),
-```
-
-
-### The "matchItems" function
-
-In a sense this function is the heart of the parser - when the player enters a command, the parser goes through every command and runs this function, allowing the command itself to decide how good a match it is to the text. The command that gives the highest score is selected. As part of the process, it will also attempt to match objects to the command (if there is a decent match; otherwise it will not bother).
-
-This function is automatically added to all your commands, but it is just possible you will want to write your own. As an example, the GIVE command uses this to allow GIVE MAN BOOTS.
-
-The function is passed the normalised string as a parameter, but is also passed the text the user types as a second parameter in case you ever want to use that.
-
-It creates a dictionary attribute for the command called "tmp" that will exist only for the this turn. This will hold the results of the matching process.
-
-* objectTexts - the matched object names from the player input
-* objects - the matched objects (lists of lists ready to be disambiguated)
-* score - a rating of how good the match is
-* error - a string to report why it failed, if it did!
-
-The objects will be an array for each object role (so PUT HAT IN BOX is two), of arrays for each object listed (so GET HAT, TEAPOT AND GUN is three), of possible object matches (so GET HAT is four if there are four hats in the room). After disambiguation, the lowest level will be resolved into a single object, but the "matchItems" function can rely on that happening elsewhere.
-
-The score is a rating for how well this command matches, based on the score attribute of the command itself (defaults to 10); if zero or less, this is an error.
-
-If this does give an error, it is only reported if no command is a success
-
-In the first place, this uses the _test function to decide if the regular expressions match. If not, it sets the score to -100 and gives up.
-
-
-### Anti-regexes
-
-You can give a command an array of regular expressions that it must _not_ match.
-
-This can be helpful if you have two similar commands. One example is with GIVE where we want to match GIVE MAN BOOTS, but not GIVE BOOTS TO MAN (which is handled by the GIVE TO command).
-
-Another is for casting spells, where you want CAST STONESKIN and CAST STONESKIN ON ME to be handled by one command, but CAST ICE SHARD AT ORC to be handled with another. The issue is that CAST STONESKIN ON ME is going to be matched by both, and the latter will win as it matches an item. the solution is to giv
-
-```javascript
-commands.push(new Cmd('CastSpell', {
-  regexes:[
-    /^(?:cast|invoke) (.+)$/,
-    /^(?:cast|invoke) (.+) on (?:me|self)$/,
-  ],
-...
-
-
-commands.push(new Cmd('CastSpellAt', {
-  antiRegexes:[
-    /^(?:cast|invoke) (.+) on (?:me|self)$/,
-  ],
-  regex:/^(?:cast|invoke) (.+) (?:at|on) (.+)$/,
-...
-```
-
-
-
-### lang.regex
-
-The language file, lang-en.js, contains a dictionary, lang.regex, where the regular expressions for all the built-in commands are stored. This allows other language files to use the same commands.
-
-You can add your own entries:
-
-```javascript
-lang.regex.Attack = /^(?:attack|att) (.+)$/
-lang.regex.Search = /^(?:search) (.+)$/
-```
-
-This is probably only useful for libraries that might one day get translated, but is worth including in case anyone is wondering why the built-in commands have no regex entries.
-
-
-### `verbify`
+#### `verbify`
 
 You can use the `verbify` function to convert a command name to its attribute; this will ensure consistency.
 
 It converts to lower case and strip out all non-alphanumeric characters.
+
+
+
+#### Aborting a concatenated command
+
+QuestJS allows the user to put in several commands at once, like this:
+
+> get book, then read it.e.drop book
+
+Sometimes it is a good idea to interrupt that. Suppose reading the book inadvertently summons a demon? It is just possible the user will want to think again. Just add this line:
+
+```
+parser.abort()
+```
+
+The user will see a message saying which commands were skipped (so you might want to consider where you put the above line; I suggest it go after the message about the ravenous demon.
+
+I appreciate this will require some careful forethought by the author; I am not entirely convinced anyone will actually think to use it, but the option is there.
