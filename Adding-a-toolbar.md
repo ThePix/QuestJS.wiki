@@ -3,8 +3,8 @@ A toolbar is a strip across the top of the page. It could be used to note the ga
 To add a toolbar, just add a `settings.toolbar` entry to your settings.js file. This should be an array, containing three elements, defining what will be to the left, in the middle and to the right, in that order.
 
 ```
-settings.toolbar = {
-  {content:function() { return 'Hitpoints: ' + game.player.hitpoints }},
+settings.toolbar = [
+  {content:function() { return 'Hitpoints: ' + player.hitpoints }},
   {room: true},
   {buttons:[
       { title: "Undo", icon: "fa-undo", cmd: "undo" },
@@ -12,7 +12,7 @@ settings.toolbar = {
       { title: "Save/Load", icon: "fa-save", cmd: "saveload" },
       { title: "About", icon: "fa-info-circle", cmd: "about" },
   ]},
-}
+]
 ```
 
 Each element in the list is a dictionary, which should have just one key-value pair in it.
