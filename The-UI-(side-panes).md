@@ -182,6 +182,8 @@ The first is just the string "health", so Quest will show this as "health, using
 
 The third option is to use the text processor to insert the value into a string. The example above will give the same result as the function.
 
+#### More complicated with functions
+
 Although this is more complicated than the Quest 5 version, it is far more flexible, and if you want to do something that is not just a simple number it will be more straightforward. For example, you might want to report the player status as a phrase, without a label. Just return the value in a single table cell set to span two columns.
 
 ```javascript
@@ -218,7 +220,6 @@ settings.status = [
 ]
 ```
 
-
 This example adds a dollar sign before and a "k" after the value.
 
 ```javascript
@@ -234,6 +235,16 @@ Or better, use the `displayMoney` function.
 
 _Note:_ The outout from the function does not use the text processor (but you could use `processText` in the function).
 
+
+#### More complicated wit the text processor
+
+While functions give ultimate control, there is a lot that can be done with the text processor/
+
+```javascript
+  "<td>Weapon:</td><td>{showOrNot:player:none:getEquippedWeapon:listAlias}</td>",
+  "<td>Element:</td><td>{ifExists:player:attunedElement:{cap:{show:player:attunedElement}}:none}</td>",
+  "<td>Target:</td><td>{ifExists:player:target:{cap:{show:player:target:listAlias}}:none}</td>",
+```
 
 ### Further UI Options
 
