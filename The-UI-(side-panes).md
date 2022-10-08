@@ -155,14 +155,16 @@ See [here](https://github.com/ThePix/QuestJS/wiki/Custom-Templates#update-an-exi
 
 ### Status Attributes
 
-Adding status attributes is quite unlike Quest 5. Rather than flag an attribute of the game or player as a status attribute, we set up an array of functions; each function can display anything from the game.
+Adding status attributes is quite unlike Quest 5. Rather than flag an attribute of the game or player as a status attribute, we set up an array of attributes. 
 
 ```javascript
 settings.statusPane = "Status"
 settings.statusWidthLeft = 120
 settings.statusWidthRight = 40
 settings.status = [
-  function() { return "<td>Health points:</td><td>" + player.hitpoints + "</td>"; },
+  "health",
+  function() { return "<td>Health points:</td><td>" + player.hitpoints + "</td>" },
+  "<td>Health points:</td><td>{show:player:hitpoints}</td>",
 ]
 ```
 
@@ -170,11 +172,15 @@ The `settings.statusPane` value sets the name of the status pane; if set to `fal
 
 The status values will be set out in a table to keep values neatly aligned, use `settings.statusWidthLeft` and `settings.statusWidthRight` to adjust the column widths. Unless you have changed the width of the side pane, these should add up to 160.
 
-The `settings.status` value is an array of functions, where each function should return an HTML string defining two TD elements, the name and the value (this will get inserted into a TR, so the `<tr>` tags should not be included). The HTML, then, might look like this:
+The `settings.status` value is an array. Each element in the array will display one attribute, and you can do it using an attribute name, a function or the text processor. This example above illustrates all three.
+
+The first is just the string "health", so Quest will show this as "health, using the player's "health" attribute. The second is a function; this should return an HTML string defining two TD elements, the name and the value (this will get inserted into a TR, so the `<tr>` tags should not be included). The HTML, then, might look like this:
 
 ```javascript
 <td>Health points:</td><td>14</td>
 ```
+
+The third option is to use the text processor to insert the value into a string. The example above will give the same result as the function.
 
 Although this is more complicated than the Quest 5 version, it is far more flexible, and if you want to do something that is not just a simple number it will be more straightforward. For example, you might want to report the player status as a phrase, without a label. Just return the value in a single table cell set to span two columns.
 
@@ -226,7 +232,7 @@ Or better, use the `displayMoney` function.
 ```
 
 
-_Note:_ The status pane does not use the text processor
+_Note:_ The outout from the function does not use the text processor (but you could use `processText` in the function).
 
 
 ### Further UI Options
