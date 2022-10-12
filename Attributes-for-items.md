@@ -183,6 +183,16 @@ Stores the previous location for the player and NPCs (as long as they are moved 
 This could be useful for a lift system. When the player enters the lift, you want to know what floor she is currently on, which you can get from what the `previousLoc` value. If the game starts in the lift, you might want to set `previousLoc` to "lobby", say, to have the lift start the game on that floor.
 
 
+### Fake locations
+
+Just occasionally you might want to move an item to a fake location. Locations are just stored as strings, so you should be able to just set that to a location that does not exist, right? No! QuestJS will assume that is a bug, and will complain.
+
+What you need to do is tell Quest about these fake places in advance. In the settings.js file, have something like this:
+
+```javascript
+settings.placeholderLocations.push('my fake location')
+```
+
 # Other
 
 ### `scenery`
