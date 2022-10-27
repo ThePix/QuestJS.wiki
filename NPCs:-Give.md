@@ -18,7 +18,7 @@ Here is an example for a carrot-obsessed rabbit called Lara. She will grudgingly
       item:w.knife, 
       script:function(p) { 
         msg("'A knife?' says Lara. 'I guess I could use that... for something?'")
-        w.knife.loc = p.npc.name
+        w.knife.moveToFrom(p, 'Lara', player)
       }
     },
     {
@@ -27,6 +27,8 @@ Here is an example for a carrot-obsessed rabbit called Lara. She will grudgingly
       },
       script:function(options) { 
         msg("'A carrot!' says Lara with delight, before stuffing it in her mouth. 'So, do you have any more?'")
+        // move first to ensure reactions like afterMove will run
+        w.knife.moveToFrom(p, 'Lara', player)
         delete options.item.loc
       }
     },
@@ -37,7 +39,7 @@ Here is an example for a carrot-obsessed rabbit called Lara. She will grudgingly
   ],
 ```
 
-Note the last entry, which has no test, so catches everything else. The item is not transferred to Lara, so no script used. It is flagged as a faoiled command.
+Note the last entry, which has no test, so catches everything else. The item is not transferred to Lara, so no script used. It is flagged as a failed command.
 
 The second example is for a character who will accept anything, but has a special response for the book.
 
@@ -47,7 +49,7 @@ The second example is for a character who will accept anything, but has a specia
       item:w.book, 
       script:function(p) { 
         msg("'Oh!' says Kyle. 'Is this a book?'")
-        w.book.loc = p.npc.name
+        p.item.moveToFrom(p, 'Kyle', player)
         return true
       }
     },
@@ -55,7 +57,7 @@ The second example is for a character who will accept anything, but has a specia
       test:function() { return true },
       script:function(p) { 
         msg("{multi}Done.", p)
-        p.item.loc = p.npc.name
+        p.item.moveToFrom(p, 'Kyle', player)
         return true
       }
     },
