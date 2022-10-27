@@ -8,7 +8,7 @@ This is handled by two attributes, "receiveItems" and "receiveItemsFailMsg". The
 
 The array, "receiveItems", is made up of dictionaries, each containing an "item" attribute that is a specific item or a "test" that is a function (or both). This entry will be used if the item matches or the test returns true (or both, if both are present). If there is a match, the function, "script" is run, and the search terminates. It will be passed a dictionary with attributes "item" and "npc".
 
-You can have is print a message as well as or instead of running a script using the "msg" attribute, but usually the script is required as you need some code to handle transferring the item.
+You can have is print a message as well as or instead of running a script using the "msg" attribute, but usually the script is required as you need some code to handle transferring the item. The best way to do the transfer is with `util.giveItem`, which should be passed the parameters and will just sort it out for you.
 
 Here is an example for a carrot-obsessed rabbit called Lara. She will grudgingly accept the knife, but rejects anything else that is not a carrot. Note that carrots are clones, so we check the name starts with "carrot" in the second entry.
 
@@ -18,7 +18,7 @@ Here is an example for a carrot-obsessed rabbit called Lara. She will grudgingly
       item:w.knife, 
       script:function(p) { 
         msg("'A knife?' says Lara. 'I guess I could use that... for something?'")
-        w.knife.moveToFrom(p, 'Lara', player)
+        util.giveItem(p)
       }
     },
     {
@@ -27,8 +27,8 @@ Here is an example for a carrot-obsessed rabbit called Lara. She will grudgingly
       },
       script:function(options) { 
         msg("'A carrot!' says Lara with delight, before stuffing it in her mouth. 'So, do you have any more?'")
-        // move first to ensure reactions like afterMove will run
-        w.knife.moveToFrom(p, 'Lara', player)
+        // move first to ensure reactions like afterMove will run, then delete as it gets eaten
+        util.giveItem(p)
         delete options.item.loc
       }
     },
@@ -49,7 +49,7 @@ The second example is for a character who will accept anything, but has a specia
       item:w.book, 
       script:function(p) { 
         msg("'Oh!' says Kyle. 'Is this a book?'")
-        p.item.moveToFrom(p, 'Kyle', player)
+        util.giveItem(p)
         return true
       }
     },
@@ -57,7 +57,7 @@ The second example is for a character who will accept anything, but has a specia
       test:function() { return true },
       script:function(p) { 
         msg("{multi}Done.", p)
-        p.item.moveToFrom(p, 'Kyle', player)
+        util.giveItem(p)
         return true
       }
     },
