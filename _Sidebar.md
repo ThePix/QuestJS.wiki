@@ -143,7 +143,7 @@
 # Role-playing Games
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction)
-* [Getting started](https://github.com/ThePix/QuestJS/wiki/RPG:-Getting-started)
+* [Getting started](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Getting-started)
 * [Items](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items)
 * [Characters (and Monsters!)](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters)
 * [Attributes for characters](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-List-of-Attributes)
@@ -152,6 +152,7 @@
 * [Limiting Magic](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Limiting-Magic)
 * [Effects](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects)
 * [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object)
+* [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Quests)
 * [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface)
 
 # Web Basics
@@ -173,7 +174,6 @@
 * [Phone a Friend](https://github.com/ThePix/QuestJS/wiki/Phone-A-Friend)
 * [Display verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
 * [Change listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
-* [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/Quests-for-Quest)
 * [Handling regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions)
 * [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
 * [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
