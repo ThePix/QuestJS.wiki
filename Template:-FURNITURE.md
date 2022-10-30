@@ -1,4 +1,4 @@
-Furniture is anything the player can sit, lie (generally refered to as "recline") or stand on.
+Furniture is anything the player can sit, lie (generally referred to as "recline") or stand on.
 
 The template need to be sent a dictionary, with one or more of "sit", "recline", "stand". This example allows the player (or any NPCs) to sit on it or lie on it.
 
@@ -6,13 +6,7 @@ The template need to be sent a dictionary, with one or more of "sit", "recline",
 createItem("settee", FURNITURE({sit:true, recline:true}), {
   loc:"dining_room",
   examine:"A comfy-looking settee.",
-  onSit:function(char) {
-    msg("The settee makes a strange noise when " + nounVerb(char, "sit") + " on it.");
-  },
-  onRecline:function(char) {
-    msg("The settee makes a strange noise when " + nounVerb(char, "lie") + " on it.");
-  },
-});
+})
 ```
 
 By default, USE with furniture defaults to reclining, then sitting if available. Use "useCmd" to modify; for example we might want our settee to default to sitting:
@@ -28,8 +22,24 @@ Furniture does not record who is on it; it is done with the characters. The char
 
 ### Restrictions and reactions
 
-Before furniture is used, its "testPostureOn" will be called; if successful "afterPostureOn" is called. More [here](https://github.com/ThePix/QuestJS/wiki/Restrictions,-Messages-and-Reactions#restrictions-when-an-item-is-manipulated).
+Before furniture is used, its "testPostureOn" will be called; if successful "afterPostureOn" is called. This settee will give a comment if the player (or other character) sits or lies on it.
 
+```javascript
+createItem("settee", FURNITURE({sit:true, recline:true}), {
+  loc:"dining_room",
+  examine:"A comfy-looking settee.",
+  afterPostureOn:function(options) {
+    if (options.posture === "sitting") {
+      msg("The chair makes a strange noise when {nv:char:sit} on it.", options)
+    }
+    else {
+      msg("The settee makes a strange noise when {nv:char:lie} on it.", options)
+    }
+  },
+});
+```
+
+More [here](https://github.com/ThePix/QuestJS/wiki/Restrictions,-Messages-and-Reactions#restrictions-when-an-item-is-manipulated).
 
 ### Other postures
 
