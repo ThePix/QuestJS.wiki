@@ -150,6 +150,35 @@ lang.exit_list.push({
 })
 ```
 
+### Look directions
+
+
+If you want the player to be able to look through an exit, use a look direction. There are four ways to do this - setting an attribute on the room or the exit, which can either be a string or a function.
+
+```javascript
+createRoom("lounge", {
+  desc:'A smelly room.',
+  east:new Exit('kitchen'),
+  west:new Link("dining_room"),
+  south:new Exit("conservatory", {look:'Though the dooyway to the south you see the conservatory.'}),
+  look_north:function() {
+    msg("You look north, imagining another exit that way, a portal out of this mad house.")
+    return true
+  },
+  look_east:'Though the doorway to the east, you can see the kitchen. is there something on the table?',
+})
+```
+
+_Function or string attribute on the exit:_ Give your exit an attribute, "look", as you see for south in the example above. For simple exits the is the best way in my opinion because it keeps everything for the exit with the exit. However, exit attributes are not saved; if you are using a string attribute it must not change during the game.
+
+_Function attribute on the room:_ Give your room an attribute, "look_[direction]", as you see for north in the example above. If this is a function, Quest will give you full control - and responsibility. If the uses types LOOK NORTH, and there is a "look_north" function, the function will run whether the exit is visible or not or even if there is no exit. It should return `true` if successful, and `false` otherwise, and should give the player a message either way.
+
+_String attribute on the room:_ If it is a string, like "look_east" in the example, Quest will display it only if the exit exists, is visible and is unlocked (but if there is a door, it will not check the door is open). If you want the text to change as the game progresses, using this attribute is one way to do it  - though using a function might be a better way.
+
+Functions are passed a dictionary with "dir" set to the direction, "exit" set to the exit object and (except for functions on the room) "dest" set to the destination location. Strings can use these as [text processor parameters](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
+
+
+
 ### `lightSource()`
 
 A function, defaults to LIGHT_FULL for rooms and LIGHT_NONE for items.
