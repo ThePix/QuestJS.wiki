@@ -152,7 +152,6 @@ lang.exit_list.push({
 
 ### Look directions
 
-
 If you want the player to be able to look through an exit, use a look direction. There are four ways to do this - setting an attribute on the room or the exit, which can either be a string or a function.
 
 ```javascript
@@ -177,6 +176,11 @@ _String attribute on the room:_ If it is a string, like "look_east" in the examp
 
 Functions are passed a dictionary with "dir" set to the direction, "exit" set to the exit object and (except for functions on the room) "dest" set to the destination location. Strings can use these as [text processor parameters](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
+If the player looks in a direction where there is an exit, but you have provided no look text, the default message is "You look west; definitely an exit that way." You may prefer to have it default to at least telling the user what room is that direction. You can do that by changing the language text. Do this either in code.js, or inside your "settings.setup" function in the settings.js file. 
+
+```javascript
+  lang.default_look_exit = "{nv:char:look:true} {show:dir}, and can see {nm:dest:the}."
+```
 
 
 ### `lightSource()`
