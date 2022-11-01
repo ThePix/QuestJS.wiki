@@ -1,4 +1,4 @@
-There may be times you want to use a built-in command, but in a different way. One approach is to just create a new one, and add it to the start of the commands list, using `shift`. As long as the regular expression is the same, all should be good.
+There may be times you want to use a built-in command, but in a different way. One approach is to just create a new one, and give it a high "score" value so it takes priority. As long as the regular expression is the same, all should be good.
 
 This page, however, is about tweaking existing commands. It is currently a work in progress; I will add to it as new examples occur to me.
 
