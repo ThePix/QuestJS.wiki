@@ -41,7 +41,7 @@ Returns a random number based on the standard RPG dice notation. For example "2d
 
 If you want to do a range of numbers that do not start from zero, add or subtract the result. For example, if you want to roll from -1 to 1, do "d3-2".
 
-Pass true as a second parameter and instead of a random result, it will give you the average expected value.
+Pass true as a second parameter and instead of a random result, it will give you the average expected value. This can be useful if you want to gauge what to expect.
 
 ```javascript
 random.dice("-19+2d1:5:6-d4", true)
