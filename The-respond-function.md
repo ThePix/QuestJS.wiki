@@ -44,7 +44,7 @@ The responses in the array might look like this.
       script:function(p) { w.Kyle.needsWorkCount++; },
     },
     {
-      test:function(p) { return p.text.match(/garden/); },
+      regex:/garden/,
       msg:"'I'm giving up hope of it ever getting sorted,' Kyle says.",
     },
     {
@@ -54,16 +54,19 @@ The responses in the array might look like this.
   ],
 ```
 
-Each entry in the array is a dictionary, with these values:
+Each entry in the array is a dictionary; these are the attributes that are used.
 
 name|type|comments
 ---|---|---
+name|string|Not used, but can be useful when identify an entry when things go wrong!
+id|string|This response - or indeed any response with the same id for this NPC - will only ever be used once. This is a quick way to have responses not repeat.
 test|function(params)|A function that is sent the "params" dictionary and this response, and should return `true` if this is a suitable response.
+regex|regular expression|A regular expression that must match `params.text` if this response is to be used (this is kind of a short for test as matching against the "text" attribute is so common).
 msg|string|A message to print if this response is used. The charscter's "msg" function is called (which means the text is only seen if the player is present). The "params" will be used to provide parameters for the text processor.
 script|function(params)|A function to run if this response is used; it and is sent the "params" dictionary and this response.
 failed|Boolean|If `true` this indicates this response should be considered a failed command, and the function will return `false`.
 
-All but the last entry in the list should have a "test" attribute. All entries need one of "msg", "script" or "failed", but can have two or even three of them.
+All but the last entry in the list should have a "test" or a "regex" attribute (or both). All entries need one of "msg", "script" or "failed", but can have two or even three of them.
 
 #### Nested responses
 
@@ -101,7 +104,18 @@ Responses can be nested. In the above example, three responses are matching "gar
 
 The advantage of nesting is that it can be easier for the creator to see what situations are properly covered where. You know all the responses about the garden are in that one place. It does add a level of complexity, and whether that is helpful to you is for you to decide; there is no difference to the game-play.
 
+
+### Verifying
+
 Every "responses" array, including the top level one, should end with an entry with no test, the default catch-all. You can send the list to `util.verifyResponses` to confirm that that is the case. This works recursively, so to give you a clue where it found an error reports the "depth". A depth of 1 is the top level, a depth of 2 indicates one level of nesting, and so on.
+
+Say we have a character called "Kyle", with a list of responses in "askOptions". In the console, type:
+
+```javascript
+util.verifyResponses(w.Kyle.askOptions)
+```
+
+It will tell you of any problems, and will then say "Done".
 
 
 #### Further Options
@@ -110,7 +124,7 @@ You "params" dictionary can contain any data that is going to be useful to your 
 
 **beforeScript(params, response):** This function will be run before the script of the selected response has run and its message printed. Note that it will not be used if no response was found
 
-**afterScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found
+**afterScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found - and it will run either way.
 
 **extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists).
 
@@ -118,7 +132,7 @@ You "params" dictionary can contain any data that is going to be useful to your 
 
 #### Custom attributes for responses
 
-An important use of "extraTest" is to allow you to add custom attributes to test against. For an example of these in action, look at how SAY is handled. The possible responses have two extra attributes, a "regex" to test the text again and, in some cases, an "id" to store to ensure the response is only used once. Here is an example:
+An important use of "extraTest" is to allow you to add custom attributes to test against. For an example of these in action, look at how SAY is handled. The possible responses have two extra attributes, a "regex" to test the text again and, in some cases, an "id" to store to ensure the response is only used once (these are now built-in, but the principle is the same). Here is an example:
 
 ```javascript
   sayResponses:[
@@ -164,7 +178,7 @@ The "extraTest" function checks these, while "afterScript" handles saving the "i
 
 ### Example: Handling steps for NPCs
 
-The [schedule](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turnscripts)) can be used to determine what phase we are in the game - is it dinner time, has the party started? But sometimes you need to orchestrate events on a turn by turn basis, and to have those events change depending on what the player is up to, and the `respond` function offers a way to do that.
+The [schedule](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turnscripts)) can be used to determine what phase we are in the game - is it dinner time, has the party started? But sometimes you need to orchestrate events on a turn-by-turn basis, and to have those events change depending on what the player is up to, and the `respond` function offers a way to do that.
 
 By way of an example, we will combine the two approaches. We will set up a schedule, but each entry will have several steps that need to interact with the player. 
 
