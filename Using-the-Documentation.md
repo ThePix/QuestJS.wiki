@@ -1,11 +1,11 @@
 I am conscious that as Quest 6 gets more and more comprehensive, the documentation gets ever bigger - it is currently over a hundred pages - and consequently harder to navigate. I am not sure if there is a solution to this, but this page is to at least help authors find what they are looking for.
 
-Note that I write documentation as I go along, so it is up-to-date with the latest GitHub upload. That means the most recent .zip file version may be a little behind the documentation. I also have to acknowledge that some pages may still be on older versions; if for example a function has been modified, the documentation for the function will get updated at the time, but example code that uses the function on other pages may be missed.
+Note that I write documentation as I go along, so it is up-to-date with the latest GitHub upload, give or take a day (in fact it will occasionally be ahead of the upload). That means the most recent release version may be a little behind the documentation. I also have to acknowledge that some pages may still be on older versions; if, for example, a function has been modified, the documentation for the function will get updated at the time, but example code that uses the function on other pages may be missed (if you see that, let me know!).
 
 You should be able to clone the help pages (i.e., make an offline copy), using this link. I have not tried it, but you probably need the Github Desktop installed.
 https://github.com/ThePix/QuestJS.wiki.git
 
-If you get stuck, post you questions in the QuestKit forum (which will hopefully get re-named soon...): http://textadventures.co.uk/forum/questkit
+If you get stuck, post you questions in the [QuestKit forum](http://textadventures.co.uk/forum/questkit) (which will hopefully get re-named soon...) or create an issue on Github (looks somewhat left-top of this page).
 
 ### Tutorial
 
