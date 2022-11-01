@@ -1,4 +1,4 @@
-This is something I am experimenting with, so early days so far.
+_This is something I experimented with, but then abandoned. I have removed this page from the table of contents, but I am leaving it in the Wiki as a record of what I did._
 
 Selenium IDE is a relatively simple way to do unit testing. You set it to record, then interact with a web site, telling it to note various important points along the way. This creates a unit test. You can later run the test, and it will confirm that those points you noted are still there.
 
