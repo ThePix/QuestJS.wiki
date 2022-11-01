@@ -10,6 +10,8 @@ createRoom("lounge", {
 
 The directions you can use are defined in `lang.exit_list`. This means if you are using another language or custom directions (eg port and starboard), you can use those directions.
 
+Adding custtome directions and handling the player looking in a direction (eg LOOK EAST) are discussed on the [rooms page](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms#custom-directions).
+
 
 # Notes
 
