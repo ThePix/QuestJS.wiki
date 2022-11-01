@@ -34,11 +34,11 @@ The player's "afterMove" script will fire after all these.
 
 # When an Item is Manipulated
 
-Most actions allow for a restriction attribute, a message attribute and a reactions attribute, though there are exceptions. For items, restriction attributes and reaction attributes both take two parameters; the character doing it and a dictionary of options. The message attribute, being a string, takes no parameters, but instead uses the text processor, and will have access to "char" and "item" parameters, and possibly others too.
+Most actions allow for a restriction attribute, a message attribute and a reactions attribute, though there are exceptions. For items, restriction attributes and reaction attributes both take one parameter; a dictionary of options. The message attribute, being a string, takes no parameters, but instead uses the text processor, and will have access to the same parameters.
 
 ### Restrictions when an item is manipulated
 
-There are a number of attributes you can set that will stop a character - usually the player - doing something with an item, depending on the verb. The table shows what is available, the "On" column indicates which item this should be an attribute of. The function will be sent the character doing the action, plus a dictionary of further options including a Boolean indicating if this is one of _multiple_ items the command is handling. Other options are noted.
+There are a number of attributes you can set that will stop a character - usually the player - doing something with an item, depending on the verb. The table shows what is available, the "On" column indicates which item this should be an attribute of. The function will be sent a dictionary of options including "char", the character doing the action, and "multiple", a Boolean indicating if this is one of multiple items the command is handling. Other options are noted.
 
 Function|On|Extra options
 ---|---|--
@@ -100,11 +100,11 @@ msgClose:"{nv:char:close:true} the lid.",
 msgDropIn:"{ifNot:container:name:bare_earth:" + lang.drop_successful + ":Mandy carefully plants {nm:item:count} in the bare earth{ifIs:params:excess:true:, wishing she had a few more}.}",
 ```
 
-note that the "msgDropIn" attribute can be a function that prints the message, taking the dictionary as a parameter. The reason for this is that the message can be dramatically different if you are putting the item on a shelf to inside a box - or even burying it in the ground. 
+Note that the "msgDropIn" attribute can be a function that prints the message, taking the dictionary as a parameter. The reason for this is that the message can be dramatically different if you are putting the item on a shelf to inside a box - or even burying it in the ground. 
 
 ### Reactions when an item is manipulated
 
-There are a similar set of function attributes that get called (if they exist) after the event. Note that a message saying this happened will already have been shown. Again, the function will be sent the character that did it, plus any options.
+There are a similar set of function attributes that get called (if they exist) after the event. Note that a message saying this happened will already have been shown. The function will be sent the same dictionary of options.
 
 Function|On|Extra options
 ---|---|--
