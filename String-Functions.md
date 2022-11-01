@@ -244,13 +244,13 @@ Returns a new string with every character converted to upper or lower case.
 
 ### endsWith(s), startsWith(s)
 
-Returns `true`1 if the string starts with or ends with the string`s`.
+Returns `true` if the string starts with or ends with the string `s`.
 
 ### substring, substr, slice
 
 These three methods all return a section of the given string. The "substr" method is deprecated, so is only here to note that it exists and should not be used.
 
-The substring and slice methods take two numbers as parameters, the start address and the end address. Addresses count from zero, so in this example, the fifth character is the start of the returned value. The second parameter indicates the first character not returned, so the length of the returned string will be the difference between the parameters. If the second parameter is omitted, the end of the string is assumed
+The substring and slice methods take two numbers as parameters, the start address and the end address. Addresses count from zero, so in the first example below, the fifth character is the start of the returned value. The second parameter indicates the first character _not_ returned, so the length of the returned string will be the difference between the parameters. If the second parameter is omitted, the end of the string is assumed
 
 ```javascript
 const s = 'This is my string'
@@ -272,5 +272,3 @@ s.slice(-4)
 s.slice(-4, -2)
 // -> 'ri'
 ```
-
-
