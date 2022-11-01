@@ -159,7 +159,7 @@ createRoom("lounge", {
   desc:'A smelly room.',
   east:new Exit('kitchen'),
   west:new Link("dining_room"),
-  south:new Exit("conservatory", {look:'Though the dooyway to the south you see the conservatory.'}),
+  south:new Exit("conservatory", {look:'Though the doorway to the south you see the conservatory.'}),
   look_north:function() {
     msg("You look north, imagining another exit that way, a portal out of this mad house.")
     return true
@@ -175,6 +175,46 @@ _Function attribute on the room:_ Give your room an attribute, "look_[direction]
 _String attribute on the room:_ If it is a string, like "look_east" in the example, Quest will display it only if the exit exists, is visible and is unlocked (but if there is a door, it will not check the door is open). If you want the text to change as the game progresses, using this attribute is one way to do it  - though using a function might be a better way.
 
 Functions are passed a dictionary with "dir" set to the direction, "exit" set to the exit object and (except for functions on the room) "dest" set to the destination location. Strings can use these as [text processor parameters](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
+
+What if you want dynamic descriptions? We might want to change the LOOK NORTH so that later in the game there really is a portal that way. 
+
+```javascript
+  look_north:function() {
+    if (w.portal.visible) {
+      msg("You look north, imagining another exit that way, a portal out of this mad house.")
+      return true
+    }
+    else {
+      msg("You look north, imagining another exit that way, a portal out of this mad house.")
+      return false
+    }
+  },
+```
+
+Perhaps the conservatory gets hit by a mortar attack. We cannot change a string attribute on the exit, but can handle it as a function.
+
+```javascript
+  south:new Exit("conservatory", {look:function() {
+    if (w.conservatory.wrecked) {
+      msg('Though the doorway to the south you see the ruins of the conservatory.')
+    }
+    else {
+      msg('Though the doorway to the south you see the conservatory.')
+    }
+  }}),
+```
+
+In fact, you could do that with some text processor trickery.
+
+```javascript
+  south:new Exit("conservatory", {look:'Though the doorway to the south you see{if:conservatory:wrecked: the ruins of} the conservatory.'}),
+```
+
+For LOOK EAST, you might want to change the description when the player enters the kitchen and can see what is on the table. This code could be in the "afterEnter" function of the kitchen:
+
+```javascript
+  w.lounge.look_east = 'Though the doorway to the east, you can see the kitchen, with the horrible pumpkin head on the table.'
+```
 
 If the player looks in a direction where there is an exit, but you have provided no look text, the default message is "You look west; definitely an exit that way." You may prefer to have it default to at least telling the user what room is that direction. You can do that by changing the language text. Do this either in code.js, or inside your "settings.setup" function in the settings.js file. 
 
