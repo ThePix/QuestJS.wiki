@@ -1,10 +1,15 @@
 There are broadly three types of array functions available to authors. Those that are provided by Quest belong to the `array` object. JavaScript also has some functions that are associated with the `Array` object, and others that belong to the array itself.
 
-Arrays can be made by putting the values inside square brackets. This example creates an array with four elements. Arrays can contain any type; numbers, strings, other arrays, etc. and any particular array can contain a mixture.
+Arrays can be made by putting the values inside square brackets. This example creates an array with four elements. 
 
 ```
 const a = ['one' ,'two', 'three', 'four']
 ```
+
+Arrays can contain any type; numbers, strings, other arrays, etc. and any particular array can contain a mixture.
+
+Arrays will not necessarily be saved when the user saves the game. Quest will look at the first element, and if that is not a string or number it will not save it. If it is a string or number it will _assume_ every element is of the same type, and will attempt to save it on that basis - and if that is not the case it will throw an error.
+
 
 # Quest 6 `array` functions
 
@@ -14,7 +19,7 @@ Returns a new array, as a, but excluding any member that is in b.
 
 ### array.compare(a, b)
 
-Returns true if each element in a matches the corresponding element in b, in the same order. This is not quite the same as the arrays being equal. If the example below, `a` and `c` are the same, so `a === c` will be `true`. However, `a` and `b` are not the same, so `a === b` is `false`. They do all contain the same elements, so this function will return `true` for all of them.
+Returns true if each element in a matches the corresponding element in b, in the same order. This is not quite the same as the arrays being equal. If the example below, `a` and `c` are the same, so `a === c` will be `true`. However, `a` and `b` are not the same (they point to different memory locations), so `a === b` is `false`. They do all contain the same elements, so this function will return `true` for all of them.
 
 ```
 const a = ['one' ,'two', 'three', 'four']
@@ -38,7 +43,7 @@ Removes the element `el` from the array, `a`.  Unlike array.subtract, no new arr
 
 Returns a new array based on `a`, by extracting the value of the given attribute (which defaults to "name" if not specified). If an element has a function for the given attribute, the function is run and the return value used (`undefined` if none is returned). If an element does not have the attribute, `undefined` is used.
 
-If you have an array of objects or exits, use this to get an array of names.
+If you have an array of objects or exits, you can use this to get an array of names.
 
 ### array.next(a, el, circular)
 
@@ -48,22 +53,22 @@ Returns the next element after `el` from the array, `a`. If `el` is present more
 
 Returns the next element after el from the array, `a`, for which the attribute, `att`, is true. If `el` is present more than once, it goes with the first. If `el` is the last element, and circular is `true` it return the first element and `false` otherwise.
 
-### array.clone(ary, options)
+### array.clone(a, options)
 
 Returns a copy of the given array. Members of the array are not themselves cloned. If in the options you set "compress" to true, repeated elements will be omitted in the copy. If you set "reverse" to true, the order will be reversed. If "value" is set, the value of that attribute is used, and if "function" then the named attribute will be run and the result added to the array. If "attribute" is set, it will be run if a function, otherwise the value will be used.
 
-### array.fromTokens(ary, scope, cmdParams)
+### array.fromTokens(a, scope, cmdParams)
 
-Given an array of strings, "ary", this will try to match the strings to the items listed in "scope". It will try to do this _greedily_, i.e., it will try to match as many of the strings to a single item that is can.
+Given an array of strings, `a`, this will try to match the strings to the items listed in "scope". It will try to do this _greedily_, i.e., it will try to match as many of the strings to a single item that is can.
 
 The "cmdParams" parameter is optional. If used it should be a dictionary that can have an "attName" attribute to have the function favour items with this attribute, or an "items" attribute, an array of specific items to favour.
 
 Uses `parser.findInList`.
 
 
-### array.value(ary, index, opt)
+### array.value(a, index, opt)
 
-Gets the value from an array. Generally this is just the same as `ary[index]`, but the difference is what happens if `index` is out of range. The parameter "opt" should be a string, with one of these values
+Gets the value from an array. Generally this is just the same as `a[index]`, but the difference is what happens if `index` is out of range. The parameter "opt" should be a string, with one of these values
 
 Value|Returns
 ---|---
@@ -72,7 +77,7 @@ end|Last element
 start|First element
 wrap|Wraps
 
-Wraps means that that the index cycles back to the beginning, and the returned element is the one at `index % ary.length`
+Wraps means that that the index cycles back to the beginning, and the returned element is the one at `index % a.length`
 
 
 # JavaScript Array Functions
