@@ -41,7 +41,7 @@ IN TO      not object
 BIG BOX    object
 ```
 
-Most commands will alternate like that; in fact Quest will struggle to handle commands without a separator between objects. So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has to match the start of the input text, and a $ at the end (Quest will normalise the text first to remove extraneous spaces and convert to lower text). Each of the above parts then goes into brackets, so we end up like this:
+Most commands will alternate like that; in fact Quest will struggle to handle commands without a separator between objects (it is possible but beyond the scope of this page). So now we construct the regular expression. Regular expressions start and end with a forward slash, just as strings start and end with quote marks. We put a ^ at the start to indicate this has to match the start of the input text, and a $ at the end (remembering that Quest will normalise the text first to remove extraneous spaces and convert to lower text). Each of the above parts then goes into brackets, so we end up like this:
 
 ```javascript
 /^
@@ -52,7 +52,7 @@ Most commands will alternate like that; in fact Quest will struggle to handle co
 $/
 ```
 
-For two of those (first and third) we have specific text (PUT and IN TO), but we might want to allow the user to type synonym. Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" by itself must be at the end to ensure the others are tried first.
+For two of those - the first and third - we have specific text (PUT and IN TO), but we might want to allow the user to type a synonym. Each alternative needs to be separated by a vertical bar. Note that in the third group, each option starts "in", so "in" by itself must be at the end to ensure the others are tried first.
 
 We also add a question mark and colon, which just says we do not care what is there, as long as it matches - what we care about is the text in the other bits.
 
@@ -90,7 +90,7 @@ If you are at all unsure of your regular expression, it is a good idea to check 
 
 ### The "objects" array
 
-Now we need to do that array. We have flagged two groups to be discarded with the question mark and colon, and two groups we are interested in, which will contain HAT and BOX respectively. So the array needs two elements. Each element is a dictionary, i.e., a set of name/value pairs, just like the command itself.
+Now we need to do that array. We have flagged two groups to be discarded with the question mark and colon, and two groups we are interested in, which will contain HAT and BOX respectively - so the array needs two elements. Each element is a dictionary, i.e., a set of name/value pairs, just like the command itself.
 
 ```javascript
 [
@@ -118,7 +118,7 @@ parser.isLearntSpell = function(item) {
 }
 ```
 
-_NOTE: This must be before the command in your file (or in an earlier file). If it is not you will see "WARNING: No scope (or scope not found) in command GovernWorld" in the console, as `parser.isLearntSpell` will be `undefined` when the scope is set. However, it cannot go in settings.js._
+_NOTE: This must be before the command in your file (or in an earlier file). If it is not you will see "WARNING: No scope (or scope not found) in command GovernWorld" in the console, as `parser.isLearntSpell` will be `undefined` when the scope is set. However, it cannot go in settings.js, as `parser` will not exists yet._
 
 We are telling Quest that "isLearntSpell" is a function, which takes a parameter "item". The function returns true if `item.loc`, the name of the location of the item, is equal to "spellbook". Note that when testing if two things are equal you need to use three equals signs.
 
@@ -139,7 +139,6 @@ There are various options for an object that determine how matching is to be don
 How "attName" and "items" is used is defined in the "parser.scoreObjectMatch", and could be customised for further control, including adding your own parameters.
 
 
-
 ### Further options for the "objects" array
 
 There are two types of entries for the "objects" array; special and object. Here is an example for handling ASK MARY ABOUT THE MURDER that uses special:
@@ -157,7 +156,6 @@ The special option tells the parser to handle this bit differently. For "ignore"
 
 
 
-
 # Command scripts
 
 I am using the Quest terminology of "scripts", that is not so common in JavaScript - despite the name!
@@ -168,7 +166,7 @@ If a command is selected as matching the user's text, its "script" attribute wil
 
 The simplest way to handle a command, then, is to use an attribute of the items (see also the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)). A simple example would be the EXAMINE command; you can set this to use the "examine" attribute of an item.
 
-Note that the parser will give higher priority to command-item matches where the item has the correct attribute.
+Note that the parser will give higher priority to command-item combinations where the item has the correct attribute.
 
 The value of this attribute can be a string or function, and can vary from item to item, even for the same command.
 
@@ -225,7 +223,7 @@ createItem("knife", TAKEABLE(), {
 
 In the first example, "examine" is a simple string. It will be given parameters so you can use text processor directives described [here](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
-In the second it is a function. This gives you more control; you might want additional checks and you will probably want the world to change. The function will get sent a dictionary containing "char", the character doing the command, and "item", the object involved. It should return `true` or `false` is successful or not - or more specifically whether a turn passes - though `true` is taken as the default.
+In the second it is a function. This gives you more control; you might want additional checks and you will probably want the world to change. The function will get sent a dictionary containing "char", the character doing the command, and "item", the object involved. It should return `true` or `false` if successful or not - or more specifically whether a turn passes - though `true` is taken as the default.
 
 This example uses the "char" entry to see who is reading the book.
 
@@ -270,7 +268,7 @@ What happens if an item has no attribute? You need to include a default to handl
 
 #### Allowing for multiple items
 
-If the command allows multiple items (that is, the player can do EXAMINE ALL or LOOK AT BOOK AND FIS), Quest will go through each one and try it. If any one of them results in a success, this command will be considered successful, and turnscripts will run. To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes - if this is part of a set of several items, Quest will prepend the item's name for you, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
+If the command allows multiple items (that is, the player can do EXAMINE ALL or LOOK AT BOOK AND FISH), Quest will go through each one and try it. If any one of them results in a success, this command will be considered successful, and turnscripts will run. To allow multiple items, you just need to flag that in the objects list as mentioned earlier. You may want to prefix your responses with "{multi}", which is a text processor directive, so needs to go inside the quotes - if this is part of a set of several items, Quest will prepend the item's name for you, to make clear what it is responding to. If you have fairly verbose responses, it is probable not necessary.
 
 The two approaches are illustrated here:
 
