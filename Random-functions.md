@@ -41,10 +41,17 @@ Returns a random number based on the standard RPG dice notation. For example "2d
 
 If you want to do a range of numbers that do not start from zero, add or subtract the result. For example, if you want to roll from -1 to 1, do "d3-2".
 
+Pass true as a second parameter and instead of a random result, it will give you the average expected value.
+
+```javascript
+random.dice("-19+2d1:5:6-d4", true)
+-> -13.5
+```
+
 ### random.prime(number or array)
 
-Loads up a buffer with the given number or array of numbers. The `random.int` function will grab the first number from the buffer and return that instead of a random number, if there is anything in the buffer. Note that the other random functions all use `random.int`, so you can use `random.prime` to force any of them to return a certain value (be aware that some may use it several times). Note that there is no checking, so `random.int(4)` could return 7 or even "seven". It is up to you to ensure the numbers you prime the buffer with make sense.
+Loads up a buffer with the given number or array of numbers. The `random.int` function will grab the first number from the buffer and return that instead of a random number, if there is anything in the buffer. Note that the other random functions all use `random.int`, so you can use `random.prime` to force any of them to return a certain value (be aware that some may use it several times). Note that there is no checking, so `random.int(4)` could return 7 or even the string "seven" if that is what you put in the buffer. It is up to you to ensure the numbers you prime the buffer with make sense.
 
-Note that it resets the buffer, effectively removing any existing numbers in the buffer first.
+Note that calling this function resets the buffer, effectively removing any existing numbers in the buffer first.
 
 This is most useful when testing, as you know in advance what the random number will be.
