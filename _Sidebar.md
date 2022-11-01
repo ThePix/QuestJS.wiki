@@ -23,6 +23,7 @@
 * [Attributes for items](Attributes-for-items)
 * [Attributes for rooms](Attributes-for-rooms)
 * [Attributes for exits](Attributes-for-exits)
+* [Naming Items and Rooms](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms)
 * [Restrictions, Messages and Reactions](https://github.com/ThePix/QuestJS/wiki/Restrictions,-Messages-and-Reactions)
 * [Creating objects on the fly](Creating-objects-on-the-fly)
 * [String Functions](String-Functions)
@@ -196,7 +197,6 @@
 
 # Reference
 
-* [Naming Items and Rooms](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms)
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [List of settings](https://github.com/ThePix/QuestJS/wiki/List-of-Settings)
 * [Scope](Scope)
@@ -208,7 +208,6 @@
 * [UNDO](The-UNDO-Command)
 * [The editor](https://github.com/ThePix/QuestJS/wiki/Editor)
 * [The Cloak of Darkness](The-Cloak-of-Darkness)
-* [Testing with Selenium](https://github.com/ThePix/QuestJS/wiki/Testing-With-Selenium)
 * [Versions](https://github.com/ThePix/QuestJS/wiki/Versions)
 * [Quest 6 or QuestJS](https://github.com/ThePix/QuestJS/wiki/Quest-6-or-QuestJS%3F)
 * [The other Folders](https://github.com/ThePix/QuestJS/wiki/The-Other-Folders...)
