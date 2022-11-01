@@ -6,11 +6,11 @@ When the user types a command, the text is passed to the parser to deal with. Th
 
 The parser does some normalisation of the input text, and will then select the best command for the text by asking each command to look at the string and assign itself a score, and at the same time try to match items to the words. The command with the highest score gets selected.
 
-Once it has a preferred command, it will "disambiguate" (ask the user to pick between items when the input text was ambiguous), and then run the "script" function attribute of that command, passing the list of items the command found earlier.
+Once it has a preferred command, it will "disambiguate" if necessary - ask the user to pick between items when the input text was ambiguous - and then run the "script" function attribute of that command, passing the list of items the command found earlier.
 
 Commands are held in a list `commands`, which is set up in lib/_commands.js, but authors can also add their own custom commands.
 
-The real work is therefore done in the commands when they assign a score and match items. This is done in a function called "matchItems", which is added automatically to every command without you doing anything. However, it does uses other attributes, "regex" and "objects", that you do need to set yourself.
+The real work is therefore done in the commands when they assign a score and match items. This is done in a function called "matchItems", which is added automatically to every command without you doing anything. However, it does use other attributes, "regex" and "objects", that you do need to set yourself.
 
 There is more about the parser [here](The-Parser).
 
@@ -18,7 +18,15 @@ There is more about the parser [here](The-Parser).
 
 The script function is where the command's response is, and we can use it to do literally anything in the game world.
 
-Most scripts will start by checking if the items the user typed are applicable. If the user typed GET HAT, and the player already has the hat, then the command is not applicable. The script function should give a message saying why and return a special value `world.FAILED` to let Quest know the command ended in failure. The command might also check for game state; if the player types SMASH WINDOW, and the window is already broken, again a message should be given and `world.FAILED` returned.
+At this point the parser has determined what the user wants to do. The script has to first decide if that is permitted, and then, if t is, to do it.
+
+Most scripts will start, therefore, by checking if the items the user typed are applicable. If the user typed GET HAT, and the player already has the hat, then the command is not applicable. The script function should give a message saying why and return a special value `world.FAILED` to let Quest know the command ended in failure. The command might also check for game state; if the player types SMASH WINDOW, and the window is already broken, again a message should be given and `world.FAILED` returned.
+
+The easiest way to do this is using `msgfailed`, allowing you to give a message and return in one go.
+
+```javascript
+  if (w.hat.loc === player.name) return failedmsg("You already have the hat!")
+```
 
 Once everything has been checked, the script function can make any changes to the game world (move the hat to the player, set the "broken" flag on the window). It should also tell the user what has happened, as far as the player can see.
 
