@@ -43,7 +43,7 @@ You can give a command an array of regular expressions that it must _not_ match.
 
 This can be helpful if you have two similar commands. One example is with GIVE where we want to match GIVE MAN BOOTS, but not GIVE BOOTS TO MAN (which is handled by the GIVE TO command).
 
-Another is for casting spells, where you want CAST STONESKIN and CAST STONESKIN ON ME to be handled by one command, but CAST ICE SHARD AT ORC to be handled with another. The issue is that CAST STONESKIN ON ME is going to be matched by both, and the latter will win as it matches an item. the solution is to giv
+Another is for casting spells, where you want CAST STONESKIN and CAST STONESKIN ON ME to be handled by one command, but CAST ICE SHARD AT ORC to be handled with another. The issue is that CAST STONESKIN ON ME is going to be matched by both, and the latter will win as it matches an item. the solution is to give an antiRegex.
 
 ```javascript
 commands.push(new Cmd('CastSpell', {
@@ -79,21 +79,11 @@ This is probably only useful for libraries that might one day get translated, bu
 
 ### Items
 
-#### Allowing for multiple items in a command
-
-If the player does GET ALL, the response for each individual pick-up needs to make clear what item is being processed. There are broadly two approaches; either given a long phrase that must it clear, such as "You pick up the book." or prefix a short phrase, such as "Book: Taken." Quest 6 tends to do the former, while Quest 5 generally the latter.
-
-If you want to use the latter, then the `multi` text processor directive should be used. This will automatically insert the alias of the item when needed. Here is an example:
-
-```
-lang.take_successful = "{multi}Taken."
-```
-
 #### Count
 
 Quest will track how often that command is used on an item - as long as the command uses the default "script". The count is only incremented if the function returns `true` (or `world.SUCCESS_NO_TURNSCRIPTS`).
 
-The count will be added as an attribute with the standard name with "_count" added. For the EXAMINE command, the count is stored in "examine_count".
+The count will be added as an attribute with the standard name with "_count" added. For the EXAMINE command, the count is therefore stored in "examine_count".
 
 Note that the attribute is only added when used, so is initially `undefined`. If the command is used, but the function returns false because it fails, the value will be zero. The attribute will be set to zero, if necessary, before the function is called, but the value is not incremented until after.
 
@@ -124,7 +114,7 @@ If you want to check if something has been examined, you can use the fact that J
 
 At the start of each turn, Quest will determine what is in scope - anything the player can see or reach, plus the current room. When a command is checked, Quest will use this reduced list of items to check against. Occasionally you want to look further afield. To tell Quest to do that, set "extendedScope" to `true`.
 
-For example, the MAKE command requires the user to reference an item that does not exist yet. If the user types MAKE HAT, then presumably the hat is not present. We need to tell Quest to look outside the normal scope when searching for this object.
+For example, the MAKE command requires the user to reference an item that does not exist yet - if the user types MAKE HAT, then presumably the hat is not present. We need to tell Quest to look outside the normal scope when searching for this object.
 
 ```javascript
   new Cmd('Make', {
