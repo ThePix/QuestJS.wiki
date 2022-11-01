@@ -10,12 +10,12 @@ createRoom("lounge", {
 
 The directions you can use are defined in `lang.exit_list`. This means if you are using another language or custom directions (eg port and starboard), you can use those directions.
 
-Adding custtome directions and handling the player looking in a direction (eg LOOK EAST) are discussed on the [rooms page](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms#custom-directions).
+Adding custom directions and handling the player looking in a direction (eg LOOK EAST) are discussed on the [rooms page](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms#custom-directions).
 
 
 # Notes
 
-_Saving attributes:_ Attributes of Exits are not saved by default. It is generally better to have a function on the exit that checks the state of something else, such as the room. If you do want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room.
+_Saving attributes:_ Attributes of Exits are not saved by default. It is generally better to have a function on the exit that checks the state of something else, such as the room (if you really want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room, but I would advise looking for an alternative way of doing it).
 
 This means that all the attributes on an exit can be divided between: those you set when creating them; those that are actually on the room; and a number of utility functions you can use during play.
 
@@ -40,7 +40,7 @@ _Moving message:_ By default, QuestJS gives a message about the player moving fr
 _Go with item:_ You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL). See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection); there is also an example at the end of this article.
 
 
-_Links:_ As of version 1.2, Quest supports Links. A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults. You can, however, set attributes as normal for the forward direction.
+_Links:_ A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults. You can, however, set attributes as normal for the forward direction.
 
 ```javascript
 createRoom("lounge", {
@@ -70,9 +70,7 @@ Consider:
 
 In this example,  the "name" attribute will get set to "kitchen", the "dir" to "east" and the "origin" to `w.lounge`.
 
-NOTE: Set the destination of an exit to '_' to have it go nowhere. This acts as a kind of placeholder, and Quest will know it is not a proper exit.
-
-NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do it before your fancy exits are created.
+NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do it before your exits are created.
 
 
 # Using Exits
@@ -160,7 +158,7 @@ Used when the player uses the exit (if the default `use` script is used, or your
 
 ### `npcLeaveMsg` and `npcEnterMsg`
 
-These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current room, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a parameter. Quest will only call the functions once it has determined they are applicable (the player can see the NPC leaving the current room, or entering it), so no need to test.
+These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current location, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a parameter. Quest will only call the functions once it has determined they are applicable (the player can see the NPC leaving the current room, or entering it), so no need to test.
 
 ```
 createRoom("kitchen", {
@@ -216,7 +214,7 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
   }),
 ```
 
-The added direction will be flagged as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different directions). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
+The added direction will be flagged as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different exits). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
 
 ### `illuminated`
 
@@ -304,7 +302,7 @@ Returns the opposite direction as a "nice" string for NPCs.
 
 # Novel directions
 
-Occasionally you might want to add a new direction. A typical example might be "climb" - a command that has no item, and takes the player to another location. How can we do that? Simply add it as an exit type (say in code.js). Here we will add both CLIMB UP and CLIMB DOWN.
+Occasionally you might want to add a new direction. A typical example might be "climb" - a command that has no item, and takes the player to another location. How can we do that? Simply add it as an exit type (say in code.js or `settings.setup()`). Here we will add both CLIMB UP and CLIMB DOWN.
 
 ```javascript
 lang.exit_list.push({
