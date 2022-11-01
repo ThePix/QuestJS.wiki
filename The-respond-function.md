@@ -2,7 +2,7 @@ Often in a text adventure one command (or other action) can have numerous outcom
 
 It takes two parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "char" should be amongst them; this describes the situation. The second parameter is an array of possible responses.
 
-The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate. The [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions), [SAY command](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say) and [item giving system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give) do too.
+The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate (the [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions), as well as [SAY command](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say) and [item giving system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give) do too.
 
 In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various things later, so needs all the relevant details we might want to access later. Let us suppose the user types ASK KYLE ABOUT THE HOUSE. The "char" is Kyle, "text" is set to THE HOUSE, "text2" to ABOUT and "action" to ASK.
 
