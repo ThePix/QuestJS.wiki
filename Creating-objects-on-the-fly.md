@@ -1,10 +1,10 @@
 # Background
 
-Secure JavaScript (i.e., JavaScript that gives the least risk to the user) cannot convert a string to a script. An obvious result is that you cannot use the `eval` function, which is in both Quest 5 and JavaScript. That is not much of a big deal most of the time. However, what is a big problem is that if you save an object during play, the only way a script canbe saved is at a string, and when that object is loaded into the game again, none of its scripts will work because they will remain as strings.
+Secure JavaScript (i.e., JavaScript that gives the least risk to the user) cannot convert a string to a script. An obvious result is that you cannot use the `eval` function, which is in both Quest 5 and JavaScript. That is not much of a big deal most of the time. However, what is a big problem is that if you save an object during play, the only way a script can be saved is as a string, and when that object is loaded into the game again, none of its scripts will work because they will remain as strings.
 
 The solution to that is an entirely different approach to saving games, which is a little more restricted - you cannot have objects that change their scripts for example - but does allow an author to update her game and users to then load an old save game into the new version. This is discussed in more detail [here](https://github.com/ThePix/QuestJS/wiki/Save-Load).
 
-However, the new save system does not allow new objects to be created.
+What is important here is that the new save system does not allow new objects to be created.
 
 So what are we to do if we want to create an item?
 
@@ -111,7 +111,7 @@ What I like about systems like this is that if I later want to add a new drink t
 
 #### Naming clones
 
-By default clones are given the name of the prototype with a number appended to keep it unique, so for the above that would be drink_prototype0, drink_prototype1, etc. If your item has a name ending in numerals, Quest will handle that fine - though you may be confused!
+By default clones are given the name of the prototype with a number appended to keep it unique, so for the above that would be drink_prototype0, drink_prototype1, etc. If your item has a name ending in numerals, Quest will handle that fine - though _you_ may be confused!
 
 You can specify a name by using a third parameter.
 
