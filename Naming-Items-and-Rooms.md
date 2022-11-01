@@ -1,6 +1,6 @@
-Due to the peculiarities of the English language, and the necessity of allowing for other languages too, naming items can get complicated... Consider a COUNTABLE item, brick. We might want to refer to a brick, some bricks, five bricks...
+All things in the game world have a "name" attribute that they are identified by. Each should be unique, contain only standard letters, numbers and underscores, and not start with a number. That might be all you need.
 
-All things in the game world have a "name" attribute that they are identified by. Each should be unique, contain only standard letters, numbers and underscores, and not start with a number. That might be all you need...
+However, due to the peculiarities of the English language, and the necessity of allowing for other languages too, naming items can get complicated... Consider a COUNTABLE item, brick. We might want to refer to a brick, some bricks, five bricks...
 
 
 # Simple names
@@ -25,6 +25,8 @@ createItem("Kyle", NPC(false), {
 
 Quest will give the dining room an alias, "dining room" by removing underscores. It will note that "Kyle" starts with a capital, so is a proper noun. It will ensure the item name in the side pane is capitalised for both Kyle and the chair.
 
+So far so good.
+
 
 # Setters and Getters
 
@@ -33,7 +35,7 @@ When considering how we use attributes it can be useful to split up how we _set_
 
 # Setters
 
-There are some odd situations that arise with regards to naming, and in these cases it is helpful to know a bit more about the attributes involved. These are all set to default values, so are optional, but sometimes you need the finer control.
+There are some odd situations that arise with regards to naming. While Quest will make a good guess at what it should do, sometimes it will get it wrong, and in these cases it is helpful to know a bit more about the attributes involved.
 
 ### alias
 
@@ -78,7 +80,7 @@ regex:/^(shoe|boot)s?$/,
 
 The parser will consider a match with the "regex" or the "alias" or a string in "synonyms" to be good. Otherwise a _partial_ match with the "alias" or "synonyms" will be taken as a lesser match (i.e., having a lower score, so less likely to be picked).
 
-You can also use "pattern" attribute instead of "regex". This should be a string, that will get inserted into the regex.
+You can also use "pattern" attribute instead of "regex". This should be a string, that will be used to generate the regex (so you cannot use both "pattern" and "regex").
 
 ```javascript
 pattern:'me|myself|player',
@@ -120,7 +122,7 @@ You can change how Quest generates the default room heading by setting `settings
 settings.getDefaultRoomHeading = function(item) { return titleCase(lang.addDefiniteArticle(item) + item.alias) }
 ```
 
-I would strongly advise deciding on a format earlier in the game creation process and ensuring all your room names conform to it.
+I would strongly advise deciding on a format earlier in the game creation process and ensuring all your room names conform to it. It is a serious pain in the neck to go though fifty rooms and change each one.
 
 
 ### The "owner"
@@ -208,6 +210,7 @@ lang.pronouns.firstperson
 lang.pronouns.secondperson (default for `PLAYER()`)
 lang.pronouns.male (default for `NPC(false)`)
 lang.pronouns.female (default for `NPC(true)`)
+lang.pronouns.nonbinary (uses they/them/etc, but in the singular)
 lang.pronouns.plural
 lang.pronouns.massnoun
 ```
@@ -242,8 +245,23 @@ You can give an item a "getDisplayName" function attribute, and then it can sort
 Name|Possible values|Comment
 ---|---|---
 article|DEFINITE, INDEFINITE or `undefined`|Should this have "the", "a" or nothing prepended?
-possessive|`true` or `false`/`undefined`|Should this have 's appended
+possessive|`true` or `false`/`undefined`|Should this have 's appended?
 count|an integer or `undefined`|How many are there?
+
+You can also use your own parameters. Here is an example for a book.
+
+```javascript
+  getDisplayName:function(options) {
+    return 'a ' + options.adj + ' tome' 
+  },
+```
+
+This can then be used, for example with the [text processor](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
+
+```javascript
+msg("You see {nm:item:a:false:adj}", {item:w.book, adj:'mighty'})
+  ->You see a mighty tome
+```
 
 
 ### Name Modifiers
@@ -284,14 +302,14 @@ If you are referring to a specific item, you know what it is, so just type the n
 msg("You pick up the boots, and stow them in your pack.")
 ```
 
-There are a lot of situations where your code could be used for any number of disparate items. If you create a new command, the user might try to use that command with the pickaxe, the boots or Kyle, and we really want the text to automatically handle that. Therefore, when you refer to a general object in text the user will see, you should either use the `lang.getName` function or a text processor directive, as this will allow Quest to decide exactly how to modify the name, based on all the attributes discussed above.
+However, there are a lot of situations where your code could be used for any number of disparate items. If you create a new command, the user might try to use that command with the pickaxe, the boots or Kyle, and we really want the text to automatically handle that. Therefore, when you refer to a general object in text the user will see, you should either use the `lang.getName` function or a text processor directive, as this will allow Quest to decide exactly how to modify the name, based on all the attributes discussed above.
 
 
 ### lang.getName
 
 The simple way is to pass the item to `lang.getName`. This example also illustrates how to access the right pronoun.
 
-```
+```javascript
 msg("You pick up " + lang.getName(item) + ", and stow " + item.pronouns.objective + " in your pack.")
 ```
 
@@ -370,11 +388,5 @@ msg("Lara looks at the {nm:item:false:false:count_this} thoughtfully.", {item:w.
   ->Lara looks at the book thoughtfully.
 ```
 
-You can also give an item is own "getDisplayName" for ultimate control. It will be passes a dictionary of options, including "possessive (`true` or `false`), perhaps "article" (INDEFINITE, DEFINITE or COUNT) and any other options you set yourself (but not that you may need to pad out the directive; position is important).
 
-```javascript
-w.book.getDisplayName = function(options) { return 'a ' + options.adj + ' tomb' }
-msg("You see {nm:item:a:false:adj}", {item:w.book, adj:'mighty'})
-  ->You see a mighty tomb
-```
 
