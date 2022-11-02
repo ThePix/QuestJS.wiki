@@ -1,11 +1,11 @@
 Often when creating a text adventure you will find you do not know what you are talking about! This is often the case with a command. Let us suppose we have an ATTACK command. In the command’s script, you have an object the player wants to attack, but what is it? It could be any item in your game!
 
-You need your command to work - and the resultant text to read properly - whether the user did ATTACK ZOMBIE, ATTACK CROWD or ATTACK MARY (we are assuming the script has already decided this _is_ something you can attack). If the response is “You attack it. It looks angry.” for all three, the user will not be impressed. We need to make our response language neutral.
+You need your command to work - and the resultant text to read properly - whether the user did ATTACK ZOMBIE, ATTACK CROWD or ATTACK MARY - and even then we are assuming the script has already decided this _is_ something you can attack. If the response is “You attack it. It looks angry.” for all three, the user will not be impressed. We need to make our response _language neutral_.
 
 
 # A Note About Pronouns
 
-By default, items in Quest 6 are referred to as "it", NPCs as "he" or "she" (depending on whether you use `NPC(false)` or `NPC(true)`) and the player as "you", but you can easily change any of them as it suits you by setting the "pronoun" attribute.
+By default, items in Quest 6 are referred to as "it", NPCs as "he" or "she" (depending on whether you use `NPC(false)` or `NPC(true)`) and the player as "you", but you can easily change any of them as it suits you by setting the "pronoun" attribute of the object.
 
 It needs to be set to a dictionary that contains all the various forms of the pronouns. Here is an example:
 
@@ -33,6 +33,7 @@ lang.pronouns.thirdperson
 lang.pronouns.massnoun
 lang.pronouns.male
 lang.pronouns.female
+lang.pronouns.nonbinary
 lang.pronouns.plural
 lang.pronouns.firstperson
 lang.pronouns.secondperson
@@ -66,7 +67,7 @@ Here is a "non-binary" character who prefers to be referred to as "they".
 createItem("Leslie", NPC(),{
   loc:"lounge",
   properName:true, 
-  pronouns:lang.pronouns.plural,
+  pronouns:lang.pronouns.nonbinary,
   examine:"They look happy to see you.",
 })
 ```
@@ -96,6 +97,8 @@ settings.roomTemplate = [
 
 # Responses
 
+With that out of the way, we can now look at how to give our commands language-neutral responses.
+
 We can set the response to:
 
 ```javascript
@@ -112,9 +115,8 @@ To illustrate, here are three objects.
 
 Name|teapot|shoes|Zoe
 ---|---|---|---
-Alias|||Zoë
+alias|||Zoë
 pronouns|thirdperson|plural|female
-byname|teapot|shoes|Zoë
 INDEFINITE|a teapot|some shoes|Zoë
 DEFINITE|the teapot|the shoes|Zoë
 
@@ -150,7 +152,7 @@ We also need to conjugate the verb so it is of the correct form. Quest has the `
 -> You attack Mary. She looks angry.
 ```
 
-Because we often want to start a sentence with the object doing the verb, Quest has a `lang.pronounVerb` that will get the gender of the object and add the conjugated verb. Setting the third parameter to `true` capitalises the phrase for us.
+Because we often want to start a sentence with the object doing the verb, Quest has a `lang.pronounVerb` function that will get the gender of the object and add the conjugated verb. Setting the third parameter to `true` capitalises the phrase for us.
 
 ```javascript
 "You attack " + lang.getName(object, {article:DEFINITE}) + ". " + lang.pronounVerb(object, "look", true) + " angry."
@@ -158,7 +160,7 @@ Because we often want to start a sentence with the object doing the verb, Quest 
 
 # Using Text Processor Directives
 
-Having said all that, a better way is to use the text processor. So why did I bother writing all that? Well, the text processor uses those same constructs in the background, and I think it is easier to understand the directives if we work our way to them slowly.
+Having said all that, a better way - in my opinion - is to use the text processor. So why did I bother writing all that? Well, the text processor uses those same constructs in the background, and I think it is easier to understand the directives if we work our way to them slowly.
 
 Here is what it looks like:
 
@@ -190,19 +192,19 @@ msg("You attack {nm:object:the}. {pv:object:look:true} angry.", tpParams)
 The verb "to be" is a bit odd in English in that the conjugated forms are very different. You may be tempted to do this:
 
 ```javascript
-msg("{nv:object:is:true} carrying a bike.", {object:object})
+msg("{nv:object:is:true} carrying a rabbit.", {object:object})
 ```
 
-Quest is going to see "is" and conjugate it as a regular verb, and you will get something like "Mary isses carrying a bike." You need the infinitive form, i.e., "be" for this to work properly.
+Quest is going to see "is" and conjugate it as a regular verb, and you will get something like "Mary isses carrying a rabbit." You need the infinitive form, i.e., "be" for this to work properly.
 
 ```javascript
-msg("{nv:object:be:true} carrying a bike.", {object:object})
+msg("{nv:object:be:true} carrying a rabbit.", {object:object})
 ```
 
-You can use an apostrophe to indicate you want a verbal contraction. This example will give "She's carrying a bike.".
+You can use an apostrophe to indicate you want a verbal contraction. This example will give "She's carrying a rabbit.".
 
 ```javascript
-msg("{pv:object:'be:true} carrying a bike.", {object:object})
+msg("{pv:object:'be:true} carrying a rabbit.", {object:object})
 ```
 
 
