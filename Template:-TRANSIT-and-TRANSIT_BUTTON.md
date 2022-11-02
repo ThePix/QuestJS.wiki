@@ -25,12 +25,13 @@ createItem("button_g", TRANSIT_BUTTON("lift", "dining_room"), {
 })
 ```
 
-The three important attributes are:
-- "transitDest", the name of the destination to go to when the button is pressed - set by the templates.
+The TRANSIT_BUTTON template needs two attributes, the name of the lift (the "loc" attribute will be set to this so you do not have to) and the name of the destination (for the "transitDest" attribute).
+
+Two further important attributes are:
 - "transitAlreadyHere", pressing the button when the lift is already on this floor will give this message.
 - "transitGoToDest", pressing the button when the lift is going to this floor will give this message (can be a function too).
 
-The second and third will use defaults set in lang-en.js, but I would recommend setting them, as in this example (which sets it to the defaults).
+These will use defaults set in lang-en.js, but I would recommend setting them, as in this example (which sets it to the defaults!).
 
 ```javascript
 createItem("button_g", TRANSIT_BUTTON("lift", "dining_room"), {
@@ -48,7 +49,7 @@ That is it, you now have a working lift. Of course, they are plenty of options y
 
 ### Checking and changing state
 
-Use the `getTransitDestLocation()` function of the transit location (e.g., the lift, `w.lift`) to get the name of the location the transit is current at (e.g., "dining_room" if it is on the ground floor), or use `getTransitDestButton()` to get the button object (e.g., `w.button_g`).
+Use the `getTransitDestLocation()` function of the transit location (e.g., the lift, `w.lift` in the example) to get the name of the location the transit is current at (e.g., "dining_room" if it is on the ground floor), or use `getTransitDestButton()` to get the button object (e.g., `w.button_g`).
 
 Use `isTransitHere(char)` to determine if the transit is at the location the given character is at (defaults to the player if not given). Probably only useful if you are implementing a call button.
 
@@ -69,7 +70,7 @@ You can also give the transit itself a "testTransit" function that works like "t
 
 ### `transitDest` text processor directive
 
-Usually a lift will have something inside it indicating the floor it is on. You can add that to the description using the `transitDest` text processor directive. If this is used whilst the player is in the lift, Quest will automatically assume yo mean that transit location.
+Usually a lift will have something inside it indicating the floor it is on. You can add that to the description using the `transitDest` text processor directive. If this is used whilst the player is in the lift, Quest will automatically assume you mean that transit location.
 
 ```javascript
 createRoom("lift", TRANSIT("east"), {
@@ -128,7 +129,7 @@ Let us suppose this is a bus. In this variation we have "transitAutoMove" set to
 
 We also have the `afterTransitMove` attribute set to a function. This fires when the player moves, after the "transitGoToDest" attribute has been displayed (and not at all if the "transitAlreadyHere" attribute has been displayed!). All it does is reduces the player's cash by 25, the cost of the ticket. Parameters are given so you could potentially set the cost depending on the distance, but whether that is worth doing is questionable.
 
-That means we have to stop the player getting on the bus if she does not have enough cash. For that we have the `transitCheck` function, which fires before the menu is offered (note that it is not used if the player presses a button). If all is well, it should return `true`. If not, it should give a message and then return `false`.
+That means we have to stop the player getting on the bus if she does not have enough cash. For that we have the `testTransit` function, which fires before the menu is offered (note that it is not used if the player presses a button). If all is well, it should return `true`. If not, it should give a message and then return `false`.
 
 ```javascript
 createRoom("bus", TRANSIT("east"), {
@@ -147,14 +148,13 @@ createRoom("bus", TRANSIT("east"), {
   },
 })
 ```
+
 An alternative way to restrict access to the bus would be to have a script on the exit leading to it do the job. You would need to do that on every exit that goes to the bus.
 
 
 ### Rooms inside the transit
 
-You can add rooms to the transit location, allowing the player to, for example, walk up the train to the restaurant.
-
-That said, by default this is not possible if you are using the built-in map system (you could add it yourself, but it will not be simple).
+You can add rooms to the transit location, allowing the player to, for example, walk up the train to the restaurant. Note that if you are using the built-in map system, this will not work (you could add it yourself, but it will not be simple).
 
 
 ### Events
@@ -166,7 +166,7 @@ The "afterTransitMove(toLoc, fromLoc)" event will be called on the transit locat
 
 The transit system lends itself well to building a modular adventure, in which new regions are added at a later date and/or created by other authors.
 
-Each region would be defined in its own file (or set of files), and would include the button for the transit. Adding the file to the list of files in settings.js will add it to the game world. Because of the way games are saved during play, your players will be able to access the new region with characters that have already explored the earlier regions. Just head to the transit system; the new button will be there and useable.
+Each region would be defined in its own file (or set of files), and would include the button for the transit. Adding the file to the list of files in settings.js will add it to the game world. Because of the way games are saved during play, your users will be able to access the new region with characters that have already explored the earlier regions. Just head to the transit system; the new button will be there and useable.
 
 
 ### Other Attributes
@@ -178,13 +178,13 @@ Be aware that the transit location has its own "beforeEnter" and "templatePostLo
 
 If you are feeling adventurous...
 
-An advantage of these techniques is that if decide you want to set up the lift differently, you should just have to make a single change, rather than changing each and every button or exit. Of course, if you only have two, it may not be worth it.
+An advantage of the techniques described below is that if decide you want to set up the lift differently, you should just have to make a single change, rather than changing each and every button or exit. Of course, if you only have two, it may not be worth it.
 
 #### Buttons in a loop
 
 As the buttons are very similar, you might want to create them in a loop. That is, you set up a list that you iterate through using a `for` loop, and create a button for each entry.
 
-This example sets up two list, the first is the name of the destinations on each floor. The second is the alias - what the player will see. Then there is the loop, which runs createItem for each entry. It counts down so the buttons appear in the side pane highest at the top.
+This example sets up two lists, the first is the name of the destinations on each floor. The second is the alias - what the player will see. Then there is the loop, which runs createItem for each entry. It counts down so the buttons appear in the side pane highest at the top.
 
 ```javascript
 const liftDests = ['lobby', 'shops', 'entertainment', 'sun deck']
