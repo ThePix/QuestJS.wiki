@@ -19,7 +19,7 @@ createItem("secret_door", OPENABLE(false), {
 
 The "openable" attribute will be `true`.
 
-If the item has "testOpen" or "testClose" attributes, these functions will be run before the item is opened or closed. If it returns `false` the action is cancelled. The function should give a message saying why. If the item has "afterOpen" or "afterClose" attributes, these functions will be run when the item is successfully opened or closed, after the message is printed. All these functions are sent the character doing it as a parameter, but often you can safely assume this will be the player.
+If the item has "testOpen" or "testClose" attributes, these functions will be run before the item is opened or closed. If it returns `false` the action is cancelled - the function should give a message saying why. If the item has "afterOpen" or "afterClose" attributes, these functions will be run when the item is successfully opened or closed, after the message is printed. All these functions are sent a diction with "char" set to the character doing it as a parameter.
 
 ### Locking
 
