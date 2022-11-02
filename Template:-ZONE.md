@@ -11,26 +11,30 @@ Note that NPCs may be unable to navigate their own path across a zone (they can 
 
 Zones are in an optional library, so the first step is to tell Quest to include it. Somewhere in your settings.js file add this line:
 
-```
+```javascript
 settings.libraries.push('zone')
 ```
 
 In Quest 6 you can create a zone very easily using a single location, by giving it the ZONE template. Here is a simple example for a desert.
 
-    createRoom("desert", ZONE(), {
-      desc:function() {
-        return 'You are stood in the desert.' + this.getFeatureDescs()
-      },
-    });
+```javascript
+createRoom("desert", ZONE(), {
+  desc:function() {
+    return 'You are stood in the desert.' + this.getFeatureDescs()
+  },
+})
+```
 
 Quest tracks the player's position as co-ordinates, using two attributes, positionX and positionY (as you go east, x increases; as you go north, y increases). You should ensure both these are set before the player goes into the desert (they will default to 0, 0 otherwise). The easiest way (assuming a single point of entry to the desert) is to set them up in the player object at the start.
 
-    createItem("me", PLAYER(), { 
-      loc:"temple",
-      regex:/^(me|myself|player)$/,
-      positionX:5,
-      positionY:0,
-    });
+```javascript
+createItem("me", PLAYER(), { 
+  loc:"temple",
+  regex:/^(me|myself|player)$/,
+  positionX:5,
+  positionY:0,
+})
+```
 
 At some point in your game, have an exit going to "desert", and that will take the player to the desert. A very boring desert; every location is identical, but if you drop an object in a location, you will be able to leave it and come back to it. It is also infinite in all directions, and there is no way out of it.
 
@@ -39,12 +43,14 @@ At some point in your game, have an exit going to "desert", and that will take t
 
 Let us put a tower in the desert. A tower will be visible from some distance away, so we will flag this as a feature of the zone.
 
-    createItem("tower", ZONE_FEATURE('desert', -1, 3, 4), {
-      featureLook:"There is a tower to the #.",
-      featureLookHere:"There is a tall stone tower here.",
-      zoneMapName:'Ancient tower',
-      examine:"The tower looks ancient, but in a fair state of repair. It is about four storeys high.",
-    });
+```javascript
+createItem("tower", ZONE_FEATURE('desert', -1, 3, 4), {
+  featureLook:"There is a tower to the #.",
+  featureLookHere:"There is a tall stone tower here.",
+  zoneMapName:'Ancient tower',
+  examine:"The tower looks ancient, but in a fair state of repair. It is about four storeys high.",
+})
+```
 
 The ZONE_FEATURE template requires four parameters; the first is the name of the zone (the room we created earlier). The next two given the x and y co-ordinates of the location the feature is in. The fourth is the range; how close the player has to be to see the feature. In this case she will be able to see the tower if within 4 squares.
 
@@ -61,26 +67,25 @@ You will likely want to limit the extent of the wilderness (otherwise some playe
 
 Borders are items with the ZONE_BORDER template, and some special attributes.
 
-```
-    createItem("barrier", ZONE_BORDER('desert'), {
-      examine:"It is invisible!",
-      scenery:true,
-      border:function(x, y) {
-        return (x * x + y * y > 49)
-      },
-      borderMsg:"You try to head #, but hit an invisible barrier.",
-      borderDesc:"The air seems to kind of shimmer.",
-    });
+```javascript
+createItem("barrier", ZONE_BORDER('desert'), {
+  examine:"It is invisible!",
+  scenery:true,
+  border:function(x, y) {
+    return (x * x + y * y > 49)
+  },
+  borderMsg:"You try to head #, but hit an invisible barrier.",
+  borderDesc:"The air seems to kind of shimmer.",
+})
 
-    createItem("canyon", ZONE_BORDER('desert'), {
-      examine:"It looks very deep!",
-      scenery:true,
-      border:function(x, y) {
-        return (x - y > 5)
-      },
-      //borderMsg:"You cannot go #, the canyon is too wide to jump and too steep to climb.",
-      borderDesc:"There is a deep canyon southeast of you, running from the southwest to the northeast.",
-    });
+createItem("canyon", ZONE_BORDER('desert'), {
+  examine:"It looks very deep!",
+  scenery:true,
+  border:function(x, y) {
+    return (x - y > 5)
+  },
+  borderDesc:"There is a deep canyon southeast of you, running from the southwest to the northeast.",
+})
 ```
 
 The template needs to be given the name of the zone, as usual. "borderDesc" will be added to the location description when the player is adjacent to the border (and is optional). I have chosen to flag both as scenery.
@@ -93,20 +98,24 @@ The first border above uses Pythagoras! If x squared plus y squared is greater t
 
 The second defines a region to the southeast the player cannot go. The border is a diagonal line, running from sw to ne. It can be helpful to consider what happens if the player goes due north, south, east or west when thinking about these. If the player heads east, then x will increase, but y stays at zero. As x rises to 5, the function will return `false`, but at 6 it returns `true`; at that point the player has hit the border. Similarly when heading south, the player will hit a border when y is 5. If you draw a line between these two, you can see where the border is.
 
+Your border function could depend on the state of an object in the game. Perhaps one area is only accessible once the rockfall is cleared.
+
 
 ## Exits
 
 We need at least one way for the player to escape the desert. Perhaps, in addition, the player can enter the tower with "in", and let us suppose there is a bridge over the canyon due east of the origin. To do that we need to go back to the "desert" object, and add a "zoneExits" attribute.
 
-    createRoom("desert", ZONE(), {
-      zoneExits:[
-        {x:-1, y:3, dir:'in', dest:'inside_tower', msg:'You step inside the tower, and climb the step, spiral staircase to the top.'},
-        {x:5, y:0, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
-      ],
-      desc:function() {
-        return 'You are stood in the desert.' + this.getFeatureDescs()
-      },
-    });
+```javascript
+createRoom("desert", ZONE(), {
+  zoneExits:[
+    {x:-1, y:3, dir:'in', dest:'inside_tower', msg:'You step inside the tower, and climb the step, spiral staircase to the top.'},
+    {x:5, y:0, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+  ],
+  desc:function() {
+    return 'You are stood in the desert.' + this.getFeatureDescs()
+  },
+})
+```
 
 The "zoneExits" attribute is an array of objects, so you can have as many as you like. Each exit needs x and y co-ordinates to define its position - the same as the tower - plus a direction, "dir". You also need to set the destination with "dest" - the name of the room the player will go to. The "msg" is the text that will be shown.
 
@@ -114,26 +123,28 @@ Note that the direction must be all lowercase, the full word, no spaces.
 
 It is worth discussing the exit going the other way. If the bridge location is given a "west" exit going to "desert", then you are good to go. However, if there are multiple access points to the zone and the player can leave from one and return to a different one, or if you have more than one zone, you have a bit more work to do, as you need to ensure that when the player goes into the zone, the x and y co-ordinates are right. You could do that in various places, for example in the "use" script of the exit that takes he player to the zone, but the easiest is to do it in a "beforeEnter" script on the location the player is going from. Here is an example:
 
-    createRoom("bridge", {
-      desc:'From the bridge you can just how deep the canyon is.',
-      west:new Exit('desert'),
-      east:new Exit('road'),
-      beforeEnter:function() {
-        game.player.positionX = 5
-        game.player.positionY = 0
-      },
-    });
-
-Borders can be changed during play to modify where the player can get to.
+```javascript
+createRoom("bridge", {
+  desc:'From the bridge you can just how deep the canyon is.',
+  west:new Exit('desert'),
+  east:new Exit('road'),
+  beforeEnter:function() {
+    game.player.positionX = 5
+    game.player.positionY = 0
+  },
+})
+```
 
 
 ## Items
 
 If you want to have ordinary items in the zone at the start of your game, you should give them the ZONE_ITEM template, with the parameters being the name of the zone, and the x and y co-ordinates. Note that you should not give a "loc" attribute. An example:
 
-    createItem("silver_coin", TAKEABLE(), ZONE_ITEM('desert', 1, 1), {
-      examine:"A curious silver coin; you do not recognise it. It says it is worth two dollars.",
-    });
+```javascript
+createItem("silver_coin", TAKEABLE(), ZONE_ITEM('desert', 1, 1), {
+  examine:"A curious silver coin; you do not recognise it. It says it is worth two dollars.",
+})
+```
 
 If the zone is big, the chances of the player just stumbling across an item is small, so plan accordingly.
 
@@ -142,29 +153,31 @@ If the zone is big, the chances of the player just stumbling across an item is s
 
 You can use the default "desc" attribute of the zone, and instead add a "descs" attribute to give a bit more variety to the descriptions as the player moves about the zone. The "descs" attribute is an array of descriptions, each with a rule for when to use it (except the last). Quest will use the first description it finds for which the rule fits. This example has four elements in the array:
 
-    createRoom("desert", ZONE(), {
-      zoneExits:[
-        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
-        {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
-      ],
-      descs:[
-        {
-          x:5, y:0,
-          desc: 'You are stood on a road heading west through a desert, and east over a bridge.'
-        },
-        {
-          when:function(x, y) { return y === 0 },
-          desc:'You are stood on a road running east to west through a desert.',
-        },
-        {
-          when:function(x, y) { return y > 0 },
-          desc:'You are stood in the desert, north of the road.',
-        },
-        {
-          desc:'You are stood in the desert, south of the road.',
-        },
-      ],
-    });
+```javascript
+createRoom("desert", ZONE(), {
+  zoneExits:[
+    {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
+    {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+  ],
+  descs:[
+    {
+      x:5, y:0,
+      desc: 'You are stood on a road heading west through a desert, and east over a bridge.'
+    },
+    {
+      when:function(x, y) { return y === 0 },
+      desc:'You are stood on a road running east to west through a desert.',
+    },
+    {
+      when:function(x, y) { return y > 0 },
+      desc:'You are stood in the desert, north of the road.',
+    },
+    {
+      desc:'You are stood in the desert, south of the road.',
+    },
+  ],
+})
+```
 
 The first element has "x" and "y" attributes; it will be used only when both match the player's current position. The second and third have a "when" function; the description will be used when the function returns true. The last has no conditions; it is the default.
 
@@ -177,16 +190,18 @@ How complicated you make it is up to you. It has the potentially to get very big
 
 Zones have a built-in map facility, so drawing a map of the zone is trivial; just add a "size" attribute.
 
-    createRoom("desert", ZONE(), {
-      zoneExits:[
-        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
-        {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
-      ],
-      size:10,
-      desc:function() {
-        return 'You are stood in the desert.' + this.getFeatureDescs()
-      },
-    });
+```javascript
+createRoom("desert", ZONE(), {
+  zoneExits:[
+    {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
+    {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+  ],
+  size:10,
+  desc:function() {
+    return 'You are stood in the desert.' + this.getFeatureDescs()
+  },
+})
+```
 
 The map is assumed to be centred at 0,0, and to extend "size" locations in all four directions. Go into your game, navigate to the zone, and type MAP. You should see a yellow blob - all the locations the player can access - surrounded by light grey. Each feature should appear as a blue circle, and the player as a black square.
 
@@ -196,32 +211,36 @@ If the borders and features change during play, the MAP command will display the
 
 If the player can access the map, you have various options for customising it. You can modify various defaults in the zone object.
 
-    createRoom("desert", ZONE(), {
-      zoneExits:[
-        {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
-        {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
-      ],
-      size:10,
-      desc:function() {
-        return 'You are stood in the desert.' + this.getFeatureDescs()
-      },
-      insideColour:'green',         // Locations the player can access
-      outsideColour:'transparent',  // Locations the player cannot access
-      mapBorder:false,              // Hide the map border
-      featureColour:'blue',         // Default colour for features
-      playerColour:'black',         // Colour of the player
-      cellSize:20,                  // The size of each location, if less than 10 the player will disappear!
-      mapFont:'italic 10px serif',   // Style of the labels for features
-    });
+```javascript
+createRoom("desert", ZONE(), {
+  zoneExits:[
+    {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
+    {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+  ],
+  size:10,
+  desc:function() {
+    return 'You are stood in the desert.' + this.getFeatureDescs()
+  },
+  insideColour:'green',         // Locations the player can access
+  outsideColour:'transparent',  // Locations the player cannot access
+  mapBorder:false,              // Hide the map border
+  featureColour:'blue',         // Default colour for features
+  playerColour:'black',         // Colour of the player
+  cellSize:20,                  // The size of each location, if less than 10 the player will disappear!
+  mapFont:'italic 10px serif',   // Style of the labels for features
+})
+```
 
 You can change the colour of a feature and give it a label using "zoneColour" and "zoneMapName" attributes, for example:
 
-    createItem("cactus", ZONE_FEATURE('desert', -1, 4, 2), {
-      featureLook:"There is a big cactus to the #.",
-      zoneColour:'green',
-      zoneMapName:'Strange cactus',
-      examine:"Prickly!",
-    });
+```javascript
+createItem("cactus", ZONE_FEATURE('desert', -1, 4, 2), {
+  featureLook:"There is a big cactus to the #.",
+  zoneColour:'green',
+  zoneMapName:'Strange cactus',
+  examine:"Prickly!",
+})
+```
 
 SVG is an extension to HTML, so you can use any colour that is understood by HTML, which is over a hundred named colours, or use the format `#rrggbb` or `#rgb` (or "transparent").
 
@@ -229,18 +248,20 @@ You can also add your own SVG elements to the map using the three attributes "ma
 
 This simple example draws a grey rectangle representing the east-west road.
 
-    createRoom("desert", ZONE(), {
-      zoneExits:[
-        {x:-1, y:3, dir:'in', dest:'inside_tower', msg:'You step inside the tower, and climb the step, spiral staircase to the top.'},
-        {x:5, y:0, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
-      ],
-      size:10,
-      desc:function() {
-        return 'You are stood in the desert.' + this.getFeatureDescs()
-      },
-      mapCells:[
-        '<rect x="0" y="162" width="336" height="16" stroke="none" fill="#999"/>'
-      ],
-    });
+```javascript
+createRoom("desert", ZONE(), {
+  zoneExits:[
+    {x:-1, y:3, dir:'in', dest:'inside_tower', msg:'You step inside the tower, and climb the step, spiral staircase to the top.'},
+    {x:5, y:0, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
+  ],
+  size:10,
+  desc:function() {
+    return 'You are stood in the desert.' + this.getFeatureDescs()
+  },
+  mapCells:[
+    '<rect x="0" y="162" width="336" height="16" stroke="none" fill="#999"/>'
+  ],
+})
+```
 
 SVG is a complex technology, and you can use it to draw anything, but how to do that is beyond the scope of this article.
