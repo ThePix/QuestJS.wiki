@@ -41,9 +41,9 @@ Gets the contents of the container as a single string.
 
 Checks if the given character has the key (or keys) required to open this container. The "toLock" parameter should be `true` if the item is to be locked, `false` otherwise.
 
-### `testDropIn(char, multiple, object, count)`
+### `testDropIn(options)` and `testTakeOut(options)`
 
-Checks if the container will allow the given character to put the given object in it. If not, it should give a message and return `false`.
+Checks if the container will allow the given character to put the given object in it or take it out. If not, it should give a message and return `false`. The options parameter is a dictionary with "char" set to the character", "item" to the item.
 
 ### See also...
 
@@ -63,9 +63,6 @@ createItem("big_kitchen_table",  SURFACE(), {
 });
 ```
 
-# Reacting to what the player does
-
-Both containers and surfaces can react to items going in or out. This is discussed under the TAKEABLE template, [here](https://github.com/ThePix/QuestJS/wiki/Template:-TAKEABLE#events).
 
 # Notes
 
