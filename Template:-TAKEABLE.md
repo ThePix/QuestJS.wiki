@@ -51,12 +51,12 @@ The attribute "takeable" will be `true`.
 
 The function `takeFromLoc(char)` can be used to change when an item is taken from. This can be useful for weird objects, such as ropes, where you need to consider which end of the rope is picked up.
 
-Use "testDrop" and "testTake" to control whether the item can be dropped or picked up in the current situation. Each take the character object and a Boolean that will be `true` if this is one of several items the player is trying to drop or take. The example shows how the Boolean should be used. The function should return `true` if the item can be picked up, or give a message saying why and return `false` otherwise.
+Use "testDrop" and "testTake" to control whether the item can be dropped or picked up in the current situation. Each take a dictionary parameter, which will include "char", the character doing it, and "multiple", a Boolean that will be `true` if this is one of several items the player is trying to drop or take. The example shows how the "multiple" value can be used. The function should return `true` if the item can be picked up, or give a message saying why and return `false` otherwise.
 
 ```
-  testTake:function(char, isMultiple) {
+  testTake:function(options) {
     if (this.nailed_down) {
-      msg(prefix(this, isMultiple) + "It is nailed down!")
+      msg(prefix(this, options) + "It is nailed down!")
       return false
     }
     return true
@@ -67,20 +67,6 @@ For custom take and drop messages, use "msgTake" and "msgDrop", strings that can
 
 ```
   msgTake:"{nv:char:take:true} {nm:item:the}.",
-```
-
-
-### Extending
-
-The TAKEABLE template is a function. If you want to add the template to a custom template you are better using the dictionary TAKEABLE_DICTIONARY, and doing it like this:
-
-```
-const TEAPOT = function() {
-  const res = $.extend({}, TAKEABLE_DICTIONARY)
-  res.teapot = true
-  ...
-  return res
-}
 ```
 
 
