@@ -87,10 +87,10 @@ createItem("leaf", COUNTABLE({woods:'infinity'}), {
   pluralAlias:"leaves",
   infinity:"lots of",
   examine:"There are leaves everywhere. You are in some woods in Autumn, so no surprise.",
-  testTakeRestrictions:function(char, isMultiple, n) {
+  testTakeRestrictions:function(options) {
     if (w.Mary.isAtLoc("woods")) {
-      msg("You pick up " + this.byname({article:DEFINITE, count:n}) + ". 'Why do you want a bunch of leaves?' asks Mary.");
-      msg("'No!' You quickly drop " + (n === 1 ? "it" : "them") + ".");
+      msg("You pick up " + lang.getName({article:DEFINITE, count:options.count}) + ". 'Why do you want a bunch of leaves?' asks Mary.");
+      msg("'I don't' You quickly drop " + (options.count === 1 ? "it" : "them") + ".");
       return false;
     }
     return true;
