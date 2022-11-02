@@ -16,12 +16,12 @@ Each template is actually a function that returns a dictionary, which allows the
 
 ### Implementation Note 1: Template Names in Capitals
 
-The reason for this is really just to make them stand out in your code. You can look quickly at an object, and see that one is SWICHABLE, that one is a CONTAINER, etc., before getting to the details of what it is.
+The reason for this is really just to make them stand out in your code. You can look quickly at an object, and see that one is SWITCHABLE, that one is a CONTAINER, etc., before getting to the details of what it is.
 
 
 ### Implementation Note 2: Templates not Classes
 
-Quest 5 is object-orientated, and it uses class inheritance to handle the general properties of an object. Thus, an apple is an instance of an edible item, which inherits from takeable items, which inherics from generic items, which inherits from generic objects (actually, it may not, but it could and arguably should). JavaScript is an object-orientated language (albeit a bit quirky) that fully supports inheritances, so why use templates instead?
+Quest 5 is object-orientated, and it uses class inheritance to handle the general properties of an object. Thus, an apple is an instance of an edible item, which inherits from takeable items, which inherits from generic items, which inherits from generic objects (actually, it may not, but it could and arguably should). JavaScript is an object-orientated language (albeit a bit quirky) that fully supports inheritances, so why use templates instead?
 
 Firstly, JavaScript does not support [multiple inheritance](https://en.wikipedia.org/wiki/Multiple_inheritance) (in common with many languages, such as C#, Java and Ruby). If you have a flashlight, you will want it to inherit takeable, but also to inherit switchable.
 
