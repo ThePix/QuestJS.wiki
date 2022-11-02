@@ -52,6 +52,8 @@ _Item priority:_ Items can be given an innate bonus by giving them a "parserPrio
 
 This means that if there is a "box" and a "big box" and only the big box can be opened (and so has an "open" attribute, OPEN BOX will assume the big box. Or, if there is a room with a woman, Mary, and an item, map, the user can type M,GET M and the parse will understand that Mary should get the map.
 
+See also [here](https://github.com/ThePix/QuestJS/wiki/Creating-Commands#other-options).
+
 ### Disambiguation
 
 This is when the parser cannot tell which item the user is referring to. Let us suppose there is a book, a pair of boots and seven bricks here, and the user types TAKE B. The parser cannot choose between the three, so offers a disambiguation menu.
@@ -65,7 +67,7 @@ If the player types something that does not match any of the items, this will ge
 
 # Debugging
 
-If you are wondering about the parser's decisions, type PARSER during play to turn the debugger on. Now each time you type a command, it will tell you what it is consider as a match for both the command and the candidate objects, plus the scores.
+If you are wondering about the parser's decisions, type PARSER during play to turn the debugger on (in "dev" mode only). Now each time you type a command, it will tell you what it is considering as a possible match for both the command and the candidate objects, plus the scores.
 
 ### Access the command
 
@@ -80,7 +82,7 @@ The basic principle is pretty straightforward. When the user types a command, th
 
 ### Preparation
 
-Quest will pass the user's text to `parser.parse`, when it will be broken into individual commands, and each is passed to `parser.parseSingle`, which in turn passes the single command to `parser.findCommand`, which normalises the text by stripping out extraneous white space and converting to lower case.
+Quest will pass the user's text to `parser.parse`, where it will be broken into individual commands, and each is passed to `parser.parseSingle`, which in turn passes the single command to `parser.findCommand`, which normalises the text by stripping out extraneous white space and converting to lower case.
 
 ### Selection
 
@@ -121,13 +123,17 @@ In the first place, this uses the _test function to decide if the regular expres
 
 # Other Parser Functions
 
+### parser.parse(string)
+
 This is the main function. Hand it a string containing a command, and it will try to parse it and execute the command. This is used by both text input and commands from clicking the side pane.
+
 
 ### parser.overrideWith(function)
 
-You can use this to temporarily subvert the parser. The command string sent to `parser.parse` will get passed to the given function, and no other action will be taken. This is used when asking the player a question, as you want to capture the response to handle it, rather than have the parser deal with it.
+You can use this to temporarily subvert the parser. The command string sent to `parser.parse` will get passed to the given function, and no other action will be taken. This is used when asking the user a question, as you want to capture the response to handle it, rather than have the parser deal with it.
 
 Once it has been used the function is automatically discarded and normal service resumes. You can force that to happen by calling `parser.overrideWith()` (i.e., with no parameters). This may be useful if the player does a mouse click instead of text input, and you need to clear it ready for the next command.
+
 
 ### parser.currentCommand
 
@@ -141,11 +147,13 @@ objects|array|The matched items; this is what gets passed to the command's "scri
 objectTexts|array|The text the items were matched against
 score|number|The score evaluated by the parser when deciding hood good the match was
 
+
 ### parser.pronouns
 
 What object does "it" "her" etc. currently point to?
 
 If you have an object transform in to another, yoiu may want to set this so "it" continues to point to the new object.
+
 
 ### parser.keepTogether
 
@@ -167,7 +175,6 @@ It is just possible an author might want different types of comments, so could s
 Finds a suitable item for the given string fragment, scopes (array of item arrays) and command parameters (the objects attribute for this bit of the command). It is also passed `objs`; this is an array that the found object lists are added to. We do not want to add duplicates, so this is accumulative.
 
 The complicated part is removing duplicates, which can happen if a name has a comma or "and" in it.
-
 
 
 ### `parser.findInScope`
