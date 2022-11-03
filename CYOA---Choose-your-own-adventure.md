@@ -47,3 +47,42 @@ createChoice("Go to dining room", {
 })
 ```
 
+### Links in the text
+
+You can also embed options in the text itself. This version of the lounge has the "c3" option flags as not to be listed. It is, however, referenced in the description, using the "option" text processor directive.
+
+```javascript
+createChoice("lounge", {
+  desc:"The lounge is boring, you wonder where to go. How about {option:c3:just leaving the house}.",
+  c1:new Option("Go to dining room"),
+  c2:new Option("kitchen", {alias:'Go the other way'}),
+  c3:new Option("Just leave", {doNotList:true}),
+})
+```
+
+It you are intending to have all your options in the text, rather than listed, across the entire game you can just set `settings.includeChoices = false` in settings.js; you then can omit the "doNotList".
+
+```javascript
+createChoice("lounge", {
+  desc:"The lounge is boring, you wonder where to go. The {option:c2} or the {option:c1:dining room} perhaps?. How about {option:c3:just leaving the house}.",
+  c1:new Option("Go to dining room"),
+  c2:new Option("kitchen", {alias:'Go the other way'}),
+  c3:new Option("Just leave"),
+})
+```
+
+Note that the first "option" directive has no text; it will just use the alias for the Option object
+
+### Basic options
+
+Most of the styling options discussed elsewhere - particular those using CSS - still apply.
+
+Name|Type|Default|Comment
+---|---|---|---
+clearScreenOnRoomEnter|Boolean|false|Set to true to clear the screen each time the player makes a choice
+includeChoices|Boolean|true|Set to false to stop having the options listed after the passage is displayed
+includeHeadings|Boolean|false|Set to true to have the alias of the passage shown as a title
+includeObjects|Boolean|false|Set to true to have a list of items at the current location displayed
+
+
+
