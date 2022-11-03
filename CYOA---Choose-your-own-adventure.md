@@ -1,5 +1,8 @@
 There are a lot of options for authors wanting to write a CYOA-style game, such as Squiffy and Twine, so why use QuestJS? What QuestJS offers is a world model. If you are creating a simple game, QuestJS is not the best tool. If you plan to include an inventory and want to track where objects are, then QuestJS is a great alternative.
 
+If you want to have no text input, but still want the side panes, with the compass rose and item interactions, see [elsewhere](https://github.com/ThePix/QuestJS/wiki/No-Command-Line). This is about a game with a world model, but all interactions are via links within or beneath the main text.
+
+### Setting up
 
 By default, the CYOA library is not included in a Quest 6 game (though the file is present). The first step, then, is to tell Quest to include this library. To do that, add this line to your settings.js file (and indeed all options that start "settings" should go in that file):
 
