@@ -1,12 +1,12 @@
 As of QuestJS 1.2, conversion software is included. This is in the folder "convert" and comprises a web page, plus a JavaScript file.
 
-However, please understand that this is no magic bullet. You will still need to go though every script and check it yourself. It may improve over time, but probably not to a huge degree and it will ever be perfect. How it fares on your game will depend on many scripts you have and how complex they are.
+However, please understand that this is no magic bullet. You will still need to go though every script and check it yourself. It may improve over time, but probably not to a huge degree and it will never be perfect. How it fares on your game will depend on many scripts you have, how complex they are and what features of the Quest language you use.
 
 ### How To Use
 
 #### Fire up the convertor
 
-Double click converter/index.html. You should see a web page with two big text areas and some blue text. Quest 5 goes in the top, QuestJS comers out the bottom.
+Assuming you have QuestJS already on your computer, double click converter/index.html. You should see a web page with two big text areas and some blue text. Quest 5 goes in the top, QuestJS comes out the bottom.
 
 #### Create a blank game
 
@@ -20,21 +20,25 @@ If your game is online, you will, of course, need to download it first.
 
 Hopefully you can now see the code for your game. It should start like this (the numbers might be different)
 
+```
 <!--Saved by Quest 5.8.6809.15141-->
 <asl version="580">
+```
 
 #### Conversion
 
-Select the whole thing - use [ctrl]-A to select all - and copy-and-paste the entire thing into the top text box on the converter web page.
+Select the whole thing - use [ctrl]-A to select all - and copy-and-paste the entire contents into the top text box on the converter web page.
 
 You can now click on each of the five buttons to extract the respective QuestJS code. For example, click "Settings" to get the code to go into the settings.js file. The blue text will tell you what to do with the code.
 
 
 #### Test and tweak
 
-Open up your game, and see what happens.
+Open up your game, and see what happens. You will need to append "?conv" to the URL to see your converted game.
 
+```
     index.html?conv
+```
 
 If you are really lucky, it will open up fine, but chances are you will have some tweaking to do. Press F12 to open the console, and see where is choked. Do one issue at a time; when corrected, reload the page, and see where it gets to.
 
