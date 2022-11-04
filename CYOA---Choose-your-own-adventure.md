@@ -1,12 +1,18 @@
 _This is currently under development. What is written here is unlikely to change, but the system is still untested except in its most basic form._
 
-CYOA games can be thought of as navigating time. Games are composed of a branching series of events, and the player experiences those events over time. Parser games, on the other hand, can be thought of as navigating geography. Games are composed for a series of locations, and the player explores the geography of the game.
+### Why Use QuestJS CYOA?
 
-There are a lot of options for authors wanting to write a CYOA-style game, such as Squiffy and Twine, and if you want a simple time-based game, these are great; I would not recommend QuestJS, you are better using a simpler system.
+A CYOA, or "Choose your own adventure" is composed of a series of text passages that the user navigates by clicking either a link in the text itself or a list of options after the text. Each passage might have between one and four options to choose from, making the process interactive - the user can choose the course of the story.
 
-But what if you want to create a CYOA game with a world model? That is, the user makes a selection from a list, and moves to the next event, if a flow of time, but at the same time there is a world geography with items that have specific and persistent locations. This is where QuestJS CYOA excels. While you can do this with other systems, as far as I know QuestJS CYOA is the only one to have it built-in.
+CYOA games can be thought of as navigating _time_. Games are composed of a branching series of events, and the player experiences those events over time.
 
-By the way, if you want to have no text input, but still want the side panes, with the compass rose and item interactions, see [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line). 
+Parser games, on the other hand, can be thought of as navigating _space_. Games are composed for a series of locations, and the player explores the geography of the game.
+
+There are a lot of options for authors wanting to write a CYOA-style game, such as Squiffy and Twine, and if you want a simple time-based game, these are great; I would not recommend QuestJS, you are better served by using a simpler system.
+
+But what if you want to create a CYOA game with a world model? That is, the user makes a selection from a list, and moves to the next event, in a flow of time, but at the same time there is a world geography with items that have specific and persistent locations. This is where QuestJS CYOA excels. While you can do this with other systems, as far as I know QuestJS CYOA is the only one to have it built-in.
+
+By the way, if you want to have no text input, but still want the side panes, with the compass rose and item interactions, you are better off creating a parser game, but with the command line disabled. See [here for details](https://github.com/ThePix/QuestJS/wiki/No-Command-Line). 
 
 
 ### Setting up
