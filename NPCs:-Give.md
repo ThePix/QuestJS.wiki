@@ -46,7 +46,7 @@ The second example is for a character who will accept anything, but has a specia
 ```
   receiveItems:[
     {
-      item:w.book, 
+      item:"book", 
       script:function(p) { 
         msg("'Oh!' says Kyle. 'Is this a book?'")
         util.giveItem(p)
@@ -74,6 +74,7 @@ npc|The receiver
 toLoc|The receiver's name
 fromLoc|The giver's name
 
+_NOTE:_ The "item" attribute can be set to either the item itself, as done for the first example, or to the item name, as in the second example. If you use the item itself, the item _must_ be defined earlier (either higher up the file or in a file that loads earlier). If it is not, "item" will be set to `undefined` and it will match things it should not and general confusion will result!
 
 ### Alternatively...
 
