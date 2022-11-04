@@ -1,3 +1,5 @@
+_This is currently under development. What is written here is unlikely to change, but the system is still untested except in its most basic form._
+
 CYOA games can be thought of as navigating time. Games are composed of a branching series of events, and the player experiences those events over time. Parser games, on the other hand, can be thought of as navigating geography. Games are composed for a series of locations, and the player explores the geography of the game.
 
 There are a lot of options for authors wanting to write a CYOA-style game, such as Squiffy and Twine, and if you want a simple time-based game, these are great; I would not recommend QuestJS, you are better using a simpler system.
