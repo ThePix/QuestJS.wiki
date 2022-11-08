@@ -19,7 +19,7 @@ Quest uses regular expressions to match input to commands, and then fragments of
 You can give a command multiple regular expressions, using "regexes" rather than "regex". You can put some of your alternatives in dictionaries and tell Quest to rearrange the ordering. Here is a command that will let the player do USE x TO SLICE y or USE y to SLICE x. in the latter case, the regex is flagged so the objects will be reversed. You can also use a custom function, "func", which will be passed the object list, and you can manipulate it as you see fit.
 
 ```
-commands.unshift(new Cmd('SliceCarrot', {
+new Cmd('SliceCarrot', {
   rules:[cmdRules.isHeld],
   regexes:[
     /^use (.+) to slice (.+)$/,
@@ -34,7 +34,7 @@ commands.unshift(new Cmd('SliceCarrot', {
     msg("You slice {nm:ob1:the} with {nm:ob2:the}.", {ob1:objects[1][0], ob2:objects[0][0]})
     // ...
   },
-}))
+})
 ```
 
 #### Anti-regexes
@@ -46,7 +46,7 @@ This can be helpful if you have two similar commands. One example is with GIVE w
 Another is for casting spells, where you want CAST STONESKIN and CAST STONESKIN ON ME to be handled by one command, but CAST ICE SHARD AT ORC to be handled with another. The issue is that CAST STONESKIN ON ME is going to be matched by both, and the latter will win as it matches an item. the solution is to give an antiRegex.
 
 ```javascript
-commands.push(new Cmd('CastSpell', {
+new Cmd('CastSpell', {
   regexes:[
     /^(?:cast|invoke) (.+)$/,
     /^(?:cast|invoke) (.+) on (?:me|self)$/,
@@ -54,7 +54,7 @@ commands.push(new Cmd('CastSpell', {
 ...
 
 
-commands.push(new Cmd('CastSpellAt', {
+new Cmd('CastSpellAt', {
   antiRegexes:[
     /^(?:cast|invoke) (.+) on (?:me|self)$/,
   ],
