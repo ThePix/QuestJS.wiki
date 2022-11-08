@@ -108,7 +108,7 @@ const createPlayerMoodObject = function(name, options) {
     },
     afterCreation:function(o) {
       for (const s of o.options) {
-        commands.unshift(new Cmd(s, {
+        new Cmd(s, {
           regex:new RegExp('^' + s.toLowerCase() + ' ' + o.alias.toLowerCase() + '$'),
           objects:[],
           value:s,
@@ -117,7 +117,7 @@ const createPlayerMoodObject = function(name, options) {
             o.set(this.value)
             return world.SUCCESS_NO_TURNSCRIPTS
           }
-        }))
+        })
       }
     },
   })
