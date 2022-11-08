@@ -202,7 +202,7 @@ You can easily add your own debugging commands - just wrap the normal command in
 
 ```
 if (settings.playMode === 'dev') {
-  commands.push(new Cmd('DebugCheat', {
+  new Cmd('DebugCheat', {
     regex:/^cheat$/,  
     objects:[
     ],
@@ -213,6 +213,6 @@ if (settings.playMode === 'dev') {
       w.macguffin.loc = player.name
       return world.SUCCESS
     },
-  })) 
+  })
 }
 ```
