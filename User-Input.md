@@ -224,7 +224,7 @@ This means you may find "The" gets prepended to a name when it should not. To pr
 If you want to see what each one looks like, put this command in your game. You can then do "dialog showMenuWithNumbers" etc., to see each menu. Note that is is case sensitive.
 
 ```
-commands.unshift(new Cmd('DialogTest', {
+new Cmd('DialogTest', {
   npcCmd:true,
   regex:/^(?:dialog) (.*)$/,
   objects:[
@@ -239,7 +239,7 @@ commands.unshift(new Cmd('DialogTest', {
     })
     return world.SUCCESS_NO_TURNSCRIPTS
   },
-}))
+})
 ```
 
 
