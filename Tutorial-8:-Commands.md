@@ -7,7 +7,7 @@ There are two parts to this. First the command itself, and second the response f
 
 ### The Command
 
-The code for the command looks like this (but do not put it in your game yet!).
+The code for the command looks like this.
 
 ```javascript
 new Cmd('Charge', {
@@ -19,6 +19,8 @@ new Cmd('Charge', {
 })
 ```
 
+The code needs to go in the "code.js" file (I suggest keeping commands together, either at the top or bottom of the file; it just makes it easier to find them when your game gets big).
+
 What the code does is create a new command, giving it a name and a dictionary of data - just as we do when creating objects. The dictionary has three elements; "regex", "objects" and "defmsg". The "regex" is a _regular expression_; what Quest matches to the text the user typed. The regular expression has two bits in brackets, "(?:charge|recharge|power)" and "(.+)"; these are called capture groups, and allow Quest to match against different texts. The first will match "charge", "recharge" or "power". The bit at the start, `?:` says this is a capture group we are not interested in it - capture it and then throw it away.
 
 The second part will match anything (the dot indicates any character, the plus indicates one or more of them).
@@ -26,20 +28,6 @@ The second part will match anything (the dot indicates any character, the plus i
 The "objects" attribute tells Quest what to do with each capture group it has not discarded. In this case it is an object, and for an object, we need to tell Quest where to look for it. `parser.isHeld` is a built-in function; this will look for objects the player is holding first. Note that if a command fails to match an object in the scope you give, it will default to trying to find a match from all the visible objects, so you cannot assume an item is in a certain place just because you set its scope that way - it is just suggesting where to look first.
 
 By default, a command will look for an attribute in the object that is the same as the name of the command, but lower case, so in this case "charge" (you can override this by setting "attName"; this is useful if your command's name is more than one word, as the attribute has to be a single word). We will add a "charge" attribute to the torch later, but we also need the command to handle any object that does _not_ have a "charge" attribute, this is what the "defmsg" function is for. This is a string telling the player the item cannot be charged. It uses a text processor directive - "nv" - to modify the text depending on the item; eg "The book is not something you can charge." or "The boots are not something you can charge." (more on that [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language)). 
-
-So that is our command, but we also need it to be added to the list of commands, so the full code is this:
-
-```javascript
-commands.unshift(new Cmd('Charge', {
-  regex:/^(?:charge|power) (.+)$/,
-  objects:[
-    {scope:parser.isHeld}
-  ],
-  defmsg:"{nv:item:be:true} not something you can charge.",
-}))
-```
-
-This needs to go in the "code.js" file (I suggest keeping commands together, either at the top or bottom of the file; it just makes it easier to find them when your game gets big).
 
 ### The Response
 
@@ -68,14 +56,14 @@ In the next section we will look at how to implement talking to NPCs, but before
 To get it to work properly - that is, have appropriate responses -  you need your scripts to handle a "char" parameter, which could be the player or the NPC. In the "default" function below, we use the "sb" text processor directive to insert the subjective pronoun of the character into the string.
 
 ```javascript
-commands.unshift(new Cmd('Charge', {
+new Cmd('Charge', {
   npcCmd:true,
   regex:/^(?:charge|power) (.+)$/,
   objects:[
     {scope:parser.isHeld}
   ],
   defmsg:"pv:item:'be:true} not something {sb:char} can charge.",
-}))
+})
 ```
 
 And also in the response. Now we need to use the "options" parameter that Quest will send. This is a dictionary with various attributes we can access, the important ones being "char", the character doing it, and "item" the object being manipulated.
