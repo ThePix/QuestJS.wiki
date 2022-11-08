@@ -18,6 +18,7 @@ Version|Date|Comments
 1.0|05/Apr/22|Full release! Motivated by a lack of changes, so no big changes
 1.1|01/May/22|Changes to "respond" (and under the hood NPC reactions now uses it); also improvements to RPG
 1.2|01/Sep/22|The "respond" function also used for SAY and item giving, plus you can have two-ways exits with Link
+1.3|08/Nov/22|Big update to RPG library, quests sorted out; the Command class code done as a proper class that automatically adds it to the list
 
 As of 0.2, `settings.questVersion` records the version and the ABOUT command reports it.
 
