@@ -10,7 +10,9 @@ Authors create a quest using `quest.create`. This adds the quest to an array `qu
 
 ### Using Quests
 
-If you are using the RPG library, you just need to make sure the "quest" file is included in the list.
+_If you are using the RPG library_
+
+You just need to make sure the "quest" file is included in the list.
 
 ```javascript
 settings.customLibraries.push({folder:'rpg', files:[
@@ -19,7 +21,9 @@ settings.customLibraries.push({folder:'rpg', files:[
 ]})
 ```
 
-If you are not using the RPG library, the best solution is to copy the "quest.js" from the "rpg" folder to your game folder, and then add this to settings.js to have it included.
+_If you are not using the RPG library_
+
+The best solution is to copy the "quest.js" from the "rpg" folder to your game folder, and then add this to settings.js to have it included.
 
 ```javascript
 settings.files.push('quest')
@@ -32,17 +36,22 @@ settings.files.push('quest')
 settings.files.push('quests')
 ```
 
+Alternatively, you could include just this one file from the RPG library; however I think there is a significant risk of forgetting to include the file when you come to package the game ready for publication.
+
 
 ### Creating
 
-The `quest.create` requires a string that is the name of the quest, an array that is each stage of the quest, and optionally a dictionary of other options.
+Use `new Quest` to create a quest; it requires a string that is the name of the quest, and a dictionary of data, just like `createRoom` and `createItem`. The dictionary should include an array called "stages" that is each stage of the quest.
 
 ```
-quest.create('A carrot for Lara', [
-  {text:'Go find a carrot.'},
-  {text:'Give the carrot to Lara.'},
-])
+new Quest('A carrot for Lara', {
+  [
+    {text:'Go find a carrot.'},
+    {text:'Give the carrot to Lara.'},
+  ],
+})
 ```
+
 
 ### Handling
 
@@ -52,23 +61,33 @@ Once you have a quest created, you can use quest.get to retrieve it.
 const q = quest.get('A carrot for Lara')
 ```
 
-Once you have the Quest object, there is a suite of functions you can call on it. They all take the character is a parameter, but this is optional, and it omitted it will assume the player, which is going to be the case pretty much every time.
+Now you have the Quest object, there is a suite of functions you can call on it. They all take the character is a parameter, but this is optional, and if omitted it will assume the player, which is going to be the case pretty much every time.
 
 ```
 q.start(char, restart)  // Start the quest (fails if already started, unless `restart` is true)
 q.complete(char)        // Complete the quest (fails if not active)
 q.fail(char)            // Fail the quest (fails if not active)
 q.moot(char)            // Moot the quest, i.e., it has become irrelevant (fails if not active)
-q.next(char, label)     // Move the quest on one step (fails if not active)
+q.next(char, label)     // Move the quest on to the labelled stage, or the next step if label it omitted (fails if not active)
 q.state(char)           // Gets the state, an integer, for this quest
 q.stage(char)           // Gets the current stage, a dictionary, for this quest if it is active, or `false` otherwise
 ```
+
 
 ### Commands
 
 The player can do QUESTS or Q to see a list of current quests, or QUESTS ALL or Q ALL for a list of all started quests.
 
+
 ### Quests in action
+
+To get quests to work, you need a mechanism that will get them from one stage to the next. There are two approaches to that, and we can call them internal and external. You can mix and match these even within the same quest.
+
+
+
+#### External progression
+
+External progression is a bit more flexible, and perhaps more intuitive at first glance. It simply means we set up other things in the game world to trigger the quest to move on.
 
 Starting a quest is just a case of getting the Quest object, and calling the "start" function. In this example, a quest is started when the player first talks to Lara the rabbit.
 
@@ -85,62 +104,79 @@ Starting a quest is just a case of getting the Quest object, and calling the "st
     return true
   },  
 ```
-Note that it is safe to do this repeated for the same quest, as later calls will have no effect.
+
+Note that it is safe to do this repeatedly for the same quest, as later calls will have no effect.
 
 There are two ways we can handle progressing a quest to the next stage, internally and externally. Internally means the stage itself decides if the quest should be progressed; externally means something outside of the quest is doing it. You can use both in the same quest.
 
-#### Internal progression
+We can then have the carrot item move on the quest. Note that for the second step, we use the label. If the first step is missed somehow, giving the carrot will always end the quest (admittedly in this case you need to give the carrot, so if there was another way for Lara to get the carrot you would need to include code there for progressing the quest).
 
-To do this internally, a stage needs a "test" attribute; the quest moves to the next stage when the test returns true. The example from above is expanded here to include tests.
 
-```
-quest.create('A carrot for Lara', [
-  {
-    text:'Go find a carrot.',
-    test:function(chr) { return w.carrot.loc === chr.name},
-  },
-  {
-    text:'Give the carrot to Lara.', 
-    test:function(chr) { return w.carrot.loc === 'rabbit'},
-  },
-])
-```
-
-When the quest is given, the player is looking for a carrot. At the end of each turn the first "test" attribute will be run. It will return `true` if the player currently has the carrot. The quest will then move on to the second stage.
-
-Note that it will only test this for the player; if other characters have quests too, no checking is done for them. It also only checks for the current stage. If Lara gets a carrot some other way, the quest will not complete, if though the task has been done. Nevertheless, this is the preferred solution in most cases.
-
-#### External progression
-
-External progression is a bit more flexible, for one thing it allows you to jump steps. To do that, you need to give a stage a label.
-
-```
-quest.create('A carrot for Lara', [
-  {
-    text:'Go find a carrot.',
-  },
-  {
-    text:'Give the carrot to Lara.',
-    label:'carrot given',
-  },
-])
+```javascript
+new Quest('A carrot for Lara', {
+  stages:[
+    {
+      text:'Go find a carrot.',
+      intro:'The rabbit, who you instictive feel is called Lara, claims she will fade away unless given a carrot.',
+    },
+    {
+      text:'Give the carrot to Lara.', 
+      intro:'Now you have the carrot you better give it to Lara quickly before she fades away.',
+      label:'carrot found',
+    },
+  ],
+})
 ```
 
-We can then have the carrot move on the quest. Note that for the second step, we use the label. If the first step is missed somehow, giving the carrot will always end the quest (admittedly in this case you need to give the carrot, so if there was another way for Lara to get the carrot you would need to include code there for progressing the quest).
 
 ```
 createItem("carrot", TAKEABLE(), {
-  //loc:"practice_room",
+  loc:"practice_room",
   examine:"A large carrot.",
   afterMove:function(options) {
     if (options.toLoc === player.name) {
-      quest.get('A carrot for Lara').next()
+      quest.get('A carrot for Lara').next('carrot found')
     }
     if (options.toLoc === 'rabbit') {
-      quest.get('A carrot for Lara').next('carrot given')
+      quest.get('A carrot for Lara').success()
     }
   },
 })
 ```
 
-Note that the label points to the current stage; the "next" function will progress the question to the stage _after_ the label. 
+Note that the label points to the stage the quest should go to. 
+
+
+#### Internal progression
+
+With internal progression, the quest decides for itself when to start and when to move to the next stage. I prefer it because every for the quest s in the one place.
+
+Each stage needs a "test" attribute; the quest moves to the next stage when the test returns true. You also need a "startTest" attribute to kick start it all.
+
+```
+new Quest('A carrot for Lara', {
+  startTest:function() { return w.rabbit.talkto_count > 0 },
+  stages:[
+    {
+      text:'Go find a carrot.',
+      test:function(chr) { return w.carrot.loc === chr.name},
+    },
+    {
+      text:'Give the carrot to Lara.', 
+      test:function(chr) { return w.carrot.loc === 'rabbit'},
+    },
+  ],
+})
+```
+
+After the player first talks to the rabbit, "startTest" will return `true` and the quest become active. Once it is active, at the end of each turn the "test" attribute of each stage will be checked to see if that stage has been done.
+
+When the quest is given, the player is looking for a carrot. At the end of each turn the first "test" attribute will be run. It will return `true` if the player currently has the carrot. The quest will then move on to the second stage.
+
+Once the quest has been progressed, the system will stop testing stages that have been completed. Also note that stages are tested from the bottom up, so if the condition for a later stage is met earlier, it will jump straight there.
+
+Note 1: It will only test this for the player; if other characters have quests too, no checking is done for them. 
+
+Note 2: The test for a particular stage should return `true` when the stage is completed. In the example, the first stage is to get a carrot; the "test" function returns true when the player has done that. This is unlike external progression, where you would use the label for the new stage.
+
+Note 3: There is no going back. If the player subsequently loses the carrot, the quest will not change; it will still think the carrot has been obtained.
