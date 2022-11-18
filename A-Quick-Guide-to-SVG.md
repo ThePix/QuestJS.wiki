@@ -6,7 +6,7 @@ Elements very much resemble elements in HTML. This is what the text elements loo
 <text class="map-text" x="0" y="5" fill="blue">Lounge</text>
 ```
 
-Here `text` is the tag name, "<text>" is the start tag and "</text>" the end tag. "Lounge" is the content. It has a number of attributes that the browser uses to determine where to put the text and how to draw it; "map-text" is just a CSS style, while "x" and "y" give the position, and "fill" the colour.
+Here `text` is the tag name, and angle brackets are used to delineate the start tag and the end tag. "Lounge" is the content. It has a number of attributes that the browser uses to determine where to put the text and how to draw it; "map-text" is just a CSS style, while "x" and "y" give the position, and "fill" the colour.
 
 Here are some more elements. They are a little different as they have no content. Instead of an end tag they have a slash before the angle bracket at the end to signify it is an empty element. They have a different set of attributes, as the browser needs different information. The stroke, by the way, is the line, i.e., the border of the shape.
 
