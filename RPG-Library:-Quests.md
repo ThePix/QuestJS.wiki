@@ -251,3 +251,13 @@ intro|string|Printed when this stage starts. Details what the player is to do.
 When a quest is progressed, the system will first say "Quest progress" or similar with the name of the quest, followed by the "text" attribute for this stage, then "script" will be run with any output appearing, and finally the "intro" text will be printed.
 
 The "script" function will be passed a dictionary with "char" set to the character, "oldStage" set to the previous stage, "oldStageIndex" set to its number (they count from zero), and "quest" set to the quest. Both "oldStage" and "oldStageIndex" will be `undefined` if there was no previous stage - the quest is being started or restarted.
+
+
+### Language support
+
+Because it is not part of the normal libraries, you will need to set the language strings up yourself. This would need to go into code..js or quests.js, with the strings translated into your language.
+
+```javascript
+quest.stateNames = ['', 'Active', 'Moot', 'Failed', 'Success']
+quest.stateComments = ['Quest Started', 'Quest Progress', 'Quest Moot', 'Quest Failed', 'Quest Completed']
+```
