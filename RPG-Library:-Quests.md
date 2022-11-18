@@ -1,4 +1,4 @@
-_NOTE: This is still a little experimental state, and may be subject to change._
+_NOTE: This is still a little experimental state, and may be subject to change, but it is getting there!._
 
 A quest is a task that the player is given within a game, typically involving a number of steps to complete.
 
@@ -6,7 +6,7 @@ In any game the player clearly has something to achieve to win the game, but the
 
 This system is designed for games where the player might have several quests on the go at once; it is a way for both the user and the author to track progress for each. As such it seems to fit best with RPG games so is included in that library.
 
-Authors create a quest using `quest.create`. This adds the quest to an array `quest.data`. Note that this is not saved when the player saves; this means a quest can be modified when the author updates a game. However, progress in a quest is attached to the player object, so is saved. If your game allows the player to control multiple characters, each character's progress in a quest is stored separately, so two or more characters can do the same quest, but each has to do every step of it.
+Authors create a quest using `new Quest`. This adds the quest to an array `quest.data`. Note that this is not saved when the player saves; this means a quest can be modified when the author updates a game. However, progress in a quest is attached to the player object, so is saved. If your game allows the player to control multiple characters, each character's progress in a quest is stored separately, so two or more characters can do the same quest, but each has to do every step of it.
 
 ### Using Quests
 
@@ -29,7 +29,7 @@ The best solution is to copy the "quest.js" from the "rpg" folder to your game f
 settings.files.push('quest')
 ```
 
-You will need to ensure the file that defines your quests gets loaded after that one, so I suggest having a dedicated file, say called "quests.js", and have it load later, so now it will look like this:
+You will need to ensure the file that defines your quests gets loaded after that one, so I suggest having a dedicated file, say called "quests.js" where the quests are defined, and have it load later, so now it will look like this:
 
 ```javascript
 settings.files.push('quest')
@@ -61,7 +61,7 @@ Once you have a quest created, you can use quest.get to retrieve it.
 const q = quest.get('A carrot for Lara')
 ```
 
-Now you have the Quest object, there is a suite of functions you can call on it. They all take the character is a parameter, but this is optional, and if omitted it will assume the player, which is going to be the case pretty much every time.
+Now you have the Quest object, there is a suite of functions you can call on it. They all take the character as a parameter, but this is optional, and if omitted it will assume the player, which is going to be the case pretty much every time.
 
 ```javascript
 q.start(char, restart)  // Start the quest (fails if already started, unless `restart` is true)
@@ -69,16 +69,19 @@ q.complete(char)        // Complete the quest (fails if not active)
 q.fail(char)            // Fail the quest (fails if not active)
 q.moot(char)            // Moot the quest, i.e., it has become irrelevant (fails if not active)
 q.next(char, label)     // Move the quest on to the labelled stage, or the next step if label it omitted (fails if not active)
+                        // The user will be informed, and the text and script for the new stage will be used
+q.jump(char, label)     // Jump the quest on to the labelled stage (the label parameter is required)
+                        // Unlike next, the text and script will not be used; it only sets the current progress
 q.state(char)           // Gets the state, an integer, for this quest
 q.stage(char)           // Gets the current stage, a dictionary, for this quest if it is active, or `false` otherwise
 ```
 
-Comments about quests use `questmsg`, rather than `msg`, which adds the "quest" CSS class, allowing you to differentiate the text. You should therefore also use `questmsg` inside quest functions.
+Comments about quests use `questmsg`, rather than `msg`. This adds the "quest" CSS class, allowing you to differentiate the text. You should therefore also use `questmsg` inside quest functions.
 
 
 ### Commands
 
-The player can do QUESTS or Q to see a list of current quests, or QUESTS ALL or Q ALL for a list of all started quests.
+The user can do QUESTS or Q to see a list of current quests, or QUESTS ALL or Q ALL for a list of all started quests.
 
 
 ### Quests in action
@@ -108,16 +111,14 @@ Starting a quest is just a case of getting the Quest object, and calling the "st
 
 Note that it is safe to do this repeatedly for the same quest, as later calls will have no effect.
 
-There are two ways we can handle progressing a quest to the next stage, internally and externally. Internally means the stage itself decides if the quest should be progressed; externally means something outside of the quest is doing it. You can use both in the same quest.
-
-We can then have the carrot item move on the quest. Note that for the second step, we use the label. If the first step is missed somehow, giving the carrot will always end the quest (admittedly in this case you need to give the carrot, so if there was another way for Lara to get the carrot you would need to include code there for progressing the quest).
+We can then have the carrot item progress the quest. Note that for the second step, we use the label. If the first step is missed somehow, giving the carrot will always end the quest (admittedly in this case you need to give the carrot, so if there was another way for Lara to get the carrot you would need to include code there for progressing the quest).
 
 ```javascript
 new Quest('A carrot for Lara', {
   stages:[
     {
       text:'Go find a carrot.',
-      intro:'The rabbit, who you instictive feel is called Lara, claims she will fade away unless given a carrot.',
+      intro:'The rabbit claims she will fade away unless given a carrot.',
     },
     {
       text:'Give the carrot to Lara.', 
@@ -147,7 +148,7 @@ createItem("carrot", TAKEABLE(), {
 
 Note that the label points to the stage the quest should go to. You can jump back to earlier stages.
 
-Note also that we may need a mechanism to stop the carrot being taken too earlier. If it is taken before the quest starts, the second stage may never happened. Or we can modify the quest, so that first stage will jump ahead if the player already has the carrot.
+Note also that we may need a mechanism to stop the carrot being taken too earlier. If it is taken before the quest starts, the second stage may never happened. Alternatively we can modify the quest, so that first stage will jump ahead if the player already has the carrot.
 
 ```javascript
 new Quest('A carrot for Lara', {
@@ -175,7 +176,7 @@ new Quest('A carrot for Lara', {
 
 #### Internal progression
 
-With internal progression, the quest decides for itself when to start and when to move to the next stage. I prefer it because every for the quest s in the one place.
+With internal progression, the quest decides for itself when to start and when to move to the next stage. I prefer it because every for the quest is in the one place.
 
 Each stage needs a "test" attribute; the quest moves to the next stage when the test returns true. You also need a "startTest" attribute to kick start it all.
 
