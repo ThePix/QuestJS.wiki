@@ -34,7 +34,7 @@ createRoom("garden", {
 
 If you want something to just happen once, you can use this function together with `if`:
 
-```
+```javascript
 if (doOnce(obj)) obj.singleTimeFunction()
 ```
 
@@ -42,7 +42,7 @@ Behind the scenes, the function will add an attribute to the object and return `
 
 That is fine if there is just one such function for a particular object. If you have several, you will need to provide names for the flags, to ensure each is handled separately.
 
-```
+```javascript
 if (doOnce(obj, 'myCustomFlag')) obj.singleTimeFunction()
 ```
 
@@ -71,7 +71,7 @@ If the attribute is a string, the string is printed, using options as text proce
 
 NOTE: If you know the attribute is a function, it is probably better to just call the function yourself.
 
-```
+```javascript
   item.attName()
   item.attName(options)
 ```
@@ -111,7 +111,7 @@ Returns a list of NPCs who are here. The former excludes those flagged as scener
 
 The `getObs` function gets an array of objects (items and rooms) for which the given function returns `true`. This simple example gets a list of items for which the "candidate" attribute is true (or indeed any non-falsy value).
 
-```
+```javascript
 const candidates = scopeBy(function(o) {
  return o.candidate
 })
@@ -119,6 +119,26 @@ const candidates = scopeBy(function(o) {
 
 JavaScript has a shorthand that is useful for simple functions. This example is exactly the same as the above:
 
-```
+```javascript
 const candidates = scopeBy(o => o.candidate)
 ```
+
+
+### Other Scope-like functions
+
+Use "getContents()" on a container to get a list of items in it.
+
+```javascript
+const contents = w.chest.getContents()
+```
+
+For an NPC or the player you can use "getHolding()", "getWearing()" and "getCarrying()".
+
+```javascript
+const inHerHands = w.Lara.getHolding()
+const yourClothes = player.getWearing()
+const listAll = w.orc_boss.getCarrying()
+
+```
+
+
