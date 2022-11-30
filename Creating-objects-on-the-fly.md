@@ -120,3 +120,7 @@ cloneObject(w.tamarind_pod_prototype, 'greenhouse_west', 'pod_clone')
 ```
 
 If the name is not unique, numbers will again be appended.
+
+#### Cloning rooms
+
+You can clone rooms as well as items. However, you may have a problem with exits. If you just want the same exits, that is fine, but if you want to have new exits, exits to different locations, then you need to use the [EXIT_FAKER](https://github.com/ThePix/QuestJS/wiki/Template:-EXIT_FAKER) template on your room prototype.
