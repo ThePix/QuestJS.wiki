@@ -121,6 +121,53 @@ cloneObject(w.tamarind_pod_prototype, 'greenhouse_west', 'pod_clone')
 
 If the name is not unique, numbers will again be appended.
 
-#### Cloning rooms
+### Cloning rooms
 
 You can clone rooms as well as items. However, you may have a problem with exits. If you just want the same exits, that is fine, but if you want to have new exits, exits to different locations, then you need to use the [EXIT_FAKER](https://github.com/ThePix/QuestJS/wiki/Template:-EXIT_FAKER) template on your room prototype.
+
+Your prototype might look like this:
+
+```javascript
+createRoom('room_prototype', EXIT_FAKER(), {
+  paintedOnDoor:function(char) {
+    char.msg(lang.stop_posture(char))
+    msg("You try the door to the " + this.dir + " but it is just painedt on!")
+    return false
+  },
+})
+```
+
+It needs to include all the "simpleUse" functions for the cloned exits; in this example, I just have one, which I have called "paintedOnDoor".
+
+You then need a way to generate rooms with appropriate exits. There is a lot to consider here, and that is for you to sort out. However, this simple example shows how to use QuestJS. It just clones the prototype five times; the first room has an exit to a location called 'practice_room', and each location has an exit between its neighbours. The last room has a special exit that uses the "paintedOnDoor" function.
+
+```javascript
+const number_of_clone_rooms = 5
+
+for (let i = 1; i <= number_of_clone_rooms; i++) {
+  const clone = cloneObject(w.room_prototype, undefined, 'clone_room' + i)
+  if (i === 0) {
+    clone.exit_south = 'practice_room'
+  }
+  else {
+    clone.exit_south = 'clone_room' + (i - 1)
+  }
+  clone.exit_msg_south = 'Back to the practice room, you trot.'
+    
+  if (i < number_of_clone_rooms) {
+    clone.exit_north = 'clone_room' + (i + 1)
+    clone.exit_msg_north = 'Further and further from the practice room, you venture.'
+  }
+  else {
+    clone.exit_north = '_'
+    clone.exit_func_north = 'paintedOnDoor'
+  }
+  clone.alias = 'strange room'
+  clone.headingAlias = 'A strange room'
+  clone.desc = processText('A {random:small:large:strange:airless} {random:hallway:chamber:passage:corridor}, with {random:high windows:a vaulted ceiling:arcane glyphs on the walls:an odd smell:a disturbing statue}.')
+}
+```
+
+Note that if you are using headings for locations, then you must set "headingAlias" for each clone, and you also need to do "alias" and "desc", as you see above. Ideally the aliases would reflect the descriptions, and any items mentioned in the descriptions will get implemented (by cloning of course) so the player can examine them.
+
+Then there is how you decide how each location relates to the others...
