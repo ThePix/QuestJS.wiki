@@ -19,6 +19,8 @@ _Saving attributes:_ Attributes of Exits are not saved by default. It is general
 
 This means that all the attributes on an exit can be divided between: those you set when creating them; those that are actually on the room; and a number of utility functions you can use during play.
 
+If you need to dynamically create exits, use the [EXIT_FAKER](https://github.com/ThePix/QuestJS/wiki/Template:-EXIT_FAKER) template for the room.
+
 
 _Locked exits:_ For locked exits, depending on the situation, consider using the [LOCKED_DOOR](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY#locked_door) template.
 
@@ -118,7 +120,7 @@ Here are two examples. The first checks a couple of situations where the exit ca
     else {
       msg("You head east.")
     }
-    char.moveChar(exit)
+    char.moveChar(this)
     return true
   }}),
 ```
