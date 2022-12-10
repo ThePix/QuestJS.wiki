@@ -2,6 +2,7 @@ This is one approach to giving users hints. We give the user a page with all the
 
 This style of hinting is credited to Scott Adams, and you can see it in use [here](https://colorcomputerarchive.com/repo/Documents/Books/Book%20of%20Hints%20for%20Adventure%20(Scott%20Adams).pdf).
 
+Quest will do all the work of converting clues to numbers.
 
 
 ### The Data
