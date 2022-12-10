@@ -2,16 +2,13 @@ This is one approach to giving users hints. We could call it "InvisiClues" - a p
 
 ### HINT command
 
-The command is very easy. There is already a HINT command (it just says none are available by default), so we need to find it and give it our custom "script" attribute.
+We need to tell the command we are using InvisiClues. Do this in settings.js.
 
-```
-findCmd('MetaHint').script = function() {
-  metamsg("Hints can be found on {link:this page:" + folder + "/hints.html}, in the form of InvisiClues, so you can avoid seeing spoilers you do want to see. The page will open in a new tab, so will not affect your playing of the game.")
-  return world.SUCCESS_NO_TURNSCRIPTS
-},
+```javascript
+settings.hintInvisiClues = true
 ```
 
-This just prints a message, with a link to the file, game/hints.html.
+The command will now just prints a message, with a link to the file, game/hints.html.
 
 
 ### The file
@@ -38,8 +35,8 @@ This is the basic file contents, just paste the lot into your file.
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous">
   
 <link rel="stylesheet" href="../assets/css/default.css">
-<link rel="stylesheet" href="../assets/css/serif.css">
-<link rel="stylesheet" href="../game-yhouse/style.css">
+<link rel="stylesheet" href="../assets/css/sans-serif.css">
+<link rel="stylesheet" href="../game/style.css">
 </head>
 
 <body>
@@ -68,7 +65,7 @@ A couple of places say "My Game"; I suggest you change that to the name of your 
 
 #### Styles
 
-There are three lines that start `<link rel="stylesheet"`. The second you might want to change to whatever theme you are using. Currently that means either "serif" or "sans-serif" (if you have not set that in setting.js, it will be the default, "sans-serif"). The third line should be set to your style file, including the path. If you do not use one, just delete this line.
+There are three lines that start `<link rel="stylesheet"`. The second you might want to change to whatever theme you are using. Currently that means either "serif" or "sans-serif" (if you have not set that in setting.js, it will be the default, "sans-serif"). The third line should be set to your style file, including the path; the default should be fine.
 
 
 ### The Hints
@@ -88,7 +85,7 @@ Then we have a series of clues, each getting more obvious than the last. These g
 ```
 <details>
 <summary>Clue one</summary>
-Is that a letter of the ground?.
+Is that a letter on the ground?.
 </details>
 
 <details>
