@@ -12,7 +12,7 @@ Run this function to end the game. The side pane will be be removed (if used), a
 
 If transcript recording is turned on, a message will be given, with a link that can be clicked to show the transcript.
 
-If this is a death situation, this function may not be ideal. It might be better to give the user the option to UNDO the last - presumably fatal - command or to load a saved game.
+You can pass `true` to the function, and then Quest will give the player the opportunity to click links to UNDO or RESTART. This is especially useful if the player has just died!
 
 
 ### lang.npc_moving_msg(npc, exit)
