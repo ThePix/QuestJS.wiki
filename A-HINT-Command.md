@@ -14,4 +14,6 @@ Another way, popularised by Scott Adams, is to encode the clues, and give the us
 
 Dynamic hints change as the player progresses through the game. For example, the player isstood before a locked door, and the user types HINT. The system realises where the user is stuck, and responds "Maybe the ogre has a key".
 
+You might also want to consider an in-game hint system. Perhaps an oracle the player can consult or a sarcastic companion...
+
 _This is currently a work-in-progress._
