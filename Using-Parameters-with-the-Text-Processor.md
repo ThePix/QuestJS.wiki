@@ -93,6 +93,16 @@ To print the name of an object (i.e., what it is called, its alias, rather than 
   -> Here is the umbrella.
 ```
 
+If the item has an owner, Quest will indicate that. You can use "THE" and "A" instead of "the" and "a" to stop that.
+
+```javascript
+  w.umbrella.owner = "Kyle"
+  msg("Here is {nm:item:the}.", {item:"umbrella"});
+  -> Here is Kyle's umbrella.
+  msg("Here is {nm:item:THE}.", {item:"umbrella"});
+  -> Here is the umbrella.
+```
+
 To get the possessive form, use `nms`. This will append `'s` to the name, or replace it with "your" or "my" if appropriate.
 
 ```javascript
