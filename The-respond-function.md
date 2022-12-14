@@ -1,5 +1,7 @@
 Often in a text adventure one command (or other action) can have numerous outcomes, depending on the situation at the time. The `respond` function is a general way to handle this. The basic principle is that it has a list of possible outcomes, and it searches through for one that fits the current situation, and uses that.
 
+This is much like a decision tree, especially if you nest the responses, which is a very common algorithm in computer games.
+
 It takes two parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "char" should be amongst them; this describes the situation. The second parameter is an array of possible responses.
 
 The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate (the [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions), as well as [SAY command](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say) and [item giving system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give) do too).
