@@ -1,8 +1,10 @@
-QuestJS offers a num,ber of options for tracking time and scheduling events.
+QuestJS offers a number of options for tracking time and scheduling events.
 
 # Turnscripts
 
-Quest 6 does not have turnscripts as such. Instead you can use any object as a turnscript by giving it the right attributes. This means that if you have an object that has to do something every turn, you can make that object itself be its own turnscript. A great example would be tracking the battery of a torch; you can attach the script that does that to the torch itself, rather than a turnscript in another part of the game. If you clone an object with a turnscript, the clone will have its own turnscript, and they will run entirely separately.
+If you are used to Quest 5, Quest 6 does not have turnscripts as such. Instead you can use any object as a turnscript by giving it the right attributes.
+
+If you have an object that has to do something every turn, you can make that object itself be its own turnscript. A great example would be tracking the battery of a torch; you can attach the script that does that to the torch itself, rather than a turnscript in another part of the game. If you clone an object with a turnscript, the clone will have its own turnscript, and they will run entirely separately.
 
 The system has a few extra options that makes it rather more flexible, but we will start with a simple example. This is not attached to another object, so in effect is just like a Quest 5 turnscript.
 
@@ -11,9 +13,9 @@ createItem("event0",
   {
     eventPeriod:1,
     eventActive:true,
-    eventScript:function() { msg("turnscript"); }
+    eventScript:function() { msg("turnscript") }
   }
-);
+)
 ```
 
 The "eventScript" is what we want to happen every turn. We set "eventActive" to `true` to have it running, and "eventPeriod" to 1 to have it happen every turn.
@@ -28,38 +30,54 @@ Also, "eventActive" is not set, so at the start of the game it does nothing. How
 createItem("event1", 
   {
     eventCountdown:3,
-    eventScript:function() { msg("test1 happened: " + this.name); }
+    eventScript:function() { msg("test1 happened: " + this.name) }
   }
-);
+)
 ```
 
-The third example will wait two turns before firing, but will then fire again every five turns after that.
+The third example will wait seven turns before firing, but will then fire again every five turns after that.
 
 ```javascript
 createItem("event2", 
   {
-    eventCountdown:2,
+    eventCountdown:7,
     eventPeriod:5,
     eventActive:true,
-    eventScript:function() { msg("test2 happened: " + this.name); }
+    eventScript:function() { msg("test2 happened: " + this.name) }
   }
-);
+)
 ```
 
-In the last example, there is an "eventCondition" attribute. The event will only fire when twelve turns have passed _and_ the player is in the given room. This is useful if you want to make sure the player witnesses the event.
+In the next example, there is an "eventCondition" attribute. The event will only fire when at least twelve turns have passed _and_ the player is in the given room. If the player is not in the room, the event will fire the next time she is. This is useful if you want to make sure the player witnesses the event.
 
 ```javascript
 createItem("event3", 
   {
     eventCountdown:12,
     eventActive:true,
-    eventCondition:function() { return game.player.loc === "hallway"; },
-    eventScript:function() { msg("test3 happened: " + this.name); }
+    eventCondition:function() { return player.loc === "hallway" },
+    eventScript:function() { msg("test3 happened: " + this.name) }
   }
 );
 ```
 
-The default "eventIsActive" attribute is a function that just returns the value of "eventActive", but you can override, for example to use a different attribute. Here is how you might set up the torch mentioned earlier (just the relevant attributes shown):
+Just for completeness, in the next example, the event fire after twelve turns, if the player is in the room. If the player is not there at that moment, it will never fire.
+
+```javascript
+createItem("event4", 
+  {
+    eventCountdown:12,
+    eventActive:true,
+    eventScript:function() {
+      if (player.loc === "hallway") {
+        msg("test3 happened: " + this.name)
+      }
+    }
+  }
+)
+```
+
+The default "eventIsActive" attribute is a function that just returns the value of "eventActive", but you can override, for example to use a different attribute. Here is how you might set up the torch mentioned earlier (just the relevant attributes shown). Now the event only fires when the torch is switched on, so the battery only deteriorates when it is being used.
 
 ```javascript
     eventPeriod:1,
@@ -108,7 +126,7 @@ createItem("timetable", {
 
 Note that we are using numbers as the keys for the dictionary. JavaScript is quite flexible about that. Generally it is best to use the same rules as variables (strings with no special characters or spaces), but occasionally it is useful to do otherwise.
 
-Although this is described as a strict timetable, there is some flexibility here. You can pause the count at any time by setting `w.timetable.eventActive` to `false`, and restart it later. Your events can also behave differently depending on the current situation.
+Although this is described as a strict timetable, there is some flexibility here. You can pause the count at any time by setting `w.timetable.eventActive` to `false`, and have it resume later. Your events can also behave differently depending on the current situation.
 
 
 # Agendas
