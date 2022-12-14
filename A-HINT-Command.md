@@ -19,3 +19,14 @@ Dynamic systems are significantly more work because you have to think about what
 Again, there is a built in system, but it can only take you so far.
 
 How to do dynamic hints is discussion [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command:-Dynamic-Hints).
+
+### Custom Message
+
+Finally, if you do not want to implement a hint system, you might just want to have your own custom message. This would need to be in code.js.
+
+```javascript
+lang.hintScript = function() {
+  metamsg("Sorry, no hints available.")
+  return world.SUCCESS_NO_TURNSCRIPTS
+}
+```
