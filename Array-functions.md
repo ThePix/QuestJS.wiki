@@ -150,9 +150,6 @@ const result = a.map(el => lang.getName(el, {article:DEFINITE}))
 Returns a new array where each element of the original has been sorted by the given function. Say you want to have several objects listed in aphabetical order, based on their alias.
 
 ```
-// get a list of objects where "candidate" is true
-const unsortedList = scopeBy(o => o.candidate)
-
 // sort the list
 const sortedList = unsortedList.sort(function(a, b) {
   var nameA = a.name.toUpperCase()
