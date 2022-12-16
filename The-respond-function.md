@@ -4,7 +4,7 @@ This is much like a decision tree, especially if you nest the responses, which i
 
 It takes two parameters. The first, "params", is a dictionary which can be given any name-values relevant, though "char" should be amongst them; this describes the situation. The second parameter is an array of possible responses.
 
-The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate (the [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions), as well as [SAY command](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say) and [item giving system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give) do too).
+The [system for handling ASK/ABOUT](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell) for NPCs uses this, so we can use that to illustrate (the [reactions system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions), as well as [SAY command](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say) and [item giving system](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give) do too; if you use [dynamic hints](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command:-Dynamic-Hints), that uses it too.).
 
 In this code a set of key-value pairs is assembled in a dictionary. This will be passed around various things later, so needs all the relevant details we might want to access later. Let us suppose the user types ASK KYLE ABOUT THE HOUSE. The "char" is Kyle, "text" is set to THE HOUSE, "text2" to ABOUT and "action" to ASK.
 
@@ -60,13 +60,14 @@ Each entry in the array is a dictionary; these are the attributes that are used.
 
 name|type|comments
 ---|---|---
-name|string|Not used, but can be useful when identify an entry when things go wrong!
+name|string|Not used, but can be useful to identify an entry when things go wrong!
 id|string|This response - or indeed any response with the same id for this NPC - will only ever be used once. This is a quick way to have responses not repeat.
 test|function(params)|A function that is sent the "params" dictionary and this response, and should return `true` if this is a suitable response.
 regex|regular expression|A regular expression that must match `params.text` if this response is to be used (this is kind of a short for test as matching against the "text" attribute is so common).
 msg|string|A message to print if this response is used. The charscter's "msg" function is called (which means the text is only seen if the player is present). The "params" will be used to provide parameters for the text processor.
-script|function(params)|A function to run if this response is used; it and is sent the "params" dictionary and this response.
+script|function(params)|A function to run if this response is used; it is sent the "params" dictionary and this response.
 failed|Boolean|If `true` this indicates this response should be considered a failed command, and the function will return `false`.
+responses|array of dictionaries|See later
 
 All but the last entry in the list should have a "test" or a "regex" attribute (or both). All entries need one of "msg", "script" or "failed", but can have two or even three of them.
 
@@ -104,7 +105,7 @@ Responses can be nested. In the above example, three responses are matching "gar
   ],
 ```
 
-The advantage of nesting is that it can be easier for the creator to see what situations are properly covered where. You know all the responses about the garden are in that one place. It does add a level of complexity, and whether that is helpful to you is for you to decide; there is no difference to the game-play.
+The advantage of nesting is that it can be easier for the creator to see what situations are properly covered where. You know all the responses about the garden are in that one place, and you can see there is one that has no test and so act as a default. It does add a level of complexity, and whether that is helpful to you is for you to decide; there is no difference to the game-play.
 
 
 ### Verifying
@@ -122,13 +123,13 @@ It will tell you of any problems, and will then say "Done".
 
 #### Further Options
 
-You "params" dictionary can contain any data that is going to be useful to your tests and scripts, but at a minimum should include "char", the character this relates to - you will get an error otherwise. In addition you can include:
+Your "params" dictionary can contain any data that is going to be useful to your tests and scripts, but at a minimum should include "char", the character this relates to. In addition you can include:
 
 **beforeScript(params, response):** This function will be run before the script of the selected response has run and its message printed. Note that it will not be used if no response was found
 
 **afterScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found - and it will run either way.
 
-**extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists).
+**extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists). The main use for tis is to check a custom attribute on the responses in your list.
 
 **noResponseNotError:** If set to `true` no error will be thrown if there is no response found. Generally this is bad as you want the user to see something, but the reactions system uses this because it is fine for the user to see nothing when an NPC is not reacting.
 
