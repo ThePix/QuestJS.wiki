@@ -37,7 +37,11 @@ Returns a new array based on `a`, but including only those objects for which the
 
 ### array.remove(a, el)
 
-Removes the element `el` from the array, `a`.  Unlike array.subtract, no new array is created; the original array is modified, and nothing is returned.
+Removes the element `el` from the array, `a`.  Unlike array.subtract, no new array is created; the original array is modified, and nothing is returned. You can remove any number of elements in one go.
+
+```javascript
+array.remove(myArray, el1, el2, el3)
+```
 
 ### array.atts(a, name)
 
