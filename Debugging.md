@@ -41,7 +41,7 @@ It will look something like this:
 
 ![q6error](https://user-images.githubusercontent.com/9852110/103455520-bbfbdf80-4ce5-11eb-872b-b332a8ba072d.png)
 
-In this case, the error is "ReferenceError: player is not defined". What this means is I am trying to use "player" as though it is a global variable; I should have been using `game.player` (since writing this page, Quest has been modified so not "player" _is_ a global variable). The line below that tells me where: "at Object.checkCanSwitchOn (hideout.js:502)". That tells me it is in a function called "checkCanSwitchOn", in the file hideout.js, at line 502.
+In this case, the error is "ReferenceError: player is not defined". What this means is I am trying to use "player" as though it is a global variable; I should have been using `game.player` (since writing this page, Quest has been modified so now "player" _is_ a global variable). The line below that tells me where: "at Object.checkCanSwitchOn (hideout.js:502)". That tells me it is in a function called "checkCanSwitchOn", in the file hideout.js, at line 502.
 
 Note that sometimes the bug can be lower down the list - this is especially true of errors with the text processor.
 
@@ -59,7 +59,7 @@ So which line is the error in?
 
 Start at the top, and work down. Chances are it is in one of your files rather than a library file (but not necessarily). Also bear in mind it is probably in a file you have recently changed.
 
-If the top line is "errormsg" or a line in _io.js below line 20, you can ignore that; that is just the function printing the message. Chances are the next line is in a library where some checking is being done. It might be worth looking there to see what is being checked, but the error is more likely in the next line. But also read the error message carefully; it might suggest something else entirely.
+If the top line is "errormsg" or a line in _io.js, and the line number is less than 20, you can ignore that; that is just the function printing the message. Chances are the next line is in a library where some checking is being done. It might be worth looking there to see what is being checked, but the error is more likely in the next line. But also read the error message carefully; it might suggest something else entirely.
 
 ![error1](https://user-images.githubusercontent.com/9852110/71088240-e3911000-2195-11ea-8b11-d26bc95a089a.png)
 ![error2](https://user-images.githubusercontent.com/9852110/71088241-e3911000-2195-11ea-935d-03b0b3b4f361.png)
@@ -74,7 +74,7 @@ The first thing to try is the PARSER command. Use this to turn parser debugging 
 
 If your command is not being considered, the issue may be the regular expression. You might want to try pasting the regular expression into a web site like [this](https://regex101.com/), and test the command with it.
 
-If your object is not being considered, is it in scope? If your command does not use extended scope, only the items in `world.scope` will be considered.  You can check what is currently in there by typing `world.scope` and pressing return.
+If your object is not being considered, is it in scope? If your command does not use extended scope, only the items in `world.scope` will be considered.  You can check what is currently in there by typing `world.scope` in the developer console and pressing return.
 
 If your command/object is found by Quest, but Quest is picking another, consider boosting the score for a command, or parserPriority for an object (or reducing it for whatever is beating it).
 
@@ -155,7 +155,7 @@ More [here](https://github.com/ThePix/QuestJS/wiki/Walk-throughs).
 
 ### Inspect
 
-Type `INSPECT <object>` to see all the details about the given object (in the console window). You can use this to test whether the parser will understand synonyms and abbreviations as you want.
+Type `INSPECT <object>` to see all the details about the given object (in the console window). You can also use this to test whether the parser will understand synonyms and abbreviations as you want.
 
 Use `INSPECT2 <object>` with the object name, as opposed to the alias. This is useful for rooms and for objects not currently reachable in the game.
 
