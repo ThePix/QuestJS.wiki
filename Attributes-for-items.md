@@ -89,6 +89,8 @@ This is used by "isAtLoc" to decide if we want to hide the item for this situati
 
 A common reason is because an item is flagged as scenery. We want the parser to be able to find the object here, but the list of items in the room.
 
+In general, it is probably not that good an idea to have custom "isApparentTo" functions. If you have strange situations, either handle it in the "isLocatedAt" function if it is specific to an item, or use a custom function that gets used for everything, as this will ensure consistency across your game. However, it may be useful to know how it works, so we will look in depth.
+
 The situation could have any of these values:
 
 ```
@@ -103,7 +105,7 @@ world.PURCHASE
 
 If the parser is asking if the item is there, situation will be `world.PARSER`. If it is the LOOK command, or the equivalent, then situation will be `world.LOOK`. A scenery object would return `true` for the former, but not the latter. If the information has been requested by the inventories in the side pane, the value will be `world.SIDE_PANE`. If the situation is `world.ALL`, then the item should just be there (this is used to determine if a container holds the item or an NPC has it); world.INVENTORY is for when the player uses the INVENTORY command, and world.PURCHASE for when making a purchase.
 
-You could add your own situations. They are actually integers behind the scenes, and to avoid any conflicts, just assign your custom situation to a high value in code.js.
+You could add your own situations. They are actually integers behind the scenes, and to avoid any conflicts (and allow the base game to have additional options in later updates), just assign your custom situation to a high value in code.js, say over a hundred.
 
 ```
 world.CAST_SPELL = 101
@@ -120,7 +122,7 @@ This simple example just returns `false` for the room description if this item i
 
 Note that it is good to flag an item as "scenery" even if you have a custom "isApparentTo" function that serves that purpose, as the parser will check that when the player does ALL; if flagged as scenery it will be excluded from the list.
 
-In fact, in generally it is probably not that good an idea to have custom "isApparentTo" functions. If you have strange situations, either handle it in the "isLocatedAt" function if it is specific to an item, or use a custom function that gets used for everything, as this will ensure consistency.
+#### Changing the default
 
 If you want to change how things are done across the whole game, you can have a `settings.defaultIsApparentTo` function in settings.js.
 
@@ -132,7 +134,7 @@ settings.defaultIsApparentTo = function(situation) {
 }
 ```
 
-Note, however, that you can control whether scenery items are seen in the side pane with `settings.showSceneryInSidePanes`.
+Note, however, that you can control whether scenery items are seen in the side pane with `settings.showSceneryInSidePanes`, and I cannot think of any other cases where this might be useful.
 
 
 ### `countAtLoc(loc)`
