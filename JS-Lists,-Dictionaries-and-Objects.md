@@ -29,7 +29,7 @@ const myDictionary = {
 }
 ```
 
-The can be anything, but if it is a single word, you do not need quotes (specifically, it has to start with letter or underscore, and contain only letters, underscores and digits). This example below shows that you can include spaces, but you need quotes in that case, and you can use numbers too. Generally I would advise against doing that.
+The key can be anything, but if it is a single word, you do not need quotes (specifically, it has to start with letter or underscore, and contain only letters, underscores and digits). This example below shows that you can include spaces, but you need quotes in that case, and you can use numbers too. Generally I would advise against doing that.
 
 ```javascript
 const myOtherDictionary = {
@@ -38,6 +38,8 @@ const myOtherDictionary = {
   2:'Buddy',
 }
 ```
+
+Behind the scenes all keys are converted to strings, by the way.
 
 As with lists, you can access using square brackets for the index.
 
@@ -106,6 +108,8 @@ myList[7] = 'Fred'
 msg(myList.length)
 ```
 
+I said earlier that in a dictionary, the key is always converted to a string. Lists are dictionaries, and even in a list, the keys are converted to strings. In the example above, "Buddy" is associated with the string "2", not the number two.
+
 If you need to determine if something is an array, use `Array.isArray`.
 
 ```javascript
@@ -119,5 +123,5 @@ Having said all that, I would suggest never assigning anything to a list that is
 
 So what are classes and how do we use them?
 
-A class is a way to define properties that we want several different objects to have.
+A class is a way to define properties that we want several different objects to have. You can define them using a function, but I think it makes the intention clearer if you use the "Class" keyword.
 
