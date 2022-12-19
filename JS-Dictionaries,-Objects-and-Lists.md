@@ -138,6 +138,15 @@ msg(Array.isArray(myList))
 ```
 
 
+### Functions vs dictionaries
+
+In JavaScript these are the same thing! If you do `typeof` for a function, JavaScript will tell you it is a "function", and you can call functions, but you can also assign key-value pairs to a function just as you can for a dictionary.
+
+Of course, functions have the additional property that they can be called.
+
+Why would you want to do that? I do not know, but the possibility is there.
+
+
 ### Classes
 
 So what are classes and how do we use them?
