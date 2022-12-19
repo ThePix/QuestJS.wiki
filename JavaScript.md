@@ -1,6 +1,8 @@
-This page was written for people used to ASL, the programming language for Quest 5, so has a lot of comparisons between that and JavaScript. If you are not familiar with ASL, it may not be so helpful.
+_This page was written for people used to ASL, the programming language for Quest 5, so has a lot of comparisons between that and JavaScript. If you are not familiar with ASL, it may not be so helpful._
 
-_Quest 6 uses JavaScript version ES6 (ECMAScript 2015), which was released in 2015, and became available in browsers not long after. Users with older browsers will not be able to play Quest 6 games, but I think such users will be very few, given the way browsers nag you to update so much! This table (from [here](https://www.w3schools.com/js/js_es6.asp)] indicates when each browser included ES6._
+### JavaScript version
+
+Quest 6 uses JavaScript version ES6 (ECMAScript 2015), which was released in 2015, and became available in browsers not long after. Users with older browsers will not be able to play Quest 6 games, but I think such users will be very few, given the way browsers nag you to update so much! This table (from [here](https://www.w3schools.com/js/js_es6.asp)] indicates when each browser included ES6.
 
 Chrome 58|Edge 14|Firefox 54|Safari 10|Opera 55
 ---|---|---|---|---
