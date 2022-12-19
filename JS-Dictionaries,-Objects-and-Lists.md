@@ -144,6 +144,7 @@ So what are classes and how do we use them?
 
 A class is a way to define properties that we want several different objects to have. You can define them using a function, but I think it makes the intention clearer if you use the "class" keyword.
 
+Here is a simple example. Note that you have to use the short-cut for functions. Two functions are defined. the "constructor" function has a special role as this will be called when a new Rectangle object is created.
 
 ```javascript
 class Rectangle {
@@ -156,4 +157,21 @@ class Rectangle {
     return this.height * this.width;
   }
 }
+
+r = new Rectangle(4, 3)
 ```
+
+One the great things about classes that we can extend them to create new, more specialised ones. This is called inheritance; the entending class is said to inherit from the base class.  In interactive fiction, you might have items as a class, extend that to have a class of items that can be picked up, and that in turn could be extended to create class of items that can also be worn (in fact QuestJS does not use classes, but in principle...).
+
+This shows the idea, extending the above class. It uses the keyword "super" to refer to its parent class. This is required in the constructor - we _have_ to call the constructor in the parent before doing pretty much anything here. It can also be used to access specific attributes.
+
+```javascript
+class Square extends Rectangle {
+  constructor(height) {
+    super(height, height)
+  }
+}
+
+s = new Square(3)
+```
+
