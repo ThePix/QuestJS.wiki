@@ -1,3 +1,5 @@
+This page was written for people used to ASL, the programming language for Quest 5, so has a lot of comparisons between that and JavaScript. If you are not familiar with ASL, it may not be so helpful.
+
 _Quest 6 uses JavaScript version ES6 (ECMAScript 2015), which was released in 2015, and became available in browsers not long after. Users with older browsers will not be able to play Quest 6 games, but I think such users will be very few, given the way browsers nag you to update so much! This table (from [here](https://www.w3schools.com/js/js_es6.asp)] indicates when each browser included ES6._
 
 Chrome 58|Edge 14|Firefox 54|Safari 10|Opera 55
@@ -57,16 +59,16 @@ list.push(n)                    // but its contents can
 
 If you are unsure if a variable will change, use `let`. There is also an older keyword, `var`, which is much like `let`, but has some odd behaviour and no advantages, so I suggest avoiding it, though you will see it a lot in on-line examples elsewhere.
 
-[In fact, you do not need to declare them if your file is not in "strict" mode, but you will have less bugs if you use "strict" mode, so declare your variables.]
+[In fact, you do not need to declare them if your file is not in "strict" mode, but you will have less bugs if you use "strict" mode, so do declare your variables.]
 
 
 ### End a line with a semi-colon... or not
 
-I started putting a semi-colon at the end of each line, but they are optional, so lately I have not bothered.
+I started putting a semi-colon at the end of each line, but they are optional, and I realised there is no point. It just adds clutter to your code.
 
 If you have two statements on the same line, then you do need a semi-colon to separate them, but really this is to be avoided anyway (except in a for loop, as we will see later). 
 
-You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue. The only time there seems to be an issue is with lines that start with `(` or `[`, so be aware of that, and recognise that you are very unlikely to ever do that - I never have.
+You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue. The only time there seems to be an issue is with statements start with `(` or `[`, so be aware of that, and recognise that you are very unlikely to ever do that - I never have.
 
 
 ### Testing equality and inequality
@@ -263,7 +265,7 @@ for (i, 3, 7, 2) {
 }
 ```
 
-In JavaScript it looks like this (the one time you should have multiple statements on the same line), which is more complicated, but more flexible:
+In JavaScript it looks like this (the one time you should have multiple statements on the same line), which is more complicated though arguably clearer, but more flexible:
 
 ```javascript
 for (let i = 3; i <= 7; i += 2) {
@@ -402,9 +404,9 @@ ASL has a special word `this` that can be used to refer to the object the script
 
 ### Other Quest 5 script commands
 
-The `picture`, `wait` and `msg` functions are the same in JavaScript, though they can be used with additional parameters in Quest 6, as discussed elsewhere.
+The `picture`, `wait` and `msg` functions are the same in JavaScript, though they can be used with additional parameters in QuestJS, as discussed elsewhere.
 
-Use `clearScreen` instead of the `ClearScreen` function. Instead of `error("message")` do `throw new Error("message"). Instead of `finish` do `io.finish()`.
+Use `clearScreen` instead of the `ClearScreen` function. Instead of `error("message")` do `errormsg("message"). Instead of `finish` do `io.finish()`.
 
 Instead of `set`, you can just set attributes directly.
 
@@ -414,7 +416,7 @@ att = "count"
 set(myObject, att, 14)
 ```
 
-In Quest 6
+In QuestJS.
 
 ```javascript
 w.myObject.size = 7
@@ -426,7 +428,7 @@ w[objName][att] = 14
 
 The `firsttime` function requires a unique id, as there is no (obvious) way to otherwise tell one call from another. You are probably best avoiding this altogether.
 
-Because of the way Quest 6 saves a game, creating and destroying things during game play is problematic. Therefore these commands have no simple alternative: `create`, `create exit`, `create timer`, `create turnscript`, `destroy`. You should clone objects rather than creating them during play.
+Because of the way QuestjS saves a game, creating and destroying things during game play is problematic. Therefore these commands have no simple alternative: `create`, `create exit`, `create timer`, `create turnscript`, `destroy`. You should clone objects rather than creating them during play.
 
 There is no equivalent to `on ready` (should only be used by the built-in libraries), `request` (already deprecated in Quest 5), 'rundelegate' (not required) and `start transaction` (not required). I do not think there is a need for them.
 
@@ -442,7 +444,7 @@ Many of the output functions are best done another way. If you want to change de
 
 #### Functions for variables
 
-ASL|Quest 6
+ASL|QuestJS
 ---|---
 ToInt(string)|parseInt(string)
 TypeOf (object, string)|typeof object[string]
@@ -452,7 +454,7 @@ TypeOf (value)|typeof value
 
 #### User Interface Functions
 
-ASL|Quest 6
+ASL|QuestJS
 ---|---
 ClearScreen()|clearScreen()
 DisplayList(list, flag)|msgList(list, flag)
@@ -462,7 +464,7 @@ picture(string)|picture(string)
 
 #### List Functions
 
-ASL|Quest 6
+ASL|QuestJS
 ---|---
 list add(list, value)|list.push(value)|
 list remove(list, value)|arrayRemove(list, value)
@@ -486,7 +488,7 @@ StringListSort(list)|list.sort()
 
 #### Dictionary Functions
 
-ASL|Quest 6
+ASL|QuestJS
 ---|---
 dictionary add|dictionary[key] = value
 dictionary remove|delete dictionary[key]
@@ -507,7 +509,7 @@ value = StringDictionaryItem(dictionary, key)|value = dictionary[key]
 
 #### String Functions
 
-ASL|Quest 6
+ASL|QuestJS
 ---|---
 CapFirst(string)|sentenceCase(string)
 Conjugate(obj, string)|lang.conjugate(obj, string)
@@ -538,7 +540,7 @@ WriteVerb|lang.nounVerb
 
 #### Random Functions
 
-ASL|Quest 6
+ASL|QuestJS
 ---|---
 DiceRoll|random.dice
 GetRandomDouble
