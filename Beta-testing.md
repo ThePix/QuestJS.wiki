@@ -31,11 +31,9 @@ Obviously when you release your game, you should set `settings.playMode` to "pla
 
 These instructions are for beta-testers who are testing a game with no text input. We are going to use the "developer console", as that does allow input to be typed.
 
-Press F12 (or Crtl-Shft-I or Crtl-Shft-J or via a menu) whilst in your browser to open the "Developer Tools" - as far as I can tell, this is the same for all browsers; they look a little different, but the same things are there.
+Press F12 (or Crtl-Shft-I or Crtl-Shft-J or via a menu) whilst in your browser and viewing the game tab to open the "Developer Tools" - as far as I can tell, this is the same for all browsers; they look a little different, but the same things are there.
 
-The console will appear as a split screen with the web page. It may be at the right, the left or the bottom; there will be an option somewhere allowing you to move it where you want. I prefer to have it to the right.
-
-There will be various tabs; "Elements", "Console", and others. If you do not see the tabs, try dragging the divider between the web page and developer tools to make the latter larger.
+The console will appear as a split screen with the web page. It may be at the right, the left or the bottom; there will be an option somewhere allowing you to move it where you want. I prefer to have it to the right. There will be various tabs; "Elements", "Console", and others. If you do not see the tabs, try dragging the divider between the web page and developer tools to make the latter larger.
 
 The "Console" tab is the one you want. There may be text there already - just ignore it.
 
@@ -51,6 +49,8 @@ _I want to see the transcript:_ If you get to the end you should see a link to d
 saveLoad.transcriptShow()
 ```
 
+This will open up a new tab with a button to click to save the transcript.
+
 _I want to add a comment:_ Any time you want to add a comment, make sure the cursor is in the developer console, then type `c('` followed by your comment, followed by `')`, then press return. Your comment must not include single quotes, and line breaks are not allowed.
 
 ```
@@ -58,6 +58,8 @@ c('spelled hat wrong')
 ```
 
 If all goes well, you will see a comment in the game text.
+
+_NOTE:_ When beta-testing, the transcript is reset each time you start the game. You MUST save the transcript as soon as you finish play, before closing the tab or browser or navigating elsewhere.
 
 ### Finding Testers
 
