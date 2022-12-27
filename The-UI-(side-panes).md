@@ -74,7 +74,7 @@ It will also highlight some items. NPC items will additionally have the CSS clas
 
 #### A game with attitude
 
-You could use this to allow the user to set on-going state for the player. This could be defensive or offensive during combat for an RPG or, is in this example, set the player's attitude to other characters. The line in the `settings.inventoryPane` dictionary is this:
+You could use this to allow the user to set on-going state for the player. This could be defensive or offensive during combat for an RPG or, as in this example, set the player's attitude to other characters. The line in the `settings.inventoryPane` dictionary is this:
 
 ```
   {name:'Set Player\'s...', alt:'settings', test:function(o) { return o.setting }, },
@@ -105,20 +105,6 @@ const createPlayerMoodObject = function(name, options) {
       if (!s) s = this.options[0]
       this.listAlias = this.alias + ': ' + s
       player[this.name] = s
-    },
-    afterCreation:function(o) {
-      for (const s of o.options) {
-        new Cmd(s, {
-          regex:new RegExp('^' + s.toLowerCase() + ' ' + o.alias.toLowerCase() + '$'),
-          objects:[],
-          value:s,
-          object:o,
-          script:function() {
-            o.set(this.value)
-            return world.SUCCESS_NO_TURNSCRIPTS
-          }
-        })
-      }
     },
   })
 }
