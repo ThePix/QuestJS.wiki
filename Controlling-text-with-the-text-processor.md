@@ -19,7 +19,7 @@ The room is a mess{once:, which is a surprise}. Clothing is strewn all around.
 You can add a further option will be used if the first string is not.
 
 ```
-The room looks incredible! {once:It blows your mind:Been there, done that}.
+The room looks incredible!{once: It blows your mind: Been there, done that}.
 ```
 
 
