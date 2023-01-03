@@ -1,4 +1,4 @@
-Lists (also called arrays), dictionaries and objects are all ways to collecting data together. In a list, the data has an order, and each element is associated with a number. In a dictionary or object, each element is associated with a key, usually a string, and has no particular order. I an object, the data is associated with a class.
+Lists (also called arrays), dictionaries and objects are all ways to collecting data together. In a list, the data has an order, and each element is associated with a number. In a dictionary or object, each element is associated with a key, usually a string, and has no particular order. In an object, the data is associated with a class.
 
 ### Dictionaries
 
@@ -170,7 +170,7 @@ class Rectangle {
 r = new Rectangle(4, 3)
 ```
 
-One the great things about classes that we can extend them to create new, more specialised ones. This is called inheritance; the entending class is said to inherit from the base class.  In interactive fiction, you might have items as a class, extend that to have a class of items that can be picked up, and that in turn could be extended to create class of items that can also be worn (in fact QuestJS does not use classes, but in principle...).
+One the great things about classes that we can extend them to create new, more specialised ones. This is called inheritance; the extending class is said to inherit from the base class.  In interactive fiction, you might have items as a class, extend that to have a class of items that can be picked up, and that in turn could be extended to create class of items that can also be worn (in fact QuestJS does not use classes, but in principle...).
 
 This shows the idea, extending the above class. It uses the keyword "super" to refer to its parent class. This is required in the constructor - we _have_ to call the constructor in the parent before doing pretty much anything here. It can also be used to access specific attributes.
 
