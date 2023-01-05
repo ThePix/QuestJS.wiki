@@ -12,6 +12,7 @@ Use curly braces to create a dictionary. You need to prove the key, followed by 
 
 ```javascript
 const myDictionary = {
+  age:16,
   bestFriend:'Lara',
   boyfriend:'Kyle',
 }
