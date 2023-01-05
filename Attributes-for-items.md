@@ -240,6 +240,13 @@ Some templates (such as ROPE) use `examineAddendum()` to automatically append th
   },
 ```
 
+Note that in "dev" mode, Quest will check the "examine" attribute of all items to verify they exist and to some degree work. This means that if you have anything triggered when an item is examined, it will happen too soon. The work-around is to check the world has been created. This code will show a conversation topic when the rotten carrot is examined, and illustrates the technique.
+
+```
+      if (world.isCreated) w.Lara_bad_carrot.show()
+```
+
+
 ### `examine_count`
 
 Counts the number of times the item has been examined. Note that if the item has never been examined, this will not exist (be `undefined`).
