@@ -186,3 +186,12 @@ w.Kyle.agenda = Array.from(agenda)
 ### Debugging
 
 Set `settings.agendaDebugging` to `true` to have agenda instructions noted on screen.
+
+
+### Reacting to what the player is doing
+
+Sometimes you will want the agenda actions to take account of what the player is doing. One way to determine that is to check what the current command is. This is held in `parser.currentCommand`.
+
+```javascript
+if (parser.currentCommand.name !== 'Juggle') msg("'May be a spot of juggling will distract them.'")
+```
