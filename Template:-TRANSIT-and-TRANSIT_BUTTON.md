@@ -16,7 +16,7 @@ createRoom("lift", TRANSIT("east"), {
 })
 ```
 
-Now we need some buttons to move the lift. These use the TRANSIT_BUTTON template, with the name of the lift object and the name of the destination.
+Now we need some buttons to move the lift. These use the TRANSIT_BUTTON template.
 
 ```javascript
 createItem("button_g", TRANSIT_BUTTON("lift", "dining_room"), {
@@ -161,6 +161,26 @@ You can add rooms to the transit location, allowing the player to, for example, 
 
 The "afterTransitMove(toLoc, fromLoc)" event will be called on the transit location when it moves.
 
+### Where You Left It
+
+If the transit is a car, then it will only be where the player left. If the car can be parked at various spots, you only want one to have the option to get into the car. The way to handle this is to make the exit into the car hidden if the car is not there, and there is a utility function you can use for that.
+
+```javascript
+  in:new Exit("car_interior", {isHidden:util.hiddenIfNoTransit}),
+```
+
+You will also need the car to be present only if it is where the player left it. I think it is easy to have a different object to present the exterior of the car; this will be an item rather than a room. We can give it a "isLocatedAt" function to handle whether it is at the location or not.
+
+```javascript
+createItem("car", {
+  isLocatedAt:function(loc) {
+    return (w[loc].name === w.car_interior.transitCurrentLocation)   
+  },
+  scenery:true,
+  goInDirection:'in',
+  examine:"A sporty red car.",
+})
+```
 
 ### A Modular Game
 
