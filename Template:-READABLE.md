@@ -1,4 +1,4 @@
-Okay, let me be honest here, this template does not do much. It does flag an item as "readable", but nothing in Quest 6 actually checks for that. It also sets the icon and will add "read" to the list of verbs.
+Okay, let me be honest here, this template does not do much. It does flag an item as "readable", but nothing in Quest 6 actually checks for that. It also sets the icon and will add "read" to the list of verbs (but only when held if the template passed `true`).
 
 All the real work you need to do yourself. The reason for that is that there are a lot of ways you might want to do that. Let us look at a few examples.
 
@@ -12,20 +12,19 @@ createItem("old_newspaper", TAKEABLE(), READABLE(), {
 })
 ```
 
-Here is a book. It has to be held to be read (so READABLE is sent `true`). The work is done in the "read" function, which first checks the book is held, and if it is, prints a message. In the case, not very helpful...
+Here is a book. It has to be held to be read (so READABLE is sent `true`). The work is done in the "read" function, which first checks the book is held, and if it is, prints a message. In this case, not very helpful...
 
 ```javascript
 createItem("book", TAKEABLE(), READABLE(true), { 
   loc:"lounge",
   examine:"A leather-bound book.",
   read:function(isMultiple, char) {
-    if (cmdRules.isHeld(null, char, this, isMultiple)) {
-      msg (prefix(this, isMultiple) + "It is not in a language " + lang.pronounVerb(char, "understand") + ".")
-      return true
-    }          
-    else {
-      return false
+    if (options.char.name !== this.loc) {
+      return falsemsg('{nv:char:do:true} not have {ob:item}.', options)
     }
+
+    msg (prefix(this, isMultiple) + "It is not in a language " + lang.pronounVerb(char, "understand") + ".")
+    return true
   },
 })
 ```
@@ -37,22 +36,21 @@ createItem("book", TAKEABLE(), READABLE(true), {
   loc:"lounge",
   examine:"A leather-bound book.",
   read:function(isMultiple, char) {
-    if (cmdRules.isHeld(null, char, this, isMultiple)) {
-      if (char === w.Lara) {
-        msg ("'Okay.' Lara spends a few minutes reading the book.")
-        msg ("'I meant, read it to me.'")
-        msg ("'All of it?'")
-        msg ("'Quick summary.'")
-        msg ("'It is all about carrots. The basic gist is that all carrots should be given to me.' You are not entirely sure you believe her.")
-      }
-      else {
-        msg (prefix(this, isMultiple) + "It is not in a language " + lang.pronounVerb(char, "understand") + ".")
-      }
-      return true
-    }          
-    else {
-      return false
+    if (options.char.name !== this.loc) {
+      return falsemsg('{nv:char:do:true} not have {ob:item}.', options)
     }
+
+    if (char === w.Lara) {
+      msg ("'Okay.' Lara spends a few minutes reading the book.")
+      msg ("'I meant, read it to me.'")
+      msg ("'All of it?'")
+      msg ("'Quick summary.'")
+      msg ("'It is all about carrots. The basic gist is that all carrots should be given to me.' You are not entirely sure you believe her.")
+    }
+    else {
+      msg (prefix(this, isMultiple) + "It is not in a language " + lang.pronounVerb(char, "understand") + ".")
+    }
+    return true
   },
 })
 ```
@@ -61,7 +59,7 @@ The last example is a box. I want this to have the icon for a container when lis
 
 ```javascript
 createItem("box", READABLE(), CONTAINER(true), LOCKED_WITH([]), {
-  examine:"It is large, wooden box. It does not look very substantial, but it survived the fall nevertheless. There is a label on the lid.",
+  examine:"It is large, wooden box. There is a label on the lid.",
   regex:/crate|label|lid/,
   read:function() {
     msg('The label says: "The Hat and Crowbar Company - exchanging hats for crowbars since 2020."')
