@@ -156,10 +156,20 @@ An alternative way to restrict access to the bus would be to have a script on th
 
 You can add rooms to the transit location, allowing the player to, for example, walk up the train to the restaurant. Note that if you are using the built-in map system, this will not work (you could add it yourself, but it will not be simple).
 
-
 ### Events
 
 The "afterTransitMove(toLoc, fromLoc)" event will be called on the transit location when it moves.
+
+This example will have a message fire the first time player has the transit go to a location with "portland" in the name
+
+```javascript
+  afterTransitMove:function(toLoc, fromLoc) {
+    if (toLoc.match(/portland/) && !this.messageReceived) {
+      this.messageReceived = true
+      msg("You hear an alert from your phone.")
+    }
+  },
+```
 
 ### Where You Left It
 
