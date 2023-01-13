@@ -21,21 +21,7 @@ createItem("postit_note", TAKEABLE(), {
 
 _NOTE: Several other templates (such as WEARABLE and EDIBLE) include this one, so there is no need to use both._
 
-### Handling Location
 
-The standard TAKE and DROP commands use the "moveToFrom" function attribute, which uses the "loc" attribute. Similarly, when working out what a character is carrying, Quest uses an item's "isUltimatelyHeldBy" function attribute. If your item handles its location another way, then you will need a custom "moveToFrom" and "isUltimatelyHeldBy" attributes. This is typically because an item can be in more than one location at a time, as is the case for the ROPE and COUNTABLE templates.
-
-For "isUltimatelyHeldBy", there is a `util.multiIsUltimatelyHeldBy` which handles multiple locations. The COUNTABLE template assembles an array of location names, and passes this to `util.multiIsUltimatelyHeldBy` to do the work.
-
-```
-  res.isUltimatelyHeldBy = function(obj) {
-    const locs = []
-    for (const key in this.countableLocs) {
-      if (this.countableLocs[key]) locs.push(key)
-    }
-    return util.multiIsUltimatelyHeldBy(obj, locs) 
-  },
-```
 
 ### Events
 
@@ -81,4 +67,23 @@ createItem("old_newspaper", {
   loc:'basement',
   take:'It seems to be glued down.'
 })
+```
+
+
+### Handling Location
+
+_This is only relevant to items that are both TAKEABLE and can be  more than one location at a time (as is the case for the ROPE and COUNTABLE templates). It is included for completeness, but authors will very rarely have to worry about it._
+
+The standard TAKE and DROP commands use the "moveToFrom" function attribute, which uses the "loc" attribute. Similarly, when working out what a character is carrying, Quest uses an item's "isUltimatelyHeldBy" function attribute. If your item handles its location another way, then you will need a custom "moveToFrom" and "isUltimatelyHeldBy" attributes. This is typically because an item can be in
+
+For "isUltimatelyHeldBy", there is a `util.multiIsUltimatelyHeldBy` which handles multiple locations. The COUNTABLE template assembles an array of location names, and passes this to `util.multiIsUltimatelyHeldBy` to do the work.
+
+```
+  res.isUltimatelyHeldBy = function(obj) {
+    const locs = []
+    for (const key in this.countableLocs) {
+      if (this.countableLocs[key]) locs.push(key)
+    }
+    return util.multiIsUltimatelyHeldBy(obj, locs) 
+  },
 ```
