@@ -6,7 +6,7 @@ A "fluid" comes from a "source", can be placed in a "vessel", potentially transf
 
 Fluids are easy; they are set up in settings.js by assigning an array of names:
 
-```
+```javascript
 settings.fluids = ['water', 'honey', 'lemonade']
 ```
 
@@ -14,7 +14,7 @@ settings.fluids = ['water', 'honey', 'lemonade']
 
 A source is potentially anything with a "isSourceOf" function attribute. That can be a location or an item. The function should accept a string, and return `true` if the string matches the liquid it provides.
 
-```
+```javascript
 createItem("kitchen_sink", {
   loc:"kitchen",
   scenery:true, 
@@ -27,7 +27,7 @@ createItem("kitchen_sink", {
 
 That is pretty much it. As it is a function, you can have the return value depend on some other value. This example will only provide water once the old pipe is fixed.
 
-```
+```javascript
   isSourceOf:function(fluid) {
     return w.old_pipe.fixed && fluid === "water" 
   },
@@ -35,12 +35,12 @@ That is pretty much it. As it is a function, you can have the return value depen
 
 ### Vessels
 
-To make a vessel, just give the item the VESSEL template. Chances are you want to give is TAKEABLE too.
+To make a vessel, just give the item the VESSEL template. Chances are you want to give it the TAKEABLE template too.
 
-```
+```javascript
 createItem("jug", TAKEABLE(), VESSEL(), {
   loc:"big_kitchen_table",
-  examine:"A small jug, stripped blue and white.",
+  examine:"A small jug, striped blue and white.",
 })
 ```
 
@@ -53,7 +53,7 @@ If the vessel has an "afterFill" function, this will fire when the item is fille
 
 A sink is any item or location with a "sink" function attribute. The sink attribute will be given the fluid name, the character doing it, and the vessel object. It can do with it whatever it likes with that - as long as it prints a message.
 
-```
+```javascript
 createItem("kitchen_sink", {
   loc:"kitchen",
   scenery:true, 
