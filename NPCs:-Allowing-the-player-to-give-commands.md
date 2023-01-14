@@ -59,7 +59,7 @@ createItem("Lara", NPC(true), {
 
 This example will have Lara refuse to pick up bricks, but will pick up other objects:
 
-```
+```javascript
     getAgreementTake:function(item) {
       if (item === w.brick) {
         msg("'I'm not picking up any bricks,' says Lara indignantly.");
@@ -75,7 +75,7 @@ You can plug your own commands into this system. Commands should use the former,
 
 This example is from the SWITCH OFF command. It uses "getAgreement", sending the command category, then the relevant parameters. If the function returns `false`, the command is aborted at this point.
 
-```
+```javascript
     if (!char.getAgreement("SwitchOn", this, false)) return false
 ```
 
@@ -87,8 +87,9 @@ If an NPC is following the player (or another NPC), before entering each room th
 
 Using this example, you can flag a room with `noFollow:true,` to stop this NPC following the player into that room. The user will need to tell the NPC to start following again.
 
-```
-  testFollowTo:function(room) {
+```javascript
+  testFollowTo:function(exit) {
+    const room = w[exit.name]
     if (!room.noFollow) return true
     msg("You realise {nv:char:be} no longer following you.", {char:this})
     this.unsetLeader()
@@ -96,11 +97,23 @@ Using this example, you can flag a room with `noFollow:true,` to stop this NPC f
   },
 ```
 
+Alternatively we can test for an attribute on the exit.
+
+```javascript
+  testFollowTo:function(exit) {
+    if (!exit.noFollow) return true
+    msg("You realise {nv:char:be} no longer following you.", {char:this})
+    this.unsetLeader()
+    return false
+  },
+
+```
+
 ### Note on long range communication
 
 Where telling an NPC to do stuff could be especially useful is if the player cannot do it herself. For example, the NPC could be half way round the world, talking on the phone. To allow the player to give commands (and to speak) to an NPC in another room, just have the "canTalkToPlayer" function return `true`.
 
-```
+```javascript
     canTalkToPlayer:function() { return true; },
 ```
 
