@@ -92,7 +92,7 @@ Using this example, you can flag a room with `noFollow:true,` to stop this NPC f
     const room = w[exit.name]
     if (!room.noFollow) return true
     msg("You realise {nv:char:be} no longer following you.", {char:this})
-    this.unsetLeader()
+    this.setLeader()
     return false
   },
 ```
@@ -103,7 +103,7 @@ Alternatively we can test for an attribute on the exit.
   testFollowTo:function(exit) {
     if (!exit.noFollow) return true
     msg("You realise {nv:char:be} no longer following you.", {char:this})
-    this.unsetLeader()
+    this.setLeader()
     return false
   },
 
