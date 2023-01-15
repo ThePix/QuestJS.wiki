@@ -297,6 +297,16 @@ Returns a string as it might be said in a sentence, eg "the north" (such as "Lar
 
 Returns the opposite direction as a string, eg "south" if this exit goes north.
 
+```javascript
+const rev = myExit.reverse()
+```
+
+If you do not have an Exit and want to know the reverse direction of a string, `dir`, you can use this code:
+
+```javascript
+const rev = lang.exit_list.find(x => x.name === dir).opp
+```
+
 ### `reverseNice()`
 
 Returns the opposite direction as a "nice" string for NPCs.
