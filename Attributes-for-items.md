@@ -209,6 +209,8 @@ settings.placeholderLocations.push('my fake location')
 
 # Other
 
+_For how display verbs are handled, see [here](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)._
+
 ### `scenery`
 
 Just as with Quest 5, setting this to true makes the object scenery, so it will not appear in a room description (say when the user does LOOK), but the player can still interact with it.
