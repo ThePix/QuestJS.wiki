@@ -167,20 +167,19 @@
 
 # How-to
 
-* [Handling events (and turnscripts)](Handling-events-(and-turnscripts))
-* [Supporting USE](https://github.com/ThePix/QuestJS/wiki/Supporting-USE)
-* [Timed events](Timed-events)
-* [A HINT Command](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command)
-* [Destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
+* [Handle events (and turnscripts)](Handling-events-(and-turnscripts))
+* [Support USE](https://github.com/ThePix/QuestJS/wiki/Supporting-USE)
+* [Handle timed events](Timed-events)
+* [Support the HINT Command](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command)
+* [Use destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
 * [Phone a Friend](https://github.com/ThePix/QuestJS/wiki/Phone-A-Friend)
-* [Display verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
-* [Change listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
-* [Handling regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions)
-* [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
-* [Handling date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
-* [Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
-* [Background items](https://github.com/ThePix/QuestJS/wiki/Background-items)
-* [Alternative-directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
+* [Handle display verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
+* [use change listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
+* [Handle regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions) (including background items like walls)
+* [Handle ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
+* [Handle date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
+* [Have dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
+* [Use alternative directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
 
 # Meta: About The Whole Game
 
