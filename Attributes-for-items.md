@@ -340,6 +340,6 @@ You can use `settings.itemCreateFunc` to do something each time an item is creat
 
 ```
 settings.itemCreateFunc = function(o) {
-  o.zone = zone
+  o.region = region
 }
 ```
