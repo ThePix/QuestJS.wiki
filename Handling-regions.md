@@ -6,15 +6,15 @@ I suggest splitting your game up into different files, with one file per region.
 
 ```javascript
 settings.roomCreateFunc = function(o) {
-  o.zone = zone
+  o.region = region
 }
 ```
 
-Now we go to code.js, which should be loaded before all your region files. In there we want to set up a dictionary to hold the region information - we will add to that in each file - plus that `zone` variable.
+Now we go to code.js, which should be loaded before all your region files. In there we want to set up a dictionary to hold the region information - we will add to that in each file - plus that `region` variable.
 
 ```javascript
-const zones = {}
-let zone
+const regions = {}
+let region
 ```
 
 We also want a new template to handle generic objects; things like walls and sky that are the same across the region, and the user might decide to look at.
@@ -26,8 +26,8 @@ const GENERIC = function() {
     isAtLoc:function(loc, situation) {
       if (situation !== world.PARSER) return false
       const room = w[loc]
-      if (!room.zone) return false
-      if (zones[room.zone][this.alias]) return true
+      if (!room.region) return false
+      if (regions[room.region][this.alias]) return true
       return false
     },
     examine:function() {
@@ -36,7 +36,7 @@ const GENERIC = function() {
         room['examine_' + this.alias]()
       }
       else {
-        msg(zones[room.zone][this.alias])
+        msg(regions[room.region][this.alias])
       }
     }  
   }  
@@ -61,7 +61,7 @@ createItem("generic_ceiling", GENERIC(), {
 })
 ```
 
-The way these will work for walls, say, is Quest will check if the location has an "examine_walls" function, and run that if it does. If not it will use the general text for all walls in this zone. If there is no such text, it will say there are no walls here.
+The way these will work for walls, say, is Quest will check if the location has an "examine_walls" function, and run that if it does. If not it will use the general text for all walls in this region. If there is no such text, it will say there are no walls here.
 
 We also need to modify the SMELL and LISTEN commands:
 
@@ -71,7 +71,7 @@ findCmd('Smell').script = function() {
     printOrRun(game.player, game.room, "onSmell");
   }
   else {
-    msg(zones[game.room.zone].smell)
+    msg(regions[game.room.region].smell)
   }
   return world.SUCCESS;
 }
@@ -81,17 +81,17 @@ findCmd('Listen').script = function() {
     printOrRun(game.player, game.room, "onListen");
   }
   else {
-    msg(zones[game.room.zone].listen)
+    msg(regions[game.room.region].listen)
   }
   return world.SUCCESS;
 }
 ```
 
-Now we go to the region files. At the start of each file, set the `zone` variable, then set the general attributes for the region. Here is an example; if the region has no walls, for example, just omit that.
+Now we go to the region files. At the start of each file, set the `region` variable, then set the general attributes for the region. Here is an example; if the region has no walls, for example, just omit that.
 
 ```javascript
-zone = 'castle'
-zones.castle = {
+region = 'castle'
+regions.castle = {
   smell:'There is a faint musty smell, with just a hint of polish.',
   listen:'It is eerily quiet...',
   floor:"The floor is wooden, and well-polished.",
@@ -100,7 +100,7 @@ zones.castle = {
 })
 ```
 
-Now for every room in this region, the "zone" attribute will get set to "castle", and it will then get all these default values. For rooms that are different, do something like this:
+Now for every room in this region, the "region" attribute will get set to "castle", and it will then get all these default values. For rooms that are different, do something like this:
 
 ```javascript
 createRoom("solar", {
