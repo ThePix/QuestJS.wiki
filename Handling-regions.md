@@ -1,114 +1,105 @@
 A region in this context is a collection of locations that have some basic similarity. One region could be a cave system, while another is a swamp and a third is a castle. Features of a region tend to be the same, so sounds and smells default to the same, and there may be some identical background items too.
 
-There is no built-in support for regions, as there are so many ways you may want to handle it. This documents one possible way.
+_This is all optional, but will make for a slicker game. Even for simple games setting up a single region allows you to handle the players doing EXAMINE WALLS in a slick manner._
 
-I suggest splitting your game up into different files, with one file per region. However, we will start with settings.js. The `settings.roomCreateFunc` function will be run every time a room is created. It is sent the room object, allowing us to change it as we like (there is also a `settings.itemCreateFunc` for items).
+I suggest splitting your game up into different files, with one file per region, but the important point is to have all locations for one region collected together. And at the start of that file, or that section of the file, you set up the region.
 
-```javascript
-settings.roomCreateFunc = function(o) {
-  o.region = region
-}
-```
-
-Now we go to code.js, which should be loaded before all your region files. In there we want to set up a dictionary to hold the region information - we will add to that in each file - plus that `region` variable.
+Here is an example that will set up a region called "castle":
 
 ```javascript
-const regions = {}
-let region
-```
-
-We also want a new template to handle generic objects; things like walls and sky that are the same across the region, and the user might decide to look at.
-
-```javascript
-const GENERIC = function() {
-  return {
-    scenery:true,
-    isAtLoc:function(loc, situation) {
-      if (situation !== world.PARSER) return false
-      const room = w[loc]
-      if (!room.region) return false
-      if (regions[room.region][this.alias]) return true
-      return false
-    },
-    examine:function() {
-      const room = w[game.player.loc]
-      if (room['examine_' + this.alias]) {
-        room['examine_' + this.alias]()
-      }
-      else {
-        msg(regions[room.region][this.alias])
-      }
-    }  
-  }  
-}
-```
-
-Note: It is worth setting these to scenery despite the custom `isAtLoc` to stop them being including in GET ALL.
-
-Then we can create some generic items. You may need to add more for your game, but there really is very little to them.
-
-```javascript
-createItem("generic_wall", GENERIC(), {
-  alias:"walls",
-})
-
-createItem("generic_floor", GENERIC(), {
-  alias:"floor",
-})
-
-createItem("generic_ceiling", GENERIC(), {
-  alias:"ceiling",
-})
-```
-
-The way these will work for walls, say, is Quest will check if the location has an "examine_walls" function, and run that if it does. If not it will use the general text for all walls in this region. If there is no such text, it will say there are no walls here.
-
-We also need to modify the SMELL and LISTEN commands:
-
-```javascript
-findCmd('Smell').script = function() {
-  if (game.room.onSmell) {
-    printOrRun(game.player, game.room, "onSmell");
-  }
-  else {
-    msg(regions[game.room.region].smell)
-  }
-  return world.SUCCESS;
-}
-
-findCmd('Listen').script = function() {
-  if (game.room.onListen) {
-    printOrRun(game.player, game.room, "onListen");
-  }
-  else {
-    msg(regions[game.room.region].listen)
-  }
-  return world.SUCCESS;
-}
-```
-
-Now we go to the region files. At the start of each file, set the `region` variable, then set the general attributes for the region. Here is an example; if the region has no walls, for example, just omit that.
-
-```javascript
-region = 'castle'
-regions.castle = {
+setRegion('castle', {
   smell:'There is a faint musty smell, with just a hint of polish.',
   listen:'It is eerily quiet...',
   floor:"The floor is wooden, and well-polished.",
-  walls:"The walls are all paneled in wood.",
-  ceiling:"The ceiling is white, with simple decorations along each side.",
+  wall:"The walls are all paneled in wood.",
+  ceiling:"The ceiling is white, with simple decorations along each side.",  
 })
 ```
 
-Now for every room in this region, the "region" attribute will get set to "castle", and it will then get all these default values. For rooms that are different, do something like this:
+All locations that are created subsequent to this (up until you set up the next region) will have their "_region" attribute set to "interior". It also sets default SMELL and LISTEN responses for the locations in this region, and descriptions for generic items.
+
+So now we need to create those generic items. You may need to add more for your game, but there really is very little to them.
 
 ```javascript
-createRoom("solar", {
-  onSmell:function() {
-    msg("The room smells of expensive perfume. A lot it, like someone is trying to cover something up.")
-  },
-  examine_walls:function() {
-    msg("The walls are hung with fine tapestries.")
-  },
-}
+createItem("wall", BACKSCENE(), { 
+  alias:"walls",
+})
+
+createItem("floor", BACKSCENE(), {
+  synonyms:["ground"],
+})
+
+createItem("ceiling", BACKSCENE(), {
+})
 ```
+
+### Over-riding for specific locations
+
+Sometimes you want one location in the region to be a bit different...
+
+For LISTEN and SMELL, just give the location its own attribute.
+
+You can also have descriptions for generic items in specific locations by giving the location an attribute named "examine_" plus the name of the item. For example:
+
+```javascript
+createRoom("lounge", {
+  // ...
+  listen:'The clocks ticks...',
+  examine_wall:'A fine example of a feature wall.',
+})
+```
+
+The way it will work for walls, say, is Quest will check if the location's region has a "wall" attribute. If it does not, it will report that there is no wall here. If there is a "wall" attribute for the region, Quest will now look at the location, and see if it has an "examine_wall" attribute. If it does, it will either run the function or print the string. If it does not, it will use the "wall" attribute for the location's region.
+
+
+
+### Dynamic Descriptions
+
+_Note that region data is not saved when the user saves the game - though the "_region" attribute of the location will be._
+
+If you want to have dynamic descriptions, you can either use text processor directives in the strings or change the region attribute of the locations.
+
+An example of the former, with the text depending on an attribute of the player, is seen here:
+
+```javascript
+setRegion('castle', {
+  smell:  "{if:player:afterFire:Everything smells of smoke.:There is a faint musty smell, with just a hint of polish.}",
+  listen: "It is eerily quiet...",
+  floor:  "{if:player:afterFire:The wooden floor has mostly survived, but is strew with ash.:The floor is wooden, and well-polished.}",
+  wall:   "{if:player:afterFire:The wooden panels of the walls have burned to black ashes.:The walls are all paneled in wood.}",
+  ceiling:"{if:player:afterFire:The ceiling is a dirty grey, with patches of black.:The ceiling is white, with simple decorations along each side.}",  
+})
+```
+
+The other approach requires a dummy region. This is just like a normal region, except that there must be no locations defined after you create it before you create the next region.
+
+```javascript
+setRegion('castleAfterFire', {
+  smell:'Everything smells of smoke.',
+  listen:'It is eerily quiet...',
+  floor:"The wooden floor has mostly survived, but is strew with ash.",
+  wall:"The wooden panels of the walls have burned to black ashes.",
+  ceiling:"The ceiling is a dirty grey, with patches of black.",  
+})
+
+// Nothing here!!!
+
+setRegion('castle', {
+  smell:'There is a faint musty smell, with just a hint of polish.',
+  listen:'It is eerily quiet...',
+  floor:"The floor is wooden, and well-polished.",
+  wall:"The walls are all paneled in wood.",
+  ceiling:"The ceiling is white, with simple decorations along each side.",  
+})
+```
+
+When the event happens, you need to change the "_region" attributre for each affected location. The advatage of this technique is that you can select which locations that is, rather than have hem all affected.
+
+The slick way to do it is put them in a list, and iterate.
+
+```javascript
+for (const el of [w.lounge, w.drawing_room, w.study]) el._region = 'interiorAfterFire'
+```
+
+
+
