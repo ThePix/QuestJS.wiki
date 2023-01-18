@@ -289,11 +289,11 @@ _How it is displayed is controlled by [settings.roomTemplate](https://github.com
 
 ### When a location is created
 
-You can use `settings.roomCreateFunc` to do something each time a location is created. You could use this to set an attribute on every location, in the example the zone is set to the current value of the global variable 'zone' (eg see [here](https://github.com/ThePix/QuestJS/wiki/Handling-regions)). You could include a counter too.
+You can use `settings.roomCreateFunc` to do something each time a location is created. You could use this to set an attribute on every location, in the example the region is set to the current value of the global variable `region` (eg see [here](https://github.com/ThePix/QuestJS/wiki/Handling-regions)). You could include a counter too.
 
 ```
 settings.roomCreateFunc = function(o) {
-  o.zone = zone
+  o.region = region
 }
 ```
 
