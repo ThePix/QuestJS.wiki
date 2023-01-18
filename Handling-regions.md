@@ -18,7 +18,9 @@ setRegion('castle', {
 
 All locations that are created subsequent to this (up until you set up the next region) will have their "_region" attribute set to "interior". It also sets default SMELL and LISTEN responses for the locations in this region, and descriptions for generic items.
 
-So now we need to create those generic items. You may need to add more for your game, but there really is very little to them.
+### Generic items
+
+So now we need to create those generic items. You may need to add more for your game, but there really is very little to them. The BACKSCENE template does the work.
 
 ```javascript
 createItem("wall", BACKSCENE(), { 
