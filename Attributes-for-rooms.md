@@ -60,7 +60,9 @@ An alternative description used when the location is dark. Works just like "desc
 
 ### `scenery`
 
-Use the "scenery" attribute to tell Quest to quickly generate some scenery items for this room. The attribute should be an array where each element is an item in the location. Elements can be just a string, which will be used as the alias for the item, and Quest will give it a description saying it is just scenery. Alternatively, you can provide a dictionary, with "alias" and "examine" attributes, allowing you give an actual description. The "alias" attribute can be an array of alternative names. This example illustrates some options:
+For items the "scenery" attribute is a Boolean that flags the item as [scenery](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#scenery). For locations, the same attribute can be used to generate those items.
+
+The attribute should be an array where each element is an item in the location. Elements can be just a string, which will be used as the alias for the item, and Quest will give it a description saying it is just scenery. Alternatively, you can provide a dictionary, with "alias" and "examine" attributes, allowing you give an actual description. The "alias" attribute can be an array of alternative names. This example illustrates some options:
 
 ```javascript
 createRoom("lounge", {
@@ -82,6 +84,9 @@ lang.default_description = 'Nothing you need worry about.'
 ```
 
 Note that the "scenery" array is deleted after it is used, in part to prevent it getting saved - the example above would throw an error as Quest would think it is a string array, so will try to save it, then choke on the dictionary.
+
+Once the game starts there is no difference between an item created from the "scenery" attribute of a location and an item created normal with its "scenery" attribute set to `true`. I think an advantage of this method is its keeps the less important items within the location that they are for. I would not use it for items that do anything, even if they are (at first) scenery.
+
 
 ### Direction attributes
 
