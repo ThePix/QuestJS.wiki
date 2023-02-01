@@ -27,3 +27,11 @@ It is also easy to unit test.
 In this mode the player will do everything with the mouse. The current weapon is displayed at the top right, and clicking on it allows another weapon to be selected. Click an enemy on the left, then select "Attack" to attack it with that weapon.
 
 Skills and spells can also be selected on the right.
+
+You can give the player a pack, simply with:
+
+```javascript
+settings.storage = true
+```
+
+Items that are held will now have an additional "Stow", which will move them into a fake location called "_storage". The user can click on a suitcase icon (replacing the help button on the compass rose), to get a list of items, and can select one or more to retrieve from storage.
