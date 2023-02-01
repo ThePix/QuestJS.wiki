@@ -119,6 +119,22 @@ You can use "the-pa" instead of "the", and "a-pa" instead of "a" to have it use 
 "There is {nm:obj:a-pa::npc}.", {obj:w.book, npc:w.Kyle})
 ```
 
+### list
+
+The "list" works similar to "nm", but with a list of things; the list must be in the parameters. Most of the options for "nm" will also work here. Note that this does not work well with COUNTABLEs - it will assume there is exactly one.
+
+```
+"You can see {list:list:a}.", {list:[w.book, w.Kyle]}
+-> "You can see a book and Kyle."
+```
+
+The list can include strings as well as objects. Note that "the" or "a" will not be prepended to strings, as Quest will not know when that is appropriate.
+
+```
+"The book, Kyle and the milk jug.", processText("{list:list:the:true}.", {list:[w.book, w.Kyle, 'the milk jug']}
+-> "The book, Kyle and the milk jug."
+```
+
 ### cj, nv and pv
 
 To conjugate a verb, use cj (conjugate; which just gives the correct form of the verb), nv (noun-verb; prepends the name of the object to the verb) or pv (pronoun-verb; prepends the correct pronoun to the verb). Add a third parameter, `true`, to capitalise.
