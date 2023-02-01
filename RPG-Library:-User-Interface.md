@@ -35,3 +35,11 @@ settings.storage = true
 ```
 
 Items that are held will now have an additional "Stow", which will move them into a fake location called "_storage". The user can click on a suitcase icon (replacing the help button on the compass rose), to get a list of items, and can select one or more to retrieve from storage.
+
+You can stop individual items going into storage by giving them a "testStow" function. They can also have "msgStow" strings too. Corresponding attributes for retrieving do not get used; if the player can put it in the pack, she can take it out again. You can set "player.unableToRetrieveFromStorage" to a string to stop the player removing anything at all. The string should be a message explaining why.
+
+```javascript
+player.unableToRetrieveFromStorage = "You can't get anything from your pack whilst enveloped by a chaos blob!"
+```
+
+This system can be used with the command line, with STOW and RETRIEVE commands, though you are probably better using containers as usual.
