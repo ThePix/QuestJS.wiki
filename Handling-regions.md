@@ -16,7 +16,7 @@ setRegion('castle', {
 })
 ```
 
-All locations that are created subsequent to this (up until you set up the next region) will have their "_region" attribute set to "interior". It also sets default SMELL and LISTEN responses for the locations in this region, and descriptions for generic items.
+All locations that are created subsequent to this (up until you set up the next region) will have their "_region" attribute set to "castle". It also sets default SMELL and LISTEN responses for the locations in this region, and descriptions for generic items.
 
 ### Generic items
 
@@ -35,6 +35,8 @@ createItem("ceiling", BACKSCENE(), {
 })
 ```
 
+A BACKSCENE item will only be there in a region that has a description set for it.
+
 ### Over-riding for specific locations
 
 Sometimes you want one location in the region to be a bit different...
@@ -51,7 +53,7 @@ createRoom("lounge", {
 })
 ```
 
-The way it will work for walls, say, is Quest will check if the location's region has a "wall" attribute. If it does not, it will report that there is no wall here. If there is a "wall" attribute for the region, Quest will now look at the location, and see if it has an "examine_wall" attribute. If it does, it will either run the function or print the string. If it does not, it will use the "wall" attribute for the location's region.
+The way it will work for walls, for example, is Quest will check if the location's region has a "wall" attribute. If it does not, it will report that there is no wall here. If there is a "wall" attribute for the region, Quest will now look at the location, and see if it has an "examine_wall" attribute. If it does, it will either run the function or print the string. If it does not, it will use the "wall" attribute for the location's region.
 
 
 
@@ -95,7 +97,7 @@ setRegion('castle', {
 })
 ```
 
-When the event happens, you need to change the "_region" attributre for each affected location. The advatage of this technique is that you can select which locations that is, rather than have hem all affected.
+When the event happens, you need to change the "_region" attribute for each affected location. The advantage of this technique is that you can select which locations that is, rather than have them all affected.
 
 The slick way to do it is put them in a list, and iterate.
 
