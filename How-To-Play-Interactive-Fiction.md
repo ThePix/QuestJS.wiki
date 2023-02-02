@@ -45,16 +45,23 @@ You might also like to `LOOK AT` items (or `EXAMINE` or just `X`); for some you 
 
 ### Characters
 
-If you come across another character, you may be able to TALK TO her, to ASK her ABOUT something or TELL her ABOUT something - try TOPICS for suggests on what to ask about. Or just SAY something. Different authors have different approaches to characters so any or none may work.
+If you come across another character, you may be able to TALK TO her, to ASK her ABOUT something or TELL her ABOUT something - try TOPICS for suggestions on what to ask about. Or just SAY something. Different authors have different approaches to characters so any or none may work.
 
-You may be able to ask a character to do something. Try things like `MARY,PUT THE HAT IN THE BOX`, or `TELL MARY TO GET ALL BUT THE KNIFE`. It might depend on how much the character likes you...
+```
+TALK TO LARA
+ASK LARA ABOUT CARROTS
+TELL LARA ABOUT THE MOLDY CARROT
+SAY DO YOU WANT A CARROT
+```
+
+You may be able to ask a character to do something. Try things like `LARA,PUT THE HAT IN THE BOX`, or `TELL LARA TO GET ALL BUT THE KNIFE`. It might depend on how much the character likes you...
 
 
 ### Meta-commands
 
 Meta-commands are commands about the game itself, rather than the game world, and the details more often vary between game systems. This is for Quest 6, but most systems are not too different in the commands they recognise. Generally, no turn will be taken for a meta-command.
 
-Use `HELP` (or `?`) to see the help for the game. That may be a general guide, like this, or may be game-specific. Type `ABOUT` to find out about the author, or `WARNINGS` to see any applicable sex, violence or trigger warnings.
+Use `HELP` (or `?`) to see the help for the game. That may be a general guide - like this - or may be game-specific. If you are stuck, try HINT, though in many cases the author will not provide any help... Type `ABOUT` or `CREDITS` to find out about the author, or `WARNINGS` to see any applicable sex, violence or trigger warnings.
 
 You can also use `BRIEF/TERSE/VERBOSE` to control room descriptions.
 
