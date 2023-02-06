@@ -213,17 +213,34 @@ _For how display verbs are handled, see [here](https://github.com/ThePix/QuestJS
 
 ### `scenery`
 
-Just as with Quest 5, setting this to true makes the object scenery, so it will not appear in a room description (say when the user does LOOK), but the player can still interact with it.
+Just as with Quest 5, setting this to `true` makes the object scenery, so it will not appear in a room description (say when the user does LOOK), but the player can still interact with it. You can also set it to a string, in which case that string will be appended to the room description, rather than the item being listed.
 
-If the player picks up an item, this attribute will automatically be set to false.
+Here is an example.
 
-It can be a good idea to check the value of this attribute in a room description via the text processor, so the item only gets mentioned when the attribute is true. When the player picks it up, `scenery` is set to false, and the room description no longer says it is there.
+```javascript
+createItem("flower", TAKEABLE(), {
+  loc:"garden", 
+  scenery:'A flower seems to be winking at you.',
+  examine:"A sunflower you think.",
+  attachable:true,
+})
+```
+
+By default the scenery item string is added to the final paragraph of the room description. If you want it to be on a new line for one item, put a vertical bar, |, at the start of the string. If you want them all to be on a new line, set:
+
+```javascript
+settings.sceneryOnNewLine = true
+```
+
+If the player picks up an item, this attribute will automatically be set to `false` (whether it was previously `true` or a string).
+
+As an alternative to using a string attribute, it can be a good idea to check the value of this attribute in a room description via the text processor, so the item only gets mentioned when the attribute is true. When the player picks it up, `scenery` is set to false, and the room description no longer says it is there. It is more complicated, but does offer more flexibility.
 
 ```
 The shed is disappointingly empty{if:flashlight:scenery:, apart from a torch in the far corner}.
 ```
 
-_If there is any other way to pick up the item, ensure you set "scenery" to `false`  there. If you do not it will disappear when the player drops it, which can be a very mysterious bug to resolve!_
+_Whatever way you do it, if there is any other way to pick up the item, ensure you set "scenery" to `false`  there. If you do not it will disappear when the player drops it, which can be a very mysterious bug to resolve!_
 
 By default, items flagged as scenery do not appear in the lists in the side panes. However, setting `settings.showSceneryInSidePanes` to `true` will change that; items will still not appear in the list for rooms, but will appear in the side panes. This is important if you have no command line in your game.
 
