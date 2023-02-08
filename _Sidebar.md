@@ -186,6 +186,7 @@
 * [Translate from Quest 5](https://github.com/ThePix/QuestJS/wiki/Converting-from-Quest-5)
 * [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
+* [Achievements](https://github.com/ThePix/QuestJS/wiki/Achievements)
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
 * [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
