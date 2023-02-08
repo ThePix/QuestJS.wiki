@@ -8,7 +8,7 @@ There are three versions written for Quest. For Quest 3.5, see [here](http://www
 
 A version for Quest 5 can be found [here](http://docs.textadventures.co.uk/quest/cloak_of_darkness.html), and I will be freely coping from that here (I wrote it, so I am allowed to!).
 
-The Quest 6 version can be found [here](http://textadventures.co.uk/games/view/y02ja5kbyuccmbcelrooza/cloak-of-darkness).
+The QuestJS version can be found [here](http://textadventures.co.uk/games/view/y02ja5kbyuccmbcelrooza/cloak-of-darkness).
 
 
 # The Specification
@@ -25,12 +25,12 @@ The specification can be found [here](http://www.firthworks.com/roger/cloak/inde
 
 As you can see, there is really not much to it! And in fact, it is really a bit vague in parts; in my opinion it would be better if it stated exactly what should happen - even going so far as giving a handful of walk-throughs with the expected responses. The Quest 5 documentation discusses where it is less clear; I am adopting the same understanding here as there.
 
-So how would one go about creating that in Quest 6?
+So how would one go about creating that in QuestJS?
 
 
 # The settings.js file
 
-The settings.js file loads up early; nite quite first, but before most of the library files. This is where we set up the game environment.
+The settings.js file loads up early; not quite first, but before most of the library files. This is where we set up the game environment.
 
 Here is the file for this game:
 
@@ -64,7 +64,7 @@ We cannot do much at all in the settings.js file except set the settings as the 
 
 # The styles.css file
 
-This is where the style of the page is set - what font to use, the colours, etc. Most of this is done elsewhere; in this file we just need to add what we want to change to make our game different.
+This is where the style of the page is set - what font to use, the colours, etc. Most of this is done elsewhere - QuestJS has a file that sets the defaults; in this file we just need to add what we want to change to make our game different.
 
 This uses a language called Cascading Style Sheets (CSS), rather than JavaScript - that is just how web pages do it.
 
@@ -80,12 +80,12 @@ body {
 
 The first line says that the browser is to download a font to be used on the page. There is just one CSS selector used, "body", which will affect the entire page. The set of attributes follows the name in curly braces, in this case, the colour of the text, the font and the background colour.
 
-More on this can be found [here](The-UI).
+More on this can be found [here](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience).
 
 
 # The code.js file
 
-By default, QuestJS assumes everything else will be in data.js and code.js, and by convention locations and items are defined in the former and everything else in the latter; this is how this game is arranged. However, you can split your game into as many files and how you like. You might want to put NPCs in their own file, or split the game up by region.
+By default, QuestJS assumes everything else will be in code.js and data.js, and by convention locations and items are defined in the latter and everything else in the former; this is how this game is arranged. However, you can split your game into as many files and how you like. You might want to put NPCs in their own file, or split the game up by region.
 
 In code.js we will set up a few things we will use later.
 
@@ -114,9 +114,16 @@ There are five sections to this, the first being the line to say we are using th
 
 The second creates a new function that we can use later. Because the game revolves around the eponymous cloak, it is useful to have a function that can tell us if it is here, this is called "cloakHere". There are three situations when the cloak is present: the player has it; it is in the same location as the player; it is on the hook while the player is in the cloakroom. In each event, the function returns true. Otherwise it returns false.
 
-The third and fourth replace default responses in the `lang` object, and are just strings.
+The third and fourth bits replace default responses in the `lang` object, which holds all the English language stuff, and are just strings.
 
-The fifth bit adds a custom directive to the text processor. It uses the function we defined earlier to decide whether to print the first or second string. We will see it in action later, and will hopefully make more sense then. 
+The fifth bit adds a custom directive to the text processor. It uses the function we defined earlier to decide whether to print the first or second string. Here is the description of the cloakroom, andyou can see it in action.
+
+```
+"The cloakroom is {cloakHere:dimly:brightly} lit, and is little more than a cupboard. "
+```
+
+If the cloak is here, the word "dimly" is used, otherwise "brightly" is used.
+
 
 
 ### The code.js file - commands
@@ -133,10 +140,10 @@ findCmd('MetaHelp').script = function() {
 }
 ```
 
-There is one new command - HANG UP. This is more complicated as we create a new _Cmd_ object, and add that to the list of commands with `push`.
+There is one new command - HANG UP. This is more complicated as we create a new _Cmd_ object.
 
 ```javascript
-commands.push(new Cmd('HangUp', {
+new Cmd('HangUp', {
   regex:/^(?:hang up|hang) (.+?)(?: on the hook| on hook|)$/,
   objects:[
     {scope:parser.isHeld},
@@ -150,10 +157,10 @@ commands.push(new Cmd('HangUp', {
     msg ("You hang {nm:obj:the} on the hook.", {obj:objects[0][0]})
     return world.SUCCESS
   }  
-}))
+})
 ```
 
-There are three attributes to note here. The first is "regex"; this is a _regular expression_ that Quest needs to match against the user's input for the command to be used; this is a relatively complicated one as the player could try HANK CLOAK or HANG UP CLOAK ON THE HOOK, and we need to cover as much as possible. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case treat it as an object, looking first for something the player is holding. It is worth noting that this allows Quest 6 to make educated guesses about what the player is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, Quest 6 will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
+There are three attributes to note here. The first is "regex"; this is a _regular expression_ that Quest needs to match against the user's input for the command to be used; this is a relatively complicated one as the player could try HANK CLOAK or HANG UP CLOAK ON THE HOOK, and we need to cover as much as possible. The second is "objects", an array that tells Quest how to handle each capture group in the regular expression - in this case treat it as an object, looking first for something the player is holding. It is worth noting that this allows QuestJS to make educated guesses about what the user is talking about (suppose you are in a room with a box and a guy called Bobby who has a ball, QuestJS will understand TELL B TO PUT B IN B to mean that Bobby should put the ball in the box).
 
 Finally there is the "script" attribute that is executed if the parser decides this is the best matching command. It follows a very standard pattern, first checking various situations where it would fail - the player is not carrying the item, the player is wearing the item, the player is not in the cloakroom. If it gets to the end, the object is put on the hook.
 
