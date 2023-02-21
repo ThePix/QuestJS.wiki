@@ -11,7 +11,7 @@ The Quest system has been around for over twenty years. QuestJS, or Quest 6, dra
 
 What makes QuestJS different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
 
-**Games run in the browser.** Everyone has a web browser, which means everyone already has all the software they need to run your game. Players can save their game progress on their own PCs to "localStorage". Compared to Quest 5:
+**Games run in the browser.** Everyone has a web browser, which means everyone already has all the software they need to run your game. Players can save their game progress on their own PCs to "localStorage" or to file on their hard drive.
 
 * As games run on the player's PC there is no lag and no time-out
 * Games can be easily uploaded to any web site (as well as textadventures.co.uk)
@@ -19,6 +19,8 @@ What makes QuestJS different to earlier versions of Quest is that it is written 
 **Anything can be customised.** The whole system is written in the same language you create your game in, and the entire framework is part of your game package. Anything you want to change, you can. You can re-write the parser, you can rebuild the interface from scratch or you can just slightly tweak how containers work. It is all there for you. As far as I know, this makes it unique among Interactive Fiction authoring tools.
 
 QuestJS (like Quest 5) is open source.
+
+QuestJS is (relatively) [easy to debug](https://github.com/ThePix/QuestJS/wiki/Debugging). A "syntax error" - something the interpreter cannot understand - will give an error message that tells you the file and the number of the line with the error. _It tells you exactly where the error is._ Many common errors have messages that will suggest how to correct them. At any point in the game you can check to see the value of any attribute of any object - and even change it on the fly.
 
 If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet! That said, with QuestJS all the hard work has been done already, you will only need to a small bit of JavaScript to get going, and to create great games.
 
