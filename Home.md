@@ -60,8 +60,6 @@ createItem("hat", WEARABLE(), {
 
 If you want to do complex stuff, it will, of course, get more complicated, but conversely because you are writing in the same language the framework is written in, you can make make systems as complex as you want - there is no limit to what you can do. Plus, there is a huge number of web sites already dedicated to JavaScript on the internet, so even if the answer is not here, you may well find it elsewhere.
 
-Oh, and by the way, errors in QuestJS tend to be easier to find than Quest 5 (and certain other systems). The browser console will tell you exactly which line is at fault and the QuestJS has been designed to catch most common errors and give _helpful_ messages.
-
 Take a look at the [tutorial](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps) if you want to see more; it will take you through downloading the game files, creating your own simple game and then uploading it.
 
 If you want to see what games look like:
