@@ -29,7 +29,7 @@ Hopefully you can now see the code for your game. It should start like this (the
 
 Select the whole thing - use [ctrl]-A to select all - and copy-and-paste the entire contents into the top text box on the converter web page.
 
-You can now click on each of the five buttons to extract the respective QuestJS code. For example, click "Settings" to get the code to go into the settings.js file. The blue text will tell you what to do with the code.
+You can now click on each of the buttons to extract the respective QuestJS code. For example, click "Settings" to get the code to go into the settings.js file. The blue text will tell you what to do with the code.
 
 
 #### Test and tweak
@@ -40,7 +40,7 @@ Open up your game, and see what happens. You will need to append "?conv" to the 
     index.html?conv
 ```
 
-If you are really lucky, it will open up fine, but chances are you will have some tweaking to do. Press F12 to open the console, and see where is choked. Do one issue at a time; when corrected, reload the page, and see where it gets to.
+If you are really lucky, it will open up fine, but chances are you will have some tweaking to do. Press F12 to open the console, and see where is choked. Do one issue at a time and start at the top of the errors in the developer console; when corrected, reload the page, and see where it gets to.
 
 ### Hints
 
@@ -48,7 +48,21 @@ If you are really lucky, it will open up fine, but chances are you will have som
 
 The convertor will flag all scripts as requiring checking. I suggest you remove the line when you have checked it is okay.
 
-In particular, look out for testing equality. Quest 5 uses a single equals sign, QuestJS uses three. The convertor will correct that in some places but not others, so you could see something like this:
+#### Names
+
+Quest 5 allows users to give objects and attributes of objects names that include spaces. QuestJS does not. I would suggest you do a _Search and Replace_ of each object name and attribute name affected, and that is probably best done before the conversion. I would replace the spaces with underscores.
+
+#### The `w' object
+
+All objects in QuestJS have to be part of the `w` object, which means that when you access them in code, the name needs to be prefixed "w.". Variables that contain QuestJS objects do not. In the code below, "hat" is an actualobject, so is referenced using `w.hat`, while "obj" is a variable that contains the hat object, and so does not require "w."
+
+```
+const obj = w.hat
+```
+
+#### Testing equality
+
+In particular, look out for testing equality. Quest 5 uses a single equals sign, QuestJS uses three. The convertor will correct that in some places but not others (in fact it will only catch it if it is inside an `if` and is the first clause), so you could see something like this:
 
 ```javascript
 const CloakHere = function() {
@@ -56,6 +70,8 @@ const CloakHere = function() {
   return (cloak.loc = player.loc || cloak.loc = player)
 }
 ```
+
+#### Parents
 
 It will also have issues with places. In Quest 5, the object's "parent" is the object. In QuestJS, its "loc" is the name of the object, not the object itself.
 
@@ -67,7 +83,9 @@ const CloakHere = function() {
 }
 ```
 
-An issue with commands is that the Quest 5 script will usually be sent a variable called "object", but sometimes not - when there is more than one, or you want the text not the object. If you just have the one object, the easiest way is to just add `const object = objects[0][0]` to the top of the script.
+#### Special Issues With Commands
+
+An issue with commands is that the Quest 5 script will usually be sent a variable called "object", but sometimes not - when there is more than one, or you want the text not the object. If you just have the one object, the easiest way is to just add `const object = objects[0][0]` to the top of the script, and the convert will do that for you.
 
 This example has two objects, so we need to do more.
 
@@ -80,6 +98,7 @@ commands.unshift(new Cmd('HangOn', {
   ],
   script:function(objects) {
     // CONVERTER: Check this code!!!
+    const object = objects[0][0]
     if (!object1.loc === player) {
       msg ("You aren't carrying " + object1.pronouns.objective + ".")
     }
