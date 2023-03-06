@@ -4,7 +4,7 @@ That said, before beta-testing, be sure the game is as good as possible. Sending
 
 When you are ready for beta-testing, set `settings.playMode` to "beta" and also set `settings.version` in settings.js - it is important to track what version of your game is being tested.
 
-_There is a great article on beta-testing [here](https://emshort.blog/how-to-play/writing-if/my-articles/suggestions-for-testing/), which goes into more detail, including what to do it you are the tester._
+_There is a great article on beta-testing [here](https://emshort.blog/how-to-play/writing-if/my-articles/suggestions-for-testing/), which goes into more detail, including what to do it you are the tester. You might also want to look at [this thread](https://intfiction.org/t/best-practices-for-authors-in-search-of-testers) on IntFiction._
 
 ### Transcript
 
