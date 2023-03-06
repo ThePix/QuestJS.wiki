@@ -67,6 +67,8 @@ My personal approach is to get a couple of people on the TextAdventures forum to
 
 Be aware that beta-testers can get hard to find as the deadline for IFComp approaches at the end of September.
 
+It is worth telling people the game is essentially just a web page, so there is nothing to install to get it to run, and no communication back to the server whilst playing.
+
 ### Several Rounds
 
 I suggest breaking beta-testing up into rounds, and introducing new testers at each round. This avoids having six testers finds the same bugs, which is a waste of their time, but also of yours, as you have to go though lists of bugs trying to decide if that one has been resolved or not.
