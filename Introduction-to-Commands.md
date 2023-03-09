@@ -4,7 +4,7 @@ QuestJS is designed for parser-based games, and therefore the handling of comman
 
 When the user types a command, the text is passed to the parser to deal with. This can be found in lib/_parser.js.
 
-The parser does some normalisation of the input text, and will then select the best command for the text by asking each command to look at the string and assign itself a score, and at the same time try to match items to the words. The command with the highest score gets selected.
+The parser does some normalisation of the input text, and will then select the best command for the text by asking each command to look at the string and assign itself a score, and at the same time try to match items to the words. The command with the highest score gets selected - this is the command that best matches the text, it still may not work, but the command will decide that later.
 
 Once it has a preferred command, it will "disambiguate" if necessary - ask the user to pick between items when the input text was ambiguous - and then run the "script" function attribute of that command, passing the list of items the command found earlier.
 
@@ -18,7 +18,7 @@ There is more about the parser [here](The-Parser).
 
 The script function is where the command's response is, and we can use it to do literally anything in the game world.
 
-At this point the parser has determined what the user wants to do. The script has to first decide if that is permitted, and then, if t is, to do it.
+At this point the parser has determined what the user wants to do. The script has to first decide if that is permitted, and then, if it is, to do it.
 
 Most scripts will start, therefore, by checking if the items the user typed are applicable. If the user typed GET HAT, and the player already has the hat, then the command is not applicable. The script function should give a message saying why and return a special value `world.FAILED` to let Quest know the command ended in failure. The command might also check for game state; if the player types SMASH WINDOW, and the window is already broken, again a message should be given and `world.FAILED` returned.
 
@@ -38,6 +38,8 @@ Finally, the script function should return `world.SUCCESS`. This will let Quest 
 [This page](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) takes you through how to create a simple command (if you did the tutorial, you have already seen it). For more complex commands, see [here](Creating-Commands).
 
 There is a note on what value a command should return [here](Command-results), and notes about meta-commands [here](https://github.com/ThePix/QuestJS/wiki/Meta-Commands) (meta-commands are commands about the game system, rather than the game world).
+
+A shortcut for creating simple commands can be found [here](https://github.com/ThePix/QuestJS/wiki/Quick-Commands). On the other hand, for more complex commands, you might want to see the various note on [this page](https://github.com/ThePix/QuestJS/wiki/More-on-commands). If you are modifying an existing command, see [here](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands).
 
 Your command's response text (and indeed all text) should ideally be able to handle different pronouns - that is, if the player tries to pick up a man, a table or some sand, the response should not be "you cannot pick it up" every time. To learn about neutral language, see [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language).
 
