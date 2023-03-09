@@ -20,7 +20,6 @@ You can give a command multiple regular expressions, using "regexes" rather than
 
 ```
 new Cmd('SliceCarrot', {
-  rules:[cmdRules.isHeld],
   regexes:[
     /^use (.+) to slice (.+)$/,
     /^use (.+) slice (.+)$/,
@@ -49,14 +48,14 @@ Another is for casting spells, where you want CAST STONESKIN and CAST STONESKIN 
 new Cmd('CastSpell', {
   regexes:[
     /^(?:cast|invoke) (.+)$/,
-    /^(?:cast|invoke) (.+) on (?:me|self)$/,
+    /^(?:cast|invoke) (.+) on (?:me|myself|self)$/,
   ],
 ...
 
 
 new Cmd('CastSpellAt', {
   antiRegexes:[
-    /^(?:cast|invoke) (.+) on (?:me|self)$/,
+    /^(?:cast|invoke) (.+) on (?:me|myself|self)$/,
   ],
   regex:/^(?:cast|invoke) (.+) (?:at|on) (.+)$/,
 ...
@@ -91,7 +90,6 @@ Here is an example function for "talkto". The default "talkto" for NPCs checks i
 
 ```javascript
   talk:function() {
-    log(this.talkto_count)
     switch (this.talkto_count) {
       case 0 : 
         msg("You say 'Hello,' to the rabbit, 'how is it going?'");
@@ -103,7 +101,7 @@ Here is an example function for "talkto". The default "talkto" for NPCs checks i
   },  
 ```
 
-If you want to check if something has been examined, you can use the fact that JavaScript considers both `undefined` and zero to be `false`. In this example, the code block will be executed if the rabbit has been examined (the count is 1 or more); it will not otherwise (the count is zero or undefined).
+If you want to check if something has been examined, you can use the fact that JavaScript considers both `undefined` and zero to be `false`. In this example, the code block will be executed if the rabbit has been examined (the count is 1 or more); it will not otherwise (the count is zero or `undefined`).
 
 ```javascript
   if (w.rabbit.examine_count) {
@@ -128,7 +126,7 @@ For example, the MAKE command requires the user to reference an item that does n
   }),
 ```
 
-#### The "matchItems" function
+### The "matchItems" function
 
 In a sense this function is the heart of the parser - when the player enters a command, the parser goes through every command and runs this function, allowing the command itself to decide how good a match it is to the text. The command that gives the highest score is selected. As part of the process, it will also attempt to match objects to the command (if there is a decent match; otherwise it will not bother).
 
@@ -147,7 +145,7 @@ The objects will be an array for each object role (so PUT HAT IN BOX is two), of
 
 The score is a rating for how well this command matches, based on the score attribute of the command itself (defaults to 10); if zero or less, this is an error.
 
-If this does give an error, it is only reported if no command is a success
+If this does give an error, it is only reported if no command is a success, and then only if this command scored highest.
 
 In the first place, this uses the _test function to decide if the regular expressions match. If not, it sets the score to -100 and gives up.
 
@@ -217,4 +215,4 @@ parser.abort()
 
 The user will see a message saying which commands were skipped (so you might want to consider where you put the above line; I suggest it go after the message about the ravenous demon.
 
-I appreciate this will require some careful forethought by the author; I am not entirely convinced anyone will actually think to use it, but the option is there.
+I appreciate this will require some careful forethought by the author; I am not entirely convinced any author will actually think to use it, but the option is there.
