@@ -2,7 +2,7 @@ _This page was written for people used to ASL, the programming language for Ques
 
 ### JavaScript version
 
-Quest 6 uses JavaScript version ES6 (ECMAScript 2015), which was released in 2015, and became available in browsers not long after. Users with older browsers will not be able to play Quest 6 games, but I think such users will be very few, given the way browsers nag you to update so much! This table (from [here](https://www.w3schools.com/js/js_es6.asp)] indicates when each browser included ES6.
+QuestJS uses JavaScript version ES6 (ECMAScript 2015), which was released in 2015, and became available in browsers not long after. Users with older browsers will not be able to play Quest 6 games, but I think such users will be very few, given the way browsers nag you to update so much! This table (from [here](https://www.w3schools.com/js/js_es6.asp)] indicates when each browser included ES6.
 
 Chrome 58|Edge 14|Firefox 54|Safari 10|Opera 55
 ---|---|---|---|---
@@ -12,7 +12,7 @@ JavaScript has some important differences if you are used to ASL, the coding lan
 
 ASL is a somewhat cut down language, and as it runs on top of the Quest player, you do not have access to everything, so is a little limited. One of the biggest limitations is that you cannot pass parameters to a script or return a value (well, you can, using delegates, but the editor does not support it, so it is a bad idea).
 
-JavaScript is a fully-fledge programming language, and as _everything_ in Quest 6 is written in JavaScript, you have access to _everything_. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
+JavaScript is a fully-fledge programming language, and as _everything_ in QuestJS is written in JavaScript, you have access to _everything_. When you convert from ASL to JavaScript, you will tend to encounter the downside of JavaScript, because your existing code will not be designed to make use of the features only in JavaScript.
 
 ### Basics
 
@@ -68,7 +68,7 @@ If you are unsure if a variable will change, use `let`. There is also an older k
 
 I started putting a semi-colon at the end of each line, but they are optional, and I realised there is no point. It just adds clutter to your code.
 
-If you have two statements on the same line, then you do need a semi-colon to separate them, but really this is to be avoided anyway (except in a for loop, as we will see later). 
+If you have two statements on the same line, then you do need a semi-colon to separate them, but really this is to be avoided anyway (except in a `for` loop, as we will see later). 
 
 You will find a lot of web pages by people insisting semi-colons should be used. There are some really weird uses of JavaScript that people cite (eg [here](https://www.freecodecamp.org/news/codebyte-why-are-explicit-semicolons-important-in-javascript-49550bea0b82/), but the solution is removing a line break; adding a semi-colon does not solve the issue. The only time there seems to be an issue is with statements start with `(` or `[`, so be aware of that, and recognise that you are very unlikely to ever do that - I never have.
 
@@ -251,7 +251,7 @@ const myDictionary = {
 msg(myDictionary.first)
 ```
 
-JavaScript dictionaries are very useful, and pervade Quest 6 extensively, so it is important to understand them.
+JavaScript dictionaries are very useful, and pervade QuestJS extensively, so it is important to understand them.
 
 Note that while Quest 5 dictionaries and lists could be set up to hold only objects, or only scripts, etc., that is not relevant in JavaScript.
 
@@ -371,6 +371,38 @@ switch (s) {
     msg("No idea")
 }
 ```
+
+### Conditional operator
+
+This is a useful feature for setting a variable to one of two values based on a Boolean. I have a feeling it works in Quest 5 too, but is undocumented, so rarely used.
+
+This is the syntax:
+
+```javascript
+condition ? exprIfTrue : exprIfFalse
+```
+
+Here is an example. The value of `reply` is being set, based on the value of `char.happy`. If `char.happy` is `true` then the first string is used, if it is `false` the second is used.
+
+```javascript
+let reply = char.happy ? 'Of course I'll do that!' : 'No way!'
+```
+
+It is equivalent to this, but can be done in one step.
+
+```javascript
+let reply
+if (char.happy) {
+  reply = 'Of course I'll do that!'
+}
+else {
+  reply = 'No way!'
+}
+```
+
+It is possible to nest conditional statements in each other to create some really complex code, but I would really advise against that. It is best used where the line will not be too long.
+
+More [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator).
 
 ### Calling scripts
 
