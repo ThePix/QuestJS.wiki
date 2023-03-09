@@ -45,6 +45,7 @@
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-Commands)
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
 * [Complex commands](Creating-Commands)
+* [Example of creating a command](https://github.com/ThePix/QuestJS/wiki/Example-of-creating-a-new-command) (implementing SHOOT GUN AT HENRY)
 * [More on commands](https://github.com/ThePix/QuestJS/wiki/More-on-commands)
 * [Shortcut for commands](https://github.com/ThePix/QuestJS/wiki/Quick-Commands)
 * [Modifying existing commands](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands)
