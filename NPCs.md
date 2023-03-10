@@ -31,3 +31,5 @@ There is a lot you can do with NPCs...
 - You might want an NPC to follow the player - or another NPC. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Followers).
 - You might want the user to be able to change from one character to another, as described [here](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View).
 - A way to allow the user to set the player's attitude to NPCs is discussed in the [UI section](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes)#a-game-with-attitude).
+
+- Sometimes you may want to change the alias of an NPC, because the player has now learned his name. See [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms#changing-the-alias-and-related).
