@@ -5,6 +5,24 @@ There are a lot of options available to you when you create a command - so many 
 
 In "dev" mode, you can use the PARSER command to see debugging information from the parser. This is useful if the parser is getting the wrong command or wrong item. You can check if it thinks your command is a match at all, and then see how it scores.
 
+#### The parser pre-processor
+
+You can add a pre-processor to the parser - a function that will be run when the player types a command, but before anything else happens (except parser.override). This simple example just echoes the command to the console.
+
+```javascript
+settings.parserPreprocessor = function(inputText) {
+  log(inputText)
+  return inputText
+}
+```
+
+This could be useful if you have items with full stops (periods) in their name, as usually this will cause Quest to split the text into different commands. Let us suppose a character called Dr. Jones. The user might type LOOK AT DR. JONES. The parser will see that as two commands, LOOK AT DR and JONES. One solution would be to call him Dr Jones, but alternatively, you could strip the full stops from the input text. This example also does it for "mr." and "mrs.".
+
+```javascript
+settings.parserPreprocessor = function(inputText) {
+  return inputText.replace(/dr\./g, 'dr').replace(/mr\./g, 'mr').replace(/mrs\./g, 'mrs')
+}
+```
 
 ### Matching
 
