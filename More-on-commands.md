@@ -34,7 +34,7 @@ There are various ways to point the parser to a command or item, but an easy one
 
 Quest uses regular expressions to match input to commands, and then fragments of the text to match items. It is a big subject, discussed [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
 
-You can give a command multiple regular expressions, using "regexes" rather than "regex". You can put some of your alternatives in dictionaries and tell Quest to rearrange the ordering. Here is a command that will let the player do USE x TO SLICE y or USE y to SLICE x. in the latter case, the regex is flagged so the objects will be reversed. You can also use a custom function, "func", which will be passed the object list, and you can manipulate it as you see fit.
+You can give a command multiple regular expressions, using "regexes" rather than "regex". You can put some of your alternatives in dictionaries and tell Quest to rearrange the ordering. Here is a command that will let the player do USE x TO SLICE y or USE y to SLICE x. in the latter case, the regex is flagged so the objects will be reversed. You can also flag it with "reverseNotFirst", which you would have to use if you were telling an NPC to do it. You can also use a custom function, "func", which will be passed the object list, and you can manipulate it as you see fit.
 
 ```
 new Cmd('SliceCarrot', {
@@ -53,6 +53,8 @@ new Cmd('SliceCarrot', {
   },
 })
 ```
+
+There is a concrete example of this [here](https://github.com/ThePix/QuestJS/wiki/Example-of-creating-a-new-command).
 
 #### Anti-regexes
 
