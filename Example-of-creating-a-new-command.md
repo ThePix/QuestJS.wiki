@@ -162,7 +162,7 @@ If the object is not a gun, it assumes the object is a target. It does more-or-l
 
 ### Shoot gun function
 
-Now we need to fill in that main script. 
+Now we need to fill in that main script. Ultimately I want to be able to tell an NPC to shoot someone, so I am going to make this character-neutral. The "options" dictionary we send to the function has a "char" attribute that is the character doing the deed, and we can use text processor trickery to make the responses neutral.
 
 Command scripts have two parts. The first part does checking, and will abort the process if something is not right - the player is not holding the gun, etc.
 
@@ -171,9 +171,9 @@ Note that we do still need to check the item and the target. The one-noun comman
 ```javascript
 function shootGunAt(options) {
   if (!options.item.gun) return failedmsg("Can't shoot anything with {nm:item:the}.", options)
-  if (!options.item.isHeld()) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
+  if (!options.item.isHeldBy(options.char)) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
   if (!options.item.ammo) return failedmsg("{nv:item:have:true} no ammo.", options)
-  if (!options.target.isHereOrHeld()) return failedmsg("{nv:target:be:true} not here.", options)
+  if (!options.target.isHereOrHeldBy(options.char)) return failedmsg("{nv:target:be:true} not here.", options)
   
   msg("{nv:char:shoot:true} {nm:item:the}  at {nm:target:the}.", options)
   options.item.ammo--
@@ -196,9 +196,9 @@ Note that in the checks we need to check if Henry is dead before testing for NPC
 ```javascript
 function shootGunAt(options) {
   if (!options.item.gun) return failedmsg("Can't shoot anything with {nm:item:the}.", options)
-  if (!options.item.isHeld()) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
+  if (!options.item.isHeldBy(options.char)) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
   if (!options.item.ammo) return failedmsg("{nv:item:have:true} no ammo.", options)
-  if (!options.target.isHereOrHeld()) return failedmsg("{nv:target:be:true} not here.", options)
+  if (!options.target.isHereOrHeldBy(options.char)) return failedmsg("{nv:target:be:true} not here.", options)
   if (options.target === w.Henrys_corpse) return failedmsg("He is already dead!", options)
   if (!options.target.npc) return failedmsg("No need to go shooting up te place.", options)
   if (options.target !== w.Henry) return failedmsg("{nv:target:be:true} not going to appreciate it if {nv:char:shoot} {ob:target}.", options)
@@ -255,13 +255,11 @@ And now our function looks like this. Note that it checks if the target has a "s
 ```javascript
 function shootGunAt(options) {
   if (!options.item.gun) return failedmsg("Can't shoot anything with {nm:item:the}.", options)
-  if (!options.item.isHeld()) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
+  if (!options.item.isHeldBy(options.char)) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
   if (!options.item.ammo) return failedmsg("{nv:item:have:true} no ammo.", options)
-  if (!options.target.isHereOrHeld()) return failedmsg("{nv:target:be:true} not here.", options)
+  if (!options.target.isHereOrHeldBy(options.char)) return failedmsg("{nv:target:be:true} not here.", options)
   if (!options.target.shoot) return failedmsg(options.target.npc ? "{nv:target:be:true} not going to appreciate it if {nv:char:shoot} {ob:target}." : "No need to go shooting up te place.", options)
   
-  //msg("{nv:char:shoot:true} {nm:item:the}  at {nm:target:the}.", options)
-
   const flag = options.target.shoot(options)
   if (flag) options.item.ammo--
   return flag ? world.SUCCESS : world.FAILED
@@ -309,9 +307,9 @@ function shootGunAt(options) {
   if (options.comment) metamsg('(' + options.comment + ')')
   
   if (!options.item.gun) return failedmsg("Can't shoot anything with {nm:item:the}.", options)
-  if (!options.item.isHeld()) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
+  if (!options.item.isHeldBy(options.char)) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
   if (!options.item.ammo) return failedmsg("{nv:item:have:true} no ammo.", options)
-  if (!options.target.isHereOrHeld()) return failedmsg("{nv:target:be:true} not here.", options)
+  if (!options.target.isHereOrHeldBy(options.char)) return failedmsg("{nv:target:be:true} not here.", options)
   if (!options.target.shoot) return failedmsg(options.target.npc ? "{nv:target:be:true} not going to appreciate it if {nv:char:shoot} {ob:target}." : "No need to go shooting up te place.", options)
   
   const flag = options.target.shoot(options)
@@ -370,6 +368,42 @@ createItem("wall", BACKSCENE(), {
     else {
       currentLocation.addendum_examine_wall = 'There are {number:currentLocation:wall_shoot_count} gun shot holes in the wall.'
     }
+  },
+})
+```
+
+### Telling an NPC to do the deed
+
+We constructed the function so it would work for anyone - we just need to create new commands. For simple commands you can just flag the command with "npcCmd", and Quest will do the rest (eg see [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands#get-an-npc-to-do-it)). That will not work for our first command as it uses two items. And it will not work for the second because of issues when trying to guess the character to shoot.
+
+We need to be able to handle both LARA, SHOOT HENRY and TELL LARA TO SHOOT HENRY, and I think that is easier to do in separate regexes.
+
+Here is the two-noun command. We now have six regexes, and the second and fifth are complicated because we are not simply reversing the order, we are swapping the last two, so we flag these with "reverseNotFirst".
+
+```javascript
+new Cmd('NpcShootGunAtTarget', {
+  regexes:[
+    /^(.+), (?:shoot|fire) (.+) at (.+)$/,
+   { regex:/(.+), shoot (.+) with (.+)/, mod:{reverseNotFirst:true}},
+   /^(.+), use (.+?) (?:to shoot|shoot) (.+)$/,
+    /^tell (.+) to (?:shoot|fire) (.+) at (.+)$/,
+   { regex:/tell (.+) to shoot (.+) with (.+)/, mod:{reverseNotFirst:true}},
+   /^tell (.+) to use (.+?) (?:to shoot|shoot) (.+)$/,
+  ],
+  objects:[
+    {scope:parser.isNpcAndHere},
+    {scope:parser.isHeld, attName:'gun'},
+    {scope:parser.isNpcAndHere},
+  ],
+  script:function(objects) {
+    const npc = objects[0][0]
+    if (!npc.npc) {
+      failedmsg(lang.not_npc, {char:player, item:npc})
+      return world.FAILED 
+    }
+    objects.shift()
+    
+    return shootGunAt({char:npc, item:objects[0][0], target:objects[1][0]})
   },
 })
 ```
