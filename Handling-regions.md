@@ -59,7 +59,7 @@ The way it will work for walls, for example, is Quest will check if the location
 
 ### Dynamic Descriptions
 
-_Note that region data is not saved when the user saves the game - though the "_region" attribute of the location will be._
+_Note that region data is not saved when the user saves the game - though the "\_region" attribute of the location will be._
 
 If you want to have dynamic descriptions, you can either use text processor directives in the strings or change the region attribute of the locations.
 
