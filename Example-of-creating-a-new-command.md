@@ -234,7 +234,7 @@ createItem("Henry", NPC(), {
   loc:"lounge",
   examine: "Just a regular guy.",
   shoot:function(options) {
-    msg("You shoot Henry, and he dies, a patch of blood spreading across the floor.", options)
+    msg("{nv:char:shoot:true} Henry, and he dies, a patch of blood spreading across the floor.", options)
     w.Henry.transform(w.Henrys_corpse)
     w.Henry.agenda = []
     return true
@@ -380,6 +380,8 @@ We need to be able to handle both LARA, SHOOT HENRY and TELL LARA TO SHOOT HENRY
 
 Here is the two-noun command. We now have six regexes, and the second and fifth are complicated because we are not simply reversing the order, we are swapping the last two, so we flag these with "reverseNotFirst".
 
+The script has a bit at the start to handle the NPC, and is common to all NPC commands.
+
 ```javascript
 new Cmd('NpcShootGunAtTarget', {
   regexes:[
@@ -404,6 +406,49 @@ new Cmd('NpcShootGunAtTarget', {
     objects.shift()
     
     return shootGunAt({char:npc, item:objects[0][0], target:objects[1][0]})
+  },
+})
+```
+
+The one-noun command is a bit more complicated. Again double the regexes and again the same code at the start of the script.
+
+If no NPC is given, we need to remove this NPC from the list. If no gun is given we need to look for a gun the NPC is holding.
+
+```javascript
+new Cmd('NpcShootGun', {
+  regexes:[
+    /^(.+), (?:shoot|fire) (.+)$/,
+    /^tell (.+) to (?:shoot|fire) (.+)$/,
+  ],
+  objects:[
+    {scope:parser.isNpcAndHere},
+    {scope:parser.isPresent},
+  ],
+  script:function(objects) {
+    const npc = objects[0][0]
+    if (!npc.npc) {
+      failedmsg(lang.not_npc, {char:player, item:npc})
+      return world.FAILED 
+    }
+    objects.shift()
+
+    if (objects[0][0].gun) {
+      const npcs = scopeNpcHere()
+      array.remove(npcs, npc)
+      log(npcs)
+      if (npcs.length === 0) return failedmsg("No one here to shoot!")
+      if (npcs.length > 1) return failedmsg("Who do you want {nm:char:the} to shoot?", {char:npc})
+      return shootGunAt({char:npc, item:objects[0][0], target:npcs[0], comment:'At ' + lang.getName(npcs[0])})
+    }
+    else {
+      const loadedGuns = scopeBy(el => el.isHeldBy(npc) && el.gun && el.ammo)
+      const guns = scopeBy(el => el.isHeldBy(npc) && el.gun)
+      if (guns.length === 0) return failedmsg("{nv:char:have:true} no gun!", {char:npc})
+      const gun = loadedGuns.length > 0 ? loadedGuns[0] : guns[0]
+      
+      return shootGunAt({char:npc, item:gun, target:objects[0][0], comment:'With ' + lang.getName(guns[0])})
+    }
+
   },
 })
 ```
