@@ -20,7 +20,7 @@ This could be useful if you have items with full stops (periods) in their name, 
 
 ```javascript
 settings.parserPreprocessor = function(inputText) {
-  return inputText.replace(/dr\./g, 'dr').replace(/mr\./g, 'mr').replace(/mrs\./g, 'mrs')
+  return inputText.replace(/dr\./g, 'dr').replace(/mr\./g, 'mr').replace(/mrs\./g, 'mrs').replace(/ms\./g, 'ms')
 }
 ```
 
