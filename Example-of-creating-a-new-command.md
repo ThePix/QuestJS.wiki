@@ -349,3 +349,27 @@ new Cmd('ShootGun', {
   },
 })
 ```
+
+
+### Shooting the walls
+
+If yu are using BACKSCENE items and [regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions), you can allow the player to shoot the walls (or ceiling, etc.), just by giving the generic "wall" item a "shoot" function attribute.
+
+The function stored the number of shots in an attribute of the current location, and gives the location a "addendum_examine_wall", which gets used by the BACKSCENE template to add to the description.
+
+```javascript
+createItem("wall", BACKSCENE(), { 
+  alias:"walls",
+  shoot:function(options) {
+    msg('{nv:char:shoot:true} the wall, leaving a hole. Someone is going to be annoyed...', options)
+    if (!currentLocation.wall_shoot_count) currentLocation.wall_shoot_count = 0
+    currentLocation.wall_shoot_count++
+    if (currentLocation.wall_shoot_count === 1) {
+      currentLocation.addendum_examine_wall = 'There is a gun shot hole in the wall.'
+    }
+    else {
+      currentLocation.addendum_examine_wall = 'There are {number:currentLocation:wall_shoot_count} gun shot holes in the wall.'
+    }
+  },
+})
+```
