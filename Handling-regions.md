@@ -61,9 +61,15 @@ The way it will work for walls, for example, is Quest will check if the location
 
 _Note that region data is not saved when the user saves the game - though the "\_region" attribute of the location will be._
 
-If you want to have dynamic descriptions, you can either use text processor directives in the strings or change the region attribute of the locations.
+If you want to have dynamic descriptions, you can 
 
-An example of the former, with the text depending on an attribute of the player, is seen here:
+-use text processor directives in the strings
+-change the region attribute of the locations
+-use examine addendum strings
+
+#### With the text processor
+
+An example of the first, with the text depending on an attribute of the player, is seen here:
 
 ```javascript
 setRegion('castle', {
@@ -75,7 +81,9 @@ setRegion('castle', {
 })
 ```
 
-The other approach requires a dummy region. This is just like a normal region, except that there must be no locations defined after you create it before you create the next region.
+#### Changing regions
+
+The second approach requires a dummy region. This is just like a normal region, except that there must be no locations defined after you create it before you create the next region.
 
 ```javascript
 setRegion('castleAfterFire', {
@@ -105,5 +113,15 @@ The slick way to do it is put them in a list, and iterate.
 for (const el of [w.lounge, w.drawing_room, w.study]) el._region = 'interiorAfterFire'
 ```
 
+#### With addendum strings
 
+You can give a location a string that will get added to the end of the description for a BACKSCENE item. The name of the attribute must be "addendum_examine_" plus the name of the item, for example "addendum_examine_wall".
+
+Thus, if the player shoots the wall, you can do this:
+
+```javascript
+currentLocation.addendum_examine_wall = 'There is a gun shot hole in the wall.'
+```
+
+There is a more complete example [here](https://github.com/ThePix/QuestJS/wiki/Example-of-creating-a-new-command#shooting-the-walls).
 
