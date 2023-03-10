@@ -56,8 +56,9 @@
 
 # Templates
 
-For items:
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction)
+
+For items:
 * [Takeable](https://github.com/ThePix/QuestJS/wiki/Template:-TAKEABLE)
 * [Openable](https://github.com/ThePix/QuestJS/wiki/Template:-OPENABLE)
 * [Container and surface](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER-and-SURFACE)
