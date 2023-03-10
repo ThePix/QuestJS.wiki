@@ -79,6 +79,28 @@ Each description then needs the directive at the start:
 
 _It is bad practice to put anything important in text that will only be seen once, as users can miss it, and then have no opportunity to see it again._
 
+### Honorifics
+
+Here is a "title" text processor that will give the contents of the NPC's "title attribute, or just "Mr" of "Ms" if not set. It illustrates how to use paramters, using the in-built "_findObject" function. It also tests that the found object is an NPC.
+
+```javascript
+tp.addDirective("title", function(arr, params) {
+  const npc = tp._findObject(arr[0], params, arr)
+  if (!npc) errormsg("Failed to find object '" + name + "' in text processor 'title' (" + params.tpOriginalString + ")")
+  if (npc.title) return npc.title
+  return npc.isFemale ? 'Ms' : 'Mr'
+})
+```
+
+We can use a text processor inside a text processor! This example gives the title and the name, using the above function and the built-in "nameFunction".
+
+```javascript
+tp.text_processors.tnm = function(arr, params) {
+ return tp.text_processors.title(arr, params) + ' ' + tp.nameFunction(arr, params, false) 
+}
+```
+
+
 ### The parameters
 
 In addition to any parameters you send, params will also contain:
