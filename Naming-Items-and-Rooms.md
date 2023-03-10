@@ -156,11 +156,7 @@ headingAlias|sentenceCase(lang.addDefiniteArticle(this) + alias)|Used for locati
 pluralAlias|lang.getPlural(alias)|Mostly used by COUNTABLE items
 properNoun|/^[A-Z]/.test(this.alias)|Determines if the/a should be pre-pended
 
-I would strongly advise setting up synonyms so the parser will recognise the item regardless of whether the user types the old and new name in `createItem`.
-
-```javascript
-synonyms:['mysterious man', 'kyle'],
-```
+In addition, the old alias will be added to the list of synonyms.
 
 
 ### The parser
