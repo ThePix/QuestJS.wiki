@@ -1,6 +1,6 @@
 A region in this context is a collection of locations that have some basic similarity. One region could be a cave system, while another is a swamp and a third is a castle. Features of a region tend to be the same, so sounds and smells default to the same, and there may be some identical background items too.
 
-_This is all optional, but will make for a slicker game. Even for simple games setting up a single region allows you to handle the players doing EXAMINE WALLS in a slick manner._
+_This is all optional, but will make for a more polished game. Even for simple games setting up a single region allows you to handle the players doing EXAMINE WALLS in a slick manner._
 
 I suggest splitting your game up into different files, with one file per region, but the important point is to have all locations for one region collected together. And at the start of that file, or that section of the file, you set up the region.
 
