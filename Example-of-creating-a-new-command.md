@@ -320,3 +320,32 @@ function shootGunAt(options) {
 }
 ```
 
+#### A further refinement
+
+If the user does not specify a target, i.e., SHOOT GUN, it would be unwise to try to guess who to shoot if there are several NPCs in the room!. However, if the player is holding four guns, does it matter which we use to SHOOT HENRY? This version of the one-noun command will assume the first loaded gun it finds, or the first empty gun otherwise.
+
+```javascript
+new Cmd('ShootGun', {
+  regex:/^(?:shoot|fire) (.+)$/,
+  objects:[
+    {scope:parser.isPresent},
+  ],
+  script:function(objects) {
+    log(objects)
+    if (objects[0][0].gun) {
+      const npcs = scopeNpcHere()
+      log(npcs)
+      if (npcs.length === 0) return failedmsg("No one here to shoot!")
+      if (npcs.length > 1) return failedmsg("Who do you want to shoot?")
+      return shootGunAt({char:player, item:objects[0][0], target:npcs[0], comment:'At ' + lang.getName(npcs[0])})
+    }
+    else {
+      const loadedGuns = scopeBy(el => el.isHeld() && el.gun && el.ammo)
+      const guns = scopeBy(el => el.isHeld() && el.gun)
+      if (guns.length === 0) return failedmsg("You have no gun!")
+      const gun = loadedGuns.length > 0 ? loadedGuns[0] : guns[0]      
+      return shootGunAt({char:player, item:gun, target:objects[0][0], comment:'With ' + lang.getName(guns[0])})
+    }
+  },
+})
+```
