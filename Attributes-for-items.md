@@ -250,20 +250,29 @@ This can be a string or a function, and will be used when an item is looked at.
 
 If this is a function, it can be given an options parameter.
 
-Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if it is a string. You can add it to your own function like this:
+Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if the "examine" attribute is a string. however, you can add it to your own function like this:
 
 ```javascript
   examine:function() {
     msg("The rope is about 40' long." + this.examineAddendum())
-    return true
   },
 ```
 
-Note that in "dev" mode, Quest will check the "examine" attribute of all items to verify they exist and to some degree work. This means that if you have anything triggered when an item is examined, it will happen too soon. The work-around is to check the world has been created. This code will show a conversation topic when the rotten carrot is examined, and illustrates the technique.
+Note that in "dev" mode, Quest will check the "examine" attribute of all items to verify they exist and to some degree work. This means that if you have anything triggered when an item is examined, it will happen too soon. The work-around is to check the world has been created. This code will show a conversation topic when the rotten carrot is examined, and illustrates how you can prevent that happening too soon by checking `world.isCreated`.
 
 ```
       if (world.isCreated) w.Lara_bad_carrot.show()
 ```
+
+If your "examine" function depends on things being set in the world (such as `player` or `currentLocation`), it may be best to have it do nothing during the testing.
+
+```javascript
+  examine:function() {
+    if (world.isCreated) return
+    // ... do stuff
+  },
+```
+
 
 
 ### `examine_count`
