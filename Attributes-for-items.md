@@ -268,7 +268,7 @@ If your "examine" function depends on things being set in the world (such as `pl
 
 ```javascript
   examine:function() {
-    if (world.isCreated) return
+    if (!world.isCreated) return
     // ... do stuff
   },
 ```
