@@ -63,9 +63,9 @@ _Note that region data is not saved when the user saves the game - though the "\
 
 If you want to have dynamic descriptions, you can 
 
--use text processor directives in the strings
--change the region attribute of the locations
--use examine addendum strings
+* use text processor directives in the strings
+* change the region attribute of the locations
+* use examine addendum strings
 
 #### With the text processor
 
