@@ -111,6 +111,17 @@ for (const d of w.barman.drinkList) {
 
 What I like about systems like this is that if I later want to add a new drink to the list, it is just an addition to the array, "drinkList". Everything else will be done for you.
 
+### Modifying List (Array) and Dictionary Attributes of Clones
+
+This requires some care because of the way JavaScript handles these. It passes around references to them, rather than the thing itself. When you create a clone, the clone gets a reference to the list or dictionary - the same one as the original. This means that if you change the list or dictionary for one, you are (in effect) changing it for both.
+
+The best strategy is to not change them! If you have to, ensure you create a copy first.
+
+```javascript
+const clone = cloneObject(w.tamarind_pod_prototype, 'greenhouse_west')
+clone.changingList = clone.changingList.slice()
+```
+
 #### Naming clones
 
 By default clones are given the name of the prototype with a number appended to keep it unique, so for the above that would be drink_prototype0, drink_prototype1, etc. If your item has a name ending in numerals, Quest will handle that fine - though _you_ may be confused!
@@ -174,4 +185,12 @@ Note that if you are using headings for locations, then you must set "headingAli
 
 Then there is how you decide how each location relates to the others...
 
+### Clones before the game starts
 
+There are special considerations when cloning an object before the game starts, revolving around name modifiers and display verbs. The way to handle this is to simple use `copyObject` rather than `cloneObject`. They are used just the same.
+
+```javascript
+const clone = copyObject(w.tamarind_pod_prototype, 'greenhouse_west')
+```
+
+A copy will not have a "prototype" attribute, and is saved as a normal object, rather than as a clone.
