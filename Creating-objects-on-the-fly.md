@@ -194,3 +194,5 @@ const clone = copyObject(w.tamarind_pod_prototype, 'greenhouse_west')
 ```
 
 A copy will not have a "prototype" attribute, and is saved as a normal object, rather than as a clone.
+
+If you try to use the wrong function, Quest will tell you!
