@@ -181,6 +181,9 @@ function shootGunAt(options) {
 }
 ```
 
+Note the order of checks in the function. If two conditions apply, which do you want reported as failing the command? That one needs to go higher. If the player does not have the pistol, and it has no ammo, I want Quest to report that command failed because the player is not holding the pistol, so that check needs to be before the ammo check.
+
+
 So we have hit a point where we need to decide what shooting someone - or something - in the game actually does. And this requires some  thought. This is an issue whatever system you are using.
 
 In theory the player should be able to shoot any NPC, any item, and that could easily break the game. If that vase needs to be used to carry water and the player shot it, the player is stuck. Or if the player shoots all the NPCs, she will have a hard time talking to them; even if they survive, they will not want to help. And what if she uses all the bullets before shooting the guy she is supposed to kill?
@@ -376,7 +379,7 @@ createItem("wall", BACKSCENE(), {
 
 We constructed the function so it would work for anyone - we just need to create new commands. For simple commands you can just flag the command with "npcCmd", and Quest will do the rest (eg see [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands#get-an-npc-to-do-it)). That will not work for our first command as it uses two items. And it will not work for the second because of issues when trying to guess the character to shoot.
 
-We need to be able to handle both LARA, SHOOT HENRY and TELL LARA TO SHOOT HENRY, and I think that is easier to do in separate regexes.
+We need to be able to handle both LARA, SHOOT HENRY and TELL LARA TO SHOOT HENRY, and I think that is easier to do in separate regexes. The first version we also need to allow for no space after the comma.
 
 Here is the two-noun command. We now have six regexes, and the second and fifth are complicated because we are not simply reversing the order, we are swapping the last two, so we flag these with "reverseNotFirst".
 
@@ -385,9 +388,9 @@ The script has a bit at the start to handle the NPC, and is common to all NPC co
 ```javascript
 new Cmd('NpcShootGunAtTarget', {
   regexes:[
-    /^(.+), (?:shoot|fire) (.+) at (.+)$/,
-   { regex:/(.+), shoot (.+) with (.+)/, mod:{reverseNotFirst:true}},
-   /^(.+), use (.+?) (?:to shoot|shoot) (.+)$/,
+    /^(.+), ?(?:shoot|fire) (.+) at (.+)$/,
+   { regex:/(.+), ?shoot (.+) with (.+)/, mod:{reverseNotFirst:true}},
+   /^(.+), ?use (.+?) (?:to shoot|shoot) (.+)$/,
     /^tell (.+) to (?:shoot|fire) (.+) at (.+)$/,
    { regex:/tell (.+) to shoot (.+) with (.+)/, mod:{reverseNotFirst:true}},
    /^tell (.+) to use (.+?) (?:to shoot|shoot) (.+)$/,
@@ -417,7 +420,7 @@ If no NPC is given, we need to remove this NPC from the list. If no gun is given
 ```javascript
 new Cmd('NpcShootGun', {
   regexes:[
-    /^(.+), (?:shoot|fire) (.+)$/,
+    /^(.+), ?(?:shoot|fire) (.+)$/,
     /^tell (.+) to (?:shoot|fire) (.+)$/,
   ],
   objects:[
@@ -448,6 +451,151 @@ new Cmd('NpcShootGun', {
       
       return shootGunAt({char:npc, item:gun, target:objects[0][0], comment:'With ' + lang.getName(guns[0])})
     }
+
+  },
+})
+```
+
+### Reluctant NPCs
+
+So far, the NPC told to shoot someone will just do it. We need to add this to our function, which will test if the NPC is willing to do it (if this is the player, agreement is assumed!).
+
+```javascript
+  if (!options.char.getAgreement("Shoot", {char:options.char, item:item, target:target})) return false
+```
+
+Then we can add a function to our NPCs then tests if he or she is up for it. We use a slightly different function on the NPC, and the reason for that is so we can have a default. The built in "getAgreement" function on the NPC will look first for a function to handle "Shoot", and if the NPC does not have one will fall back to a default, called "getAgreementDefault", and if that does not exist, just returns `true` and the NPC does it.
+
+So we will first do Henry, and give him a default.
+
+```javascript
+createItem("Henry", NPC(), {
+  loc:"lounge",
+  examine: "Just a regular guy.",
+  shoot:function(options) {
+    msg("{nv:char:shoot:true} Henry, and he dies, a patch of blood spreading across the floor.", options)
+    w.Henry.transform(w.Henrys_corpse)
+    w.Henry.agenda = []
+    return true
+  },
+  getAgreementDefault:function() {
+    return falsemsg("'I'm not doing that,' exclaims Henry.")
+  },
+})
+```
+
+For Lara, we can have the same default refusal because she is awkward and will not do most things we ask of her, but we will also have an exception for shooting stuff. In the version Lara will shoot anything we ask her to, but do nothing else.
+
+```javascript
+createItem("Lara", NPC(true), {
+  loc:"lounge",
+  examine: "Just a regular psychotic woman.",
+  shoot:function(options) {
+    msg("Why would anyone shoot Lara?", options)
+    return false
+  },    
+  getAgreementDefault:function() {
+    return falsemsg("'Do it yourself,' says Lara.")
+  },
+  getAgreementShoot:function() {
+    return true
+  },
+})
+```
+
+We should make her a bit more discerning; for example, she may not want to shoot herself. The "getAgreementShoot" is passed a dictionary that we can use to test against. In this version she will shoot anyone except the player and herself.
+
+```javascript
+  getAgreementShoot:function(options) {
+    if (options.target === w.Lara) return falsemsg("'I'm not about to shoot myself!' says Lara.")
+    if (options.target === player) return falsemsg("'You really want me to shoot you?' asks Lara. 'Who's going to pay me then?'")
+    return true
+  },
+```
+
+An alternative approach is to default to refusing, and make Henry the exception.
+
+```javascript
+  getAgreementShoot:function(options) {
+    if (options.target === w.Henry) return true
+    return falsemsg("'I'm not happy about doing that,' says Lara.")
+  },
+```
+
+Which is better depends on the situation. If you want the NPC to default to agreeing do the first, otherwise the second.
+
+
+### Myself, yourself, himself, herself
+
+I mentioned asking Lara to shoot herself, so far that will only work with LARA, SHOOT LARA, not LARA, SHOOT YOURSELF. Before we get to that, however, let us look at SHOOT ME. We already have "me" and "myself" as synonyms for the player, so that is fine, we just need to give the player object a "shoot" function.
+
+```javascript
+createItem("me", PLAYER(), {
+  loc:"lounge",
+  synonyms:['me', 'myself'],
+  examine: "Just a regular guy.",
+  shoot:function(options) {
+    msg("{nv:char:shoot:true} you{ifPlayer:char:rself} in the head. It hurts, but not for long.|Game over...", options)
+    io.finish()
+  },
+})
+```
+
+The "msg" function uses some funky text processor trickery to determine if the character doing the shooting is the player or not, and hence we want "yourself" or "you". Then the game terminates.
+
+For "yourself", "himself", "herself" we cannot do that, as these could be used for any NPC, and we cannot give them as synonyms to all of them. We will have to create more commands...
+
+These are similar to before, but the regexes are looking for `(?:your|him|her)self`, and we have one less object to match.
+
+```javascript
+new Cmd('NpcShootGunAtSelf', {
+  regexes:[
+    /^(.+), ?(?:shoot|fire) (.+) at (?:your|him|her)self$/,
+   { regex:/(.+), ?shoot (.+) with (?:your|him|her)self/, mod:{reverseNotFirst:true}},
+   /^(.+), ?use (.+?) (?:to shoot|shoot) (?:your|him|her)self$/,
+    /^tell (.+) to (?:shoot|fire) (.+) at (?:your|him|her)self$/,
+   { regex:/tell (.+) to shoot (.+) with (?:your|him|her)self/, mod:{reverseNotFirst:true}},
+   /^tell (.+) to use (.+?) (?:to shoot|shoot) (?:your|him|her)self$/,
+  ],
+  objects:[
+    {scope:parser.isNpcAndHere},
+    {scope:parser.isHeld, attName:'gun'},
+  ],
+  script:function(objects) {
+    const npc = objects[0][0]
+    if (!npc.npc) {
+      failedmsg(lang.not_npc, {char:player, item:npc})
+      return world.FAILED 
+    }
+    objects.shift()
+    
+    return shootGunAt({char:npc, item:objects[0][0], target:npc})
+  },
+})
+
+
+new Cmd('NpcShootSelf', {
+  regexes:[
+    /^(.+), ?(?:shoot|fire) (?:your|him|her)self$/,
+    /^tell (.+) to (?:shoot|fire) (?:your|him|her)self$/,
+  ],
+  objects:[
+    {scope:parser.isNpcAndHere},
+  ],
+  script:function(objects) {
+    const npc = objects[0][0]
+    if (!npc.npc) {
+      failedmsg(lang.not_npc, {char:player, item:npc})
+      return world.FAILED 
+    }
+    objects.shift()
+
+    const loadedGuns = scopeBy(el => el.isHeldBy(npc) && el.gun && el.ammo)
+    const guns = scopeBy(el => el.isHeldBy(npc) && el.gun)
+    if (guns.length === 0) return failedmsg("{nv:char:have:true} no gun!", {char:npc})
+    const gun = loadedGuns.length > 0 ? loadedGuns[0] : guns[0]
+    
+    return shootGunAt({char:npc, item:gun, target:npc, comment:'With ' + lang.getName(guns[0])})
 
   },
 })
