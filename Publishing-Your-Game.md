@@ -17,6 +17,7 @@ Here are some things to think about before unleashing your game on an unsuspecti
 * For NPCs, what happens if you try to talk to them or tell them to do something, such as move to another room?
 * Are there apparent exits that appear in descriptions, or are implied but you have not implement? Provide a custom response if the player tries to go that way to say why it is prohibited.
 * Consider what happens if the player repeats an action. For example, if doing something increases the score, does doing it again and again keep increasing the score?
+* Are there points where the play needs to use a non-standard verb or command to proceed? How easy is it to guess what that is? It is often a good idea to use the verb in the room description or a relevant item description.
 * If a direction leads into or out of a place, implement IN and OUT as well as the compass direction; ENTER [item] too.
 * If you use ASK/TELL, think of all the topics the player could ask - especially relating to how to solve puzzles.
 * Give the player a custom description.
