@@ -28,7 +28,7 @@ _Locked exits:_ For locked exits, depending on the situation, consider using the
 _Location attributes:_ See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms).
 
 
-_Nowhere:_ If your exit goes nowhere, use "_" as the destination (Quest will assume a bug if you just leave the destination name blank).
+_Nowhere:_ If your exit goes nowhere, use "_" as the destination - Quest will assume a bug if you just leave the destination name blank).
 
 ```javascript
   south:new Exit("_"),
