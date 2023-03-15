@@ -1,15 +1,15 @@
 This page will describe the steps to go through when creating a new command. We are going to look at SHOOT [gun] AT [target], because this is a complex command so will give us the chance to explore a lot of the issues (also the example used in the Inform Recipe Book).
 
-We need to think about all the ways the user might type the command. Let us suppose the player has a pistol, and a target, a goblin.
+We need to think about all the ways the user might type the command. Let us suppose the player has a pistol, and a target, Henry.
 
 ```
-SHOOT THE PISTOL AT GOBLIN
-SHOOT GOBLIN
+SHOOT THE PISTOL AT HENRY
+SHOOT HENRY
 SHOOT PISTOL
 FIRE PISTOL
-SHOOT AT GOBLIN
-SHOOT AT GOBLIN WITH GUN
-USE GUN TO SHOOT GOBLIN
+SHOOT AT HENRY
+SHOOT AT HENRY WITH GUN
+USE GUN TO SHOOT HENRY
 ```
 
 The first thing to note is that some of these are very different. Some use two items, some use just the gun, some use just the target. To ensure we can handle that, we are going to need to split that into two different commands. It is therefore going to be more convenient to have each of those commands use a separate function that will handle the action in the world.
@@ -44,7 +44,9 @@ When transforming one thing to another it is usually a good idea to give the nam
 
 ### Shoot gun function - skeleton
 
-All we want at this stage is the basic skeleton of the function so we know what the commands need to pass. We could pass the function the weapon and the target:
+All we want at this stage is the basic skeleton of the function so we know what the commands need to pass. So we can test, it will just print a simple message.
+
+We could pass the function the weapon and the target:
 
 ```javascript
 function shootGunAt(weapon, target) {
@@ -63,8 +65,6 @@ function shootGunAt(options) {
 ```
 
 The advantage of using a dictionary is that we can add other options later if required. As a bonus, we can pass the dictionary to the "msg" function.
-
-Obviously the function does not actually do anything yet; we will get to that later.
 
 
 ### SHOOT GUN AT GOBLIN
@@ -92,7 +92,7 @@ There are three parts to it, the "regexes", the "objects" and the "script".
 
 #### The "regexes"
 
-The regexes are the most complicated. There is an array to allow for three different formats, with the added complication that the second has the target before the gun, so needs to be in a dictionary so we can flag that.
+The regexes are the most complicated part. There is an array to allow for three different formats, with the added complication that the second has the target before the gun, so needs to be in a dictionary so we can flag that.
 
 ```javascript
     /^(?:shoot|fire) (.+) at (.+)$/,
@@ -106,7 +106,7 @@ In the last regex, the first capture group is `(.+?)`. The question mark makes t
 
 #### The "objects"
 
-The second part tells Quest what to expect from the capture groups. This will be the gun, and then the the target. We can use this to hint what items Quest should try to match. Quest will try to match the first to an item that is held, and that has an attribute "gun". It will try to match the second to an NPC who is here. The more precise the information you give here, the better Quest will guess what the user means.
+The second part tells Quest what to expect from the capture groups. This will be the gun, and then the target. We can use this to hint what items Quest should try to match. Quest will try to match the first to an item that is held, and that has an attribute "gun". It will try to match the second to an NPC who is here. The more precise the information you give here, the better Quest will guess what the user means.
 
 #### The "script"
 
@@ -115,7 +115,7 @@ The script does not do much, it just passes the items into a dictionary, which t
 
 ### SHOOT GUN
 
-This is the one-noun command. There are kind of two commands here, SHOOT GUN and SHOOT HENRY, but they use the same regex (both use SHOOT) so are best done in one command. If they used different verbs I would split these into two different commands (which would be better).
+This is the one-noun command. There are kind of two commands here, SHOOT GUN and SHOOT HENRY, but they use the same regex - both use the verb SHOOT - so are best done in one command. If they used different verbs I would split these into two different commands, which would be better.
 
 The complications here are (1) deciding if the given item is the target or the weapon and (2) deciding what to use for the missing noun.
 
@@ -155,7 +155,7 @@ Again, just one. We cannot give the parser much clue here; it could be a gun the
 
 #### The "script"
 
-Now it is the script that is the complicated bit. The first thing it does is test the given object to see if it is flagged as a gun. If is is, it uses the first half of the scrip. It gets a list of potential targets. If it finds none, it reports an error. If it finds more than one, it similarly fails.
+Now it is the script that is the complicated bit. The first thing it does is test the given object to see if it is flagged as a gun. If is is, it uses the first half of the script. It gets a list of potential targets. If it finds none, it reports an error. If it finds more than one, it similarly fails.
 
 If the object is not a gun, it assumes the object is a target. It does more-or-less the same - looks for items that could work, then gives up if there are none or more than one.
 
@@ -184,13 +184,15 @@ function shootGunAt(options) {
 Note the order of checks in the function. If two conditions apply, which do you want reported as failing the command? That one needs to go higher. If the player does not have the pistol, and it has no ammo, I want Quest to report that command failed because the player is not holding the pistol, so that check needs to be before the ammo check.
 
 
+### Shooting Outcome
+
 So we have hit a point where we need to decide what shooting someone - or something - in the game actually does. And this requires some  thought. This is an issue whatever system you are using.
 
-In theory the player should be able to shoot any NPC, any item, and that could easily break the game. If that vase needs to be used to carry water and the player shot it, the player is stuck. Or if the player shoots all the NPCs, she will have a hard time talking to them; even if they survive, they will not want to help. And what if she uses all the bullets before shooting the guy she is supposed to kill?
+In theory the player should be able to shoot any NPC, or indeed any item, and that could easily break the game. If that vase needs to be used to carry water and the player shot it, the player is stuck. Or if the player shoots all the NPCs, she will have a hard time talking to them; even if they survive, they will not want to help. And what if she uses all the bullets before shooting the guy she is supposed to kill?
 
 #### Just one target
 
-The simplest approach is to simply prevent the player shooting at anything except the right target.
+The simplest approach is to simply prevent the player shooting at anything except the right target, so we will start there.
 
 Death is handled by swapping out the item "Henry" with "Henrys_corpse". This is done using the "transform" function attribute on all items, which will handle pronouns and carried items for you. We also terminate his agenda.
 
@@ -217,7 +219,7 @@ function shootGunAt(options) {
 
 #### Multiple targets
 
-An alternative approach is to give the target a "shoot" function attribute, and let that handle the consequences. If it returns true, the gun was shot, and ammo needs to be deducted. Personally I would use the above if there is only one item that can be shot; if there is more than one, do it this way.
+An alternative approach, and the one we will assume for the rest of this discussion, is to give the target a "shoot" function attribute, and let that handle the consequences. If it returns true, the gun was shot, and ammo needs to be deducted. Personally I would use the above if there is only one item that can be shot; if there is more than one, do it this way.
 
 We need to add "shoot" functions to the items.
 
@@ -269,7 +271,7 @@ function shootGunAt(options) {
 }
 ```
 
-Note that this uses the [conditional operator](https://github.com/ThePix/QuestJS/wiki/JavaScript#conditional-operator).
+This uses the "conditional operator"; you may want to [see here](https://github.com/ThePix/QuestJS/wiki/JavaScript#conditional-operator) for details.
 
 
 #### A refinement
@@ -323,7 +325,7 @@ function shootGunAt(options) {
 
 #### A further refinement
 
-If the user does not specify a target, i.e., SHOOT GUN, it would be unwise to try to guess who to shoot if there are several NPCs in the room!. However, if the player is holding four guns, does it matter which we use to SHOOT HENRY? This version of the one-noun command will assume the first loaded gun it finds, or the first empty gun otherwise.
+If the user does not specify a target, i.e., SHOOT GUN, it would be unwise to try to guess who to shoot if there are several NPCs in the room! However, if the player is holding four guns, does it matter which we use to SHOOT HENRY? This version of the one-noun command will assume the first loaded gun it finds, or the first empty gun otherwise.
 
 ```javascript
 new Cmd('ShootGun', {
@@ -354,9 +356,9 @@ new Cmd('ShootGun', {
 
 ### Shooting the walls
 
-If yu are using BACKSCENE items and [regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions), you can allow the player to shoot the walls (or ceiling, etc.), just by giving the generic "wall" item a "shoot" function attribute.
+If you are using BACKSCENE items and [regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions), you can allow the player to shoot the walls (or ceiling, etc.), just by giving the generic "wall" item a "shoot" function attribute.
 
-The function stored the number of shots in an attribute of the current location, and gives the location a "addendum_examine_wall", which gets used by the BACKSCENE template to add to the description.
+The function stores the number of shots in an attribute of the current location, and gives the location an "addendum_examine_wall", which gets used by the BACKSCENE template to add to the description.
 
 ```javascript
 createItem("wall", BACKSCENE(), { 
@@ -375,11 +377,12 @@ createItem("wall", BACKSCENE(), {
 })
 ```
 
+
 ### Telling an NPC to do the deed
 
 We constructed the function so it would work for anyone - we just need to create new commands. For simple commands you can just flag the command with "npcCmd", and Quest will do the rest (eg see [here](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands#get-an-npc-to-do-it)). That will not work for our first command as it uses two items. And it will not work for the second because of issues when trying to guess the character to shoot.
 
-We need to be able to handle both LARA, SHOOT HENRY and TELL LARA TO SHOOT HENRY, and I think that is easier to do in separate regexes. The first version we also need to allow for no space after the comma.
+We need to be able to handle both LARA, SHOOT HENRY and TELL LARA TO SHOOT HENRY, and I think that is easier to do in separate regexes (and for the former we also need to allow for no space after the comma).
 
 Here is the two-noun command. We now have six regexes, and the second and fifth are complicated because we are not simply reversing the order, we are swapping the last two, so we flag these with "reverseNotFirst".
 
@@ -464,9 +467,9 @@ So far, the NPC told to shoot someone will just do it. We need to add this to ou
   if (!options.char.getAgreement("Shoot", {char:options.char, item:item, target:target})) return false
 ```
 
-Then we can add a function to our NPCs then tests if he or she is up for it. We use a slightly different function on the NPC, and the reason for that is so we can have a default. The built in "getAgreement" function on the NPC will look first for a function to handle "Shoot", and if the NPC does not have one will fall back to a default, called "getAgreementDefault", and if that does not exist, just returns `true` and the NPC does it.
+Then we can add a function to our NPCs that tests if he or she is up for it. We use a slightly different function on the NPC, and the reason for that is so we can have a default. The built in "getAgreement" function on the NPC will look first for a function to handle "Shoot", and if the NPC does not have one will fall back to a default, called "getAgreementDefault", and if that does not exist, just returns `true` and the NPC does it.
 
-So we will first do Henry, and give him a default.
+So we will first do Henry, and give him a default. He will refuse any request.
 
 ```javascript
 createItem("Henry", NPC(), {
@@ -484,7 +487,7 @@ createItem("Henry", NPC(), {
 })
 ```
 
-For Lara, we can have the same default refusal because she is awkward and will not do most things we ask of her, but we will also have an exception for shooting stuff. In the version Lara will shoot anything we ask her to, but do nothing else.
+For Lara, we can have the same default refusal because she is awkward and will not do most things we ask of her, but we will also have an exception for shooting stuff. In this version Lara will shoot anything we ask her to, but do nothing else.
 
 ```javascript
 createItem("Lara", NPC(true), {
@@ -527,7 +530,7 @@ Which is better depends on the situation. If you want the NPC to default to agre
 
 ### Myself, yourself, himself, herself
 
-I mentioned asking Lara to shoot herself, so far that will only work with LARA, SHOOT LARA, not LARA, SHOOT YOURSELF. Before we get to that, however, let us look at SHOOT ME. We already have "me" and "myself" as synonyms for the player, so that is fine, we just need to give the player object a "shoot" function.
+I mentioned asking Lara to shoot herself, so far that will only work with LARA, SHOOT LARA, not LARA, SHOOT YOURSELF. Before we get to that, however, let us look at SHOOT MYSELF. We already have "me" and "myself" as synonyms for the player, so that is fine, we just need to give the player object a "shoot" function.
 
 ```javascript
 createItem("me", PLAYER(), {
@@ -541,7 +544,7 @@ createItem("me", PLAYER(), {
 })
 ```
 
-The "msg" function uses some funky text processor trickery to determine if the character doing the shooting is the player or not, and hence we want "yourself" or "you". Then the game terminates.
+The "msg" function uses some funky text processor trickery to determine if the character doing the shooting is the player or not, and hence whether we want "yourself" or "you". Then the game terminates.
 
 For "yourself", "himself", "herself" we cannot do that, as these could be used for any NPC, and we cannot give them as synonyms to all of them. We will have to create more commands...
 
