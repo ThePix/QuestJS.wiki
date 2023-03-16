@@ -42,7 +42,9 @@ _Moving message:_ By default, QuestJS gives a message about the player moving fr
 _Go with item:_ You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL). See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection); there is also an example at the end of this article.
 
 
-_Links:_ A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults. You can, however, set attributes as normal for the forward direction.
+# Other Exit Types
+
+_Link:_ A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults. You can, however, set attributes as normal for the forward direction.
 
 ```javascript
 createRoom("lounge", {
@@ -53,6 +55,20 @@ createRoom("lounge", {
 ```
 
 Whether Links are a good idea is for you to decide. There is an argument that using Exits you can immediately see what is in each location, and that this is how the player will see it. There is also less chance of Exits colliding.
+
+
+_NonExit and BarredExit:_ These can be used for directions the user might try, but do not actually exist - they do not go anywhere. The difference between them is that a NonExit will appear on the compass rose and in the list of exits for a location, while a NonExit will not.
+
+In this example, the user will see exits going east and west, but will discover the door to the east is locked. She might try to use the painted on exit on the north wall, so a NonExit is used to handle that.
+
+```javascript
+createRoom("lounge", {
+  desc:"The lounge is boring. A door is painted on the wall to the north, but there are real doors east and west",
+  north:new NonExit('The door is painted on!'),
+  east:new BarredExit('That way is permanently locked.'),
+  west:new Exit('hall'),
+})
+```
 
 
 # Basic Attributes
