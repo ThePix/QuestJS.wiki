@@ -70,6 +70,8 @@ createRoom("lounge", {
 })
 ```
 
+Both NonExit and BarredExit take a single string argument - the message the user will see.
+
 
 # Basic Attributes
 
