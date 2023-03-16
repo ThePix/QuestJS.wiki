@@ -28,7 +28,7 @@ _Locked exits:_ For locked exits, depending on the situation, consider using the
 _Location attributes:_ See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms).
 
 
-_Nowhere:_ If your exit goes nowhere, use "_" as the destination - Quest will assume a bug if you just leave the destination name blank).
+_Nowhere:_ If your exit goes nowhere, use "_" as the destination - Quest will assume a bug if you just leave the destination name blank). Consider using NonExit or BarredExit if your exit goes nowhere (see below).
 
 ```javascript
   south:new Exit("_"),
@@ -44,7 +44,7 @@ _Go with item:_ You can set up items to stand in for exits (when the user types,
 
 # Other Exit Types
 
-_Link:_ A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults. You can, however, set attributes as normal for the forward direction.
+_Link:_ A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults (if you need to do that, use two exits). You can, however, set attributes as normal for the forward direction.
 
 ```javascript
 createRoom("lounge", {
@@ -57,7 +57,7 @@ createRoom("lounge", {
 Whether Links are a good idea is for you to decide. There is an argument that using Exits you can immediately see what is in each location, and that this is how the player will see it. There is also less chance of Exits colliding.
 
 
-_NonExit and BarredExit:_ These can be used for directions the user might try, but do not actually exist - they do not go anywhere. The difference between them is that a NonExit will appear on the compass rose and in the list of exits for a location, while a NonExit will not.
+_NonExit and BarredExit:_ These can be used for directions the user might try, but do not actually exist - they do not go anywhere. The difference between them is that a BarredExit will appear on the compass rose and in the list of exits for a location, while a NonExit will not.
 
 In this example, the user will see exits going east and west, but will discover the door to the east is locked. She might try to use the painted on exit on the north wall, so a NonExit is used to handle that.
 
@@ -88,9 +88,9 @@ Consider:
   }),
 ```
 
-In this example,  the "name" attribute will get set to "kitchen", the "dir" to "east" and the "origin" to `w.lounge`.
+In this example,  the "name" attribute will get set to "kitchen" (the string), the "dir" to "east" and the "origin" to `w.lounge` (the object).
 
-NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do it before your exits are created.
+NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do that before your exits are created.
 
 
 # Using Exits
@@ -99,7 +99,7 @@ This is about what happens when the player or an NPC use an exit.
 
 ### `use`
 
-This is the script that runs when the player uses the door. The default is just to move the player to the exit's destination,
+This is the script that runs when the player uses the exit. The default is just to move the player to the exit's destination,
 
 If this is a door (locked or not), you can use the built-in `util.useWithDoor` function.
 
@@ -107,7 +107,7 @@ If this is a door (locked or not), you can use the built-in `util.useWithDoor` f
   north:new Exit("garage", {use:util.useWithDoor, door:"garage_door", doorName:"garage door"},),
 ```
 
-If the exit can never be used - it is just decoration or leads off-scene - use `util.cannotUse`. The default message will say the door is locked, but you can add your own.
+If the exit can never be used - it is just decoration or leads off-scene - use `util.cannotUse` (this has been superceded by BarredExit and NonExit, but is still available). The default message will say the door is locked, but you can add your own.
 
 ```javascript
   south:new Exit("_", {use:util.cannotUse, msg:'It is generally a bad idea to go into air locks.'}),
@@ -198,7 +198,7 @@ createRoom("kitchen", {
 
 ### msgNPC
 
-For more control, give your exit a "msgNPC" attribute. This should be a function, with the NPC as the parameter. It will be up to you to decide how to deal with different NPCs and to take account of where the player is.
+For more control, give your exit a "msgNPC" attribute. This should be a function, with the NPC as the parameter. It will be up to you to decide how to deal with different NPCs, and to take account of where the player is and hence whether the player can see it.
 
 As an aside, you can also use the "movingMsg" function attribute on an NPC to handle this.
 
@@ -279,9 +279,22 @@ createRoom("practice_room", {
 Use to set an exit to be hidden. Works just like exit_locked_[dir].
 
 
+### hasExit(dir, options)
+
+Returns `true` if there is an exit in the given direction (including if it is an "alsoDir"). The options attribute is optional, but can be used with these flags (which all default to `false`): excludeAlsoDir, excludeLocked, excludeScenery, includeHidden.
+
+### getExits() and getExitDirs()
+
+These functions return a list of exits for the room, the former a list of the exit objects, the latter a list of directions as strings. Both can be passed options as for hasExit.
+
 ### findExit(dest)
 
-Will get the exit on this room that goes to the given destination, or `null` otherwise.
+Will get the exit on this room that goes to the given destination, or `null` otherwise. Can be passed options as for hasExit.
+
+### getRandomExit()
+
+Gets a random exit, or `null` if none are found. Can be passed options as for hasExit.
+
 
 
 
