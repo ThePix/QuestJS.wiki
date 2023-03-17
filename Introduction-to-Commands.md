@@ -43,3 +43,4 @@ A shortcut for creating simple commands can be found [here](https://github.com/T
 
 Your command's response text (and indeed all text) should ideally be able to handle different pronouns - that is, if the player tries to pick up a man, a table or some sand, the response should not be "you cannot pick it up" every time. To learn about neutral language, see [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language).
 
+In some situations, for example  CLIMB, an alternative is to create a new direction, see [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-exits#novel-directions).
