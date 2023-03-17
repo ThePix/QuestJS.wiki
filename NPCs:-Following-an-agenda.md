@@ -5,7 +5,7 @@ The agenda attribute is, then, an array of strings. Each string is an instructio
 ```javascript
     agenda:[
       "text:Arthur stands up and stretches.", 
-      "text:'I'm going to find Lara, and show her the garden,' says Arthur.:'Whatever!'", 
+      "text:'I'm going to find Lara, and show her the garden,' says Arthur.|'Whatever!'", 
       "walkTo:Lara:'Hi, Lara,' says Arthur. 'Come look at the garden.'",
       "joinedBy:Lara:'Sure,' says Lara.",
       "walkTo:garden:'Look at all the beautiful flowers,' says Arthur.",
@@ -45,7 +45,7 @@ createItem("Arthur",
     properName:true,
     agenda:[
       "text:Arthur stands up and stretches.", 
-      "text:'I'm going to find Lara, and show her the garden,' says Arthur.:'Whatever!'", 
+      "text:'I'm going to find Lara, and show her the garden,' says Arthur.|'Whatever!'", 
       "walkTo:Lara:'Hi, Lara,' says Arthur. 'Come look at the garden.'",
       "joinedBy:Lara:'Sure,' says Lara.",
       "walkTo:garden:inTheGardenWithLara:'Look at all the beautiful flowers,' says Arthur.:Through the window you see Arthur say something to Lara.",
@@ -118,7 +118,7 @@ If the location is "player", it will be to the room the player is in whatever th
 
 _patrol:_ Moves this NPC on a patrol route. Each value should be a room on that route, and the NPC will jump from one to the next in a single turn using the _moveTo_ action - so the same rules apply. The NPC will continue to patrol indefinitely. To temporarily stop the NPC patrolling you can send his "suspended" attribute to true. To permanently stop it, and allow the next item in the agenda to be used, remove this from the agenda array: `npc.agenda.shift()`.
 
-_walkRandom:_ Moves this NPC to a random connected location (i.e., a location connected to its current location via an exit that is neither hidden nor locked). A message will be printed in the player is at the origin or destination. This will repeat indefinitely. If there are no available exits, then the other values are passed to _text_, and this action will terminate (the NPC will move on to the next action on the agenda).
+_walkRandom:_ Moves this NPC to a random connected location (i.e., a location connected to its current location via an exit that is neither hidden nor locked). A message will be printed in the player is at the origin or destination. This will repeat indefinitely. If there are no available exits, then the other values are passed to _text_, and this action will terminate (the NPC will move on to the next action on the agenda). Can also be stopped like _patrol_.
 
 _walkTo:_  Move to the given location, using available, unlocked exits, one room per turn, then print the rest of the array as text. Use "player" to go to the room the player is in (if the player moves, the NPC will head to the new position, but will be omniscient!). Use an item (i.e., an object not flagged as a room) to have the NPC move to the room containing the item. This may be repeated any number of turns until the NPC reaches the destination. An error will be thrown if the destination is not reachable.
 
@@ -195,3 +195,4 @@ Sometimes you will want the agenda actions to take account of what the player is
 ```javascript
 if (parser.currentCommand.name !== 'Juggle') msg("'May be a spot of juggling will distract them.'")
 ```
+
