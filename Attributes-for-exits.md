@@ -13,7 +13,7 @@ The directions you can use are defined in `lang.exit_list`. This means if you ar
 Adding custom directions and handling the player looking in a direction (eg LOOK EAST) are discussed on the [rooms page](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms#custom-directions).
 
 
-# Notes
+### Notes
 
 _Saving attributes:_ Attributes of Exits are not saved by default. It is generally better to have a function on the exit that checks the state of something else, such as the room (if you really want to save the attributes, you can add [preSave and postLoad](https://github.com/ThePix/QuestJS/wiki/Save-Load#customising-for-other-attributes) functions to a room, but I would advise looking for an alternative way of doing it).
 
@@ -42,9 +42,9 @@ _Moving message:_ By default, QuestJS gives a message about the player moving fr
 _Go with item:_ You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL). See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection); there is also an example at the end of this article.
 
 
-# Other Exit Types
+### Link
 
-_Link:_ A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults (if you need to do that, use two exits). You can, however, set attributes as normal for the forward direction.
+A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults (if you need to do that, use two exits). You can, however, set attributes as normal for the forward direction.
 
 ```javascript
 createRoom("lounge", {
@@ -57,7 +57,9 @@ createRoom("lounge", {
 Whether Links are a good idea is for you to decide. There is an argument that using Exits you can immediately see what is in each location, and that this is how the player will see it. There is also less chance of Exits colliding.
 
 
-_NonExit and BarredExit:_ These can be used for directions the user might try, but do not actually exist - they do not go anywhere. The difference between them is that a BarredExit will appear on the compass rose and in the list of exits for a location, while a NonExit will not.
+### NonExit and BarredExit
+
+These are further types of Exits that can be used for directions the user might try, but do not actually exist - they do not go anywhere. The difference between them is that a BarredExit will appear on the compass rose and in the list of exits for a location, while a NonExit will not.
 
 In this example, the user will see exits going east and west, but will discover the door to the east is locked. She might try to use the painted on exit on the north wall, so a NonExit is used to handle that.
 
@@ -73,9 +75,9 @@ createRoom("lounge", {
 Both NonExit and BarredExit take a single string argument - the message the user will see.
 
 
-# Basic Attributes
+### Basic Attributes
 
-### `name`, `dir` and `origin`
+#### `name`, `dir` and `origin`
 
 These attributes are set implicitly when you create the exit; "name" is the name of the location the exit goes to, "origin" is the location (not the name) where it comes from, and "dir" is the direction.
 
@@ -93,11 +95,11 @@ In this example,  the "name" attribute will get set to "kitchen" (the string), t
 NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do that before your exits are created.
 
 
-# Using Exits
+### Using Exits
 
 This is about what happens when the player or an NPC use an exit.
 
-### `use`
+#### `use`
 
 This is the script that runs when the player uses the exit. The default is just to move the player to the exit's destination,
 
@@ -117,7 +119,7 @@ If you write your own `use` function, it should take the character as a paramete
 
 Depending on what you have in your game, the function should be able to handle NPCs as well as the player, should check the character is able to move (with "testMobility"), possibly check if the door is locked and check any carried object that has a "testCarry" function.
 
-### `simpleUse`
+#### `simpleUse`
 
 However, you can let the default handle all that, and just jump in at this point with "simpleUse", which just has to handle postures, the messages and the actual move.
 
@@ -170,13 +172,13 @@ This example tests a condition. If false, it again creates an exit on the fly, b
 
 _For exits that are not apparent, it is a good idea to use the "isHidden" function discussed later, to ensure the exit is not listed until it is visible._
 
-# Messages When Exits Are Used
+### Messages When Exits Are Used
 
-### `msg`
+#### `msg`
 
 Used when the player uses the exit (if the default `use` script is used, or your custom script uses `util.defaultSimpleExitUse`). Can be a string or a function.
 
-### `npcLeaveMsg` and `npcEnterMsg`
+#### `npcLeaveMsg` and `npcEnterMsg`
 
 These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current location, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a parameter. Quest will only call the functions once it has determined they are applicable (the player can see the NPC leaving the current room, or entering it), so no need to test.
 
@@ -196,34 +198,34 @@ createRoom("kitchen", {
 })
 ```
 
-### msgNPC
+#### msgNPC
 
 For more control, give your exit a "msgNPC" attribute. This should be a function, with the NPC as the parameter. It will be up to you to decide how to deal with different NPCs, and to take account of where the player is and hence whether the player can see it.
 
 As an aside, you can also use the "movingMsg" function attribute on an NPC to handle this.
 
 
-# Other attributes on the Exit
+### Other attributes on the Exit
 
-### `door` and `doorName`
+#### `door` and `doorName`
 
 Used by the `useWithDoor` function.
 
-### `isHidden()`
+#### `isHidden()`
 
 This is a built-in function, but you may want to override it to do your own thing. If it returns `true`, the player will be unable to see or use this exit.
 
-### `isLocked()` and `lockedmsg`
+#### `isLocked()` and `lockedmsg`
 
 `isLocked()` is a built-in function, but you may want to override it to do your own thing. If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
 
-### `scenery`
+#### `scenery`
 
 Set `scenery` to `true` (as with objects) to make an exit scenery. Note that by default this will not get saved when the user saves the game, so do not change the value during play.
 
 An exit set to scenery will not appear on the compass rose.
 
-### `alsoDir`
+#### `alsoDir`
 
 Sometimes you want an exit to be two (or more?) directions, for example, a staircase to the west could be used with UP or WEST. For a simple exit with no attributes, it is not much bother to just create two exits. If more complicated, however, just create one, but add an `alsoDir` attribute. This should be an array listing all the other directions.
 
@@ -236,7 +238,7 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
 
 The added direction will be flagged as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different exits). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
 
-### `illuminated`
+#### `illuminated`
 
 If set to true, this exit will be useable, will be listed and will appear on the compass rose even when the location is dark. This can be useful to ensure the player is not trapped in a dark location with no way back!
 
@@ -247,7 +249,7 @@ If your exit is illuminated sometimes, but not all the time, you should use a cu
 
 If an attribute can change during play, it should be on the _location_, rather than the exit. There are two built-in.
 
-### exit_locked_[dir]
+#### exit_locked_[dir]
 
 Set to `true` to have the exit in that direction locked.
 
@@ -274,57 +276,57 @@ createRoom("practice_room", {
 ```
 
 
-### exit_hidden_[dir]
+#### exit_hidden_[dir]
 
 Use to set an exit to be hidden. Works just like exit_locked_[dir].
 
 
-### hasExit(dir, options)
+#### hasExit(dir, options)
 
 Returns `true` if there is an exit in the given direction (including if it is an "alsoDir"). The options attribute is optional, but can be used with these flags (which all default to `false`): excludeAlsoDir, excludeLocked, excludeScenery, includeHidden.
 
-### getExits() and getExitDirs()
+#### getExits() and getExitDirs()
 
 These functions return a list of exits for the room, the former a list of the exit objects, the latter a list of directions as strings. Both can be passed options as for hasExit.
 
-### findExit(dest)
+#### findExit(dest)
 
 Will get the exit on this room that goes to the given destination, or `null` otherwise. Can be passed options as for hasExit.
 
-### getRandomExit()
+#### getRandomExit()
 
 Gets a random exit, or `null` if none are found. Can be passed options as for hasExit.
 
 
 
 
-# Exit utility functions
+### Exit utility functions
 
-### `getExitObject()`
+#### `getExitObject()`
 
 Gets the object from `lang.exit_list` for this direction. This can be useful because there is quite a bit of data attached to it.
 
-### `isLocked()`
+#### `isLocked()`
 
 Returns `true` if the exit is locked. Behind the scenes, locked and hidden use attributes on the room (`'exit_locked_' + dir` and `'exit_hidden_' + dir`) to ensure the state is saved, and this function is a convenient way to access that.
 
-### `setLock(locked)`
+#### `setLock(locked)`
 
 Locks or unlocks the exit - see `isLocked`.
 
-### `isHidden()`
+#### `isHidden()`
 
 Returns `true` if hidden - see `isLocked`.
 
-### `setHide(hidden)`
+#### `setHide(hidden)`
 
 Hides or unhides the exit - see `isLocked`.
 
-### `nice()`
+#### `nice()`
 
 Returns a string as it might be said in a sentence, eg "the north" (such as "Lara enters from _the north_").
 
-### `reverse()`
+#### `reverse()`
 
 Returns the opposite direction as a string, eg "south" if this exit goes north.
 
@@ -338,12 +340,12 @@ If you do not have an Exit and want to know the reverse direction of a string, `
 const rev = lang.exit_list.find(x => x.name === dir).opp
 ```
 
-### `reverseNice()`
+#### `reverseNice()`
 
 Returns the opposite direction as a "nice" string for NPCs.
 
 
-# Novel directions
+### Novel directions
 
 Occasionally you might want to add a new direction. A typical example might be "climb" - a command that has no item, and takes the player to another location. How can we do that? Simply add it as an exit type (say in code.js or `settings.setup()`). Here we will add both CLIMB UP and CLIMB DOWN.
 
