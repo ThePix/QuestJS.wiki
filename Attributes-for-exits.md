@@ -245,7 +245,7 @@ If set to true, this exit will be useable, will be listed and will appear on the
 If your exit is illuminated sometimes, but not all the time, you should use a custom "isHidden" function as this value will not get saved.
 
 
-# Exit attributes on the location
+### Exit attributes on the location
 
 If an attribute can change during play, it should be on the _location_, rather than the exit. There are two built-in.
 
