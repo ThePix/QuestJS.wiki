@@ -24,6 +24,11 @@ settings.parserPreprocessor = function(inputText) {
 }
 ```
 
+### Using directions
+
+In some situations, an alternative to creating a new command is to create a new direction. For example, CLIMB is better done as a new direction as, like a direction, it is one word and moves the player. This is discussed in detail [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-exits#novel-directions).
+
+
 ### Matching
 
 #### The "score" attribute
