@@ -7,22 +7,7 @@ There are two sides to this:
 
 With regards to the second, before you even think about releasing your game, you need to thoroughly check to make sure it works properly, and that it has sensible responses for things that a player might reasonably type while playing it. To create a good game is a lot of hard work, and while it might be tempting to release your first efforts after a minimal amount of testing, your players won’t thank you for it. It will get poor reviews, and less people will want to try it out.
 
-Here are some things to think about before unleashing your game on an unsuspecting public (if you have turned off text input, only the last two apply):
-
-* Think about all the objects a player might refer to – make sure everything you refer to in your descriptions is at least set up as a scenery object.
-* Think about all the different things a player might reasonably try to do with an object – set up commands, even if they just tell the player that they can’t do that.
-* Think about all the different ways a player might type a command, and make sure you have enough alternatives set up.
-* Think about the different ways a player might refer to an object, and set up alternative names.
-* Are there items that have prohibited actions? Perhaps a chair of the broken remains of a vase that cannot be picked up. Ensure they have a custom response that states why they cannot be picked up (however arbitrary).
-* For NPCs, what happens if you try to talk to them or tell them to do something, such as move to another room?
-* Are there apparent exits that appear in descriptions, or are implied but you have not implement? Provide a custom response if the player tries to go that way to say why it is prohibited.
-* Consider what happens if the player repeats an action. For example, if doing something increases the score, does doing it again and again keep increasing the score?
-* Are there points where the play needs to use a non-standard verb or command to proceed? How easy is it to guess what that is? It is often a good idea to use the verb in the room description or a relevant item description. Some users will try that verb on other items; how is it going to cope? Worse, if the user tries it in a different situation, is she likely to conclude that verb is not known by the game and not try it when it is required?
-* If a direction leads into or out of a place, implement IN and OUT as well as the compass direction; ENTER [item] too.
-* If you use ASK/TELL, think of all the topics the player could ask - especially relating to how to solve puzzles.
-* Give the player a custom description.
-* Make sure you test your game thoroughly; ensure you really can get from the start to the end.
-* Spell check!
+There is a list of pre-release checks [here](https://github.com/ThePix/QuestJS/wiki/Pre-release-Checks).
 
 Beta-testing is discussed [here](https://github.com/ThePix/QuestJS/wiki/Beta-testing), and is vital. For a sizeable game, you should be looking at getting a dozen people to beta-test, if you can.
 
