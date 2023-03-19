@@ -10,6 +10,7 @@ If you have turned off text input, some of these do not apply.
 * Think about the different ways a player might refer to an object, and set up alternative names. If the object changes, check the old name will still work on the new version.
 * Are there items that have prohibited actions? Perhaps a chair or the broken remains of a vase that cannot be picked up. Ensure they have a custom response that states why they cannot be picked up - however arbitrary.
 * Give the player object a custom description.
+* If using the side pane, check the appropriate display and inventory verbs are there, and inappropriate ones are absent.
 
 ### NPCs
 
