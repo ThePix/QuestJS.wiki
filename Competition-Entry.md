@@ -44,11 +44,11 @@ Include some in-game system to help users get to the end. They only have two hou
 
 IFComp recommends a walk-through to prove the game is winnable, but a long list of commands is actually pretty useless to the user. Providing a walk-through that tells the user what to _do_, rather than what to _type_, will ensure they can get to the end and hopefully still enjoy the trip.
 
-See [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command) for one way to do hint.
+See [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command) for some ways to do hints.
 
 ### About
 
-Include an “about” command, so you can tell people who wrote the game, and give thanks to anyone who helped you. It should include a version number (and that should be modified when new versions are released, once you get to beta-testing).
+Include an “about” command, so you can tell people who wrote the game, and give thanks to anyone who helped you. It should include a version number - and that should be modified when new versions are released, once you get to beta-testing.
 
 Credit beta-testers here; you may be marked down otherwise. Seriously!
 
@@ -62,7 +62,7 @@ Also aim to implement all the common commands such as “jump”, “xyzzy”, e
 
 Think about what else players might want to do - if there is a beach, they might want to build a sandcastle, if there is a stage, they might want to act or dance. These are real examples beta-testers wanted to do in my game!
 
-[Or submit a game without a command line, such as a CYOA or gamebook.]
+Or submit a game without a command line...
 
 ### Feelies
 
@@ -88,17 +88,9 @@ Beta-testing is getting other people to play your game before you release it. It
 
 ### Before Beta-Testing
 
-It is tempting to get the game to beta-testers fast, but you are really just wasting their time and yours if you know there are problems before sending it. So:
+It is tempting to get the game to beta-testers fast, but you are really just wasting their time and yours if you know there are problems before sending it. So play the game through and correct any mistakes you can find.
 
-* Play the game through and correct any mistakes you can find.
-* Use a spell checker in your editor (Notepad++ has a spell checker, but you will need to install a plug-in for it).
-* You might also want to record a transcript of a play through, and copy-and-paste that into a word processor, and see what that finds. It will probably highlight grammar errors too.
-
-Some things you might want to check, depending on your game:
-
-* Every room and object has a description
-* Everything mentioned in a description is actually implemented
-* The appropriate display and inventory verbs are there, and inappropriate ones are absent - if using the side pane
+There is a list of things to check for [here](https://github.com/ThePix/QuestJS/wiki/Pre-release-Checks).
 
 All that said, if the competition deadline is approaching, you might want to start beta-testing earlier, whilst still working on certain sections of the game. Let the testers know what is a work-in-progress (you can flag a room by settings its "todo" attribute). 
 
@@ -108,7 +100,7 @@ When you are ready for beta-testing, set `settings.playMode` to "beta", and then
 
 I allowed three months for beta-testing for my 2021 IFComp entry, and had fifteen testers. There were well over twenty versions released for testing! For a 2 hour parser game, this worked well - I would not advise trying to do it in less than two months. For a non-parser game (i.e., no text input), you may find it can be done faster.
 
-Be aware that as the deadline for IFComp approaches, testers can be hard to find. Also be aware that they vary in quality. You may get some who ffer help but never send you anything, while others will be happy to test various versions and offer plenty of advice.
+Be aware that as the deadline for IFComp approaches, testers can be hard to find. Also be aware that they vary in quality. You may get some who offer help but never send you anything, while others will be happy to test various versions and offer plenty of advice.
 
 More on beta-testing [here](https://github.com/ThePix/QuestJS/wiki/Beta-testing).
 
