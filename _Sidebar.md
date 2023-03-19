@@ -201,6 +201,7 @@ See also:
 * [Custom Help](https://github.com/ThePix/QuestJS/wiki/Help!)
 * [Ending the game](https://github.com/ThePix/QuestJS/wiki/finish-and-unfinish) (`io.finish`)
 * [Debugging](Debugging) (trouble-shooting)
+* [Pre-release checks](https://github.com/ThePix/QuestJS/wiki/Pre-release-Checks)
 * [Beta-testing](https://github.com/ThePix/QuestJS/wiki/Beta-testing)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
 
