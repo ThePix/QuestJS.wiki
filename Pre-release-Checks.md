@@ -29,4 +29,4 @@ If you have turned off text input, some of these do not apply.
 ### General
 
 * Make sure you test your game thoroughly; ensure you really can get from the start to the end.
-* Spell check!
+* Spell check! You can use a spell checker in your editor (Notepad++ has a spell checker, but you will need to install a plug-in for it). You might also want to record a transcript of a play through, and copy-and-paste that into a word processor, and see what that finds. It will probably highlight grammar errors too. If beta-testers send you transcripts, you could check them too.
