@@ -197,13 +197,13 @@ See also:
 * [Achievements](https://github.com/ThePix/QuestJS/wiki/Achievements)
 * [Authoring several games at once](Authoring-several-games-at-once)
 * [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
-* [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 * [Custom Help](https://github.com/ThePix/QuestJS/wiki/Help!)
 * [Ending the game](https://github.com/ThePix/QuestJS/wiki/finish-and-unfinish) (`io.finish`)
 * [Debugging](Debugging) (trouble-shooting)
 * [Pre-release checks](https://github.com/ThePix/QuestJS/wiki/Pre-release-Checks)
 * [Beta-testing](https://github.com/ThePix/QuestJS/wiki/Beta-testing)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
+* [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 
 # Reference
 
