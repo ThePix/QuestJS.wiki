@@ -1,4 +1,4 @@
-Here are some things to think about before unleashing your game on an unsuspecting public - and indeed before you submit if to beta-testing.
+Here are some things to think about before unleashing your game on an unsuspecting public - and indeed before you submit if to beta-testing. Quest does some checks for you - look at the developer console and see if it has any warnings. Specifically it checks location and item descriptions, and exits. There are plenty of other possible issue to consider!
 
 If you have turned off text input, some of these do not apply. 
 
