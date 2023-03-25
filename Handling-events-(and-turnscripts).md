@@ -262,3 +262,18 @@ If you need to know if we are in a stage after the dinner stage (and not current
 ```
 
 
+### A Note on Order
+
+You might need to know in what order things happen at the end of the turn. It is all done in `world.endTurn()`.
+
+* Any change listeners are checked and run if a change occurred (this will happen even if the command failed)
+* Turn count in increment
+* The elapsed time is updated
+* The "endTurn" function attribute of each item is run in turn
+* The "endTurn" function attribute of any module listed in settings.modulesToEndTurn is run in turn
+* Change listeners are again checked and run
+* NPC pauses are reset
+* Item scope, including darkness, is evaulated
+* Game state is saved for UNDO handling
+* The UI is updated (this will partly happen even if the command failed)
+
