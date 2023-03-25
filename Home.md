@@ -7,9 +7,7 @@ If you want to jump straight in, the first page of the [tutorial](https://github
 
 ### Why Use QuestJS?
 
-The Quest system has been around for over twenty years. QuestJS, or Quest 6, draws on that experience to offer a mature, full-featured system, capable of handling the most complex game mechanics, including containers and countables and support for NPCs.
-
-What makes QuestJS different to earlier versions of Quest is that it is written entirely in JavaScript. This has two very important advantages:
+The Quest system has been around for over twenty years. QuestJS, or Quest 6, draws on that experience to offer a mature, full-featured system, capable of handling the most complex game mechanics, including containers and countables and support for NPCs. What makes QuestJS different to earlier versions of Quest is that it is written entirely in JavaScript.
 
 **Games run in the browser.** Everyone has a web browser, which means everyone already has all the software they need to run your game. Players can save their game progress on their own PCs to "localStorage" or to file on their hard drive.
 
@@ -18,16 +16,18 @@ What makes QuestJS different to earlier versions of Quest is that it is written 
 
 **Anything can be customised.** The whole system is written in the same language you create your game in, and the entire framework is part of your game package. Anything you want to change, you can. You can re-write the parser, you can rebuild the interface from scratch or you can just slightly tweak how containers work. It is all there for you. As far as I know, this makes it unique among Interactive Fiction authoring tools.
 
-QuestJS (like Quest 5) is open source.
+**QuestJS (like Quest 5) is open source.**
 
-QuestJS is (relatively) [easy to debug](https://github.com/ThePix/QuestJS/wiki/Debugging). A "syntax error" - something the interpreter cannot understand - will give an error message that tells you the file and the number of the line with the error. _It tells you exactly where the error is._ Many common errors have messages that will suggest how to correct them. At any point in the game you can check to see the value of any attribute of any object - and even change it on the fly.
+**QuestJS is easy to use.** Decompress the zip files, double click "index.htm", and you have the basic game up and running in your browser. Edit a data file in a text edit, save it, reload the web page, and now you are playing your modified game. There is no compiling, nothing you need to do with the command line, no installation software - it is, to the best of my knowledge, the easiest IF system to run. 
 
-If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet! That said, with QuestJS all the hard work has been done already, you will only need to a small bit of JavaScript to get going, and to create great games.
+**QuestJS is (relatively) easy to debug.** A "syntax error" - something the interpreter cannot understand - will give an error message that tells you the file and the number of the line with the error. _It tells you exactly where the error is._ Many common errors have messages that will suggest how to correct them. At any point in the game you can check to see the value of any attribute of any object - and even change it on the fly. More details [here](https://github.com/ThePix/QuestJS/wiki/Debugging).
+
+_If you already know JavaScript, you already have a great head-start. If you do not know JavaScript, you are about to start learning one of the most important computer languages of the Internet! And the good news in that QuestJS has done all the hard work has been done already, you will only need to a small bit of JavaScript to get going, and to create great games._
 
 
 ### What does QuestJS code look like?
 
-QuestJS has been designed to make it as easy - and as quick - as possible for anyone to write in code. It is in JavaScript, and that determines much of how it is written, but nevertheless, simple items and locations can be created without much effort at all. This example creates two rooms, plus a single item and the player. You do have to be careful with your brackets and commas, but you can probably work out what most lines do just by looking at them.
+QuestJS has been designed to make it as easy - and as quick - as possible for anyone to write in code. It is in JavaScript, and that determines much of how it is written, but nevertheless, simple items and locations can be created without much effort at all. This example creates two rooms, plus a single item and the player object. You do have to be careful with your brackets and commas, but you can probably work out what most lines do just by looking at them.
 
 ```javascript
 createItem("me", PLAYER(), { 
