@@ -55,3 +55,22 @@ Loads up a buffer with the given number or array of numbers. The `random.int` fu
 Note that calling this function resets the buffer, effectively removing any existing numbers in the buffer first.
 
 This is most useful when testing, as you know in advance what the random number will be.
+
+
+### Seeding the random number generator
+
+Use `random.seed` to seed the random number generator. It takes a string as an argument. Whenever you seed the random number generator with the same string, you will get the same sequence of numbers.
+
+```javascript
+random.seed('butternut')
+```
+
+Note that the built-in random number generator does not allow seeding, so when you call this function Quest will start to use its own version, and the distribution is not guaranteed to be properly random. It is certainly not good enough for cryptography, but probably good enough for interactive fiction.
+
+You can go back to the original random number generator be calling `random.seed` with no parameters.
+
+```javascript
+random.seed()
+```
+
+Why would you want to do this? You might have a location that is randomly generator, but you want it the same every time. Perhaps a galaxy-spanning game where the player can visit randomly-generated star systems, but you want each star system to always be the same. Seed the random number generator with the name of the star, and then create it randomly. Every time the player arrives it it will have the same seed so the random elements will always be the same.
