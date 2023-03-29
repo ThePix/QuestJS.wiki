@@ -59,7 +59,7 @@ This is most useful when testing, as you know in advance what the random number 
 
 ### Seeding the random number generator
 
-Use `random.seed` to seed the random number generator. It takes a string as an argument. Whenever you seed the random number generator with the same string, you will get the same sequence of numbers.
+Use `random.seed` to seed the random number generator (which can be done in settings.js or elsewhere as required). It takes a string as an argument. Whenever you seed the random number generator with the same string, you will get the same sequence of numbers.
 
 ```javascript
 random.seed('butternut')
