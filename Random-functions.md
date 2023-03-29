@@ -74,3 +74,216 @@ random.seed()
 ```
 
 Why would you want to do this? You might have a location that is randomly generator, but you want it the same every time. Perhaps a galaxy-spanning game where the player can visit randomly-generated star systems, but you want each star system to always be the same. Seed the random number generator with the name of the star, and then create it randomly. Every time the player arrives it it will have the same seed so the random elements will always be the same.
+
+### A Random Maze
+
+By way of illustrating random numbers, here is the code to create a random maze. At one time mazes were popular in interactive fiction, but that is no longer the case, so I would not recommend including this in your game unless you can give it some twist that makes it actually fun to navigate.
+
+In settings.js, we seed the random number generator, set the size and [turn on mapping](https://github.com/ThePix/QuestJS/wiki/Node-based-Maps).
+
+```javascript
+settings.size = 10
+random.seed('butternut')
+settings.libraries.push('node-map')
+```
+
+I am using a random seed so the map will be the same every time the map is played. If you want it to be different each time, there are some special considerations regarding exits as they are not saved. That is outside the scope of this article, but see [here](https://github.com/ThePix/QuestJS/wiki/Template:-EXIT_FAKER).
+
+In data.js, we have a couple of rooms, one at the start and one at the end of the maze. The one at the end has to be named "maze_10_9" because the exit to it will be created by the next bit of code. Note that here and later we are using Link rather than Exit - Quest can then sort out the return exits.
+
+```javascript
+createRoom("lounge", {
+  desc:"The lounge is boring... but there is a maze to the northeast.",
+  northeast:new Link('maze_0_0')
+})
+
+createRoom("maze_10_9", {
+  desc:"You escaped the maze!",
+})
+```
+
+This code generates 100 rooms, in two loops. The `i` variable is how far east the room is, and `j` how far north it is. A room is created with a name that includes `i` and `j`, so it is unique and predictable. We then can give the room exits to the north and east, exits in the other directions will be determined by the rooms in that direction. There is a 10% chance of an exit in both directions. Otherwise, it is 50/50 east or north, though we need to take account of whether this is the edge of the maze.
+
+```javascript
+for (let i = 0; i < settings.size; i++) {
+  for (let j = 0; j < settings.size; j++) {
+    const r = createRoom("maze_" + i + "_" + j, {
+      desc:"You are in a maze of twisty little passages, all alike.",
+    })
+    if (random.chance(10) && i < (settings.size - 1) && j < (settings.size - 1)) {
+      r.east = new Link("maze_" + (i + 1) + "_" + j)
+      r.north = new Link("maze_" + i + "_" + (j + 1))
+    }
+    else if ((random.chance(50) && i < (settings.size - 1)) || j === settings.size - 1) {
+      r.east = new Link("maze_" + (i + 1) + "_" + j)
+    }
+    else {
+      r.north = new Link("maze_" + i + "_" + (j + 1))
+    }
+  }
+}
+```
+
+We can add some variety using the text processor. We need to use the `textProcessor` function directly so the description gets set in stone when the room is created. The text processor uses the same random functions, so also will be constant for a given seed.
+
+```javascript
+for (let i = 0; i < settings.size; i++) {
+  for (let j = 0; j < settings.size; j++) {
+    const r = createRoom("maze_" + i + "_" + j, {
+      desc:processText("you are in a maze of {random:twisty:winding:snaking:meandering} {random:little passages:dark tunnels}, all alike."),
+    })
+    if (random.chance(10) && i < (settings.size - 1) && j < (settings.size - 1)) {
+      r.east = new Link("maze_" + (i + 1) + "_" + j)
+      r.north = new Link("maze_" + i + "_" + (j + 1))
+    }
+    else if ((random.chance(50) && i < (settings.size - 1)) || j === settings.size - 1) {
+      r.east = new Link("maze_" + (i + 1) + "_" + j)
+    }
+    else {
+      r.north = new Link("maze_" + i + "_" + (j + 1))
+    }
+    if (random.chance(10)) {
+      switch(random.int(2)) {
+        case 0: r.desc += ' There is a clock on the wall.'; break;
+        case 1: r.desc += ' There is a curious stain on the floor.'; break;
+        case 2: r.desc += ' It smells of elderberries in here.'; break;
+      }
+    }
+  }
+}
+```
+
+Hmm, what if the player tries to examine the clock or smell what is in the room? The code for these things can become long fast, but the basic principles are not complicated. We will break out each random feature into its own function. To ensure items have unique names, the room name is appended. The clock is stopped at a random time - the minutes is randomly from 10 to 59 so we do not need to add a zero for single digit numbers.
+
+```javascript
+for (let i = 0; i < settings.size; i++) {
+  for (let j = 0; j < settings.size; j++) {
+    const r = createRoom("maze_" + i + "_" + j, {
+      desc:processText("you are in a maze of {random:twisty:winding:snaking:meandering} {random:little passages:dark tunnels}, all alike."),
+    })
+    if (random.chance(10) && i < (settings.size - 1) && j < (settings.size - 1)) {
+      r.east = new Link("maze_" + (i + 1) + "_" + j)
+      r.north = new Link("maze_" + i + "_" + (j + 1))
+    }
+    else if ((random.chance(50) && i < (settings.size - 1)) || j === settings.size - 1) {
+      r.east = new Link("maze_" + (i + 1) + "_" + j)
+    }
+    else {
+      r.north = new Link("maze_" + i + "_" + (j + 1))
+    }
+    if (random.chance(10)) {
+      switch(random.int(2)) {
+        case 0: randomClock(r); break;
+        case 1: randomStain(r); break;
+        case 2: randomSmell(r); break;
+      }
+    }
+  }
+}
+
+
+function randomClock(r) {
+  r.desc += ' There is a clock on the wall.'
+  createItem('clock_' + r.name, {
+    alias:'clock',
+    loc:r.name,
+    scenery:true,
+    examine:'It seems to have stopped at ' + random.int(1, 12) + ':' + random.int(10, 59) + '.',
+  })
+}
+
+function randomStain(r) {
+  r.desc += ' There is a curious stain on the floor.'
+  createItem('stain_' + r.name, {
+    alias:'curious stain',
+    loc:r.name,
+    scenery:true,
+    examine:'Is that blood?',
+  })
+}
+
+function randomSmell(r) {
+  r.desc += ' It smells of elderberries in here.'
+  r.smell = 'Definitely elderberries. And not in a good way.'
+}
+```
+
+Actually, a slicker way would be an array of functions, and to pick one of them at random. We need the functions before the loop now so JavaScript can find them (so how could it find the functions previously?).
+
+
+```javascript
+const randomFeatures = [
+  function(r) {
+    r.desc += ' There is a clock on the wall.'
+    createItem('clock_' + r.name, {
+      alias:'clock',
+      loc:r.name,
+      scenery:true,
+      examine:'It seems to have stopped at ' + random.int(1, 12) + ':' + random.int(10, 59) + '.',
+    })
+  },
+
+  function(r) {
+    r.desc += ' There is a curious stain on the floor.'
+    createItem('stain_' + r.name, {
+      alias:'curious stain',
+      loc:r.name,
+      scenery:true,
+      examine:'Is that blood?',
+    })
+  },
+
+  function(r) {
+    r.desc += ' It smells of elderberries in here.'
+    r.smell = 'Definitely elderberries. And not in a good way.'
+  },
+]
+
+for (let i = 0; i < settings.size; i++) {
+  for (let j = 0; j < settings.size; j++) {
+    const r = createRoom("maze_" + i + "_" + j, {
+      desc:processText("you are in a maze of {random:twisty:winding:snaking:meandering} {random:little passages:dark tunnels}, all alike."),
+    })
+    if (random.chance(10) && i < (settings.size - 1) && j < (settings.size - 1)) {
+      r.east = new Link("maze_" + (i + 1) + "_" + j)
+      r.north = new Link("maze_" + i + "_" + (j + 1))
+    }
+    else if ((random.chance(50) && i < (settings.size - 1)) || j === settings.size - 1) {
+      r.east = new Link("maze_" + (i + 1) + "_" + j)
+    }
+    else {
+      r.north = new Link("maze_" + i + "_" + (j + 1))
+    }
+    if (random.chance(10)) {
+      randomFeatures[random.int(0, randomFeatures.length - 1)](r)
+    }
+  }
+}
+```
+
+The line almost at the bottom is where the magic is done.
+
+```javascript
+      randomFeatures[random.int(0, randomFeatures.length - 1)](r)
+```
+
+It might be worth breaking down. First look at this bit:
+
+```javascript
+                     random.int(0, randomFeatures.length - 1)
+```
+
+We are getting a random integer from zero to one less than the length of the array. It is a good idea to set it up like this, rather than the actual number, so that if you add more entries to the list it will just work without you having to remember to update anything.
+
+So we have the index of the function, now we get the function:
+
+```javascript
+      randomFeatures[random.int(0, randomFeatures.length - 1)]
+```
+
+Once we have the function, we can call it, sending it the room as a parameter.
+
+```javascript
+      randomFeatures[random.int(0, randomFeatures.length - 1)](r)
+```
+
