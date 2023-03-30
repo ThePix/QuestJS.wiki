@@ -85,7 +85,7 @@ If you have a lot of similar topics, you might want to think about creating them
 
 When the player talks to the NPC, a list of available topics will be displayed. A topic will be used if the player chooses that option (an extra option will be added allowing the player to choose none of the above). When a topic is used, its "script" function will be run (if there is one) and then its "msg" string displayed (if there is one).
 
-NOTE: The "script" attribute can use "this" to refer to the character the player is talking to. The function is passed a dictionary, with "char" set to the NPC and "topic" set to the topic. The "msg" attribute can similarly use "char" and "topic" in text processor directives.
+The "script" attribute function is passed a dictionary, with "char" set to the NPC and "topic" set to the topic. The "msg" attribute can similarly use "char" and "topic" in text processor directives.
 
 ### Controlling when a topic is available - basic
 
@@ -146,31 +146,7 @@ Again, you could put that in its own function if you use it a lot.
 const meteorologist = function(loc) { return loc === game.player.meteorologist }
 ```
 
-If you have an NPC who can follow the player, you could use this to control the topics asking the NPC to follow or not. Note that both are there from the start, and both set not to be hidden after use. Whether visible is determined in the "belongs_to" attribute.
 
-```javascript
-createItem("robot_follow_me", TOPIC(true), {
-  alias:"Follow me",
-  hideAfter:false,
-  belongsTo:function(loc) { return loc === "robot" && !w.robot.leaderName },
-  script:function() {
-    msg("'Follow me,' you say to the robot.")
-    msg("'Yes, sir.'")
-    w.robot.setLeader(player)
-  },  
-})
-
-createItem("robot_stop_following", TOPIC(true), {
-  alias:"Stop following me",
-  hideAfter:false,
-  belongsTo:function(loc) { return loc === "robot" && w.robot.leaderName },
-  script:function() {
-    msg("'Stop following me,' you say to the robot.")
-    msg("'Yes, sir.'")
-    w.robot.setLeader()
-  },
-})
-```
 
 
 #### Life cycle
@@ -206,6 +182,34 @@ Finally, you can have a topic only visible in a certain situation. A topic will 
 isVisible:function(char) {
   return char.isAtLoc("kitchen");
 },
+```
+
+If you have an NPC who can follow the player, you could use this to control the topics asking the NPC to follow or not. Note that both are there from the start, and both set not to be hidden after use. Whether visible is determined in the "isVisible" attribute.
+
+```javascript
+createItem("robot_follow_me", TOPIC(true), {
+  alias:"Follow me",
+  hideAfter:false,
+  loc:"robot",
+  isVisible:function(loc) { return !w.robot.leaderName },
+  script:function() {
+    msg("'Follow me,' you say to the robot.")
+    msg("'Yes, sir.'")
+    w.robot.setLeader(player)
+  },  
+})
+
+createItem("robot_stop_following", TOPIC(true), {
+  alias:"Stop following me",
+  hideAfter:false,
+  loc:"robot",
+  isVisible:function(loc) { return w.robot.leaderName },
+  script:function() {
+    msg("'Stop following me,' you say to the robot.")
+    msg("'Yes, sir.'")
+    w.robot.setLeader()
+  },
+})
 ```
 
 ### Expiring
@@ -327,6 +331,8 @@ In this example, the player can ask the NPC about the weather - this is the firs
 ```
 
 NPCs can ask questions in any situation, not just when the player has asked a question herself.
+
+You can chain as many as you like together, effectively having a CYOA story embedded in your game. This can be a good way to stop the player "lawnmowering" options, i.e, just going through every single topic. This way she has to make decisions.
 
 ### With other items
 
