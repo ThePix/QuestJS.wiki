@@ -344,6 +344,8 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
   }),
 ```
 
+Behind the scenes, Quest will create the extra directiuon for you during the initialisation process.
+
 The added direction will be flagged as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different exits). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
 
 Note that this can confuse the node-map!
