@@ -195,7 +195,7 @@ createItem('cloak', WEARABLE(), {
 
 ### The data.js file - lobby
 
-The lobby is the first room, and the introductory text is here as the "beforeFirstEnter" attribute (I could have done that in settings.intro). The exit north is notable because you cannot go that way - the "use" attribute prints a message and returns `false`. There is also an "smell" attribute that will be used if the player does SMELL.
+The lobby is the first room, and the introductory text is here as the "beforeFirstEnter" attribute (I could have done that in settings.intro). The exit north is notable because you cannot go that way, so we use a [BarredExit](https://github.com/ThePix/QuestJS/wiki/Attributes-for-exits#nonexit-and-barredexit). There is also an "smell" attribute that will be used if the player does SMELL.
 
 The "desc" attribute is a string that is used when the player looks at the room. We can see the text processor directive we defined earlier, "cloakHere". If the cloak is present, the room is described as dark, otherwise it is merely dingy.
 
@@ -207,10 +207,7 @@ createRoom("lobby", {
     msg ("Moments later you are pushing though the doors into the foyer. Now that you are here it does not seem so bright. The doors close behind you with an ominous finality...")
     msg ("")
   },
-  north:new Exit('lobby', { use:function() {
-    msg('You try the doors out of the opera house, but they are locked. {once:{i:How did that happen?} you wonder.}')
-    return false
-  }}),
+  north:new BarredExit('You try the doors out of the opera house, but they are locked. {once:{i:How did that happen?} you wonder.}'),
   west:new Exit('cloakroom'),
   south:new Exit('bar'),
   smell:'It smells of damp and neglect in here.',
