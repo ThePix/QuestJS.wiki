@@ -75,6 +75,9 @@ random.seed()
 
 Why would you want to do this? You might have a location that is randomly generator, but you want it the same every time. Perhaps a galaxy-spanning game where the player can visit randomly-generated star systems, but you want each star system to always be the same. Seed the random number generator with the name of the star, and then create it randomly. Every time the player arrives it it will have the same seed so the random elements will always be the same.
 
+Note that this produces the same sequence each time. If you modify the code to get a new random number early in the sequence, all later random numbers will get changed. Let us suppose you have a version 2 of your galaxy game, and in this version you additionally randomly determine the star type before doing anything else. All your randomly generated planets will be different because they now use the next random number is the sequence. If this is important, you need to modify your game so new random numbers are only taken from the end of the sequence.
+
+
 ### A Random Maze
 
 By way of illustrating random numbers, here is the code to create a random maze. At one time mazes were popular in interactive fiction, but that is no longer the case, so I would not recommend including this in your game unless you can give it some twist that makes it actually fun to navigate.
