@@ -1,4 +1,4 @@
-Exits are created by giving a location an attribute that is a direction. The attribute has to be a new Exit, and at its simplest just has the name of the destination.
+Exits are created by giving a location an attribute that is a direction. The attribute has to be a new Exit (or a derivative of Exit), and at its simplest just has the name of the destination.
 
 ```javascript
 createRoom("lounge", {
@@ -10,7 +10,7 @@ createRoom("lounge", {
 
 The directions you can use are defined in `lang.exit_list`. This means if you are using another language or custom directions (eg port and starboard), you can use those directions.
 
-Adding custom directions and handling the player looking in a direction (eg LOOK EAST) are discussed on the [rooms page](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms#custom-directions).
+Handling the player looking in a direction (eg LOOK EAST) is discussed on the [rooms page](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms#look-directions). Using port and starboard is discussed [here](https://github.com/ThePix/QuestJS/wiki/Alternative-directions).
 
 
 ### Notes
@@ -42,7 +42,11 @@ _Moving message:_ By default, QuestJS gives a message about the player moving fr
 _Go with item:_ You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL). See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection); there is also an example at the end of this article.
 
 
-### Link
+### Other Exit types
+
+These are Exits, but they have some added features built in. They are basically short-cuts for common situations.
+
+#### Link
 
 A Link is an type of Exit that flags that Quest should automatically generate a second exit going the opposite direction. They are set up exactly like Exits, except you use the word "Link" rather than "Exit". You cannot set any attributes on the return exit or choose a different direction - you just get the defaults (if you need to do that, use two exits). You can, however, set attributes as normal for the forward direction.
 
@@ -56,8 +60,15 @@ createRoom("lounge", {
 
 Whether Links are a good idea is for you to decide. There is an argument that using Exits you can immediately see what is in each location, and that this is how the player will see it. There is also less chance of Exits colliding.
 
+You can also made an Exit into a Link by setting "linkFlag" to true. The "east" exit in the above example could be done like this. 
 
-### NonExit and BarredExit
+```javascript
+  east:new Exit('kitchen', {linkFlag:true}),
+```
+
+This could be useful in conjunction with some of the other derived types.
+
+#### NonExit and BarredExit
 
 These are further types of Exits that can be used for directions the user might try, but do not actually exist - they do not go anywhere. The difference between them is that a BarredExit will appear on the compass rose and in the list of exits for a location, while a NonExit will not.
 
@@ -74,6 +85,95 @@ createRoom("lounge", {
 
 Both NonExit and BarredExit take a single string argument - the message the user will see.
 
+#### WayIn and WayOut
+
+Use these for exits that go in and out as well as a compass direction. The WayIn also needs the name of a item the player will be entering (which must be at this location).
+
+Here is our WayIn. The player can do EAST, IN, ENTER or ENTER HOUSE to go that way. The house is mentioned in the description, so should be implemented anyway.
+
+```javascript
+createRoom("garden", {
+  desc:"The garden is boring, the author really needs to put stuff in it. The house is to the east.",
+  east:new WayIn('lounge', 'house'),
+
+createItem('house', {
+  loc:'garden',
+  examine:'A fine old house.',
+})
+```
+
+The WayOut does not have an item. The player can do WEST, OUT or EXIT.
+
+```javascript
+createRoom("lounge", {
+  desc:"The lounge is boring, the author really needs to put stuff in it.",
+  west:new WayOut('garden')
+}),
+```
+
+You can give the exit other attributes as with any other exit type. For example:
+
+```javascript
+  east:new WayIn('lounge', 'house', {msg:'Heart pounding, you enter the spooky house.'}),
+```
+
+
+#### ClimbExit
+
+The ClimbExit should be given to an "up" or "down" attribute, and must be given the name of an item at this location - whatever the player will climb. The player can use UP, CLIMB, CLIMB TREE or CLIMB UP TREE to go up, or DOWN or CLIMB DOWN TREE to go down.
+
+```javascript
+createRoom("garden", {
+  desc:"The garden is boring, the author really needs to put stuff in it.",
+  up:new ClimbExit('up_tree', 'tree_item'),
+})
+createRoom("up_tree", {
+  desc:"The garden is no less boring from up here.",
+  down:new ClimbExit('garden', 'tree_item_up'),
+})
+createItem('tree_item', {
+  alias:'tree',
+  loc:'garden',
+  examine:'A fine old house.',
+})
+createItem('tree_item_up', {
+  alias:'tree',
+  loc:'up_tree',
+  examine:'A fine old house.',
+})
+```
+
+You can give the exit other attributes as with any other exit type. For example:
+
+```javascript
+  up:new ClimbExit('up_tree', 'tree_item', {msg:'You haul yourself up into the lower branches of the tree.'}),
+```
+
+#### StairsUp and StairsDown
+
+These are similar to the ClimbExit, but should be assigned to a compass direction. Again they require item names.
+
+For this example I am doing the items as [scenery items in the location](https://github.com/ThePix/QuestJS/wiki/Attributes-for-rooms#scenery); you can, of course, do them as proper item, and conversely use scenery items for the previous exit types.
+
+```javascript
+createRoom("lounge", {
+  desc:"The lounge is boring, the author really needs to put stuff in it.",
+  south:new StairsUp('bedroom', 'lounge_scenery_stairs'),
+  scenery:[
+    'stairs',
+  ],
+})
+
+createRoom("bedroom", {
+  desc:"The bedroom is boring, the author really needs to put stuff in it.",
+  north:new StairsDown('lounge', 'bedroom_scenery_stairs'),
+  scenery:[
+    'stairs',
+  ],
+})
+```
+
+The player can use UP, SOUTH, GO UP STAIRS or ASCEND STAIRS to go up, or DOWN, NORTH or GO DOWN STAIRS to go down.
 
 ### Basic Attributes
 
@@ -238,6 +338,8 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
 
 The added direction will be flagged as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different exits). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
 
+Note that this can confuse the node-map!
+
 #### `illuminated`
 
 If set to true, this exit will be useable, will be listed and will appear on the compass rose even when the location is dark. This can be useful to ensure the player is not trapped in a dark location with no way back!
@@ -346,6 +448,8 @@ Returns the opposite direction as a "nice" string for NPCs.
 
 
 ### Novel directions
+
+_Climb is now a part of QuestJS, ad you would simply use the ClimbExit now. However, this section still illustrates the technique._
 
 Occasionally you might want to add a new direction. A typical example might be "climb" - a command that has no item, and takes the player to another location. How can we do that? Simply add it as an exit type (say in code.js or `settings.setup()`). Here we will add both CLIMB UP and CLIMB DOWN.
 
