@@ -278,6 +278,14 @@ _For exits that are not apparent, it is a good idea to use the "isHidden" functi
 
 Used when the player uses the exit (if the default `use` script is used, or your custom script uses `util.defaultSimpleExitUse`). Can be a string or a function.
 
+You can use a string in place of a dictionary and Quest will assume this is the "msg" attribute. These two statements do the same thing. Obviously this will only work if you have no attributes to set.
+
+```javascript
+north:new Exit("nursery", {msg:'You have to stoop to get through the narrow door to the north.'}),
+
+north:new Exit("nursery", 'You have to stoop to get through the narrow door to the north.'),
+```
+
 #### `npcLeaveMsg` and `npcEnterMsg`
 
 These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current location, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a parameter. Quest will only call the functions once it has determined they are applicable (the player can see the NPC leaving the current room, or entering it), so no need to test.
