@@ -28,6 +28,14 @@ The room looks incredible!{once: It blows your mind: Been there, done that}.
 
 In these cases, none of the text within the text processor director gets shown ever. The directive tells Quest to get the text from elsewhere.
 
+### nothing
+
+This does nothing. It is available as it is sometimes useful to flag text.
+
+```
+A simple {!:this is ignored}sentence.
+```
+
 ### show
 
 To show an attribute, use `show`. You then need the object, followed by the attribute name, all separated by colons.
