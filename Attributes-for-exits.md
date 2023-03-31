@@ -288,7 +288,7 @@ north:new Exit("nursery", 'You have to stoop to get through the narrow door to t
 
 #### `npcLeaveMsg` and `npcEnterMsg`
 
-These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current location, "npcEnterMsg" is used. Unlike "msg", these can only be functions. They will be passed the character as a parameter. Quest will only call the functions once it has determined they are applicable (the player can see the NPC leaving the current room, or entering it), so no need to test.
+These are like "msg", but for NPCs. When an NPC uses the exit to leave the current location, "npcLeaveMsg" is used. When the NPC enters the current location, "npcEnterMsg" is used. Like "msg", these can strings or functions. Functions will be passed a dictionary with the attributes "npc", "room" and "dir", while strings can use the same as text processor parameters. Note that for enter, things are reversed; if the NPC uses the "north" exit from the lounge, in the kitchen the NPC is assumed to enter from the south. Quest will only call the functions once it has determined they are applicable (the player can see the NPC leaving the current room, or entering it), so no need to test.
 
 ```
 createRoom("kitchen", {
@@ -296,11 +296,11 @@ createRoom("kitchen", {
   west:new Exit("lounge"),
   down:new Exit('basement', {
     msg:"You go through the trapdoor, and down the ladder.",
-    npcLeaveMsg:function(char) {
-      msg("You watch {nv:char:disappear} through the trapdoor.", {char:char});
+    npcLeaveMsg:function(options) {
+      msg("You watch {nv:npc:disappear} through the trapdoor.", options);
     },
-    npcEnterMsg:function(char) {
-      msg("{nv:char:come:true} through the trapdoor, and {cj:char:climb} down the ladder to join you in the basement.", {char:char});
+    npcEnterMsg:function(options) {
+      msg("{nv:npc:come:true} through the trapdoor, and {cj:npc:climb} down the ladder to join you in the basement.", options);
     },
   }),
 })
