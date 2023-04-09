@@ -175,35 +175,38 @@ See also:
 
 # How-to
 
-* [Handle events (and turnscripts)](Handling-events-(and-turnscripts))
+* [Handle Events (and Turnscripts)](Handling-events-(and-turnscripts))
 * [Support USE](https://github.com/ThePix/QuestJS/wiki/Supporting-USE)
-* [Handle timed events](Timed-events)
-* [Support the HINT Command](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command)
-* [Use destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
+* [Handle Timed Events](Timed-events) (i.e., real time, not game time)
+* [Handle Date and Time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time) (including custom calendars)
+* [Use Destinations, Not Directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
 * [Phone a Friend](https://github.com/ThePix/QuestJS/wiki/Phone-A-Friend)
-* [Handle display verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
-* [use change listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
-* [Handle regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions) (including background items like walls)
-* [Handle ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
-* [Handle date and time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time)
-* [Have dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
-* [Use alternative directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
+* [Handle Display Verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
+* [Use Change Listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
+* [Handle Regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions) (including background items like walls)
+* [Handle Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
+* [Have Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
+* [Use Alternative Directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
+* [Customise Help](https://github.com/ThePix/QuestJS/wiki/Help!)
+* [Provide hints](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command)
+* [Include Achievements](https://github.com/ThePix/QuestJS/wiki/Achievements)
+* [End The Game](https://github.com/ThePix/QuestJS/wiki/finish-and-unfinish) (`io.finish`)
 
 # Meta: About The Whole Game
 
 * [Translate from Quest 5](https://github.com/ThePix/QuestJS/wiki/Converting-from-Quest-5)
+* [Authoring Several Games at Once](Authoring-several-games-at-once)
+* [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
+* [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 * [Walk-throughs](Walk-throughs)
 * [Unit testing](Unit-testing)
-* [Achievements](https://github.com/ThePix/QuestJS/wiki/Achievements)
-* [Authoring several games at once](Authoring-several-games-at-once)
-* [Chaining Several Games Together](https://github.com/ThePix/QuestJS/wiki/Chaining-Several-Games-Together)
-* [Custom Help](https://github.com/ThePix/QuestJS/wiki/Help!)
-* [Ending the game](https://github.com/ThePix/QuestJS/wiki/finish-and-unfinish) (`io.finish`)
 * [Debugging](Debugging) (trouble-shooting)
+
+# Releasing Your Game
+
 * [Pre-release checks](https://github.com/ThePix/QuestJS/wiki/Pre-release-Checks)
 * [Beta-testing](https://github.com/ThePix/QuestJS/wiki/Beta-testing)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
-* [Competition Entry](https://github.com/ThePix/QuestJS/wiki/Competition-Entry)
 
 # Reference
 
