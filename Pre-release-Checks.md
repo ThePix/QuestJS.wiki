@@ -4,7 +4,7 @@ If you have turned off text input, some of these do not apply.
 
 ### Items
 
-* Think about all the objects a player might refer to – make sure everything you refer to in your descriptions is at least set up as a scenery object.
+* Think about all the objects a player might refer to – make sure everything you refer to in your descriptions (including item descriptions) is at least set up as a scenery object.
 * Think about all the different things a player might reasonably try to do with an object – set up commands, even if they just tell the player that they can’t do that.
 * Think about all the different ways a player might type a command, and make sure you have enough alternatives set up.
 * Think about the different ways a player might refer to an object, and set up alternative names. If the object changes, check the old name will still work on the new version.
@@ -14,8 +14,8 @@ If you have turned off text input, some of these do not apply.
 
 ### NPCs
 
-* If you use ASK/TELL, think of all the topics the player could ask - especially relating to how to solve puzzles.
-* For NPCs, what happens if you try to talk to them or or if you tell them to do something, such as move to another room?
+* If you use ASK/TELL, think of all the topics the player could ask - especially relating to how to solve puzzles (a desperate player could ask anyone about the puzzle).
+* What happens if you tell them to do something, such as move to another room?
 
 ### Locations and Exits
 
