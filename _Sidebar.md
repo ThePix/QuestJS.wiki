@@ -175,6 +175,7 @@ See also:
 
 # How-to
 
+* [Do anything!](https://github.com/ThePix/QuestJS/wiki/How-to-do-anything)
 * [Handle Events (and Turnscripts)](Handling-events-(and-turnscripts))
 * [Support USE](https://github.com/ThePix/QuestJS/wiki/Supporting-USE)
 * [Handle Timed Events](Timed-events) (i.e., real time, not game time)
