@@ -192,6 +192,7 @@ See also:
 * [Provide hints](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command)
 * [Include Achievements](https://github.com/ThePix/QuestJS/wiki/Achievements)
 * [End The Game](https://github.com/ThePix/QuestJS/wiki/finish-and-unfinish) (`io.finish`)
+* [Add comments to your code](https://github.com/ThePix/QuestJS/wiki/Commenting-your-code)
 
 # Meta: About The Whole Game
 
