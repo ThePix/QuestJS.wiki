@@ -212,6 +212,25 @@ createItem("robot_stop_following", TOPIC(true), {
 })
 ```
 
+### Resetting topics
+
+Occasionally you want to reset topics so the player can ask them again. Perhaps he can rewind time or something. It is not going to be something that crops up much, so there is no built-in facility, but it is easy enough to do.
+
+The first thing to do is give all that topics that need to be reset an attribute that flags them as such. I am going to call it "resettingTopic". All those that will be visible straightway also need to have an attribute to flag that, say "showFromStart". Both should be set to `true`.
+
+In your code, you go through every object in the game, looking for those with "resettingTopic" set to `true`, and for those objects, set "showTopic" and "hideTopic" appropriately.
+
+```JavaScript
+    for (const key in w) {
+      if (w[key].resettingTopic) {
+        w[key].showTopic = w[key].showFromStart
+        w[key].hideTopic = false
+      }
+    }
+```
+
+If it is all the topics for a certain character, you could check for that instead of using "resettingTopic".
+
 ### Expiring
 
 You can set a conversation topic to expire after so many turns, by giving it a "countdown" attribute. The countdown starts from when "showTopic" is true. This is useful for responses to earlier conversations; if a character asks the player's opinion on something, it is a bit weird if the player does not answer until the next day. Clearly some care is required to ensure the game does not become unwinnable.
@@ -297,7 +316,8 @@ Now in settings.js you can set your function:
 settings.funcForDynamicConv = 'myCustomMenuFunction'
 ```
 
-### Have the NPC ask a question
+
+# Have the NPC ask a question
 
 Why should the player be the only one to initiate a discussion? You can use this system to have an NPC ask the player.
 
@@ -330,11 +350,97 @@ In this example, the player can ask the NPC about the weather - this is the firs
   ],
 ```
 
-NPCs can ask questions in any situation, not just when the player has asked a question herself.
+NPCs can ask questions in any situation, not just when the player has asked a question herself. This example is when the player first enters a room. Note that although the NPC is talking, this is an attribute of the location, as it is entering the location that is the trigger. The function calls the "askTopic" function attribute of the NPC, offering the two options defined above.
 
-You can chain as many as you like together, effectively having a CYOA story embedded in your game. This can be a good way to stop the player "lawnmowering" options, i.e, just going through every single topic. This way she has to make decisions.
+```JavaScript
+  onFirstEnter:function() {
+    msg("'Ah, hello,' says Kyle. 'What about all this weather?'")
+    w.Kyle.askTopics("Tell Kyle your view on the weather...", w.kyle_response_good, w.kyle_response_bad)
+  },
+```
 
-### With other items
+You can chain as many as you like together, effectively having a CYOA story embedded in your game. This can be a good way to stop the player "lawnmowering" options, i.e, just going through every single topic. This way she has to commit to decisions.
+
+If you do have a lot of options, you might prefer to use a different data structure to hold it.
+
+Here is a simple example; this would be an attribute of your NPC, and is a series of nested dictionaries. At the top level we have two attributes, "t" and "options", the first being the text displayed, the second being the choices that are presented to the user. The "options" attribute is itself a dictionary - each entry being one choice. The user will see, in this case, the options "Yes" and "No". When the user makes a choice, that dictionary will be used. Again, we have a "t" attribute in each, but one also has a "script" attribute
+
+```JavaScript
+  interviewTopics:{
+    t:"'Hi,' says Lara, 'have you got my carrots?'",
+    options:{
+      "Yes":{
+        t:"'Yes,' you reply, 'got them right here.'",
+        script:function() { log('Chose yes') },
+      },
+      "No":{
+        t:"'No,' you reply, 'still looking.'|'Oh... Well when will you have them?",
+      },
+    },
+  },
+```
+
+You can go ever deeper. The next example adds further options if the player chooses "No".
+
+```JavaScript
+  interviewTopics:{
+    t:"'Hi,' says Lara, 'have you got my carrots?'",
+    options:{
+      "Yes":{
+        t:"'Yes,' you reply, 'got them right here.'",
+        script:function() { log('Chose yes') },
+      },
+      "No":{
+        t:"'No,' you reply, 'still looking.'|'Oh... Well when will you have them?",
+        options:{
+          "Soon... Probably":{
+            options:{
+              "Never":true,
+              "I'll do it now":"'Okay, I'll do it now.'",
+            },
+            t:"Soon... Probably,' you reassure the hungry rabbit.|'But when?' she asks. 'Fading away bunny!'",
+          },
+          "Never":{
+            t:"'It's really not going to happen.'|Lara looks disappointed with you. And very angry. 'Why not?'",
+          },
+        },
+      },
+    },
+  },
+```
+
+You will see that there are two types of dictionary at play here. One is always called "options", the other is not and defines a specific option.
+
+_Note:_ The dictionaries will not be saved when the user saves her game, so do not change values in it whilst the game is in progress.
+
+#### The specific-option dictionary
+
+It can have these attributes:
+
+* t: Text to be displayed. Use a vertical bar, |, to mark a new paragraph. You can use the text processor, with parameters "char" and "topic".
+* script: A script to run, which will be before the text is printed. Will be passed a dictionary with parameters "char" and "topic".
+* options: A dictionary of options for the user to select from.
+* question: Another specific-option dictionary (see later).
+
+#### The options dictionary
+
+It can have any number of attributes. Note that you _can_ use spaces and punctuation for name of this attribute, as seen above for "Soon... Probably". I normally advise against that, but it is allowed in JavaScript, and fine to do here.
+
+Each value can be another dictionary (a specific-option dictionary) or a string or `true`. If a string, that is the same as a dictionary with the "t" attribute set to the string. If `true`, a response with the same name on this NPC will be used.
+
+#### Free-text questions
+
+What if you want to ask a question and let the player type an answer? This could be part of a character creation process, and you are asking the user to supply the character's name, for example.
+
+TODO!
+
+
+
+
+If you have both "options" and "question" attributes for a specific-option dictionary, the "question" attribute will be ignored.
+
+
+# Conversing With Other Items
 
 What if the player can talk to something that is not an NPC, such as a magic painting? You do not want the painting to be an NPC, so cannot use the template. However, you can give it the relevant attributes. There are five to add, but you can just copy-and-paste from here.
 
@@ -348,21 +454,4 @@ What if the player can talk to something that is not an NPC, such as a magic pai
 
 For more complex items you may need to handle display verbs differently - see [here](https://github.com/ThePix/QuestJS/wiki/Display-Verbs).
 
-## Resetting topics
 
-Occasionally you want to reset topics so the player can ask them again. Perhaps he can rewind time or something. It is not going to be something that crops up much, so there is no built in facility, but it is easy enough to do.
-
-The first thing to do is give all that topics that need to be reset an attribute that flags them as such. I am going to call it "resettingTopic". All those that will be visible straightway also need to have an attribute to flag that, say "showFromStart". Both should be set to `true`.
-
-In your code, you go through every object in the game, looking for those with "resettingTopic" set to `true`, and for those objects, set "showTopic" and "hideTopic" appropriately.
-
-```JavaScript
-    for (const key in w) {
-      if (w[key].resettingTopic) {
-        w[key].showTopic = w[key].showFromStart
-        w[key].hideTopic = false
-      }
-    }
-```
-
-If it is all the topics for a certain character, you could check for that instead of using "resettingTopic".
