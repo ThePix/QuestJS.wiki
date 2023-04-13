@@ -6,7 +6,7 @@ I originally wrote this in 2013 for Quest 5, and have updated it slightly, and n
 
 That said, obviously, this is just my opinion.
 
-Note: _Most competitions are only open to games that have not previously been released. This means you can only enter your game in one competition. It also means you have to ensure you do not make it publicly available before hand._
+Note: _Most competitions are only open to games that have not previously been released. This means you can only enter your game in one competition (though IntroComp muddies the waters...). It also means you have to ensure you do not make it publicly available before hand._
 
 # Starting Out
 
