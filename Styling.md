@@ -149,7 +149,7 @@ See [here](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Colour) for how c
 
 ### A Note About Fonts
 
-As with Quest 5, you can use Google fonts. You can add as many as you like, though from an aesthetic point-of-view I would suggest you limit it! Go [here](https://fonts.google.com/) to select the fonts. Select the ones you want by clicking the plus sign at the top right of the font. The web site will remember each selection. When you have all that you want, click the bar at the bottom, to see the list.
+As with Quest 5, you can use Google fonts. You can add as many as you like, though from an aesthetic point-of-view I would suggest you limit it! Go [here](https://fonts.google.com/) to select the fonts. Select the ones you want by clicking the font family one the front page, and then clicking the plus sign at the top right of the font (called something like "Select Regular 400"). The web site will remember each selection. When you have all that you want, click the bar at the right, to see the list. If that has disappeared, go back to the Google fonts home page and start again. It should remember your selections, and have the panel on the right.
 
 About half way down the box you should see "@IMPORT", click on that and something like this should appear:
 
@@ -168,23 +168,26 @@ font-family: 'Lato', sans-serif;
 font-family: 'Charm', cursive;
 ```
 
-You need to copy these to the styles you want them to apply to. Here is an example of the first few lines of the "styles.css" file adding two new fonts, and applying "Montserrat" as the default to the body element:
+You need to copy these to the styles you want them to apply to. Here is an example of the first few lines of the "styles.css" file adding two new fonts, and applying one to the default to the body element and the side panes, and the other to headings:
 
 ```css
-@import url('https://fonts.googleapis.com/css?family=Montserrat|ZCOOL+XiaoWei');
+@import url('https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Beginner&family=Rye&display=swap');
 
-body {
-  color: black;
-  font-family: 'Lato', sans-serif;;
+body, .pane-div {
+  font-family: 'Edu VIC WA NT Beginner', cursive;
+}
+
+.default-h {
+  font-family: 'Rye', cursive;
 }
 ```
 
 The important elements are probably:
 
 * `body` for the main text
-* `.side-panes` for the side panes
+* `.pane-div` for the side panes
 * `#input input` for where the player types
-* `.default-h2`, `.default-h3` and `.default-h4` for the headings
+* `.default-h` for the headings (you can use , `.default-h3` and `.default-h4`
 
 Ensure you select fonts that are easy to read, and, for the side panes, reasonably compact.
 
