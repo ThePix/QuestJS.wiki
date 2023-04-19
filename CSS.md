@@ -71,3 +71,15 @@ CSS can be applied as an attribute in HTML. This is done with the style attribut
 ### JavaScript styling
 
 You can also apply styling using JavaScript...
+
+The general approach is to get the HTML element, using `document.querySelector`, together with the selector. Prefix with `.` for a class or `#` for an ID as normal for CSS. Attributes are accessed via the "style" attribute. For example:
+
+```JavaScript
+document.querySelector('#text-dialog').style.width = '100px'
+document.querySelector('#text-dialog').style.backgroundColor = 'red'
+```
+
+Note:
+
+* when setting a value with units, there must be no space between the value and the units
+* CSS attributes that are two words much be converted to camel-case
