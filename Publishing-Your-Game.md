@@ -17,6 +17,8 @@ _If you have renamed the game folder, you will probably need to rename it to "ga
 
 ### Prepare a ZIP file for TextAdventures.co.uk, IFComp, Itch.io or Borogrove.io
 
+All four sites offer hosting for free. For IFComp you will need to enter the competition, of course.
+
 These all require a ZIP file, and the same file can be used for all. You will also need an account on the site.
 
 How you create a ZIP file depends on your operating system and software. If you are using Windows, I recommend 7Zip, which is free and open source. There are versions for Mac and Linux, but it looks like they are unofficial, and I cannot comment on them, having never used them. You might also want to look at FreeArc for Linux or iZip for Mac.
@@ -41,7 +43,7 @@ On the Ifcomp.org web site, log in, then click on _Participate_ at the top, then
 
 ### Upload to Itch.io
 
-Uploading to Itch.io is free... Indeed, it does offer the opportunity to make money from your game. That said, do not expect to make a fortune from interactive fiction!
+Itch.io offers the opportunity to make money from your game. That said, do not expect to make a fortune from interactive fiction!
 
 On the Itch.io web site, log in, then go to the _Creator Dashboard_, then click on _Create new project_. Then just follow the instructions. The default viewpoint is pretty small, you might want to try 900 by 700, and see how that looks. There are a lot of options to think about, but they can all be edited latter.
 
@@ -49,7 +51,7 @@ Itch.io (wisely) forces you to publish unlisted at first. Once you have it set u
 
 ### Upload to Borogrove.io
 
-Uploading to Borogrove.io is free too, and is a site that specialises in interactive fiction.
+Borogrove.io is a site that specialises in interactive fiction, so may be a better fit than Itch.io.
 
 On the Borogrove.io web site, log in (requires a Google account), then go to _Upload_, and just drag the .ZIP file into the box. The "autodetect" option should be fine, but if not, select "HTML". I have yet to try this, and there may be further steps, but I would expect them to just involve telling the site about your game - what tags to use, etc. - and uploading a cover image.
 
