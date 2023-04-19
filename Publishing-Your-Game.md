@@ -15,7 +15,7 @@ Beta-testing is discussed [here](https://github.com/ThePix/QuestJS/wiki/Beta-tes
 
 _If you have renamed the game folder, you will probably need to rename it to "game" in your upload (more [here](https://github.com/ThePix/QuestJS/wiki/Authoring-several-games-at-once))._
 
-### Prepare a ZIP file for TextAdventures.co.uk, IFComp or Itch.io
+### Prepare a ZIP file for TextAdventures.co.uk, IFComp, Itch.io or Borogrove.io
 
 These all require a ZIP file, and the same file can be used for all. You will also need an account on the site.
 
@@ -46,6 +46,13 @@ Uploading to Itch.io is free... Indeed, it does offer the opportunity to make mo
 On the Itch.io web site, log in, then go to the _Creator Dashboard_, then click on _Create new project_. Then just follow the instructions. The default viewpoint is pretty small, you might want to try 900 by 700, and see how that looks. There are a lot of options to think about, but they can all be edited latter.
 
 Itch.io (wisely) forces you to publish unlisted at first. Once you have it set up right, publish it publicly.
+
+### Upload to Borogrove.io
+
+Uploading to Borogrove.io is free too, and is a site that specialises in interactive fiction.
+
+On the Borogrove.io web site, log in (requires a Google account), then go to _Upload_, and just drag the .ZIP file into the box. The "autodetect" option should be fine, but if not, select "HTML". I have yet to try this, and there may be further steps, but I would expect them to just involve telling the site about your game - what tags to use, etc. - and uploading a cover image.
+
 
 ### Uploading to Your Own Website
 
