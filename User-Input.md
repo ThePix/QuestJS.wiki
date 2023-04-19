@@ -261,7 +261,7 @@ You may also want to ask an open-ended question. Quest 6 has the `askText` and `
 
 The `askText` function simply prints the question, then passes a function to the parser. When the user next types something, the text goes to the function, and the parser ignores it.
 
-This means that text input only works if the game is set up for text input, though it should be possible to enable text input before hand, and then disable it after.
+If the game is not set up for text input, Quest will enable text input before hand, and then disable it after.
 
 ```javascript
 askText("What colour?", function(result) {
@@ -269,11 +269,28 @@ askText("What colour?", function(result) {
 })
 ```
 
-The `askDiag` function will show a dialog panel, with a text input, so is probably a better option if text input is disabled. It works exactly the same, except that there is a further option, which is the label for the "Submit" button. If no string is provided, there will be no button, but whether the button is there or not, the user can press Enter to submit their text.
+The `askDiag` function will show a dialog panel, with a text input, so is probably a better option if text input is disabled. It works exactly the same, except that further options are available. This example shows each of the four options in use.
 
-Remember the user may submit an empty string. It is up to you to handle it.
+```javascript
+    askDiag("How many?", function(result) {
+      msg("You picked " + result + ".");
+    }, {
+      submit:'Go',
+      comment:'You can only use digits. Any other characters will be ignore - apart from an annoying flash of red.'
+      filter:function(key) { return key.match(/\d/) },
+      validator:function(s) { return s.length > 0 },
+    })
+```
 
-Here is a more involved example. This might be on a mobile phone (cell phone), to allow the player to search the internet. The internet is represented by an array of day called internetData, which is not attached to an object, so will not be saved. Each entry in the array is a dictionary with a "name", "text" and optional "func" attributes.
+If there is a "submit", the user will also have a button labelled as per the option to click to submit the text. Whether the button is there or not the user can press return to submit her response.
+
+If there is a "comment", this text will appear before the input box, and above the button.
+
+If there is a "filter", Quest will pass each character the user types to the function. If the function returns true, the character will be allowed. In the example above a [regex](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions) is used to check if the character is a digit. If it is, it will be allowed.
+
+If there is a "validator" function, Quest will pass the whole string to it when the user presses Return of clicks the button. If it returns true, the input will be accepted, the dialog box will disappear and response function will run. Otherwise, the dialog will remain, awaiting better input. In the above example, the validator checks the length of the string is greater the zero - i.e., something has been typed.
+
+Here is a more involved example. This might be on a mobile phone (cell phone), to allow the player to search the internet. The internet is represented by an array of data called internetData, which is not attached to an object, so will not be saved (it is not going to change, so saving would be a waste of time and disk space). Each entry in the array is a dictionary with a "name", "text" and optional "func" attributes.
 
 The code asks the user to type in a search term, then searches the names of each entry for a match. An exact word match gets priority over a part word. Entries earlier in the list will also get priority.
 
