@@ -4,7 +4,7 @@ _Menus and other input functions work rather differently to `wait`. This is nece
 
 ### Menus
 
-Quest 6 offers five options for menus. I would recommend picking just one for your game and sticking with it, but you can use them all in one game. Their usage is very similar; we will look at the basic option, `showMenu`, in detail, then just note the differences for the others.
+QuestJS offers five options for menus. I would recommend picking just one for your game and sticking with it, but you can use them all in one game. Their usage is very similar; we will look at the basic option, `showMenu`, in detail, then just note the differences for the others.
 
 #### Hyperlinks with `showMenu`
 
@@ -69,7 +69,7 @@ createItem("phone", TAKEABLE(), {
 })
 ```
 
-Here is a more advanced use, which separates out the options into an attribute of the object, allowing you to dynamically change the options as the game progresses. As Quest 6 only saves certain types of attributes, the useOptions attribute will not be saved - and we flag as such so Quest will not even try to - and instead the active options are stored in "activeOptions"; this can be modified to control the options available, and will be saved. It is vital that the names in that array match the ones in "useOptions".
+Here is a more advanced use, which separates out the options into an attribute of the object, allowing you to dynamically change the options as the game progresses. As QuestJS only saves certain types of attributes, the useOptions attribute will not be saved - and we flag as such so Quest will not even try to - and instead the active options are stored in "activeOptions"; this can be modified to control the options available, and will be saved. It is vital that the names in that array match the ones in "useOptions".
 
 ```javascript
 createItem("phone", TAKEABLE(), {
@@ -151,21 +151,21 @@ createItem("phone", TAKEABLE(), {
 
 #### Using number keys, with `showMenuNumbersOnly`
 
-Use `showMenuNumbersOnly` for hyperlinks but with numbers. The user can again click on a hyperlink, but can also click a number key, and that option will be picked. Other key presses will be ignored.
+Use `showMenuNumbersOnly` for hyperlinks but with numbers. The user can again click on a hyperlink, but can also press a number on the keyboard, and that option will be picked. Other key presses will be ignored.
 
 As the options can only be selected with a single key press you are effectively limited to nine options, though Quest will not check that.
 
 
 #### Using keys and text, with `showMenuWithNumbers`
 
-Use `showMenuWithNumbers` for hyperlinks but with numbers. This version also allows the user to type the answer or a part of it, so may feel more nature for a parser based game. If the usder's response cannot be matched to one of the options, the text is assumed to be a standard command, and is passed tp the parser.
+Use `showMenuWithNumbers` for hyperlinks but with numbers. This version also allows the user to type the answer or a part of it, so may feel more nature for a parser based game. If the user's response cannot be matched to one of the options, the text is assumed to be a standard command, and is passed to the parser.
 
 Unlike the other options here, `showMenuWithNumbers`:
 
 * has to be able to handle bad input, if the user types a number out of range
 * can be ignored by the user
 
-This example shows how you might deal with the former; the latter needs to special code.
+This example shows how you might deal with the former; the latter needs special code.
 
 ```javascript
     showMenuWithNumbers("What object?", ['book', 'coin', w.balloon, 'None of them'], function(result) {
@@ -184,7 +184,7 @@ This example shows how you might deal with the former; the latter needs to speci
 
 #### Dropdown menu with `showDropDown`
 
-Alternatively, the `showDropDown` function displays the options in a dropdown list. This may work better for long lists, but perhaps does not look as good. The user cannot type an answer, but can select using arrows on the keyboard, as well as with the mouse. Again, this works exactly the same as `showMenu`.
+Alternatively, the `showDropDown` function displays the options in a drop-down list. This may work better for long lists, but perhaps does not look as good. The user cannot type an answer, but can select using arrows on the keyboard, as well as with the mouse. Again, this works exactly the same as `showMenu`.
 
 #### Dialog menu with `showMenuDiag`
 
@@ -209,7 +209,7 @@ Because we are taking the user away from the text, it can be helpful to give a b
 
 #### Notes
 
-Note that the user cannot ignore a menu. Quest 5 allowed the user to just do something else, and the menu would disappear. In Quest 6, if a menu is displayed, one option _must_ be selected. You may want to give the user the option to do nothing therefore, as in an earlier example.
+Note that the user cannot ignore a menu. Quest 5 allowed the user to just do something else, and the menu would disappear. In QuestJS, if a menu is displayed, one option _must_ be selected. You may want to give the user the option to do nothing therefore, as in an earlier example.
 
 Note also that menus may not work properly in the "intro" or "setup" functions, and are best avoided at the start of your game. If you want to do some sort of character creation you are better served by a dialogue box, as discussed [here](https://github.com/ThePix/QuestJS/wiki/Character-Creation).
 
@@ -257,7 +257,7 @@ showYesNoMenu("Are you sure?", function(result) {
 
 ### Text input
 
-You may also want to ask an open-ended question. Quest 6 has the `askText` and `askDiag` functions. 
+You may also want to ask an open-ended question. QuestJS has the `askText` and `askDiag` functions. 
 
 The `askText` function simply prints the question, then passes a function to the parser. When the user next types something, the text goes to the function, and the parser ignores it.
 
@@ -269,7 +269,7 @@ askText("What colour?", function(result) {
 })
 ```
 
-The `askDiag` function will show a dialog panel, with a text input, so is probably a better option if text input is disabled. It works exactly the same, except that further options are available. This example shows each of the four options in use.
+The `askDiag` function will show a dialog panel, with a text input, so is perhaps a better option if text input is disabled. It works exactly the same, except that further options are available. This example shows each of the four options in use.
 
 ```javascript
     askDiag("How many?", function(result) {
@@ -282,7 +282,7 @@ The `askDiag` function will show a dialog panel, with a text input, so is probab
     })
 ```
 
-If there is a "submit", the user will also have a button labelled as per the option to click to submit the text. Whether the button is there or not the user can press return to submit her response.
+If there is a "submit" attribute, the user will also have a button labelled as per the option to click to submit the text. Whether the button is there or not the user can press return to submit her response.
 
 If there is a "comment", this text will appear before the input box, and above the button.
 
@@ -290,7 +290,7 @@ If there is a "filter", Quest will pass each character the user types to the fun
 
 If there is a "validator" function, Quest will pass the whole string to it when the user presses Return of clicks the button. If it returns true, the input will be accepted, the dialog box will disappear and response function will run. Otherwise, the dialog will remain, awaiting better input. In the above example, the validator checks the length of the string is greater the zero - i.e., something has been typed.
 
-Here is a more involved example. This might be on a mobile phone (cell phone), to allow the player to search the internet. The internet is represented by an array of data called internetData, which is not attached to an object, so will not be saved (it is not going to change, so saving would be a waste of time and disk space). Each entry in the array is a dictionary with a "name", "text" and optional "func" attributes.
+Here is a more involved example. This might be on a mobile phone item (cell phone), to allow the player to search the internet. The internet is represented by an array of data called internetData, which is not attached to an object, so will not be saved (it is not going to change, so saving would be a waste of time and disk space). Each entry in the array is a dictionary with a "name", "text" and optional "func" attributes.
 
 The code asks the user to type in a search term, then searches the names of each entry for a match. An exact word match gets priority over a part word. Entries earlier in the list will also get priority.
 
