@@ -337,14 +337,14 @@ The code asks the user to type in a search term, then searches the names of each
 
 ### Dialog Input 
 
-This facility allows you to offer the user a dialog panel with a number of different widgets on it. Its flexibility does mean it is not so straightforward, however.
+This facility allows you to offer the user a dialog panel with a number of different widgets on it. Its flexibility does mean it is not so straightforward, however. I am not sure how well it will work if you have the response function in one trigger a second one.
 
 We will start with a simple example. First the data is set, then it is passed to `io.dialog`.
 
 ```javascript
 questWidgets = {
   title:'Quest!',
-  desc:'You are on a quest? What is most important to you?',
+  desc:'You are on a quest. What is most important to you?',
   widgets:[
     { type:'radio', title:'Prioritise', name:'priority', data:{compan:"Companions' well-being", magic:"Magical power", money:"Accumulating money"}},
   ],
@@ -360,12 +360,6 @@ The first two attributes in the data are obvious. The "title" is required, and w
 
 The third is a list of widgets that will appear on the dialog. In this case there is just the one. Its type is "radio" so it will be presented as a list of radio buttons. It has a title, which is shown to the user, and a name, which is used internally and should be letters and digits only. The data is a dictionary of options. You can also add a "comment" to a widget to explain to the user what is going on.
 
-You can also use "dropdown" as the type, and the options will be presented in a drop-down menu. Or you can use "auto", and a drop-down menu will be used if the number of options is greater than `settings.widgetRadioMax`, or radio buttons otherwise.
-
-A further option is "checkbox". In this case the "data" attribute should just be a string, and the result will be a Boolean.
-
-You can also use "text", "number" and "password". These all allow a additional "opts" attribute, and this should be a string that will be appended to the HTML tag. For example, you could use `opts:'min="1" max="5"` for a "number" widget to restrict the number to between 1 and 5. That said, this will only affect the spinner, and the user can still type in other numbers. All three of these need careful validation of the input, and for that reason may be better avoided.
-
 The last attribute is a script that will be called when the player clicks "Okay". This will be passed a dictionary with the results. Say the user selects "Magical power", in this case the function will be passed a dictionary with a single entry:
 
 ```
@@ -374,7 +368,22 @@ The last attribute is a script that will be called when the player clicks "Okay"
 
 The function in the example sets an attribute on the player and gives a message. In a proper game it would clearly need to do rather more.
 
-You can also add a "cancelScript" that is used if the user clicks the "Cancel" button. Or have a "suppressCancel" attribute set to `true` to hide the cancel button altogether.
+You can also add a "cancelScript" that is used if the user clicks the "Cancel" button. Or have a "suppressCancel" attribute set to `true` to hide the cancel button altogether, and so force the user to submit a response.
+
+Widget options:
+
+name|result|comment
+---|---|---
+radio|string|A set of radio buttons; requires a dictionary of options
+dropdown|string|A dropdown menu; requires a dictionary of options just as radio
+auto|string|A drop-down menu will be used if the number of options is greater than `settings.widgetRadioMax`, or radio buttons otherwise
+dropdownPlus|string|Like dropdown, but when a selection is made, explanatory text is updated; requires an array of dictionaries where each dictionary has name, title and text attributes 
+checkbox|Boolean|the "data" attribute should just be a string
+test|string|A text input
+password|string|A hidden text input (of dubious use!)
+number|number|A text input only allowing numbers with a spinner
+
+The "text", "number" and "password" options allow a additional "opts" attribute, and this should be a string that will be appended to the HTML tag. For example, you could use `opts:'min="1" max="5"` for a "number" widget to restrict the number to between 1 and 5. That said, this will only affect the spinner, and the user can still type in other numbers. All three of these need careful validation of the input, and for that reason may be better avoided.
 
 So here is a rather more complicated example that builds on the previous. It is assumed that there are several quests, but the same questions will be asked for them all. A general set of data is therefore created, called "questWidgets", which sets up four widgets. The "okayScript" has been rewritten so it sets all results, whatever they are - if I later decide to add a fifth widget, this function need not be altered. There is a "cancelScript" too.
 
@@ -383,7 +392,11 @@ So here is a rather more complicated example that builds on the previous. It is 
 const questWidgets = {
   title:'Quest!',
   widgets:[
-    { type:'checkbox', title:'Sceduling', name:'night', data:'Go at night time?'},
+    { type:'dropdownPlus', title:'Quest', name:'quest', lines:4, data:[
+      {name:'inheritance', title:'Get inheritance from farm', text:'Go to the badlands, search the farm, grab anything useful, get back.'},
+      {name:'spider', title:'Defeat the giant spider', text:'The spider lives in a tower in the foothills. Must either kill it or persuade it to leave the area.'},
+    ]},
+    { type:'checkbox', title:'Scheduling', name:'night', data:'Go at night time?'},
     { type:'number', title:'Try how many times before giving up?', name:'tries', data:'Go at night time?', opts:'min="1" max="5"'},
     { type:'auto', title:'Prioritise', name:'priority', data:{compan:"Companions' well-being", magic:"Magical power", money:"Accumulating money"}},
     { type:'auto', title:'Strategy', name:'strategy', data:{assault:"All-out assault", stealth:"Stealth (where possible)", negotiation:"Negotiation (where possible)", tactical:'Tacital', mind:'Use mind tricks'}, checked:2},
@@ -399,30 +412,4 @@ const questWidgets = {
     msg('You consider starting the "' + player.currentQuest.title + '" quest, but decide you are not quite ready yet.')
   },
 }
-```
-
-There is a new function that takes the data for a quest and adds it to the above. In fact all it really does it tell the player about the quest using the "html" attribute, and set the current quest on the player so we can refer to it later. Then the standard function is called.
-
-```javascript
-
-const questDialog = function(data) {
-  player.currentQuest = data
-  questWidgets.html = '<h4>' + data.title + '</h4><p>' + data.desc + '</p><p>This is a level ' + data.level + ' quest.</p>'
-  io.dialog(questWidgets)
-}
-```
-
-For each quest, we just need to set up the details specific to it, and pass them to our new function.
-
-
-```javascript
-    const quest = {
-      title:'Retrieve the inheritance',
-      level:1,
-      desc:'Simply go to the old farm house and collect the goodies.',
-      run:function() {
-        // do stuff
-      }
-    }
-    questDialog(quest)
 ```
