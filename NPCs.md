@@ -20,6 +20,8 @@ createItem("robot", NPC(false), {
 })
 ```
 
+For non-binary characters, your can use"nonbinary" for they, them, etc. but yo can also use "neNemNir", "veVerVis", "spivak", "zeHirHir", "xeXemXyr" or "perPerPers".
+
 There is a lot you can do with NPCs...
 
 - There is a list of attributes for NPCs [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes).
