@@ -30,7 +30,7 @@ settings.status = [
 
 # Basic Quests
 
-We need some dummy quests that we can use to test the dialog. Each needs a name that we will identify it with, a title the user will identify it by and a description.
+We need some dummy quests that we can use to test the dialog. Each needs a name that we will identify it with (and is composed only of letters, digits and underscores), a title the user will identify it by and a description.
 
 We could have each quest as an object in the game world, or as attributes of the player, or as attributes on the quest-giving NPC. However, I think it is better to keep large data structures outside of the game world to avoid any issues when quest saves the game. Therefore all the quests will be in an array called "quests". I am first creating a dictionary called `q`, so I can keep all the quest stuff in there. Then I set the "quests" attribute of that dictionary to my quests.
 
@@ -207,10 +207,97 @@ Now we need to modify our quests by giving each an array attribute called "encou
 
 # Handling NPCs
 
-Now we need to have NPCs in the world able to give quests and react when they are done. This will be done through conversation topics, and we need three per quest. The first to give the quest, the second when the player asks about it but has not finished it, and the third when the player has completed it. After that, the quest will no longer be available as a topic.
+Now we need to have NPCs in the world able to give quests and react when they are done. As this will be the same functionality for every quest, we can add the text to the quest, and have the topic generated automatically from that.
+
+This will be done through conversation topics, and we need three per quest. The first to give the quest, the second when the player asks about it but has not finished it, and the third when the player has completed it. These will be called "start", "middle" and "end". After that, the quest will no longer be available as a topic.
+
+We need to add some attributes to our quests. The "owner" will be the name of the NPC we are assigning it to.
+
+Each topic will have a name that is composed of the owner NPC name, the quest name and step name, joined with underscores. With that in mind, we can modifie `q.run` to hide the "middle" topic and show the "end" topic.
 
 
-As this will be the same functionality for every quest, we can add the text to the quest, and have the topic generated automatically from that.
+```JavaScript
+q.run = function(options) {
+  const quest = q.find(options.quest)
+  const results = {stress:0, money:0, artefacts:[], success:0}
+  
+  for (const el of quest.encounters) {
+    if (el.if && !el.if(options, results)) continue
+    
+    if (el.text) msg(el.text, options)
+    if (el.script) el.script(options, results)
+  }
+  log(results)
+  player.money += results.money
+  player.stress += results.stress
+  player['quest_outcome_' + options.quest] = results.success
+  array.remove(player.activeQuests, quest.name)
+
+  for (const s of results.artefacts) w[s].loc = player.name
+
+  if (quest.owner) {
+    w[quest.owner + '_' + quest.name + '_middle'].hide()
+    w[quest.owner + '_' + quest.name + '_end'].show()
+  }
+}
+```
+
+The code to create the conversation topics will go in "code.js". It needs to run when the file is loaded, so is not inside an object or anything. It cannot go in `settings.setup` as that is run too late to create objects.
+
+The code iterates through each quest. If the quest has no owner, we skip it. Otherwise the three topics are generated.
+
+```JavaScript
+for (const el of q.quests) {
+  if (!el.owner) continue
+  
+  createItem(el.owner + '_' + el.name + '_start', TOPIC(el.starter), {
+    loc:el.owner,
+    questName:el.name,
+    alias:'Any work for me?',
+    nowShow:[el.owner + '_' + el.name + '_middle'],
+    msg:el.start,
+    script:function(options) {
+      options.char.currentQuest = options.topic.questName
+      player.activeQuests.push(options.topic.questName)
+    },  
+  })
+
+  createItem(el.owner + '_' + el.name + '_middle', TOPIC(), {
+    loc:el.owner,
+    questName:el.name,
+    alias:el.title,
+    msg:el.middle,
+    hideAfter:false,
+    script:function(options) {
+      const quest = q.find(options.topic.questName)
+      if (!options.topic.msg) {
+        msg("'Have you had a chance to do that for me?' {vn:char:ask}.", options)
+        msg("'Sorry, not yet.'")
+      }
+    },  
+  })
+
+  createItem(el.owner + '_' + el.name + '_end', TOPIC(), {
+    loc:el.owner,
+    questName:el.name,
+    alias:el.title,
+    msg:el.end,
+    script:function(options) {
+      log(options)
+      const attName = 'quest_outcome_' + options.topic.questName
+      const quest = q.find(options.topic.questName)
+      options.quest = quest
+      log(options)
+      options.outcome = player['quest_outcome_' + quest.name]
+      log(options)
+      options.quest.outcome(options)
+      if (options.topic.next) {
+        w[quest.owner + '_' + quest.next + '_end'].show()
+      }
+    },  
+  })
+}
+```
 
 
 
