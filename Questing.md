@@ -8,6 +8,8 @@ When I say "simply"...
 
 In fact, those quests are what makes the game complicated. We need a way to handle them, something that will take account of the player circumstance, the user's choices and the idiosyncrasies of the quest.
 
+QuestJS has a [built-in quest system](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Quests), but that is designed for more conventional quests that are potentially multi-step and could be branching. This is rather different, so we will not be using that.
+
 # Settings
 
 As the game revolves around quests that are done through a dialog, I think it makes sense to have all input done through the mouse, rather than text. Interactions will therefore be through the side panes and [conversations will be done with menus](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations). That said, I will keep the text input during development.
@@ -154,7 +156,7 @@ q.run = function(options) {
 
     player.money += results.money
     player.stress += results.stress
-    player['quest_outcome_' + options.quest] = results.success
+    player['quest_outcome_' + options.quest] = results.outcome
     for (const s of results.artefacts) w[s].loc = player.name
 }
 ```
@@ -185,7 +187,7 @@ Now we need to modify our quests by giving each an array attribute called "encou
         script:function(options, results) {
           msg('She searches the farm, and finds 10 gp, but it was too dark to see much. She found a couple of the things she was supposed to...')
           results.money += 10
-          results.success = 1
+          results.outcome= 1
         },
       },
       {
@@ -194,7 +196,7 @@ Now we need to modify our quests by giving each an array attribute called "encou
         script:function(options, results) {
           msg('She searches the farm, and finds 25 gp, as well as the items he asked her to get.')
           results.money += 25
-          results.success = 2
+          results.outcome= 2
         },
       },
       {
@@ -219,7 +221,7 @@ Each topic will have a name that is composed of the owner NPC name, the quest na
 ```JavaScript
 q.run = function(options) {
   const quest = q.find(options.quest)
-  const results = {stress:0, money:0, artefacts:[], success:0}
+  const results = {stress:0, money:0, artefacts:[], outcome:0}
   
   for (const el of quest.encounters) {
     if (el.if && !el.if(options, results)) continue
@@ -230,7 +232,7 @@ q.run = function(options) {
   log(results)
   player.money += results.money
   player.stress += results.stress
-  player['quest_outcome_' + options.quest] = results.success
+  player['quest_outcome_' + options.quest] = results.outcome
   array.remove(player.activeQuests, quest.name)
 
   for (const s of results.artefacts) w[s].loc = player.name
@@ -244,7 +246,7 @@ q.run = function(options) {
 
 The code to create the conversation topics will go in "code.js". It needs to run when the file is loaded, so is not inside an object or anything. It cannot go in `settings.setup` as that is run too late to create objects.
 
-The code iterates through each quest. If the quest has no owner, we skip it. Otherwise the three topics are generated.
+The code iterates through each quest. If the quest has no owner, we skip it - so we can have odd-ball quests with topics created in the normal way. Otherwise the three topics are generated.
 
 ```JavaScript
 for (const el of q.quests) {
@@ -299,5 +301,77 @@ for (const el of q.quests) {
 }
 ```
 
+attribute|type|Default or...|Comment
+---|---|---
+owner|string|`undefined`|If not set, no topics generated
+starter|Boolean|`false`|If true, the quest start topic will be visible the first time the player talks to this NPC
+next|string|`undefined`|If set, the named quest will be visible next time the player talks to this NPC
+startMsg|string|REQUIRED|
+startAlias|string|'Any work for me?'|
+middleMsg|string|"'Have you had a chance to do that for me?' {vn:char:ask}.|'Sorry, not yet.'"|
+middleAlias|string|QUEST NAME|
+endMsg|string|`undefined`|You should have a message somewhere, but you may prefer to do it in "outcome" and have it depend on how well the quest went
+endAlias|string|QUEST NAME|
+outcome|function|REQUIRED|See below
+
+
+
+The "outcome" function will be passed a dictionary with the attributes "player", "char" (the NPC talked to), "quest", "topic" and "outcome". The last of these is the number set in the quest itself. This is how the quest communicates how the player did to the NPC.
+
+Here is our revised quest. I have broken the code into three parts, the first being the basics of the quest, the second attributes for the conversation and the third being the encounters. The second is the new bit. The topics will be assigned to Henry, and the first topic will be available from the start. When this quest is done, a quest called "spider" will be available with this NPC (if you want a quest to be available via another NPC this will require extra code in the "outcome" function).
+
+The quest itself sets the outcome to 1 if it was at night, for a partial success, and 2 if it was during the day, for a full success. The "outcome" function accesses this value via the `options` dictionary to decide how to respond.
+
+```JavaScript
+  {
+    name:'inheritance',
+    title:'Get inheritance from farm', 
+    level:1,
+    text:'Go to the badlands, search the farm, grab anything useful, get back.',
+    
+    owner:'Henry',
+    starter:true,
+    startMsg:"'I have a problem,' says Henry. 'I need someone to get some stuff from afarm I recently... inherited.'|'Inherited?'|'Sure! From my elderly aunt. Elder and deceased that is.'",
+    outcome:function(options) {
+      log(options)
+      if (options.outcome === 1) {
+        msg("'Yes... but I could not find everything you wanted.'")
+      }
+      else (options.outcome === 2) {
+        msg("'Yes, and I found everything you wanted.'")
+      }
+    },
+    next:'spider',
+    
+    encounters:[
+      {
+        name:'Travel to the farm',
+        text:'The journey to the farm is uneventful.',
+      },
+      {
+        name:'Search the farm (night)',
+        if:function(options, results) { return options.night },
+        script:function(options, results) {
+          msg('She searches the farm, and finds 10 gp, but it was too dark to see much. She found a couple of the things she was supposed to...')
+          results.money += 10
+          results.outcome = 1
+        },
+      },
+      {
+        name:'Search the farm (night)',
+        if:function(options, results) { return !options.night },
+        script:function(options, results) {
+          msg('She searches the farm, and finds 25 gp, as well as the items he asked her to get.')
+          results.money += 25
+          results.outcome = 2
+        },
+      },
+      {
+        name:'Return',
+        text:'The return journey, back to the city, is uneventful.',
+      },
+    ],
+  },
+```
 
 
