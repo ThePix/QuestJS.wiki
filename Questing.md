@@ -14,7 +14,7 @@ QuestJS has a [built-in quest system](https://github.com/ThePix/QuestJS/wiki/RPG
 
 As the game revolves around quests that are done through a dialog, I think it makes sense to have all input done through the mouse, rather than text. Interactions will therefore be through the side panes and [conversations will be done with menus](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations). That said, I will keep the text input during development.
 
-There will be a lot of data associated with the quests, and I am going to put that all in its own file to make stuff easier to find. I will want to process that data to automatically generate conversation topics, and the code for that will be in "code.js", so "quests.js" needs to be loaded before that.
+There will be a lot of data associated with the quests, and I am going to put that all in its own file to make stuff easier to find. I will want to process that data to automatically generate conversation topics, and the code for that will be in another file, "generator.js", which needs to be last in the list to ensure everything is loaded before that.
 
 I want to track how much money the player has, and also stress; they will be displayed in the status pane.
 
@@ -22,7 +22,7 @@ I want to track how much money the player has, and also stress; they will be dis
 settings.noTalkTo = false
 settings.textInput = settings.playMode === 'dev'
 
-settings.files = ["quests", "code", "data"]   
+settings.files = ["quests", "code", "data", "generator"]   
 
 settings.status = [
   "stress",
@@ -131,7 +131,7 @@ The script goes on the city gate exit.
 
 The script first checks if any quests are active. If there are, then each active quest is added to the first widget.
 
-At this point you should be able to go in game and test the dialog. This is important; in any big system you need to be able to break it up into units that you can test as you go along. Knowing how to do that is quite a skill, and often there seems to be a chicken-and-egg situation. The solution, as here, is often to partly do one system (often called a "stub"), then do the next, then go back and finish the first.
+At this point you should be able to go in game and test the dialog (you may want to create an empty file called "generator.js"). This is important; in any big system you need to be able to break it up into units that you can test as you go along. Knowing how to do that is quite a skill, and often there seems to be a chicken-and-egg situation. The solution, as here, is often to partly do one system (often called a "stub"), then do the next, then go back and finish the first.
 
 # Running a quest
 
@@ -244,7 +244,7 @@ q.run = function(options) {
 }
 ```
 
-The code to create the conversation topics will go in "code.js". It needs to run when the file is loaded, so is not inside an object or anything. It cannot go in `settings.setup` as that is run too late to create objects.
+The code to create the conversation topics will go in "generator.js". It needs to run when the files are loaded, so is not inside an object or anything. It cannot go in `settings.setup` as that is run too late to create objects.
 
 The code iterates through each quest. If the quest has no owner, we skip it - so we can have odd-ball quests with topics created in the normal way. Otherwise the three topics are generated.
 
@@ -300,6 +300,7 @@ for (const el of q.quests) {
   })
 }
 ```
+The attributes for quests to cover this are:
 
 attribute|type|Default or...|Comment
 ---|---|---
@@ -313,8 +314,6 @@ middleAlias|string|QUEST NAME|
 endMsg|string|`undefined`|You should have a message somewhere, but you may prefer to do it in "outcome" and have it depend on how well the quest went
 endAlias|string|QUEST NAME|
 outcome|function|REQUIRED|See below
-
-
 
 The "outcome" function will be passed a dictionary with the attributes "player", "char" (the NPC talked to), "quest", "topic" and "outcome". The last of these is the number set in the quest itself. This is how the quest communicates how the player did to the NPC.
 
@@ -373,5 +372,22 @@ The quest itself sets the outcome to 1 if it was at night, for a partial success
     ],
   },
 ```
+
+# Companions
+
+I want the player to be able to ask friends to come along, and to hire henchmen. How do we do that? Firstly we need to consider how we will record the data. Then we can implement some conversation topics for hiring, etc. Then we can integrate all that with the quests.
+
+So we start with the data. For each PC we need to know:
+
+hireStatus: We will use this to record if the NPC is a friend, a henchman hired for one quest or on-going, etc.
+friendship: This will be a number reflecting how much the NPC likes the player
+wages: This number is how much money the NPC will be paid each quest
+health: How injuried the NPC will be recorded, on a sale of 100, full health, to 0, dead.
+combat, stealth, magic, etc.: How good the NPC is at something.
+
+The hireStatus could be a number or a string; for instance, we could use 10 to indicate this is a friend, or the string "friend". Numbers will be faster for JavaScript to process, but on a modern device no one will notice. It is also harder to misspell a number. However, strings are much easier for us to understand so in my view are a
+
+
+
 
 
