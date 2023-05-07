@@ -273,7 +273,19 @@ If your "examine" function depends on things being set in the world (such as `pl
   },
 ```
 
+#### As Immutable Strings
 
+What are immutable strings? Simply strings that you do not change during the course of the game. Consider a point in the game where the player has to paint a box blue. One way to handle that would be to change the "examine" property of the item when it is painted. You are now changing the string, rather than using an immutable string. A better way, in my view, would be via a text processor directive. The string does not change, but the output from it does.
+
+There is more on how to handle dynamic descriptions [here](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions), and while it is geared to room descriptions, the same principles apply.
+
+If you are creating a large game, I would suggest you only use immutable string descriptions (and function descriptions), and tell Quest not to save them. This will significantly reduce the size of game files. You can tell quest not to save them, by adding this line to settings.js.
+
+```JavaScript
+settings.saveLoadExcludedAtts.push("examine")
+```
+
+Note that Quest will not warn you if change an immutable string!
 
 ### `examine_count`
 
