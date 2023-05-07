@@ -32,7 +32,6 @@ This can be a string or a function that returns a string, and will be used when 
 
 Note that you can use a vertical bar, `|`, to signal a new paragraph.
 
-
 #### As a function
 
 If "desc" is a function, it must return the string to be printed rather than print itself (this is to be compatible with `settings.roomTemplates`). A good general approach is to create a string with `let`, and then to add to it as required, before returning it.
@@ -53,6 +52,23 @@ If "desc" is a function, it must return the string to be printed rather than pri
     return s
   },
 ```
+
+#### As Immutable Strings
+
+If you are creating a large game, I would suggest you have immutable string descriptions, and tell Quest not to save them. This will significantly reduce the size of game files.
+
+So what are immutable strings? Simply strings that you do not change during the course of the game. Consider a point in the game where the player has to blow open a door. One way to handle that would be to change the "desc" property of the room when the explosive goes off. You are now changing the string, rather than using an immutable string.
+
+How to handle dynamic room descriptions is described [here](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions).
+
+If you are confident none of your "desc" attributes change, you can tell quest not to bother saving them, but adding this line to settings.js.
+
+```JavaScript
+settings.saveLoadExcludedAtts.push("desc")
+```
+
+Note that Quest will not warn you if change an immutable string!
+
 
 ### darkDesc
 
