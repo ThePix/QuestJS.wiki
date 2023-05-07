@@ -55,13 +55,11 @@ If "desc" is a function, it must return the string to be printed rather than pri
 
 #### As Immutable Strings
 
-If you are creating a large game, I would suggest you have immutable string descriptions, and tell Quest not to save them. This will significantly reduce the size of game files.
+What are immutable strings? Simply strings that you do not change during the course of the game. Consider a point in the game where the player has to blow open a door. One way to handle that would be to change the "desc" property of the room when the explosive goes off. You are now changing the string, rather than using an immutable string. A better way, in my view, would be via a text processor directive. The string does not change, but the output from it does.
 
-So what are immutable strings? Simply strings that you do not change during the course of the game. Consider a point in the game where the player has to blow open a door. One way to handle that would be to change the "desc" property of the room when the explosive goes off. You are now changing the string, rather than using an immutable string.
+There is more on how to handle dynamic room descriptions [here](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions).
 
-How to handle dynamic room descriptions is described [here](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions).
-
-If you are confident none of your "desc" attributes change, you can tell quest not to bother saving them, but adding this line to settings.js.
+If you are creating a large game, I would suggest you only use immutable string descriptions (and function descriptions), and tell Quest not to save them. This will significantly reduce the size of game files. You can tell quest not to save them, by adding this line to settings.js.
 
 ```JavaScript
 settings.saveLoadExcludedAtts.push("desc")
