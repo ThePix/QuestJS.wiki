@@ -27,11 +27,11 @@ There is a lot you can do with NPCs...
 - There is a list of attributes for NPCs [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes).
 - By default, an NPC will do any command the player asks (if you have your own custom commands, you will need to [set them up](https://github.com/ThePix/QuestJS/wiki/Creating-Commands#instructing-npcs) to allow that to happen). How you can control that is discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands).
 - You will probably want your NPC to talk. There are various approaches; you can read about them [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations).
-- You might also want your NPC to do something, to act independent. To learn how to have an NPC follow an agenda, go [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda).
+- You might also want your NPC to do something, to act independently. To learn how to have an NPC follow an agenda, go [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda).
 - It would be great if your NPCs react to events in the world around them. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions) for how to do that.
 - You might want to have the player give an item to an NPC, or to tell an NPC to give an item to the player See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give).
 - You might want an NPC to follow the player - or another NPC. See [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Followers).
 - You might want the user to be able to change from one character to another, as described [here](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View).
 - A way to allow the user to set the player's attitude to NPCs is discussed in the [UI section](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes)#a-game-with-attitude).
 
-- Sometimes you may want to change the alias of an NPC, because the player has now learned his name. See [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms#changing-the-alias-and-related).
+Sometimes you may want to change the alias of an NPC, perhaps because the player has now learned his name; see [here](https://github.com/ThePix/QuestJS/wiki/Naming-Items-and-Rooms#changing-the-alias-and-related). Or perhaps the NPC has had a sex-change, and needs to use a different set of pronouns; see [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language#changing-pronouns-during-play).
