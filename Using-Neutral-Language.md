@@ -5,7 +5,7 @@ You need your command to work - and the resultant text to read properly - whethe
 
 # A Note About Pronouns
 
-By default, items in Quest 6 are referred to as "it", NPCs as "he" or "she" (depending on whether you use `NPC(false)` or `NPC(true)`) and the player as "you", but you can easily change any of them as it suits you by setting the "pronoun" attribute of the object.
+By default, items in QuestJS are referred to as "it", NPCs as "he" or "she" (depending on whether you use `NPC(false)` or `NPC(true)`) and the player as "you", but you can easily change any of them as it suits you by setting the "pronoun" attribute of the object.
 
 It needs to be set to a dictionary that contains all the various forms of the pronouns. Here is an example:
 
@@ -13,10 +13,10 @@ It needs to be set to a dictionary that contains all the various forms of the pr
 pronouns:{
   subjective:"I",
   objective:"me", 
-  possessive: "mine", 
-  poss_adj: "my", 
+  possPro: "mine", 
+  possAdj: "my", 
   reflexive:"myself", 
-  possessive_name:'my',
+  handleAs:'me',
 },
 ```
 
@@ -26,17 +26,27 @@ In fact, all the standard ones are built-in to Quest 6, so we can instead do thi
 pronouns:lang.pronouns.firstperson,
 ```
 
-Here is the full list.
+Here is the full list (and I appreciate it is not comprehensive).
 
 ```
+lang.pronouns.firstperson
+lang.pronouns.secondperson
 lang.pronouns.thirdperson
 lang.pronouns.massnoun
 lang.pronouns.male
 lang.pronouns.female
 lang.pronouns.nonbinary
+lang.pronouns.neNem
+lang.pronouns.veVer
+lang.pronouns.spivak
+lang.pronouns.xeXem
+lang.pronouns.perPer
+lang.pronouns.zeHir
+lang.pronouns.zheZhir
+lang.pronouns.zeZem
+lang.pronouns.faeFaer
+lang.pronouns.aeAer
 lang.pronouns.plural
-lang.pronouns.firstperson
-lang.pronouns.secondperson
 ```
 
 ### Some examples
@@ -61,7 +71,7 @@ createItem("underwear", WEARABLE(1, ["lower"]), {
 })
 ```
 
-Here is a "non-binary" character who prefers to be referred to as "they".
+Here is a "non-binary" character who prefers to be referred to as "they". Note that the reflexive is "themself" and verb conjugation will be as for the third person singular.
 
 ```javascript
 createItem("Leslie", NPC(),{
@@ -71,6 +81,23 @@ createItem("Leslie", NPC(),{
   examine:"They look happy to see you.",
 })
 ```
+
+### Adding further pronoun sets
+
+You can add additional pronoun sets by adding to the `lang.prounouns` dictionary.
+
+```javascript
+lang.prounouns.xheXhir =  {
+  subjective:"xhe",
+  objective:"xhim",
+  possAdj: "xher",
+  possPro: "xhers",
+  reflexive:"xhimself",
+  handleAs:'it',
+}
+```
+
+The "handleAs" attribute will cause verbs to be conjugated as they would for "it".
 
 ### Changing the player to first or third person
 
