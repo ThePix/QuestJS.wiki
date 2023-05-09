@@ -71,17 +71,20 @@ The "pronouns" value is a dictionary of dictionaries. You can add further entrie
 
 ```javascript
   pronouns:{
-    thirdperson:{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"},
-    massnoun:{subjective:"it", objective:"it", possessive: "its", poss_adj: "its", reflexive:"itself"},
-    male:{subjective:"he", objective:"him", possessive: "his", poss_adj: "his", reflexive:"himself"},
-    female:{subjective:"she", objective:"her", possessive: "hers", poss_adj: "her", reflexive:"herself"},
-    plural:{subjective:"they", objective:"them", possessive: "theirs", poss_adj: "their", reflexive:"themselves"},
-    firstperson:{subjective:"I", objective:"me", possessive: "mine", poss_adj: "my", reflexive:"myself", possessive_name:'my'},
-    secondperson:{subjective:"you", objective:"you", possessive: "yours", poss_adj: "your", reflexive:"yourself", possessive_name:'your'},
-  },
+    firstperson: {subjective:"I",    objective:"me",   possPro: "mine",   possAdj: "my",    reflexive:"myself",     handleAs:'me'},
+    secondperson:{subjective:"you",  objective:"you",  possPro: "yours",  possAdj: "your",  reflexive:"yourself",   handleAs:'you'},
+    thirdperson: {subjective:"it",   objective:"it",   possPro: "its",    possAdj: "its",   reflexive:"itself",     handleAs:'it'},
+    plural:      {subjective:"they", objective:"them", possPro: "theirs", possAdj: "their", reflexive:"themselves", handleAs:'they'},
+    male:        {subjective:"he",   objective:"him",  possPro: "his",    possAdj: "his",   reflexive:"himself",    handleAs:'it'},
+    female:      {subjective:"she",  objective:"her",  possPro: "hers",   possAdj: "her",   reflexive:"herself",    handleAs:'it'},
+  }
 ```
 
-In the sentence, "Mary picks up her ball herself", "Mary" is the _subject_ and could be replaced by the _subjective_ pronoun "she". The "ball" is the _object_, so could be replaced by the _objective_ pronoun. The word "her" in that context is a _possessive adjective_ (or "poss_adj" in the dictionaries above), a describing word indicating who it belongs to. Finally (and possibly gratuitously) "herself" is the _reflexive_.
+In the sentence, "Mary picks up her ball herself", "Mary" is the _subject_ and could be replaced by the _subjective_ pronoun "she". The "ball" is the _object_, so could be replaced by the _objective_ pronoun. The word "her" in that context is a _possessive adjective_ (or "possAdj" in the dictionaries above), a describing word indicating who it belongs to. Finally (and possibly gratuitously) "herself" is the _reflexive_.
+
+In fact, all of this is really up to you. Do you need all these in your language? Do you need more? The only place these are used directly are in he text processor (seach for "tp.handlePronouns" in lib/_text to see where), and you may want to modify or extend that for your language.
+
+The "handleAs" attribute is used when conjugating verbs - a way to group all pronouns that are conjugated the same. In English verbs with "he" and "she" will conjugate the same as with "it".
 
 ### Display verbs
 
