@@ -20,7 +20,7 @@ createItem("robot", NPC(false), {
 })
 ```
 
-For non-binary characters, your can use"nonbinary" for they, them, etc. but yo can also use "neNemNir", "veVerVis", "spivak", "zeHirHir", "xeXemXyr" or "perPerPers".
+For non-binary characters, your can use"nonbinary" for they, them, etc. but you can also use other pronoun sets, see [here](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language#a-note-about-pronouns).
 
 There is a lot you can do with NPCs...
 
