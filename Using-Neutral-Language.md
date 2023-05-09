@@ -99,6 +99,15 @@ lang.prounouns.xheXhir =  {
 
 The "handleAs" attribute will cause verbs to be conjugated as they would for "it".
 
+### Changing pronouns during play
+
+Because of how QuestJS saves games, you have to use the "changePronouns" function to change the pronouns of an NPC (or indeed any item).
+
+```javascript
+  w.Kyle.changePronouns(lang.pronouns.female)
+```
+
+
 ### Changing the player to first or third person
 
 Traditionally interactive fiction uses the second person ("you"), but literature uses first person ("I") or more commonly third person ("he or "she"). By default Quest 6 follows the standard convention, using the second person, but you can change that in exactly the same way as above.
