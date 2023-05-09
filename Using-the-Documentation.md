@@ -13,7 +13,7 @@ If you are new here, I recommend following the tutorial. At the very least actua
 
 ### Search
 
-There is a search facility, at the far left-top of every page. It defaults to searching this repository, as opposed to the entirety of GitHub, which is what you want. It will then list the number of bits in each section. You want to click on "Wikis" to find pages in the documentation.
+There is a search facility, at the far left-top of every page. It searches the entirety of GitHub, but if you clck the text box some default text will appear, "repo:ThePix/QuestJS ". Keep that there, and type your search term after it, and it will just search this repository. It will then list the number of bits in each section. You want to click on "Wikis" to find pages in the documentation.
 
 ### Sections
 
