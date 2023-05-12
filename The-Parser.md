@@ -2,6 +2,19 @@ This documents the parser - and tells the users what is possible. As a game crea
 
 The parser uses the same basic principle as Quest 5, which is comparing a list of commands with the input text, using regular expressions, but has some big differences.
 
+You can send a string to the parser using `runCmd`. For example:
+
+```JavaScript
+runCmd('north')
+```
+
+This will have exactly the same effect as the player typing NORTH, including echoing the command (unless you turned that off in you game). If you do not want the command echoed, do this instead:
+
+```JavaScript
+parser.parse('north')
+```
+
+
 # Features
 
 ### Supports ALL, ALL BUT, IT
