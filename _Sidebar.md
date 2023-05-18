@@ -216,6 +216,7 @@ See also:
 * [List of settings](https://github.com/ThePix/QuestJS/wiki/List-of-Settings)
 * [Scope](Scope)
 * [The Output Queue](https://github.com/ThePix/QuestJS/wiki/The-Output-Queue)
+* [Security](https://github.com/ThePix/QuestJS/wiki/A-Note-About-Web-Page-Security)
 * [Implementation notes](Implementation-notes) (initialisation order, data structures)
 * [Files](Files)
 * [Code guidelines](https://github.com/ThePix/QuestJS/wiki/Code-guidelines)
