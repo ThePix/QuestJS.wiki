@@ -146,6 +146,8 @@ For a COUNTABLE item, returns the number at the given location. Otherwise return
 
 Use this to move an item. This will ensure items that do not use the "loc" attribute get moved properly, and reactive functions get called.
 
+NOTE: For characters, including the player, use `moveChar` as described [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes).
+
 The options parameter is a dictionary, with attributes: "char", the character doing it; and "item", the item being moved; and optionally "count", how many are being moved.
 
 The "to" and "from" parameters are clearly used to indicate when the item is going to and from. Often these are quite general. For the TAKE command, the "to" is whichever character is doing it, the "from" is wherever the item is originally. To handle this situation, just use the strings "char" and "loc".
