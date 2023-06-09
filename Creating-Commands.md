@@ -4,6 +4,9 @@ First there is finding the specific command that best matches what the player ty
 
 Then there is performing the action for the command, which uses primarily the "script" attribute.
 
+However... before we get to that, it is worth checking to see if the command already exists. If it does, you should either [modify the existing command](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands) or [disable it|https://github.com/ThePix/QuestJS/wiki/More-on-commands#disabling-a-command] and create a new one. If you just want to change the effect of the command, i.e., the `script` attribute, you should modify the existing command. If your changes are more involved than that, disable it and start again.
+
+
 # Command Selection
 
 Let us be honest here, command patterns are not as easy as they are in Quest 5. Part of the problem comes down to limitations of JavaScript, and in particular that it does not support named capture groups (in fact this feature is being introduced, and in ten years will not be a problem, but we are limited to features people have in their browsers right now). It is also difficult to convert a pattern to a regex if there are alternative words (eg "take #object#;get #object#"). That means we need to tell Quest what to do with each bit.
