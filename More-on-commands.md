@@ -187,6 +187,72 @@ findCmd("Attack").matchItems = function() { this.tmp = {score:parser.NO_MATCH} }
 
 ### Other Notes
 
+#### One-word commands
+
+Quest has a number of one-word commands that are actually handled by one command behind the scenes. They all do nothing by default, but give a little message to the player. For the most part they are there because other games have hem, and some players expect them to be understood.
+
+```
+listen
+smell/sniff
+jump
+sing
+dance
+whistle
+pray
+```
+
+You can change the default response by modifying the string in `lang`. This is "no_" with the verb appended. For example:
+
+```javascript
+  lang.no_smell = "{pv:char:can't:true} smell anything here.",
+```
+
+You can have a specific effect occur in a location by giving the location an attribute with the name of the verb.
+
+```javascript
+createRoom("lounge", {
+  desc:'A curious room with an old settee and a tv. There is a tatty rug on the floor.',
+  smell:'There is a faint musty smell, with just a hint of polish.',
+}
+```
+
+You can also give a [region](https://github.com/ThePix/QuestJS/wiki/Handling-regions) an attribute in the same way.
+
+You can have NPCs react to these strange actions. NPC reactions are discussed [here](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions). The important point for us is that you can check the player's "_hasJust" attribute (note the underscore), which will be set to theverb for one turn.
+
+```javascript
+    {
+      name:'after dance',
+      test:function() {
+        return player._hasJust === 'dance'
+      },
+      script:function(params) {
+        msg("Kyle looks at you strangely.") 
+      },
+    },
+```
+
+You can add your own one-word commands - though whether this is easier that creating new commands is debatable.
+
+```javascript
+const cmd = findCmd("OneWord")
+cmd.regexes.push(/^(act)$/)
+lang.no_act = "You do a quick scene from Hamlet because... it seems a good idea?"
+```
+
+If you are adding several, the first line only needs to be done once. You can add synonyms too.
+
+```javascript
+const cmd = findCmd("OneWord")
+cmd.regexes.push(/^(act)$/)
+cmd.regexes.push(/^(perform)$/)
+lang.no_act = "You do a quick scene from Hamlet because... it seems a good idea?"
+lang.oneWordSubsts.perform = 'act'
+```
+
+Now you can add "act" attributes to your locations, and have NPCs react as well.
+
+
 #### Custom parser types
 
 The parser is built around matching commands, and then matching items within the commands. What if you want your command to match something other than items?
