@@ -4,7 +4,9 @@ First there is finding the specific command that best matches what the player ty
 
 Then there is performing the action for the command, which uses primarily the "script" attribute.
 
-However... before we get to that, it is worth checking to see if the command already exists. If it does, you should either [modify the existing command](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands) or [disable it|https://github.com/ThePix/QuestJS/wiki/More-on-commands#disabling-a-command] and create a new one. If you just want to change the effect of the command, i.e., the `script` attribute, you should modify the existing command. If your changes are more involved than that, disable it and start again.
+However... before we get to that, it is worth checking to see if the command already exists. To do that, play your game, and try typing the command. If it says "I don't even know where to begin with that." then the command does not exist yet; anything else and it does.
+
+If it does, you should either [modify the existing command](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands) or [disable it|https://github.com/ThePix/QuestJS/wiki/More-on-commands#disabling-a-command] and create a new one. If you just want to change the effect of the command, i.e., the `script` attribute, you should modify the existing command. If your changes are more involved than that, it is probably better to disable it and start again.
 
 
 # Command Selection
