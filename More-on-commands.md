@@ -159,7 +159,9 @@ This function is automatically added to all your commands, but it is just possib
 
 The function is passed the normalised string as a parameter, but is also passed the text the user types as a second parameter in case you ever want to use that.
 
-It creates a dictionary attribute for the command called "tmp" that will exist only for the this turn. This will hold the results of the matching process.
+Note that rather than returning a value, it sets an attribute on the command itself. This allows the command's script to access the values later.
+
+More specifically, it creates a dictionary attribute for the command called "tmp" that will exist only for the this turn. This will hold the results of the matching process.
 
 * objectTexts - the matched object names from the player input
 * objects - the matched objects (lists of lists ready to be disambiguated)
@@ -174,6 +176,14 @@ If this does give an error, it is only reported if no command is a success, and 
 
 In the first place, this uses the _test function to decide if the regular expressions match. If not, it sets the score to -100 and gives up.
 
+
+#### Disabling a command
+
+You might want to do this to implement your own command. The RPG library does it to disable the generic attack command, so it will not interfere with the various attack commands it has.
+
+```javascript
+findCmd("Attack").matchItems = function() { this.tmp = {score:parser.NO_MATCH} }
+```
 
 ### Other Notes
 
