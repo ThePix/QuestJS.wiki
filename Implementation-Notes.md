@@ -20,6 +20,24 @@ The `io.init` function sets up the user interface. It creates the side panes, ad
 
 The `world.begin` function shows the introductory text, `settings.intro` and runs `setting.setup`, then calls `world.enterRoom` which is the function that is called every time the player enters a room, so calls "afterEnter" and "afterFrstEnter".
 
+# A Turn
+
+A turn is initiated by the player typing something and clicking enter.
+
+The text is passed to the parser, which will attempt to match the text to a command. If it is successful, the command's "script" attribute is run. Details [here](https://github.com/ThePix/QuestJS/wiki/The-Parser). The parser calls `world.endTurn` to kick off the end-of-turn housekeeping.
+
+* Change listeners are handled
+* Game turn and time are incremented*
+* "endTurn" functions in objects are run*
+* "endTurn" functions in modules are run*
+* Change listeners are handled again*
+* The "pause" state for any items is reset*
+* Scope for items is updated by `world.update`*
+* Game state is saved (for UNDO)*
+* The UI is updated
+
+Items marked * occur only if the command returned `world.SUCCESS`.
+
 # Data Structures
 
 This could also be called namespaces; it is kind of the same thing in JavaScript.
