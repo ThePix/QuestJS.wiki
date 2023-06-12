@@ -89,6 +89,19 @@ You can add a noun, and the text processor will attempt to make the plural, if t
 You have {number:player:health:hit point}.
 ```
 
+### decimal
+
+Use this to show a floating point number (i.e., not a whole number), to a specified number of places after the decimal. 
+
+```
+Your armour rating is {decimal:armour:1}
+```
+
+### hex and bin
+
+Use these to show a number in either hexadecimal or binary. Why is that useful? No idea, but it was easy to do...
+
+
 ### money
 
 Use the money directive to display money, using the format set up in settings.js. This can be used with a number (it assume a whole number) or with the name of an object. If an object, the object's selling price is used if held by the player, or the buying price otherwise (see the [MERCH template](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH)), if these are set. If not available, the price of the object is used. And if no price is set you will get an error message. If the object is the player, the player's "money" attribute is used.
