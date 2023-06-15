@@ -73,3 +73,18 @@ You should only use one of "item", "items" and "clones", but it will often be us
   })
 ```
 
+### Order of command actions
+
+You can have as many command actions as you like, so what happens if more than one applies? Very simply, Quest will use the first it finds, and only that one.
+
+This means you need to put them in the file in a suitable order. I would suggest having all command actions in one file, and grouping them by command, and within each command grouping by item.
+
+### Action name
+
+If you do not know the name of a command, you can look it up in lang/lang-en.js. The patterns for all the built-in commands are at the top of the file, like this:
+
+```javascript
+    Examine:/^(?:examine|exam|ex|x|describe) (.+)$/,
+```
+
+The command name is the bit before the colon, in this case "Examine". *You need to get the case right.*
