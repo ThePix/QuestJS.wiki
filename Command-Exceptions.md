@@ -73,6 +73,23 @@ You should only use one of "item", "items" and "clones", but it will often be us
   })
 ```
 
+This example sets a flag on the item in the "script", while the "test" checks the flag is not set. This means it will only happen once.
+
+```javascript
+  new CmdAction({
+    name:'Examine',
+    item:'magic_ring',
+    test:function() { 
+      return !magic_ring.inscriptionSeen
+    },
+    script:function(item, objects, multiple) {
+      msg("You look at the curious ring, and for a moment think there is writing on the inside, but then it is gone. Probably just a trick of the light.")
+      magic_ring.inscriptionSeen = true
+      return world.SUCCESS
+    },
+  })
+```
+
 ### Order of command actions
 
 You can have as many command actions as you like, so what happens if more than one applies? Very simply, Quest will use the first it finds, and only that one.
