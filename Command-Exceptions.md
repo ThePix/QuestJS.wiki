@@ -2,7 +2,10 @@ An approach to modifying commands is to build a list of exceptions. In this meth
 
 For example, one item could be a priceless vase. Dropping the item will break it, and we could handle that with a command action that is applied for the "Drop" command and the vase object.
 
-Whether this is a good way to do it is debatable. My feeling is that you are probably better keeping the breaking of the vase with the vase item. However, this approach could be useful in an editor. Also, it does have other uses that would be difficult to do other ways.
+Whether this is a good way to do it is debatable. My feeling is that you are probably better keeping the breaking of the vase with the vase item. However, this approach could be useful in an editor.
+
+Also, it does have other uses that would be difficult to do other ways. Many of the examples below are for intercepting commands when the player is in limbo; when in that state the player cannot examine anything, and we can use a command action to handle that.
+
 
 ### The command action
 
