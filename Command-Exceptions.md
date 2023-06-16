@@ -105,3 +105,67 @@ If you do not know the name of a command, you can look it up in lang/lang-en.js.
 ```
 
 The command name is the bit before the colon, in this case "Examine". *You need to get the case right.*
+
+### Commands without item
+
+Some commands have no items.
+
+SIT and STAND, for example, are just used on their own. This system works fine; obviously the "item", "items" and "clone" attributes make no sense here.
+
+Some commands have parameters that are not items. The SAY command, for example, captures the text, rather than an item in the `objects` list. To get a command action to work with this, you will need to flag it as "ignoreItems".
+
+Note that in this case `world.ABORT_FAILED` is used to prevent the normal command running as well, rather than to skip other objects.
+
+```javascript
+  new CmdAction({
+    name:'Say',
+    ignoreItems:true,
+    test:function(item, objects) {
+      return player.inLimbo
+    },
+    script:function(objects) {
+      const text = objects[1]
+      msg("You try to say '" + text + "', but no words come out of your mouth.") 
+      return world.ABORT_FAILED 
+    },
+  })
+```
+
+The SAY command also handles SHOUT, YELL, etc. and the first entry in the `objects` list is the verb, which is why `objects[1]`. This brings us to a couple of points to be aware of.
+
+Some one-word commands use a generic command called "OneWord". Currently these are LISTEN, SMELL (and SNIFF), DANCE, SING and PRAY. These would need to be handled like SAY, remembering that you need to check that you have the right one.
+
+```javascript
+  new CmdAction({
+    name:'OneWord',
+    ignoreItems:true,
+    test:function(objects) {
+      return player.inLimbo && objects[0] === 'pray'
+    },
+    script:function(objects) {
+      msg("You pray, wondering if the gods can hear you when you are here.") 
+      return world.ABORT_FAILED 
+    },
+  })
+```
+
+Note that the "test" and "script" functions do not use a item parameter, as that makes no sense in this context.
+
+
+### With Custom Commands
+
+If you have your own commands, you can use command actions with them too. The only issue to be aware of is that if you command uses items, then the primary items must be first in the `objects` list. Usually that is the case any way, and you are good to go.
+
+The "Clean" command is example where that is not the case, as it also captures the verb, in case the author wants to handle "DUST" differently to "RUB". The trick here is to flag the regex as reversed.
+
+```javascript
+  new Cmd('Clean', {
+    regexes:[{regex:/^(clean|rub|dust|polish|shine) (.+)$/, mod:{reverse:true}}],
+    objects:[
+      {scope:parser.isPresent},
+      {special:'text'},
+    ],
+    defmsg:lang.cannot_clean,
+  })
+```
+
