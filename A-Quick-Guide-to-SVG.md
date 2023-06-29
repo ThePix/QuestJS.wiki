@@ -32,3 +32,8 @@ For complex shapes with curves, you need to use the `path` element. This example
          z"/>
 ```
 
+To have the SVG text printed to the console, wich might help debugging issues, do this:
+
+```
+settings.reportAllSvg = true
+```
