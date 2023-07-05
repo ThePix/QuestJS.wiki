@@ -1,4 +1,4 @@
-In this approach to mapping, you create a map in your preferred drawing package, and Quest will display it on the page, with a marker indicating the player position. The player can use the mouse wheel to scroll in and out, and drag to move. The map will re-centre after every command.
+In this approach to mapping, you create a map in your preferred drawing package, and Quest will display it on the page, with a marker indicating the player position. It can be set up so that the user can use the mouse wheel to scroll in and out, and drag to move; the map will re-centre after every command. Alternatively, the user can click on "hot-spots" on the map, and these can be set up to run a function, parse a certain command or move the player.
 
 ![quest-alt-map](https://user-images.githubusercontent.com/9852110/97443927-7e648a00-1923-11eb-9501-43618f039fc7.png)
 
@@ -121,4 +121,43 @@ settings.mapPointsOfInterest = [
 ]
 ```
 
+### Hot-spots
 
+The above gives you a map that can be dragged around and zoomed. The alternative approach is a map with hot-spots the user can click to make something happen.
+
+To do that, set up some map regions, in settings.js. This example creates four hot-spots, illustratng the four different types. The first has "w" and "h", this creates a reactangle with the given width and height. The second with "r" gives a circle with the given radius. The third, with "rx" and "ry", gives an ellipse, whilst the last is a series of points defining a polygon that can be any shape you want.
+
+```javascript
+settings.mapRegions = [
+  {x:500, y:300, w:50, h:30,                      script:function() {log('blue!')}},
+  {x:300, y:300, r:30,             fill:'red',    jump:'wheat_road'},
+  {x:400, y:400, rx:20, ry:50,     fill:'green',  cmd:'get hat'},
+  {pts:'400,500, 480,500 440,560', fill:'yellow', script:function() {log('yellow!')}},
+]
+```
+
+Regions default to blue, but you can set them to any colour with the "fill" attribute. You may want them to be invisible, but setting them to a colour ca be useful when setting up so you can see if there are in the right place.
+
+This brings us to our next setting...
+
+```javascript
+settings.mapRegionOpacity = 0.5
+```
+
+This defines where we can see though the shapes that make up the regions. A value of 1 will be opaque, and value of 0 with make them invisible.
+
+So what can we do with a region?
+
+If a region has a "script" attribute, this function will be run when the user clicks on the hotspot.
+
+Otherwise, if a region has a "jump" attribute, the player will be moved to the location named. This will be as though the player used an exit with the direction "teleport".
+
+Otherwise, if a region has a "cmd" attribute, the given string will be given to the parser exactly as though the user have typed it.
+
+To be able to handle the "jump" option, you might want to change the value of `lang.go_successful`. You can detect if this was a teleport, rather than using a directional exit.
+
+```javascript
+lang.go_successful = "{if:exit:dir:teleport:Teleport!:{nv:char:head:true} {show:dir}.}"
+```
+
+Note that you can add "isActive" attributes to regions just as with points of interest.
