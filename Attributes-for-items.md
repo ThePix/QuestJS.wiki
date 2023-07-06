@@ -250,9 +250,11 @@ By default, items flagged as scenery do not appear in the lists in the side pane
 
 This can be a string or a function, and will be used when an item is looked at.
 
-If this is a function, it can be given an options parameter.
+_Note that locations use "desc" while items use "examine"._
 
-Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if the "examine" attribute is a string. however, you can add it to your own function like this:
+If this is a function, it can be given an _options_ parameter; a dictionary that contains the "char" attribute, who is doing the examining, and "item", the item itself. This is useful for using the text processor; you can just pass the dictionary straight to `msg`.
+
+Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if the "examine" attribute is a string. However, you can add it to your own function like this:
 
 ```javascript
   examine:function() {
@@ -279,15 +281,33 @@ If your "examine" function depends on things being set in the world (such as `pl
 
 What are immutable strings? Simply strings that you do not change during the course of the game. Consider a point in the game where the player has to paint a box blue. One way to handle that would be to change the "examine" property of the item when it is painted. You are now changing the string, rather than using an immutable string. A better way, in my view, would be via a text processor directive. The string does not change, but the output from it does.
 
-There is more on how to handle dynamic descriptions [here](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions), and while it is geared to room descriptions, the same principles apply.
-
 If you are creating a large game, I would suggest you only use immutable string descriptions (and function descriptions), and tell Quest not to save them. This will significantly reduce the size of game files. You can tell quest not to save them, by adding this line to settings.js.
 
 ```JavaScript
 settings.saveLoadExcludedAtts.push("examine")
 ```
 
-Note that Quest will not warn you if change an immutable string!
+Note that Quest will not warn you if you do change an immutable string!
+
+#### Based on state
+
+If the item can be in various states, one approach is to give it a array of descriptions, and have the "examine" string use the text processor to pick one.
+
+Let us suppose a robot that, over the course of the game, starts as a set of parts, is then assembled into a working robot, then turns evil, and finally is destroyed. We will track the progress of the robot in an attribute called "state" which starts from 0 and rises to 3, and put the descriptions in a list called "descs". The "examine" then uses the "select" text directive to pick the right one.
+
+```JavaScript
+createItem("robot" {
+  loc:"lab",
+  state:0,
+  descs:[
+    "A bunch of junk... but perhaps you can make something from it?",
+    "It looks ugly, but it is a working robot.",
+    "The robot's eyes are glowing red - never a good sign.",
+    "A pile of junk that used to be a robot.",
+  ],
+  examine:"{select:robot:descs:state}",
+}
+```
 
 ### `examine_count`
 
