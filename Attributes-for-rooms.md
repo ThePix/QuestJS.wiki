@@ -30,6 +30,10 @@ settings.getDefaultRoomHeading = function(item) { return titleCase(lang.addDefin
 
 This can be a string or a function that returns a string, and will be used when a room is entered.
 
+_Note that locations use "desc" while items use "examine"._
+
+#### As a string
+
 Note that you can use a vertical bar, `|`, to signal a new paragraph.
 
 #### As a function
@@ -53,9 +57,9 @@ If "desc" is a function, it must return the string to be printed rather than pri
   },
 ```
 
-#### As Immutable Strings
+#### Using Immutable Strings
 
-What are immutable strings? Simply strings that you do not change during the course of the game. Consider a point in the game where the player has to blow open a door. One way to handle that would be to change the "desc" property of the room when the explosive goes off. You are now changing the string, rather than using an immutable string. A better way, in my view, would be via a text processor directive. The string does not change, but the output from it does.
+What are immutable strings? Simply strings that you do not change during the course of the game. Consider a point in the game where the player has to blow open a door. One way to handle that would be to change the "desc" property of the room when the explosive goes off. You are now changing the string, rather than using an immutable string. A better way, in my view, would be via a text processor directive (or a function). The string does not change, but the output from it does.
 
 There is more on how to handle dynamic room descriptions [here](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions).
 
@@ -68,6 +72,23 @@ settings.saveLoadExcludedAtts.push("desc")
 Note that Quest will not warn you if change an immutable string!
 
 
+#### Based on state
+
+If the item can be in various states, one approach is to give it a array of descriptions, and have the "examine" string use the text processor to pick one.
+
+Let us suppose a laboratory. We will track the state of the laboratory in an attribute called "state" which starts from 0 and rises to 2, and put the descriptions in a list called "descs". The "desc" then uses the "select" text directive to pick the right one.
+
+```JavaScript
+createRoom("laboratory" {
+  state:0,
+  descs:[
+    "A deserted laboratory; nothing happening here.",
+    "A laboratory; you see retorts and flasks and spiral tubing, with brightly coloured liquids in them.",
+    "The remains of a laborary, bit os shattered glass everywhere.",
+  ],
+  desc:"{select:laboratory:descs:state}",
+}
+```
 ### darkDesc
 
 An alternative description used when the location is dark. Works just like "desc".
