@@ -141,14 +141,14 @@ You can also give an NPC a custom "selectSkill" attribute. This should return th
 
 ### Looting the Dead
 
-An important part of any RPG seems to be looting the dead. The RPG library adds a SEARCH command to handle that. If the NPC is alive and awake, the `lang.searchAlive` response is given and the command fails. If the NPC has a "search" attribute, the command will use that, otherwise, if there is default action is set in `settings.defaultSearch` it will use that, otherwise it will just report that nothing is found. Repeatedly searching the same NPC will just give a message saying nothing more is found.
+An important part of any RPG seems to be looting the dead. The RPG library adds a SEARCH command to handle that. If the NPC is alive and awake, the `lang.searchAlive` response is given and the command fails. If the NPC has a "searchWhenDead" attribute, the command will use that, otherwise, if there is default action is set in `settings.defaultSearch` it will use that, otherwise it will just report that nothing is found. Repeatedly searching the same NPC will just give a message saying nothing more is found.
 
-There are, therefore, two approaches you can take to handling searching, and you can use both in the same game. You can set `settings.defaultSearch` function to handle it across all your NPCs, and you can also override the "search" function attribute on a specific NPC.
+There are, therefore, two approaches you can take to handling searching, and you can use both in the same game. You can set `settings.defaultSearch` function to handle it across all your NPCs, and you can also override the "searchWhenDead" function attribute on a specific NPC.
 
 You could set up the "search" attribute like this. This simple example just adds 9 to the player's money, and then tells the player.
 
 ```javascript
-  search:function(options) {
+  searchWhenDead:function(options) {
     player.money += 9
     msg("You find 9 gold coins on the body.")
   },
@@ -157,7 +157,7 @@ You could set up the "search" attribute like this. This simple example just adds
 This version allows for NPCs to search bodies too.
 
 ```javascript
-  search:function(options) {
+  searchWhenDead:function(options) {
     options.char.money += 9
     msg("{nv:char:find:true} 9 gold coins on the body.", options)
   },
