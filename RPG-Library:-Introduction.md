@@ -9,7 +9,7 @@ RPGs are complex, and even with this starting point there will be a lot of work.
 ### Including in your game
 
 Due to its size, the RPG module is split across several files, and it is convenient to keep it separate to the rest. It is therefore in its own folder. 
-This works a little differently to the other optional library files; you need to tell Quest the file, and then the files in there.
+This works a little differently to the other optional library files; you need to tell Quest the folder, and then the files in there.
 
 ```JavaScript
 settings.customLibraries.push({
@@ -39,9 +39,9 @@ If you are using a different language, you will need to include your own languag
 
 [_Skills and spells_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells) Special skills for warriors are handled much like spells, and there is a lot of scope!
 
-[_Limiting Magic_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Limiting-Magic) adding power points/mana, Vancian magic, cooldown, etc.
+[_Limiting Magic_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Limiting-Magic) Adding power points/mana, Vancian magic, cooldown, etc.
 
-[_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects) Spells can put special conditions - _effects_ - of a character or item.
+[_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects) Spells can put special conditions - _effects_ - on a character or item.
 
 [_Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object) Combat is handled by creating an Attack object, which gets processed by various stake-holders before being applied to the target. It all happens in the background, but an idea of how that works is useful.
 
