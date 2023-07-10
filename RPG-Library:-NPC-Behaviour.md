@@ -26,7 +26,11 @@ w.orc.agenda = [
 By default an NPC will stop attacking once the player moves to another room (but will attack again if the player returns). You can set the NPC to give chase by setting its "pursueToAttack" attribute. This can be set to any function, but the easiest way is to use the built-in one, which will give chase as long as there is an exit the NPC can take to the player's current location.
 
 ```javascript
-w.orc.pursueToAttack = rpg.pursueToAttack
+createItem("orc", RPG_NPC(false), {
+  loc:"practice_room",
+  ex:"A large green humanoid; hairless and dressed in leather.",
+  pursueToAttack:rpg.pursueToAttack,
+  // etc.
 ```
 
 You can set this on the NPC at character creation too.
@@ -53,7 +57,7 @@ The player will be unable to use the exit while the NPC is in place; instead the
 Use "unsetGuard" to stop the NPC guarding the exit.
 
 ```javascript
-w.orc.setGuard()
+w.orc.unsetGuard()
 ```
 
 Note that both the room and the NPC must exist before you call "setGuard". I suggest creating the room first, then the guards, then calling this function.
