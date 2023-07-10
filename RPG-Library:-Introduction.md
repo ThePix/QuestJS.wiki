@@ -23,7 +23,7 @@ If you are using a different language, you will need to include your own languag
 
 ### Contents
 
-[_NPCs and Monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters) Use RPG_PLAYER and RPG_NPC for the player and NPCs (that includes any monsters), rather than the usual templates.
+[_The Player, NPCs and Monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters) Use RPG_PLAYER and RPG_NPC for the player and NPCs (that includes any monsters), rather than the usual templates.
 
 [_Items_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items) Use the WEAPON or SHIELD template. For armour, just use the WEARABLE template. You can also create amulets, scrolls, potions and spellbooks.
 
