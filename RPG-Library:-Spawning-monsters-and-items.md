@@ -42,9 +42,7 @@ createItem("zombie_prototype", RPG_CORPOREAL_UNDEAD(), {
     {name:'doctor', ex:"A slow-moving corpse in a lab coat."},
   ],
   mutate:function(options) {
-    log(options)
     if (options.zone === 'hospital' && random.chance(50)) {
-      log('here')
       const data = random.fromArray(this.hospitalExs)
       this.ex = processText(data.ex)
       this.setAlias('zombie ' + data.name)
