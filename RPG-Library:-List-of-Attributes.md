@@ -52,8 +52,7 @@ getEquippedShield|all|function|Returns the currently equipped shield, or `null` 
 isHostile|npc|function|Returns whether the NPC is currently hostile. The default function just returns `true`, so all NPCs are hostile all of the time.
 getArmour|all|function|Returns the value of the "armour" attribute by default, but RPG_PLAYER does it by totally armour worn and dividing by 10. Generally you will not want to set this, but you might need to use it.
 pursueToAttack|npc|function|If set, an attacking NPC will potentially chase the player to adjacent locations to continue the fight (you can set it to `rpg.pursueToAttack` to do that).
-unillusion|all|function|
+unillusion|all|function|Runs when a spell or whatever dispels illusions
 afterAttack|all|function|Runs after this NPC is the target of an attack; sent the attack object.
 afterDeath|npc|function|Runs after this NPC dies; sent the attack object.
-
 maxNumberOfRings|char|number|Maximum number of rings this character can wear.
