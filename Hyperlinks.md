@@ -7,7 +7,7 @@ This will arguably make your game similar to a Twine or Squiffy game, but in thi
 You can give items links just be including an optional library.
 
 ```
-settings.libraries.push('item_links')
+settings.libraries.push('item-links')
 ```
 
 With this is place, the player can click on an object, then select a verb to apply to it.
