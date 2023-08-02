@@ -147,6 +147,24 @@ You can use this to temporarily subvert the parser. The command string sent to `
 
 Once it has been used the function is automatically discarded and normal service resumes. You can force that to happen by calling `parser.overrideWith()` (i.e., with no parameters). This may be useful if the player does a mouse click instead of text input, and you need to clear it ready for the next command.
 
+It is often a good idea to change the cursor so the player knows the usual commands are not applicable. This can be done by just adding a cursor after the function. This example adds text to make clear what is expected (and uses the text processor to make it blue).
+
+```javascript
+    msg("The computer asks for a password.")
+    parser.overrideWith(function(s) {
+      msg("You entered: " + s)
+    }, "{colour:blue:[Enter password] >}")
+```
+
+You can add a further parameter for the text that is echoed back to make clear this is not a command, but without the text. Note you cannot use the text processor here.
+
+```javascript
+    msg("The computer asks for a password.")
+    parser.overrideWith(function(s) {
+      msg("You entered: " + s)
+    }, "{colour:blue:[Enter password] #}", "#")
+```
+
 
 ### parser.currentCommand
 
