@@ -1,18 +1,6 @@
-This documents the parser - and tells the users what is possible. As a game creator you would probably not need to touch the parser at all, but there may be times you wonder what is going on.
+This documents the parser - and tells the users what is possible. As a game creator you would probably not need to touch the parser at all, but there may be times when you wonder what is going on.
 
 The parser uses the same basic principle as Quest 5, which is comparing a list of commands with the input text, using regular expressions, but has some big differences.
-
-You can send a string to the parser using `runCmd`. For example:
-
-```JavaScript
-runCmd('north')
-```
-
-This will have exactly the same effect as the player typing NORTH, including echoing the command (unless you turned that off in you game). If you do not want the command echoed, do this instead:
-
-```JavaScript
-parser.parse('north')
-```
 
 
 # Features
@@ -35,7 +23,7 @@ It will remember separately for "it", "he", "she" and "they".
 
 Note that this does mean the parser could be letting through objects that are no longer present, so game authors should check if items are present.
 
-The ALL option excludes scenery items.
+The ALL option excludes scenery items and NPCs.
 
 ### Concatenated commands
 
@@ -47,7 +35,7 @@ Users can string commands together using full stops and "then".
 
 You can use the arrow keys on the number pad (with number lock on) as a short hand for the compass direction, `-` and `+` for UP and DOWN (this feels right, as the `-` is above the `+`), `/` and `*` for IN and OUT. You can also `5` for LOOK or the dot for WAIT.
 
-In "dev" mode, the `0` can be used for TEST, or with Alt and Ctrl for WT A and WT C respectively.
+In "dev" mode, the `0` can be used for TEST, or with Alt and Ctrl for WT A and WT C (walk-throughs) respectively.
 
 ### Context sensitive
 
@@ -84,7 +72,7 @@ If you are wondering about the parser's decisions, type PARSER during play to tu
 
 ### Access the command
 
-You can use `parser.currentCommand` to access information about the current command, either in your own commands or in the console. The "cmd" attribute is the command that goes matched and "string" is what the user actually typed. The "all" attribute will be true if ALL was used, while the "objects"  array will list matched items.
+You can use `parser.currentCommand` to access information about the current command, either in your own commands or in the console. The "cmd" attribute (i.e., `parser.currentCommand.cmd`) is the command that was matched and "string" is what the user actually typed. The "all" attribute will be true if ALL was used, while the "objects" array will list matched items.
 
 
 # Under The Hood
@@ -112,7 +100,7 @@ Once that is done, it calls `parser.execute`. That in turn saves any items for u
 The parser itself, then, is not that complicated, the trick part happens in the "matchItems" function of the command.
 
 
-### The commands' "matchItems" function
+# The "matchItems" function in commands
 
 This function is automatically added to all your commands, but it is just possible you will want to write your own, so we will go though what it does.
 
@@ -136,9 +124,21 @@ In the first place, this uses the _test function to decide if the regular expres
 
 # Other Parser Functions
 
-### parser.parse(string)
+### Accessing directly
 
-This is the main function. Hand it a string containing a command, and it will try to parse it and execute the command. This is used by both text input and commands from clicking the side pane.
+You can send a string to the parser using `runCmd`. For example:
+
+```JavaScript
+runCmd('north')
+```
+
+This will have exactly the same effect as the player typing NORTH, including echoing the command (unless you turned that off in you game). If you do not want the command echoed, do this instead:
+
+```JavaScript
+parser.parse('north')
+```
+
+This is also used by both text input and commands from clicking the side pane.
 
 
 ### parser.overrideWith(function)
@@ -147,7 +147,7 @@ You can use this to temporarily subvert the parser. The command string sent to `
 
 Once it has been used the function is automatically discarded and normal service resumes. You can force that to happen by calling `parser.overrideWith()` (i.e., with no parameters). This may be useful if the player does a mouse click instead of text input, and you need to clear it ready for the next command.
 
-It is often a good idea to change the cursor so the player knows the usual commands are not applicable. This can be done by just adding a cursor after the function. This example adds text to make clear what is expected (and uses the text processor to make it blue).
+It is often a good idea to change the cursor so the player knows the usual commands are not applicable. This can be done by just adding a string after the function. This example adds text to make clear what is expected (and uses the text processor to make it blue).
 
 ```javascript
     msg("The computer asks for a password.")
@@ -183,7 +183,7 @@ score|number|The score evaluated by the parser when deciding hood good the match
 
 What object does "it" "her" etc. currently point to?
 
-If you have an object transform in to another, yoiu may want to set this so "it" continues to point to the new object.
+If you have an object transform in to another, you may want to set this so "it" continues to point to the new object.
 
 
 ### parser.keepTogether
