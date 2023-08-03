@@ -121,8 +121,8 @@ afterUnlock|Item|
 afterSwitchOn|Item|
 afterSwitchOff|Item|
 afterCarry|Item|exit
-testPurchase|item|
-testSell|item|
+afterPurchase|item|
+afterSell|item|
 afterFill|Item|fluid, source
 afterEmpty|Item|fluid, sink
 afterPostureOn|Furniture|posture
