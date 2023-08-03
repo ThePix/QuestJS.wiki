@@ -265,6 +265,15 @@ This is a messy room.{ifHere:puddle: There is a puddle of water on the floor.}
 
 The Quest 5 format is also supported for "here".
 
+### ifAt, ifNotAt
+
+Again similar, they depend on whether the named object is the current location.
+
+```
+a curious green stone.{ifAt:ritual_room: It is glowing!}
+```
+
+
 
 # Multiple text options
 
