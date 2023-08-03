@@ -108,6 +108,7 @@ There are a similar set of function attributes that get called (if they exist) a
 
 Function|On|Extra options
 ---|---|--
+afterExamine|Item|
 afterMove|Item|toLoc, fromLoc, end
 afterDropIn|Location or container|item
 afterTakeOut|Location or container|item
