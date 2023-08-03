@@ -313,19 +313,44 @@ For more control, give your exit a "msgNPC" attribute. This should be a function
 As an aside, you can also use the "movingMsg" function attribute on an NPC to handle this.
 
 
+### Hidden, locked and lit
+
+These are three things that we might expect to change during the game so all are handled the same way.
+
+The issue here is that the exit is not saved, so we need to be setting an attribute on the room instead, but this is all handled behind the scenes.
+
+#### `isHidden()`, `isLocked()`, `isLit()`
+
+These are built-in functions, but you may want to override it to do your own thing. If they return `true`, the exit will be hidden, locked or illuminated.
+
+#### `setHidden(state)`, `setLocked(state)`, `setLit(state)`
+
+These are built-in functions, they will only work if you are using the built-in versions of the previous functions. Pass `true` and the exit will be hidden, locked or illuminated; pass `false` and it will not.
+
+#### Attributes on the location
+
+For each state, there is a pair of functions and a set of attributes on the location itself. For locked, these are `isExitLocked(dir)`, `setExitLocked(dir, state)` and `exit_east_locked` etc.
+
+#### Additional states
+
+You can add your own state simply by adding it to EXIT_STATES.
+
+```javascript
+settings.exit_states.push('Cursed')
+```
+
+
+
 ### Other attributes on the Exit
 
 #### `door` and `doorName`
 
 Used by the `useWithDoor` function.
 
-#### `isHidden()`
 
-This is a built-in function, but you may want to override it to do your own thing. If it returns `true`, the player will be unable to see or use this exit.
+#### `lockedmsg`
 
-#### `isLocked()` and `lockedmsg`
-
-`isLocked()` is a built-in function, but you may want to override it to do your own thing. If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
+If `isLocked()` returns `true`, the player will be unable to use this exit, getting a message instead, a default message that it is locked, or `lockedmsg` if that is set.
 
 #### `scenery`
 
@@ -344,7 +369,7 @@ Sometimes you want an exit to be two (or more?) directions, for example, a stair
   }),
 ```
 
-Behind the scenes, Quest will create the extra directiuon for you during the initialisation process.
+Behind the scenes, Quest will create the extra direction for you during the initialisation process.
 
 The added direction will be flagged as scenery. This means that it will not appear on the compass rose (if it did, the user might conclude they were two different exits). In the example above, the user can type WEST or UP, but only W will be on the compass rose.
 
@@ -359,39 +384,7 @@ If your exit is illuminated sometimes, but not all the time, you should use a cu
 
 ### Exit attributes on the location
 
-If an attribute can change during play, it should be on the _location_, rather than the exit. There are two built-in.
-
-#### exit_locked_[dir]
-
-Set to `true` to have the exit in that direction locked.
-
-```javascript
-createRoom("practice_room", {
-  desc:'A large room with straw scattered across the floor. The only exit is west',
-  west:new Exit('great_hall'),
-  south:new Exit('cupboard'),
-  exit_locked_south:true,
-})
-```
-
-You can add a custom locked message like this:
-
-```javascript
-createRoom("practice_room", {
-  desc:'A large room with straw scattered across the floor. The only exit is west',
-  west:new Exit('great_hall'),
-  south:new Exit('cupboard', {
-    lockedmsg:"It seems to be locked."
-  }),
-  exit_locked_south:true,
-})
-```
-
-
-#### exit_hidden_[dir]
-
-Use to set an exit to be hidden. Works just like exit_locked_[dir].
-
+If an attribute can change during play, it should be on the _location_, rather than the exit. There are three built-in, discussed earlier, for locking, hiding and lighting up exits.
 
 #### hasExit(dir, options)
 
@@ -410,29 +403,11 @@ Will get the exit on this room that goes to the given destination, or `null` oth
 Gets a random exit, or `null` if none are found. Can be passed options as for hasExit.
 
 
-
-
 ### Exit utility functions
 
 #### `getExitObject()`
 
 Gets the object from `lang.exit_list` for this direction. This can be useful because there is quite a bit of data attached to it.
-
-#### `isLocked()`
-
-Returns `true` if the exit is locked. Behind the scenes, locked and hidden use attributes on the room (`'exit_locked_' + dir` and `'exit_hidden_' + dir`) to ensure the state is saved, and this function is a convenient way to access that.
-
-#### `setLock(locked)`
-
-Locks or unlocks the exit - see `isLocked`.
-
-#### `isHidden()`
-
-Returns `true` if hidden - see `isLocked`.
-
-#### `setHide(hidden)`
-
-Hides or unhides the exit - see `isLocked`.
 
 #### `nice()`
 
