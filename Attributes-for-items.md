@@ -254,18 +254,27 @@ _Note that locations use "desc" while items use "examine"._
 
 If this is a function, it can be given an _options_ parameter; a dictionary that contains the "char" attribute, who is doing the examining, and "item", the item itself. This is useful for using the text processor; you can just pass the dictionary straight to `msg`.
 
-Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description - but only if the "examine" attribute is a string. However, you can add it to your own function like this:
+Some templates (such as ROPE) use `examineAddendum()` to automatically append the state of the rope to the description. However, this means you need to set up your examine attribute to allow for that. If the "examine" attribute is a string, Quest an handle automatically. If it is a function you can either have the function return a string instead of printing it itself, or use the "add" attribute of the options parameter.
 
 ```javascript
+  examine:"The rope is about 40' long.",
+
   examine:function() {
-    msg("The rope is about 40' long." + this.examineAddendum())
+    return "The rope is about 40' long."
+  },
+
+  examine:function(options) {
+    msg("The rope is about 40' long." + options.add)
   },
 ```
 
-Note that in "dev" mode, Quest will check the "examine" attribute of all items to verify they exist and to some degree work. This means that if you have anything triggered when an item is examined, it will happen too soon. The work-around is to check the world has been created. This code will show a conversation topic when the rotten carrot is examined, and illustrates how you can prevent that happening too soon by checking `world.isCreated`.
+Note that in "dev" mode, Quest will check the "examine" attribute of all items to verify they exist and to some degree work. This means that if you have anything triggered when an item is examined, it will happen too soon. The solution is instead to use "afterExamine". This code will show a conversation topic when the rotten carrot is examined, and illustrates how you can prevent that happening too soon by checking `world.isCreated`.
 
 ```
-      if (world.isCreated) w.Lara_bad_carrot.show()
+  examine:"A carrot that looks to be rotten.",
+  afterExamine:function() {
+    w.Lara_bad_carrot.show()
+  }
 ```
 
 If your "examine" function depends on things being set in the world (such as `player` or `currentLocation`), it may be best to have it do nothing during the testing.
@@ -308,6 +317,10 @@ createItem("robot" {
   examine:"{select:robot:descs:state}",
 }
 ```
+
+### `examineAddendum`
+
+This is a function that should return a string that will be added to the description. It is designed to be used by templates to add the current state of the item. For example, the ROPE template uses this to add the state of the rope (what it is tied to) to its description.
 
 ### `examine_count`
 
