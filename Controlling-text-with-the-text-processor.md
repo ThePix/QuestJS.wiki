@@ -1,6 +1,15 @@
 These directives change the content of the text depending on the state of the game world. Probably the most important use is to make descriptions dynamic. The dog might be yapping one time, or chasing his tail another time or sniffing the strange object. The warning light might be yellow or red or off. There might be a hole in the wall after the explosion.
 
-Most of them will take the name of an object as a parameter, but you can also use "player", "currentLocation" or "settings" to represent the player object, the current location or the settings object (as you might have guessed), whatever their actual names. Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
+Most of them will take the name of an object as a parameter, but you can also use these keywords:
+
+keyword|shortcut|comment
+---|---|---
+player|?|
+currentLocation|@|
+settings||The values you set in the settings.js file
+params|*|The dictionary of values passed to the text processor
+
+Using parameters is discussed more [elsewhere](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor).
 
 The directives are divided up into how many texts are included in the directive itself. For example, the `if` directive has two, one for when the condition is true, one for when if is false (though the latter is optional). Thus we have directives with no text, with either/or texts or multiple texts.
 
