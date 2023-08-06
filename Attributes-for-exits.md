@@ -134,12 +134,12 @@ createRoom("up_tree", {
 createItem('tree_item', {
   alias:'tree',
   loc:'garden',
-  examine:'A fine old house.',
+  examine:'An old oak tree.',
 })
 createItem('tree_item_up', {
   alias:'tree',
   loc:'up_tree',
-  examine:'A fine old house.',
+  examine:'An old oak tree that feels rather steady when you are up in its branches.',
 })
 ```
 
@@ -192,7 +192,7 @@ Consider:
 
 In this example,  the "name" attribute will get set to "kitchen" (the string), the "dir" to "east" and the "origin" to `w.lounge` (the object).
 
-NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do that before your exits are created.
+NOTE: If you are doing something fancy that involves creating rooms and exits in `settings.setup`, you will need to set "dir" and "origin" for them yourself. Quest sets them during initialisation, and will do that before your fancy exits are created.
 
 
 ### Using Exits
@@ -245,7 +245,7 @@ Here are two examples. The first checks a couple of situations where the exit ca
   }}),
 ```
 
-The `util.defaultSimpleExitUse` function expects the exit as the second parameter, but you can fool into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of another attribute. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it creates a disposable exit on the fly, using the original exit via `this`.
+The `util.defaultSimpleExitUse` function expects the exit as the second parameter, but you can fool it into using something else. This is useful if you want the exit to take the character to different places. This example sets `dest` depending on the value of another attribute. Then, rather than pass the exit to `util.defaultSimpleExitUse`, it creates a disposable exit on the fly, using the original exit via `this`.
 
 ```javascript
   east:new Exit("_", {simpleUse:function(char) {
@@ -340,13 +340,11 @@ settings.exit_states.push('Cursed')
 ```
 
 
-
 ### Other attributes on the Exit
 
 #### `door` and `doorName`
 
 Used by the `useWithDoor` function.
-
 
 #### `lockedmsg`
 
@@ -379,7 +377,7 @@ Note that this can confuse the node-map!
 
 If set to true, this exit will be useable, will be listed and will appear on the compass rose even when the location is dark. This can be useful to ensure the player is not trapped in a dark location with no way back!
 
-If your exit is illuminated sometimes, but not all the time, you should use a custom "isHidden" function as this value will not get saved.
+If your exit is illuminated sometimes, but not all the time, you should use a custom "isLit" function as this value will not get saved.
 
 
 ### Exit attributes on the location
