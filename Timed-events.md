@@ -1,4 +1,6 @@
-Timer events happen at a certain time in the _real_ world, as opposed to the game world. You should think carefully about whether they are a good idea. A useful discussion can be found [here](https://intfiction.org/t/in-which-one-of-the-systems-can-events-happen-by-themselves/47095/17).
+Timer events happen at a certain time in the _real_ world, as opposed to the game world. You should think carefully about whether they are a good idea. A useful discussion can be found off-site [here](https://intfiction.org/t/in-which-one-of-the-systems-can-events-happen-by-themselves/47095/17).
+
+If you want to handle events and time passing in the game world instead, you want [this page](https://github.com/ThePix/QuestJS/wiki/Handling-events-(and-turnscripts)).
 
 The system in Quest 6 maintains a ticker that fires every second. Events can be registered to fire at a specific second.
 
