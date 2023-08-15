@@ -98,6 +98,10 @@ You can use the "tone" and "toneNot" text processor commands to modify output.
 
 > 'You say{tone:hostile:, angrily}.'
 
+You can add an "afterChangeTone" function attribute to settings; this will be called whenever the tone is changed and could be used to update the UI.
+
+There is a real danger that the user will forget about setting the tone, and will only remember when the player address an NPC in the wrong one, so you need to think carefully about whether this is a good idea.
+
 #### See also
 
 You might like to look at [this page](http://www.tads.org/t3doc/doc/techman/convbkg.htm); although from the TADS documentation, it is platform neutral, and gives another perspective. Another interesting page [here](https://emshort.blog/how-to-play/writing-if/my-articles/conversation/).
