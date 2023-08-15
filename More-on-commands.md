@@ -196,13 +196,11 @@ Then (in code.js, perhaps), add a new attribute to `parser.specialText`. This ha
 
 The "exec" function should return whatever is to be added to the list of matched items. In the example, it is the text, but you could look up a value in a dictionary and return that. If this returns `false`, nothing gets added to the list of items.
 
-This example is from the built-in liquids system.
-
 ```javascript
 parser.specialText.adverb = {
   error:function(text) {
-    if (settings.fluids.includes(text)) return false
-    return processText(lang.not_a_fluid_here, {text:text})
+    if (settings.adverbs.includes(text)) return false
+    return processText("Hmm, I was expecting an adverb, and I got {show:text}. Not one I know.", {text:text})
   },
   exec:function(text) {
     return text
