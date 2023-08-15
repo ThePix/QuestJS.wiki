@@ -26,6 +26,23 @@ Using SAY is perhaps the most flexible. Effectively the player character is broa
 
 An important design decision is whether a conversation will irrevocably change the world. In a sense this is general issue for a game, but it seems more significant here. Suppose we have a dynamic conversation system, with the user choosing from a menu. Perhaps one choice is to accuse the NPC of murder. Does that change how the NPC regards the player, and shut off other options? If this is a gam about relationships, it would perhaps be best to have this cause the NPC not to like the player, preventing the opportunity for love later in the game. If this is a murder mystery, with a specific goal, you would probably not want a wrong accusation to make that goal unachievable.
 
+#### Stating what the player says
+
+A fairly trivial decision is whether the response text will include the words of the player, but it is a decision I suggest is made consciously and early on to ensure you are consistent across the game.
+
+Compare these two. In the first, the words the player speaks are omitted; they are implicit in the command.
+
+> \> ASK KYLE ABOUT THE GARDEN
+> 'The garden is doing good,' Kyle says after a moments thought, 'but we could do with some rain.'
+
+> \> ASK KYLE ABOUT THE GARDEN
+> 'How is the garden doing these days, you ask Kyle.
+> 'Good,' he says after a moments thought, 'but we could do with some rain.'
+
+An advantage of the latter is it ensures the user knows what the author understands the question to be. The user may have wanted to know where the garden is, but was limited by nature of the parser. In both cases the game responds to the wrong question, but the second version makes clear what that question was.
+
+Personally, I prefer the latter; I like the output text to form a coherent narrative if the input text is ignored. If the player types W, I want to see text that says the player has gone west, not just a description of the room that way, but that is just me!
+
 #### "onPhoneTo" attribute
 
 Note that you can allow the player to talk to one NPC who is not present by setting her "onPhoneTo" attribute to the name of the NPC. This is useful for phone conversations, etc.
@@ -47,6 +64,39 @@ Conversely, if you are using ASK/TELL ABOUT, but not TALK TO, update NO_TALK_TO.
 settings.noAskTell = false
 settings.noTalkTo = "Use ASK/TELL <character> ABOUT/TO <subject> to talk to people."
 ```
+
+#### Mood and attitude
+
+Though Quest offers no built in support you should consider whether you want to track the mood of the character and his attitude to the player. Doing so will give a more alive character, and give the impression that what the player says and does is having an impact.
+
+This ties into an earlier point. If the character gets annoyed with the player, will he refuse to reveal a vital clue or help in a vital way, making that game unwinnable?
+
+Bear in mind that mood and attitude can magnify the amount of typing considerably; now you need a response if the character is: sad and like the player; angry and mistrusts the player; happy and in love with the player; and numerous other combinations too. To some degree you can combine some of these but working out which can be combined brings its own complications.
+
+NPCs are complicated.
+
+#### Tone
+
+You could also allow the user to control the player's mood or the tone of her voice.
+
+> \>MOOD HAPPY
+> \>TONE CORDIAL
+
+By default this is turned off. You need to tell Quest what tones you want to include in your game. Here we allow the player to pick between three different tones. You should also set a default in the player object (eg `tone:'indifferent').
+
+```javascript
+settings.tones=['hostile', 'cordial', 'indifferent']
+```
+
+You can allow alternatives and abbreviations by including them in an array. Note that the tone will be identified by the first member of the array. In this version typing TONE C or TYPE POLITE will both set the tone to "cordial".
+
+```javascript
+settings.tones=['hostile', ['cordial', 'c', 'polite'], 'indifferent']
+```
+
+You can use the "tone" and "toneNot" text processor commands to modify output.
+
+> 'You say{tone:hostile:, angrily}.'
 
 #### See also
 
