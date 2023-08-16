@@ -1,4 +1,4 @@
-There are a lot of options available to you when you create a command - so many that it may be over-whelming at first. This page presents some of the more obscure points.
+There are a lot of options available to you when you create a command - so many that it may be over-whelming at first. This page presents some of the more obscure points, but first a list of what can be found on other pages.
 
 * To learn more about command matching, see [here](https://github.com/ThePix/QuestJS/wiki/Command-Matching).
 * To learn about adding exceptions to commands and intercepting them, see [here](https://github.com/ThePix/QuestJS/wiki/Command-Actions).
@@ -169,11 +169,11 @@ lang.oneWordSubsts.perform = 'act'
 Now you can add "act" attributes to your locations, and have NPCs react as well.
 
 
-### Custom parser types
+### Custom parser types - match text rather than items
 
-The parser is built around matching commands, and then matching items within the commands. What if you want your command to match something other than items?
+The parser is built around matching commands, and then matching items within the commands. What if you want your command to match something other than items? For example, FILL GOBLET WITH WINE. FILL and WITH are fine, they are part of the command matching. The GOBLET is an item. But what about WINE?
 
-Every command has an "objects" attribute; an array of dictionaries. Usually this tells Quest about what sort of objects to expect - hence the name. However, you can also use it to tell Quest to expect something else altogether, using the "special" attribute.
+Every command has an "objects" attribute; an array or dictionary of dictionaries. Usually this tells Quest about what sort of objects to expect - hence the name. However, you can also use it to tell Quest to expect something else altogether, using the "special" attribute.
 
 This example is taken from the SAY command. It says the first bit will be text (the verb; SAY, SHOUT, etc.), and the second bit is also text, what is being said.
 
@@ -207,6 +207,37 @@ parser.specialText.adverb = {
   },
 }
 ```
+
+A slightly more involved example; this allows synonyms. The TONE command allows the user to set how the player talks to people. We want TONE CORDIAL, TONE POLITE and TONE C to all do the same thing, while TONE HOSTILE does not! In settings, we again have an array, but synonyms are grouped in an array within that.
+
+```javascript
+settings.tones=['hostile', ['cordial', 'polite', 'c']]
+```
+
+The functions are then a bit more complicated, as they have to check the contained arrays too.
+
+```javascript
+parser.specialText.tone = {
+  error:function(text) {
+    if (settings.tones.length === 0) return lang.tones_not_implemented
+    if (settings.tones.includes(text)) return false
+    for (const el of settings.tones) {
+      if (Array.isArray(el) && el.includes(text)) return false
+    }
+    return processText(lang.not_a_tone, {text:text})
+  },
+  exec:function(text) {
+    if (settings.tones.includes(text)) return text
+    for (const el of settings.tones) {
+      if (Array.isArray(el) && el.includes(text)) return el[0]
+    }
+    return "ERROR (should never happen)!"
+  },
+}
+```
+
+Note that the "exec" function returns the first member of the array, so either "hostile" or "cordial".
+
 
 ### `verbify`
 
