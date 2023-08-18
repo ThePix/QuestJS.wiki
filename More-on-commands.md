@@ -8,6 +8,7 @@ There are a lot of options available to you when you create a command - so many 
 * If you have no text input for your game, you will still be using commands via the side panes or hyperlinks. More on that [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line).
 * There is a full description of the process of creating a complex command [here](https://github.com/ThePix/QuestJS/wiki/Example-of-creating-a-new-command).
 * A shortcut for creating simple commands is [here](https://github.com/ThePix/QuestJS/wiki/Quick-Commands)
+* To match things other than items, see [custom parser types](https://github.com/ThePix/QuestJS/wiki/Custom-parser-types).
 
 ### The PARSER command
 
@@ -168,75 +169,6 @@ lang.oneWordSubsts.perform = 'act'
 
 Now you can add "act" attributes to your locations, and have NPCs react as well.
 
-
-### Custom parser types - match text rather than items
-
-The parser is built around matching commands, and then matching items within the commands. What if you want your command to match something other than items? For example, FILL GOBLET WITH WINE. FILL and WITH are fine, they are part of the command matching. The GOBLET is an item. But what about WINE?
-
-Every command has an "objects" attribute; an array or dictionary of dictionaries. Usually this tells Quest about what sort of objects to expect - hence the name. However, you can also use it to tell Quest to expect something else altogether, using the "special" attribute.
-
-This example is taken from the SAY command. It says the first bit will be text (the verb; SAY, SHOUT, etc.), and the second bit is also text, what is being said.
-
-```javascript
-    objects:[
-      {special:'text'},
-      {special:'text'},
-    ]
-```
-
-You can add your own types. Let us say you want to add adverbs. This is not necessarily the best way to do it and it is debatable if it is a good idea at all, but it does illustrate the technique.
-
-First we will add some adverbs using an attribute on settings:
-
-```javascript
-settings.adverbs = ['quickly', 'carefully', 'slowly', 'casually']
-```
-
-Then (in code.js, perhaps), add a new attribute to `parser.specialText`. This has to have two function attributes, "error" and "exec", both of which will be sent the text and the dictionary from the "objects" array. The error function either returns `false` if it is not an error - the text is acceptable - or a message otherwise (it should not print anything itself).
-
-The "exec" function should return whatever is to be added to the list of matched items. In the example, it is the text, but you could look up a value in a dictionary and return that. If this returns `false`, nothing gets added to the list of items.
-
-```javascript
-parser.specialText.adverb = {
-  error:function(text) {
-    if (settings.adverbs.includes(text)) return false
-    return processText("Hmm, I was expecting an adverb, and I got {show:text}. Not one I know.", {text:text})
-  },
-  exec:function(text) {
-    return text
-  },
-}
-```
-
-A slightly more involved example; this allows synonyms. The TONE command allows the user to set how the player talks to people. We want TONE CORDIAL, TONE POLITE and TONE C to all do the same thing, while TONE HOSTILE does not! In settings, we again have an array, but synonyms are grouped in an array within that.
-
-```javascript
-settings.tones=['hostile', ['cordial', 'polite', 'c']]
-```
-
-The functions are then a bit more complicated, as they have to check the contained arrays too.
-
-```javascript
-parser.specialText.tone = {
-  error:function(text) {
-    if (settings.tones.length === 0) return lang.tones_not_implemented
-    if (settings.tones.includes(text)) return false
-    for (const el of settings.tones) {
-      if (Array.isArray(el) && el.includes(text)) return false
-    }
-    return processText(lang.not_a_tone, {text:text})
-  },
-  exec:function(text) {
-    if (settings.tones.includes(text)) return text
-    for (const el of settings.tones) {
-      if (Array.isArray(el) && el.includes(text)) return el[0]
-    }
-    return "ERROR (should never happen)!"
-  },
-}
-```
-
-Note that the "exec" function returns the first member of the array, so either "hostile" or "cordial".
 
 
 ### `verbify`
