@@ -49,6 +49,7 @@
 * [More on commands](https://github.com/ThePix/QuestJS/wiki/More-on-commands)
 * [Shortcut for commands](https://github.com/ThePix/QuestJS/wiki/Quick-Commands)
 * [Modifying existing commands](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands)
+* [Custom parser types](https://github.com/ThePix/QuestJS/wiki/Custom-parser-types)
 * [Note on command results](Command-results)
 * [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
 * [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language) (including alternatives to "you")
