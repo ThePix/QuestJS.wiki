@@ -55,11 +55,10 @@
 * [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language) (including alternatives to "you")
 * [The parser](The-Parser)
 
-# Templates
+# Templates for Items
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction)
 
-For items:
 * [Takeable](https://github.com/ThePix/QuestJS/wiki/Template:-TAKEABLE)
 * [Openable](https://github.com/ThePix/QuestJS/wiki/Template:-OPENABLE)
 * [Container and surface](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER-and-SURFACE)
@@ -77,11 +76,6 @@ For items:
 * [Backscene](https://github.com/ThePix/QuestJS/wiki/Handling-regions) (walls, etc.)
 * [Merchandise](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH) (including how to create a shop)
 * [Shiftable](https://github.com/ThePix/QuestJS/wiki/Template:-SHIFTABLE) (can be pushed from one room to another)
-
-For locations:
-* [Zone](https://github.com/ThePix/QuestJS/wiki/Template:-ZONE)
-* [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON) (lifts/elevators, buses, trains, simple vehicles)
-* [Room set](https://github.com/ThePix/QuestJS/wiki/Template:-ROOM_SET)
 
 See also:
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates) (and alternatives)
@@ -177,23 +171,36 @@ See also:
 # How-to
 
 * [Do anything!](https://github.com/ThePix/QuestJS/wiki/How-to-do-anything)
-* [Handle Events (and Turnscripts)](Handling-events-(and-turnscripts))
-* [Support USE](https://github.com/ThePix/QuestJS/wiki/Supporting-USE)
-* [Handle Timed Events](Timed-events) (i.e., real time, not game time)
-* [Handle Date and Time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time) (including custom calendars)
-* [Use Destinations, Not Directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
+
+Time
+* [Events (and Turnscripts)](Handling-events-(and-turnscripts))
+* [Date and Time](https://github.com/ThePix/QuestJS/wiki/Date-and-Time) (including custom calendars)
+* [Timed Events](Timed-events) (i.e., real time, not game time)
+
+Items
 * [Phone a Friend](https://github.com/ThePix/QuestJS/wiki/Phone-A-Friend)
-* [Handle Display Verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
-* [Use Change Listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
-* [Handle Regions](https://github.com/ThePix/QuestJS/wiki/Handling-regions) (including background items like walls)
-* [Handle Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping objects)
-* [Have Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
-* [Use Alternative Directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
+* [Using the USE verb](https://github.com/ThePix/QuestJS/wiki/Supporting-USE)
+* [Display Verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
+* [Change Listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
+* [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping items)
+
+Locations
+* [Large, open areas](https://github.com/ThePix/QuestJS/wiki/Using-ZONE-to-Handle-Large,-Open-Areas)
+* [Region,s with sky, walls, etc.](https://github.com/ThePix/QuestJS/wiki/Handling-regions)
+* [Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
+* [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON) (lifts/elevators, buses, trains, simple vehicles)
+* [Rooms split into multiple locations](https://github.com/ThePix/QuestJS/wiki/Template:-ROOM_SET)
+
+Exits
+* [Alternative Directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
+* [Destinations, Not Directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
+
+Meta
 * [Customise Help](https://github.com/ThePix/QuestJS/wiki/Help!)
 * [Provide hints](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command)
 * [Include Achievements](https://github.com/ThePix/QuestJS/wiki/Achievements)
-* [End The Game](https://github.com/ThePix/QuestJS/wiki/finish-and-unfinish) (`io.finish`)
 * [Add comments to your code](https://github.com/ThePix/QuestJS/wiki/Commenting-your-code)
+* [End The Game](https://github.com/ThePix/QuestJS/wiki/finish-and-unfinish) (`io.finish`)
 
 # Meta: About The Whole Game
 
