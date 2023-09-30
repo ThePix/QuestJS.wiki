@@ -2,11 +2,13 @@ This is about slowly revealing text one character at a time.
 
 You can use `io.addToOutputQueue` to add your own items to the print queue. You need to provide a dictionary with "text" set to the text you want to print, "action" set to "effect", "tag" set to the HTLM tag (just use "p" for ordinary text), and "effect" set to the function giving your desired text (currently either `io.typewriterEffect` or `io.unscrambleEffect`), and optionally "params" for the text processor.
 
-_The speed with which characters are revealed is set with `settings.textEffectDelay`, the time in milliseconds to wait before showing the next one, and defaults to 50 (so a 100 character string will take five seconds to be fully revealed)._
+The speed with which characters are revealed is set with `settings.textEffectDelay`, the time in milliseconds to wait before showing the next one, and defaults to 50 (so a 100 character string will take five seconds to be fully revealed).
 
-_Note that the text should not contain any formatting or codes; the effects functions assume each character is displayed "as is"._
+Note that the text should not contain any formatting or codes; the effects functions assume each character is displayed "as is".
 
-_All later output will wait until the effect is finished. You can optionally set "disable" to `true` to prevent the player taking any actions whilst the text is printing._
+All later output will wait until the effect is finished. You can optionally set "disable" to `true` to prevent the player taking any actions whilst the text is printing.
+
+_NOTE: Be careful using this, it has the potential to annoy users. Either use very sparingly, or make it faster than the fastest reading speed (and do not repeat stuff)._
 
 
 # Typewriter
@@ -16,10 +18,10 @@ The classic effect is typewriter, so we will start there. Each moment a new char
 This example shows how it is done; for your game just copy the code, and change the text between the double quotes:
 
 ```
-_msg("Here is some text that will printed as though from a typewriter.", {}, {action:'effect', tag:'p', effect:io.typewriterEffect})
+_msg("Here is some text that will be printed as though from a typewriter.", {}, {action:'effect', tag:'p', effect:io.typewriterEffect})
 ```
 
-The `_msg` function requires three parameters, the string, a set of parameters for the text process, empty in the above, and the parameters for the print system. The last of these tell Quest to print using the HTML tag "p", as an "effect", and to use the built-in function "io.typewriterEffect" to handle the effect.
+The `_msg` function requires three parameters, the string, a set of parameters for the text process, empty in the above, and the parameters for the print system. The last of these tells Quest to print using the HTML tag "p", and to use the built-in function "io.typewriterEffect" to handle the effect.
 
 # Unscrambler
 
