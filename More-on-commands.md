@@ -7,8 +7,9 @@ There are a lot of options available to you when you create a command - so many 
 * If you want to modify an existing command, see [here](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands).
 * If you have no text input for your game, you will still be using commands via the side panes or hyperlinks. More on that [here](https://github.com/ThePix/QuestJS/wiki/No-Command-Line).
 * There is a full description of the process of creating a complex command [here](https://github.com/ThePix/QuestJS/wiki/Example-of-creating-a-new-command).
-* A shortcut for creating simple commands is [here](https://github.com/ThePix/QuestJS/wiki/Quick-Commands)
+* A shortcut for creating simple commands is [here](https://github.com/ThePix/QuestJS/wiki/Quick-Commands).
 * To match things other than items, see [custom parser types](https://github.com/ThePix/QuestJS/wiki/Custom-parser-types).
+* To get a list of commands QuestJS recognises, type CMDS in a game.
 
 ### The PARSER command
 
