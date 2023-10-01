@@ -1,11 +1,9 @@
-## What is a zone?
-
 A zone is significant number of locations (at least ten, more likely dozens or even hundreds) that the player can traverse more or less without restriction (i.e., can go any compass direction from most locations). An example would be a desert or savannah; the player would expect to be able to head off in any direction. Each location has a position in a grid, so a player going n, then e, then s and then w (or ne, nw, sw, se) will trace out a square, returning to the original location. While a lot of locations are readily made, their descriptions will be similar or even identical.
 
 Note that NPCs may be unable to navigate their own path across a zone - they can still follow the player or a location by location script.
 
 
-## How do we create a zone?
+### How do we create a zone?
 
 Zones are in an optional library, so the first step is to tell Quest to include it. Somewhere in your settings.js file add this line:
 
@@ -43,7 +41,7 @@ createItem("me", PLAYER(), {
 At some point in your game, have an exit going to "desert", and that will take the player to the desert. A very boring desert; every location is identical, but if you drop an object in a location, you will be able to leave it and come back to it. It is also infinite in all directions, and there is no way out of it.
 
 
-## Features
+### Features
 
 Let us put a tower in the desert. A tower will be visible from some distance away, so we will flag this as a feature of the zone.
 
@@ -73,7 +71,7 @@ You can have as many features as you want; this could be a way to help the playe
 Note that features can be dynamic. You could change the co-ordinates to have the feature move around the zone, perhaps chasing or evading the player. This will _not_ help her navigate the wilderness!
 
 
-## Borders
+### Borders
 
 You will likely want to limit the extent of the wilderness (otherwise some players will inevitably go stupid distances and get themselves lost). We will add two, but you can have as many as you like; a canyon to the southeast and a circular invisible barrier around everything.
 
@@ -124,7 +122,7 @@ For the invisible barrier, you might want it only in the location description on
 ```
 
 
-## Exits
+### Exits
 
 We need at least one way for the player to escape the desert. Perhaps, in addition, the player can enter the tower with "in", and let us suppose there is a bridge over the canyon due east of the origin. To do that we need to go back to the "desert" object, and add a "zoneExits" attribute.
 
@@ -161,7 +159,7 @@ createRoom("bridge", {
 ```
 
 
-## Items
+### Items
 
 If you want to have ordinary items in the zone at the start of your game, you should give them the ZONE_ITEM template, with the parameters being the name of the zone, and the x and y co-ordinates. Note that you should not give a "loc" attribute. An example:
 
@@ -174,7 +172,7 @@ createItem("silver_coin", TAKEABLE(), ZONE_ITEM('desert', 1, 1), {
 If the zone is big, the chances of the player just stumbling across an item is small, so plan accordingly.
 
 
-## Better descriptions
+### Better descriptions
 
 We already are using "descs" for the location descriptions, we can add to that to give more variety.
 
