@@ -4,6 +4,12 @@ This style of hinting is credited to Scott Adams, and you can see it in use [her
 
 Quest will do all the work of converting clues to numbers.
 
+This is in an optional library, so the first step is to tell Quest to include it. Somewhere in your settings.js file add this line:
+
+```javascript
+settings.libraries.push('hint-sheet')
+```
+
 
 ### The Data
 
