@@ -103,7 +103,7 @@ See also:
 * [Responsive games](https://github.com/ThePix/QuestJS/wiki/Responsive-Games)
 * [Styling with CSS](Styling)
 
-**_UI: The main screen_**
+The main screen
 
 * [Basics](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen))
 * [Printing Text Functions](Printing-Text)
@@ -112,7 +112,7 @@ See also:
 * [Hyperlinks](https://github.com/ThePix/QuestJS/wiki/Hyperlinks)
 * [User Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
 
-**_UI: The Side Panes_**
+The Side Panes
 
 * [Basics](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes))
 * [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
@@ -120,7 +120,7 @@ See also:
 * [Buttons, buttons, buttons](https://github.com/ThePix/QuestJS/wiki/Buttons,-buttons,-buttons)
 * [Destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
 
-**_UI: Multi-media (sounds, images, maps, etc.)_**
+Multi-media (sounds, images, maps, etc.)
 
 * [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
@@ -132,13 +132,13 @@ See also:
 * [Adding a playing board](Showing-a-board)
 * [Roulette!](https://github.com/ThePix/QuestJS/wiki/Roulette!)... in a grid
 
-**_UI: Dialogue boxes_**
+Dialogue boxes
 
 * [Character Creation](Character-Creation)
 * [Other example dialogs](https://github.com/ThePix/QuestJS/wiki/Dialog-examples)
 [See also "User Input"]
 
-**_UI: Other Elements_**
+Other Elements
 
 * [Toolbar](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar) (status bar across the top)
 * [Custom UI Elements](https://github.com/ThePix/QuestJS/wiki/Custom-UI-Elements)
