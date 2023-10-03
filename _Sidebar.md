@@ -3,7 +3,7 @@
 * [Using the Documentation](https://github.com/ThePix/QuestJS/wiki/Using-the-Documentation)
 * [Glossary](https://github.com/ThePix/QuestJS/wiki/Glossary)
 
-# Tutorial
+**_Tutorial_**
 
 * [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps)
 * [Rooms and Exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)
@@ -16,7 +16,7 @@
 * [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)
 * [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Uploading)
 
-# QuestJS Basics
+**_QuestJS Basics_**
 
 * [General](https://github.com/ThePix/QuestJS/wiki/General-notes)
 * [Settings](Settings)
@@ -32,7 +32,7 @@
 * [The `respond` function](The-respond-function)
 * [Other Functions](Other-Functions)
 
-# The Text Processor
+**_The Text Processor_**
 
 * [Introduction](The-Text-Processor)
 * [Styling](https://github.com/ThePix/QuestJS/wiki/Styling-with-the-text-processor)
@@ -40,7 +40,7 @@
 * [Using Parameters](https://github.com/ThePix/QuestJS/wiki/Using-Parameters-with-the-Text-Processor)
 * [Custom directives](https://github.com/ThePix/QuestJS/wiki/Custom-Text-Processor-Directives)
 
-# Commands
+**_Commands_**
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-Commands)
 * [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
@@ -55,7 +55,7 @@
 * [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language) (including alternatives to "you")
 * [The parser](The-Parser)
 
-# Templates for Items
+**_Templates for Items_**
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction)
 * [Takeable](https://github.com/ThePix/QuestJS/wiki/Template:-TAKEABLE)
@@ -79,7 +79,7 @@
 See also:
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates) (and alternatives)
 
-# Handing NPCs
+**_Handing NPCs_**
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/NPCs)
 * [Attributes](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes)
@@ -95,7 +95,7 @@ See also:
 * [Followers](https://github.com/ThePix/QuestJS/wiki/NPCs:-Followers)
 * [Changing the player point-of-view](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
 
-# The User Experience (UI)
+**_The User Experience (UI)_**
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-the-User-Experience)
 * [Three Ways To Interact](https://github.com/ThePix/QuestJS/wiki/Three-Ways-To-Interact)
@@ -103,7 +103,7 @@ See also:
 * [Responsive games](https://github.com/ThePix/QuestJS/wiki/Responsive-Games)
 * [Styling with CSS](Styling)
 
-# UI: The main screen
+**_UI: The main screen_**
 
 * [Basics](https://github.com/ThePix/QuestJS/wiki/The-UI-(main-screen))
 * [Printing Text Functions](Printing-Text)
@@ -112,7 +112,7 @@ See also:
 * [Hyperlinks](https://github.com/ThePix/QuestJS/wiki/Hyperlinks)
 * [User Input](https://github.com/ThePix/QuestJS/wiki/user-Input)
 
-# UI: The Side Panes
+**_UI: The Side Panes_**
 
 * [Basics](https://github.com/ThePix/QuestJS/wiki/The-UI-(side-panes))
 * [Additional side pane](https://github.com/ThePix/QuestJS/wiki/Additional-Side-Pane)
@@ -120,7 +120,7 @@ See also:
 * [Buttons, buttons, buttons](https://github.com/ThePix/QuestJS/wiki/Buttons,-buttons,-buttons)
 * [Destinations, not directions](https://github.com/ThePix/QuestJS/wiki/Destinations,-not-directions)
 
-# UI: Multi-media (sounds, images, maps, etc.)
+**_UI: Multi-media (sounds, images, maps, etc.)_**
 
 * [Images](https://github.com/ThePix/QuestJS/wiki/Images)
 * [Sounds](https://github.com/ThePix/QuestJS/wiki/Adding-Sounds)
@@ -132,18 +132,18 @@ See also:
 * [Adding a playing board](Showing-a-board)
 * [Roulette!](https://github.com/ThePix/QuestJS/wiki/Roulette!)... in a grid
 
-# UI: Dialogue boxes
+**_UI: Dialogue boxes_**
 
 * [Character Creation](Character-Creation)
 * [Other example dialogs](https://github.com/ThePix/QuestJS/wiki/Dialog-examples)
 [See also "User Input"]
 
-# UI: Other Elements
+**_UI: Other Elements_**
 
 * [Toolbar](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar) (status bar across the top)
 * [Custom UI Elements](https://github.com/ThePix/QuestJS/wiki/Custom-UI-Elements)
 
-# Role-playing Games
+**_Role-playing Games_**
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction)
 * [Getting started](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Getting-started)
@@ -158,7 +158,7 @@ See also:
 * [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Quests)
 * [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface)
 
-# Web Basics
+**_Web Basics_**
 
 * [HTML](https://github.com/ThePix/QuestJS/wiki/HTML) (the basic elements of a web page)
 * [CSS](https://github.com/ThePix/QuestJS/wiki/CSS) (how to style web pages)
@@ -167,7 +167,7 @@ See also:
 * [JavaScript](https://github.com/ThePix/QuestJS/wiki/JavaScript)
 * [Regular Expressions](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions)
 
-# How-to
+**_How-to_**
 
 * [Do anything!](https://github.com/ThePix/QuestJS/wiki/How-to-do-anything)
 
@@ -201,7 +201,7 @@ Meta
 * [Add comments to your code](https://github.com/ThePix/QuestJS/wiki/Commenting-your-code)
 * [End The Game](https://github.com/ThePix/QuestJS/wiki/finish-and-unfinish) (`io.finish`)
 
-# Meta: About The Whole Game
+**_Meta: About The Whole Game_**
 
 * [Translate from Quest 5](https://github.com/ThePix/QuestJS/wiki/Converting-from-Quest-5)
 * [Authoring Several Games at Once](Authoring-several-games-at-once)
@@ -211,13 +211,13 @@ Meta
 * [Unit testing](Unit-testing)
 * [Debugging](Debugging) (trouble-shooting)
 
-# Releasing Your Game
+**_Releasing Your Game_**
 
 * [Pre-release checks](https://github.com/ThePix/QuestJS/wiki/Pre-release-Checks)
 * [Beta-testing](https://github.com/ThePix/QuestJS/wiki/Beta-testing)
 * [Publishing](https://github.com/ThePix/QuestJS/wiki/Publishing-Your-Game)
 
-# Reference
+**_Reference_**
 
 * [The Language File](https://github.com/ThePix/QuestJS/wiki/The-Language-File)
 * [List of settings](https://github.com/ThePix/QuestJS/wiki/List-of-Settings)
