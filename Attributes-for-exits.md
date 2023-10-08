@@ -41,6 +41,8 @@ _Moving message:_ By default, QuestJS gives a message about the player moving fr
 
 _Go with item:_ You can set up items to stand in for exits (when the user types, for example, CLIMB TREE, GO DOWN MANHOLE, GO THROUGH PORTAL). See [here](https://github.com/ThePix/QuestJS/wiki/Attributes-for-items#goindirection-gooutdirection-goupdirection-godownindirection-gothroughdirection); there is also an example at the end of this article.
 
+_Not all there at the start!_ When you create an exit it has a limited set of attributes. Before the game starts, Quest will set others, such as "origin" and "dir" so they are available during play. However, if you are doing fancy stuff during set up, be aware they may not exist yet.
+
 
 ### Other Exit types
 
@@ -331,6 +333,10 @@ These are built-in functions, they will only work if you are using the built-in 
 
 For each state, there is a pair of functions and a set of attributes on the location itself. For locked, these are `isExitLocked(dir)`, `setExitLocked(dir, state)` and `exit_east_locked` etc.
 
+#### Initial state
+
+To have an exit start locked, set the "locked" attribute on the exit itself. During initialisation, Quest will convert that to the proper state on the location. Similarly you can set "hidden" and "lit" (or "illuminated" for backwards compatibility).
+
 #### Additional states
 
 You can add your own state simply by adding it to EXIT_STATES.
@@ -373,12 +379,6 @@ The added direction will be flagged as scenery. This means that it will not appe
 
 Note that this can confuse the node-map!
 
-#### `illuminated`
-
-If set to true, this exit will be useable, will be listed and will appear on the compass rose even when the location is dark. This can be useful to ensure the player is not trapped in a dark location with no way back!
-
-If your exit is illuminated sometimes, but not all the time, you should use a custom "isLit" function as this value will not get saved.
-
 
 ### Exit attributes on the location
 
@@ -413,7 +413,7 @@ Returns a string as it might be said in a sentence, eg "the north" (such as "Lar
 
 #### `reverse()`
 
-Returns the opposite direction as a string, eg "south" if this exit goes north.
+Returns the opposite direction as a string, eg "south" if this exit goes north. This will not work until the "dir" attribute is set, so works fine during play, but not during set up.
 
 ```javascript
 const rev = myExit.reverse()
