@@ -12,18 +12,17 @@ The "list" parameter is all the possible responses, and we will look at that in 
 
 ```javascript
     const params = {
-      text:text1,
-      text2:text2,
-      char:this,
-      action:action,
-      afterScript:this.askTellDone
+      text:'the house',
+      text2:'about',
+      char:w.Kyle,
+      action:'ASK',
     }
     return respond(params, list)
 ```
 
-If no response is found, the function will report an error, and will return `false` - the system does expect you to have a default that will catch everything.
+If no response is found, the function will report an error - the system does expect you to have a default that will catch everything.
 
-If a response is found, and that response is flagged as "failed" (i.e., the "failed" attribute is set to `true`) if will return `false`, otherwise it will return `true`.
+If a response is found, and that response is flagged as "failed" (i.e., the "failed" attribute is set to `true`) if will return `false`, otherwise it will return `true`. For a command, this would correspond to the command succeeding or failing; in this example, if there is no topic matching "the house", we would consider that a fail.
 
 
 #### The responses
@@ -61,9 +60,9 @@ Each entry in the array is a dictionary; these are the attributes that are used.
 name|type|comments
 ---|---|---
 name|string|Not used, but can be useful to identify an entry when things go wrong!
-id|string|This response - or indeed any response with the same id for this NPC - will only ever be used once. This is a quick way to have responses not repeat.
+id|string|An ID will only be used once for a certain NPC. If you want a response to be used every time, do not give it an ID. If you want it only to happen once, give it an ID. If you want just one use from a whole set of responses, give them all the same ID.
 test|function(params)|A function that is sent the "params" dictionary and this response, and should return `true` if this is a suitable response.
-regex|regular expression|A regular expression that must match `params.text` if this response is to be used (this is kind of a short for test as matching against the "text" attribute is so common).
+regex|regular expression|A regular expression that must match `params.text` if this response is to be used (this is kind of a short-cut for test as matching against the "text" attribute is so common).
 msg|string|A message to print if this response is used. The charscter's "msg" function is called (which means the text is only seen if the player is present). The "params" will be used to provide parameters for the text processor.
 script|function(params)|A function to run if this response is used; it is sent the "params" dictionary and this response.
 failed|Boolean|If `true` this indicates this response should be considered a failed command, and the function will return `false`.
@@ -73,7 +72,7 @@ All but the last entry in the list should have a "test" or a "regex" attribute (
 
 #### Nested responses
 
-Responses can be nested. In the above example, three responses are matching "garden". We could have a single test for that, and give it its own "responses" array. Each test in that need only check the specific condition that applies for it; no need to check the text match again. The last entry in the "responses" needs no "test" of its own. These responses could have their own "responses" array, and these can go as deep as you like.
+Responses can be nested. In the above example, three responses are matching "garden". We could have a single test for that, and give it its own "responses" array. Each test in that group need only check the specific condition that applies for it; no need to check the text match again. The last entry in the "responses" needs no "test" of its own. These responses could have their own "responses" array, and these can go as deep as you like.
 
 ```javascript
   askoptions:[
@@ -105,7 +104,7 @@ Responses can be nested. In the above example, three responses are matching "gar
   ],
 ```
 
-The advantage of nesting is that it can be easier for the creator to see what situations are properly covered where. You know all the responses about the garden are in that one place, and you can see there is one that has no test and so act as a default. It does add a level of complexity, and whether that is helpful to you is for you to decide; there is no difference to the game-play.
+The advantage of nesting is that it can be easier for the creator to see what situations are properly covered where. You know all the responses about the garden are in that one place, and you can see there is one that has no test and so act as a default. It will be quicker too, as Quest can reject large groups of responses in one go, but the difference will be so slight no one will notice. It does add a level of complexity, and whether that is helpful to you is for you to decide; there is no difference to the game-play.
 
 
 ### Verifying
@@ -129,7 +128,7 @@ Your "params" dictionary can contain any data that is going to be useful to your
 
 **afterScript(params, response):** This function will be run after the script of the selected response has run and its message printed. Note that `response` will be undefined if no response was found - and it will run either way.
 
-**extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists). The main use for tis is to check a custom attribute on the responses in your list.
+**extraTest(params, response):** This function will be run when testing every response; if it returns `false` the response will be rejected, just as if its own "test" function returned `false`. I.e., a response will only be selected if both this and its own "test" returns `true` (if "extraTest" exists). The main use for this is to check a custom attribute on the responses in your list.
 
 **noResponseNotError:** If set to `true` no error will be thrown if there is no response found. Generally this is bad as you want the user to see something, but the reactions system uses this because it is fine for the user to see nothing when an NPC is not reacting.
 
@@ -246,7 +245,7 @@ Let us suppose Kyle, the master chef, is making soup for the starter.
 * His third step is microwaving the bowls. However, he only needs to do this if they do not already have HOT soup in.
 * His fourth step is to put the bowls on the table - but only if not already there.
 
-The system starts. The first step test says it is outstanding, so Kyle opens the soup. Now let us suppose the player pours the soup in the bowls. Now when we come to the steps we find that the first two steps are to be skipped, so we go straight to the third.
+The system starts. The first step test says it is outstanding, so Kyle opens the soup. Let us suppose the player pours the soup in the bowls. Now when we come to the steps we find that the first two steps are to be skipped, so we go straight to the third.
 
 Now suppose the player empties the bowls down the sink. We go through the list again, first step is done, but second step is outstanding, so now that is done.
 
