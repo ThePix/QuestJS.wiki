@@ -62,3 +62,7 @@ You would need to add to the language data (in code.js I suggest), as Quest will
 ```
 lang.sit_on_successful = "{nv:char:sit:true} on {nm:item:the}.",
 ```
+
+### A Note About Posture
+
+The posture of the player, and NPCs too, is in an attribute called "posture", and is a string set to one of "standing", "sitting" or "reclining". If the player is sitting or reclining on an item of furniture, then the attribute "postureFurniture" will contain the name of the item.
