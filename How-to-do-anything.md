@@ -19,3 +19,12 @@ w.big_box.closed
 Once the commands are working, you can fine-tune. Think about synonyms for commands and items. Look at the descriptions - items and locations - and see if they still make sense after things have changed.
 
 What happens if the player does it twice? Or tries to do it before she should be able to? Or tries to do it in a different way, or tries the same thing with something else in your game?
+
+***
+
+
+A couple of links to external web sites about puzzles:
+
+https://grumpygamer.com/why_adventure_games_suck
+
+http://www.inform-fiction.org/manual/html/s50.html
