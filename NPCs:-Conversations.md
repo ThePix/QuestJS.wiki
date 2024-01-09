@@ -1,11 +1,12 @@
 NPCs are characters in your story. Getting NPCs to act in a realistic way is very difficult, and we are just going to skim the surface here. This page looks gives an overview of conversations.
 
-QuestJS has four conversation mechanisms built-in.
+QuestJS has five conversation mechanisms built-in.
 
 * [Simple TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Simple-TALK-TO)
 * [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations)
 * [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell)
 * [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say)
+* [TALK/DISCUSS](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Talk-Discuss)
 
 _These are all about the player striking up a conversation with the NPC. If you want the NPC to say something first, you might want to look at [agendas](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) and [reactions](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions). Indeed "action-driven conversation, where NPCs talk as a reaction to what the player does is valid approach, and could be used instead of all the above._
 
@@ -19,12 +20,14 @@ ASK and TELL work well with text input but not at all with hyperlinks and button
 
 Using SAY is perhaps the most flexible. Effectively the player character is broadcasting to all NPCs in range, and could say literally anything, so this will be most work to get right. A good use of SAY - and a relatively easy one to implement - would be when saying a magic word has a special effect.
 
+TALK/DISCUSS is experimental. The player first nominates an NPC as a conversation target, and then can discuss any number of topic with her. This is complimentary to ASK and TELL; you could have both systems in the same game. The player could ASK KYLE ABOUT THE WEATHER, or could TALK TO KYLE, and the DISCUSS THE WEATHER.
+
 
 ### Notes
 
 #### Does a conversation change the world?
 
-An important design decision is whether a conversation will irrevocably change the world. In a sense this is general issue for a game, but it seems more significant here. Suppose we have a dynamic conversation system, with the user choosing from a menu. Perhaps one choice is to accuse the NPC of murder. Does that change how the NPC regards the player, and shut off other options? If this is a gam about relationships, it would perhaps be best to have this cause the NPC not to like the player, preventing the opportunity for love later in the game. If this is a murder mystery, with a specific goal, you would probably not want a wrong accusation to make that goal unachievable.
+An important design decision is whether a conversation will irrevocably change the world. In a sense this is general issue for a game, but it seems more significant here. Suppose we have a dynamic conversation system, with the user choosing from a menu. Perhaps one choice is to accuse the NPC of murder. Does that change how the NPC regards the player, and shut off other options? If this is a game about relationships, it would perhaps be best to have this cause the NPC not to like the player, preventing the opportunity for love later in the game. If this is a murder mystery, with a specific goal, you would probably not want a wrong accusation to make that goal unachievable.
 
 #### Stating what the player says
 
@@ -45,7 +48,7 @@ Personally, I prefer the latter; I like the output text to form a coherent narra
 
 #### "onPhoneTo" attribute
 
-Note that you can allow the player to talk to one NPC who is not present by setting her "onPhoneTo" attribute to the name of the NPC. This is useful for phone conversations, etc.
+Note that you can allow the player to talk to one NPC who is not present by setting `player.onPhoneTo` attribute to the name of the NPC. This is useful for phone conversations, etc.
 
 #### Turned off by default
 
@@ -67,11 +70,11 @@ settings.noTalkTo = "Use ASK/TELL <character> ABOUT/TO <subject> to talk to peop
 
 #### Mood and attitude
 
-Though Quest offers no built in support you should consider whether you want to track the mood of the character and his attitude to the player. Doing so will give a more alive character, and give the impression that what the player says and does is having an impact.
+Though Quest offers no built in support you should consider whether you want to track the mood of the NPC and his attitude to the player. Doing so will give a more alive character, and give the impression that what the player says and does is having an impact.
 
 This ties into an earlier point. If the character gets annoyed with the player, will he refuse to reveal a vital clue or help in a vital way, making that game unwinnable?
 
-Bear in mind that mood and attitude can magnify the amount of typing considerably; now you need a response if the character is: sad and like the player; angry and mistrusts the player; happy and in love with the player; and numerous other combinations too. To some degree you can combine some of these but working out which can be combined brings its own complications.
+Bear in mind that mood and attitude can magnify the amount of typing considerably; now you need a response if the character is: sad and likes the player; angry and mistrusts the player; happy and in love with the player; and numerous other combinations too. To some degree you can combine some of these but working out which can be combined brings its own complications.
 
 NPCs are complicated.
 
@@ -100,7 +103,7 @@ You can use the "tone" and "toneNot" text processor commands to modify output.
 
 You can add an "afterChangeTone" function attribute to settings; this will be called whenever the tone is changed and could be used to update the UI.
 
-There is a real danger that the user will forget about setting the tone, and will only remember when the player address an NPC in the wrong one, so you need to think carefully about whether this is a good idea. It could work well in a game about relationships, not so much in a mystery game.
+There is a real danger that the user will forget about setting the tone, and will only remember when the player address an NPC in the wrong one, so you need to think carefully about whether this is a good idea or not. It could work well in a game about relationships, not so much in a mystery game.
 
 #### See also
 
