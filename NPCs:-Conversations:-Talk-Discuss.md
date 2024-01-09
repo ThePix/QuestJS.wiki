@@ -53,3 +53,5 @@ createItem("Kyle", NPC(false), {
   needsWorkCount:0,
 })
 ```
+
+The only slight hiccup is that the help files will need modifying. QuestJS, by default, will offer help based on the settings in your game, and it is not going to guess this one as it is too like the other options.
