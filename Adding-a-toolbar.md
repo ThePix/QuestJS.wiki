@@ -9,7 +9,8 @@ settings.toolbar = [
   {buttons:[
       { title: "Undo", icon: "fa-undo", cmd: "undo" },
       { title: "Dark mode", icon: "fa-moon", cmd: "dark" },
-      { title: "Save/Load", icon: "fa-save", cmd: "saveload" },
+      { title: "Save", icon: "fa-upload", cmd: "save game ow" },
+      { title: "Load", icon: "fa-download", cmd: "load game" },
       { title: "About", icon: "fa-info-circle", cmd: "about" },
   ]},
 ]
