@@ -36,6 +36,10 @@ settings.inventoryPane = [
 ]
 ```
 
+The "name" attribute is the title for the inventory, what the users sees. The "alt" attribute is the name of the HTML division; rarely going to be significant, as long as each one is unique. The "test" attribute is a function that will be passed the object - if the function returns `true` the object will be listed (unless it has "inventorySkip" set to `true`).
+
+The "getLoc" function is used to determine the verbs to display; the "getVerbs" function of the object will be called, and passed whatever this function returns. Looking at the first entry, if an item is held, it will get included on the list. The item's "getVerbs" function will get called, and passed the player's name; it will then return the verbs applicable for when the item is held by the player (usually getVerbs can work that out for itself - an item will know it is held by the player - but some are odd).
+
 The next example is more involved. This is for a _Star Trek_ style game. The player can hold stuff, but everything else is done through crew members on the bridge. There is also an inventory for talking to someone on the main screen. An "onView" function is created first (and it _must_ be done first).
 
 ```
