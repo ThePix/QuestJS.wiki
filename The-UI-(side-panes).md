@@ -10,7 +10,7 @@ For how to control the display verbs see [here](https://github.com/ThePix/QuestJ
 
 ```javascript
 settings.panes = 'left'
-settings.compass = true
+settings.compassPane = true
 settings.symbolsForCompass = true
 settings.panesCollapseAt = 700
 settings.mapAndImageCollapseAt = 1200
