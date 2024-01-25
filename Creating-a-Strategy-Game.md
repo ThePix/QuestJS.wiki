@@ -167,7 +167,7 @@ The third section also sets the button style, but only in the condition "hover",
 
 # Game play
 
-### The WAIT Command, Part 1
+### The WAIT Command
 
 There is only one command we need to deal with - the rest will be done via verbs. It is a biggy, however.
 
@@ -217,3 +217,41 @@ To test that, update our NPC:
 ```
 
 When you click the button, it should report that science marches on.
+
+
+### Agriculture
+
+An important aspect of the game will be agriculture. This will be an object like science. For now we will just give it a "worldImpact" function. It is going to increase food, depending on the season. 
+
+Then it will work out how much food the population will consume. If there is enough food, the population will increase; too little and it will decrease.
+
+There are a set of numbers here that will impact the gameplay, and these will all be attributes of the agriculture object. This makes them easier to find if they need adjusting.
+
+```javascript
+createItem("agriculture", {
+  foodBySeason:[0, 15, 50, 135],
+  foodCommentBySeason:['No food produced in winter', 'Hunters have found limited food across the spring.', 'Hunters have found plenty of food across the summer.', 'Food has been harvested from the fields'],
+  foodFactor:0.4,        // one person eats this much food each turn
+  populationGrowth:0.02, // pop increases by this each turn unless starving
+  starvationFactor:2,    // how quickly people die when starving
+
+  worldImpact:function() {
+    const season = home.turn % 4
+    home.output.push(this.foodCommentBySeason[season])
+    home.food += this.foodBySeason[season]
+    log(home.food)
+    const foodConsumption = this.foodFactor * home.population
+    if (foodConsumption > home.food) {
+      home.population -= Math.floor((foodConsumption - home.food) / this.starvationFactor)
+      home.food = 0
+      home.output.push('People are starving!')
+    }
+    else {
+      home.population += Math.floor(home.population * this.populationGrowth)
+      home.food -= foodConsumption
+    }
+  },
+})
+```
+
+If you play the game, you will have no control over anything as yet, but you will see that the food and population will change as time passes. The population will slowly increase until it hits a point where there is not enough food, and drop down to a level where the population oscillates between starving over winter and growing at other times.
