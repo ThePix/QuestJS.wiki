@@ -32,7 +32,7 @@ We will have the player interact via NPCs. To change the relationship with anoth
 Here is one to get us going. This is our science advisor. His location is the player (called "me" by default) so the player can interact with him. He is flagged as a department, so he will get picked up by the inventory system.
 
 ```javascript
-createItem("science", {
+createItem("science", NPC(), {
   alias:'Science',
   dept:true,
   loc:'me',
@@ -53,12 +53,13 @@ settings.textInput = false
 settings.cmdEcho = settings.playMode === 'dev'
 settings.suppressTitle = true
 settings.roomTemplate = []
+settings.noTalkTo = false
 
 settings.seasons = ['winter', 'spring', 'summer', 'autumn']
 settings.startYear = 327
 ```
 
-First, turn the compass off, as it is not relevant, and also the text input. We will also turn off "cmdEcho" - that is displaying the commands in the output - but only when not in development mode. We also turn off the title appearing in the output. The roomTemplate is what is shown when the player enters a room, so just set that to an empty array so Quest does not say we are in a messy lounge.
+First, turn the compass off, as it is not relevant, and also the text input. We will also turn off "cmdEcho" - that is displaying the commands in the output - but only when not in development mode. We also turn off the title appearing in the output. The roomTemplate is what is shown when the player enters a room, so just set that to an empty array so Quest does not say we are in a messy lounge. The next activates TALK TO for NPCs.
 
 The last two settings create some constants we can use later...
 
