@@ -78,7 +78,7 @@ createItem("Leslie", NPC(),{
   loc:"lounge",
   properName:true, 
   pronouns:lang.pronouns.nonbinary,
-  examine:"They look happy to see you.",
+  examine:"They looks happy to see you.",
 })
 ```
 
@@ -101,7 +101,7 @@ The "handleAs" attribute will cause verbs to be conjugated as they would for "it
 
 ### Changing pronouns during play
 
-Because of how QuestJS saves games, you have to use the "changePronouns" function to change the pronouns of an NPC (or indeed any item).
+Because of how QuestJS saves games, you have to use the "changePronouns" function to change the pronouns of an NPC (or indeed any item) while the game is underway.
 
 ```javascript
   w.Kyle.changePronouns(lang.pronouns.female)
@@ -110,7 +110,7 @@ Because of how QuestJS saves games, you have to use the "changePronouns" functio
 
 ### Changing the player to first or third person
 
-Traditionally interactive fiction uses the second person ("you"), but literature uses first person ("I") or more commonly third person ("he or "she"). By default Quest 6 follows the standard convention, using the second person, but you can change that in exactly the same way as above.
+Traditionally interactive fiction uses the second person ("you"), but literature uses first person ("I") or more commonly third person ("he or "she"). By default QuestJS follows the standard convention, using the second person, but you can change that in exactly the same way as above.
 
 ```javascript
 createItem("Buddy", PLAYER(),{
@@ -142,6 +142,7 @@ We can set the response to:
 ```
 
 Now if the player attacks the crowd, she will see "You attack them; they look angry."
+
 
 ### Names
 
