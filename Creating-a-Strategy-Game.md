@@ -33,7 +33,7 @@ Here is one to get us going. This is our science advisor. His location is the pl
 
 ```javascript
 createItem("science", NPC(), {
-  alias:'Science',
+  alias:'Science Minister',
   dept:true,
   loc:'me',
   invShow:function() { return true},
@@ -53,13 +53,17 @@ settings.textInput = false
 settings.cmdEcho = settings.playMode === 'dev'
 settings.suppressTitle = true
 settings.roomTemplate = []
+
 settings.noTalkTo = false
+settings.funcForDynamicConv = 'showMenuDiag'
 
 settings.seasons = ['winter', 'spring', 'summer', 'autumn']
 settings.startYear = 327
 ```
 
-First, turn the compass off, as it is not relevant, and also the text input. We will also turn off "cmdEcho" - that is displaying the commands in the output - but only when not in development mode. We also turn off the title appearing in the output. The roomTemplate is what is shown when the player enters a room, so just set that to an empty array so Quest does not say we are in a messy lounge. The next activates TALK TO for NPCs.
+First, turn the compass off, as it is not relevant, and also the text input. We will also turn off "cmdEcho" - that is displaying the commands in the output - but only when not in development mode. We also turn off the title appearing in the output. The roomTemplate is what is shown when the player enters a room, so just set that to an empty array so Quest does not say we are in a messy lounge.
+
+The next activates TALK TO for NPCs, and the next has [dynamic conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations) work via menus in a dialog box.
 
 The last two settings create some constants we can use later...
 
@@ -243,11 +247,12 @@ createItem("agriculture", {
   foodFactor:0.4,        // one person eats this much food each turn
   populationGrowth:0.02, // pop increases by this each turn unless starving
   starvationFactor:2,    // how quickly people die when starving
+  efficiency:1,          // how well farms do
 
   worldImpact:function() {
     const season = home.turn % 4
     home.output.push(this.foodCommentBySeason[season])
-    home.food += this.foodBySeason[season]
+    home.food += this.foodBySeason[season] * this.efficiency
     log(home.food)
     const foodConsumption = this.foodFactor * home.population
     if (foodConsumption > home.food) {
@@ -271,7 +276,7 @@ We already have a science object, but it does not do much. We will change that t
 
 ```javascript
 createItem("science", {
-  alias:'Science',
+  alias:'Science Minister',
   dept:true,
   loc:'me',
   invShow:function() { return true},
@@ -306,4 +311,44 @@ createItem("crop_rotation", {
 })
 ```
 
-If you try in game, you should get informed about the discovery at turn 5.
+If you try in game, you should get informed about the discovery at turn 5. Now we need to make it useful. The way this will work is through conversation topics. Talk to the science minister about crop rotation, and you get the bonus.
+
+Here is out new science NPC. The only change is the convTopics attribute at the bottom. When the "crop rotation" topic is selected, agriculture efficiency goes up 10%.
+
+```javascript
+createItem("science", NPC(), {
+  alias:'Science Minister',
+  dept:true,
+  loc:'me',
+  invShow:function() { return true},
+  examine:"Science is important to any nation; it can lead to more efficient agriculure, new industries and better weapons. And no good ruler wants anyone to think his kingdom is a technologcal backwater.",
+  science:0,
+  worldImpact:function() {
+    this.science += 1
+    home.output.push('Science marches on!')
+    
+    for (const key in w) {
+      const o = w[key]
+      if (!o.discovery || !o.science) continue
+      if (o.discovered) continue
+      log(this.science)
+      log(o.science)
+      if (o.science > this.science) continue
+      
+      o.discovered = true
+      home.output.push(o.examine)
+    }
+  },
+  convTopics:[
+    {
+      showTopic:true,
+      isVisible:function(loc) { return w.crop_rotation.discovered },
+      alias:"Crop rotation",
+      script:function() {
+        msg("You tell the Science Minister to have crop rotation implemented.")
+        w.agriculture.efficiency *= 1.1
+      },
+    },
+  ],  
+})
+```
