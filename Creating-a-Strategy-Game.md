@@ -9,14 +9,13 @@ When developing a game it is a good idea to test it works at every step. If ther
 
 ### The nation
 
-In the data.js file, we need a couple of objects to get us going. We will expand on these later, but creating simple versions will help while setting up. The first represents the player's nation, and will be used to store any value that can change.
+In the data.js file, we need a couple of objects to get us going. We will expand on these later, but creating simple versions will help while setting up. The first represents the player's nation, and will be used to store some values that can change and we want to keep updated on the screen.
 
 ```javascript
 createItem("home", {
   turn:0,
   population:100,
   food:100,
-  tech:1,
   money:100,
   happiness:'contented',
 })
@@ -211,9 +210,18 @@ findCmd('Wait').script = function() {
 To test that, update our NPC:
 
 ```javascript
+createItem("science", {
+  alias:'Science',
+  dept:true,
+  loc:'me',
+  invShow:function() { return true},
+  examine:"Science is important to any nation; it can lead to more efficient agriculure, new industries and better weapons. And no good ruler wants anyone to think his kingdom is a technologcal backwater.",
+  science:0,
   worldImpact:function() {
-    player.output.push('Science marches on!') 
+    this.science += 1
+    home.output.push('Science marches on!')
   },
+})
 ```
 
 When you click the button, it should report that science marches on.
@@ -255,3 +263,46 @@ createItem("agriculture", {
 ```
 
 If you play the game, you will have no control over anything as yet, but you will see that the food and population will change as time passes. The population will slowly increase until it hits a point where there is not enough food, and drop down to a level where the population oscillates between starving over winter and growing at other times.
+
+### Science to the rescue
+
+We already have a science object, but it does not do much. We will change that to allow for discoveries. This new version is going to go through every object, looking for one that is flagged as a discovery and has a science value, that has not yet been discovered, and that has a science value less than the current science. When it finds one, it adds the discovery's "examine" string to the output and marks it as discovered.
+
+```javascript
+createItem("science", {
+  alias:'Science',
+  dept:true,
+  loc:'me',
+  invShow:function() { return true},
+  examine:"Science is important to any nation; it can lead to more efficient agriculure, new industries and better weapons. And no good ruler wants anyone to think his kingdom is a technologcal backwater.",
+  science:0,
+  worldImpact:function() {
+    this.science += 1
+    home.output.push('Science marches on!')
+    
+    for (const key in w) {
+      const o = w[key]
+      if (!o.discovery || !o.science) continue
+      if (o.discovered) continue
+      log(this.science)
+      log(o.science)
+      if (o.science > this.science) continue
+      
+      o.discovered = true
+      home.output.push(o.examine)
+    }
+  },
+})
+```
+
+Here is our discovery. It is flagged as such, and given a science value - the player will discover it when the nation's science gets to this. Plus an examine string.
+
+```javascript
+createItem("crop_rotation", {
+  discovery:true,
+  examine:'"Your magesty, our neighbours are getting better yields from the land using a system called crop rotation, whereby a field is used for grain one year, legumes the next and left fallow for livesock the next. Perhaps you might discuss..."',
+  science:5,
+})
+```
+
+If you try in game, you should get informed about the discovery at turn 5.
