@@ -1,13 +1,34 @@
-The purpose here is to show how the QuestJS system could be adapted to a turn-based strategy game. In this example, the user takes the role of a ruler of a small kingdom in a fantasy would. Each turn she can make policy decisions, and then clicks a button to advance time. A season (three months) will pass in the game world, and the game will report back anything of note that happened during that time.
+The purpose here is to show how the QuestJS system could be adapted to a turn-based strategy game. In this example, the user takes the role of a ruler of a small kingdom in a fantasy would. Each turn she can make policy decisions, and then click a button to advance time. A season (three months) will pass in the game world, and the game will report back anything of note that happened during that time.
 
 The game will have no text input - the user will interact through the toolbar and the sidepane. We will keep meta-commands on the toolbar.
+
+This is not a very efficient way to create such a game; button clicks will generate text commands that will then get parsed. But it will be fast enough. Any delay will be while calculating what happens each season, and will be as fast as any other system using JavaScript in the browser.
 
 When developing a game it is a good idea to test it works at every step. If there is an issue, you can then be sure it is in the bit you just did. At each stage of development, you should check the game loads and looks and does as expected at that stage. It will tell you you are in the lounge until we get some way into it!
 
 
+### The nation
+
+In the data.js file, we need a couple of objects to get us going. We will expand on these later, but creating simple versions will help while setting up. The first represents the player's nation, and will be used to store any value that can change.
+
+```javascript
+createItem("home", {
+  turn:0,
+  population:100,
+  food:100,
+  tech:1,
+  money:100,
+  happiness:'contented',
+})
+
+const home = w.home
+```
+
+We will refer to this in code a lot, so we assign it to its own global variable in the last line.
+
 ### A Basic NPC
 
-We will have the player interact via NPCs. To change the relationship with another country, the player will interact with its diplomat. To interact with a faction, the player will interact with its representative. To interact with a government department, the player will interact with an advisor. This means we can use much of the existing QuestJS functionality. It should also make it easier to expand the game. Want to add a new faction? Just create a new NPC.
+We will have the player interact via NPCs. To change the relationship with another country, the player will interact with its diplomat. To interact with a faction, the player will interact with its representative. To interact with a government department, the player will interact with an advisor. This means we can use much of the existing QuestJS functionality. It should also make it easier to expand the game - want to add a new faction? Just create a new NPC.
 
 Here is one to get us going. This is our science advisor. His location is the player (called "me" by default) so the player can interact with him. He is flagged as a department, so he will get picked up by the inventory system.
 
@@ -21,19 +42,41 @@ createItem("science", {
 })
 ```
 
-We will modify this later; this is just to get us going.
+# The User Interface
 
+### Basic settings
+
+With this two objects created, we will modify settings.js, mostly to modify the user interface (UI). These first few a very simple.
+
+```javascript
+settings.compassPane = false
+settings.textInput = false
+settings.cmdEcho = settings.playMode === 'dev'
+settings.suppressTitle = true
+settings.roomTemplate = []
+
+settings.seasons = ['winter', 'spring', 'summer', 'autumn']
+settings.startYear = 327
+```
+
+First, turn the compass off, as it is not relevant, and also the text input. We will also turn off "cmdEcho" - that is displaying the commands in the output - but only when not in development mode. We also turn off the title appearing in the output. The roomTemplate is what is shown when the player enters a room, so just set that to an empty array so Quest does not say we are in a messy lounge.
+
+The last two settings create some constants we can use later...
+
+
+```javascript
+settings.roomTemplate = [
+  "{hereDesc}",
+]
+```
 
 ### The Toolbar
 
-See here:
-https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar
-
-The toolbar will display basic status - the population and gold - on the left, and some buttons on the right.
+The toolbar will display the date on the left, and some buttons on the right.
 
 ```javascript
 settings.toolbar = [
-  {content:function() { return 'Population: ' + player.population + ' / Gold: ' + player.money }},
+  {content:function() { return 'It is ' + settings.seasons[home.turn % 4] + ', ' + Math.floor(settings.startYear + home.turn / 4)  }},
   {title:true},
   {buttons:[
       { title: "Dark mode", icon: "fa-moon", cmd: "dark" },
@@ -43,21 +86,10 @@ settings.toolbar = [
   ]},
 ]
 ```
+These all call existing commands, so will just work. More on the toolbar [here](https://github.com/ThePix/QuestJS/wiki/Adding-a-toolbar).
 
-These all call existing commands, so will just work.
 
-
-### The Side pane
-
-This will be more complicated, but using NPCs to represent aspects of the game will make it easier.
-
-First, turn the compass off, as it is not relevant, and the text input. We will also turn off "cmdEcho" - that is displaying the commands in the output - but only when not in development mode.
-
-```javascript
-settings.compassPane = false
-settings.textInput = false
-settings.cmdEcho = settings.playMode === 'dev'
-```
+### Inventories
 
 Then set up the inventories to handle the NPCs.
 
@@ -73,6 +105,8 @@ The "test" functions are all the same; they return `true` if the object is of th
 
 Usually inventories need a "getLoc" attribute to handle oddball items (like ropes), but as our inventories are very specific, we can be sure there will be none of them, so do not need to bother.
 
+### Status
+
 We need a status pane to show how the player is doing. This is the basics - we can add more later:
 
 ```javascript
@@ -80,10 +114,14 @@ settings.statusPane = "Status"
 settings.statusWidthLeft = 120
 settings.statusWidthRight = 40
 settings.status = [
-  "money",
-  function() { return "<td>The people are</td><td>" + player.happiness + "</td>" },
+  function() { return "<td>Population</td><td>" + home.population + "</td>" },
+  function() { return "<td>Treasury</td><td>" + home.money + "</td>" },
+  function() { return "<td>Food</td><td>" + home.food + "</td>" },
+  function() { return "<td>Attitude</td><td>" + home.happiness + "</td>" },
 ]
 ```
+
+### Next turn button
 
 And we also need a button the user can click to advance time. This needs its own pane.
 
@@ -93,6 +131,8 @@ settings.setup = function() {
     let html = '<input type="button" onclick="runCmd(\'wait'')" value="Next turn" />'
     return html
   })
+
+  msg("Welcome...")
 }
 ```
 
@@ -125,6 +165,7 @@ The third section also sets the button style, but only in the condition "hover",
 }
 ```
 
+# Game play
 
 ### The WAIT Command, Part 1
 
