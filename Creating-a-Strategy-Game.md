@@ -171,59 +171,49 @@ The third section also sets the button style, but only in the condition "hover",
 
 There is only one command we need to deal with - the rest will be done via verbs. It is a biggy, however.
 
-The "next turn" button is set to run the WAIT command. What exactly happens when the user clicks that button? As a first step, we will keep it simple; all that happens is time passes. We will add a "turn" attribute to the player, set to zero. Then (in code.js):
+The "next turn" button is set to run the WAIT command. What exactly do we want to happen when the user clicks that button, and three months of game-time passes? 
+
+The first thing is to increment the "turn" attribute of the home object.
+
+The next step is to develop this to actually make a game - we want the world to change, in part based on choices the player made. We already have three types of NPCs; "dept", "faction" and "nation". We can add a fourth, "world", which could represent the weather, population growth, or anything else the game controls rather than the player. Each of these could have any number of NPCs, and each NPC can impact the world. And the state of the world can impact each NPC.
+
+The simplest way to handle this is for each to have a "worldImpact" function. We iterate through everything in the game; if it has a "worldImpact" function, we run it. We then need to go through the list again, but this time calling the "worldResponse" function, which must not change the world status, only the NPC status.
+
+We will also give the home object an array called "output" that any of these functions can add to, and this will get output at the end. If there is nothing in it, we just note that nothing happened.
 
 ```javascript
-const SEASONS = ['winter', 'spring', 'summer', 'autumn']
-const startYear = 327
-
 findCmd('Wait').script = function() {
- 
-  player.turn += 1
-  const season = player.turn % 4
-  msg('It is ' + SEASONS[season] + ' ' + Math.floor(startYear + player.turn / 4) + '.')
+  home.turn += 1
+  home.output = []
+
+  for (const key in w) {
+    const o = w[key]
+    log(o.name)
+    if (o.worldImpact) o.worldImpact()
+  }
+
+  for (const key in w) {
+    const o = w[key]
+    if (o.worldResponse) o.worldResponse()
+  }
+
+  if (home.output) {
+    msg(home.output.join('|'))
+  }
+  else {
+    msg('Not much happens.')
+  }
   
   return world.SUCCESS
 }
 ```
 
-All this is doing is incrementing time, and then converting that to a date, which is displayed.
-
-
-### The WAIT Command, Part 2
-
-The next step is to develop this to actually make a game - we want the world to change, in part based on choices the player made.
-
-We already have three types of NPCs; "dept", "faction" and "nation". We can add a fourth, "world", which could represent the weather, population growth, or anything else the game controls rather than the player. Each of these could have any number of NPCs, and each NPC can impact the world. And the state of the world can impact each NPC.
-
-The simplest way to handle this is for each to have a "worldImpact" function. We iterate through everything in the game; if it has a "worldImpact" function, we run it. We then need to go through the list again, but this time calling the "worldResponse" function, which must not change the world status, only the NPC status.
-
-We will also give the player an array called "output" that any of these functions can add to, and this w
-
-The code inside our WAIT script is now:
-
-```javascript
-  player.turn += 1
-  player.output = []
-  const season = player.turn % 4  
-  for (const key in w) {
-    const o = w[key]
-    if (o.worldImpact) o.worldImpact()
-  }
-  for (const key in w) {
-    const o = w[key]
-    if (o.worldResponse) o.worldResponse()
-  }
-  msg('It is ' + SEASONS[season] + ' ' + Math.floor(startYear + player.turn / 4) + '.')
-  if (player.output) msg(player.output.join('|'))  
-  
-  return world.SUCCESS
-```
-
 To test that, update our NPC:
 
 ```javascript
-  worldImpact:function() { 
-    log('here')
+  worldImpact:function() {
     player.output.push('Science marches on!') 
   },
+```
+
+When you click the button, it should report that science marches on.
