@@ -2,7 +2,7 @@ The purpose here is to show how the QuestJS system could be adapted to a turn-ba
 
 The game will have no text input - the user will interact through the toolbar and the sidepane. We will keep meta-commands on the toolbar.
 
-When developing a game it is a good idea to test it works at every step. If there is an issue, you can then be sure it is in the bit you just did. At each stage of development, you should check the game loads and looks and does as expected at that stage.
+When developing a game it is a good idea to test it works at every step. If there is an issue, you can then be sure it is in the bit you just did. At each stage of development, you should check the game loads and looks and does as expected at that stage. It will tell you you are in the lounge until we get some way into it!
 
 
 ### A Basic NPC
