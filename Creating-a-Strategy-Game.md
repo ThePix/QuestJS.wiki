@@ -13,7 +13,7 @@ In the data.js file, we need a couple of objects to get us going. We will expand
 
 ```javascript
 createItem("home", {
-  turn:0,
+  progress:0,
   population:100,
   food:100,
   money:100,
@@ -24,6 +24,8 @@ const home = w.home
 ```
 
 We will refer to this in code a lot, so we assign it to its own global variable in the last line.
+
+The progress attribute will be used to count turns. So why not call it turn? Later on we will add science and other things that will have their own progress, and it will be useful if they all have the same name.
 
 ### A Basic NPC
 
@@ -80,7 +82,7 @@ The toolbar will display the date on the left, and some buttons on the right.
 
 ```javascript
 settings.toolbar = [
-  {content:function() { return 'It is ' + settings.seasons[home.turn % 4] + ', ' + Math.floor(settings.startYear + home.turn / 4)  }},
+  {content:function() { return 'It is ' + settings.seasons[home.progress % 4] + ', ' + Math.floor(settings.startYear + home.progress / 4)  }},
   {title:true},
   {buttons:[
       { title: "Dark mode", icon: "fa-moon", cmd: "dark" },
@@ -177,7 +179,7 @@ There is only one command we need to deal with - the rest will be done via verbs
 
 The "next turn" button is set to run the WAIT command. What exactly do we want to happen when the user clicks that button, and three months of game-time passes? 
 
-The first thing is to increment the "turn" attribute of the home object.
+The first thing is to increment the "progress" attribute of the home object.
 
 The next step is to develop this to actually make a game - we want the world to change, in part based on choices the player made. We already have three types of NPCs; "dept", "faction" and "nation". We can add a fourth, "world", which could represent the weather, population growth, or anything else the game controls rather than the player. Each of these could have any number of NPCs, and each NPC can impact the world. And the state of the world can impact each NPC.
 
@@ -187,7 +189,7 @@ We will also give the home object an array called "output" that any of these fun
 
 ```javascript
 findCmd('Wait').script = function() {
-  home.turn += 1
+  home.progress += 1
   home.output = []
 
   for (const key in w) {
@@ -250,7 +252,7 @@ createItem("agriculture", {
   efficiency:1,          // how well farms do
 
   worldImpact:function() {
-    const season = home.turn % 4
+    const season = home.progress % 4
     home.output.push(this.foodCommentBySeason[season])
     home.food += this.foodBySeason[season] * this.efficiency
     log(home.food)
@@ -270,7 +272,7 @@ createItem("agriculture", {
 
 If you play the game, you will have no control over anything as yet, but you will see that the food and population will change as time passes. The population will slowly increase until it hits a point where there is not enough food, and drop down to a level where the population oscillates between starving over winter and growing at other times.
 
-### Science to the rescue
+### Science to the rescue!
 
 We already have a science object, but it does not do much. We will change that to allow for discoveries. This new version is going to go through every object, looking for one that is flagged as a discovery and has a science value, that has not yet been discovered, and that has a science value less than the current science. When it finds one, it adds the discovery's "examine" string to the output and marks it as discovered.
 
@@ -281,18 +283,18 @@ createItem("science", {
   loc:'me',
   invShow:function() { return true},
   examine:"Science is important to any nation; it can lead to more efficient agriculure, new industries and better weapons. And no good ruler wants anyone to think his kingdom is a technologcal backwater.",
-  science:0,
+  progress:0,
   worldImpact:function() {
-    this.science += 1
+    this.progress += 1
     home.output.push('Science marches on!')
     
     for (const key in w) {
       const o = w[key]
       if (!o.discovery || !o.science) continue
       if (o.discovered) continue
-      log(this.science)
+      log(this.progress)
       log(o.science)
-      if (o.science > this.science) continue
+      if (o.science > this.progress) continue
       
       o.discovered = true
       home.output.push(o.examine)
@@ -305,8 +307,7 @@ Here is our discovery. It is flagged as such, and given a science value - the pl
 
 ```javascript
 createItem("crop_rotation", {
-  discovery:true,
-  examine:'"Your magesty, our neighbours are getting better yields from the land using a system called crop rotation, whereby a field is used for grain one year, legumes the next and left fallow for livesock the next. Perhaps you might discuss..."',
+  discovery:'"Your magesty, our neighbours are getting better yields from the land using a system called crop rotation, whereby a field is used for grain one year, legumes the next and left fallow for livesock the next. Perhaps you might discuss..."',
   science:5,
 })
 ```
@@ -331,12 +332,10 @@ createItem("science", NPC(), {
       const o = w[key]
       if (!o.discovery || !o.science) continue
       if (o.discovered) continue
-      log(this.science)
-      log(o.science)
       if (o.science > this.science) continue
       
       o.discovered = true
-      home.output.push(o.examine)
+      home.output.push(o.discovered)
     }
   },
   convTopics:[
@@ -347,6 +346,146 @@ createItem("science", NPC(), {
       script:function() {
         msg("You tell the Science Minister to have crop rotation implemented.")
         w.agriculture.efficiency *= 1.1
+      },
+    },
+  ],  
+})
+```
+
+### Magic to the rescue! Part 1
+
+This is a fantasy world, so let us add a little magic. At turn seven a group of druids will show up, and you can ask them to use magic to help crps grow.
+
+We will handle this like science, with discoveries becoming available as the game progresses. Later we might want to add other systems that do likewise, so it makes sense to make a general system to handle them all. This means moving the science progress out of science and into home. All the science has to do is increase science each turn.
+
+```javascript
+  worldImpact:function() {
+    this.progress += 1
+    home.output.push('Science marches on!')
+  },
+```
+
+
+It would be neat if we could move the rest into a worldImpact function in the home object, but we want this to fire after all the other objects have had their go, so we will create a special function called "nextTurn", and have it called in the WAIT command. We can use home.worldImpact to increment the turn and initialise the output.
+
+Here is our revised WAIT command script.
+
+```javascript
+findCmd('Wait').script = function() {
+  for (const key in w) {
+    const o = w[key]
+    if (o.worldImpact) o.worldImpact()
+  }
+
+  home.nextTurn()
+
+  for (const key in w) {
+    const o = w[key]
+    if (o.worldResponse) o.worldResponse()
+  }
+
+  if (home.output) {
+    msg(home.output.join('|'))
+  }
+  else {
+    msg('Not much happens.')
+  }
+  
+  return world.SUCCESS
+}
+```
+
+The complicated bit, then, is the new "nextTurn" function in the home object.
+
+The "turners" attribute is a list of strings - names of objects that can have discoveries associated with them. We start with just home (which then tracks the turn number) and science, but we can add to it later.
+
+```javascript
+createItem("home", {
+  progress:0,
+  population:100,
+  food:100,
+  money:100,
+  happiness:'contented',
+  
+  turners:['home', 'science'],
+  
+  worldImpact:function() {
+    this.progress += 1
+    this.output = []
+  },
+  
+  nextTurn:function() {    
+    for (const key in w) {
+      const o = w[key]
+      if (!o.discovery) continue
+      if (o.discovered) continue
+      log(key)
+      for (const s of this.turners) {
+        if (o['discover_' + s] && o['discover_' + s] <= w[s].progress) {
+          log('greater than ' + w[s].progress)
+          o.discovered = true
+          if ('progress' in o) this.turners.push(o.name)
+          home.output.push(o.discovery)
+        }
+      }
+    }
+  },
+})
+```
+
+As before, it goes through every object, and if the object has no "discovery" attribute or is already flagged as discovered, skips to the next one.
+
+Now we go through the turners. Let us take "science" as an example. It checks if the object has a "discover_science" attribute, and if it does it compares that to the "progress" attribute of the science object. if the progress is greater or equal, we do the bits in the block...
+
+Specifically, flag the discover as discovered, if it has its own "progress" attribute, we add it to the turners, and then we add a message, the "discovery" attribute.
+
+Note that it uses the `in` functionality to test if "progress" is an attribute. If we did `if (o.progress)` ir would fail as progress will be zero at the start, and zero is considered `false`.
+
+
+We also need to change our discovery so it has a "discover_science" attribute, rather than "discover".
+
+```javascript
+createItem("crop_rotation", {
+  discovery:'"Your magesty, our neighbours are getting better yields from the land using a system called crop rotation, whereby a field is used for grain one year, legumes the next and left fallow for livesock the next. Perhaps you might discuss with the miniser for the land."',
+  discover_science:5,
+})
+```
+
+So now we have a system that does the same as before but is ready to have the druids added.
+
+### Magic to the rescue! Part 2
+
+Now we can add those druids, and because we have a general system, this becomes pretty easy.
+
+It has a "discover_home" which means it will be discovered after seven turns, and a "discovery" message. It is also flagged as a department, so will appear in the inventory pane, but the "invShow" function means that will only happen once it is flagged as discovered.
+
+It has a progress attribute so will get added to the turns, and we can add discoveries for it. Its "worldImpact" function increments progress, but only once it is discovered.
+
+Finally it has a conversation topic, just like science.
+
+```javascript
+createItem("druids", NPC(), {
+  alias:'Druid representative',
+  loc:'me',
+  discover_home:7,
+  discovery:'"Your magesty, a group of druids have found a sacred grove in the first, and wish to use it in their arcane rituals."',
+  dept:true,
+  invShow:function() { return this.discovered},
+  examine:"Druids worship the earth mother, at a sacred grove in the forest.",
+  progress:0,
+  worldImpact:function() {
+    if (!this.discovered) return
+    
+    this.progress += 1
+    home.output.push('Magic marches on too!')
+  },
+  convTopics:[
+    {
+      showTopic:true,
+      alias:"Crop fertility",
+      script:function() {
+        msg("You tell the druids to perform fertility rituals.")
+        w.agriculture.efficiency *= 1.2
       },
     },
   ],  
