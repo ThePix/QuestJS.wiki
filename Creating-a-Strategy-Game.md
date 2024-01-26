@@ -491,3 +491,63 @@ createItem("druids", NPC(), {
   ],  
 })
 ```
+
+
+### Adding bonus
+
+Currently bonuses to agriculture multiply. This can lead to them getting very big. Imagine we have four bonuses each giving 100% bonus... That means each one doubles the output, which gives an overall output of thirty-two times the original. It is better to have the bonuses add, and apply them in one go at the end. If this example, the four bonuses add up to 400%, s we end up with five times the original, which is far more reasonable. This is how most computer games will calculate bonuses.
+
+It is a little more complicated, as we need another attribute for each of these. The maths is more complicated too; we will take the opportunity to have it uses percentages.
+
+```javascript
+createItem("agriculture", {
+  foodBySeason:[0, 15, 50, 135],
+  foodCommentBySeason:['No food produced in winter', 'Hunters have found limited food across the spring.', 'Hunters have found plenty of food across the summer.', 'Food has been harvested from the fields'],
+  foodFactor:0.4,        // one person eats this much food each turn
+  populationGrowth:0.02, // pop increases by this each turn unless starving
+  starvationFactor:2,    // how quickly people die when starving
+  efficiency:1,          // how well farms do
+  efficiencyBonus:0,          // how well farms do
+
+  worldImpact:function() {
+    const season = home.progress % 4
+    home.output.push(this.foodCommentBySeason[season])
+    home.food += this.foodBySeason[season] * this.efficiency * (100 + this.efficiencyBonus) / 100
+    log(home.food)
+    const foodConsumption = this.foodFactor * home.population
+    if (foodConsumption > home.food) {
+      home.population -= Math.floor((foodConsumption - home.food) / this.starvationFactor)
+      home.food = 0
+      home.output.push('People are starving!')
+    }
+    else {
+      home.population += Math.floor(home.population * this.populationGrowth)
+      home.food -= foodConsumption
+    }
+  },
+})
+```
+
+Where we were previously multiply the effeciency, we are now adding a percentage bonus.
+
+
+```javascript
+        w.agriculture.efficiencyBonus += 20
+```
+
+
+### Dancing in the moonlight
+
+We far there is not much strategy to the game; we twice get the chance to boost agricultural output, but it is a no-brainer - there is no downside so just do it as soon as you can. We will add another discovery that will (eventually) also have a downside. The druids want to dance naked each full moon, but the local people object, sayingf it is indecent and not what children should see. Does the player let them dance for the increased food production or keep the population happy?
+
+Here are the basics for the discovery.
+
+
+```javascript
+createItem("moonlight_dancing", {
+  discovery:'"Your magesty, the earth goddess has indicated she wishes us to perform certain rituals in a more natural form under the light of the full moon, but the yokels object to our naked dancing. I can assure you that if you will permit us to perform these sacred duties properly, crops will be even more bountiful"."',
+  discover_druids:4,
+})
+```
+
+We then need a conversation topic to allow the player to activate the effect. Would it not be better to haver the topic with the discovery? One day we might have dozens of discoveries and when you edit one, you are likely to want to edit its topic at the same time. Better, then, to keep the together.
