@@ -273,6 +273,36 @@ Using the alias is a little more brittle than using the name; if you later reali
 
 Note that if Quest fails to find a topic it will assume this is a bug, and will show an error.
 
+### trouble-shooting
+
+A topic is not showing up when it should...
+
+There are a number of factors that you should check. Let us suppose the topic has the name "druid_tree", and this belongs to the NPC called "druid". In your browser, get to the relevant point in your game and open the developer console with F12. Type these commands (lines starting with two slashes are comments - do not type them!).
+
+```javascript
+w.druid_tree.isLocatedAt("druid")
+// should be true
+// if not, check the "loc" of the topic is set to "druid"
+// or, if using convTopics, that the topic is in the right convTopics list
+
+w.druid_tree.showTopic
+// should be true
+// if not, you need to set it to true if you want it visible from the start
+// or have something set it to true at the right time
+
+w.druid_tree.hideTopic
+// should be false
+// if not, look at anywhere that might set it to true
+// try searching for "hideTopic" and see what you find
+
+w.druid_tree.isVisible()
+// should be true
+// if not, you must have a custom function; this is on you!
+
+w.druid.getTopics()
+// should give a list that includes this topic
+// if the above are right, this should be too
+```
 
 ### Hyperlinks or Dropdowns or ...
 
