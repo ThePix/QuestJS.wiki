@@ -550,4 +550,30 @@ createItem("moonlight_dancing", {
 })
 ```
 
-We then need a conversation topic to allow the player to activate the effect. Would it not be better to haver the topic with the discovery? One day we might have dozens of discoveries and when you edit one, you are likely to want to edit its topic at the same time. Better, then, to keep the together.
+We then need a conversation topic to allow the player to activate the effect. Would it not be better to haver the topic with the discovery? One day we might have dozens of discoveries and when you edit one, you are likely to want to edit its topic at the same time. Better, then, to keep them together.
+
+This code needs to go at the end of the data.js file (if you end up with multiple files, it needs to be at the end of he last one loaded). It is going to create objects, so cannot go in settings.setup, but has to be run after all the other objects are created.
+
+```javascript
+for (const key in w) {
+  const o = w[key]
+
+  if (o.conv) {
+    const discovery_type = Object.keys(o).find(el => el.startsWith('discover_'))
+    const owner_name = discovery_type.replace('discover_', '')
+    o.conv.loc = owner_name
+    o.conv.discovery_name = o.name
+    o.conv.alias ||= sentenceCase(o.alias)
+    o.conv.isVisible ||= function(loc) { return w[this.discovery_name].discovered }
+    const topic = createItem(o.conv.name ? o.conv.name : o.name + '_convTopic', TOPIC(), o.conv)
+    if (!'showTopic' in topic) topic.showTopic = true
+    delete o.conv
+  }
+}
+```
+
+It goes through every object, and if it finds one with a "conv" attribute, it will build a corresponding topic object. It will work out the name of the associated discovery, and then set some default values. 
+
+Note that some assignments are done using `||=` - that means they will only be set if there is not already a value. The "showTopic" attribute is done differently as it could be set to `false` but the effect is the same. These are all optional attributes.
+
+
