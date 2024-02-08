@@ -10,6 +10,8 @@ With regards to commands, the slow bits are searching for the best fit command, 
 
 # Initialisation
 
+Initialisation involves loading the right files in the right order. This is complicated by the fact that the files can be in different places. The game (i.e., those usually fond in the "game" folder, the ones specific to a particular game) files can be in a different directory to allow multiple games to be written at the same time. However, the editor also has its own ideas about where files are, the game files being created on-the-fly, while others are static files in a very different location. The index.html file therefore has a `script` section that sets up some global variables that define where these things are, while the editor can create its own version with its own values.
+
 The initialisation process is kicked off in index.html, which loads lib/_util.js, lib/_settings.js and then your game settings.js file. Once the last has loaded, `settings.writeScript` is called.
 
 The `settings.writeScript` file loads all the CSS files, then sets the favicon, and then queues each script file, using `settings.loadScript`. When a script file has been loaded, it is run, so items and locations are created at this point. As each is done, `settings.scriptOnLoad` is called, which either starts the next script loading, or, if the queue is now empty, kick-starts the game, first calling `world.init` then `io.init`.
