@@ -342,7 +342,7 @@ This facility allows you to offer the user a dialog panel with a number of diffe
 We will start with a simple example. First the data is set, then it is passed to `io.dialog`.
 
 ```javascript
-questWidgets = {
+const questWidgets = {
   title:'Quest!',
   desc:'You are on a quest. What is most important to you?',
   widgets:[
