@@ -33,3 +33,48 @@ NOTE: The buttons can only use older icons from Font Awesome, and you may need t
 ```
 
 However, I think you also need to download "Kit" that has all the icons you want to use and is embedded in your game, I guess in index.html. It is not something I have investigated so I amnot sure what this involves.
+
+### A Settings Dialog
+
+If you have a lot of settings, you might want to put just one button on the toolbar. Here is a new set of buttons to use:
+
+```javascript
+  {buttons:[
+      { title: "UI Settings", icon: "fa-wrench", cmd: "options" },
+      { title: "Save", icon: "fa-upload", cmd: "save game ow" },
+      { title: "Load", icon: "fa-download", cmd: "load game" },
+      { title: "About", icon: "fa-info-circle", cmd: "about" },
+  ]},
+```
+
+It will call a command with the string "options", so we also need that.
+
+```javascript
+new Cmd('Options', {
+  regex:/^options$/,
+  objects:[
+  ],
+  script:function() {
+
+    const widgets = {
+      title:'Options',
+      //desc:'You are on a quest. What is most important to you?',
+      widgets:[
+        { type:'checkbox', title:'Appearance', name:'dark', data:'Dark mode', checked:settings.darkModeActive},
+        { type:'dropdown', title:'Messages', name:'messages', data:["Vital only", "Important only", "Major only", "All but trivial", "All"].reverse(), checked:settings.msgLevel},
+      ],
+      okayScript:function(results) {
+        log(results)
+        settings.darkModeActive = results.dark
+        settings.msgLevel = parseInt(results.messages)
+      },
+    }
+    io.dialog(widgets)
+  },
+})
+```
+
+The script is the important part. It sets up a [dialog panel](https://github.com/ThePix/QuestJS/wiki/User-Input#dialog-input), and you can add anything you like here. Dark mode is set in this example. Note that you need to set "checked" to the current value. In the "okayScript" you need to grab the value from `results` and set the appropiate value.
+
+
+
