@@ -358,7 +358,7 @@ io.dialog(questWidgets)
 
 The first two attributes in the data are obvious. The "title" is required, and will be put inside a `<h3>` element, while "desc" is optional and goes inside a `<p>` element. You an also include an "html" attribute which is like "desc", but does not get put in a `<p>` element - Quest assumes you will do that yourself, which means you can include sub-titles, tables, etc.
 
-The third is a list of widgets that will appear on the dialog. In this case there is just the one. Its type is "radio" so it will be presented as a list of radio buttons. It has a title, which is shown to the user, and a name, which is used internally and should be letters and digits only. The data is a dictionary of options. You can also add a "comment" to a widget to explain to the user what is going on.
+The third is a list of widgets that will appear on the dialog. In this case there is just the one. Its type is "radio" so it will be presented as a list of radio buttons. It has a title, which is shown to the user, and a name, which is used internally and should be letters and digits only. The data is a dictionary of options. You can include a "checked" attribute to give a default value (the index number for lists). You can also add a "comment" to a widget to explain to the user what is going on.
 
 The last attribute is a script that will be called when the player clicks "Okay". This will be passed a dictionary with the results. Say the user selects "Magical power", in this case the function will be passed a dictionary with a single entry:
 
