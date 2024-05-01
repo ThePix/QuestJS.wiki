@@ -54,6 +54,7 @@
 * [Meta-Commands](https://github.com/ThePix/QuestJS/wiki/Meta-Commands)
 * [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language) (including alternatives to "you")
 * [The parser](The-Parser)
+* [Command matching](https://github.com/ThePix/QuestJS/wiki/Command-Matching)
 
 **_Templates for Items_**
 
