@@ -37,6 +37,8 @@ Finally, the script function should return `world.SUCCESS`. This will let Quest 
 
 [This page](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) takes you through how to create a simple command (if you did the tutorial, you have already seen it), whilst [this page](https://github.com/ThePix/QuestJS/wiki/Example-of-creating-a-new-command) takes you through creating a considerably more complex command, in a stepwise approach. For more general instructions, see [here](Creating-Commands).
 
+To learn how a command is matched, and why one is chosen and another not, see [Command matching](https://github.com/ThePix/QuestJS/wiki/Command-Matching).
+
 There is a note on what value a command should return [here](Command-results), and notes about meta-commands [here](https://github.com/ThePix/QuestJS/wiki/Meta-Commands) (meta-commands are commands about the game system, rather than the game world).
 
 A shortcut for creating simple commands can be found [here](https://github.com/ThePix/QuestJS/wiki/Quick-Commands). On the other hand, for more complex commands, you might want to see the various note on [this page](https://github.com/ThePix/QuestJS/wiki/More-on-commands). If you are modifying an existing command, see [here](https://github.com/ThePix/QuestJS/wiki/Modifying-Existing-Commands).
