@@ -252,6 +252,10 @@ When a quest is progressed, the system will first say "Quest progress" or simila
 
 The "script" function will be passed a dictionary with "char" set to the character, "oldStage" set to the previous stage, "oldStageIndex" set to its number (they count from zero), and "quest" set to the quest. Both "oldStage" and "oldStageIndex" will be `undefined` if there was no previous stage - the quest is being started or restarted.
 
+### Tracking
+
+Quest should handle this for you, but if you need to check - perhaps when debugging, the state and progress of a question are stored on the player character. Say your quest has the name 'A carrot for Lara'. It will be in a dictionary called `quest.data`, and can be accessed via the key `a_carrot_for_lara`. The state (active, failed, etc.) will be stored in `player.quest_state_a_carrot_for_lara`, while progress will be stored in `player.quest_progress_a_carrot_for_lara`
+
 
 ### Language support
 
