@@ -29,7 +29,7 @@ Occasionally you will want to move the player to a location with no convenient e
   west:new Exit('lounge', {
     simpleUse:function(char) {
       if (w.lounge.rift_open) {
-        char.moveChar(new Exit('interdimensional_rift', this)
+        char.moveChar(new Exit('interdimensional_rift', this))
         return true
       }
       return util.defaultSimpleExitUse(char, this)
@@ -40,7 +40,7 @@ Occasionally you will want to move the player to a location with no convenient e
 Note that I am using `this`, which refers to the original exit. The new exit will get all the attributes of the original exit except the name, so this sorts out all the attributes set in the background. Otherwise, you need to set "dir" to a string, and "origin" to a location.
 
 ```javascript
-char.moveChar(new Exit('interdimensional_rift', {dir:'west', origin:w[char.loc]})
+player.moveChar(new Exit('interdimensional_rift', {dir:'west', origin:currentLocation}))
 ```
 
 
