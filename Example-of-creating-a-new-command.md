@@ -12,7 +12,7 @@ SHOOT AT HENRY WITH GUN
 USE GUN TO SHOOT HENRY
 ```
 
-The first thing to note is that some of these are very different. Some use two items, some use just the gun, some use just the target. To ensure we can handle that, we are going to need to split that into two different commands. It is therefore going to be more convenient to have each of those commands use a separate function that will handle the action in the world.
+The first thing to note is that some of these are very different. Some use two items, some use just the gun, some use just the target. To ensure we can handle that, we are going to need to split that into different commands. It is therefore going to be more convenient to have each of those commands use a separate function that will handle the action in the world.
 
 
 ### Infrastructure
@@ -67,7 +67,7 @@ function shootGunAt(options) {
 The advantage of using a dictionary is that we can add other options later if required. As a bonus, we can pass the dictionary to the "msg" function.
 
 
-### SHOOT GUN AT GOBLIN
+### SHOOT GUN AT HENRY
 
 We will do the two-noun command first.
 
@@ -186,7 +186,7 @@ Note the order of checks in the function. If two conditions apply, which do you 
 
 ### Shooting Outcome
 
-So we have hit a point where we need to decide what shooting someone - or something - in the game actually does. And this requires some  thought. This is an issue whatever system you are using.
+So we have hit a point where we need to decide what shooting someone - or something - in the game actually does. And this requires some thought. This is an issue whatever system you are using.
 
 In theory the player should be able to shoot any NPC, or indeed any item, and that could easily break the game. If that vase needs to be used to carry water and the player shot it, the player is stuck. Or if the player shoots all the NPCs, she will have a hard time talking to them; even if they survive, they will not want to help. And what if she uses all the bullets before shooting the guy she is supposed to kill?
 
@@ -209,7 +209,7 @@ function shootGunAt(options) {
   if (options.target !== w.Henry) return failedmsg("{nv:target:be:true} not going to appreciate it if {nv:char:shoot} {ob:target}.", options)
   
   msg("You shoot Henry, and he dies, a patch of blood spreading across the floor.", options)
-  options.item.ammo--
+  options.item.ammo -= 1
   w.Henry.transform(w.Henrys_corpse)
   w.Henry.agenda = []
   
@@ -263,7 +263,7 @@ function shootGunAt(options) {
   if (!options.item.isHeldBy(options.char)) return failedmsg("{nv:char:don't:true} have {nm:item:the}.", options)
   if (!options.item.ammo) return failedmsg("{nv:item:have:true} no ammo.", options)
   if (!options.target.isHereOrHeldBy(options.char)) return failedmsg("{nv:target:be:true} not here.", options)
-  if (!options.target.shoot) return failedmsg(options.target.npc ? "{nv:target:be:true} not going to appreciate it if {nv:char:shoot} {ob:target}." : "No need to go shooting up te place.", options)
+  if (!options.target.shoot) return failedmsg(options.target.npc ? "{nv:target:be:true} not going to appreciate it if {nv:char:shoot} {ob:target}." : "No need to go shooting up the place.", options)
   
   const flag = options.target.shoot(options)
   if (flag) options.item.ammo--
