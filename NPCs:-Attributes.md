@@ -116,6 +116,8 @@ Prints the given string only if the player is in the same location as the NPC.
 
 Prints the given array of strings, in order, one string per call of the function (the first time the function is called, the first string is print, etc.). Once it gets to the end of the list, it will repeat the last item.
 
+The purpose of this is to give variety in the messages for an NPC. Rather than say "Lara is watching you intently" every turn, you can provide an array of possible messages, and Quest will cycle through them.
+
 As with `msg`, only printed if the player is in the same location as the NPC (if the player is not present, the list does not iterate, so no entries are missed).
 
 Note that this uses the first entry to create a counter attribute (stripping out all non-letters). This could cause a naming collision, but should be fine as long as the first entry is long and unique for this NPC.
