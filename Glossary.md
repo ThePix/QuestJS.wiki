@@ -156,7 +156,7 @@ QuestJS or Quest 6 is the latest version.
 
 ### Regular Expression (Regex)
 
-A regular expression, or regex for short, is a pattern that can be matched against a string. It allows for various types of wildcards, quantifiers, groups and anchors, allowing for the construction of very complex patterns. They are an important part of the parser as commands are both found by matching against regexes, but a superficial knowledge of them will suffice for QuestJS.
+A regular expression, or regex for short, is a pattern that can be matched against a string. It allows for various types of wildcards, quantifiers, groups and anchors, allowing for the construction of very complex patterns. They are an important part of the parser as commands are found by matching against regexes, but a superficial knowledge of them will suffice for QuestJS.
 
 More [here](https://github.com/ThePix/QuestJS/wiki/Regular-Expressions).
 
