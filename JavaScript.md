@@ -123,6 +123,7 @@ If you want to know if a variable exists, as opposed to whether it has been assi
 
 ```javascript
 if (typeof myVariable === "undefined") msg("That does not exist!")
+```
 
 ### Strings
 
