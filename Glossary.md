@@ -47,7 +47,7 @@ Disambiguation is the second biggest pain in the neck in parser software (after 
 
 An exit is an attribute that defines a link from one location to another. It is more convenient to consider the routes out of a location than the routes into the room - there is no corresponding entrance attribute.
 
-Exit attributes are named for the direction, so an exit to the north will have the attribute name "north". The [tutorial page](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits) gives a good introduction.
+Exit attributes are named for the direction, so an exit to the north will be the attribute named "north". The [tutorial page](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits) gives a good introduction.
 
 
 ### F12
