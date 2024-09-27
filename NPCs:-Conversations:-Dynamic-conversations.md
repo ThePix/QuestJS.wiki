@@ -107,8 +107,8 @@ Sometimes you have a topic that you want two or more NPCs to have, and it does n
 createItem("Mary_Toby_The_Weather", TOPIC(true), {
   belongsTo:function(loc) { return ["Mary", "Toby"].includes(loc) },
   alias:"The weather",
-  script:function(npc) {
-    msg("You talk to " + npc.alias + " about the weather.")
+  script:function(options) {
+    msg("You talk to " + options.char.alias + " about the weather.")
   },
 })
 ```
@@ -122,8 +122,8 @@ const maryAndToby = function(loc) { return ["Mary", "Toby"].includes(loc) }
 createItem("Mary_Toby_The_Weather", TOPIC(true), {
   belongsTo:maryAndToby,
   alias:"The weather",
-  script:function(npc) {
-    msg("You talk to " + npc.alias + " about the weather.")
+  script:function(options) {
+    msg("You talk to {nm:char} about the weather.", options)
   },
 })
 ```
@@ -131,11 +131,11 @@ createItem("Mary_Toby_The_Weather", TOPIC(true), {
 Or perhaps it should be available for the one NPC designated as meteorologist, but who that is might change.
 
 ```javascript
-createItem("Mary_The_Weather", TOPIC(true), {
+createItem("meteorologist_The_Weather", TOPIC(true), {
   belongsTo:function(loc) { return loc === game.player.meteorologist },
   alias:"The weather",
-  script:function(npc) {
-    msg("You talk to " + npc.alias + " about the weather.")
+  script:function(options) {
+    msg("You talk to {nm:char} about the weather.", options)
   },
 })
 ```
@@ -176,7 +176,9 @@ An implication here is that a topic that has been used will not re-appear, as _h
 
 #### Specific situation
 
-Finally, you can have a topic only visible in a certain situation. A topic will only be available if its "isVisible" function returns `true` when sent this NPC. By default this is always the case, but you can add your custom "isVisible" function. This example has the topic only available when the NPC is in the kitchen.
+Finally, you can have a topic only visible in a certain situation. A topic will only be available if its "isVisible" function returns `true` when sent this NPC. By default this is always the case, but you can add your custom "isVisible" function. Note that the rules about `showTopic` and `hideTopic` still apply; the topic will only be visible if `showTopic` is `true`, `hideTopic` is `false` and the "isVisible" function returns `true`.
+
+This example has the topic only available when the NPC is in the kitchen.
 
 ```javascript
 isVisible:function(char) {
@@ -216,7 +218,7 @@ createItem("robot_stop_following", TOPIC(true), {
 
 Occasionally you want to reset topics so the player can ask them again. Perhaps he can rewind time or something. It is not going to be something that crops up much, so there is no built-in facility, but it is easy enough to do.
 
-The first thing to do is give all that topics that need to be reset an attribute that flags them as such. I am going to call it "resettingTopic". All those that will be visible straightway also need to have an attribute to flag that, say "showFromStart". Both should be set to `true`.
+The first thing to do is give all that topics that need to be reset an attribute that flags them as such. I am going to call it "resettingTopic". All those that will be visible straightaway also need to have an attribute to flag that, say "showFromStart". Both should be set to `true`.
 
 In your code, you go through every object in the game, looking for those with "resettingTopic" set to `true`, and for those objects, set "showTopic" and "hideTopic" appropriately.
 
@@ -374,7 +376,7 @@ In this example, the player can ask the NPC about the weather - this is the firs
       alias:"The weather is bad",
       name:'kyle_response_bad',
       script:function() {
-        msg("You tell " + this.alias + " the weather is bad; he shakes his head sadly.")
+        msg("You tell Kyle the weather is bad; he shakes his head sadly.")
       },
     },
   ],
