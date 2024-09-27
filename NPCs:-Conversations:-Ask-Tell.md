@@ -149,6 +149,7 @@ Note that the second does not test the condition; Quest will only find it if the
 The player can use the TOPICS command to see some suggested topics for a character (typing TOPICS on its own gives a message say it needs to target a character).
 
 > TOPICS FOR KYLE
+>
 > TOPIC LARA
 
 To be included in the list, a topic must be given a name (if you want it to have a name, but not get listed, flag it as "silent"). In the below example, the TOPICS command will pick up the two topics "House" and "Garden". Note that a topic will only be suggested if the test passes with its name as the text, so the list will change dynamically as the game state changes. In the example below, the "Garden" topic will disappear from the list once the garden is fixed. Note that we had to add an addition check to the last option to ensure it does not get picked up; for ASK KYLE ABOUT GARDEN only the first is used, so that was not necessary for TOPICS FOR KYLE, all the options are checked.
