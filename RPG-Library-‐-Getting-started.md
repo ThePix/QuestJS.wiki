@@ -1,6 +1,6 @@
 Let us create a simple RPG, to see what can be done and how. I would advise you first to go though the basic tutorial, so you have some familiarity with Quest 6. However, you _must_ read the first page, which describes how to set up the files.
 
-https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps
+https://github.com/ThePix/QuestJS/wiki/Tutorial-1-%E2%80%90-First-steps
 
 So now you have a settings.js file, you can add this line, which will tell Quest to include the RPG library file.
 
@@ -100,7 +100,7 @@ createItem("spellbook", SPELLBOOK(["Fireball", "Stoneskin", "Steelskin", "Lightn
 });
 ```
 
-So now we need some spells. This is rather more complicated, because there is so much a spell can potentially do and details are given [elsewhere](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells). QuestJS gives you a bunch of built-in spells, in the file rpg/spells.js, so we can just use them.
+So now we need some spells. This is rather more complicated, because there is so much a spell can potentially do and details are given [elsewhere](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Skills-and-Spells). QuestJS gives you a bunch of built-in spells, in the file rpg/spells.js, so we can just use them.
 
 No need to limit flashy moves to wizards, you can give fighters special skills too. They behave very much like spells, so see the previous link.
 
