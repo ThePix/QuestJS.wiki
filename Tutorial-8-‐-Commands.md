@@ -1,4 +1,4 @@
-... Continued from [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks).
+... Continued from [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7-%E2%80%90-Locks).
 
 So we want a battery charger in the garage, and we want the player to CHARGE BATTERY... we need a CHARGE command. This will be a very simple command, for more complicated commands, see [this page](https://github.com/ThePix/QuestJS/wiki/Creating-Commands).
 
@@ -82,4 +82,4 @@ And also in the response. Now we need to use the "options" parameter that Quest 
 
 Finally, it is worth mentioning that you can modify the "getAgreement" function on the NPC to determine whether the NPC agrees to do it or not, though we will not bother in this tutorial.
 
-Continue to [Complex mechanism](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)...
+Continue to [Complex mechanism](https://github.com/ThePix/QuestJS/wiki/Tutorial-9-%E2%80%90-Complex-mechanisms)...
