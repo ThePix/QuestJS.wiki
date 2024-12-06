@@ -1,4 +1,4 @@
-... Continued from [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates).
+... Continued from [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4-%E2%80%90-Templates).
 
 So we will now look at how to create a more complex system. We will add a trapdoor to the kitchen; when it is open the player will be able to go down into the basement. We will say the basement is dark, and the player needs a torch to turn on the light down there.
 
