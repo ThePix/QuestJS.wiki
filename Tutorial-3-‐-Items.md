@@ -1,4 +1,4 @@
-... Continued from [rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits).
+... Continued from [rooms and exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2-%E2%80%90-Rooms-and-exits).
 
 Let us create a simple item. You can put this anywhere in data.js or even in code.js, but I recommend putting items directly after the code for location where they start. it makes things easier to find later.
 
