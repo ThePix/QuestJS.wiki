@@ -5,16 +5,16 @@
 
 **_Tutorial_**
 
-* [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps)
-* [Rooms and Exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2:-Rooms-and-exits)
-* [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items)
-* [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates)
-* [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again)
-* [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6:-More-items)
-* [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7:-Locks)
-* [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands)
-* [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9:-Complex-mechanisms)
-* [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Uploading)
+* [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1-%E2%80%90-First-steps)
+* [Rooms and Exits](https://github.com/ThePix/QuestJS/wiki/Tutorial-2-%E2%80%90-Rooms-and-exits)
+* [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3-%E2%80%90-Items)
+* [Templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4-%E2%80%90-Templates)
+* [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5-%E2%80%90-Items-and-rooms-again)
+* [More items](https://github.com/ThePix/QuestJS/wiki/Tutorial-6-%E2%80%90-More-items)
+* [Locks](https://github.com/ThePix/QuestJS/wiki/Tutorial-7-%E2%80%90-Locks)
+* [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8-%E2%80%90-Commands)
+* [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9-%E2%80%90-Complex-mechanisms)
+* [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-10-%E2%80%90-Uploading)
 
 **_QuestJS Basics_**
 
@@ -43,7 +43,7 @@
 **_Commands_**
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/Introduction-to-Commands)
-* [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands) (from the tutorial)
+* [Basic commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8-%E2%80%90-Commands) (from the tutorial)
 * [Complex commands](Creating-Commands)
 * [Example of creating a command](https://github.com/ThePix/QuestJS/wiki/Example-of-creating-a-new-command) (implementing SHOOT GUN AT HENRY)
 * [More on commands](https://github.com/ThePix/QuestJS/wiki/More-on-commands)
@@ -58,24 +58,24 @@
 
 **_Templates for Items_**
 
-* [Introduction](https://github.com/ThePix/QuestJS/wiki/Template:-Introduction)
-* [Takeable](https://github.com/ThePix/QuestJS/wiki/Template:-TAKEABLE)
-* [Openable](https://github.com/ThePix/QuestJS/wiki/Template:-OPENABLE)
-* [Container and surface](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER-and-SURFACE)
-* [Locks and keys](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY)
-* [Wearable](https://github.com/ThePix/QuestJS/wiki/Template:-WEARABLE)
-* [Furniture](https://github.com/ThePix/QuestJS/wiki/Template:-FURNITURE)
-* [Button and Switch](https://github.com/ThePix/QuestJS/wiki/Template:-BUTTON-and-SWITCHABLE)
-* [Readable](https://github.com/ThePix/QuestJS/wiki/Template:-READABLE)
-* [Edible](https://github.com/ThePix/QuestJS/wiki/Template:-EDIBLE)
-* [Vessel](https://github.com/ThePix/QuestJS/wiki/Template:-VESSEL) (handling liquids)
-* [Components](https://github.com/ThePix/QuestJS/wiki/Template:-COMPONENT)
-* [Countable](https://github.com/ThePix/QuestJS/wiki/Template:-COUNTABLE)
-* [Consultable](https://github.com/ThePix/QuestJS/wiki/Template:-CONSULTABLE)
-* [Rope](https://github.com/ThePix/QuestJS/wiki/Template:-ROPE)
+* [Introduction](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-Introduction)
+* [Takeable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-TAKEABLE)
+* [Openable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-OPENABLE)
+* [Container and surface](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-CONTAINER-and-SURFACE)
+* [Locks and keys](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-LOCKED_WITH,-LOCKED_DOOR-and-KEY)
+* [Wearable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-WEARABLE)
+* [Furniture](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-FURNITURE)
+* [Button and Switch](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-BUTTON-and-SWITCHABLE)
+* [Readable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-READABLE)
+* [Edible](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-EDIBLE)
+* [Vessel](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-VESSEL) (handling liquids)
+* [Components](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-COMPONENT)
+* [Countable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-COUNTABLE)
+* [Consultable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-CONSULTABLE)
+* [Rope](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-ROPE)
 * [Backscene](https://github.com/ThePix/QuestJS/wiki/Handling-regions) (walls, etc.)
-* [Merchandise](https://github.com/ThePix/QuestJS/wiki/Template:-MERCH) (including how to create a shop)
-* [Shiftable](https://github.com/ThePix/QuestJS/wiki/Template:-SHIFTABLE) (can be pushed from one room to another)
+* [Merchandise](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-MERCH) (including how to create a shop)
+* [Shiftable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-SHIFTABLE) (can be pushed from one room to another)
 
 See also:
 * [Custom templates](https://github.com/ThePix/QuestJS/wiki/Custom-Templates) (and alternatives)
@@ -83,17 +83,17 @@ See also:
 **_Handing NPCs_**
 
 * [Introduction](https://github.com/ThePix/QuestJS/wiki/NPCs)
-* [Attributes](https://github.com/ThePix/QuestJS/wiki/NPCs:-Attributes)
-* [Allowing the player to give commands](https://github.com/ThePix/QuestJS/wiki/NPCs:-Allowing-the-player-to-give-commands)
-* [Conversations](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations)
-* [Simple TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Simple-TALK-TO)
-* [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say)
-* [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell)
-* [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations)
-* [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda)
-* [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions)
-* [Giving](https://github.com/ThePix/QuestJS/wiki/NPCs:-Give)
-* [Followers](https://github.com/ThePix/QuestJS/wiki/NPCs:-Followers)
+* [Attributes](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Attributes)
+* [Allowing the player to give commands](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Allowing-the-player-to-give-commands)
+* [Conversations](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations)
+* [Simple TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations-%E2%80%90-Simple-TALK-TO)
+* [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations-%E2%80%90-Say)
+* [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations-%E2%80%90-Ask-Tell)
+* [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations-%E2%80%90-Dynamic-conversations)
+* [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Following-an-agenda)
+* [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Reactions)
+* [Giving](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Give)
+* [Followers](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Followers)
 * [Changing the player point-of-view](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
 
 **_The User Experience (UI)_**
@@ -146,18 +146,18 @@ Other Elements
 
 **_Role-playing Games_**
 
-* [Introduction](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction)
-* [Getting started](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Getting-started)
-* [Items](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items)
-* [Characters (and Monsters!)](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters)
-* [Attributes for characters](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-List-of-Attributes)
-* [Attacking and guarding](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPC-Behaviour)
-* [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells)
-* [Limiting Magic](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Limiting-Magic)
-* [Effects](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects)
-* [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object)
-* [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Quests)
-* [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface)
+* [Introduction](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Introduction)
+* [Getting started](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Getting-started)
+* [Items](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Items)
+* [Characters (and Monsters!)](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-NPCs-and-Monsters)
+* [Attributes for characters](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-List-of-Attributes)
+* [Attacking and guarding](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-NPC-Behaviour)
+* [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Skills-and-Spells)
+* [Limiting Magic](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Limiting-Magic)
+* [Effects](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Effects)
+* [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-The-Attack-Object)
+* [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Quests)
+* [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-User-Interface)
 
 **_Web Basics_**
 
@@ -188,8 +188,8 @@ Locations
 * [Large, open areas](https://github.com/ThePix/QuestJS/wiki/Using-ZONE-to-Handle-Large,-Open-Areas)
 * [Region,s with sky, walls, etc.](https://github.com/ThePix/QuestJS/wiki/Handling-regions)
 * [Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
-* [Transit system](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON) (lifts/elevators, buses, trains, simple vehicles)
-* [Rooms split into multiple locations](https://github.com/ThePix/QuestJS/wiki/Template:-ROOM_SET)
+* [Transit system](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-TRANSIT-and-TRANSIT_BUTTON) (lifts/elevators, buses, trains, simple vehicles)
+* [Rooms split into multiple locations](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-ROOM_SET)
 
 Exits
 * [Alternative Directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
