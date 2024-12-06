@@ -182,6 +182,8 @@ Other Elements
 
 * [Do anything!](https://github.com/ThePix/QuestJS/wiki/How-to-do-anything)
 * [Advanced quests](https://github.com/ThePix/QuestJS/wiki/Questing)
+* [Create a strategy game](https://github.com/ThePix/QuestJS/wiki/Creating-a-Strategy-Game)
+* [Create a CYOA game](https://github.com/ThePix/QuestJS/wiki/CYOA---Choose-your-own-adventure)
 
 Time
 * [Events (and Turnscripts)](Handling-events-(and-turnscripts))
@@ -194,6 +196,7 @@ Items
 * [Display Verbs](https://github.com/ThePix/QuestJS/wiki/Display-Verbs)
 * [Change Listeners](https://github.com/ThePix/QuestJS/wiki/Change-listeners)
 * [Ensembles](https://github.com/ThePix/QuestJS/wiki/Ensembles) (grouping items)
+* [How to spit](https://github.com/ThePix/QuestJS/wiki/How-to-spit)
 
 Locations
 * [Large, open areas](https://github.com/ThePix/QuestJS/wiki/Using-ZONE-to-Handle-Large,-Open-Areas)
@@ -202,6 +205,7 @@ Locations
 * [Transit system](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-TRANSIT-and-TRANSIT_BUTTON) (lifts/elevators, buses, trains, simple vehicles)
 * [Rooms split into multiple locations](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-ROOM_SET)
 * [Create rooms on the fly](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-EXIT_FAKER)
+* [Handling weather](https://github.com/ThePix/QuestJS/wiki/Handling-Weather)
 
 Exits
 * [Alternative Directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
