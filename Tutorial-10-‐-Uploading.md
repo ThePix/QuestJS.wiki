@@ -1,3 +1,5 @@
+... Continued from [Complex mechanisms](https://github.com/ThePix/QuestJS/wiki/Tutorial-9-%E2%80%90-Complex-mechanisms)
+
 So you want to publish your game...
 
 _This is a quick overview. If you are about to publish your masterpiece, I very much encourage to use the link at the bottom, which goes into more details, discusses beta-testing and other concerns. If you have spent weeks or months creating a game, you want to get the last step right!_
