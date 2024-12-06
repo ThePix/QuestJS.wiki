@@ -2,7 +2,7 @@ An EXIT_FAKER is a type of location, one that does not have proper exits. Instea
 
 The only time I would advocate doing that is when you want to create rooms during a game. If you just want a specific exit to appear or disappear during the course of a game, a better technique is just to hidden the exit when it is not there.
 
-With that in mind, it ay be useful to review how to [create items on the fly](https://github.com/ThePix/QuestJS/wiki/Creating-objects-on-the-fly). The basic strategy is to create a prototype, to clone it, and then change the clone as required. 
+With that in mind, it may be useful to review how to [create items on the fly](https://github.com/ThePix/QuestJS/wiki/Creating-objects-on-the-fly). The basic strategy is to create a prototype, to clone it, and then change the clone as required. 
 
 Before we get to cloning, here is a very simple room using EXIT_FAKER.
 
