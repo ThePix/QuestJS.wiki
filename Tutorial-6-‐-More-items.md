@@ -1,4 +1,4 @@
-... Continued from [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5:-Items-and-rooms-again).
+... Continued from [Items and rooms again](https://github.com/ThePix/QuestJS/wiki/Tutorial-5-%E2%80%90-Items-and-rooms-again).
 
 
 ### A simple torch
