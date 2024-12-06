@@ -1,4 +1,4 @@
-...Continued from [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1:-First-steps).
+...Continued from [First steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1-%E2%80%90-First-steps).
 
 > A room is the same as a location; it is not necessarily a chamber in a building. I tend to use the words interchangeably.
 
