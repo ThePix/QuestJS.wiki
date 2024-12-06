@@ -23,31 +23,31 @@ If you are using a different language, you will need to include your own languag
 
 ### Contents
 
-[_The Player, NPCs and Monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPCs-and-Monsters) Use RPG_PLAYER and RPG_NPC for the player and NPCs (that includes any monsters), rather than the usual templates.
+[_The Player, NPCs and Monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-NPCs-and-Monsters) Use RPG_PLAYER and RPG_NPC for the player and NPCs (that includes any monsters), rather than the usual templates.
 
-[_Items_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Items) Use the WEAPON or SHIELD template. For armour, just use the WEARABLE template. You can also create amulets, scrolls, potions and spellbooks.
+[_Items_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Items) Use the WEAPON or SHIELD template. For armour, just use the WEARABLE template. You can also create amulets, scrolls, potions and spellbooks.
 
-[_Templates for monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Systema-Naturae) Various templates are available (with a fantasy bias!).
+[_Templates for monsters_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Systema-Naturae) Various templates are available (with a fantasy bias!).
 
-[_Spawning_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Spawning-monsters-and-items) How to spawn monsters and items
+[_Spawning_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Spawning-monsters-and-items) How to spawn monsters and items
 
-[_NPC Behavior_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-NPC-Behaviour): Attacking and guarding.
+[_NPC Behavior_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-NPC-Behaviour): Attacking and guarding.
 
-[_NPC Attributes_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-List-of-Attributes)
+[_NPC Attributes_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-List-of-Attributes)
 
-[_Skills and spells_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Skills-and-Spells) Special skills for warriors are handled much like spells, and there is a lot of scope!
+[_Skills and spells_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Skills-and-Spells) Special skills for warriors are handled much like spells, and there is a lot of scope!
 
-[_Limiting Magic_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Limiting-Magic) Adding power points/mana, Vancian magic, cooldown, etc.
+[_Limiting Magic_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Limiting-Magic) Adding power points/mana, Vancian magic, cooldown, etc.
 
-[_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Effects) Spells can put special conditions - _effects_ - on a character or item.
+[_Effects_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Effects) Spells can put special conditions - _effects_ - on a character or item.
 
-[_Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-The-Attack-Object) Combat is handled by creating an Attack object, which gets processed by various stake-holders before being applied to the target. It all happens in the background, but an idea of how that works is useful.
+[_Attack_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-The-Attack-Object) Combat is handled by creating an Attack object, which gets processed by various stake-holders before being applied to the target. It all happens in the background, but an idea of how that works is useful.
 
-[_Communication_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Communicating-NPCs) If the player attacks one guard, the rest should join the battle!
+[_Communication_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Communicating-NPCs) If the player attacks one guard, the rest should join the battle!
 
-[_User Interface_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-User-Interface) Under construction...
+[_User Interface_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-User-Interface) Under construction...
 
-[_Extra functions_](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Extra-Functions) Functions you may find useful.
+[_Extra functions_](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Extra-Functions) Functions you may find useful.
 
 [_Character Creation Dialog_](https://github.com/ThePix/QuestJS/wiki/Character-Creation) Let the user create their custom character.
 
