@@ -1,6 +1,6 @@
  _There are various templates for specific types of monsters._
 
-Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library:-Introduction) for the introduction to RPG.
+Go [here](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Introduction) for the introduction to RPG.
 
 [This page takes its name from the book by Carl Linnaeus in case you are wondering]
 
