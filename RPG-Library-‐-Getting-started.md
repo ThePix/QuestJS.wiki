@@ -1,6 +1,6 @@
 Let us create a simple RPG, to see what can be done and how. I would advise you first to go though the basic tutorial, so you have some familiarity with Quest 6. However, you _must_ read the first page, which describes how to set up the files.
 
-https://github.com/ThePix/QuestJS/wiki/Tutorial-1-%E2%80%90-First-steps
+[Tutorial: first steps](https://github.com/ThePix/QuestJS/wiki/Tutorial-1-%E2%80%90-First-steps)
 
 So now you have a settings.js file, you can add this line, which will tell Quest to include the RPG library file.
 
