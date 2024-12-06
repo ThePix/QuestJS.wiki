@@ -2,11 +2,11 @@ NPCs are characters in your story. Getting NPCs to act in a realistic way is ver
 
 QuestJS has five conversation mechanisms built-in.
 
-* [Simple TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Simple-TALK-TO)
-* [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Dynamic-conversations)
-* [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Ask-Tell)
-* [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Say)
-* [TALK/DISCUSS](https://github.com/ThePix/QuestJS/wiki/NPCs:-Conversations:-Talk-Discuss)
+* [Simple TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs---Conversations---Simple-TALK-TO)
+* [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs---Conversations---Dynamic-conversations)
+* [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs---Conversations---Ask-Tell)
+* [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs---Conversations---Say)
+* [TALK/DISCUSS](https://github.com/ThePix/QuestJS/wiki/NPCs---Conversations---Talk-Discuss)
 
 _These are all about the player striking up a conversation with the NPC. If you want the NPC to say something first, you might want to look at [agendas](https://github.com/ThePix/QuestJS/wiki/NPCs:-Following-an-agenda) and [reactions](https://github.com/ThePix/QuestJS/wiki/NPCs:-Reactions). Indeed "action-driven conversation, where NPCs talk as a reaction to what the player does is valid approach, and could be used instead of all the above._
 
