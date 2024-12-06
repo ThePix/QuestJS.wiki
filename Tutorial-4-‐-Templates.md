@@ -1,4 +1,4 @@
-... Continued from [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3:-Items).
+... Continued from [Items](https://github.com/ThePix/QuestJS/wiki/Tutorial-3-%E2%80%90-Items).
 
 Templates are how we give items a set of attributes. They work like types in Quest 5 - and are nothing like templates in Quest 5!
 
