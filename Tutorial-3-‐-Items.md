@@ -55,4 +55,4 @@ createItem("Lara", NPC(true), {
 
 Note that NPC should be sent `true` for a female NPC, `false` for male; this will set up the pronouns correctly - but you could override that and set your own value if desired (as with the boots, you could do `pronouns:lang.pronouns.plural` for example). As the name starts with a capital letter Quest will take this as a proper noun, so Lara never gets "a" or "the" before her name.
 
-Continues in [templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4:-Templates).
+Continues in [templates](https://github.com/ThePix/QuestJS/wiki/Tutorial-4-%E2%80%90-Templates).
