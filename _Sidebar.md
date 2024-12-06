@@ -74,6 +74,7 @@
 * [Countable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-COUNTABLE)
 * [Consultable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-CONSULTABLE)
 * [Rope](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-ROPE)
+* [Construction](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-CONSTRUCTION)
 * [Backscene](https://github.com/ThePix/QuestJS/wiki/Handling-regions) (walls, etc.)
 * [Merchandise](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-MERCH) (including how to create a shop)
 * [Shiftable](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-SHIFTABLE) (can be pushed from one room to another)
@@ -91,6 +92,7 @@ See also:
 * [SAY](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations-%E2%80%90-Say)
 * [ASK and TELL](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations-%E2%80%90-Ask-Tell)
 * [Dynamic conversations with TALK TO](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations-%E2%80%90-Dynamic-conversations)
+* [TALK and DISCUSS](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Conversations-%E2%80%90-Talk-Discuss)
 * [Following an agenda](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Following-an-agenda)
 * [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Reactions)
 * [Giving](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Give)
@@ -157,6 +159,7 @@ Other Elements
 * [Who, When and How NPCs Attack](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Who,-When-and-How-NPCs-Attack)
 * [Attributes for characters](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-List-of-Attributes)
 * [Attacking and guarding](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-NPC-Behaviour)
+* [Communicating monsters](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Communicating-NPCs)
 * [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Skills-and-Spells)
 * [Limiting Magic](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Limiting-Magic)
 * [Effects](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Effects)
@@ -178,6 +181,7 @@ Other Elements
 **_How-to_**
 
 * [Do anything!](https://github.com/ThePix/QuestJS/wiki/How-to-do-anything)
+* [Advanced quests](https://github.com/ThePix/QuestJS/wiki/Questing)
 
 Time
 * [Events (and Turnscripts)](Handling-events-(and-turnscripts))
@@ -197,6 +201,7 @@ Locations
 * [Dynamic Room Descriptions](https://github.com/ThePix/QuestJS/wiki/Dynamic-Room-Descriptions)
 * [Transit system](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-TRANSIT-and-TRANSIT_BUTTON) (lifts/elevators, buses, trains, simple vehicles)
 * [Rooms split into multiple locations](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-ROOM_SET)
+* [Create rooms on the fly](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-EXIT_FAKER)
 
 Exits
 * [Alternative Directions](https://github.com/ThePix/QuestJS/wiki/Alternative-directions) (eg, port and starboard)
