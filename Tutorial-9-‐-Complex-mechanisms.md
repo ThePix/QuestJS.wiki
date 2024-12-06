@@ -1,4 +1,4 @@
-... Continued from [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8:-Commands).
+... Continued from [Commands](https://github.com/ThePix/QuestJS/wiki/Tutorial-8-%E2%80%90-Commands).
 
 At the moment, there is no charger item. As long as the player is in the garage, the torch can be charged (just to be clear, this is a torch in the British sense, what in the US would be called a flashlight, an electrical device with batteries).
 
@@ -81,4 +81,4 @@ createItem("charger", {
 })
 ```
 
-... Concludes in [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-10:-Uploading)
+... Concludes in [Uploading](https://github.com/ThePix/QuestJS/wiki/Tutorial-10-%E2%80%90-Uploading)
