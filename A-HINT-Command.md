@@ -6,9 +6,9 @@ There are all sorts of ways to do this. The command might note where the player 
 
 Static hint systems do not change as the game progresses, making them much easier to implement.
 
-[Here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command---InvisiClues) you will find an approach that we could call "InvisiClues" - a page with all the clues on it, but hidden unless the player wants to see them.
+[Here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command-%E2%80%90-InvisiClues) you will find an approach that we could call "InvisiClues" - a page with all the clues on it, but hidden unless the player wants to see them.
 
-Another way, popularised by Scott Adams, is to encode the clues, and give the user the key to decode the ones she is interested in; it is described [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command---Decoding-With-A-Key).
+Another way, popularised by Scott Adams, is to encode the clues, and give the user the key to decode the ones she is interested in; it is described [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command-%E2%80%90-Decoding-With-A-Key).
 
 ### Dynamic Hints
 
@@ -18,7 +18,7 @@ Dynamic systems are significantly more work because you have to think about what
 
 Again, there is a built in system, but it can only take you so far.
 
-How to do dynamic hints is discussion [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command---Dynamic-Hints).
+How to do dynamic hints is discussion [here](https://github.com/ThePix/QuestJS/wiki/A-HINT-Command-%E2%80%90-Dynamic-Hints).
 
 ### Custom Message
 
