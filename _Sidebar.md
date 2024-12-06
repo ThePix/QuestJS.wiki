@@ -55,6 +55,7 @@
 * [Neutral language](https://github.com/ThePix/QuestJS/wiki/Using-Neutral-Language) (including alternatives to "you")
 * [The parser](The-Parser)
 * [Command matching](https://github.com/ThePix/QuestJS/wiki/Command-Matching)
+* [Vari-verbs](https://github.com/ThePix/QuestJS/wiki/Vari-verbs) (for verbs that are almost synonyms)
 
 **_Templates for Items_**
 
@@ -94,6 +95,7 @@ See also:
 * [Reactions](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Reactions)
 * [Giving](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Give)
 * [Followers](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Followers)
+* [Visibility](https://github.com/ThePix/QuestJS/wiki/NPCs-%E2%80%90-Visibility)
 * [Changing the player point-of-view](https://github.com/ThePix/QuestJS/wiki/Changing-the-Point-of-View)
 
 **_The User Experience (UI)_**
@@ -150,12 +152,17 @@ Other Elements
 * [Getting started](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Getting-started)
 * [Items](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Items)
 * [Characters (and Monsters!)](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-NPCs-and-Monsters)
+* [Spawning Monsters and Items)](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Spawning-monsters-and-items)
+* [Systema Naturae](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Systema-Naturae)
+* [Who, When and How NPCs Attack](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Who,-When-and-How-NPCs-Attack)
 * [Attributes for characters](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-List-of-Attributes)
 * [Attacking and guarding](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-NPC-Behaviour)
 * [Skills and Spells](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Skills-and-Spells)
 * [Limiting Magic](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Limiting-Magic)
 * [Effects](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Effects)
 * [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-The-Attack-Object)
+* [Extra utility functions](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Extra Functions)
+* [Randomly Generated Dungeon](https://github.com/ThePix/QuestJS/wiki/RPG-%E2%80%90-A-Random-Dungeon)
 * [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Quests)
 * [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-User-Interface)
 
