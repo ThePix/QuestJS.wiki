@@ -15,7 +15,7 @@ In QuestJS you can create a zone very easily using a single location, by giving 
 
 ```javascript
 createRoom("desert", ZONE(), {
-  descs:[
+  zoneDescs:[
     {
       desc:'You are stood in the desert.'
     },
@@ -23,9 +23,9 @@ createRoom("desert", ZONE(), {
 })
 ```
 
-Note that you can do a "desc" attribute as normal for a ZONE, but every location will have the same description. We will use a special "descs", which will also give every location the same description for now, but as we add more to the ZONE, we will get more and more variation.
+Note that you can do a "desc" attribute as normal for a ZONE, but every location will have the same description. We will use a special "zoneDescs", which will also give every location the same description for now, but as we add more to the ZONE, we will get more and more variation.
 
-The "descs" attribute is an array of dictionaries. Each dictionary (there is only one so far!) needs a "desc" attribute of its own.
+The "zoneDescs" attribute is an array of dictionaries. Each dictionary (there is only one so far!) needs a "desc" attribute of its own.
 
 Quest tracks the player's position as co-ordinates, using two attributes, positionX and positionY (as you go east, x increases; as you go north, y increases). You should ensure both these are set before the player goes into the desert (they will default to 0, 0 otherwise). The easiest way (assuming a single point of entry to the desert) is to set them up in the player object at the start.
 
@@ -132,7 +132,7 @@ createRoom("desert", ZONE(), {
     {x:-1, y:3, dir:'in', dest:'inside_tower', msg:'You step inside the tower, and climb the step, spiral staircase to the top.'},
     {x:5, y:0, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
   ],
-  descs:[
+  zoneDescs:[
     {
       desc:'You are stood in the desert.'
     },
@@ -174,9 +174,9 @@ If the zone is big, the chances of the player just stumbling across an item is s
 
 ### Better descriptions
 
-We already are using "descs" for the location descriptions, we can add to that to give more variety.
+We already are using "zoneDescs" for the location descriptions, we can add to that to give more variety.
 
-The "descs" attribute is an array of dictionaries, and each dictionary has its own description ("desc" attribute") and, except the last, a rule for when to use it. Quest will use the first description it finds for which the rule fits. This example has four elements in the array:
+The "zoneDescs" attribute is an array of dictionaries, and each dictionary has its own description ("desc" attribute") and, except the last, a rule for when to use it. Quest will use the first description it finds for which the rule fits. This example has four elements in the array:
 
 ```javascript
 createRoom("desert", ZONE(), {
@@ -184,7 +184,7 @@ createRoom("desert", ZONE(), {
     {x:-7, y:4, dir:'in', dest:'inside_tower', msg:'You step inside the tower.'},
     {x:-7, y:4, dir:'east', dest:'bridge', msg:'You start across the bridge.'},
   ],
-  descs:[
+  zoneDescs:[
     {
       x:5, y:0,
       desc: 'You are stood on a road heading west through a desert, and east over a bridge.'
