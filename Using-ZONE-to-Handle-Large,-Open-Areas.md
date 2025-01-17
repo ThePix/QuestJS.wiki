@@ -152,8 +152,8 @@ createRoom("bridge", {
   west:new Exit('desert'),
   east:new Exit('road'),
   beforeEnter:function() {
-    game.player.positionX = 5
-    game.player.positionY = 0
+    player.positionX = 5
+    player.positionY = 0
   },
 })
 ```
