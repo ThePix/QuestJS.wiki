@@ -55,6 +55,19 @@ This is generally best called before the move, so reactions to the move are repo
 Generally not used for the player character - you can just use a standard `msg` command.
 
 
+### More specific messages
+
+If you want to give a specific message when you move an NPC - or are just altering the value of `loc` - you can use the character's `msg` attribute, which is a function that operates like the normal `msg` function, but only outputs if the player is with the NPC.
+
+You can wrap the the move with these to ensure you get the character coming and going.
+
+```javascript
+    w.Lara.msg('You see Lara leave the kitchen.')
+    w.Lara.loc = 'dining_room'
+    w.Lara.msg('You see Lara enter the dining room.')
+```
+
+
 ### Setting `loc`
 
 Sometimes it is better to just set "loc". Generally I advise again for moving items, as you cannot be sure it is using the "loc" attribute, but NPCs do, so we are safe wth regards to that.
