@@ -16,6 +16,8 @@ world.enterRoom(exit)
 
 The `world.enterRoom` function runs the various on entry functions and gives the room description. The `exit` parameter is required if there is any possibility of the player having followers.
 
+For an NPC with no followers, setting `loc` is generally all you need to do.
+
 
 ### `moveChar(exit)`
 
