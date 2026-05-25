@@ -73,7 +73,7 @@ You might prefer to create topics as an attribute of the character they belong t
 
 If you want the topic to be visible from the start, set "showTopic" to `true`. Note that the "loc" attribute is set automatically.
 
-The object names will be the name of the NPC, followed by "_convTopics_" followed by a number, unless you give it a specific name.
+The object names will be the name of the NPC, followed by "_convTopics_" followed by a number, unless you give it a specific name - and if you are going to refer to it later, giving it a name is the best approach.
 
 For "nowShow" and "nowHide", it maybe, therefore, be more convenient to use the alias, rather the name, but be aware that if more than one topic has the same alias, Quest will go with the first it finds, _regardless of the NPC_.
 
