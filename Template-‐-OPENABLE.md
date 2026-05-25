@@ -2,7 +2,7 @@
 
 An openable object is like a [container](https://github.com/ThePix/QuestJS/wiki/Template:-CONTAINER-and-SURFACE), but in the reverse sense of a surface - it can be opened and closed, but cannot hold something. When using the template, it takes a single Boolean, indicating whether it starts open.
 
-_If the item is a container, using the CONTAINER template, not this one._
+_If the item is a container, use the CONTAINER template, not this one._
 
 The only important attribute is "closed". However, you can override the default open and close messages with your own `msgOpen` and `msgClose` strings.
 
@@ -25,4 +25,4 @@ If the item has "testOpen" or "testClose" attributes, these functions will be ru
 
 ### Locking
 
-If you want to lock your openable item, see [here](https://github.com/ThePix/QuestJS/wiki/Template:-LOCKED_WITH,-LOCKED_DOOR-and-KEY).
+If you want to lock your openable item, see [here](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-LOCKED_WITH,-LOCKED_DOOR-and-KEY).
