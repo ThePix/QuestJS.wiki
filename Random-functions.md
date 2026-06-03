@@ -95,7 +95,7 @@ random.seed('butternut')
 settings.libraries.push('node-map')
 ```
 
-I am using a random seed so the map will be the same every time the map is played. If you want it to be different each time, there are some special considerations regarding exits as they are not saved. That is outside the scope of this article, but see [here](https://github.com/ThePix/QuestJS/wiki/Template:-EXIT_FAKER).
+I am using a random seed so the map will be the same every time the map is played. If you want it to be different each time, there are some special considerations regarding exits as they are not saved. That is outside the scope of this article, but see [here](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-EXIT_FAKER).
 
 In data.js, we have a couple of rooms, one at the start and one at the end of the maze. The one at the end has to be named "maze_10_9" because the exit to it will be created by the next bit of code. Note that here and later we are using Link rather than Exit - Quest can then sort out the return exits.
 
