@@ -19,7 +19,7 @@ createItem("chair", FURNITURE({sit:true}), {
 
 createItem("Kyle", NPC(false), { 
   loc:"lounge",
-  examine:"A grizzly bear.", 
+  examine:"A grizzly bear (especially when he has been up late and not got enough sleep).", 
 }
 ```
 
