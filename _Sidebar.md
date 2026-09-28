@@ -164,7 +164,7 @@ Other Elements
 * [Limiting Magic](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Limiting-Magic)
 * [Effects](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Effects)
 * [The Attack Object](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-The-Attack-Object)
-* [Extra utility functions](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Extra Functions)
+* [Extra utility functions](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Extra-Functions)
 * [Randomly Generated Dungeon](https://github.com/ThePix/QuestJS/wiki/RPG-%E2%80%90-A-Random-Dungeon)
 * [Quests for Quest](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-Quests)
 * [User Interface](https://github.com/ThePix/QuestJS/wiki/RPG-Library-%E2%80%90-User-Interface)
