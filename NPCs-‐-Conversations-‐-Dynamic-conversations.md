@@ -261,6 +261,11 @@ An alternative approach to greetings is to give an NPC a single starting topic t
 As mentioned above, each NPC has a "talkto_count" attribute. In addition, every topic has a "count" attribute that can be used to determine how many times the user has selected it. It will be zero in the topic's script the first time the topic is used.
 
 
+### Access parameters (this)
+
+A bit of JavaScript trickery means that inside the "script" function, `this` will refer to the character, rather than the topic, as generally that is more useful. However, the function is passed a dictionary of data that you will see called "options" in some of these examples. This will have three keys - "char", "player" and "topic".
+
+
 ### Accessing topics by alias
 
 To show or hide a topic in code, you can use the "findTopic", "showTopic" and "hideTopic" attributes of the _character_, which can take the alias, rather than the name - it will try to match the name first, as that will be unique; if that fails it will try to make to an alias. You can add a second attribute, a number indicating which topic with that alias to show or hide.
