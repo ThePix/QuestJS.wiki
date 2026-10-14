@@ -157,7 +157,7 @@ for (let i = 1; i < 6; i++) {
 }
 ```
 
-There is an example with items [here](https://github.com/ThePix/QuestJS/wiki/Template:-TRANSIT-and-TRANSIT_BUTTON#buttons-in-a-loop).
+There is an example with items [here](https://github.com/ThePix/QuestJS/wiki/Template-%E2%80%90-TRANSIT-and-TRANSIT_BUTTON#buttons-in-a-loop).
 
 ### Update an existing template item-by-item
 
