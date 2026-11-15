@@ -21,8 +21,10 @@ util.changePOV(w.Buddy)
 
 This is the same function used to change the player character; suppose we want to change to the character Lara. You can use the name as a string instead of the object if you prefer.
 
+If you are not using second-person pronouns for the player (you/your), you will have to send them to changePOV too.
+
 ```
-util.changePOV("Lara")
+util.changePOV("Lara", lang.pronouns.female)
 ```
 
 ### Giving and receiving
